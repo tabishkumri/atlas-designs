@@ -6,8 +6,8 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 5 of 116. Last reviewed: footer (23 Dec 2026, Atlas 1.66.0, main 66d7db1).
-- Next: coachmark (6 of 116).
+- Reviewed: 6 of 116. Last reviewed: coachmark (23 Dec 2026, Atlas 1.66.0, main 3bffaa8).
+- Next: captcha (7 of 116).
 - Status: fixes recorded, not applied (the Mac is unreachable since 20 Dec 2026, so no build, commit, tag or release).
 
 ## Order (from _core/contracts/index.json)
@@ -234,6 +234,68 @@ Spec `a11y.aria` is `["aria-label"]` and the example puts `aria-label="Footer"` 
 
 `footer.root.text.$description` reads "Footer text and icon ink." and `footer.links.text.$description` reads "Footer links text and icon ink." though footer has no icons (the same boilerplate recorded for datetime F6 and count F8); `footer.root.border.$description` reads "Footer outline colour." though the token draws the top rule, not a focus outline. Fix: "Footer text.", "Footer top rule colour." and "Footer links text." in `_core/component-tokens.json`.
 
+## 6. coachmark (reviewed 23 Dec 2026)
+
+Source read at main `3bffaa8` (Atlas 1.66.0): contract `_core/contracts/coachmark.json`, CSS section 107 in `_core/atlas.css`, spec in `_core/atlas.data.js`, generated `_core/docs/components.md`, `_core/docs/accessibility.md`, `_core/component-tokens.json`, and the four native contracts (`_external/platforms/{flutter,kotlin,react-native,swift}/contracts/coachmark.json`).
+
+Present and correct: HTML examples (two: bottom placement with Skip/Next, top placement last step), CSS section 107, no JS enhancer (matches the spec's `jsEnhancer: null` and `js: none`; the bubble is static markup the app places), contract, docs, class registry, and the spec's 14 tokens match the tokens section 107 uses. Text contrast passes in both themes: 16.93:1 light and 16.78:1 dark (white on neutral.900; neutral.950 on neutral.100). Target size is met by the buttons inside (40px at md, 44px on coarse pointers through the button's own `@media (pointer: coarse)` rule). Logical properties throughout, so the start/end placements and the arrow flip in RTL. The print rule hides the coachmark. The title's `color: inherit` fixes the heading colour on the inverse surface (noted in the CSS comment). Do's and Don'ts accurate and lean.
+
+### F1 (medium, docs accuracy and behaviour): Escape dismissal is documented but nothing implements it
+
+The keyboard table (spec, contract, docs, accessibility.md and the four native contracts) says "Escape: Dismisses it, wherever focus is", but the coachmark has `jsEnhancer: null` and `js: "none"`, and `_core/atlas.js` holds no coachmark code (only the tour section mentions coachmarks). With no script, Escape does nothing, so the docs promise a behaviour the component never had. Fix — pick one in the spec `_core/atlas.data.js`, then rebuild:
+
+- Recommended (matches what the component is: static markup the app owns): drop the Escape row from `keyboard` and add to `a11y.notes`: "Non-modal and static: the app removes the coachmark when the user skips or finishes and returns focus to the control it described". Change the Tab row from "Moves to the card's actions" to "Tab: follows DOM order through the bubble's actions".
+- Or, if Escape stays in the contract: add an enhancer `_core/src/085i-coachmark.js` (compiled into atlas.js, called from `init()` like `085e-year.js`) with a `document` keydown listener: on Escape over the last visible `.atlas-coachmark`, set `hidden` on it, dispatch `atlas:dismiss` so the app can clear its own state, and return focus to the control it described. Document that the app still owns removal and state.
+
+### F2 (medium, accessibility): the buttons' focus ring is nearly invisible on the inverse bubble
+
+The bubble is the inverse surface (`color.bg.inverse`) and the buttons are primary and secondary, whose focus ring is `.atlas-button:focus-visible { outline: 2px solid var(--atlas-color-border-focus); outline-offset: 2px; }` — the ring lands on the bubble's background. Contrast of that ring against the bubble: 2.24:1 light (brand.700 `#05588c` on neutral.900 `#1a1d20`) and 1.54:1 dark (brand.300 `#84c7ff` on neutral.100 `#ebedef`), both under the 3:1 of 1.4.11. The role for focus on inverse surfaces already exists (used by the inverse and ghost-inverse button variants): `--atlas-color-border-focus-on-inverse` (brand.300 light, 9.35:1 on the bubble; brand.800 dark, 8.72:1). Fix, inside the `@layer atlas.components` block of section 107:
+
+```css
+.atlas-coachmark .atlas-button:focus-visible,
+.atlas-coachmark .atlas-icon-button:focus-visible { outline-color: var(--atlas-color-border-focus-on-inverse); }
+```
+
+and add `--atlas-color-border-focus-on-inverse` to the spec's `tokens` list.
+
+### F3 (medium, native contracts): every native mapping makes the coachmark modal, against its own non-modal rule
+
+The core contract and a11y notes say "Not modal: the page stays usable behind it, so no aria-modal", and the Don't says "Cover the control it describes". The four generated native contracts map `role: dialog` to modal implementations:
+
+- flutter: `showDialog with Semantics(scopesRoute: true, namesRoute: true)` — `showDialog` pushes a modal route with a barrier that blocks the page behind.
+- kotlin: `Dialog with Modifier.semantics { paneTitle = ... }` — a `Dialog` window blocks input to the window behind it.
+- react-native: `accessibilityViewIsModal with accessibilityLabel` — `accessibilityViewIsModal` hides every sibling from screen readers, the opposite of a non-modal bubble.
+- swift: `accessibilityViewIsModal plus .isModal` — same effect.
+
+Fix: in `_core/platforms-native.mjs`, give the coachmark's `dialog` role a non-modal mapping (a per-component override), then rebuild the four contracts:
+
+- flutter: `Semantics(scopesRoute: true, namesRoute: true, label: ...)` on an `OverlayEntry`/`Positioned` child (no showDialog, no barrier).
+- kotlin: `Popup` with `Modifier.semantics { paneTitle = ... }` (not `Dialog`).
+- react-native: `accessibilityRole="none"` (or `"summary"`) with `accessibilityLabel` and `accessibilityHint`; no `accessibilityViewIsModal`.
+- swift: `.accessibilityElement(children: .contain)` with `.accessibilityLabel` and `.accessibilityHint`; no modal trait.
+
+### F4 (medium, docs accuracy): the two example titles contradict the CSS arrow side
+
+In section 107, `data-placement="bottom"` puts the arrow on the bubble's top edge (bubble below the control, arrow pointing up at it), and `data-placement="top"` puts the arrow on the bottom edge (bubble above the control, arrow pointing down). The examples are titled the other way round: "Pointing down at a control" uses `data-placement="bottom"`, and "Pointing up, last step" uses `data-placement="top"`. A reader copying the title's intent gets the bubble on the wrong side. Fix: name the titles for the side the bubble sits on — "Bubble below the control" and "Bubble above the control, last step" — and state the convention in the state text (F6) so placement is unambiguous.
+
+### F5 (low, docs): start and end placements have no example and no explanation
+
+`data-placement` lists top, bottom, start and end, and section 107 styles the start and end arrows, but nothing uses or describes them: start puts the bubble at the inline start of the control (left in LTR) with the arrow on its inline-end edge, end puts it at the inline end and points it the other way. Fix: add a third example with `data-placement="start"` (or a pair, start and end), using the first example's markup with the placement changed, and add to `ai.usageHints`: "data-placement names the side of the control the bubble sits on: top, bottom, start (inline start, left in LTR) or end; the arrow always sits on the side facing the control."
+
+### F6 (low, docs wording): the state line reads like a broken selector, and a note contradicts the examples
+
+Spec `states[0].how` is `data-placement moves .atlas-coachmark__arrow to the side facing the anchor`, so the docs and contract print "arrow side (`data-placement moves ...`)". Match the load-more convention: change it to `[data-placement]: bottom puts the bubble below the control with the arrow on its top edge; top puts it above; start and end put it to the inline start or end; the arrow always faces the control`.
+
+And `a11y.notes[2]` reads "One step per coachmark; a multi-step walkthrough is the tour component" while both examples show a step counter ("Step 1 of 3", "Step 3 of 3") and a Next button. Fix: "One bubble per step; the app swaps or removes it. For an anchored Next/Back walkthrough with focus management built in, use tour." The example's Skip and Next buttons are the app's to wire; say so in a note or usage hint.
+
+### F7 (low, semantic tokens): raw lengths in section 107
+
+`.atlas-coachmark { max-inline-size: 20rem; }` and the arrow's `inline-size: .75rem; block-size: .75rem;` plus three `calc(.75rem / -2)` offsets are raw lengths. Fix: use `var(--atlas-density-space-px12)` for the arrow's 12px size and its half-size offsets (already in the token list), and one measure role for 20rem (tooltip, hover-card, tour, combobox and menu hold the same bubble width raw; add e.g. `--atlas-size-measure-bubble: 20rem` and use it in all of them in one pass). Add `--atlas-size-measure-bubble` to the spec's `tokens` list when it is added.
+
+### F8 (low, component token docs): "and icon ink" on a component with no icons
+
+`_core/component-tokens.json`: `coachmark.root.text.$description` reads "Coachmark text and icon ink."; the coachmark has no icons. Fix: "Coachmark text." (the same boilerplate recorded for datetime F6, count F8 and footer F6).
+
 ## Reviewed
 
 1. show-more (1.66.0): F1-F5 recorded, not applied.
@@ -241,3 +303,4 @@ Spec `a11y.aria` is `["aria-label"]` and the example puts `aria-label="Footer"` 
 3. datetime (1.66.0): F1-F6 recorded, not applied.
 4. count (1.66.0): F1-F8 recorded, not applied.
 5. footer (1.66.0): F1-F6 recorded, not applied.
+6. coachmark (1.66.0): F1-F8 recorded, not applied.
