@@ -6,8 +6,8 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 7 of 116. Last reviewed: captcha (23 Dec 2026, Atlas 1.66.0, main 2f9a91b).
-- Next: affix (8 of 116).
+- Reviewed: 8 of 116. Last reviewed: affix (23 Dec 2026, Atlas 1.66.0, main c79e5a9).
+- Next: button (9 of 116).
 - Status: fixes recorded, not applied (the Mac is unreachable since 20 Dec 2026, so no build, commit, tag or release).
 
 ## Order (from _core/contracts/index.json)
@@ -363,6 +363,92 @@ The spec's `a11y.aria` is `["aria-labelledby", "aria-live"]`, the generated docs
 - Keyboard row 3 says only "Enter: Asks for a new challenge from the refresh control"; a native button also activates on Space. Change `keys` to "Enter, Space".
 - The examples show a challenge with no answer field; the Notes say the provider's script mounts inside the root. Extend that note: "the example challenge stands in for the provider's widget; the provider's answer field mounts inside the root."
 
+## 8. affix (reviewed 23 Dec 2026)
+
+Source read at main `c79e5a9` (Atlas 1.66.0): contract `_core/contracts/affix.json`, CSS section 109 in `_core/atlas.css`, spec in `_core/atlas.data.js`, generated `_core/docs/components.md`, `_core/docs/accessibility.md`, `_core/component-tokens.json`, and the four native contracts (`_external/platforms/{flutter,kotlin,react-native,swift}/contracts/affix.json`).
+
+Present and correct: HTML examples (three: currency at the start, unit at the end, disabled), CSS section 109, no JS enhancer (matches `jsEnhancer: null` and `js: none`; static markup), contract, docs, class registry, and the spec's 17 tokens match section 109 exactly; the three component tokens (root.bg, root.border, item.bg) match the CSS and their descriptions are accurate. Logical properties throughout (`padding-inline`, `border-inline-start`, flex row), so the start and end items mirror in RTL. Native keyboard (Tab into the input; the affixes are not focus stops), focus ring drawn on the group via `:focus-within` with the input's own outline removed. Text contrast passes in both themes: item text 11.17:1 light and 16.78:1 dark (neutral.800 on neutral.100; neutral.100 on neutral.950); root border `border-input` 4.65:1 light and 9.67:1 dark; focus ring 7.55:1 light and 9.35:1 dark. Target height met by the input inside (40px md; 44px on coarse pointers through the text-field's own `@media (pointer: coarse)` rule). Do's and Don'ts accurate and lean; nothing to remove except F8.
+
+### F1 (medium, states and accessibility): the error state is invisible
+
+Affix keeps `.atlas-text-field` on the input, so an invalid field is marked by `aria-invalid="true"` / `:user-invalid`, but `.atlas-affix__control.atlas-text-field { border: none; box-shadow: none; }` (specificity 0,2,0, line 12216, later in the sheet) overrides `.atlas-text-field:is([aria-invalid="true"], :user-invalid)` (same 0,2,0, line 4533), wiping both the danger border and the inset ring. Section 109 has no invalid rule and the spec's states list has no invalid state, though the component claims WCAG 3.3.2. Number-field, the sibling composite field, draws the error on its wrapper. Fix, inside the `@layer atlas.components` block of section 109:
+
+```css
+.atlas-affix:has(:is([aria-invalid="true"], :user-invalid)) { border-color: var(--atlas-color-action-danger-bg); box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-action-danger-bg); }
+```
+
+Add `--atlas-color-action-danger-bg` to the spec's `tokens` list, add a state `invalid` (`how`: `[aria-invalid="true"], :user-invalid`), and add a fourth example "Invalid" (the currency example with `aria-invalid="true"` on the input and a `.atlas-field__error` line under the affix).
+
+### F2 (medium, accessibility): data-disabled styles the group but disables nothing
+
+`.atlas-affix[data-disabled]` paints the root background and border and dims the item text, but the input stays editable unless the author also writes `disabled`. The contract's only prop is `data-disabled`, no note says to set `disabled` on the input, and a build made from the contract (or the four native contracts) gets a grey box with a live input. Conversely an input with `disabled` but no `data-disabled` leaves the root looking enabled (white surface, `border-input`) while only the input text greys, because `.atlas-affix__control.atlas-text-field` overrides the background and border that `.atlas-text-field:disabled` sets. Number-field derives the disabled look from `:has(.input:disabled)`. Fix in section 109:
+
+```css
+.atlas-affix:has(.atlas-affix__control:disabled) { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); }
+.atlas-affix:has(.atlas-affix__control:disabled) .atlas-affix__item { background: var(--atlas-color-bg-disabled); color: var(--atlas-color-text-disabled); }
+```
+
+The second rule also stops the item keeping `surface-sunken` (near-black in dark theme) inside a disabled field. Add to `ai.usageHints`: "Set disabled on the input; the group dims from the input's own disabled state (data-disabled is the documented hook for the same look)." Update the existing `[data-disabled] .atlas-affix__item` rule to set the background too.
+
+### F3 (medium, states): the readonly state has no styling
+
+`.atlas-text-field[readonly]` (0,2,0, line 4537) is overridden the same way by `.atlas-affix__control.atlas-text-field` (transparent background, no border), so a readonly input inside an affix looks editable. Section 109 has no readonly rule and the spec has no readonly state. Number-field uses `:has(.input[readonly])`. Fix in section 109:
+
+```css
+.atlas-affix:has(.atlas-affix__control[readonly]) { background: var(--atlas-color-bg-input-readonly); border-color: var(--atlas-color-border-default); }
+```
+
+Add `--atlas-color-bg-input-readonly` and `--atlas-color-border-default` to the spec's `tokens` list, and a state `readonly` (`how`: `[readonly]`).
+
+### F4 (medium, contract consistency): the required control slot is marked optional in the contract
+
+Spec anatomy has `control` (`required: true`) and the docs print `.atlas-affix__control` as required, but `_core/contracts/affix.json` (and the four native contracts) has `"control": { "selector": ".atlas-affix__control", "required": false }`. Same cause as datetime F1: the control is also `.atlas-text-field`, so it is a nested component root, the slot scan in `_core/validate.mjs` skips it, and the relaxation loop in `_core/build.mjs` (line 1218) flips `required` to false. The fix recorded in datetime F1 (gather slot classes on a nested root without descending into it) resolves affix too; rebuild then.
+
+### F5 (low, layout geometry): the group is 42px tall, 2px taller than a plain text field
+
+The root's `min-block-size: var(--atlas-size-control-md)` is border-box (40px including its 1px borders), but the input inside keeps `.atlas-text-field`'s `min-block-size: var(--_h)` (40px), so the flex container grows to 40 + 2 = 42px (46px on coarse pointers instead of 44), and an affix row no longer lines up with a text field beside it. Number-field subtracts the border at the input (`min-block-size: calc(var(--_h) - var(--atlas-border-default) * 2)`). Fix in section 109, keeping the text field's own coarse-pointer rule alive (a min-block-size here would override it):
+
+```css
+.atlas-affix__control.atlas-text-field { margin-block: calc(var(--atlas-border-default) * -1); }
+```
+
+The same overlap trick the number-field steppers use: the 40px (44px coarse) input fits the 38px content box and the group is exactly 40px (44px coarse).
+
+### F6 (low, variants and visuals): no size support, no hover, and data-size on the inner input breaks the group
+
+Affix is hard-wired to md (`min-block-size: var(--atlas-size-control-md)`, item at body-small), while `.atlas-text-field[data-size="sm"|"lg"]` still applies to the input inside it: `data-size="lg"` makes the input 48px inside a group that still claims 40px, and `sm` shrinks the text but not the group. Number-field supports `data-size` sm/md/lg through `--_h`. Fix: either add `data-size` sm/md/lg to affix and its spec (root `--_h`, root min-block-size on `--_h`, item type at body-small on sm), or add a Don't: "Do not put data-size on the input inside an affix: the group has one size."
+
+Hover: text-field and number-field turn their border to `border-strong` on hover; affix has no hover rule, and the input's own hover rule only changes its borderless border-color. Add:
+
+```css
+.atlas-affix:not([data-disabled]):hover:has(.atlas-affix__control:not(:disabled, [readonly])) { border-color: var(--atlas-color-border-strong); }
+```
+
+and `--atlas-color-border-strong` to the spec's `tokens` list.
+
+### F7 (medium, visual and accessibility): fill alone separates the fixed part from the editable part, at 1.17:1
+
+`.atlas-affix__item`'s fill is `surface-sunken` (neutral.100 light, neutral.950 dark) against the field's `surface` (white light, neutral.900 dark): 1.17:1 light and 1.16:1 dark, under the 3:1 of 1.4.11, with no divider line between the item and the input. The prefix reads like placeholder text in the field for anyone with low contrast sensitivity. Fix: draw the inner edge of the item with the input boundary colour (4.65:1 light, 9.67:1 dark), whichever side the item is on:
+
+```css
+.atlas-affix__item:first-child { border-inline-end: var(--atlas-border-default) solid var(--atlas-color-border-input); }
+.atlas-affix__item:last-child { border-inline-start: var(--atlas-border-default) solid var(--atlas-color-border-input); }
+```
+
+Add `--atlas-color-border-input` to the spec's `tokens` list.
+
+### F8 (low, cleanup): a dead rule
+
+`.atlas-affix__item + .atlas-affix__control { border-inline-start: 0; }` (line 12215) removes a border the control never has: `.atlas-affix__control.atlas-text-field` sets `border: var(--atlas-border-none)` on every side, so the sibling rule changes nothing. Remove it (with F7, the divider belongs on the item).
+
+### F9 (low, docs): the disabled example repeats the field label
+
+Example 3 is label "Account", item "Account", value "0000 1234 5678 9012": the affix repeats the label instead of carrying a code, unit or domain, and the value is formatted like a card number under an account label. It shows the disabled paint but not the component's job. Fix: change the label to "Account number" and the item to "IBAN" (or keep a currency item), so the affix carries information.
+
+### F10 (low, docs wording): state lines read like broken selectors
+
+`states[0].how` is `:focus-within on .atlas-affix` and `states[1].how` is `data-disabled`, so the docs and contract print "focus (`:focus-within on .atlas-affix`), disabled (`data-disabled`)". Match the load-more convention (show-more F4): `focus: the group's border and outline turn to the focus colour while the input has focus` and `disabled: data-disabled dims the group; set disabled on the input as well (see F2)`.
+
 ## Reviewed
 
 1. show-more (1.66.0): F1-F5 recorded, not applied.
@@ -372,3 +458,4 @@ The spec's `a11y.aria` is `["aria-labelledby", "aria-live"]`, the generated docs
 5. footer (1.66.0): F1-F6 recorded, not applied.
 6. coachmark (1.66.0): F1-F8 recorded, not applied.
 7. captcha (1.66.0): F1-F8 recorded, not applied.
+8. affix (1.66.0): F1-F10 recorded, not applied.
