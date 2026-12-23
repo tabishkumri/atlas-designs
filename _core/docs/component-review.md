@@ -6,8 +6,8 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 4 of 116. Last reviewed: count (23 Dec 2026, Atlas 1.66.0, main 66d7db1).
-- Next: footer (5 of 116).
+- Reviewed: 5 of 116. Last reviewed: footer (23 Dec 2026, Atlas 1.66.0, main 66d7db1).
+- Next: coachmark (6 of 116).
 - Status: fixes recorded, not applied (the Mac is unreachable since 20 Dec 2026, so no build, commit, tag or release).
 
 ## Order (from _core/contracts/index.json)
@@ -192,9 +192,52 @@ Badge sets `vertical-align: middle` so the pill centres against neighbouring tex
 
 `count.root.text.$description` reads "Count text and icon ink." though count has no icons (the same boilerplate recorded for datetime F6); `count.root.bg-neutral.$description` reads "Count bg neutral." and `count.root.bg` reads "Count fill." Fix: "Count text on the attention fill.", "Count fill for the attention (danger) tone." and "Neutral tone fill." (the same pass can sweep the other text-only components).
 
+## 5. footer (reviewed 23 Dec 2026)
+
+Source read at main `66d7db1` (Atlas 1.66.0): contract `_core/contracts/footer.json`, CSS section 106 in `_core/atlas.css`, spec in `_core/atlas.data.js`, shared year helper in `_core/src/085e-year.js` (compiled into `_core/atlas.js` as `initYear`), generated `_core/docs/components.md`, `_core/component-tokens.json`, and the four native contracts (`_external/platforms/{flutter,kotlin,react-native,swift}/contracts/footer.json`).
+
+Present and correct: HTML examples (two: links and legal line, and minimal one line), CSS section 106, no component JS enhancer (matches the spec's `jsEnhancer: null` and `js: none`; the footer is native `<footer>` plus `<nav>` and links, and the only script that touches it is the shared current-year fill), contract, docs, class registry, and the spec's token list matches the 18 tokens section 106 uses. Native keyboard (Tab through the links in DOM order), focus ring on `:focus-visible` (`--atlas-border-emphasis`, `--atlas-color-border-focus`, `--atlas-focus-ring-offset`, `--atlas-radius-tiny`), no raw colours or spacing. Contrast passes in both themes: text 12.22:1 light and 16.78:1 dark (neutral.800 on neutral.50; neutral.100 on neutral.950), link 9.54:1 light and 10.88:1 dark (brand.800 / brand.300), link hover 12.55:1 light and 14.34:1 dark (brand.900 / brand.200), focus ring 7.04:1 light and 10.88:1 dark. Links stay underlined in every state, so hover is never colour alone. Do's and Don'ts accurate and lean. Section 106's `text-underline-offset: .2em` is another instance of the systemic underline-offset note above, not a separate fix.
+
+### F1 (medium, accessibility): coarse-pointer 44px target is documented but not implemented
+
+The a11y metadata and contract say "24px on the links (44px on coarse pointers)", but CSS section 106 has no `@media (pointer: coarse)` rule, so the links stay at 24px on touch. Fix, inside the `@layer atlas.components` block of section 106 (after the `.atlas-footer__links a` rule):
+
+```css
+@media (pointer: coarse) { .atlas-footer__links a { min-block-size: var(--atlas-size-tap-target); } }
+```
+
+Add `--atlas-size-tap-target` to the spec's `tokens` list.
+
+### F2 (low, semantic tokens): the 24px link target uses the icon size role
+
+`.atlas-footer__links a { min-block-size: var(--atlas-size-icon-lg); }` holds the 24px minimum with the icon size token. The pointer-target role exists at the same value: `--atlas-size-target-min` (1.5rem, the same 24px, no visual change). Fix in section 106: `min-block-size: var(--atlas-size-target-min);`. In the spec's `tokens` list, replace `--atlas-size-icon-lg` with `--atlas-size-target-min` (and add `--atlas-size-tap-target` from F1).
+
+### F3 (low, docs): data-align="center" has no example and neither variant is explained
+
+`data-align="center"` is listed under Variants in the spec, contract and docs, and section 106 styles it (`justify-content: center; text-align: center` on `__inner`), but no example uses it and nothing says what it does. `data-variant="minimal"` has the "Minimal: one line" example, but its title does not say the variant only tightens the top margin and padding (px32 to px16, px20 to px12). Fix: add a third example to the spec, "Centered", using the first example's markup with `data-align="center"` on the `<footer>`, and add to `ai.usageHints` (it prints in the docs Notes): "data-align=\"center\" centres the links and the legal line; data-variant=\"minimal\" tightens the top margin and padding for a one-line footer."
+
+### F4 (medium, docs and example accuracy): the copyright-year helper is not documented and the example hard-codes 2026
+
+`_core/src/085e-year.js` (`initYear`, run from `init()` in every page that loads the script) replaces the text of any `[data-atlas-year]` with the reader's current year, and its source comment uses the footer legal line as the example (`<p class="atlas-footer__legal">© <span data-atlas-year>2026</span> Atlas. All rights reserved.</p>`). The footer spec carries no enhancer and neither the spec nor the docs mention the helper, so the shipped example keeps `© 2026 Atlas Design` and reads the wrong year from 1 January 2027. Fix: in the first example's legal line use
+
+```html
+<p class="atlas-footer__legal">© <span data-atlas-year>2026</span> Atlas Design</p>
+```
+
+and add to `ai.usageHints`: "Wrap the copyright year in `<span data-atlas-year>2026</span>`; the script replaces it with the reader's current year on load."
+
+### F5 (low, a11y docs): aria-label is listed but the docs never say what it labels
+
+Spec `a11y.aria` is `["aria-label"]` and the example puts `aria-label="Footer"` on the inner `<nav>`, but no note says the inner nav should be named so screen readers can tell it apart from the main navigation. Fix: add to `a11y.notes`: "Label the inner <nav> with aria-label (for example Footer) so it is announced apart from the main navigation". It prints in the docs Accessibility line and the contract.
+
+### F6 (low, component token docs): icon wording and "outline" on a top rule
+
+`footer.root.text.$description` reads "Footer text and icon ink." and `footer.links.text.$description` reads "Footer links text and icon ink." though footer has no icons (the same boilerplate recorded for datetime F6 and count F8); `footer.root.border.$description` reads "Footer outline colour." though the token draws the top rule, not a focus outline. Fix: "Footer text.", "Footer top rule colour." and "Footer links text." in `_core/component-tokens.json`.
+
 ## Reviewed
 
 1. show-more (1.66.0): F1-F5 recorded, not applied.
 2. load-more (1.66.0): F1-F2 recorded, not applied.
 3. datetime (1.66.0): F1-F6 recorded, not applied.
 4. count (1.66.0): F1-F8 recorded, not applied.
+5. footer (1.66.0): F1-F6 recorded, not applied.
