@@ -6,8 +6,8 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 1 of 116. Last reviewed: show-more (23 Dec 2026, Atlas 1.66.0, main 66d7db1).
-- Next: load-more (2 of 116).
+- Reviewed: 2 of 116. Last reviewed: load-more (23 Dec 2026, Atlas 1.66.0, main 66d7db1).
+- Next: datetime (3 of 116).
 - Status: fixes recorded, not applied (the Mac is unreachable since 20 Dec 2026, so no build, commit, tag or release).
 
 ## Order (from _core/contracts/index.json)
@@ -58,6 +58,30 @@ Spec `states[].how` begins with a selector and no hook, so the docs and contract
 
 `text-underline-offset: .2em` (and `0.25em` in date-picker, calendar and navbar) is a raw value inside component CSS, about 20 places across sections (show-more, toast action, disclosure trigger, navbar link, chart-frame summary, captcha, alert and banner links, and others). If the no-raw-values rule covers it, add one semantic typography token (for example `--atlas-typography-underline-offset` at 0.2em) and a second role or an explicit exception for the 0.25em cases, rather than a component token per component.
 
+## 2. load-more (reviewed 23 Dec 2026)
+
+Source read at main `66d7db1` (Atlas 1.66.0): contract `_core/contracts/load-more.json`, CSS section 111 in `_core/atlas.css`, spec in `_core/atlas.data.js`, generated `_core/docs/components.md`, `_core/component-tokens.json`.
+
+Present and correct: HTML examples (three: more to load, loading, end of the list), CSS section 111, no JS enhancer (matches the spec's `jsEnhancer: null` and `js: none`; the shared Atlas script already swallows clicks on an `aria-busy="true"` or `aria-disabled="true"` button, and the button's own CSS draws the spinner and blocks pointer clicks), contract, docs, token list matches the CSS exactly. Native keyboard (Tab to the button, Enter/Space activates), focus ring from the button component, no raw colours or spacing, spacing and colour through semantic and component tokens (`status.text` maps to `color.text.secondary`, `status.text-loading` to `color.text.primary`, `root.gap` to `density.space.px8`), status contrast 12.22:1 light and 16.78:1 dark, target size met by the button inside (40px md default; 44px on coarse pointers through the button's own `@media (pointer: coarse)` rule), Do's and Don'ts accurate and lean, nothing to remove.
+
+### F1 (low, docs): the data-align variant is undocumented
+
+`data-align="start"` is listed under Variants in the contract and docs, and CSS section 111 styles it (`align-items: flex-start`), but no example uses it and nothing says what it does; without it the status and button are centred. Fix: add a fourth example to the spec, "Start aligned", using the "More to load" markup with `data-align="start"` on the root, and add one line to `ai.usageHints` (it prints in the docs Notes): data-align="start" aligns the status and button to the inline start; without it they are centred.
+
+### F2 (low, docs accuracy and a11y): the loading example changes the button label
+
+The "Loading" example in `_core/atlas.data.js` changes the button's label to "Loading", which contradicts the button component's own Don't: "Change the label to show loading, use aria-busy" (the button renders the spinner from `aria-busy="true"` alone). The accessible name also changes mid-action. Fix: keep the label in the example:
+
+```html
+<div class="atlas-load-more" data-state="loading">
+  <p class="atlas-load-more__status" role="status">Loading the next 20 accounts…</p>
+  <button type="button" class="atlas-button" data-variant="secondary" aria-busy="true" aria-disabled="true">Load 20 more</button>
+</div>
+```
+
+and update the spec's second `a11y.notes` entry to name both attributes: "While loading, set aria-busy and aria-disabled on the button and say so in the status line".
+
 ## Reviewed
 
 1. show-more (1.66.0): F1-F5 recorded, not applied.
+2. load-more (1.66.0): F1-F2 recorded, not applied.
