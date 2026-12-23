@@ -6,8 +6,8 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 3 of 116. Last reviewed: datetime (23 Dec 2026, Atlas 1.66.0, main 66d7db1).
-- Next: count (4 of 116).
+- Reviewed: 4 of 116. Last reviewed: count (23 Dec 2026, Atlas 1.66.0, main 66d7db1).
+- Next: footer (5 of 116).
 - Status: fixes recorded, not applied (the Mac is unreachable since 20 Dec 2026, so no build, commit, tag or release).
 
 ## Order (from _core/contracts/index.json)
@@ -135,8 +135,66 @@ The description ("with the time zone named in words rather than assumed") and th
 
 `_core/component-tokens.json`: `datetime.label.text.$description` reads "Datetime label text and icon ink." and `datetime.zone.text.$description` reads "Datetime zone text and icon ink." Datetime has no icons. Fix: "Datetime label text." and "Datetime zone text." (The same boilerplate is on other text-only components, e.g. load-more's status tokens; this pass records datetime.)
 
+## 4. count (reviewed 23 Dec 2026)
+
+Source read at main `66d7db1` (Atlas 1.66.0): contract `_core/contracts/count.json`, CSS section 113 in `_core/atlas.css`, spec in `_core/atlas.data.js`, generated `_core/docs/components.md`, `_core/component-tokens.json`, and the four native contracts (`_external/platforms/{flutter,kotlin,react-native,swift}/contracts/count.json`).
+
+Present and correct: HTML examples (three: standalone, overlaid on an icon-button, neutral and large), CSS section 113, no JS enhancer (matches the spec's `jsEnhancer: null` and `js: none`), contract, docs, class registry. Contrast passes in both themes: attention fill 4.85:1 light (white on danger.500) and 5.83:1 dark (neutral.950 on danger.400); info 8.37:1 light (white on info.700) and 6.73:1 dark (neutral.950 on info.400); neutral 14.42:1 light (neutral.900 on neutral.100) and 19.70:1 dark (white on neutral.950). The overlay is `pointer-events: none`, the icon-button is `position: relative` so the absolute corner sits on it, the overlaid count is `aria-hidden` while the control's accessible name carries the number, and the component is not interactive so no target-size duty applies. Do's and Don'ts are short and accurate, nothing to remove.
+
+### F1 (high, CSS): line height is display-large, so every pill renders 48px tall
+
+`.atlas-count` sets `font-size: var(--atlas-typography-body-small-size)` (12px) and `line-height: var(--atlas-typography-display-large-leading)` (leading.48 = 3rem, 48px). The inline-flex box has no fixed block size, so its line box sets its height: every count renders 48px tall instead of the 20px/24px the `min-block-size` intends, and the `data-overlay` offsets and corner placement assume a 20px pill (inside the 40px icon-button example it overflows the button). Fix in section 113:
+
+```css
+line-height: var(--atlas-typography-body-small-leading); /* 18px, fits the 20px min */
+```
+
+In the spec's `tokens` list replace `--atlas-typography-display-large-leading` with `--atlas-typography-body-small-leading`.
+
+### F2 (medium, visual and tokens): the neutral tone's ring is invisible in light theme
+
+`.atlas-count[data-tone="neutral"]` sets `background: var(--atlas-component-count-root-bg-neutral)` (`color.bg.surface-sunken`: neutral.100 light, neutral.950 dark) and `box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-border-subtle)`. In light theme `color.border.subtle` is also neutral.100, the same colour as the fill, so the ring is a no-op; in dark theme it is neutral.700 on neutral.950 and visible. The neutral pill has an edge in dark and none in light (and none against a sunken surface). Fix: draw the ring with `--atlas-color-border-default` (neutral.200 light, neutral.600 dark), through the component token in F3.
+
+### F3 (medium, contract and native contracts): info and neutral tones bypass component tokens
+
+CSS draws `data-tone="info"` with `--atlas-color-status-info-solid-bg` and `-text`, and the neutral tone's text and ring with `--atlas-color-text-primary` and `--atlas-color-border-subtle`, while `_core/component-tokens.json` holds only `count.root.bg` (the danger fill), `count.root.text` and `count.root.bg-neutral`. The core contract's token list and all four native contracts therefore expose only those three; a Flutter, Kotlin, React Native or Swift build from the contract has no mapped token for the info tone or for the neutral text and ring. Badge, by comparison, defines a component token per tone. Fix: add under `count.root` in `_core/component-tokens.json`:
+
+- `bg-info` → `{color.status.info.solid-bg}`, description "Info tone fill."
+- `text-info` → `{color.status.info.solid-text}`, description "Info tone text."
+- `text-neutral` → `{color.text.primary}`, description "Neutral tone text."
+- `border-neutral` → `{color.border.default}`, description "Neutral tone ring." (F2)
+
+Use them in section 113 (`--atlas-component-count-root-bg-info`, `--atlas-component-count-root-text-info`, `--atlas-component-count-root-text-neutral`, `--atlas-component-count-root-border-neutral`), update the spec's `tokens` list, and rebuild so the core contract, docs and four native contracts carry them.
+
+### F4 (low, semantic tokens): raw min sizes in section 113
+
+`min-inline-size: 1.25rem; min-block-size: 1.25rem;` and `[data-size="lg"] { min-inline-size: 1.5rem; min-block-size: 1.5rem; }` are raw lengths. The 20px and 24px roles exist and badge uses them for the same job: `--atlas-size-icon-md` and `--atlas-size-icon-lg`. Fix: use `var(--atlas-size-icon-md)` in the base rule and `var(--atlas-size-icon-lg)` for `data-size="lg"` (or introduce a dedicated count size role if icon roles are unwanted on a non-icon pill; either way no raw rem). Add the two token names to the spec's `tokens` list.
+
+### F5 (low, docs): data-tone="info" has no example and the tone set is not explained
+
+`data-tone` lists neutral and info only, and nothing says what happens with no `data-tone` (the CSS default is the solid danger attention fill) or when info is the right tone. Only neutral has an example ("Neutral tone, large"). Fix: add a fourth example to the spec:
+
+```html
+<p class="atlas-type-body">Open support tickets <span class="atlas-count" data-tone="info">4</span></p>
+```
+
+with title "Info tone", and add to `ai.usageHints`: "With no data-tone the count takes the solid danger (attention) fill; data-tone=\"info\" is the solid info fill; data-tone=\"neutral\" is a sunken fill with a border."
+
+### F6 (low, docs wording): the state line reads like a broken selector
+
+Spec `states[0].how` is `.atlas-count carries the attention tone`, so the docs and contract print "default (`.atlas-count carries the attention tone`)". Match the load-more convention (show-more F4): change it to `default: no data-tone takes the solid danger (attention) fill; data-tone="neutral" or "info" switches the tone`.
+
+### F7 (low, alignment): no vertical-align, so the pill sits on the baseline
+
+Badge sets `vertical-align: middle` so the pill centres against neighbouring text; count is inline-flex with no `vertical-align`, so in `Unread messages <span class="atlas-count">12</span>` it aligns on the number's baseline and floats above the line. Fix: add `vertical-align: middle;` to `.atlas-count` in section 113.
+
+### F8 (low, component token docs): icon wording and a terse description
+
+`count.root.text.$description` reads "Count text and icon ink." though count has no icons (the same boilerplate recorded for datetime F6); `count.root.bg-neutral.$description` reads "Count bg neutral." and `count.root.bg` reads "Count fill." Fix: "Count text on the attention fill.", "Count fill for the attention (danger) tone." and "Neutral tone fill." (the same pass can sweep the other text-only components).
+
 ## Reviewed
 
 1. show-more (1.66.0): F1-F5 recorded, not applied.
 2. load-more (1.66.0): F1-F2 recorded, not applied.
 3. datetime (1.66.0): F1-F6 recorded, not applied.
+4. count (1.66.0): F1-F8 recorded, not applied.
