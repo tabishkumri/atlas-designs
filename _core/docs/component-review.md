@@ -6,8 +6,8 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 6 of 116. Last reviewed: coachmark (23 Dec 2026, Atlas 1.66.0, main 3bffaa8).
-- Next: captcha (7 of 116).
+- Reviewed: 7 of 116. Last reviewed: captcha (23 Dec 2026, Atlas 1.66.0, main 2f9a91b).
+- Next: affix (8 of 116).
 - Status: fixes recorded, not applied (the Mac is unreachable since 20 Dec 2026, so no build, commit, tag or release).
 
 ## Order (from _core/contracts/index.json)
@@ -296,6 +296,73 @@ And `a11y.notes[2]` reads "One step per coachmark; a multi-step walkthrough is t
 
 `_core/component-tokens.json`: `coachmark.root.text.$description` reads "Coachmark text and icon ink."; the coachmark has no icons. Fix: "Coachmark text." (the same boilerplate recorded for datetime F6, count F8 and footer F6).
 
+## 7. captcha (reviewed 23 Dec 2026)
+
+Source read at main `2f9a91b` (Atlas 1.66.0): contract `_core/contracts/captcha.json`, CSS section 108 in `_core/atlas.css`, spec in `_core/atlas.data.js`, generated `_core/docs/components.md`, `_core/docs/accessibility.md`, `_core/component-tokens.json`, and the four native contracts (`_external/platforms/{flutter,kotlin,react-native,swift}/contracts/captcha.json`).
+
+Present and correct: HTML examples (three: unchecked, verified, error), CSS section 108, no JS enhancer (matches the spec's `jsEnhancer: null` and `js: none`; the component is a native checkbox and a native button), contract, docs, class registry, and all 26 of the spec's tokens match section 108 exactly. The component tokens (root.bg, root.border, challenge.bg) have accurate descriptions. Contrast passes for the text in both themes: status `text-secondary` on the surface 13.11:1 light / 14.42:1 dark; error status `status-danger-text` 9.76:1 / 10.01:1; verified status `status-success-text` 8.61:1 / 10.64:1; challenge `text-primary` on `surface-sunken` 14.42:1 / 19.70:1; refresh glyph `text-link` on the surface 10.23:1 / 9.35:1 and on hover 8.72:1 / 7.24:1. Focus rings come from the global `:focus-visible` rule (checkbox) and the refresh's own rule. Do's and Don'ts accurate and lean; nothing to remove.
+
+### F1 (medium, accessibility): coarse-pointer 44px target is documented but not implemented
+
+`a11y.minTarget` and the contract say "24px on the checkbox row and the refresh control (44px on coarse pointers)", but section 108 has no `@media (pointer: coarse)` rule, so both stay 24px on touch. Fix, inside the `@layer atlas.components` block of section 108:
+
+```css
+@media (pointer: coarse) {
+  .atlas-captcha__label,
+  .atlas-captcha__refresh { min-block-size: var(--atlas-size-tap-target); }
+  .atlas-captcha__refresh { min-inline-size: var(--atlas-size-tap-target); }
+}
+```
+
+Add `--atlas-size-tap-target` to the spec's `tokens` list.
+
+### F2 (medium, accessibility): the only challenge is hidden from screen readers, with no accessible alternative
+
+The unchecked example's only challenge is `<span class="atlas-captcha__challenge" aria-hidden="true">7 + 4</span>`. Hiding it from assistive technology hides the task itself: a screen reader user hears "I am not a robot" and nothing to answer. The a11y list claims 1.1.1 and its note says "Keep any audio challenge the provider offers reachable", but no example shows an audio alternative and the anatomy has no slot for one. Fix: remove `aria-hidden="true"` from the text challenge in `examples[0].html`, and add to `ai.usageHints`: "Let a text challenge be read; an image challenge needs the provider's audio alternative reachable next to it." (A text challenge hidden in the DOM buys no bot protection either, since the markup still carries it.)
+
+### F3 (medium, CSS state): the disabled state paints only the panel, and nothing is disabled
+
+`.atlas-captcha[data-disabled]` sets `background` and `color`, but every child resets its own colour (`.atlas-captcha__label`, `__challenge` and `__status` set `color`; `.atlas-captcha__refresh` sets its surface fill and link colour), so no text or control visibly changes, and the checkbox and the refresh button stay usable. Fix in section 108:
+
+```css
+.atlas-captcha[data-disabled] .atlas-captcha__label,
+.atlas-captcha[data-disabled] .atlas-captcha__challenge,
+.atlas-captcha[data-disabled] .atlas-captcha__status { color: var(--atlas-color-text-disabled); }
+.atlas-captcha[data-disabled] .atlas-captcha__refresh { background: var(--atlas-color-bg-disabled); color: var(--atlas-color-text-disabled); cursor: not-allowed; pointer-events: none; }
+```
+
+Add to `ai.usageHints`: "data-disabled styles the box; also set disabled on the checkbox and the refresh button so they cannot be used." Add a fourth example "Disabled" (the verified markup with `data-disabled` on the root and `disabled` on the checkbox and refresh).
+
+### F4 (medium, accessibility): the refresh button's border is the subtle divider colour, under 3:1 in both themes
+
+`.atlas-captcha__refresh` uses `border: var(--atlas-border-default) solid var(--atlas-color-border-default)` (neutral.200 light, neutral.600 dark): 1.35:1 on the white surface in light and 2.47:1 on neutral.900 in dark, under the 3:1 of 1.4.11 that captcha claims. Every other control boundary uses `--atlas-color-border-input` (4.65:1 light, 9.67:1 dark on the surface). Fix: use `var(--atlas-color-border-input)` for the border and replace `--atlas-color-border-default` with `--atlas-color-border-input` in the spec's `tokens` list.
+
+### F5 (low, semantic tokens): raw lengths and the icon size role holding a pointer target
+
+- `.atlas-captcha__challenge` has `min-inline-size: 6rem;` and `letter-spacing: .12em;`. 6rem already exists as `--atlas-density-space-px96`; use it and add it to the spec's `tokens` list. `.12em` has no token (the tracking roles are 0, -0.01em, 0.02em and 0.08em): either switch to `var(--atlas-typography-overline-tracking)` (0.08em, slightly tighter) or add a dedicated tracking token.
+- `.atlas-captcha__label` and `.atlas-captcha__refresh` hold the 24px minimum with `--atlas-size-icon-lg`; the pointer-target role exists at the same value: `--atlas-size-target-min` (1.5rem). Fix: use `var(--atlas-size-target-min)` in both and add it to the spec's `tokens` list. (`--atlas-size-icon-lg` stays for the challenge pill's `min-block-size`.)
+
+### F6 (medium, visual consistency): the checkbox is left as the bare OS control
+
+The examples use `<label class="atlas-captcha__label"><input type="checkbox"> …`, and section 108 never styles that input, so the box renders as the browser's own (~13px, platform-dependent) while every other Atlas checkbox is a 16px painted box (and data-grid sizes native checkboxes with `accent-color`). Fix, inside the `@layer atlas.components` block of section 108:
+
+```css
+.atlas-captcha__label input[type="checkbox"] { inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); margin: 0; accent-color: var(--atlas-color-action-primary-bg); }
+```
+
+Add `--atlas-size-icon-sm` and `--atlas-color-action-primary-bg` to the spec's `tokens` list. (Or adopt `.atlas-checkbox` markup inside the label if the painted tick is wanted.)
+
+### F7 (low, contract and docs accuracy): `aria-labelledby` is listed, but the component is labelled with `aria-label`
+
+The spec's `a11y.aria` is `["aria-labelledby", "aria-live"]`, the generated docs print it, but the component has no label element to point `aria-labelledby` at, the only example uses `aria-label="Verification"`, and the core contract's prop is `aria-label` (which the native contracts map). Fix: change `a11y.aria` in `_core/atlas.data.js` to `["aria-label", "aria-live"]` and rebuild.
+
+### F8 (low, docs wording and omitted detail)
+
+- `states[0].how` and `states[1].how` read "data-state=verified: .atlas-captcha__status states the outcome" (same broken-selector pattern as show-more F4 and count F6). Change to `verified: data-state="verified" turns the border to the success colour; the status line states the outcome in words` and `error: data-state="error" turns the border to the danger colour; the status line states the error in words`.
+- `data-disabled` is listed under Variants and States with no example and no sentence saying what it does. Add the disabled example from F3.
+- Keyboard row 3 says only "Enter: Asks for a new challenge from the refresh control"; a native button also activates on Space. Change `keys` to "Enter, Space".
+- The examples show a challenge with no answer field; the Notes say the provider's script mounts inside the root. Extend that note: "the example challenge stands in for the provider's widget; the provider's answer field mounts inside the root."
+
 ## Reviewed
 
 1. show-more (1.66.0): F1-F5 recorded, not applied.
@@ -304,3 +371,4 @@ And `a11y.notes[2]` reads "One step per coachmark; a multi-step walkthrough is t
 4. count (1.66.0): F1-F8 recorded, not applied.
 5. footer (1.66.0): F1-F6 recorded, not applied.
 6. coachmark (1.66.0): F1-F8 recorded, not applied.
+7. captcha (1.66.0): F1-F8 recorded, not applied.
