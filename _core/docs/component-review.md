@@ -6,8 +6,8 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 2 of 116. Last reviewed: load-more (23 Dec 2026, Atlas 1.66.0, main 66d7db1).
-- Next: datetime (3 of 116).
+- Reviewed: 3 of 116. Last reviewed: datetime (23 Dec 2026, Atlas 1.66.0, main 66d7db1).
+- Next: count (4 of 116).
 - Status: fixes recorded, not applied (the Mac is unreachable since 20 Dec 2026, so no build, commit, tag or release).
 
 ## Order (from _core/contracts/index.json)
@@ -81,7 +81,62 @@ The "Loading" example in `_core/atlas.data.js` changes the button's label to "Lo
 
 and update the spec's second `a11y.notes` entry to name both attributes: "While loading, set aria-busy and aria-disabled on the button and say so in the status line".
 
+## 3. datetime (reviewed 23 Dec 2026)
+
+Source read at main `66d7db1` (Atlas 1.66.0): contract `_core/contracts/datetime.json`, CSS section 112 in `_core/atlas.css`, spec in `_core/atlas.data.js`, generated `_core/docs/components.md`, `_core/component-tokens.json`, and the four native contracts (`_external/platforms/{flutter,kotlin,react-native,swift}/contracts/datetime.json`).
+
+Present and correct: HTML examples (two: one row, stacked for a narrow column), CSS section 112, no JS enhancer (matches the spec's `jsEnhancer: null` and `js: none`; native `input type=date` plus `input type=time`), contract, docs, token list matches the CSS (the three component tokens plus `--atlas-density-gap-control`, body-small size and leading). Native keyboard (Tab moves from the date field to the time field, typing and arrows edit the segments), focus ring on each field from the global `:where(:focus-visible)` rule, no raw colours, label contrast 16.93:1 light and dark, zone contrast 13.11:1 light and 14.42:1 dark (both AAA), control height 40px at md and 44px on coarse pointers through the text-field's own `@media (pointer: coarse)` rule (matches minTarget), each input keeps its own aria-label and the group is named by `aria-labelledby`, documented usage accurate for web and mobile (native pickers carry their own keyboard on desktop and the OS picker on phones), Do's and Don'ts accurate and lean, nothing to remove.
+
+### F1 (medium, contract consistency): the required field slot is marked optional in the contract
+
+Spec anatomy has `field` (`required: true`) and the generated docs print `.atlas-datetime__field` as required, but `_core/contracts/datetime.json` (and the four native contracts generated from it) has `"field": { "selector": ".atlas-datetime__field", "required": false }`. Cause: the datetime inputs also carry `.atlas-text-field`, so `validate.mjs` gives them to the `text-field` contract in its owner map and the slot scan skips them as nested-component elements; the build's relaxation loop then flips `field.required` to false. Fix: in `_core/validate.mjs`, in the slot `gather` step inside `validateHtml`, count a nested component root that carries one of this contract's slot classes, without descending into it:
+
+```js
+const slotClasses = Object.values(contract.slots).map((sl) => sl.selector.slice(1));
+(function gather(node) {
+  for (const c of node.children) {
+    if (c.tag === '#text') continue;
+    const own = owner.get(c);
+    if (own && own !== name) {
+      if (slotClasses.some((cls) => hasClass(c, cls))) subtree.push(c); // e.g. input.atlas-text-field.atlas-datetime__field
+      continue;
+    }
+    subtree.push(c);
+    gather(c);
+  }
+})(rootEl);
+```
+
+Then rebuild; `field.required` returns to true in the core contract and the four platform contracts.
+
+### F2 (medium, docs accuracy): the example's zone line names a wrong offset
+
+The example in `_core/atlas.data.js` and the docs show `<p class="atlas-datetime__zone">Dublin time, GMT+4</p>`. Dublin is UTC+0 in winter (GMT) and UTC+1 in summer (Irish Standard Time), never GMT+4. Fix in `examples[0].html`: change the zone text to `Dubai time, GMT+4` (GMT+4 year-round, no DST). It prints in `components.md`, `atlas-1.66.0.md` and the contract example after the rebuild.
+
+### F3 (low, docs and usage accuracy): the stacked example leaves out the zone line
+
+The description ("with the time zone named in words rather than assumed") and the component's own Do ("Say the time zone in words under the fields") make the zone line the point of the component, yet the second example, "Stacked for a narrow column", has no `.atlas-datetime__zone`, while the zone slot is optional in the anatomy. Anyone copying the stacked example ships a moment with no time zone. Fix: add the zone line to `examples[1].html` after the fields div:
+
+```html
+  <p class="atlas-datetime__zone">Dubai time, GMT+4</p>
+```
+
+(or reword the Do to say the zone is needed only when the moment is tied to one; adding the line matches the description and the first example).
+
+### F4 (low, semantic tokens): raw 9rem field basis in section 112
+
+`.atlas-datetime__field { flex: 1 1 9rem; min-inline-size: 0; }` is the only raw length in the section, and no semantic token holds 9rem. The nearest density-space token is `--atlas-density-space-px128` (8rem). Fix: `flex: 1 1 var(--atlas-density-space-px128);` (flex-grow absorbs the 1rem difference), or add a semantic field-basis role and reuse it here and in `.atlas-date-range__presets { min-inline-size: 9rem; }` (CSS line 9453), the only other 9rem consumer.
+
+### F5 (low, typography consistency): the group label uses body-small, not the label role
+
+`.atlas-datetime__label` uses `--atlas-typography-body-small-size` and `-leading` (12px, weight 400, no tracking). Every other group legend in Atlas uses label-medium (12px, weight 500, tracking 0.02em): `.atlas-radio-group__legend` (line 5308), `.atlas-choice-group__legend` (line 12651) and `fieldset.atlas-field > legend.atlas-field__label` (lines 4377 and 4425). The datetime group label reads as plain body text rather than a form label. Fix in section 112: give `.atlas-datetime__label` `font-size: var(--atlas-typography-label-medium-size); line-height: var(--atlas-typography-label-medium-leading); letter-spacing: var(--atlas-typography-label-medium-tracking);` and add `--atlas-typography-label-medium-leading`, `--atlas-typography-label-medium-size` and `--atlas-typography-label-medium-tracking` to the spec's `tokens` list (keep the body-small tokens; the zone line still uses them).
+
+### F6 (low, component token docs): "and icon ink" on a component with no icons
+
+`_core/component-tokens.json`: `datetime.label.text.$description` reads "Datetime label text and icon ink." and `datetime.zone.text.$description` reads "Datetime zone text and icon ink." Datetime has no icons. Fix: "Datetime label text." and "Datetime zone text." (The same boilerplate is on other text-only components, e.g. load-more's status tokens; this pass records datetime.)
+
 ## Reviewed
 
 1. show-more (1.66.0): F1-F5 recorded, not applied.
 2. load-more (1.66.0): F1-F2 recorded, not applied.
+3. datetime (1.66.0): F1-F6 recorded, not applied.
