@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "search-field",
   "version": "1.0.0",
-  "atlas": "1.67.7",
+  "atlas": "1.67.8",
   "status": "stable",
   "description": "Search form with glass icon, input and a clear button. Escape clears.",
   "root": {

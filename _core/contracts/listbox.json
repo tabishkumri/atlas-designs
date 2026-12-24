@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "listbox",
   "version": "1.0.0",
-  "atlas": "1.67.7",
+  "atlas": "1.67.8",
   "status": "stable",
   "description": "Always-visible listbox, single or multiple, with one tab stop and aria-activedescendant.",
   "root": {
@@ -35,9 +35,13 @@
       "type": "string",
       "deprecated": true
     },
-    "aria-busy": {
-      "attr": "aria-busy",
-      "type": "boolean"
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
     },
     "aria-describedby": {
       "attr": "aria-describedby",
@@ -47,20 +51,16 @@
       "attr": "aria-disabled",
       "type": "boolean"
     },
+    "aria-readonly": {
+      "attr": "aria-readonly",
+      "type": "boolean"
+    },
     "aria-invalid": {
       "attr": "aria-invalid",
       "type": "boolean"
     },
-    "aria-label": {
-      "attr": "aria-label",
-      "type": "string"
-    },
-    "aria-labelledby": {
-      "attr": "aria-labelledby",
-      "type": "string"
-    },
-    "aria-readonly": {
-      "attr": "aria-readonly",
+    "aria-busy": {
+      "attr": "aria-busy",
       "type": "boolean"
     }
   },
@@ -91,16 +91,22 @@
   },
   "states": {
     "selected": {
-      "selector": "[aria-selected=\"true\"]"
+      "selector": "aria-selected=\"true\" on an option fills it with the selected background and draws a check mark at the inline end"
     },
     "active": {
-      "selector": "[data-active]"
+      "selector": "data-active on an option draws the inner focus ring; the enhancer keeps it on the option named by aria-activedescendant"
     },
     "disabled": {
-      "selector": "[aria-disabled=\"true\"]"
+      "selector": "aria-disabled=\"true\" on the listbox dims the text and fill and blocks every change of selection; on one option it dims that row, takes the not-allowed cursor and the arrow keys skip it"
     },
     "readonly": {
-      "selector": "[aria-readonly=\"true\"]"
+      "selector": "aria-readonly=\"true\" on the listbox shows the read-only fill and blocks every change of selection while the options stay readable"
+    },
+    "invalid": {
+      "selector": "aria-invalid=\"true\" on the listbox turns the border to the danger border colour; pair it with an error message linked by aria-describedby"
+    },
+    "loading": {
+      "selector": "aria-busy=\"true\" on the listbox shows a spinner at the inline end of the first row and sets the progress cursor"
     }
   },
   "a11y": {
@@ -110,7 +116,8 @@
     ],
     "name": {
       "from": [
-        "text"
+        "aria-label",
+        "aria-labelledby"
       ]
     },
     "requiredAttrs": [],
@@ -118,6 +125,10 @@
       {
         "keys": "ArrowUp, ArrowDown",
         "action": "Move"
+      },
+      {
+        "keys": "ArrowLeft, ArrowRight",
+        "action": "Move when aria-orientation is horizontal (reversed in right-to-left pages)"
       },
       {
         "keys": "Home, End",
@@ -145,12 +156,17 @@
       }
     ],
     "wcag": [
+      "1.4.1",
       "1.4.11",
       "2.1.1",
+      "2.4.7",
+      "2.5.8",
       "4.1.2"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
+      "Name the list with aria-label or aria-labelledby; role=listbox takes no name from its contents.",
+      "One tab stop on the listbox; options are not focusable. The focused option is tracked with aria-activedescendant and drawn with an inner ring.",
       "Selected has a check mark, not tint alone."
     ]
   },
@@ -171,11 +187,12 @@
   ],
   "ai": {
     "usageHints": [
-      "One tab stop; options are not focusable",
-      "data-atlas-name posts values via hidden inputs"
+      "One tab stop; options are not focusable; the enhancer sets role=listbox and tabindex=0 on the root and fills in missing role=option, ids and aria-selected=false",
+      "data-value on an option is the value submitted in the hidden inputs and reported in the events; without it the option's text is used",
+      "data-atlas-name posts one hidden input per selected value (data-name still works)"
     ],
-    "whenToUse": "Visible multi-select lists.",
-    "whenNotToUse": "Compact dropdowns (select)."
+    "whenToUse": "Visible lists that stay on the page, one selection or several.",
+    "whenNotToUse": "Compact dropdowns (select) or navigation (tabs, links)."
   },
   "examples": [
     {

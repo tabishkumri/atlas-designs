@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.67.7: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.67.8: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -942,6 +942,7 @@ function init$11(root = document) {
 function init$10(root = document) {
   return enhance('listbox', root, '.atlas-listbox', (box) => {
     if (box.getAttribute('role') !== 'listbox') box.setAttribute('role', 'listbox');
+    for (const o of box.querySelectorAll('.atlas-listbox__option')) { if (!o.hasAttribute('role')) o.setAttribute('role', 'option'); }
     if (!box.hasAttribute('tabindex')) box.tabIndex = 0;
     const multi = () => box.getAttribute('aria-multiselectable') === 'true';
     const horizontal = () => box.getAttribute('aria-orientation') === 'horizontal';
@@ -1061,6 +1062,9 @@ function init$10(root = document) {
       box.removeEventListener('focus', onFocus);
       box.removeEventListener('keydown', onKey);
       box.removeEventListener('click', onClick);
+      box.querySelectorAll('input[data-atlas-hidden]').forEach((h) => h.remove());
+      if (active) active.removeAttribute('data-active');
+      box.removeAttribute('aria-activedescendant');
     };
   });
 }
@@ -10597,7 +10601,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.67.7';
+const version = '1.67.8';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

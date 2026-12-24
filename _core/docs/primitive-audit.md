@@ -1,13 +1,15 @@
 <!-- Source file, not generated: node _core/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Primitive token audit
 
-Audit of all 304 primitive tokens in `_core/primitives.json` for Atlas Design 1.67.7 (24 December 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into the semantic layer.
+Audit of all 304 primitive tokens in `_core/primitives.json` for Atlas Design 1.67.8 (24 December 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into the semantic layer.
 
 **Counts:** 304 audited = **254 stable** + **0 experimental** + **50 deprecated**. Stable tokens are inherited by the semantic layer, the high-contrast overrides or a kept alias, or are kept as a defined scale step with a clear purpose; experimental tokens are labelled in the docs and held for review before promotion; deprecated tokens are old names kept as working aliases to their replacement for the governance deprecation window.
 
-**Verification status:** verified for 1.67.7 — the header, every count and the token statuses match `_core/primitives.json` as built, and the build fails if this header, the counts or this line drift from the release.
+**Verification status:** verified for 1.67.8 — the header, every count and the token statuses match `_core/primitives.json` as built, and the build fails if this header, the counts or this line drift from the release.
 
 **Status vocabulary:** every token carries one of three statuses. **stable** (no `$extensions.atlas.status`), **experimental** (`$extensions.atlas.status: "experimental"`, usable but may change before promotion), **deprecated** (`$extensions.atlas.status: "deprecated"`, still shipped and checked but no longer recommended; its description names the replacement, and every deprecated token names its removal release 2.0.0 in `$extensions.atlas.removalVersion` and carries `"$deprecated": true`). The build rejects any other value and rejects a deprecated token without a removal release.
+
+**What changed in 1.67.8:** no token changed. The listbox component review fixes touch the stylesheet section (two cursor rules added, two declaration values swapped to existing semantic tokens), the enhancer, the spec, contracts and docs; every token keeps its value and status.
 
 **What changed in 1.67.7:** no token changed. The inline-edit component review fixes touch the stylesheet section (a coarse-pointer rule and an outlined read-only rule added, four declaration values swapped to existing semantic and component tokens), the enhancer, the spec, contracts and docs; every token keeps its value and status.
 

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tag-input",
   "version": "1.0.0",
-  "atlas": "1.67.7",
+  "atlas": "1.67.8",
   "status": "stable",
   "description": "Input that turns entries into removable chips. Add with Enter or comma, remove with Backspace, Delete or the button; duplicate, limit and suggestion rules.",
   "root": {

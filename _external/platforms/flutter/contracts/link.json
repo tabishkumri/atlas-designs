@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "link",
- "atlas": "1.67.7",
+ "atlas": "1.67.8",
  "status": "stable",
  "root": {
   "selector": ".atlas-link",

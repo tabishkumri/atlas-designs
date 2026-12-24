@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.67.7: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.67.8: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -5163,8 +5163,10 @@
 @layer atlas.components {
   .atlas-listbox { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--atlas-density-space-px2); min-inline-size: 0; max-block-size: calc(var(--atlas-density-space-px128) * 2.5); margin: 0; padding: var(--atlas-density-space-px4); overflow-y: auto; overscroll-behavior: contain; border: var(--atlas-border-default) solid var(--atlas-component-listbox-root-border); border-radius: var(--atlas-radius-control); background: var(--atlas-component-listbox-root-bg); color: var(--atlas-component-listbox-root-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); list-style: none; }
   .atlas-listbox[aria-orientation="horizontal"] { flex-direction: row; overflow-x: auto; overflow-y: hidden; }
-  .atlas-listbox:is([aria-invalid="true"]) { border-color: var(--atlas-color-action-danger-bg); }
+  .atlas-listbox:is([aria-invalid="true"]) { border-color: var(--atlas-color-border-danger); }
   .atlas-listbox[aria-disabled="true"] { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); color: var(--atlas-color-text-disabled); }
+  .atlas-listbox[aria-disabled="true"] .atlas-listbox__option { cursor: not-allowed; }
+  .atlas-listbox[aria-readonly="true"] .atlas-listbox__option { cursor: default; }
   .atlas-listbox[aria-readonly="true"] { background: var(--atlas-color-bg-input-readonly); border-color: var(--atlas-color-border-default); }
   .atlas-listbox[aria-busy="true"] { position: relative; cursor: progress; }
   /* Loading: spinner at the inline end of the first row. */
@@ -5191,7 +5193,7 @@
     align-items: center;
     gap: var(--atlas-density-space-px8);
     box-sizing: border-box;
-    min-block-size: max(var(--atlas-size-control-md), var(--atlas-size-icon-lg));
+    min-block-size: max(var(--atlas-size-control-md), var(--atlas-size-target-min));
     padding-block: var(--atlas-density-space-px4);
     padding-inline: var(--atlas-density-space-px8) var(--atlas-density-space-px32);
     border-radius: var(--atlas-radius-inner);

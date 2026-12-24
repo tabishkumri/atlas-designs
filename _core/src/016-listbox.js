@@ -7,6 +7,7 @@
 function init$10(root = document) {
   return enhance('listbox', root, '.atlas-listbox', (box) => {
     if (box.getAttribute('role') !== 'listbox') box.setAttribute('role', 'listbox');
+    for (const o of box.querySelectorAll('.atlas-listbox__option')) { if (!o.hasAttribute('role')) o.setAttribute('role', 'option'); }
     if (!box.hasAttribute('tabindex')) box.tabIndex = 0;
     const multi = () => box.getAttribute('aria-multiselectable') === 'true';
     const horizontal = () => box.getAttribute('aria-orientation') === 'horizontal';
@@ -126,6 +127,9 @@ function init$10(root = document) {
       box.removeEventListener('focus', onFocus);
       box.removeEventListener('keydown', onKey);
       box.removeEventListener('click', onClick);
+      box.querySelectorAll('input[data-atlas-hidden]').forEach((h) => h.remove());
+      if (active) active.removeAttribute('data-active');
+      box.removeAttribute('aria-activedescendant');
     };
   });
 }

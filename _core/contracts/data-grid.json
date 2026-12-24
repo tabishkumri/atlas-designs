@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "data-grid",
   "version": "1.0.0",
-  "atlas": "1.67.7",
+  "atlas": "1.67.8",
   "status": "stable",
   "description": "Interactive grid: roving focus, sort, selection, inline edit and keyboard-accessible column resize.",
   "root": {

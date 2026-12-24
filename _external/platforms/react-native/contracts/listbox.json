@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "listbox",
- "atlas": "1.67.7",
+ "atlas": "1.67.8",
  "status": "stable",
  "root": {
   "selector": ".atlas-listbox",
@@ -25,13 +25,13 @@
  "aria": {
   "aria-multiselectable": "accessibilityState with selected count",
   "aria-orientation": "aria attribute aria-orientation mapped to the platform accessibility state",
-  "aria-busy": "accessibilityState={{ busy: true }}",
-  "aria-describedby": "accessibilityHint",
-  "aria-disabled": "accessibilityState={{ disabled: true }}",
-  "aria-invalid": "aria-invalid plus error text",
   "aria-label": "accessibilityLabel",
   "aria-labelledby": "aria-labelledby",
-  "aria-readonly": "editable={false} with label"
+  "aria-describedby": "accessibilityHint",
+  "aria-disabled": "accessibilityState={{ disabled: true }}",
+  "aria-readonly": "editable={false} with label",
+  "aria-invalid": "aria-invalid plus error text",
+  "aria-busy": "accessibilityState={{ busy: true }}"
  },
  "variants": {},
  "props": {
@@ -56,9 +56,13 @@
    "attr": "data-name",
    "type": "string"
   },
-  "aria-busy": {
-   "attr": "aria-busy",
-   "type": "boolean"
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
   },
   "aria-describedby": {
    "attr": "aria-describedby",
@@ -68,35 +72,37 @@
    "attr": "aria-disabled",
    "type": "boolean"
   },
+  "aria-readonly": {
+   "attr": "aria-readonly",
+   "type": "boolean"
+  },
   "aria-invalid": {
    "attr": "aria-invalid",
    "type": "boolean"
   },
-  "aria-label": {
-   "attr": "aria-label",
-   "type": "string"
-  },
-  "aria-labelledby": {
-   "attr": "aria-labelledby",
-   "type": "string"
-  },
-  "aria-readonly": {
-   "attr": "aria-readonly",
+  "aria-busy": {
+   "attr": "aria-busy",
    "type": "boolean"
   }
  },
  "states": {
   "selected": {
-   "selector": "[aria-selected=\"true\"]"
+   "selector": "aria-selected=\"true\" on an option fills it with the selected background and draws a check mark at the inline end"
   },
   "active": {
-   "selector": "[data-active]"
+   "selector": "data-active on an option draws the inner focus ring; the enhancer keeps it on the option named by aria-activedescendant"
   },
   "disabled": {
-   "selector": "[aria-disabled=\"true\"]"
+   "selector": "aria-disabled=\"true\" on the listbox dims the text and fill and blocks every change of selection; on one option it dims that row, takes the not-allowed cursor and the arrow keys skip it"
   },
   "readonly": {
-   "selector": "[aria-readonly=\"true\"]"
+   "selector": "aria-readonly=\"true\" on the listbox shows the read-only fill and blocks every change of selection while the options stay readable"
+  },
+  "invalid": {
+   "selector": "aria-invalid=\"true\" on the listbox turns the border to the danger border colour; pair it with an error message linked by aria-describedby"
+  },
+  "loading": {
+   "selector": "aria-busy=\"true\" on the listbox shows a spinner at the inline end of the first row and sets the progress cursor"
   }
  },
  "slots": {
@@ -131,7 +137,8 @@
   ],
   "name": {
    "from": [
-    "text"
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
@@ -139,6 +146,10 @@
    {
     "keys": "ArrowUp, ArrowDown",
     "action": "Move"
+   },
+   {
+    "keys": "ArrowLeft, ArrowRight",
+    "action": "Move when aria-orientation is horizontal (reversed in right-to-left pages)"
    },
    {
     "keys": "Home, End",
@@ -166,12 +177,17 @@
    }
   ],
   "wcag": [
+   "1.4.1",
    "1.4.11",
    "2.1.1",
+   "2.4.7",
+   "2.5.8",
    "4.1.2"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
+   "Name the list with aria-label or aria-labelledby; role=listbox takes no name from its contents.",
+   "One tab stop on the listbox; options are not focusable. The focused option is tracked with aria-activedescendant and drawn with an inner ring.",
    "Selected has a check mark, not tint alone."
   ]
  },

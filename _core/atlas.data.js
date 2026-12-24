@@ -8388,7 +8388,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8508,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button and inline-edit.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit and listbox.",
    "m": {
     "base": [
      "",
@@ -16174,7 +16174,7 @@ window.ATLAS_DATA = {
      "part": "option",
      "selector": ".atlas-listbox__option",
      "required": true,
-     "el": "li"
+     "el": "li|div"
     },
     {
      "part": "group-label",
@@ -16186,19 +16186,27 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "selected",
-     "how": "[aria-selected=\"true\"]"
+     "how": "aria-selected=\"true\" on an option fills it with the selected background and draws a check mark at the inline end"
     },
     {
      "name": "active",
-     "how": "[data-active]"
+     "how": "data-active on an option draws the inner focus ring; the enhancer keeps it on the option named by aria-activedescendant"
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=\"true\"]"
+     "how": "aria-disabled=\"true\" on the listbox dims the text and fill and blocks every change of selection; on one option it dims that row, takes the not-allowed cursor and the arrow keys skip it"
     },
     {
      "name": "readonly",
-     "how": "[aria-readonly=\"true\"]"
+     "how": "aria-readonly=\"true\" on the listbox shows the read-only fill and blocks every change of selection while the options stay readable"
+    },
+    {
+     "name": "invalid",
+     "how": "aria-invalid=\"true\" on the listbox turns the border to the danger border colour; pair it with an error message linked by aria-describedby"
+    },
+    {
+     "name": "loading",
+     "how": "aria-busy=\"true\" on the listbox shows a spinner at the inline end of the first row and sets the progress cursor"
     }
    ],
    "tokens": [
@@ -16206,7 +16214,7 @@ window.ATLAS_DATA = {
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
     "--atlas-chevron-rotate",
-    "--atlas-color-action-danger-bg",
+    "--atlas-color-border-danger",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-input-readonly",
@@ -16232,7 +16240,7 @@ window.ATLAS_DATA = {
     "--atlas-radius-inner",
     "--atlas-radius-pill",
     "--atlas-size-control-md",
-    "--atlas-size-icon-lg",
+    "--atlas-size-target-min",
     "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
     "--atlas-space-inline-loose",
@@ -16249,24 +16257,44 @@ window.ATLAS_DATA = {
     ],
     "aria": [
      "aria-activedescendant",
+     "aria-busy",
+     "aria-describedby",
+     "aria-disabled",
+     "aria-invalid",
+     "aria-label",
+     "aria-labelledby",
      "aria-multiselectable",
      "aria-orientation",
+     "aria-readonly",
      "aria-selected"
     ],
     "wcag": [
+     "1.4.1",
      "1.4.11",
      "2.1.1",
+     "2.4.7",
+     "2.5.8",
      "4.1.2"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
+     "Name the list with aria-label or aria-labelledby; role=listbox takes no name from its contents.",
+     "One tab stop on the listbox; options are not focusable. The focused option is tracked with aria-activedescendant and drawn with an inner ring.",
      "Selected has a check mark, not tint alone."
+    ],
+    "nameFrom": [
+     "aria-label",
+     "aria-labelledby"
     ]
    },
    "keyboard": [
     {
      "keys": "ArrowUp, ArrowDown",
      "action": "Move"
+    },
+    {
+     "keys": "ArrowLeft, ArrowRight",
+     "action": "Move when aria-orientation is horizontal (reversed in right-to-left pages)"
     },
     {
      "keys": "Home, End",
@@ -16306,8 +16334,16 @@ window.ATLAS_DATA = {
    "api": {
     "attributes": [
      "data-atlas-name",
+     "data-name (deprecated, use data-atlas-name)",
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
      "aria-multiselectable",
-     "data-name (deprecated, use data-atlas-name)"
+     "aria-orientation=vertical|horizontal",
+     "aria-disabled",
+     "aria-readonly",
+     "aria-invalid",
+     "aria-busy"
     ]
    },
    "examples": [
@@ -16324,12 +16360,16 @@ window.ATLAS_DATA = {
      "html": "<p class=\"atlas-field__hint\">Shift+Arrow extends, Ctrl+A selects all.</p>\n<ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Toppings\" aria-multiselectable=\"true\">\n  <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"true\">Cheese</li>\n  <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Olives</li>\n  <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"true\">Mushrooms</li>\n  <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Peppers</li>\n</ul>"
     },
     {
+     "title": "Horizontal",
+     "html": "<p class=\"atlas-field__hint\">aria-orientation=\"horizontal\" lays the options in one row; ArrowLeft and ArrowRight move between them.</p>\n<ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Calendar view\" aria-orientation=\"horizontal\">\n  <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"true\">Day</li>\n  <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Week</li>\n  <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Month</li>\n</ul>"
+    },
+    {
      "title": "Grouped",
-     "html": "<div class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Cities\">\n  <div role=\"group\" aria-labelledby=\"g1\">\n    <div class=\"atlas-listbox__group-label\" id=\"g1\" role=\"presentation\">Spain</div>\n    <div class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Cairo</div>\n    <div class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Alexandria</div>\n  </div>\n  <div role=\"group\" aria-labelledby=\"g2\">\n    <div class=\"atlas-listbox__group-label\" id=\"g2\" role=\"presentation\">Japan</div>\n    <div class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Amman</div>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Cities\">\n  <div role=\"group\" aria-labelledby=\"g1\">\n    <div class=\"atlas-listbox__group-label\" id=\"g1\" role=\"presentation\">Spain</div>\n    <div class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Madrid</div>\n    <div class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Barcelona</div>\n  </div>\n  <div role=\"group\" aria-labelledby=\"g2\">\n    <div class=\"atlas-listbox__group-label\" id=\"g2\" role=\"presentation\">Japan</div>\n    <div class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Tokyo</div>\n    <div class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Osaka</div>\n  </div>\n</div>"
     },
     {
      "title": "States",
-     "html": "<div class=\"atlas-stack\">\n  <ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Disabled list\" aria-disabled=\"true\">\n    <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\" aria-disabled=\"true\">One</li>\n  </ul>\n  <ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Read-only list\" aria-readonly=\"true\">\n    <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"true\">Fixed value</li>\n  </ul>\n  <ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Invalid list\" aria-invalid=\"true\">\n    <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Nothing chosen</li>\n  </ul>\n  <ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Loading list\" aria-busy=\"true\">\n    <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\" aria-disabled=\"true\">Loading</li>\n  </ul>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Disabled list\" aria-disabled=\"true\">\n    <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\" aria-disabled=\"true\">One</li>\n  </ul>\n  <ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Read-only list\" aria-readonly=\"true\">\n    <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"true\">Fixed value</li>\n  </ul>\n  <ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Invalid list\" aria-invalid=\"true\">\n    <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Nothing chosen</li>\n  </ul>\n</div>"
     },
     {
      "title": "Active option and invalid",
@@ -16342,10 +16382,13 @@ window.ATLAS_DATA = {
    ],
    "doDont": {
     "do": [
-     "Label the listbox"
+     "Name the listbox with aria-label or aria-labelledby",
+     "Set aria-multiselectable=\"true\" when more than one option can be chosen, and mark chosen options with aria-selected",
+     "Link an error message with aria-describedby when aria-invalid is set"
     ],
     "dont": [
-     "Use for navigation"
+     "Use for navigation (use tabs or links)",
+     "Put focusable controls inside an option"
     ]
    },
    "related": [
@@ -16354,11 +16397,12 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "One tab stop; options are not focusable",
-     "data-atlas-name posts values via hidden inputs"
+     "One tab stop; options are not focusable; the enhancer sets role=listbox and tabindex=0 on the root and fills in missing role=option, ids and aria-selected=false",
+     "data-value on an option is the value submitted in the hidden inputs and reported in the events; without it the option's text is used",
+     "data-atlas-name posts one hidden input per selected value (data-name still works)"
     ],
-    "whenToUse": "Visible multi-select lists.",
-    "whenNotToUse": "Compact dropdowns (select)."
+    "whenToUse": "Visible lists that stay on the page, one selection or several.",
+    "whenNotToUse": "Compact dropdowns (select) or navigation (tabs, links)."
    },
    "variants": {
     "aria-multiselectable": [
@@ -35900,6 +35944,11 @@ window.ATLAS_DATA = {
    "version": "1.67.7",
    "date": "2026-12-24",
    "summary": "Atlas Design 1.67.7: component review 24, inline-edit, fixed in place. On coarse pointers the display button and the input now reach the 44px tap target (Save and Cancel already inherit it from icon-button); the 24px floors use --atlas-size-target-min instead of the icon size token; the invalid border and ring use --atlas-color-border-danger rather than the action fill token; the icon takes the inline-edit label ink token and the component token descriptions match. A form submit with an invalid committed value now opens the editor, shows the error and focuses the input instead of blocking silently on the hidden input; data-atlas-placeholder also fills the input placeholder (and is removed on teardown); the blur handler falls back to save for unknown data-atlas-blur values; the multiline hint names Command as well as Control. The outlined variant keeps its box in the read-only state, and the disabled cursor and disabled outline cover the read-only span; there is one coarse-pointer rule. data-atlas-blur is an enum (save, cancel, none), data-atlas-buttons and data-atlas-trim are typed boolean, and the nine data-atlas-label-* hooks are documented in the API. States are written in words, the stale extended-group hint is replaced with the real initialisation note, the attributes are explained with their defaults, the misspelt example text is fixed, and examples add sizes, read-only/disabled/empty and translated labels. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.7."
+  },
+  {
+   "version": "1.67.8",
+   "date": "2026-12-24",
+   "summary": "Atlas Design 1.67.8: component review 25, listbox, fixed in place. The accessible name source in the contract is aria-label or aria-labelledby (role=listbox takes no name from its contents) and the a11y list carries the eleven ARIA attributes the component uses, with 1.4.1, 2.4.7 and 2.5.8 added to the WCAG list. The invalid border uses --atlas-color-border-danger instead of the action fill token; the 24px option floor uses --atlas-size-target-min; disabled and read-only listboxes give their options the not-allowed and default cursor. Examples: a Horizontal example for aria-orientation, the Grouped example labels match its cities (Madrid and Barcelona under Spain, Tokyo and Osaka under Japan), and the busy list leaves the States example (the Loading example keeps it). States are written in words and add invalid and loading; the API lists all ten attributes and the notes explain option markup, role=option, data-value and the hidden inputs; the keyboard table adds ArrowLeft and ArrowRight for horizontal lists; Do/Don't, whenToUse and the a11y notes are fuller; the enhancer fills missing role=option and its teardown removes the generated hidden inputs and active state. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.8."
   }
  ],
  "colorPalettes": {

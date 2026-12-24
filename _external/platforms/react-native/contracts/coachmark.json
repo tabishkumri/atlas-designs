@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "coachmark",
- "atlas": "1.67.7",
+ "atlas": "1.67.8",
  "status": "stable",
  "root": {
   "selector": ".atlas-coachmark",
