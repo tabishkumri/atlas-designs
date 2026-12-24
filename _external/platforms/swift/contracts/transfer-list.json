@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "transfer-list",
- "atlas": "1.67.2",
+ "atlas": "1.67.3",
  "status": "stable",
  "root": {
   "selector": ".atlas-transfer-list",
@@ -73,7 +73,7 @@
   },
   "data-disabled": {
    "attr": "data-disabled",
-   "type": "string"
+   "type": "boolean"
   },
   "data-readonly": {
    "attr": "data-readonly",

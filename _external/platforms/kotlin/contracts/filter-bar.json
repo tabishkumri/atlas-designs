@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "filter-bar",
- "atlas": "1.67.2",
+ "atlas": "1.67.3",
  "status": "stable",
  "root": {
   "selector": ".atlas-filter-bar",

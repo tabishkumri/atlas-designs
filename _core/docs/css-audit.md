@@ -1,6 +1,6 @@
-# Atlas Design 1.67.2 CSS3 audit
+# Atlas Design 1.67.3 CSS3 audit
 
-Audit of `_core/atlas.css` and `_core/src/*.js` against modern CSS3, the Atlas architecture rules and WCAG 2.2 AA, performed on 18 December 2026 for release 1.66.0 and carried into 1.67.2; 1.67.1 swapped one declaration for a token alias of the same value, and 1.67.2 adds three declarations inside two fab rules (the lg extended label takes the heading-h5 leading and weight, and the fixed FAB scroll padding adds the offset-block and safe-area terms), with no rule added or removed. Scope: the complete stylesheet (13,042 lines, 2,897 style rules, 8 cascade layers, 11 `@keyframes`, 124 component and foundation sections) and the 93 script modules that assemble `_core/atlas.js` (10,671 lines).
+Audit of `_core/atlas.css` and `_core/src/*.js` against modern CSS3, the Atlas architecture rules and WCAG 2.2 AA, performed on 18 December 2026 for release 1.66.0 and carried into 1.67.3; 1.67.1 swapped one declaration for a token alias of the same value, 1.67.2 added three declarations inside two fab rules (the lg extended label takes the heading-h5 leading and weight, and the fixed FAB scroll padding adds the offset-block and safe-area terms), and 1.67.3 changes no stylesheet rule (field component review fixes are spec, contract and enhancer changes only), with no rule added or removed. Scope: the complete stylesheet (13,042 lines, 2,897 style rules, 8 cascade layers, 11 `@keyframes`, 124 component and foundation sections) and the 93 script modules that assemble `_core/atlas.js` (10,671 lines).
 
 ## Method
 

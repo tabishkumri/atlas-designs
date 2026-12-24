@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "field",
- "atlas": "1.67.2",
+ "atlas": "1.67.3",
  "status": "stable",
  "root": {
   "selector": ".atlas-field",
@@ -45,6 +45,14 @@
    "attr": "data-atlas-error-message",
    "type": "string"
   },
+  "data-disabled": {
+   "attr": "data-disabled",
+   "type": "boolean"
+  },
+  "data-filled": {
+   "attr": "data-filled",
+   "type": "boolean"
+  },
   "data-validate": {
    "attr": "data-validate",
    "type": "string"
@@ -52,25 +60,17 @@
   "data-error-message": {
    "attr": "data-error-message",
    "type": "string"
-  },
-  "data-atlas-scope": {
-   "attr": "data-atlas-scope",
-   "type": "boolean"
-  },
-  "data-disabled": {
-   "attr": "data-disabled",
-   "type": "boolean"
   }
  },
  "states": {
   "invalid": {
-   "selector": "aria-invalid=\"true\" on the control, error visible"
+   "selector": "aria-invalid=\"true\" on the control with the .atlas-field__error message shown"
   },
   "loading": {
-   "selector": ".atlas-field__control[aria-busy=\"true\"]"
+   "selector": "aria-busy=\"true\" on .atlas-field__control shows a spinner at the inline end"
   },
   "disabled": {
-   "selector": "[data-disabled]"
+   "selector": "data-disabled dims the label; a control disabled natively dims it too"
   }
  },
  "slots": {
@@ -100,6 +100,13 @@
   },
   "control": {
    "selector": ".atlas-field__control",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "group": {
+   "selector": ".atlas-field__group",
    "required": false,
    "el": [
     "div"
@@ -155,7 +162,7 @@
   ],
   "minTarget": "24px (44px coarse pointer) on the control inside; the wrapper adds none",
   "notes": [
-   "Error shows icon plus text on status-danger-bg, never colour alone.",
+   "Error shows a danger-filled icon disc beside the message text, never colour alone.",
    "Use fieldset and legend for groups."
   ]
  },

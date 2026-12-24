@@ -1,4 +1,4 @@
-# Atlas Design 1.67.2: email tokens
+# Atlas Design 1.67.3: email tokens
 
 Static values for HTML email. Email clients drop CSS custom properties, so every value here is literal: inline them on the element (`style="color: #151719"`) or use the generated classes in `_external/platforms/email/atlas-email.css`. The dark column applies through the class media query or a dark-mode inline override.
 

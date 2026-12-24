@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "field",
   "version": "1.0.0",
-  "atlas": "1.67.2",
+  "atlas": "1.67.3",
   "status": "stable",
   "description": "Wrapper that joins label, hint, control, error and counter and wires them with aria-describedby.",
   "root": {
@@ -31,6 +31,14 @@
       "attr": "data-atlas-error-message",
       "type": "string"
     },
+    "data-disabled": {
+      "attr": "data-disabled",
+      "type": "boolean"
+    },
+    "data-filled": {
+      "attr": "data-filled",
+      "type": "boolean"
+    },
     "data-validate": {
       "attr": "data-validate",
       "type": "string",
@@ -40,14 +48,6 @@
       "attr": "data-error-message",
       "type": "string",
       "deprecated": true
-    },
-    "data-atlas-scope": {
-      "attr": "data-atlas-scope",
-      "type": "boolean"
-    },
-    "data-disabled": {
-      "attr": "data-disabled",
-      "type": "boolean"
     }
   },
   "slots": {
@@ -82,6 +82,13 @@
         "div"
       ]
     },
+    "group": {
+      "selector": ".atlas-field__group",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
     "error": {
       "selector": ".atlas-field__error",
       "required": false,
@@ -106,13 +113,13 @@
   },
   "states": {
     "invalid": {
-      "selector": "aria-invalid=\"true\" on the control, error visible"
+      "selector": "aria-invalid=\"true\" on the control with the .atlas-field__error message shown"
     },
     "loading": {
-      "selector": ".atlas-field__control[aria-busy=\"true\"]"
+      "selector": "aria-busy=\"true\" on .atlas-field__control shows a spinner at the inline end"
     },
     "disabled": {
-      "selector": "[data-disabled]"
+      "selector": "data-disabled dims the label; a control disabled natively dims it too"
     }
   },
   "a11y": {
@@ -143,7 +150,7 @@
     ],
     "minTarget": "24px (44px coarse pointer) on the control inside; the wrapper adds none",
     "notes": [
-      "Error shows icon plus text on status-danger-bg, never colour alone.",
+      "Error shows a danger-filled icon disc beside the message text, never colour alone.",
       "Use fieldset and legend for groups."
     ]
   },
@@ -159,8 +166,10 @@
   "ai": {
     "usageHints": [
       "JS wires ids; markup works without it",
-      "data-atlas-validate shows native messages on blur",
+      "data-atlas-validate shows the native validation message on blur, or the data-atlas-error-message text; it creates the .atlas-field__error paragraph when missing and announces the message politely",
       "The counter is a sibling after the control, never inside the label: <p class=\"atlas-field__counter\" aria-hidden=\"true\">0 / 2000</p>",
+      "With data-label-position=\"floating\", set data-filled on the .atlas-field to keep the label floated for a control whose value CSS cannot read (a custom widget, or a value set without :placeholder-shown)",
+      "For a group of checkboxes or radios use fieldset.atlas-field with .atlas-field__group inside; add data-orientation=\"horizontal\" on the group to lay it in a row",
       "Choosing (How do I tell the user something?): Is it about one form field? → Field error, plus an error summary when a form has more than one (<p class=\"atlas-field__error\">)."
     ],
     "whenToUse": "Every form control.",

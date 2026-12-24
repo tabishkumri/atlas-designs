@@ -20,7 +20,14 @@ function init$17(root = document) {
     }
 
     const hint = field.querySelector('.atlas-field__hint');
-    const error = field.querySelector('.atlas-field__error');
+    let error = field.querySelector('.atlas-field__error');
+    // data-atlas-validate needs an error paragraph to show the message in; add one when the markup has none.
+    if (!error && !isFieldset && hasHook$1(field, 'validate')) {
+      error = document.createElement('p');
+      error.className = 'atlas-field__error';
+      error.hidden = true;
+      field.appendChild(error);
+    }
     const counter = field.querySelector('.atlas-field__counter');
     for (const part of [hint, error]) if (part && !part.id) part.id = uid('atlas-field-part');
     if (hint) describe(target, hint.id);
@@ -48,11 +55,16 @@ function init$17(root = document) {
 
     const cleanups = [() => mo && mo.disconnect()];
     if (hasHook$1(field, 'validate') && error && !isFieldset) {
+      let said = '';
       const validate = () => {
         const ok = target.validity ? target.validity.valid : true; // not checkValidity(): it would re-fire 'invalid'
-        error.textContent = ok ? '' : (hook$1(field, 'error-message') || target.validationMessage);
+        const message = ok ? '' : (hook$1(field, 'error-message') || target.validationMessage);
+        error.textContent = message;
         error.hidden = ok;
         syncError();
+        // Announce a message that appears on blur, once per message, so it is heard without moving focus back.
+        if (message && message !== said) announce(message);
+        said = message;
       };
       const onInvalid = (e) => { e.preventDefault(); validate(); };
       target.addEventListener('blur', validate);

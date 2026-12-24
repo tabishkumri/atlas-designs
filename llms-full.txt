@@ -1,6 +1,6 @@
-# Atlas Design 1.67.2, full documentation
+# Atlas Design 1.67.3, full documentation
 
-# Atlas Design 1.67.2: Overview
+# Atlas Design 1.67.3: Overview
 
 What Atlas is and how it is built.
 
@@ -113,7 +113,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.67.2'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.67.3'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -174,7 +174,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.67.2: Components
+# Atlas Design 1.67.3: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -439,7 +439,7 @@ Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), 
 - **API:** attributes `data-atlas-indeterminate`, `data-atlas-all`, `data-indeterminate (deprecated, use data-atlas-indeterminate)`, `data-all (deprecated, use data-atlas-all)`
 - **Do:** Wrap in label
 - **Don't:** Use for instant settings (switch)
-- **Notes:** data-atlas-indeterminate sets the mixed state. data-atlas-all="selector" makes a select-all parent. Use __description inside __label for a consent or statement that runs to two lines; __hint is the short helper line below it. Choosing (How should they choose?): Can they pick several from a short list? → Checkboxes (<label class="atlas-checkbox"><input class="atlas-checkbox__input" type="checkbox">).
+- **Notes:** data-atlas-indeterminate sets the mixed state. data-atlas-scope on a wrapping element bounds the data-atlas-all select-all group; without it the nearest form or fieldset is the scope. data-atlas-all="selector" makes a select-all parent. Use __description inside __label for a consent or statement that runs to two lines; __hint is the short helper line below it. Choosing (How should they choose?): Can they pick several from a short list? → Checkboxes (<label class="atlas-checkbox"><input class="atlas-checkbox__input" type="checkbox">).
 - **Related:** radio-group, switch
 
 Canonical:
@@ -673,15 +673,15 @@ Wrapper that joins label, hint, control, error and counter and wires them with a
 - **Use for:** Every form control.
 - **Not for:** Standalone buttons.
 - **Type:** component. **CSS section:** `field`. **JS enhancer:** `field`. **Native base:** div | fieldset. **Status:** stable.
-- **Anatomy:** `.atlas-field`, `.atlas-field__label`, `.atlas-field__hint` (optional), `.atlas-field__control` (optional), `.atlas-field__error` (optional), `.atlas-field__counter` (optional), `.atlas-field__required` (optional)
+- **Anatomy:** `.atlas-field`, `.atlas-field__label` (optional), `.atlas-field__hint` (optional), `.atlas-field__control` (optional), `.atlas-field__group` (optional), `.atlas-field__error` (optional), `.atlas-field__counter` (optional), `.atlas-field__required` (optional)
 - **Variants:** `data-label-position` top (default) / start / floating
-- **States:** invalid (`aria-invalid="true" on the control, error visible`), loading (`.atlas-field__control[aria-busy="true"]`), disabled (`[data-disabled]`)
+- **States:** invalid (`aria-invalid="true" on the control with the .atlas-field__error message shown`), loading (`aria-busy="true" on .atlas-field__control shows a spinner at the inline end`), disabled (`data-disabled dims the label; a control disabled natively dims it too`)
 - **Keyboard:** Tab / Shift+Tab: Move into and out of the control inside; the wrapper itself takes no focus; Enter: Submit the form from a single-line control inside (native)
-- **Accessibility:** Form label and description; min target 24px (44px coarse pointer) on the control inside; the wrapper adds none. Error shows icon plus text on status-danger-bg, never colour alone. Use fieldset and legend for groups.
-- **API:** attributes `data-atlas-validate`, `data-atlas-error-message`, `data-validate (deprecated, use data-atlas-validate)`, `data-error-message (deprecated, use data-atlas-error-message)`
+- **Accessibility:** Form label and description; min target 24px (44px coarse pointer) on the control inside; the wrapper adds none. Error shows a danger-filled icon disc beside the message text, never colour alone. Use fieldset and legend for groups.
+- **API:** attributes `data-atlas-validate`, `data-atlas-error-message`, `data-disabled`, `data-filled`, `data-validate (deprecated, use data-atlas-validate)`, `data-error-message (deprecated, use data-atlas-error-message)`
 - **Do:** Show the visible label always; Say "(required)" in text
 - **Don't:** Use placeholder as the label; Use role=alert on page load errors; Put the counter inside the label
-- **Notes:** JS wires ids; markup works without it. data-atlas-validate shows native messages on blur. The counter is a sibling after the control, never inside the label: <p class="atlas-field__counter" aria-hidden="true">0 / 2000</p>. Choosing (How do I tell the user something?): Is it about one form field? → Field error, plus an error summary when a form has more than one (<p class="atlas-field__error">).
+- **Notes:** JS wires ids; markup works without it. data-atlas-validate shows the native validation message on blur, or the data-atlas-error-message text; it creates the .atlas-field__error paragraph when missing and announces the message politely. The counter is a sibling after the control, never inside the label: <p class="atlas-field__counter" aria-hidden="true">0 / 2000</p>. With data-label-position="floating", set data-filled on the .atlas-field to keep the label floated for a control whose value CSS cannot read (a custom widget, or a value set without :placeholder-shown). For a group of checkboxes or radios use fieldset.atlas-field with .atlas-field__group inside; add data-orientation="horizontal" on the group to lay it in a row. Choosing (How do I tell the user something?): Is it about one form field? → Field error, plus an error summary when a form has more than one (<p class="atlas-field__error">).
 - **Related:** text-field, error-summary
 
 Canonical:
@@ -4056,7 +4056,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.67.2: Tokens
+# Atlas Design 1.67.3: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
 
@@ -6748,7 +6748,7 @@ Total 683 tokens.
 
 ---
 
-# Atlas Design 1.67.2: Accessibility
+# Atlas Design 1.67.3: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7067,7 +7067,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.67.2: Governance
+# Atlas Design 1.67.3: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7075,7 +7075,7 @@ Ownership of core, changes by RFC pull request, semver, deprecation, the changel
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.67.2 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.67.3 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7143,7 +7143,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.67.2: Platforms
+# Atlas Design 1.67.3: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7151,7 +7151,7 @@ The platform matrix, the generated token exports and the native contracts and pr
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.67.2, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.67.3, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

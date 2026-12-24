@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "checkbox",
   "version": "1.0.0",
-  "atlas": "1.67.2",
+  "atlas": "1.67.3",
   "status": "stable",
   "description": "Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all.",
   "root": {
@@ -142,6 +142,7 @@
   "ai": {
     "usageHints": [
       "data-atlas-indeterminate sets the mixed state",
+      "data-atlas-scope on a wrapping element bounds the data-atlas-all select-all group; without it the nearest form or fieldset is the scope",
       "data-atlas-all=\"selector\" makes a select-all parent",
       "Use __description inside __label for a consent or statement that runs to two lines; __hint is the short helper line below it",
       "Choosing (How should they choose?): Can they pick several from a short list? → Checkboxes (<label class=\"atlas-checkbox\"><input class=\"atlas-checkbox__input\" type=\"checkbox\">)."
