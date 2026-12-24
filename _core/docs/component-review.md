@@ -6,9 +6,9 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 22 of 116. Last reviewed: filter-bar (24 Dec 2026, main 933f5c1); its findings shipped in Atlas Design 1.67.5 (commit 77d382e, release 496301590), entry in component-review-22.md. Entries 9-22 are in component-review-09-10.md, component-review-11.md through component-review-22.md (not yet merged into this file).
-- Next: icon-button (23 of 116).
-- Status: the Mac is reachable (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907), the error-summary fixes in 1.67.1 (commit 5dc1b93), the fab review and contract fixes in 1.67.2 (commit af95e79), the field fixes in 1.67.3 (commits b8d2a88 and e58a22c), the file-upload fixes in 1.67.4 (commit 075cf92) and the filter-bar fixes in 1.67.5 (commit 77d382e); the remaining recorded fixes, including the systemic native-contract note cleanup (fab F8) and the attribute-observation leak into other contracts (field F10), are open and applied in the build loop, proven before any finding is marked fixed.
+- Reviewed: 23 of 116. Last reviewed: icon-button (24 Dec 2026, main c53ad3e); its findings shipped in Atlas Design 1.67.6 (commit 2505d17, release 496343402), entry in component-review-23.md. Entries 9-23 are in component-review-09-10.md, component-review-11.md through component-review-23.md (not yet merged into this file).
+- Next: inline-edit (24 of 116).
+- Status: the Mac is reachable (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907), the error-summary fixes in 1.67.1 (commit 5dc1b93), the fab review and contract fixes in 1.67.2 (commit af95e79), the field fixes in 1.67.3 (commits b8d2a88 and e58a22c), the file-upload fixes in 1.67.4 (commit 075cf92) the filter-bar fixes in 1.67.5 (commit 77d382e) and the icon-button fixes in 1.67.6 (commit 2505d17); the remaining recorded fixes, including the systemic native-contract note cleanup (fab F8) and the attribute-observation leak into other contracts (field F10), are open and applied in the build loop, proven before any finding is marked fixed.
 
 ## Systemic fixes shipped in 1.67.0
 
@@ -18,6 +18,10 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 ## Systemic fix shipped in 1.67.5
 
 - Accessible names for a role=group root (button-group G1, calendar F5, color-picker F8, date-range F3, filter-bar F2): `_core/build.mjs` sets `a11y.name.from` to `['aria-label', 'aria-labelledby']` whenever the root element declares `role=group` (a spec `a11y.nameFrom` can override), and adds both as string props, mirrored in the four native contracts. Six components updated: color-picker, filter-bar, filter-pills, range-slider, split-button, transfer-list.
+
+## Systemic fix shipped in 1.67.6
+
+- Button-rooted contracts carry the type prop (icon-button F3): every contract whose root element includes button now gets `type` (button|submit|reset, default button, required when the root is a button) in the core contract and the four native contracts: button, copy-button, fab, icon-button, tag, toggle-button. `a11y.nameFrom` is computed once and adds `aria-labelledby` as a string prop whenever a component name can come from it (icon-button F2), and the loading `when`/`requires` contract now covers icon-button as well as button (F5).
 
 ## Order (from _core/contracts/index.json)
 
