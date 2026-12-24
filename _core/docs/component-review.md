@@ -6,9 +6,9 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 24 of 116. Last reviewed: inline-edit (24 Dec 2026, main e2b688a); its findings shipped in Atlas Design 1.67.7 (commit fcfe958, release 496367513), entry in component-review-24.md. Entries 9-24 are in component-review-09-10.md, component-review-11.md through component-review-24.md (not yet merged into this file).
-- Next: listbox (25 of 116).
-- Status: the Mac is reachable (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907), the error-summary fixes in 1.67.1 (commit 5dc1b93), the fab review and contract fixes in 1.67.2 (commit af95e79), the field fixes in 1.67.3 (commits b8d2a88 and e58a22c), the file-upload fixes in 1.67.4 (commit 075cf92) the filter-bar fixes in 1.67.5 (commit 77d382e) the icon-button fixes in 1.67.6 (commit 2505d17) and the inline-edit fixes in 1.67.7 (commit fcfe958); the remaining recorded fixes, including the systemic native-contract note cleanup (fab F8) and the attribute-observation leak into other contracts (field F10), are open and applied in the build loop, proven before any finding is marked fixed.
+- Reviewed: 25 of 116. Last reviewed: listbox (24 Dec 2026, main 04c8330); its findings shipped in Atlas Design 1.67.8 (commit f46171e, release 496393061), entry in component-review-25.md. Entries 9-25 are in component-review-09-10.md, component-review-11.md through component-review-25.md (not yet merged into this file).
+- Next: masked-input (26 of 116).
+- Status: the Mac is reachable (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907), the error-summary fixes in 1.67.1 (commit 5dc1b93), the fab review and contract fixes in 1.67.2 (commit af95e79), the field fixes in 1.67.3 (commits b8d2a88 and e58a22c), the file-upload fixes in 1.67.4 (commit 075cf92) the filter-bar fixes in 1.67.5 (commit 77d382e) the icon-button fixes in 1.67.6 (commit 2505d17), the inline-edit fixes in 1.67.7 (commit fcfe958) and the listbox fixes in 1.67.8 (commit f46171e); the remaining recorded fixes, including the systemic native-contract note cleanup (fab F8) and the attribute-observation leak into other contracts (field F10), are open and applied in the build loop, proven before any finding is marked fixed.
 
 ## Systemic fixes shipped in 1.67.0
 
