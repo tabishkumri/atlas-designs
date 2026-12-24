@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "rating",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Star rating as a native radio group: arrow keys, form value, optional half stars, clearing, read only and a static display form.",
   "root": {
@@ -30,13 +30,21 @@
       "attr": "data-readonly",
       "type": "boolean"
     },
-    "aria-label": {
-      "attr": "aria-label",
-      "type": "string"
-    },
     "data-atlas-rating": {
       "attr": "data-atlas-rating",
       "type": "boolean"
+    },
+    "data-atlas-clearable": {
+      "attr": "data-atlas-clearable",
+      "type": "string"
+    },
+    "data-invalid": {
+      "attr": "data-invalid",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
     }
   },
   "slots": {

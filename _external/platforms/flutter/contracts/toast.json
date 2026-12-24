@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "toast",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-toast",
@@ -70,6 +70,14 @@
     "soft",
     "solid"
    ]
+  },
+  "data-atlas-label-dismiss": {
+   "attr": "data-atlas-label-dismiss",
+   "type": "string"
+  },
+  "data-atlas-label-toast-region": {
+   "attr": "data-atlas-label-toast-region",
+   "type": "string"
   }
  },
  "states": {

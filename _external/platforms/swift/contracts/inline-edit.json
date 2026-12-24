@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "inline-edit",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-inline-edit",
@@ -49,17 +49,25 @@
     "lg"
    ]
   },
+  "data-atlas-inline-edit": {
+   "attr": "data-atlas-inline-edit",
+   "type": "boolean"
+  },
   "data-atlas-blur": {
    "attr": "data-atlas-blur",
    "type": "string"
   },
   "data-atlas-buttons": {
    "attr": "data-atlas-buttons",
+   "type": "boolean"
+  },
+  "data-atlas-placeholder": {
+   "attr": "data-atlas-placeholder",
    "type": "string"
   },
-  "data-atlas-inline-edit": {
-   "attr": "data-atlas-inline-edit",
-   "type": "boolean"
+  "data-atlas-trim": {
+   "attr": "data-atlas-trim",
+   "type": "string"
   }
  },
  "states": {

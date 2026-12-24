@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "pin-input",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "One-time code and PIN input. One real input behind a cell frame, or split digits. 4 for a card PIN, 6 for a one-time code.",
   "root": {
@@ -36,6 +36,34 @@
       "attr": "data-atlas-complete",
       "type": "boolean"
     },
+    "data-atlas-pattern": {
+      "attr": "data-atlas-pattern",
+      "type": "string"
+    },
+    "data-atlas-name": {
+      "attr": "data-atlas-name",
+      "type": "string"
+    },
+    "data-length": {
+      "attr": "data-length",
+      "type": "string",
+      "deprecated": true
+    },
+    "data-split": {
+      "attr": "data-split",
+      "type": "string",
+      "deprecated": true
+    },
+    "data-pattern": {
+      "attr": "data-pattern",
+      "type": "string",
+      "deprecated": true
+    },
+    "data-name": {
+      "attr": "data-name",
+      "type": "string",
+      "deprecated": true
+    },
     "aria-describedby": {
       "attr": "aria-describedby",
       "type": "string"
@@ -46,10 +74,6 @@
     },
     "aria-labelledby": {
       "attr": "aria-labelledby",
-      "type": "string"
-    },
-    "data-atlas-name": {
-      "attr": "data-atlas-name",
       "type": "string"
     }
   },

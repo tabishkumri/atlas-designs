@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "sparkline",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-sparkline",
@@ -93,20 +93,36 @@
     "lg"
    ]
   },
-  "data-atlas-label": {
-   "attr": "data-atlas-label",
-   "type": "string"
-  },
-  "data-atlas-labels": {
-   "attr": "data-atlas-labels",
-   "type": "string"
-  },
   "data-atlas-sparkline": {
    "attr": "data-atlas-sparkline",
    "type": "boolean"
   },
   "data-atlas-values": {
    "attr": "data-atlas-values",
+   "type": "string"
+  },
+  "data-atlas-labels": {
+   "attr": "data-atlas-labels",
+   "type": "string"
+  },
+  "data-atlas-label": {
+   "attr": "data-atlas-label",
+   "type": "string"
+  },
+  "data-atlas-unit": {
+   "attr": "data-atlas-unit",
+   "type": "string"
+  },
+  "data-atlas-summary": {
+   "attr": "data-atlas-summary",
+   "type": "string"
+  },
+  "data-atlas-min": {
+   "attr": "data-atlas-min",
+   "type": "string"
+  },
+  "data-atlas-max": {
+   "attr": "data-atlas-max",
    "type": "string"
   }
  },

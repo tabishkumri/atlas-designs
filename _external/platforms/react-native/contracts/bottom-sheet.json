@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "bottom-sheet",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-bottom-sheet",
@@ -35,16 +35,36 @@
     "lg"
    ]
   },
-  "aria-labelledby": {
-   "attr": "aria-labelledby",
+  "data-atlas-sheet": {
+   "attr": "data-atlas-sheet",
    "type": "string"
   },
   "data-atlas-modal": {
    "attr": "data-atlas-modal",
-   "type": "string"
+   "type": "boolean"
   },
   "data-atlas-snaps": {
    "attr": "data-atlas-snaps",
+   "type": "string"
+  },
+  "data-atlas-snap-start": {
+   "attr": "data-atlas-snap-start",
+   "type": "string"
+  },
+  "data-atlas-close": {
+   "attr": "data-atlas-close",
+   "type": "string"
+  },
+  "data-atlas-initial-focus": {
+   "attr": "data-atlas-initial-focus",
+   "type": "string"
+  },
+  "closedby": {
+   "attr": "closedby",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
    "type": "string"
   }
  },

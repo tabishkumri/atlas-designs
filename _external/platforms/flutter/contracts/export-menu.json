@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "export-menu",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-export-menu",
@@ -21,7 +21,11 @@
    "native": "PopupMenuItem with Semantics(button: true)"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-haspopup": "Semantics(hint: \"Opens menu\")",
+  "aria-expanded": "Semantics(value: expanded ? \"Expanded\" : \"Collapsed\")",
+  "aria-controls": "Semantics(hint: ...) naming the target"
+ },
  "variants": {},
  "props": {
   "placement": {
@@ -32,6 +36,30 @@
     "block-start"
    ],
    "default": "block-end"
+  },
+  "popovertarget": {
+   "attr": "popovertarget",
+   "type": "string"
+  },
+  "aria-haspopup": {
+   "attr": "aria-haspopup",
+   "type": "string"
+  },
+  "aria-expanded": {
+   "attr": "aria-expanded",
+   "type": "boolean"
+  },
+  "aria-controls": {
+   "attr": "aria-controls",
+   "type": "string"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  },
+  "data-atlas-placement": {
+   "attr": "data-atlas-placement",
+   "type": "string"
   }
  },
  "states": {
@@ -55,7 +83,7 @@
   },
   "trigger": {
    "selector": ".atlas-export-menu__trigger",
-   "required": false,
+   "required": true,
    "el": [
     "button"
    ]
@@ -69,7 +97,7 @@
   },
   "menu": {
    "selector": ".atlas-export-menu__menu",
-   "required": false,
+   "required": true,
    "el": [
     "div"
    ]

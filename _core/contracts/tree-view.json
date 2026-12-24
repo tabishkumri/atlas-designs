@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tree-view",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Hierarchical tree (APG): roving focus, expand/collapse with -aware arrows, typeahead, single selection.",
   "root": {
@@ -18,6 +18,14 @@
       "values": [
         "single"
       ]
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-atlas-toggle-on-select": {
+      "attr": "data-atlas-toggle-on-select",
+      "type": "string"
     },
     "aria-label": {
       "attr": "aria-label",

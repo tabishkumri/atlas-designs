@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "menubar",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-menubar",
@@ -60,6 +60,18 @@
     "sm",
     "lg"
    ]
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  },
+  "data-atlas-placement": {
+   "attr": "data-atlas-placement",
+   "type": "string"
+  },
+  "data-atlas-keep-open": {
+   "attr": "data-atlas-keep-open",
+   "type": "boolean"
   },
   "aria-label": {
    "attr": "aria-label",

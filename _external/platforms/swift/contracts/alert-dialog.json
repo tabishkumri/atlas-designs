@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "alert-dialog",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-alert-dialog",
@@ -49,6 +49,10 @@
    "values": [
     "block"
    ]
+  },
+  "data-atlas-initial-focus": {
+   "attr": "data-atlas-initial-focus",
+   "type": "string"
   },
   "aria-describedby": {
    "attr": "aria-describedby",

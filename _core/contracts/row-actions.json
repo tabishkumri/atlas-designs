@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "row-actions",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "The contextual actions of one table row behind one compact trigger, with the destructive item last.",
   "root": {
@@ -19,6 +19,30 @@
         "danger"
       ]
     },
+    "popovertarget": {
+      "attr": "popovertarget",
+      "type": "string"
+    },
+    "aria-haspopup": {
+      "attr": "aria-haspopup",
+      "type": "string"
+    },
+    "aria-expanded": {
+      "attr": "aria-expanded",
+      "type": "boolean"
+    },
+    "aria-controls": {
+      "attr": "aria-controls",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
     "data-label": {
       "attr": "data-label",
       "type": "string"
@@ -34,14 +58,14 @@
     },
     "trigger": {
       "selector": ".atlas-row-actions__trigger",
-      "required": false,
+      "required": true,
       "el": [
         "button"
       ]
     },
     "menu": {
       "selector": ".atlas-row-actions__menu",
-      "required": false,
+      "required": true,
       "el": [
         "div"
       ]

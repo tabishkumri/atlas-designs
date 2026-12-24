@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "number-field",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-number-field",
@@ -38,6 +38,30 @@
   "data-atlas-steppers": {
    "attr": "data-atlas-steppers",
    "type": "boolean"
+  },
+  "data-atlas-big-step": {
+   "attr": "data-atlas-big-step",
+   "type": "string"
+  },
+  "min": {
+   "attr": "min",
+   "type": "string"
+  },
+  "max": {
+   "attr": "max",
+   "type": "string"
+  },
+  "step": {
+   "attr": "step",
+   "type": "string"
+  },
+  "data-steppers": {
+   "attr": "data-steppers",
+   "type": "string"
+  },
+  "data-big-step": {
+   "attr": "data-big-step",
+   "type": "string"
   }
  },
  "states": {

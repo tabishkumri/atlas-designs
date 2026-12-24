@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "pin-input",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-pin-input",
@@ -56,6 +56,30 @@
    "attr": "data-atlas-complete",
    "type": "boolean"
   },
+  "data-atlas-pattern": {
+   "attr": "data-atlas-pattern",
+   "type": "string"
+  },
+  "data-atlas-name": {
+   "attr": "data-atlas-name",
+   "type": "string"
+  },
+  "data-length": {
+   "attr": "data-length",
+   "type": "string"
+  },
+  "data-split": {
+   "attr": "data-split",
+   "type": "string"
+  },
+  "data-pattern": {
+   "attr": "data-pattern",
+   "type": "string"
+  },
+  "data-name": {
+   "attr": "data-name",
+   "type": "string"
+  },
   "aria-describedby": {
    "attr": "aria-describedby",
    "type": "string"
@@ -66,10 +90,6 @@
   },
   "aria-labelledby": {
    "attr": "aria-labelledby",
-   "type": "string"
-  },
-  "data-atlas-name": {
-   "attr": "data-atlas-name",
    "type": "string"
   }
  },

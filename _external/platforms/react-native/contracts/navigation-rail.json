@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "navigation-rail",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-nav-rail",
@@ -63,13 +63,41 @@
     "dot"
    ]
   },
-  "aria-label": {
-   "attr": "aria-label",
+  "data-atlas-current": {
+   "attr": "data-atlas-current",
+   "type": "string"
+  },
+  "data-atlas-select": {
+   "attr": "data-atlas-select",
    "type": "string"
   },
   "data-atlas-roving": {
    "attr": "data-atlas-roving",
    "type": "boolean"
+  },
+  "data-atlas-tooltips-off": {
+   "attr": "data-atlas-tooltips-off",
+   "type": "string"
+  },
+  "data-atlas-label-collapse": {
+   "attr": "data-atlas-label-collapse",
+   "type": "string"
+  },
+  "data-atlas-label-expand": {
+   "attr": "data-atlas-label-expand",
+   "type": "string"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  },
+  "data-sticky": {
+   "attr": "data-sticky",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
   }
  },
  "states": {

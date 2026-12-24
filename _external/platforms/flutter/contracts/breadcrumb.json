@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "breadcrumb",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-breadcrumb",
@@ -18,12 +18,21 @@
   }
  ],
  "aria": {
-  "aria-label": "Semantics(label: ...)"
+  "aria-label": "Semantics(label: ...)",
+  "aria-current": "aria attribute aria-current mapped to the platform accessibility state"
  },
  "variants": {},
  "props": {
+  "role": {
+   "attr": "role",
+   "type": "string"
+  },
   "aria-label": {
    "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-current": {
+   "attr": "aria-current",
    "type": "string"
   }
  },

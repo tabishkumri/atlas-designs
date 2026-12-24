@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "carousel",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-carousel",
@@ -29,6 +29,10 @@
   "data-per-view": [
    "2",
    "3"
+  ],
+  "data-atlas-carousel": [
+   "prev",
+   "next"
   ]
  },
  "props": {
@@ -39,6 +43,18 @@
     "2",
     "3"
    ]
+  },
+  "data-atlas-carousel": {
+   "attr": "data-atlas-carousel",
+   "type": "enum",
+   "values": [
+    "prev",
+    "next"
+   ]
+  },
+  "data-atlas-label-slide": {
+   "attr": "data-atlas-label-slide",
+   "type": "string"
   },
   "aria-label": {
    "attr": "aria-label",

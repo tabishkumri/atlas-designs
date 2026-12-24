@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "affix",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-affix",
@@ -44,7 +44,7 @@
   },
   "control": {
    "selector": ".atlas-affix__control",
-   "required": false
+   "required": true
   }
  },
  "a11y": {

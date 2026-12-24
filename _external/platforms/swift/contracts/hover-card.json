@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "hover-card",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-hover-card",
@@ -33,16 +33,28 @@
     "lg"
    ]
   },
-  "data-atlas-close-delay": {
-   "attr": "data-atlas-close-delay",
+  "data-atlas-hover-card": {
+   "attr": "data-atlas-hover-card",
+   "type": "string"
+  },
+  "data-atlas-placement": {
+   "attr": "data-atlas-placement",
+   "type": "string"
+  },
+  "data-atlas-align": {
+   "attr": "data-atlas-align",
    "type": "string"
   },
   "data-atlas-open-delay": {
    "attr": "data-atlas-open-delay",
    "type": "string"
   },
-  "data-atlas-placement": {
-   "attr": "data-atlas-placement",
+  "data-atlas-close-delay": {
+   "attr": "data-atlas-close-delay",
+   "type": "string"
+  },
+  "data-atlas-positioning": {
+   "attr": "data-atlas-positioning",
    "type": "string"
   }
  },

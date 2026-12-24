@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "filter-bar",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Row of applied filter chips with remove buttons, an Add filter menu and Clear all. Announces changes, keeps focus, wraps in narrow containers.",
   "root": {
@@ -24,13 +24,25 @@
         "md"
       ]
     },
-    "aria-label": {
-      "attr": "aria-label",
-      "type": "string"
-    },
     "data-atlas-filter-bar": {
       "attr": "data-atlas-filter-bar",
       "type": "boolean"
+    },
+    "data-atlas-field": {
+      "attr": "data-atlas-field",
+      "type": "string"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-count": {
+      "attr": "data-count",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
     }
   },
   "slots": {
@@ -64,7 +76,7 @@
     },
     "add": {
       "selector": ".atlas-filter-bar__add",
-      "required": false,
+      "required": true,
       "el": [
         "button"
       ]

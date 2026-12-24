@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "code-block",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-code-block",
@@ -23,6 +23,14 @@
   "data-wrap": {
    "attr": "data-wrap",
    "type": "boolean"
+  },
+  "data-atlas-label-copied": {
+   "attr": "data-atlas-label-copied",
+   "type": "string"
+  },
+  "data-atlas-label-copy-failed": {
+   "attr": "data-atlas-label-copy-failed",
+   "type": "string"
   }
  },
  "states": {

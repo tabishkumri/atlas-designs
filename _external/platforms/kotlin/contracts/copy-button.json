@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "copy-button",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-copy-button",
@@ -53,28 +53,36 @@
     "lg"
    ]
   },
-  "aria-label": {
-   "attr": "aria-label",
-   "type": "string"
-  },
   "data-atlas-copy-button": {
    "attr": "data-atlas-copy-button",
    "type": "boolean"
-  },
-  "data-atlas-copy-target": {
-   "attr": "data-atlas-copy-target",
-   "type": "string"
   },
   "data-atlas-copy-text": {
    "attr": "data-atlas-copy-text",
    "type": "string"
   },
-  "data-atlas-label-announce-copied": {
-   "attr": "data-atlas-label-announce-copied",
+  "data-atlas-copy-target": {
+   "attr": "data-atlas-copy-target",
+   "type": "string"
+  },
+  "data-atlas-reset": {
+   "attr": "data-atlas-reset",
    "type": "string"
   },
   "data-atlas-label-copied": {
    "attr": "data-atlas-label-copied",
+   "type": "string"
+  },
+  "data-atlas-label-copy-failed": {
+   "attr": "data-atlas-label-copy-failed",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-label-announce-copied": {
+   "attr": "data-atlas-label-announce-copied",
    "type": "string"
   }
  },

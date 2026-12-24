@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "disclosure",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-disclosure",
@@ -18,9 +18,20 @@
    "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-expanded": "accessibilityState={{ expanded }}"
+ },
  "variants": {},
- "props": {},
+ "props": {
+  "open": {
+   "attr": "open",
+   "type": "boolean"
+  },
+  "aria-expanded": {
+   "attr": "aria-expanded",
+   "type": "boolean"
+  }
+ },
  "states": {
   "open": {
    "selector": "details[open] | [aria-expanded=true]"

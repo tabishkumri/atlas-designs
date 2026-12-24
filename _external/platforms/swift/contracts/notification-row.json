@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "notification-row",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-notification-row",
@@ -54,6 +54,22 @@
    "values": [
     "true"
    ]
+  },
+  "data-atlas-notification-list": {
+   "attr": "data-atlas-notification-list",
+   "type": "string"
+  },
+  "data-atlas-label-all-read": {
+   "attr": "data-atlas-label-all-read",
+   "type": "string"
+  },
+  "data-atlas-label-unread-one": {
+   "attr": "data-atlas-label-unread-one",
+   "type": "string"
+  },
+  "data-atlas-label-unread-many": {
+   "attr": "data-atlas-label-unread-many",
+   "type": "string"
   }
  },
  "states": {

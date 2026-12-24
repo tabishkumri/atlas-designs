@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "data-grid",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Interactive grid: roving focus, sort, selection, inline edit and keyboard-accessible column resize.",
   "root": {
@@ -45,8 +45,28 @@
       "attr": "data-height",
       "type": "boolean"
     },
+    "data-atlas-sortable": {
+      "attr": "data-atlas-sortable",
+      "type": "string"
+    },
+    "data-atlas-editable": {
+      "attr": "data-atlas-editable",
+      "type": "string"
+    },
+    "data-atlas-resizable": {
+      "attr": "data-atlas-resizable",
+      "type": "string"
+    },
+    "data-atlas-key": {
+      "attr": "data-atlas-key",
+      "type": "string"
+    },
     "data-atlas-width": {
       "attr": "data-atlas-width",
+      "type": "string"
+    },
+    "data-atlas-id": {
+      "attr": "data-atlas-id",
       "type": "string"
     }
   },

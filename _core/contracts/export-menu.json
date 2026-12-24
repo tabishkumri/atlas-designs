@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "export-menu",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "One control that asks the server for a file in one of a few formats, each with a line on what it is for.",
   "root": {
@@ -20,6 +20,30 @@
         "block-start"
       ],
       "default": "block-end"
+    },
+    "popovertarget": {
+      "attr": "popovertarget",
+      "type": "string"
+    },
+    "aria-haspopup": {
+      "attr": "aria-haspopup",
+      "type": "string"
+    },
+    "aria-expanded": {
+      "attr": "aria-expanded",
+      "type": "boolean"
+    },
+    "aria-controls": {
+      "attr": "aria-controls",
+      "type": "string"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-atlas-placement": {
+      "attr": "data-atlas-placement",
+      "type": "string"
     }
   },
   "slots": {
@@ -32,7 +56,7 @@
     },
     "trigger": {
       "selector": ".atlas-export-menu__trigger",
-      "required": false,
+      "required": true,
       "el": [
         "button"
       ]
@@ -46,7 +70,7 @@
     },
     "menu": {
       "selector": ".atlas-export-menu__menu",
-      "required": false,
+      "required": true,
       "el": [
         "div"
       ]

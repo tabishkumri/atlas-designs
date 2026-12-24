@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "fab",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-fab",
@@ -79,6 +79,18 @@
   "data-contain": {
    "attr": "data-contain",
    "type": "boolean"
+  },
+  "data-atlas-collapse-on-scroll": {
+   "attr": "data-atlas-collapse-on-scroll",
+   "type": "string"
+  },
+  "data-atlas-tip": {
+   "attr": "data-atlas-tip",
+   "type": "string"
+  },
+  "data-atlas-tooltip-off": {
+   "attr": "data-atlas-tooltip-off",
+   "type": "string"
   },
   "aria-disabled": {
    "attr": "aria-disabled",

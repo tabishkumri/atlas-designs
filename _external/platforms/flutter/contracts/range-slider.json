@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "range-slider",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-range-slider",
@@ -63,8 +63,12 @@
     "lg"
    ]
   },
-  "aria-labelledby": {
-   "attr": "aria-labelledby",
+  "data-atlas-range-slider": {
+   "attr": "data-atlas-range-slider",
+   "type": "boolean"
+  },
+  "data-atlas-large-step": {
+   "attr": "data-atlas-large-step",
    "type": "string"
   },
   "data-atlas-min-gap": {
@@ -75,9 +79,21 @@
    "attr": "data-atlas-prefix",
    "type": "string"
   },
-  "data-atlas-range-slider": {
-   "attr": "data-atlas-range-slider",
-   "type": "boolean"
+  "data-atlas-suffix": {
+   "attr": "data-atlas-suffix",
+   "type": "string"
+  },
+  "data-atlas-ticks": {
+   "attr": "data-atlas-ticks",
+   "type": "string"
+  },
+  "data-atlas-tick-labels": {
+   "attr": "data-atlas-tick-labels",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
   }
  },
  "states": {

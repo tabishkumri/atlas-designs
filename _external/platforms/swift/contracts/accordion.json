@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "accordion",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-accordion",
@@ -22,6 +22,10 @@
  "props": {
   "name": {
    "attr": "name",
+   "type": "boolean"
+  },
+  "open": {
+   "attr": "open",
    "type": "boolean"
   }
  },

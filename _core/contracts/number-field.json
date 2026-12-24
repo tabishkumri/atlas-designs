@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "number-field",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Numeric input with optional pointer-only steppers, Page Up/Down big step and tabular digits.",
   "root": {
@@ -24,6 +24,32 @@
     "data-atlas-steppers": {
       "attr": "data-atlas-steppers",
       "type": "boolean"
+    },
+    "data-atlas-big-step": {
+      "attr": "data-atlas-big-step",
+      "type": "string"
+    },
+    "min": {
+      "attr": "min",
+      "type": "string"
+    },
+    "max": {
+      "attr": "max",
+      "type": "string"
+    },
+    "step": {
+      "attr": "step",
+      "type": "string"
+    },
+    "data-steppers": {
+      "attr": "data-steppers",
+      "type": "string",
+      "deprecated": true
+    },
+    "data-big-step": {
+      "attr": "data-big-step",
+      "type": "string",
+      "deprecated": true
     }
   },
   "slots": {

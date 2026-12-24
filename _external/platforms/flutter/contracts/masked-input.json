@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "masked-input",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-masked-input",
@@ -70,16 +70,16 @@
     "lg"
    ]
   },
+  "data-atlas-mask": {
+   "attr": "data-atlas-mask",
+   "type": "string"
+  },
   "aria-describedby": {
    "attr": "aria-describedby",
    "type": "string"
   },
   "aria-label": {
    "attr": "aria-label",
-   "type": "string"
-  },
-  "data-atlas-mask": {
-   "attr": "data-atlas-mask",
    "type": "string"
   }
  },

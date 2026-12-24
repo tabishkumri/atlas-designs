@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "split-pane",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-split-pane",
@@ -43,13 +43,33 @@
     "bordered"
    ]
   },
+  "data-atlas-split-pane": {
+   "attr": "data-atlas-split-pane",
+   "type": "boolean"
+  },
   "data-atlas-size": {
    "attr": "data-atlas-size",
    "type": "string"
   },
-  "data-atlas-split-pane": {
-   "attr": "data-atlas-split-pane",
-   "type": "boolean"
+  "data-atlas-min": {
+   "attr": "data-atlas-min",
+   "type": "string"
+  },
+  "data-atlas-max": {
+   "attr": "data-atlas-max",
+   "type": "string"
+  },
+  "data-atlas-step": {
+   "attr": "data-atlas-step",
+   "type": "string"
+  },
+  "data-atlas-collapsible": {
+   "attr": "data-atlas-collapsible",
+   "type": "string"
+  },
+  "data-collapsed": {
+   "attr": "data-collapsed",
+   "type": "string"
   }
  },
  "states": {

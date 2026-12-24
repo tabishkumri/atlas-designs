@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "tour",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-tour",
@@ -39,6 +39,12 @@
    "start",
    "center",
    "end"
+  ],
+  "data-atlas-label-next": [
+   "back",
+   "skip",
+   "done",
+   "step"
   ]
  },
  "props": {
@@ -62,6 +68,28 @@
     "end"
    ],
    "default": "start"
+  },
+  "data-atlas-tour-start": {
+   "attr": "data-atlas-tour-start",
+   "type": "string"
+  },
+  "data-atlas-target": {
+   "attr": "data-atlas-target",
+   "type": "string"
+  },
+  "data-atlas-padding": {
+   "attr": "data-atlas-padding",
+   "type": "string"
+  },
+  "data-atlas-label-next": {
+   "attr": "data-atlas-label-next",
+   "type": "enum",
+   "values": [
+    "back",
+    "skip",
+    "done",
+    "step"
+   ]
   },
   "aria-label": {
    "attr": "aria-label",

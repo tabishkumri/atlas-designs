@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "row-actions",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-row-actions",
@@ -21,7 +21,12 @@
    "native": ".isButton with accessibilityLabel"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-haspopup": ".accessibilityHint(\"Opens menu\")",
+  "aria-expanded": ".accessibilityValue(expanded ? \"Expanded\" : \"Collapsed\")",
+  "aria-controls": ".accessibilityHint naming the controlled region",
+  "aria-label": ".accessibilityLabel"
+ },
  "variants": {
   "data-variant": [
    "danger"
@@ -34,6 +39,30 @@
    "values": [
     "danger"
    ]
+  },
+  "popovertarget": {
+   "attr": "popovertarget",
+   "type": "string"
+  },
+  "aria-haspopup": {
+   "attr": "aria-haspopup",
+   "type": "string"
+  },
+  "aria-expanded": {
+   "attr": "aria-expanded",
+   "type": "boolean"
+  },
+  "aria-controls": {
+   "attr": "aria-controls",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
   },
   "data-label": {
    "attr": "data-label",
@@ -61,14 +90,14 @@
   },
   "trigger": {
    "selector": ".atlas-row-actions__trigger",
-   "required": false,
+   "required": true,
    "el": [
     "button"
    ]
   },
   "menu": {
    "selector": ".atlas-row-actions__menu",
-   "required": false,
+   "required": true,
    "el": [
     "div"
    ]

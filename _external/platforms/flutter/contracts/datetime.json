@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "datetime",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-datetime",
@@ -51,7 +51,7 @@
   },
   "field": {
    "selector": ".atlas-datetime__field",
-   "required": false
+   "required": true
   },
   "zone": {
    "selector": ".atlas-datetime__zone",

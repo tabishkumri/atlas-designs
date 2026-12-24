@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "choice-card",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-choice-group",
@@ -23,7 +23,24 @@
  ],
  "aria": {},
  "variants": {},
- "props": {},
+ "props": {
+  "name": {
+   "attr": "name",
+   "type": "string"
+  },
+  "value": {
+   "attr": "value",
+   "type": "string"
+  },
+  "checked": {
+   "attr": "checked",
+   "type": "boolean"
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
+  }
+ },
  "states": {
   "checked": {
    "selector": ".atlas-choice-card:has(.atlas-choice-card__input:checked)"

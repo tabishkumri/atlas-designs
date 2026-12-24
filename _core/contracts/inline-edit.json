@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "inline-edit",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Text that becomes an input in place. Enter or F2 starts editing, Enter saves, Escape cancels, focus returns to the text and the result is announced.",
   "root": {
@@ -28,17 +28,25 @@
         "lg"
       ]
     },
+    "data-atlas-inline-edit": {
+      "attr": "data-atlas-inline-edit",
+      "type": "boolean"
+    },
     "data-atlas-blur": {
       "attr": "data-atlas-blur",
       "type": "string"
     },
     "data-atlas-buttons": {
       "attr": "data-atlas-buttons",
+      "type": "boolean"
+    },
+    "data-atlas-placeholder": {
+      "attr": "data-atlas-placeholder",
       "type": "string"
     },
-    "data-atlas-inline-edit": {
-      "attr": "data-atlas-inline-edit",
-      "type": "boolean"
+    "data-atlas-trim": {
+      "attr": "data-atlas-trim",
+      "type": "string"
     }
   },
   "slots": {

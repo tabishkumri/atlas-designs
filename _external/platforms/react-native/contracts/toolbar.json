@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "toolbar",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-toolbar",
@@ -39,6 +39,10 @@
   "data-sticky": {
    "attr": "data-sticky",
    "type": "boolean"
+  },
+  "data-atlas-roving-off": {
+   "attr": "data-atlas-roving-off",
+   "type": "string"
   },
   "aria-label": {
    "attr": "aria-label",

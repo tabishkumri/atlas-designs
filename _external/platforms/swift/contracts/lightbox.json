@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "lightbox",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-lightbox",
@@ -20,15 +20,50 @@
  "aria": {
   "aria-label": ".accessibilityLabel"
  },
- "variants": {},
+ "variants": {
+  "data-atlas-lightbox-action": [
+   "prev",
+   "next",
+   "zoom-in",
+   "zoom-out",
+   "zoom-reset"
+  ]
+ },
  "props": {
-  "aria-label": {
-   "attr": "aria-label",
+  "data-atlas-lightbox": {
+   "attr": "data-atlas-lightbox",
+   "type": "string"
+  },
+  "data-atlas-caption": {
+   "attr": "data-atlas-caption",
+   "type": "string"
+  },
+  "data-atlas-alt": {
+   "attr": "data-atlas-alt",
    "type": "string"
   },
   "data-atlas-loop": {
    "attr": "data-atlas-loop",
    "type": "boolean"
+  },
+  "data-atlas-lightbox-action": {
+   "attr": "data-atlas-lightbox-action",
+   "type": "enum",
+   "values": [
+    "prev",
+    "next",
+    "zoom-in",
+    "zoom-out",
+    "zoom-reset"
+   ]
+  },
+  "data-atlas-close": {
+   "attr": "data-atlas-close",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
   }
  },
  "states": {

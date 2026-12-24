@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "rating",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-rating",
@@ -58,13 +58,21 @@
    "attr": "data-readonly",
    "type": "boolean"
   },
-  "aria-label": {
-   "attr": "aria-label",
-   "type": "string"
-  },
   "data-atlas-rating": {
    "attr": "data-atlas-rating",
    "type": "boolean"
+  },
+  "data-atlas-clearable": {
+   "attr": "data-atlas-clearable",
+   "type": "string"
+  },
+  "data-invalid": {
+   "attr": "data-invalid",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
   }
  },
  "states": {

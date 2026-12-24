@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "error-summary",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-error-summary",
@@ -22,12 +22,32 @@
  },
  "variants": {},
  "props": {
-  "aria-labelledby": {
-   "attr": "aria-labelledby",
-   "type": "string"
-  },
   "data-atlas-form": {
    "attr": "data-atlas-form",
+   "type": "string"
+  },
+  "data-atlas-label-title-one": {
+   "attr": "data-atlas-label-title-one",
+   "type": "string"
+  },
+  "data-atlas-label-title-other": {
+   "attr": "data-atlas-label-title-other",
+   "type": "string"
+  },
+  "data-form": {
+   "attr": "data-form",
+   "type": "string"
+  },
+  "data-label-title-one": {
+   "attr": "data-label-title-one",
+   "type": "string"
+  },
+  "data-label-title-other": {
+   "attr": "data-label-title-other",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
    "type": "string"
   }
  },

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "tag-input",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-tag-input",
@@ -51,32 +51,52 @@
     "lg"
    ]
   },
-  "data-atlas-allow-custom": {
-   "attr": "data-atlas-allow-custom",
+  "data-atlas-tag-input": {
+   "attr": "data-atlas-tag-input",
+   "type": "boolean"
+  },
+  "data-atlas-name": {
+   "attr": "data-atlas-name",
+   "type": "string"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  },
+  "data-atlas-type": {
+   "attr": "data-atlas-type",
+   "type": "string"
+  },
+  "data-atlas-pattern": {
+   "attr": "data-atlas-pattern",
    "type": "string"
   },
   "data-atlas-max": {
    "attr": "data-atlas-max",
    "type": "string"
   },
-  "data-atlas-name": {
-   "attr": "data-atlas-name",
+  "data-atlas-max-length": {
+   "attr": "data-atlas-max-length",
+   "type": "string"
+  },
+  "data-atlas-duplicates": {
+   "attr": "data-atlas-duplicates",
    "type": "string"
   },
   "data-atlas-suggestions": {
    "attr": "data-atlas-suggestions",
    "type": "string"
   },
-  "data-atlas-tag-input": {
-   "attr": "data-atlas-tag-input",
+  "data-atlas-allow-custom": {
+   "attr": "data-atlas-allow-custom",
    "type": "boolean"
   },
-  "data-atlas-type": {
-   "attr": "data-atlas-type",
+  "data-atlas-add-on-blur": {
+   "attr": "data-atlas-add-on-blur",
    "type": "string"
   },
-  "data-atlas-value": {
-   "attr": "data-atlas-value",
+  "data-atlas-delimiters": {
+   "attr": "data-atlas-delimiters",
    "type": "string"
   }
  },

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "pagination",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Page navigation of links or buttons with aria-current on the current page. Optional client-side paging with announcement.",
   "root": {
@@ -20,12 +20,20 @@
         "button"
       ]
     },
-    "aria-label": {
-      "attr": "aria-label",
+    "data-atlas-page": {
+      "attr": "data-atlas-page",
       "type": "string"
     },
     "data-atlas-total": {
       "attr": "data-atlas-total",
+      "type": "string"
+    },
+    "data-atlas-nav": {
+      "attr": "data-atlas-nav",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
       "type": "string"
     }
   },

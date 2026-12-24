@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "listbox",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-listbox",
@@ -48,6 +48,14 @@
    ],
    "default": "vertical"
   },
+  "data-atlas-name": {
+   "attr": "data-atlas-name",
+   "type": "string"
+  },
+  "data-name": {
+   "attr": "data-name",
+   "type": "string"
+  },
   "aria-busy": {
    "attr": "aria-busy",
    "type": "boolean"
@@ -75,10 +83,6 @@
   "aria-readonly": {
    "attr": "aria-readonly",
    "type": "boolean"
-  },
-  "data-atlas-name": {
-   "attr": "data-atlas-name",
-   "type": "string"
   }
  },
  "states": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "meter",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-meter",
@@ -98,6 +98,14 @@
   "data-atlas-meter": {
    "attr": "data-atlas-meter",
    "type": "boolean"
+  },
+  "data-atlas-format": {
+   "attr": "data-atlas-format",
+   "type": "string"
+  },
+  "data-atlas-announce": {
+   "attr": "data-atlas-announce",
+   "type": "string"
   }
  },
  "states": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "data-grid",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-data-grid__select-cell",
@@ -65,8 +65,28 @@
    "attr": "data-height",
    "type": "boolean"
   },
+  "data-atlas-sortable": {
+   "attr": "data-atlas-sortable",
+   "type": "string"
+  },
+  "data-atlas-editable": {
+   "attr": "data-atlas-editable",
+   "type": "string"
+  },
+  "data-atlas-resizable": {
+   "attr": "data-atlas-resizable",
+   "type": "string"
+  },
+  "data-atlas-key": {
+   "attr": "data-atlas-key",
+   "type": "string"
+  },
   "data-atlas-width": {
    "attr": "data-atlas-width",
+   "type": "string"
+  },
+  "data-atlas-id": {
+   "attr": "data-atlas-id",
    "type": "string"
   }
  },

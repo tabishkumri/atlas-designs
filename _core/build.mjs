@@ -1099,10 +1099,49 @@ const contractExampleDocs = [];
         }
       }
     }
+    // Seed props from the spec's declared API (api.attributes) before merging observed example attributes,
+    // so every documented attribute reaches the core contract and the four native contracts even when no example sets it.
+    const BOOL_HTML = new Set(['disabled', 'required', 'readonly', 'checked', 'selected', 'multiple', 'open', 'hidden', 'inert', 'autofocus', 'novalidate', 'formnovalidate', 'reversed', 'loop', 'muted', 'controls', 'autoplay', 'playsinline', 'allowfullscreen', 'ismap', 'defer', 'async', 'nomodule', 'itemscope', 'range']);
+    const BOOL_DATA = new Set(['data-atlas-readonly', 'data-atlas-indeterminate', 'data-atlas-all', 'data-atlas-keep-open', 'data-atlas-loop', 'data-atlas-dismiss', 'data-atlas-closable', 'data-atlas-roving', 'data-atlas-show-today']);
+    const seeded = new Set();
+    for (const rawEntry of s.api?.attributes || []) {
+      const entry = String(rawEntry).trim();
+      if (!entry) continue;
+      const noteM = entry.match(/\s*\(([^()]*)\)\s*$/);
+      const note = noteM ? noteM[1].trim() : '';
+      const deprecated = /^deprecated\b/i.test(note);
+      const body = noteM ? entry.slice(0, noteM.index).trim() : entry;
+      for (const partRaw of body.split(/\s+\/\s+/)) {
+        const part = partRaw.trim();
+        if (!part) continue;
+        const [nameRaw, ...rest] = part.split('=');
+        const name = nameRaw.replace(/\[.*$/, '').split('|')[0].trim().toLowerCase();
+        if (!/^[a-z][a-z0-9-]*$/.test(name)) continue;
+        if (props[name]) continue;
+        let values = null;
+        if (rest.length) {
+          const v = rest.join('=').replace(/^["']|["']$/g, '').trim();
+          if (v.includes('|')) values = v.split('|').map((x) => x.trim()).filter(Boolean);
+        } else if (nameRaw.includes('|')) {
+          values = nameRaw.split('|').slice(1).map((x) => x.trim()).filter(Boolean);
+        }
+        let p;
+        if (values && values.length) p = { attr: name, type: 'enum', values: [...new Set(values)] };
+        else if (name.startsWith('aria-')) {
+          if (['aria-busy', 'aria-disabled', 'aria-invalid', 'aria-expanded', 'aria-pressed', 'aria-selected', 'aria-checked', 'aria-readonly', 'aria-required', 'aria-multiselectable'].includes(name)) p = { attr: name, type: 'boolean' };
+          else p = { attr: name, type: 'string' };
+        } else if (BOOL_HTML.has(name) || BOOL_DATA.has(name)) p = { attr: name, type: 'boolean' };
+        else p = { attr: name, type: 'string' };
+        if (deprecated) p.deprecated = true;
+        props[name] = p;
+        seeded.add(name);
+      }
+    }
     for (const k of [...ob.attrs.keys()].sort()) {
       const vals = [...ob.attrs.get(k)];
       if (props[k]) {
         if (props[k].type === 'enum') for (const v of vals) if (v && !props[k].values.includes(v)) props[k].values.push(v);
+        else if (seeded.has(k) && props[k].type === 'string' && k.startsWith('data-') && vals.every((v) => v === '' || v === 'true' || v === 'false')) props[k] = { attr: k, type: 'boolean' };
         continue;
       }
       if (k.startsWith('aria-')) {
@@ -1114,6 +1153,13 @@ const contractExampleDocs = [];
         if (!vv.length) props[k] = { attr: k, type: 'boolean' };
         else props[k] = { attr: k, type: 'string' };
       }
+    }
+    // A data-* attribute the spec lists that examples set only bare (or true/false) is a boolean flag.
+    for (const [k, valsSet] of ob.attrs) {
+      const p = props[k];
+      if (!p || p.type !== 'string' || !k.startsWith('data-')) continue;
+      const vals = [...valsSet];
+      if (vals.every((v) => v === '' || v === 'true' || v === 'false')) props[k] = { attr: k, type: 'boolean' };
     }
     if (s.name === 'button') {
       props.type = { attr: 'type', type: 'enum', values: ['button', 'submit', 'reset'], default: 'button', required: true, requiredFor: ['button'] };

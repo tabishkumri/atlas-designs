@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "transfer-list",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Two multi-select listboxes with buttons that move items between them. Select with Space or click, move with Enter, Alt+Arrow or the buttons.",
   "root": {
@@ -28,21 +28,37 @@
         "stacked"
       ]
     },
-    "aria-label": {
-      "attr": "aria-label",
+    "data-atlas-transfer-list": {
+      "attr": "data-atlas-transfer-list",
+      "type": "boolean"
+    },
+    "data-atlas-list": {
+      "attr": "data-atlas-list",
       "type": "string"
     },
     "data-atlas-name": {
       "attr": "data-atlas-name",
       "type": "string"
     },
-    "data-atlas-transfer-list": {
-      "attr": "data-atlas-transfer-list",
-      "type": "boolean"
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-disabled": {
+      "attr": "data-disabled",
+      "type": "string"
     },
     "data-readonly": {
       "attr": "data-readonly",
       "type": "boolean"
+    },
+    "data-stacked": {
+      "attr": "data-stacked",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
     }
   },
   "slots": {

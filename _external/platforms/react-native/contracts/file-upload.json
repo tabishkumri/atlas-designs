@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "file-upload",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-file-upload",
@@ -40,6 +40,30 @@
     "error"
    ]
   },
+  "accept": {
+   "attr": "accept",
+   "type": "string"
+  },
+  "multiple": {
+   "attr": "multiple",
+   "type": "boolean"
+  },
+  "data-atlas-max-size": {
+   "attr": "data-atlas-max-size",
+   "type": "string"
+  },
+  "data-atlas-max-files": {
+   "attr": "data-atlas-max-files",
+   "type": "string"
+  },
+  "data-max-size": {
+   "attr": "data-max-size",
+   "type": "string"
+  },
+  "data-max-files": {
+   "attr": "data-max-files",
+   "type": "string"
+  },
   "aria-busy": {
    "attr": "aria-busy",
    "type": "boolean"
@@ -47,10 +71,6 @@
   "aria-disabled": {
    "attr": "aria-disabled",
    "type": "boolean"
-  },
-  "data-atlas-max-size": {
-   "attr": "data-atlas-max-size",
-   "type": "string"
   }
  },
  "states": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "passkey-button",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": "atlas-passkey-button",
@@ -40,6 +40,18 @@
     "verified",
     "failed"
    ]
+  },
+  "data-atlas-label-action": {
+   "attr": "data-atlas-label-action",
+   "type": "string"
+  },
+  "data-atlas-label-fallback": {
+   "attr": "data-atlas-label-fallback",
+   "type": "string"
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
   }
  },
  "states": {
@@ -65,7 +77,7 @@
  "slots": {
   "action": {
    "selector": ".atlas-passkey-button__action",
-   "required": false,
+   "required": true,
    "el": [
     "button"
    ]

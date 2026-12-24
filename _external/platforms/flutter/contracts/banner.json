@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "banner",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-banner",
@@ -56,6 +56,10 @@
     "soft",
     "solid"
    ]
+  },
+  "data-atlas-dismiss": {
+   "attr": "data-atlas-dismiss",
+   "type": "boolean"
   },
   "aria-label": {
    "attr": "aria-label",

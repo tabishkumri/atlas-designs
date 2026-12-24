@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "calendar",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-calendar",
@@ -30,6 +30,7 @@
   }
  ],
  "aria": {
+  "aria-disabled": ".disabled(true) plus .accessibilityValue(\"Disabled\")",
   "aria-label": ".accessibilityLabel"
  },
  "variants": {
@@ -59,20 +60,16 @@
     "lg"
    ]
   },
-  "aria-label": {
-   "attr": "aria-label",
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
    "type": "string"
   },
-  "data-atlas-calendar": {
-   "attr": "data-atlas-calendar",
-   "type": "boolean"
-  },
-  "data-atlas-disabled-dates": {
-   "attr": "data-atlas-disabled-dates",
+  "data-atlas-min": {
+   "attr": "data-atlas-min",
    "type": "string"
   },
-  "data-atlas-disabled-weekdays": {
-   "attr": "data-atlas-disabled-weekdays",
+  "data-atlas-max": {
+   "attr": "data-atlas-max",
    "type": "string"
   },
   "data-atlas-first-day": {
@@ -83,25 +80,41 @@
    "attr": "data-atlas-locale",
    "type": "string"
   },
-  "data-atlas-max": {
-   "attr": "data-atlas-max",
-   "type": "string"
-  },
-  "data-atlas-min": {
-   "attr": "data-atlas-min",
+  "data-atlas-numerals": {
+   "attr": "data-atlas-numerals",
    "type": "string"
   },
   "data-atlas-name": {
    "attr": "data-atlas-name",
    "type": "string"
   },
+  "data-atlas-disabled-dates": {
+   "attr": "data-atlas-disabled-dates",
+   "type": "string"
+  },
+  "data-atlas-disabled-weekdays": {
+   "attr": "data-atlas-disabled-weekdays",
+   "type": "string"
+  },
   "data-atlas-show-today": {
    "attr": "data-atlas-show-today",
    "type": "boolean"
   },
-  "data-atlas-value": {
-   "attr": "data-atlas-value",
+  "data-atlas-readonly": {
+   "attr": "data-atlas-readonly",
+   "type": "boolean"
+  },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
    "type": "string"
+  },
+  "data-atlas-calendar": {
+   "attr": "data-atlas-calendar",
+   "type": "boolean"
   }
  },
  "states": {

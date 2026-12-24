@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "bottom-navigation",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-bottom-nav",
@@ -64,6 +64,18 @@
     "md",
     "lg"
    ]
+  },
+  "data-atlas-current": {
+   "attr": "data-atlas-current",
+   "type": "string"
+  },
+  "data-atlas-select": {
+   "attr": "data-atlas-select",
+   "type": "string"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
   },
   "aria-label": {
    "attr": "aria-label",

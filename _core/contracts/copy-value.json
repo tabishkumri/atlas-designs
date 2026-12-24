@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "copy-value",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "One-line monospace value (a DNS TXT record, a reference code) with the existing copy-button beside it. The button announces the copy through the shared polite live region.",
   "root": {
@@ -11,7 +11,24 @@
       "div"
     ]
   },
-  "props": {},
+  "props": {
+    "data-atlas-copy-button": {
+      "attr": "data-atlas-copy-button",
+      "type": "string"
+    },
+    "data-atlas-copy-target": {
+      "attr": "data-atlas-copy-target",
+      "type": "string"
+    },
+    "data-atlas-label-copied": {
+      "attr": "data-atlas-label-copied",
+      "type": "string"
+    },
+    "data-atlas-label-announce-copied": {
+      "attr": "data-atlas-label-announce-copied",
+      "type": "string"
+    }
+  },
   "slots": {
     "root": {
       "selector": ".atlas-copy-value",

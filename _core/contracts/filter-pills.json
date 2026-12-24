@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "filter-pills",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Single-select row of pills that filters a list. Each pill is a button with aria-pressed; counts live in the button label (\"All (8)\"). Distinct from filter-bar (applied chips) and segmented-control (radio modes).",
   "root": {
@@ -20,13 +20,21 @@
         "md"
       ]
     },
-    "aria-label": {
-      "attr": "aria-label",
-      "type": "string"
-    },
     "data-atlas-filter-pills": {
       "attr": "data-atlas-filter-pills",
       "type": "boolean"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-atlas-label-selected": {
+      "attr": "data-atlas-label-selected",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
     }
   },
   "slots": {

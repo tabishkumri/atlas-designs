@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "combobox",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Editable combobox with filtered listbox, select-only variant, async options and chips for multiple.",
   "root": {
@@ -48,6 +48,22 @@
         "md",
         "lg"
       ]
+    },
+    "name": {
+      "attr": "name",
+      "type": "string"
+    },
+    "value": {
+      "attr": "value",
+      "type": "string"
+    },
+    "wrap": {
+      "attr": "wrap",
+      "type": "string"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "type": "boolean"
     },
     "aria-invalid": {
       "attr": "aria-invalid",

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "filter-pills",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-filter-pills",
@@ -39,13 +39,21 @@
     "md"
    ]
   },
-  "aria-label": {
-   "attr": "aria-label",
-   "type": "string"
-  },
   "data-atlas-filter-pills": {
    "attr": "data-atlas-filter-pills",
    "type": "boolean"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  },
+  "data-atlas-label-selected": {
+   "attr": "data-atlas-label-selected",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
   }
  },
  "states": {

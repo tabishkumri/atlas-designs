@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "split-button",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-split-button",
@@ -63,13 +63,21 @@
    "attr": "data-atlas-remember",
    "type": "boolean"
   },
-  "aria-label": {
-   "attr": "aria-label",
-   "type": "string"
-  },
   "data-atlas-split-button": {
    "attr": "data-atlas-split-button",
    "type": "boolean"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  },
+  "data-atlas-align": {
+   "attr": "data-atlas-align",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
   }
  },
  "states": {
@@ -93,14 +101,14 @@
   },
   "action": {
    "selector": ".atlas-split-button__action",
-   "required": false,
+   "required": true,
    "el": [
     "button"
    ]
   },
   "toggle": {
    "selector": ".atlas-split-button__toggle",
-   "required": false,
+   "required": true,
    "el": [
     "button"
    ]

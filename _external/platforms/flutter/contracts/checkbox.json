@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "checkbox",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-checkbox",
@@ -34,6 +34,22 @@
     "md",
     "lg"
    ]
+  },
+  "data-atlas-indeterminate": {
+   "attr": "data-atlas-indeterminate",
+   "type": "boolean"
+  },
+  "data-atlas-all": {
+   "attr": "data-atlas-all",
+   "type": "boolean"
+  },
+  "data-indeterminate": {
+   "attr": "data-indeterminate",
+   "type": "string"
+  },
+  "data-all": {
+   "attr": "data-all",
+   "type": "string"
   }
  },
  "states": {

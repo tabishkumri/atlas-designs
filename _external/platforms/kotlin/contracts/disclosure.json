@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "disclosure",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-disclosure",
@@ -18,9 +18,20 @@
    "native": "native semantics role plus contentDescription and stateDescription"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-expanded": "Modifier.semantics { expanded = ... }"
+ },
  "variants": {},
- "props": {},
+ "props": {
+  "open": {
+   "attr": "open",
+   "type": "boolean"
+  },
+  "aria-expanded": {
+   "attr": "aria-expanded",
+   "type": "boolean"
+  }
+ },
  "states": {
   "open": {
    "selector": "details[open] | [aria-expanded=true]"

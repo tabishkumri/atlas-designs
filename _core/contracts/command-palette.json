@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "command-palette",
   "version": "1.0.0",
-  "atlas": "1.66.0",
+  "atlas": "1.67.0",
   "status": "stable",
   "description": "Command palette on native <dialog>: search input with listbox results, groups, filtering, empty state, optional Ctrl/Cmd+K hotkey, aria-activedescendant.",
   "root": {
@@ -20,16 +20,44 @@
         "lg"
       ]
     },
-    "aria-label": {
-      "attr": "aria-label",
+    "data-atlas-hotkey": {
+      "attr": "data-atlas-hotkey",
       "type": "string"
     },
     "data-atlas-filter": {
       "attr": "data-atlas-filter",
       "type": "string"
     },
-    "data-atlas-hotkey": {
-      "attr": "data-atlas-hotkey",
+    "data-atlas-keywords": {
+      "attr": "data-atlas-keywords",
+      "type": "string"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-atlas-href": {
+      "attr": "data-atlas-href",
+      "type": "string"
+    },
+    "data-atlas-keep-open": {
+      "attr": "data-atlas-keep-open",
+      "type": "boolean"
+    },
+    "data-atlas-keep-query": {
+      "attr": "data-atlas-keep-query",
+      "type": "string"
+    },
+    "data-atlas-label-results": {
+      "attr": "data-atlas-label-results",
+      "type": "enum",
+      "values": [
+        "result",
+        "none"
+      ]
+    },
+    "aria-label": {
+      "attr": "aria-label",
       "type": "string"
     }
   },

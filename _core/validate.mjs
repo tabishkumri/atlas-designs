@@ -262,11 +262,17 @@ export function validateHtml(html, contracts, options = {}) {
     }
     // Slots: collect owned elements in subtree.
     const subtree = [];
+    const slotClasses = new Set(Object.values(contract.slots).map(sl => sl.selector.replace(/^\./, '')));
     (function gather(node) {
       for (const c of node.children) {
         if (c.tag === '#text') continue;
         const own = owner.get(c);
-        if (own && own !== name) continue; // nested component: not this component's slot
+        if (own && own !== name) {
+          // A nested component root that also carries one of this contract's slot classes is this component's slot
+          // (e.g. input.atlas-text-field.atlas-datetime__field); count it without descending into it.
+          if ([...slotClasses].some(cls => hasClass(c, cls))) subtree.push(c);
+          continue;
+        }
         subtree.push(c);
         gather(c);
       }

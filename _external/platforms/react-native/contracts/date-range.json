@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "date-range",
- "atlas": "1.66.0",
+ "atlas": "1.67.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-date-range",
@@ -30,6 +30,7 @@
   }
  ],
  "aria": {
+  "aria-disabled": "accessibilityState={{ disabled: true }}",
   "aria-label": "accessibilityLabel"
  },
  "variants": {
@@ -61,6 +62,58 @@
     "2"
    ]
   },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  },
+  "data-atlas-presets": {
+   "attr": "data-atlas-presets",
+   "type": "string"
+  },
+  "data-atlas-min": {
+   "attr": "data-atlas-min",
+   "type": "string"
+  },
+  "data-atlas-max": {
+   "attr": "data-atlas-max",
+   "type": "string"
+  },
+  "data-atlas-first-day": {
+   "attr": "data-atlas-first-day",
+   "type": "string"
+  },
+  "data-atlas-locale": {
+   "attr": "data-atlas-locale",
+   "type": "string"
+  },
+  "data-atlas-numerals": {
+   "attr": "data-atlas-numerals",
+   "type": "string"
+  },
+  "data-atlas-name-start": {
+   "attr": "data-atlas-name-start",
+   "type": "string"
+  },
+  "data-atlas-name-end": {
+   "attr": "data-atlas-name-end",
+   "type": "string"
+  },
+  "data-atlas-disabled-dates": {
+   "attr": "data-atlas-disabled-dates",
+   "type": "string"
+  },
+  "data-atlas-disabled-weekdays": {
+   "attr": "data-atlas-disabled-weekdays",
+   "type": "string"
+  },
+  "data-atlas-readonly": {
+   "attr": "data-atlas-readonly",
+   "type": "boolean"
+  },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  },
   "aria-label": {
    "attr": "aria-label",
    "type": "string"
@@ -68,34 +121,6 @@
   "data-atlas-date-range": {
    "attr": "data-atlas-date-range",
    "type": "boolean"
-  },
-  "data-atlas-disabled-weekdays": {
-   "attr": "data-atlas-disabled-weekdays",
-   "type": "string"
-  },
-  "data-atlas-max": {
-   "attr": "data-atlas-max",
-   "type": "string"
-  },
-  "data-atlas-min": {
-   "attr": "data-atlas-min",
-   "type": "string"
-  },
-  "data-atlas-name-end": {
-   "attr": "data-atlas-name-end",
-   "type": "string"
-  },
-  "data-atlas-name-start": {
-   "attr": "data-atlas-name-start",
-   "type": "string"
-  },
-  "data-atlas-presets": {
-   "attr": "data-atlas-presets",
-   "type": "string"
-  },
-  "data-atlas-value": {
-   "attr": "data-atlas-value",
-   "type": "string"
   }
  },
  "states": {
