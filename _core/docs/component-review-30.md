@@ -1,178 +1,119 @@
 # Atlas Design: component review notes (30)
 
-Entry for passkey-button (30 of 116), reviewed 25 Dec 2026 at Atlas 1.67.8, main `3d1aa13`. Its findings are all open: the review ran while the MacBook is off for the macOS reinstall (terminal access returns after the user logs in and sets it up, later on 25 Dec), and the code fixes need `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts and the docs, which the GitHub API route cannot do. The automation state carries cursor 30; next: radio-group (31 of 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. The previous pass's commit `3d1aa13` (review 29, pin-input) was verified: its `ci` job is green (job 159768074009, completed 23:20:46Z), its `visual` job (159768074510) failed on the Linux baseline comparison as before (snapshot baselines are informational on Linux, same on `aa4f20c`).
+Entry for passkey-button (30 of 116), reviewed 25 Dec 2026 at Atlas 1.67.8, main `3d1aa13`. Its findings are all open: the review ran while the MacBook is off for the macOS reinstall (terminal access returns after the user logs in and sets it up, later on 25 Dec), and the code fixes need `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts and the docs, which the GitHub API route cannot do. The automation state carries cursor 30; next: radio-group (31 of 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. The previous pass's commit `3d1aa13` (review 29) has its `ci` job green (run 51684628529, job 159768074009, 23:20:46Z); its `visual` job (159768074510) failed on the Linux baseline comparison as before (snapshot baselines are informational on Linux).
 
 ## 30. passkey-button (reviewed 25 Dec 2026)
 
-Source read at main `3d1aa13` (Atlas 1.67.8): spec in `_core/atlas.data.js`, contract `_core/contracts/passkey-button.json`, CSS section 29 in `_core/atlas.css`, enhancer `_core/src/085-passkey-button.js` (compiled into `_core/atlas.js` as the `Atlas.forms` section, registered by `define$6()` inside the Forms `define`), label helper `label$2` in `_core/src/007-shared-helpers-for-forms.js`, `_core/component-tokens.json`, generated `_core/docs/components.md`, and the four native contracts `_external/platforms/{swift,kotlin,flutter,react-native}/contracts/passkey-button.json`.
+Source read at main `3d1aa13` (Atlas 1.67.8): spec in `_core/atlas.data.js`, contract `_core/contracts/passkey-button.json`, CSS section 29 in `_core/atlas.css`, enhancer `_core/src/085-passkey-button.js` (compiled into `_core/atlas.js` as `AtlasPasskeyButton`, `define$6`, under `Atlas.forms`), helpers `_core/src/007-shared-helpers-for-forms.js` (`emit`, `label$2`), `_core/component-tokens.json`, generated `_core/docs/components.md` and `_core/docs/accessibility.md`, and the four native contracts `_external/platforms/{swift,kotlin,flutter,react-native}/contracts/passkey-button.json`.
 
-Present and correct: three HTML examples (canonical passkey above the password, a server-rendered unsupported state, pending and verified side by side), CSS section 29 (light-DOM `<atlas-passkey-button>` column with the action button, the 16px glyph, the status line and the fallback sentence; no raw colours, sizes or spacing, and the spec's ten-token list matches the vars section 29 uses exactly), the enhancer (idempotent build, listeners removed on disconnect, a real native `<button>` with native Enter/Space activation and the button component's own focus ring and 44px coarse-pointer target, the status span gets `role="status"` and is a polite live region, pending sets `aria-busy` and `aria-disabled` and keeps focus, the icon is `aria-hidden`, click emits `atlas:passkey` with `{supported, conditional}` and never calls `navigator.credentials.get()`), the component tokens (three scoped aliases, declared in all themes), the contract (`props`, `slots`, `states`, `events`, `tokens`, `ai` mirror the spec), the class registry (tag plus the four classes), and the `atlas:passkey`/`atlas:support` events. Status colours pass except the failed state (F1): default status text is `text-secondary` 13.11:1 light / 16.78:1 dark, pending is `text-primary`, verified is `status.success.text` 8.61:1 light / 10.64:1 dark, fallback text is `text-secondary`.
+Present and correct: three HTML examples (canonical passkey above the password line, unsupported fallback, pending and verified), CSS section 29 (column flex host, the glyph at `--atlas-size-icon-sm`, status line in the three status colours, `:empty` status hidden, fallback prose capped at `--atlas-container-prose`, `[hidden]` fallback), enhancer (Custom Element with light DOM; builds a missing button, icon, status and fallback; teardown removes every listener; `state` getter/setter validates against the six states; `supported` and `conditional` getters; `reset()`; `emit` on click and on detection; icon wrapper `aria-hidden`; status gets `role="status"`; pending sets `aria-busy` and `aria-disabled` on the button and the global button capture guard already blocks clicks on it), the spec's token list matches section 29 exactly (10 tokens, no raw values), status contrast passes for the states that use the right roles (text-secondary 12.22:1 light / 16.78:1 dark on canvas, 13.11:1 / 14.42:1 on surface; text-primary 15.78:1 / 19.70:1; status.success.text 8.03:1 light / 12.38:1 dark on canvas, 8.61:1 / 10.64:1 on surface), the 16px key glyph `SVG.key` is stroke-only so `fill: none; stroke: currentColor` draws it, the file's own teardown and `.atlas-button` focus ring and coarse-pointer 44px lift are inherited, the Do's and Don'ts are accurate and lean. The contract's props, slots, states and events mirror the spec except where noted below.
 
-### F1 (high, CSS and tokens): the failed state's status text is invisible in every theme
+### F1 (high, behaviour and documentation): detection overwrites a server-set `data-atlas-state`, breaking the documented "skips the check" rule and two examples
 
-Section 29 draws the failed status with `--atlas-color-action-danger-text`:
+The usage hint says "data-atlas-state in the markup skips the check: a server that already knows can render the answer", and example 2 (`data-atlas-state="unsupported"`) is titled "No WebAuthn: the fallback, as a server can render it", example 3 sets `pending` and `verified`. But `connectedCallback()` always calls `_build()`, `_bind()` and `_detect()`, and `_detect()` unconditionally runs `this.state = this._supported ? 'supported' : 'unsupported'` when the promise resolves. So in any modern browser the `unsupported` example flips to `supported` (button shown, fallback hidden), and the `pending` / `verified` examples lose their status text and become plain `supported` buttons. `_build()` only adds `checking` when the attribute is absent; it never guards `_detect()`. Fix in `_core/src/085-passkey-button.js`: remember in `_build()` whether the markup set the state (`this._authoredState = this.hasAttribute('data-atlas-state')`), and in `_detect()` still record `_supported` / `_conditional` and emit `atlas:support`, but only assign the detected state when no authored state was present (or when the authored one is `checking`). State the rule in the note: an authored state wins over detection; detection only fills in the default. Re-test examples 2 and 3 after the change.
 
-```css
-atlas-passkey-button[data-atlas-state="failed"] .atlas-passkey-button__status { color: var(--atlas-color-action-danger-text); }
-```
+### F2 (high, semantic tokens and contrast): the failed status text uses the danger button's label colour and is invisible in both themes
 
-That token is the action "ink on a danger fill" role: white in light, `neutral.950` in dark. The status line sits on the page surface (`white` light, `neutral.900` dark), so the sentence "That did not work. Try again, or use a one-time code." renders at 1.00:1 in light and 1.16:1 in dark — the one state that needs to be read is the one that cannot be seen. Fix: add a failed status component token and use it, like the verified one.
+Section 29 draws the failed status with `color: var(--atlas-color-action-danger-text)`. That is the label ink on a danger fill (`color.action.danger.text`): `--atlas-p-color-white` in light theme (line 796) and `--atlas-p-color-neutral-950` in dark theme (line 953). On the page background that is white on near-white in light and near-black on near-black in dark — roughly 1:1, so "That did not work. Try again, or use a one-time code." cannot be read in either theme. The build's contrast table never measures `action.danger.text` against canvas or surface, so the gate missed it. The role for error text is already in the system (`color.status.danger.text`, used by `field.error.text`; 9.10:1 light / 11.65:1 dark on canvas, 9.76:1 / 10.01:1 on surface). Fix:
 
-In `_core/component-tokens.json`, under `passkey-button.status`:
+- In `_core/component-tokens.json`, under `passkey-button.status`, add `text-failed` → `{color.status.danger.text}`, description "Passkey button status text in the failed state." (cssVar `--atlas-component-passkey-button-status-text-failed`).
+- In `_core/atlas.css` section 29, change line 6045 to `color: var(--atlas-component-passkey-button-status-text-failed)`.
+- In the spec's `tokens` list, replace `--atlas-color-action-danger-text` with `--atlas-component-passkey-button-status-text-failed`.
+- Rebuild so the Tokens section emits the new variable and the core and native contracts carry it; the contrast check can add `status.danger.text` on canvas and surface (already in the documented pairs).
 
-```json
-"text-failed": {
-  "$type": "color",
-  "$value": "{color.status.danger.text}",
-  "$description": "Passkey button status text after the ceremony failed.",
-  "$extensions": { "atlas": { "cssVar": "--atlas-component-passkey-button-status-text-failed" } }
-}
-```
+### F3 (medium, accessibility roles and native contracts): only `status` is listed as a role, so the root is mapped to a live region and the button role disappears
 
-In `_core/atlas.css` section 29, replace `var(--atlas-color-action-danger-text)` with `var(--atlas-component-passkey-button-status-text-failed)`. In the spec's `tokens` list, replace `--atlas-color-action-danger-text` with `--atlas-component-passkey-button-status-text-failed`. Rebuild: the component token lands in `:root,[data-theme],...`, the core and four native contracts carry it, and the measured contrast is 9.76:1 light (`danger.700` on white) and 10.01:1 dark (`danger.200` on `neutral.900`).
+Spec `a11y.roles` is `["status"]` and the pattern line reads "Native button; the ceremony is the browser's, the states are the page's". The contract therefore carries `a11y.role: "status"`, and all four native contracts emit `role: [{ source: "status", native: liveRegion … }]` on the root (`atlas-passkey-button`), with no button mapping. The live region is the `.atlas-passkey-button__status` child, not the root: a Swift, Kotlin, Flutter or React Native build from the contract would announce the whole component (button and fallback included) as a live region and lose the button role that `copy-button` carries (`role: [{ source: "button", native: "Semantics(button: true, label: ...)" }]`). Fix in `_core/atlas.data.js`: set `a11y.roles: ["button", "status"]` and the pattern to "Button with a polite live-region status message; the ceremony is the browser's, the states are the page's"; in `_core/platforms-native.mjs` map the `status` role to the status line (the `status` slot), not the root, or add a note on the slot. Rebuild so the core contract's `a11y.role` is `button` and the four native contracts carry the button mapping plus the status line as the live region.
 
-### F2 (high, behaviour and contract): a state set in the markup is overwritten by the connect probe
+### F4 (medium, accessibility docs): the WCAG list and the stated target size do not match the component
 
-The spec's variant key, its third usage hint and the docs all say: "data-atlas-state in the markup skips the check: a server that already knows can render the answer." The code does not skip it. `connectedCallback` runs `_build()`, `_bind()` and then `_detect()` unconditionally, and `_detect()` ends with:
+`a11y.wcag` is `["1.3.1", "2.1.1", "2.4.7", "3.3.1", "4.1.3"]`. Compared with `button` and `copy-button` (`1.4.1`, `1.4.11`, `2.5.3`, `2.5.8`, `4.1.2`, `4.1.3`), it misses 4.1.2 (name, role, value on the button), 2.5.8 (the pointer target, whose 44px the component itself states) and 1.4.11 (the focus ring and glyph contrast); 1.4.1 (state is carried by words as well as colour) and 2.5.3 (the visible label "Sign in with a passkey" is the accessible name) apply as they do to copy-button. Fix: `["1.3.1", "1.4.1", "1.4.11", "2.1.1", "2.4.7", "2.5.3", "2.5.8", "3.3.1", "4.1.2", "4.1.3"]`. `a11y.minTarget` reads `"44px"`, but the action is `.atlas-button` at md: 40px tall by default and lifted to 44px only on coarse pointers (`--atlas-size-tap-target`). Reword in the house style, for example "24px floor (40px at md, 32px sm, 48px lg; 44px on coarse pointers)". Rebuild so the docs and contracts print the corrected list and target.
 
-```js
-this._supported = !!supported;
-this._conditional = !!conditional;
-this.setAttribute('data-atlas-conditional', String(this._conditional));
-this.state = this._supported ? 'supported' : 'unsupported';
-```
+### F5 (medium, API and contract): the ARIA attributes and three label hooks the component uses are undocumented
 
-So an element authored with `data-atlas-state="pending"` (example 3), `"verified"` (example 3) or `"unsupported"` (example 2) is reset to `supported` in any WebAuthn browser as soon as the promise resolves: the unsupported example's fallback disappears and the button reappears, pending loses `aria-busy`/`aria-disabled` and its "Waiting for your passkey…" line within a tick, verified loses "Verified". The `atlas:support` event also fires although the page said it already knew. Fix in `_core/src/085-passkey-button.js`: in `connectedCallback`, run `_detect()` only when the element's state is `checking` (no attribute, or `data-atlas-state="checking"`):
+`api.attributes` lists only `data-atlas-state`, `data-atlas-label-action`, `data-atlas-label-fallback`, `disabled`. The script and markup also use:
 
-```js
-const authored = this.getAttribute('data-atlas-state');
-// Build first so _sync() paints the authored state, then probe only when the page did not answer.
-if (!authored || authored === 'checking') this._detect();
-```
+- `aria-label` on the action button (named in `a11y.aria`, but not in the API, so the contract and the native contracts carry no `aria-label` prop and the native `aria` map is `{}` unlike copy-button's `{"aria-label": …}`);
+- `aria-busy` and `aria-disabled` on the action button (set by `_sync()` in pending, listed in `a11y.aria`, absent from the API and the contract);
+- `data-atlas-label-status-pending`, `data-atlas-label-status-verified`, `data-atlas-label-status-failed` (read by `_t('status-pending' | 'status-verified' | 'status-failed', …)` through `label$2`, i.e. `[data-atlas-label-<key>]` on the host or an ancestor; unlisted and undocumentable);
+- `data-atlas-conditional` (written by `_detect()` as `"true"` / `"false"`; undocumented, never removed on disconnect).
 
-Keep `_supported`/`_conditional` false when the probe is skipped and say so in the notes (a page that authored the state already knows; `atlas:support` does not fire). `reset()` should then return to the authored non-checking state rather than reading `this.supported` (which is false when skipped) — e.g. clear back to `supported`/`unsupported` only when the probe ran, else to the authored state. Note in `ai.usageHints` and `a11y.notes` that the probe is skipped, not just the rendering.
+Also `data-atlas-label-action` only has an effect when the script creates the missing `<button>` (it sets `textContent` in that branch only); on an authored button the attribute does nothing, while the button's own text wins — say so in the notes, or apply the label to the authored button's text when it has no child elements. Fix in `_core/atlas.data.js`: extend `api.attributes` with `aria-label`, `aria-busy`, `aria-disabled`, `data-atlas-label-status-pending`, `data-atlas-label-status-verified`, `data-atlas-label-status-failed` and notes for their defaults ("Waiting for your passkey…", "Verified", "That did not work. Try again, or use a one-time code.") and placeholders; add `data-atlas-conditional` as documented read-only or stop writing it; rebuild.
 
-### F3 (high, behaviour and docs): the unsupported state prints the fallback sentence twice and announces it on load
+### F6 (medium, behaviour): the unsupported state prints the same sentence twice
 
-`_sync()` writes the fallback sentence into the status line as well as showing the fallback paragraph:
+In `_sync()`, the `unsupported` entry in `words` reuses the `fallback` label ("This browser cannot use a passkey. Sign in with a one-time code.") and writes it into `.atlas-passkey-button__status`, while `.atlas-passkey-button__fallback` is also shown with that same text (it is either authored or created with `this._t('fallback', …)`). Both elements are visible in the unsupported state (the status is not `:empty`, the fallback is un-hidden), so the reader sees the sentence twice in a row, and the live region announces the same sentence that is already on screen. Fix in `_core/src/085-passkey-button.js`: leave `status.textContent` empty for `unsupported` (the status hidden by `:empty`) and make the fallback the announced element — either set `role="status"` on the fallback or keep the empty status span before the fallback and do not repeat the sentence in it. Update the a11y notes to say which element announces the fallback.
 
-```js
-const words = { …, unsupported: this._t('fallback', 'This browser cannot use a passkey. Sign in with a one-time code.') };
-this.button.hidden = state === 'unsupported';
-this.fallback.hidden = state !== 'unsupported';
-this.status.textContent = words[state] || '';
-```
+### F7 (medium, behaviour): the `type="button"` default guard never fires
 
-In `unsupported` the reader sees the same sentence twice under the hidden button (once in `.atlas-passkey-button__status`, once in `.atlas-passkey-button__fallback`) and the polite live region carries it at load — directly against the note "The status line is a polite live region and is empty until there is something to say, so the page does not announce anything on load." If the author supplied a fallback with their own wording, the status line still prints the English default beside it. Fix in `085-passkey-button.js`: drop the `unsupported:` entry from `words` so the status line stays empty in that state and the fallback paragraph is the single source (`this.fallback` text from `_t('fallback', …)` only when the script creates it, or the author's own). Rebuild.
+`_build()` has `if (!this.button.type) this.button.type = 'button';`. `HTMLButtonElement.type` is never empty: with no `type` attribute it reads back `"submit"` per the HTML spec. So an authored `<button class="atlas-passkey-button__action">` with no `type` inside a form stays a submit button, and clicking it (once the page's `atlas:passkey` listener runs the ceremony) also submits the form and reloads the page. The canonical example sets `type="button"`, but the guard was written for the missing case and does nothing. Fix: `if (!this.button.hasAttribute('type')) this.button.type = 'button';`, and add the button component's Do ("Always set type") or a Do here: "Give the action button `type="button"` so it never submits a form".
 
-### F4 (medium, behaviour and API): changing `data-atlas-state` after connect does nothing to the status, busy state or visibility
+### F8 (medium, behaviour and API): `disabled` is split between the host and the button with no link between them
 
-The state attribute is in `api.attributes` and the examples set it in markup, but the element has no `observedAttributes`/`attributeChangedCallback`: only the `state` setter calls `_sync()`. A page or framework that writes `el.setAttribute('data-atlas-state', 'verified')` (or a server-rendered element that is later re-rendered) recolours the status text through the CSS selectors while the status text, `aria-busy`/`aria-disabled` and the hidden button/fallback keep the old state — e.g. pending markup then `setAttribute('data-atlas-state','verified')` leaves `aria-busy="true"` and "Waiting for your passkey…". Fix: add to the class in `085-passkey-button.js`:
+The variant reads "disabled (present): the button cannot be pressed, and stays readable", the state selector is `.atlas-passkey-button__action[disabled]`, the API lists `disabled` as a root prop and the click guard tests `this.hasAttribute('disabled')` on the host. So:
 
-```js
-static get observedAttributes() { return ['data-atlas-state']; }
-attributeChangedCallback(name, oldValue, newValue) { if (name === 'data-atlas-state' && oldValue !== newValue) this._sync(); }
-```
+- `<atlas-passkey-button disabled>`: the guard silently ignores clicks, but the inner button is not disabled, keeps focus and looks enabled; nothing in section 29 styles the host, and assistive technology is not told it is disabled.
+- `<button class="atlas-passkey-button__action" disabled>`: the button is properly disabled and dimmed by `.atlas-button:disabled`, but the component never reads the button's own `disabled` state (no state sync, no aria-disabled), and `disabled` on the host has no visual result.
+- There is no `attributeChangedCallback`, so toggling `disabled` (or `data-atlas-state`) from script on the host does not run `_sync()` or re-render.
 
-(then the `state` setter needs no separate `_sync()` call). Rebuild.
+Fix: choose one home — recommend keeping `disabled` on the inner button (the native mechanism, matching the state selector and `.atlas-button:disabled`) and reflecting a host-level `disabled` onto it in `_build()` / `_sync()` (`this.button.disabled = this.hasAttribute('disabled') || this.button.disabled`), so both spellings work and both look and announce disabled; drop the bare `this.hasAttribute('disabled')` click check or keep it only as a fallback. Document which element carries it and what it looks like.
 
-### F5 (medium, accessibility, contract and native contracts): the contract's role says `status`, so a native build gets a live region instead of a button
+### F9 (medium, behaviour): the `checking` state is live and `reset()` before detection resolves hides the button
 
-`a11y.roles` is `["status"]`, so the core contract carries `"role": "status"` and the four generated native contracts map the whole component to a live-region idiom: Swift `AccessibilityNotification.Announcement`, React Native `accessibilityLiveRegion="polite"`, and the same for Kotlin (`liveRegion = LiveRegionMode.Polite`) and Flutter (`Semantics(liveRegion: true)`). Nothing maps the action to a button role, and the docs print "Native button; …; roles status". The `role="status"` belongs to the internal status line only; the control the user operates is a `<button>`. Fix in `_core/atlas.data.js`: set `a11y.roles` to `["button", "status"]` and word the pattern line "Native button inside a light-DOM custom element; the status line is a separate polite live region". The builder already turns a multi-role list into an array (`build.mjs`, `role: s.a11y?.roles?.length ? (… length === 1 ? roles[0] : roles) …`), and `platforms-native.mjs` maps each entry, so the core contract reads `["button", "status"]` and the four native contracts list `.isButton`/`Role.Button`/`Semantics(button: true)`/`accessibilityRole="button"` for the action alongside the live region for the status. Rebuild.
+While `data-atlas-state="checking"` (the default until `_detect()` resolves), the button is shown and enabled, and the click handler only blocks `pending`, `unsupported`, `aria-disabled` and the host `disabled`. A click before the promise settles therefore emits `atlas:passkey` with `{ supported: false, conditional: false }`, telling the page to start a ceremony the browser may well support. `reset()` sets `this.state = this.supported ? 'supported' : 'unsupported'`; before detection completes `_supported` is undefined, so `reset()` on a fresh component flips to `unsupported` and hides the button in a supporting browser. Fix: in the click handler ignore clicks while `state === 'checking'` (or keep the button `aria-disabled` until detection lands), and in `reset()` restore `'checking'` when detection has not finished (track a `_detected` flag), else the supported/unsupported answer. Note the checking state in the docs (F11).
 
-### F6 (medium, examples and CSS): no example shows the fallback or status markup, and the "server can render it" state does not present without the script
+### F10 (medium, examples): the "as a server can render it" example has no fallback in its markup
 
-Example 2, "No WebAuthn: the fallback, as a server can render it", contains only `<atlas-passkey-button data-atlas-state="unsupported">` and the button; the fallback sentence is never in the markup, and section 29 has no rule that hides `.atlas-passkey-button__action` and shows `.atlas-passkey-button__fallback` from the state attribute — the hiding is done only by `this.button.hidden` in the script. Before the script runs (and without it) the server-rendered `unsupported` element shows the button and no fallback at all, and an authored fallback paragraph would show in every state because nothing defaults it to hidden. Fix: drive the presentation from the attribute in section 29 so the authored state is correct on first paint and without JS:
-
-```css
-.atlas-passkey-button__fallback { display: none; }
-atlas-passkey-button[data-atlas-state="unsupported"] .atlas-passkey-button__action { display: none; }
-atlas-passkey-button[data-atlas-state="unsupported"] .atlas-passkey-button__fallback { display: block; }
-```
-
-(the existing `.atlas-passkey-button__fallback[hidden] { display: none; }` and the global `[hidden]` rule still win for the script's hidden toggles), and write the markup in example 2 so the server renders the whole answer:
+Example 2 is `<atlas-passkey-button data-atlas-state="unsupported"><button …>Sign in with a passkey</button></atlas-passkey-button>`. A server that renders that HTML cannot render the fallback line: the `<p class="atlas-passkey-button__fallback">` is only created by the script, and without JavaScript the browser shows the button alone, which is exactly the control the example says is not offered. Fix `examples[1].html`: include the fallback paragraph in the markup (the script hides it in every supported state and keeps the authored text),
 
 ```html
 <atlas-passkey-button data-atlas-state="unsupported">
   <button type="button" class="atlas-button atlas-passkey-button__action" data-variant="primary">Sign in with a passkey</button>
-  <p class="atlas-passkey-button__fallback">This browser cannot use a passkey. Sign in with a one-time code.</p>
+  <p class="atlas-passkey-button__fallback">This browser cannot use a passkey. <a href="#code">Sign in with a one-time code</a>.</p>
 </atlas-passkey-button>
 ```
 
-Add `<span class="atlas-passkey-button__status" role="status"></span>` to example 3 so the pending/verified examples show where the message appears, and mention in the anatomy/usage hint that the icon and status are created by the script when missing. Rebuild.
+(or the plain sentence with no link if the example should stay static), and say in the docs that the fallback can be authored for the no-JavaScript case.
 
-### F7 (medium, API and docs): the translatable label keys are incomplete, and two of the listed ones only reach script-created nodes
+### F11 (low, docs wording): the states list omits `checking` and every line is a bare selector
 
-`label$2(host, key, fallback)` reads `data-atlas-label-<key>` from the element or an ancestor. The script reads five keys: `action`, `fallback`, `status-pending`, `status-verified`, `status-failed` (`_sync()` uses the last three on every state change). `api.attributes` lists only `data-atlas-label-action` and `data-atlas-label-fallback`, so the three status strings cannot be translated from the docs or the contract. Worse, `action` and `fallback` are only read in `_build()` when the script creates the button or paragraph: an author-provided `<button>` keeps its English text and an authored fallback keeps its own text, so the two documented attributes do nothing on the markup every example uses. Also `_detect()` sets `data-atlas-conditional="true|false"` on the host, an attribute that is in no API list. Fix in `085-passkey-button.js`: in `_build()`, after finding the author's button (no script-created icon yet), apply `this._t('action', …)` when `data-atlas-label-action` is present on the host or an ancestor, and do the same for the fallback text; or state in the notes that the two labels seed only the generated nodes. In the spec add `data-atlas-label-status-pending`, `data-atlas-label-status-verified`, `data-atlas-label-status-failed` and `data-atlas-conditional` to `api.attributes` (as strings/host-set attribute) and note that every `data-atlas-label-<key>` may sit on the element or an ancestor. Rebuild.
+`states` prints `supported ([data-atlas-state="supported"])`, and so on, with no description of what each state looks or does — the same pattern fixed for show-more F4 and count F6. It also leaves out `checking`, the initial state in `PASSKEY_STATES` and a documented variant value. Rewrite in words:
 
-### F8 (low-medium, contract and behaviour): `disabled` has two homes and three readings
+- `checking`: default before detection resolves; the button is shown and waits (F9)
+- `supported`: the browser has WebAuthn: the button is offered
+- `unsupported`: the button is hidden and the fallback line takes its place
+- `pending`: the button keeps focus, `aria-busy` and `aria-disabled` are set (the `.atlas-button` loading spinner shows) and the status line reads "Waiting for your passkey…"
+- `verified`: the status line reads "Verified" in the success colour
+- `failed`: the status line shows the error message in the danger colour (F2)
+- `disabled`: `disabled` on the action button: the button's disabled look; it cannot be pressed
 
-The contract prop `disabled` points at the attribute on the root; the state selector is `.atlas-passkey-button__action[disabled]` (the inner button); the click handler checks `this.hasAttribute('disabled')` (the root) and `aria-disabled` (the button). Setting `disabled` on the root — the contract's own prop — is not reflected to the button: it keeps its enabled paint, stays in the tab order and is announced enabled, and a press does nothing because the handler silently returns. Conversely a button with `disabled` in markup never reaches the handler at all (native), so the root check is dead weight. Fix: make the action button the single home. In the spec, keep the `disabled` prop but say it is set on the action button (like the button component), and in `_build()` mirror a host-level `disabled` onto the button if the host form is wanted:
+### F12 (low, component token docs): the status token descriptions use the icon-ink boilerplate and terse labels
 
-```js
-if (this.hasAttribute('disabled')) { this.button.disabled = true; }
-```
+`_core/component-tokens.json` `passkey-button.status.text.$description` reads "Passkey button status text and icon ink." — the status line has no icon (the glyph sits in the button, and the icon wrapper is decorative). `text-pending` reads "Passkey button status text pending." and `text-verified` "Passkey button status text verified." (the same boilerplate recorded for datetime F6, count F8, footer F6, coachmark F8, masked-input F9, number-field F9, password-field F17, pin-input F16). Fix: "Passkey button status text.", "Passkey button status text in the pending state.", "Passkey button status text in the verified state.", plus "Passkey button status text in the failed state." for F2's new token.
 
-and drop the `this.hasAttribute('disabled')` early return in `click` (native `disabled` covers it; keep the `aria-disabled` and pending checks). Rebuild so the contract, docs and native contracts describe the same element.
+### F13 (low, examples): no failed example and no translated-labels example
 
-### F9 (low, docs): state lines are bare selectors, the default `checking` is missing, focus is missing
+The third example shows pending and verified only, though the caption names `failed`; the failed state (message, colour, retry by clicking again) has never been seen in an example, which is how F2's invisible text shipped. Add a fourth example, "Failed, try again", with `data-atlas-state="failed"` and a short caption it retries by pressing the button again. Add a fifth, "Translated labels", with the five `data-atlas-label-*` hooks (action, fallback, status-pending, status-verified, status-failed) on the host, matching the pattern of other components' translated examples.
 
-`states[]` prints "supported (`[data-atlas-state="supported"]`), unsupported (`[data-atlas-state="unsupported"]`), pending (…), verified (…), failed (…), disabled (`.atlas-passkey-button__action[disabled]`)" — no line says what any state looks like. `checking` is in the `data-atlas-state` variant enum but in no state entry, and focus (the button's own 2px ring) is not listed. The default is not marked, so the contract has no `default` for `data-atlas-state`. Fix in `_core/atlas.data.js`: write the variant values as `["checking (default)", "supported", "unsupported", "pending", "verified", "failed"]` and give each state the visible result, in the load-more/pin-input convention:
+### F14 (low, cleanup): `this._made` is written and never read; `data-atlas-conditional` is left behind
 
-- checking: before the probe answers (or when the page authored it): the button is shown, the status line is empty
-- supported: the button is shown and the fallback is hidden
-- unsupported: the button is hidden and the fallback sentence is shown in its place
-- pending: the button carries aria-busy and aria-disabled and the status line reads "Waiting for your passkey…" in primary ink
-- verified: the status line reads "Verified" in success ink
-- failed: the status line reads "That did not work. Try again, or use a one-time code." in danger ink
-- disabled: the action button is natively disabled (disabled fill, subtle border, not-allowed cursor)
-- focus: the button draws its ordinary 2px focus ring
+`_build()` pushes every created node into `this._made`, but nothing ever reads `_made`: teardown in `disconnectedCallback` removes listeners only, and the created nodes stay (the rebuild path finds them by query, so nothing duplicates). Either remove `_made` or use it in `disconnectedCallback` to remove the nodes the script created and leave authored markup intact. On disconnect also remove `data-atlas-conditional` so a stale detection result is not left on the host.
 
-Rebuild so the docs and contracts print the descriptions.
+### F15 (low, docs): `related` lists alert-dialog without a reason
 
-### F10 (low, accessibility docs): WCAG list misses 2.5.8 while the component states a target
+`related` is `["button", "pin-input", "alert-dialog"]`. Neither the notes nor any example mention an alert dialog, while the password field and one-time code are named in whenNotToUse and the fallback. Recommend `["button", "password-field", "pin-input"]` (or explain the alert-dialog link in a hint if there is one).
 
-`a11y.wcag` is `["1.3.1", "2.1.1", "2.4.7", "3.3.1", "4.1.3"]` while `minTarget` claims 44px. The pointer target is the button's (40px at md, 44px on coarse pointers), which meets 2.5.8 (24px). Add `"2.5.8"` to the list (same addition as pin-input F13). Rebuild.
+### F16 (low, native contracts): Open (systemic)
 
-### F11 (low, component token docs): boilerplate "and icon ink" and terse state descriptions
-
-`_core/component-tokens.json` `passkey-button.status.text.$description` reads "Passkey button status text and icon ink." — the status line has no icon. `text-pending` reads "Passkey button status text pending." and `text-verified` "Passkey button status text verified.", which only restate the name. Fix: "Passkey button status text.", "Passkey button status text while waiting for the passkey.", "Passkey button status text after the server verifies the passkey.", and the new failed token from F1 ("Passkey button status text after the ceremony failed."). Rebuild.
-
-### F12 (low, cleanup): dead `_made` list and a stale header comment
-
-`_build()` pushes every script-created node into `this._made`, which is never read anywhere (the nodes are found again by `querySelector` on reconnect), so remove `_made` and its pushes. The section's header comment shows `<atlas-passkey-button data-atlas-label="Sign in with a passkey">`, but the script never reads a bare `data-atlas-label`; `label$2` reads `data-atlas-label-action` (the same key the API lists). Change the comment to `data-atlas-label-action="Sign in with a passkey"`.
-
-### F13 (low, behaviour): a click while `checking` fires the event with unsupported detail, and `reset()` during `checking` flips to unsupported
-
-Between connect and the probe resolving (or when the page authored `checking`), `state` is `checking`, the button is live, and `click` emits `atlas:passkey` with `{ supported: this.supported, conditional: this.conditional }` — both false before `_detect()` sets them. If the page starts `navigator.credentials.get()` on that event it does so on a browser whose support was never read. `reset()` has the same gap: `this.supported ? 'supported' : 'unsupported'` returns `unsupported` while the probe is still pending. Fix: treat `checking` like `pending` in the click guard (return without emitting while `this.state === 'checking'`), or await the probe promise before emitting; and make `reset()` a no-op (or set `checking`) until the probe has answered. Rebuild.
-
-### F14 (low, docs): event detail wording
-
-Both events say only `{supported, conditional}`. In the spec say for `atlas:passkey`: "`{supported, conditional}` booleans read when the button is activated; the page runs `navigator.credentials.get()` with the server's challenge", and for `atlas:support`: "`{supported, conditional}` booleans, fired once per connect after the probe (not fired when the markup authored the state, F2)". Rebuild.
-
-### F15 (low-medium, behaviour and CSS): a script-created button misses `.atlas-button`
-
-The section comment and the docs say "The button itself is `.atlas-button`, so it carries the button's sizes, focus ring and hit area". When the author leaves the element empty, `_build()` creates the button with `this.button.className = 'atlas-passkey-button__action'` only — no `atlas-button`, no primary variant — so the generated control is an unstyled native button with the browser's default height, no focus ring and no coarse-pointer target, and the contract slot `action` requires the author to supply the button anyway. Fix: either create it as `this.button.className = 'atlas-button atlas-passkey-button__action'` (the bare `.atlas-button` default is primary, matching the examples) or drop the auto-creation and rely on the required slot with the `_t('action', …)` text only when the author left the button empty.
-
-### F16 (low-medium, behaviour): the `type` guard on the button never runs
-
-```js
-this.button.classList.add('atlas-passkey-button__action');
-if (!this.button.type) this.button.type = 'button';
-```
-
-`HTMLButtonElement.type` defaults to `"submit"` when the attribute is absent, so `!this.button.type` is always false and a `<button>` without `type` inside a form stays a submit button — pressing the passkey button would submit the form as well as emit `atlas:passkey`. Fix: `if (!this.button.hasAttribute('type')) this.button.type = 'button';`. Rebuild.
+The four generated native contracts copy the web a11y wording and stand empty where the web uses ARIA: `role` carries only the `status` live-region mapping on the root (F3), `aria` is `{}` because the contract has no aria props (F5), `a11y.wcag` and `minTarget` repeat F4, `tokens` carry only the three component tokens (the failed one from F2 arrives only after the rebuild), and the two `keyboard` rows mirror the spec. Open (systemic) until the build pass rebuilds them from the corrected spec.
 
 ## Systemic notes from this pass
 
-- `--atlas-color-action-<tone>-text` is ink on the action fill (white in light, near-black in dark), never text on a surface (F1). Any status or label rule that colour is text on the page with is at 1.0-1.2:1; sweep the stylesheet for `color: var(--atlas-color-action-` outside action components.
-- `if (!el.type) el.type = 'button'` run against an IDL property is dead for buttons; search `_core/src` for the same guard on `type`.
-- Enhancers that probe the browser on connect (passkey-button F2) overwrite a state attribute the page authored; the "markup skips the check" promises in a spec must match a guard in `connectedCallback`.
-- Script-created controls must carry the component's own base class (F15): `atlas-passkey-button__action` alone is not `atlas-button`.
-- `data-atlas-state` (and similar state attributes) should be observed in the element (F4) or the docs must say the property is the only way to move state.
+- Wrong semantic role for danger text on a surface (passkey-button F2): `color.action.danger.text` is the label ink on a danger fill (white in light, neutral.950 in dark) and is close to 1:1 on canvas and surface. The contrast gate never pairs `action.*.text` with background roles, so any component that reaches for an action text role for plain text would ship invisible; a build check could reject `action.*-text` used outside an action fill.
+- A `role` whose element is a child, not the root (passkey-button F3): when the only role in `a11y.roles` is a child (status, live region), the contract and native `role` mapping point at the root. Components whose root is a native control (button) should list that role first.
+- ARIA attributes set by script or required by markup should be listed in `api.attributes` (passkey-button F5, masked-input F2, number-field F2, password-field F2, pin-input F3): the build only seeds contract props from it, so `aria-label` and `aria-busy` vanish from the core and native contracts.
+- The `type` guard pattern `if (!el.type) el.type = 'button'` never fires on a button (passkey-button F7); the build could check for the pattern in `_core/src/*.js`.
+- Text-only component token descriptions still say "... and icon ink." (datetime F6, count F8, footer F6, coachmark F8, masked-input F9, number-field F9, password-field F17, pin-input F16, passkey-button F12).
+- Authored state overwritten by detection (passkey-button F1): the same rule applies wherever a component probes the platform on connect; an authored `data-atlas-state` should win.
 
-Proof: not run this pass in a browser or a build — the MacBook is off for the macOS reinstall (terminal access returns once the user logs in and sets it up, later on 25 Dec), and every fix above needs `node _core/build.mjs` to regenerate `atlas.js`, the contracts and the docs. The docs commit that adds this file is the only new check run; the findings stay open until they are applied, built, proven and their CI is green. Previous commit `3d1aa13` verified: `ci` job success (job 159768074009), `visual` job failure is the Linux baseline comparison (job 159768074510, informational on Linux).
-
-## Reviewed
-
-30. passkey-button (1.67.8): F1-F16 recorded, not applied.
+Proof: not run this pass in a browser or a build — the MacBook is off for the macOS reinstall (terminal access returns once the user logs in and sets it up, later on 25 Dec), and every fix above needs `node _core/build.mjs` to regenerate `atlas.js`, the contracts and the docs. The docs commit that adds this file is the only new check run; the findings stay open until they are applied, built, proved and their CI is green. Previous commit `3d1aa13` verified this run: `ci` job success (run 51684628529, job 159768074009), `visual` job failure is the Linux baseline comparison (informational on Linux, same on `5467f5b`).
