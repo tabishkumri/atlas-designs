@@ -6,14 +6,18 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 21 of 116. Last reviewed: file-upload (24 Dec 2026, main fdafd60); its findings shipped in Atlas Design 1.67.4 (commit 075cf92, release 496237610), entry in component-review-21.md. Entries 9-21 are in component-review-09-10.md, component-review-11.md through component-review-21.md (not yet merged into this file).
-- Next: filter-bar (22 of 116).
-- Status: the Mac is reachable (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907), the error-summary fixes in 1.67.1 (commit 5dc1b93), the fab review and contract fixes in 1.67.2 (commit af95e79), the field fixes in 1.67.3 (commits b8d2a88 and e58a22c) and the file-upload fixes in 1.67.4 (commit 075cf92); the remaining recorded fixes, including the systemic native-contract note cleanup (fab F8) and the attribute-observation leak into other contracts (field F10), are open and applied in the build loop, proven before any finding is marked fixed.
+- Reviewed: 22 of 116. Last reviewed: filter-bar (24 Dec 2026, main 933f5c1); its findings shipped in Atlas Design 1.67.5 (commit 77d382e, release 496301590), entry in component-review-22.md. Entries 9-22 are in component-review-09-10.md, component-review-11.md through component-review-22.md (not yet merged into this file).
+- Next: icon-button (23 of 116).
+- Status: the Mac is reachable (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907), the error-summary fixes in 1.67.1 (commit 5dc1b93), the fab review and contract fixes in 1.67.2 (commit af95e79), the field fixes in 1.67.3 (commits b8d2a88 and e58a22c), the file-upload fixes in 1.67.4 (commit 075cf92) and the filter-bar fixes in 1.67.5 (commit 77d382e); the remaining recorded fixes, including the systemic native-contract note cleanup (fab F8) and the attribute-observation leak into other contracts (field F10), are open and applied in the build loop, proven before any finding is marked fixed.
 
 ## Systemic fixes shipped in 1.67.0
 
 - Contract props seeded from the documented API (date-picker F2, calendar F3, checkbox F9, and the builder half of button F5, combobox F8/F9, copy-button F1/F2): `_core/build.mjs` seeds `props` from `spec.api.attributes` before merging observed example attributes, so documented attributes that no example uses reach the core contract and the four native contracts (204 props added across 55 components, none lost; deprecated API names carry `deprecated: true`).
 - Nested slot scan (datetime F1, affix F4): `_core/validate.mjs` counts a nested component root that carries one of the contract's own slot classes (e.g. `input.atlas-text-field.atlas-datetime__field`) without descending into it, so `field.required` on datetime and `control.required` on affix are true again in the core and native contracts.
+
+## Systemic fix shipped in 1.67.5
+
+- Accessible names for a role=group root (button-group G1, calendar F5, color-picker F8, date-range F3, filter-bar F2): `_core/build.mjs` sets `a11y.name.from` to `['aria-label', 'aria-labelledby']` whenever the root element declares `role=group` (a spec `a11y.nameFrom` can override), and adds both as string props, mirrored in the four native contracts. Six components updated: color-picker, filter-bar, filter-pills, range-slider, split-button, transfer-list.
 
 ## Order (from _core/contracts/index.json)
 
