@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "filter-bar",
   "version": "1.0.0",
-  "atlas": "1.67.4",
+  "atlas": "1.67.5",
   "status": "stable",
   "description": "Row of applied filter chips with remove buttons, an Add filter menu and Clear all. Announces changes, keeps focus, wraps in narrow containers.",
   "root": {
@@ -40,8 +40,43 @@
       "attr": "data-count",
       "type": "string"
     },
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "brand",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
     "aria-label": {
       "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    },
+    "data-atlas-label-remove": {
+      "attr": "data-atlas-label-remove",
+      "type": "string"
+    },
+    "data-atlas-label-added": {
+      "attr": "data-atlas-label-added",
+      "type": "string"
+    },
+    "data-atlas-label-removed": {
+      "attr": "data-atlas-label-removed",
+      "type": "string"
+    },
+    "data-atlas-label-removed-last": {
+      "attr": "data-atlas-label-removed-last",
+      "type": "string"
+    },
+    "data-atlas-label-cleared": {
+      "attr": "data-atlas-label-cleared",
       "type": "string"
     }
   },
@@ -98,13 +133,13 @@
   },
   "states": {
     "empty": {
-      "selector": "data-count=0 (no chips; list and Clear all hidden)"
+      "selector": "with no filters applied the list and Clear all are hidden, the empty text shows and data-count is 0"
     },
     "disabled": {
-      "selector": "button:disabled"
+      "selector": "a disabled Add filter or Clear all button is inert and takes the button disabled colours; a chip remove button with disabled is inert and its icon takes the disabled text colour"
     },
     "menu open": {
-      "selector": ".atlas-filter-bar__add[aria-expanded=\"true\"]"
+      "selector": "while the menu is open Add filter carries aria-expanded=\"true\" and takes the active background"
     }
   },
   "a11y": {
@@ -117,8 +152,8 @@
     ],
     "name": {
       "from": [
-        "text",
-        "aria-label"
+        "aria-label",
+        "aria-labelledby"
       ]
     },
     "requiredAttrs": [],
@@ -154,13 +189,14 @@
       "4.1.2",
       "4.1.3"
     ],
-    "minTarget": "24px (chip remove buttons and the buttons; 44px coarse pointer)",
+    "minTarget": "24px (chip remove buttons and the buttons; 44px on coarse pointers)",
     "notes": [
       "Each remove button is named with the whole filter (\"Remove filter: Status: Open\"); the chip itself is plain text, not a button.",
       "Adding, removing and clearing are announced (\"Filter removed: Status: Open. 1 active.\") through the shared polite live region.",
       "After a removal focus moves to the next chip remove button, else the previous, else Add filter. After Clear all focus moves to Add filter. It never falls to the body.",
       "Applied options leave the menu, so every menu item adds something new. When all are applied the Add button is hidden and focus goes to Clear all.",
-      "The chip text states both the field and the value; colour is never the only signal."
+      "The chip text states both the field and the value; colour is never the only signal.",
+      "The group is named with aria-label or aria-labelledby; role=group takes no name from its contents."
     ]
   },
   "events": [
@@ -180,10 +216,13 @@
       "The menu is the Atlas menu; give each item the same data-atlas-field and data-atlas-value as the chip it adds",
       "Listen to atlas:change on the bar to re-query; detail.filters is the full list",
       "Set data-size=\"sm\" for table toolbars; data-boxed gives it a surface",
-      "Server render the chips and the matching menu options will be removed for you"
+      "Server render the chips and the matching menu options will be removed for you",
+      "The enhancer keeps data-count at the number of applied chips, hides the list, Clear all and the empty text to match, and hides Add filter while every menu option is applied",
+      "Translate the enhancer's messages with data-atlas-label-* on the bar or an ancestor: remove (default \"Remove filter: {name}\"), added (\"Filter added: {name}. {count} active.\"), removed (\"Filter removed: {name}. {count} active.\"), removed-last (\"Filter removed: {name}. No filters active.\") and cleared (\"All filters cleared. No filters active.\")",
+      "data-tone on the bar (brand, info, success, warning, danger) tones chips the enhancer adds; set data-tone on a server-rendered chip itself"
     ],
     "whenToUse": "Showing and editing the filters applied to a table, list or dashboard.",
-    "whenNotToUse": "Free text tokens (tag-input) or one on/off choice (switch, toggle-button)."
+    "whenNotToUse": "Free text tokens (tag-input), one on/off choice (switch, toggle-button) or a fixed row of toggle pills (filter-pills)."
   },
   "examples": [
     {

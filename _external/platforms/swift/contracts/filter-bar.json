@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "filter-bar",
- "atlas": "1.67.4",
+ "atlas": "1.67.5",
  "status": "stable",
  "root": {
   "selector": ".atlas-filter-bar",
@@ -34,12 +34,20 @@
   }
  ],
  "aria": {
-  "aria-label": ".accessibilityLabel"
+  "aria-label": ".accessibilityLabel",
+  "aria-labelledby": ".accessibilityLabel(Text(...))"
  },
  "variants": {
   "data-size": [
    "sm",
    "md"
+  ],
+  "data-tone": [
+   "brand",
+   "info",
+   "success",
+   "warning",
+   "danger"
   ]
  },
  "props": {
@@ -71,20 +79,55 @@
    "attr": "data-count",
    "type": "string"
   },
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "brand",
+    "info",
+    "success",
+    "warning",
+    "danger"
+   ]
+  },
   "aria-label": {
    "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  },
+  "data-atlas-label-remove": {
+   "attr": "data-atlas-label-remove",
+   "type": "string"
+  },
+  "data-atlas-label-added": {
+   "attr": "data-atlas-label-added",
+   "type": "string"
+  },
+  "data-atlas-label-removed": {
+   "attr": "data-atlas-label-removed",
+   "type": "string"
+  },
+  "data-atlas-label-removed-last": {
+   "attr": "data-atlas-label-removed-last",
+   "type": "string"
+  },
+  "data-atlas-label-cleared": {
+   "attr": "data-atlas-label-cleared",
    "type": "string"
   }
  },
  "states": {
   "empty": {
-   "selector": "data-count=0 (no chips; list and Clear all hidden)"
+   "selector": "with no filters applied the list and Clear all are hidden, the empty text shows and data-count is 0"
   },
   "disabled": {
-   "selector": "button:disabled"
+   "selector": "a disabled Add filter or Clear all button is inert and takes the button disabled colours; a chip remove button with disabled is inert and its icon takes the disabled text colour"
   },
   "menu open": {
-   "selector": ".atlas-filter-bar__add[aria-expanded=\"true\"]"
+   "selector": "while the menu is open Add filter carries aria-expanded=\"true\" and takes the active background"
   }
  },
  "slots": {
@@ -148,8 +191,8 @@
   ],
   "name": {
    "from": [
-    "text",
-    "aria-label"
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
@@ -185,13 +228,14 @@
    "4.1.2",
    "4.1.3"
   ],
-  "minTarget": "24px (chip remove buttons and the buttons; 44px coarse pointer)",
+  "minTarget": "24px (chip remove buttons and the buttons; 44px on coarse pointers)",
   "notes": [
    "Each remove button is named with the whole filter (\"Remove filter: Status: Open\"); the chip itself is plain text, not a button.",
    "Adding, removing and clearing are announced (\"Filter removed: Status: Open. 1 active.\") through the shared polite live region.",
    "After a removal focus moves to the next chip remove button, else the previous, else Add filter. After Clear all focus moves to Add filter. It never falls to the body.",
    "Applied options leave the menu, so every menu item adds something new. When all are applied the Add button is hidden and focus goes to Clear all.",
-   "The chip text states both the field and the value; colour is never the only signal."
+   "The chip text states both the field and the value; colour is never the only signal.",
+   "The group is named with aria-label or aria-labelledby; role=group takes no name from its contents."
   ]
  },
  "tokens": [

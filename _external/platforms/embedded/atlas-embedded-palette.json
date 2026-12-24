@@ -1,6 +1,6 @@
 {
  "$pattern": "atlas.embedded/1",
- "version": "1.67.4",
+ "version": "1.67.5",
  "surfaces": [
   "embedded",
   "automotive",

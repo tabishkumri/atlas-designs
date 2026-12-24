@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "file-upload",
   "version": "1.0.0",
-  "atlas": "1.67.4",
+  "atlas": "1.67.5",
   "status": "stable",
   "description": "File chooser with an additive drop zone, validation, and a file list whose rows outlive the chooser: a type label, uploading, done and failed rows with a retry.",
   "root": {

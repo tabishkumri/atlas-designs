@@ -2781,7 +2781,7 @@
   "icon-lg": {
    "$type": "dimension",
    "$value": "{dimension/icon/lg}",
-   "$description": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar."
+   "$description": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar."
   },
   "avatar-sm": {
    "$type": "dimension",
@@ -2806,7 +2806,7 @@
   "tap-target": {
    "$type": "dimension",
    "$value": "{dimension/target/comfortable}",
-   "$description": "Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar."
+   "$description": "Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-bar, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar."
   },
   "icon-2xs": {
    "$type": "dimension",
@@ -2831,7 +2831,7 @@
   "target-min": {
    "$type": "dimension",
    "$value": "{dimension/target/min}",
-   "$description": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary and icon-button."
+   "$description": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar and icon-button."
   }
  },
  "space": {

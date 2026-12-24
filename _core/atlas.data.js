@@ -8388,7 +8388,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8448,7 +8448,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-tap-target",
    "l": "semantic",
    "t": "dimension",
-   "d": "Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar.",
+   "d": "Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-bar, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8508,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary and icon-button.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar and icon-button.",
    "m": {
     "base": [
      "",
@@ -15318,13 +15318,13 @@ window.ATLAS_DATA = {
     {
      "part": "chip",
      "selector": ".atlas-filter-bar__chip",
-     "required": true,
+     "required": false,
      "el": "li.atlas-tag"
     },
     {
      "part": "remove",
      "selector": ".atlas-tag__remove",
-     "required": true,
+     "required": false,
      "el": "button"
     },
     {
@@ -15366,15 +15366,15 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "empty",
-     "how": "data-count=0 (no chips; list and Clear all hidden)"
+     "how": "with no filters applied the list and Clear all are hidden, the empty text shows and data-count is 0"
     },
     {
      "name": "disabled",
-     "how": "button:disabled"
+     "how": "a disabled Add filter or Clear all button is inert and takes the button disabled colours; a chip remove button with disabled is inert and its icon takes the disabled text colour"
     },
     {
      "name": "menu open",
-     "how": ".atlas-filter-bar__add[aria-expanded=\"true\"]"
+     "how": "while the menu is open Add filter carries aria-expanded=\"true\" and takes the active background"
     }
    ],
    "a11y": {
@@ -15388,6 +15388,7 @@ window.ATLAS_DATA = {
     ],
     "aria": [
      "aria-label",
+     "aria-labelledby",
      "aria-haspopup",
      "aria-expanded",
      "aria-controls"
@@ -15402,13 +15403,14 @@ window.ATLAS_DATA = {
      "4.1.2",
      "4.1.3"
     ],
-    "minTarget": "24px (chip remove buttons and the buttons; 44px coarse pointer)",
+    "minTarget": "24px (chip remove buttons and the buttons; 44px on coarse pointers)",
     "notes": [
      "Each remove button is named with the whole filter (\"Remove filter: Status: Open\"); the chip itself is plain text, not a button.",
      "Adding, removing and clearing are announced (\"Filter removed: Status: Open. 1 active.\") through the shared polite live region.",
      "After a removal focus moves to the next chip remove button, else the previous, else Add filter. After Clear all focus moves to Add filter. It never falls to the body.",
      "Applied options leave the menu, so every menu item adds something new. When all are applied the Add button is hidden and focus goes to Clear all.",
-     "The chip text states both the field and the value; colour is never the only signal."
+     "The chip text states both the field and the value; colour is never the only signal.",
+     "The group is named with aria-label or aria-labelledby; role=group takes no name from its contents."
     ]
    },
    "keyboard": [
@@ -15446,7 +15448,15 @@ window.ATLAS_DATA = {
      "data-atlas-value",
      "data-size",
      "data-boxed",
-     "data-count"
+     "data-count",
+     "data-tone=brand|info|success|warning|danger",
+     "aria-label",
+     "aria-labelledby",
+     "data-atlas-label-remove",
+     "data-atlas-label-added",
+     "data-atlas-label-removed",
+     "data-atlas-label-removed-last",
+     "data-atlas-label-cleared"
     ],
     "properties": [
      "atlasFilterBar.filters"
@@ -15465,23 +15475,34 @@ window.ATLAS_DATA = {
     {
      "title": "Empty",
      "html": "<div class=\"atlas-filter-bar\" data-atlas-filter-bar role=\"group\" aria-label=\"Filters\">\n  <ul class=\"atlas-filter-bar__list\" aria-label=\"Applied filters\" hidden></ul>\n  <p class=\"atlas-filter-bar__empty\">No filters applied</p>\n  <button type=\"button\" class=\"atlas-button atlas-filter-bar__add\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"fb2-menu\" popovertarget=\"fb2-menu\">Add filter</button>\n  <div id=\"fb2-menu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-label=\"Add filter\" data-atlas-align=\"start\">\n    <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-field=\"owner\" data-atlas-value=\"me\">Owner: Me</button>\n  </div>\n  <button type=\"button\" class=\"atlas-button atlas-filter-bar__clear\" hidden>Clear all</button>\n</div>"
+    },
+    {
+     "title": "Small, boxed",
+     "html": "<div class=\"atlas-filter-bar\" data-atlas-filter-bar data-size=\"sm\" data-boxed role=\"group\" aria-label=\"Filters\">\n  <ul class=\"atlas-filter-bar__list\" aria-label=\"Applied filters\">\n    <li class=\"atlas-tag atlas-filter-bar__chip\" data-atlas-field=\"owner\" data-atlas-value=\"me\">\n      <span class=\"atlas-tag__label\">Owner: Me</span>\n      <button type=\"button\" class=\"atlas-tag__remove\" aria-label=\"Remove filter: Owner: Me\">\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\"/></svg>\n      </button>\n    </li>\n    <li class=\"atlas-tag atlas-filter-bar__chip\" data-atlas-field=\"status\" data-atlas-value=\"open\">\n      <span class=\"atlas-tag__label\">Status: Open</span>\n      <button type=\"button\" class=\"atlas-tag__remove\" aria-label=\"Remove filter: Status: Open\">\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\"/></svg>\n      </button>\n    </li>\n  </ul>\n  <p class=\"atlas-filter-bar__empty\" hidden>No filters applied</p>\n  <button type=\"button\" class=\"atlas-button atlas-filter-bar__add\" aria-haspopup=\"menu\"\n          aria-expanded=\"false\" aria-controls=\"fb3-menu\" popovertarget=\"fb3-menu\">Add filter</button>\n  <div id=\"fb3-menu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-label=\"Add filter\" data-atlas-align=\"start\">\n    <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\"\n            data-atlas-field=\"priority\" data-atlas-value=\"high\">Priority: High</button>\n  </div>\n  <button type=\"button\" class=\"atlas-button atlas-filter-bar__clear\">Clear all</button>\n</div>"
+    },
+    {
+     "title": "Translated labels",
+     "html": "<div lang=\"es\" data-atlas-label-remove=\"Quitar filtro: {name}\" data-atlas-label-added=\"Filtro anadido: {name}. {count} activos.\" data-atlas-label-removed=\"Filtro quitado: {name}. {count} activos.\" data-atlas-label-removed-last=\"Filtro quitado: {name}. Sin filtros activos.\" data-atlas-label-cleared=\"Todos los filtros quitados. Sin filtros activos.\">\n  <div class=\"atlas-filter-bar\" data-atlas-filter-bar role=\"group\" aria-label=\"Filtros\">\n    <ul class=\"atlas-filter-bar__list\" aria-label=\"Filtros aplicados\">\n      <li class=\"atlas-tag atlas-filter-bar__chip\" data-atlas-field=\"status\" data-atlas-value=\"open\">\n        <span class=\"atlas-tag__label\">Estado: Abierto</span>\n        <button type=\"button\" class=\"atlas-tag__remove\" aria-label=\"Quitar filtro: Estado: Abierto\">\n          <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\"/></svg>\n        </button>\n      </li>\n    </ul>\n    <p class=\"atlas-filter-bar__empty\" hidden>Sin filtros aplicados</p>\n    <button type=\"button\" class=\"atlas-button atlas-filter-bar__add\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"fb4-menu\" popovertarget=\"fb4-menu\">Anadir filtro</button>\n    <div id=\"fb4-menu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-label=\"Anadir filtro\" data-atlas-align=\"start\">\n      <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-field=\"owner\" data-atlas-value=\"me\">Propietario: Yo</button>\n    </div>\n    <button type=\"button\" class=\"atlas-button atlas-filter-bar__clear\">Quitar todo</button>\n  </div>\n</div>"
     }
    ],
    "doDont": {
     "do": [
+     "Name the group with aria-label or aria-labelledby",
      "Write chips as \"Field: Value\" so each one stands alone",
      "Keep the menu flat: one menu item per field and value"
     ],
     "dont": [
      "Use it for a single toggle (use toggle-button or segmented-control)",
-     "Put anything but menu items inside the menu"
+     "Put anything but menu items inside the menu",
+     "Leave the group unnamed: role=group takes its name only from aria-label or aria-labelledby"
     ]
    },
    "related": [
     "tag",
     "menu",
     "tag-input",
-    "toolbar"
+    "toolbar",
+    "filter-pills"
    ],
    "ai": {
     "usageHints": [
@@ -15489,10 +15510,13 @@ window.ATLAS_DATA = {
      "The menu is the Atlas menu; give each item the same data-atlas-field and data-atlas-value as the chip it adds",
      "Listen to atlas:change on the bar to re-query; detail.filters is the full list",
      "Set data-size=\"sm\" for table toolbars; data-boxed gives it a surface",
-     "Server render the chips and the matching menu options will be removed for you"
+     "Server render the chips and the matching menu options will be removed for you",
+     "The enhancer keeps data-count at the number of applied chips, hides the list, Clear all and the empty text to match, and hides Add filter while every menu option is applied",
+     "Translate the enhancer's messages with data-atlas-label-* on the bar or an ancestor: remove (default \"Remove filter: {name}\"), added (\"Filter added: {name}. {count} active.\"), removed (\"Filter removed: {name}. {count} active.\"), removed-last (\"Filter removed: {name}. No filters active.\") and cleared (\"All filters cleared. No filters active.\")",
+     "data-tone on the bar (brand, info, success, warning, danger) tones chips the enhancer adds; set data-tone on a server-rendered chip itself"
     ],
     "whenToUse": "Showing and editing the filters applied to a table, list or dashboard.",
-    "whenNotToUse": "Free text tokens (tag-input) or one on/off choice (switch, toggle-button)."
+    "whenNotToUse": "Free text tokens (tag-input), one on/off choice (switch, toggle-button) or a fixed row of toggle pills (filter-pills)."
    },
    "canvas": {
     "accepts": [
@@ -15510,6 +15534,7 @@ window.ATLAS_DATA = {
     "--atlas-color-action-secondary-border",
     "--atlas-color-bg-surface",
     "--atlas-color-border-default",
+    "--atlas-color-text-disabled",
     "--atlas-component-filter-bar-add-bg",
     "--atlas-component-filter-bar-add-text",
     "--atlas-component-filter-bar-empty-text",
@@ -15518,7 +15543,8 @@ window.ATLAS_DATA = {
     "--atlas-radius-surface",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
-    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
    ]
@@ -35811,6 +35837,11 @@ window.ATLAS_DATA = {
    "version": "1.67.4",
    "date": "2026-12-24",
    "summary": "Atlas Design 1.67.4: component review 21, file-upload, fixed in place. The enhancer's Remove button no longer double-fires atlas:change or overwrites the removal announcement: the internal guard that was read but never set now wraps the native input and change events, so removing announces \"{name} removed\" once, repeated rejection reasons are announced once rather than per file, and files added by drag and drop fire the same native events as removals. Rows the enhancer builds now carry the .atlas-file-upload__type label from the extension or MIME subtype, files under 1 KB show their byte size instead of 0 kB, the selection and file-cap announcements are singular-aware (data-atlas-label-selected-one, -selected-other, -too-many-one and -too-many-other), and aria-disabled=\"true\" on the root now blocks picked files as well as drops and dragover highlighting. Section 27 drops the two dead rules that repeated the base item's flex-wrap and background, and an empty .atlas-file-upload__list is hidden, so the list the enhancer creates up front no longer adds a 12px gap under the zone. The spec lists the .atlas-file-upload__instructions and .atlas-file-upload__icon parts it styles and uses (marking .atlas-file-upload__name optional, since only rows carry it), adds the invalid state and writes all states in words, names the eight data-atlas-label-* hooks, aria-disabled, aria-busy and aria-invalid in the documented API with their defaults and placeholders, adds a Translated labels example, corrects the uploading row's progress name to \"Uploading november-2026.pdf\" with a hint that the row already labels the bar, explains that a validation-rejected row needs no retry while a failed upload does, and adds a Don't against hiding the native input. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.4."
+  },
+  {
+   "version": "1.67.5",
+   "date": "2026-12-24",
+   "summary": "Atlas Design 1.67.5: component review 22, filter-bar, fixed in place. On coarse pointers the Add filter and Clear all buttons now reach the 44px tap target (the filter-bar rule was overriding the button coarse-pointer rule); a disabled chip remove button takes the disabled text colour and the not-allowed cursor; the 24px floors use --atlas-size-target-min instead of the icon size token, and the redundant align-self rule on the chip remove button is gone. Accessible-name sources for a role=group root are now [\"aria-label\", \"aria-labelledby\"] with both props carried in the core and four native contracts (six group-rooted components benefit: color-picker, filter-bar, filter-pills, range-slider, split-button, transfer-list). The filter-bar spec marks chip and remove optional, writes all three states in words, documents the five data-atlas-label-* keys and data-tone with their defaults and placeholders, adds a Small, boxed example and a Translated labels example, explains that data-count mirrors the applied count, names filter-pills in whenNotToUse and related, adds the group-name Do and Don't, and lists its tokens to match section 95. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.5."
   }
  ],
  "colorPalettes": {

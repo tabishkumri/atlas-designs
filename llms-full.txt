@@ -1,6 +1,6 @@
-# Atlas Design 1.67.4, full documentation
+# Atlas Design 1.67.5, full documentation
 
-# Atlas Design 1.67.4: Overview
+# Atlas Design 1.67.5: Overview
 
 What Atlas is and how it is built.
 
@@ -113,7 +113,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.67.4'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.67.5'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -174,7 +174,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.67.4: Components
+# Atlas Design 1.67.5: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -730,19 +730,19 @@ Canonical:
 Row of applied filter chips with remove buttons, an Add filter menu and Clear all. Announces changes, keeps focus, wraps in narrow containers. [See it live](../../index.html#c/filter-bar).
 
 - **Use for:** Showing and editing the filters applied to a table, list or dashboard.
-- **Not for:** Free text tokens (tag-input) or one on/off choice (switch, toggle-button).
+- **Not for:** Free text tokens (tag-input), one on/off choice (switch, toggle-button) or a fixed row of toggle pills (filter-pills).
 - **Type:** component. **CSS section:** `filter-bar`. **JS enhancer:** `filter-bar`. **Native base:** ul of chips with buttons, menu button. **Status:** stable.
-- **Anatomy:** `.atlas-filter-bar`, `.atlas-filter-bar__list`, `.atlas-filter-bar__chip`, `.atlas-tag__remove`, `.atlas-filter-bar__add`, `.atlas-menu`, `.atlas-filter-bar__clear` (optional), `.atlas-filter-bar__empty` (optional)
+- **Anatomy:** `.atlas-filter-bar`, `.atlas-filter-bar__list`, `.atlas-filter-bar__chip` (optional), `.atlas-tag__remove` (optional), `.atlas-filter-bar__add`, `.atlas-menu`, `.atlas-filter-bar__clear` (optional), `.atlas-filter-bar__empty` (optional)
 - **Variants:** `data-boxed` (present); `data-size` sm / md
-- **States:** empty (`data-count=0 (no chips; list and Clear all hidden)`), disabled (`button:disabled`), menu open (`.atlas-filter-bar__add[aria-expanded="true"]`)
+- **States:** empty (`with no filters applied the list and Clear all are hidden, the empty text shows and data-count is 0`), disabled (`a disabled Add filter or Clear all button is inert and takes the button disabled colours; a chip remove button with disabled is inert and its icon takes the disabled text colour`), menu open (`while the menu is open Add filter carries aria-expanded="true" and takes the active background`)
 - **Keyboard:** Tab, Shift+Tab: Move through the chip remove buttons, Add filter and Clear all (one tab stop each); Enter, Space: On a remove button: remove the chip. On Add filter: open the menu. On Clear all: remove every chip; ArrowDown, ArrowUp: On Add filter: open the menu on the first or last item. In the menu: move between items; Enter, Space: On a menu item: add the filter and close the menu; Escape: Close the menu and return focus to Add filter
-- **Accessibility:** Group of removable chips (buttons) plus an APG menu button; changes announced through a polite live region; roles group, list, listitem, menu, menuitem; min target 24px (chip remove buttons and the buttons; 44px coarse pointer). Each remove button is named with the whole filter ("Remove filter: Status: Open"); the chip itself is plain text, not a button. Adding, removing and clearing are announced ("Filter removed: Status: Open. 1 active.") through the shared polite live region. After a removal focus moves to the next chip remove button, else the previous, else Add filter. After Clear all focus moves to Add filter. It never falls to the body. Applied options leave the menu, so every menu item adds something new. When all are applied the Add button is hidden and focus goes to Clear all. The chip text states both the field and the value; colour is never the only signal.
+- **Accessibility:** Group of removable chips (buttons) plus an APG menu button; changes announced through a polite live region; roles group, list, listitem, menu, menuitem; min target 24px (chip remove buttons and the buttons; 44px on coarse pointers). Each remove button is named with the whole filter ("Remove filter: Status: Open"); the chip itself is plain text, not a button. Adding, removing and clearing are announced ("Filter removed: Status: Open. 1 active.") through the shared polite live region. After a removal focus moves to the next chip remove button, else the previous, else Add filter. After Clear all focus moves to Add filter. It never falls to the body. Applied options leave the menu, so every menu item adds something new. When all are applied the Add button is hidden and focus goes to Clear all. The chip text states both the field and the value; colour is never the only signal. The group is named with aria-label or aria-labelledby; role=group takes no name from its contents.
 - **Events:** `atlas:change`
-- **API:** attributes `data-atlas-filter-bar`, `data-atlas-field`, `data-atlas-value`, `data-size`, `data-boxed`, `data-count`; properties `atlasFilterBar.filters`; methods `atlasFilterBar.add(field, value, label)`, `atlasFilterBar.remove(field, value)`, `atlasFilterBar.clear()`
-- **Do:** Write chips as "Field: Value" so each one stands alone; Keep the menu flat: one menu item per field and value
-- **Don't:** Use it for a single toggle (use toggle-button or segmented-control); Put anything but menu items inside the menu
-- **Notes:** Chips are li.atlas-tag.atlas-filter-bar__chip with data-atlas-field and data-atlas-value. The menu is the Atlas menu; give each item the same data-atlas-field and data-atlas-value as the chip it adds. Listen to atlas:change on the bar to re-query; detail.filters is the full list. Set data-size="sm" for table toolbars; data-boxed gives it a surface. Server render the chips and the matching menu options will be removed for you.
-- **Related:** tag, menu, tag-input, toolbar
+- **API:** attributes `data-atlas-filter-bar`, `data-atlas-field`, `data-atlas-value`, `data-size`, `data-boxed`, `data-count`, `data-tone=brand\|info\|success\|warning\|danger`, `aria-label`, `aria-labelledby`, `data-atlas-label-remove`, `data-atlas-label-added`, `data-atlas-label-removed`, `data-atlas-label-removed-last`, `data-atlas-label-cleared`; properties `atlasFilterBar.filters`; methods `atlasFilterBar.add(field, value, label)`, `atlasFilterBar.remove(field, value)`, `atlasFilterBar.clear()`
+- **Do:** Name the group with aria-label or aria-labelledby; Write chips as "Field: Value" so each one stands alone; Keep the menu flat: one menu item per field and value
+- **Don't:** Use it for a single toggle (use toggle-button or segmented-control); Put anything but menu items inside the menu; Leave the group unnamed: role=group takes its name only from aria-label or aria-labelledby
+- **Notes:** Chips are li.atlas-tag.atlas-filter-bar__chip with data-atlas-field and data-atlas-value. The menu is the Atlas menu; give each item the same data-atlas-field and data-atlas-value as the chip it adds. Listen to atlas:change on the bar to re-query; detail.filters is the full list. Set data-size="sm" for table toolbars; data-boxed gives it a surface. Server render the chips and the matching menu options will be removed for you. The enhancer keeps data-count at the number of applied chips, hides the list, Clear all and the empty text to match, and hides Add filter while every menu option is applied. Translate the enhancer's messages with data-atlas-label-* on the bar or an ancestor: remove (default "Remove filter: {name}"), added ("Filter added: {name}. {count} active."), removed ("Filter removed: {name}. {count} active."), removed-last ("Filter removed: {name}. No filters active.") and cleared ("All filters cleared. No filters active."). data-tone on the bar (brand, info, success, warning, danger) tones chips the enhancer adds; set data-tone on a server-rendered chip itself.
+- **Related:** tag, menu, tag-input, toolbar, filter-pills
 
 Canonical:
 
@@ -4056,7 +4056,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.67.4: Tokens
+# Atlas Design 1.67.5: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
 
@@ -5385,17 +5385,17 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-control-lg` | `3rem` | `--atlas-dimension-control-lg` | Height role for large and touch-first controls; its own control dimension value with compact and spacious steps. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 | `--atlas-size-icon-sm` | `1rem` | `--atlas-dimension-icon-sm` | 16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
 | `--atlas-size-icon-md` | `1.25rem` | `--atlas-dimension-icon-md` | 20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar. |  |
-| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar. |  |
+| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar. |  |
 | `--atlas-size-avatar-sm` | `1.5rem` | `--atlas-dimension-avatar-sm` | Small avatar size role (24px). Used by avatar. |  |
 | `--atlas-size-avatar-md` | `2rem` | `--atlas-dimension-avatar-md` | Default avatar size role (32px). Used by avatar. |  |
 | `--atlas-size-avatar-lg` | `2.5rem` | `--atlas-dimension-avatar-lg` | Large avatar size role (40px). Used by avatar. |  |
 | `--atlas-size-avatar-xl` | `4rem` | `--atlas-dimension-avatar-xl` | Extra-large avatar size role (64px). Used by avatar. |  |
-| `--atlas-size-tap-target` | `2.75rem` | `--atlas-dimension-target-comfortable` | Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar. |  |
+| `--atlas-size-tap-target` | `2.75rem` | `--atlas-dimension-target-comfortable` | Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-bar, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar. |  |
 | `--atlas-size-icon-2xs` | `0.5rem` | `--atlas-dimension-icon-2xs` | 8px glyph and indicator size role. Used by accordion, breadcrumb, data-grid, disclosure, export-menu, menu, navbar, select, sidenav, table, toc and tree-view. |  |
 | `--atlas-size-icon-xs` | `0.75rem` | `--atlas-dimension-icon-xs` | 12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input. |  |
 | `--atlas-size-icon-xl` | `2rem` | `--atlas-dimension-icon-xl` | 32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag. |  |
 | `--atlas-size-icon-2xl` | `2.5rem` | `--atlas-dimension-icon-2xl` | 40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton. |  |
-| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary and icon-button. |  |
+| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar and icon-button. |  |
 
 ### State roles
 
@@ -6748,7 +6748,7 @@ Total 683 tokens.
 
 ---
 
-# Atlas Design 1.67.4: Accessibility
+# Atlas Design 1.67.5: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7067,7 +7067,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.67.4: Governance
+# Atlas Design 1.67.5: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7075,7 +7075,7 @@ Ownership of core, changes by RFC pull request, semver, deprecation, the changel
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.67.4 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.67.5 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7143,7 +7143,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.67.4: Platforms
+# Atlas Design 1.67.5: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7151,7 +7151,7 @@ The platform matrix, the generated token exports and the native contracts and pr
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.67.4, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.67.5, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

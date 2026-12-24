@@ -1069,6 +1069,7 @@ const contractExampleDocs = [];
     const { sel, rootA } = specRoot(s);
     const ob = obs.get(sel) || { tags: new Set(), attrs: new Map() };
     const el = parseEls(rootA && rootA.el);
+    const rootRoleGroup = /role=["']?group\b/i.test(String((rootA && rootA.el) || ''));
     for (const tag of [...ob.tags].sort()) if (!el.includes(tag)) el.push(tag);
     if (!el.length) for (const tag of parseEls(s.native)) if (!el.includes(tag)) el.push(tag);
     if (!el.length) el.push('div');
@@ -1161,6 +1162,10 @@ const contractExampleDocs = [];
       const vals = [...valsSet];
       if (vals.every((v) => v === '' || v === 'true' || v === 'false')) props[k] = { attr: k, type: 'boolean' };
     }
+    if (rootRoleGroup) {
+      if (!props['aria-label']) props['aria-label'] = { attr: 'aria-label', type: 'string' };
+      if (!props['aria-labelledby']) props['aria-labelledby'] = { attr: 'aria-labelledby', type: 'string' };
+    }
     if (s.name === 'button') {
       props.type = { attr: 'type', type: 'enum', values: ['button', 'submit', 'reset'], default: 'button', required: true, requiredFor: ['button'] };
     }
@@ -1191,7 +1196,7 @@ const contractExampleDocs = [];
 
     const a11y = {
       role: s.a11y?.roles?.length ? (s.a11y.roles.length === 1 ? s.a11y.roles[0] : s.a11y.roles) : (s.a11y?.pattern || 'generic'),
-      name: { from: s.name === 'text-field' ? ['label', 'aria-label', 'aria-labelledby'] : s.name === 'dialog' ? ['aria-labelledby', 'aria-label'] : (s.name === 'button' || (s.a11y?.aria || []).includes('aria-label')) ? ['text', 'aria-label'] : ['text'] },
+      name: { from: Array.isArray(s.a11y?.nameFrom) ? s.a11y.nameFrom : rootRoleGroup ? ['aria-label', 'aria-labelledby'] : s.name === 'text-field' ? ['label', 'aria-label', 'aria-labelledby'] : s.name === 'dialog' ? ['aria-labelledby', 'aria-label'] : (s.name === 'button' || (s.a11y?.aria || []).includes('aria-label')) ? ['text', 'aria-label'] : ['text'] },
       requiredAttrs: [],
     };
     if (s.name === 'text-field') a11y.labelRequired = true;

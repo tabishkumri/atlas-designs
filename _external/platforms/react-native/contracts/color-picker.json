@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "color-picker",
- "atlas": "1.67.4",
+ "atlas": "1.67.5",
  "status": "stable",
  "root": {
   "selector": ".atlas-color-picker",
@@ -26,7 +26,8 @@
   }
  ],
  "aria": {
-  "aria-label": "accessibilityLabel"
+  "aria-label": "accessibilityLabel",
+  "aria-labelledby": "aria-labelledby"
  },
  "variants": {
   "data-variant": [
@@ -85,6 +86,10 @@
   },
   "aria-label": {
    "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
    "type": "string"
   }
  },
@@ -178,7 +183,8 @@
   ],
   "name": {
    "from": [
-    "text"
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],

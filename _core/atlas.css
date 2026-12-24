@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.67.4: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.67.5: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -11061,12 +11061,13 @@
     padding: 0;
     list-style: none;
   }
-  .atlas-filter-bar__chip { min-block-size: max(var(--_h), var(--atlas-size-icon-lg)); max-inline-size: 100%; }
-  .atlas-filter-bar__chip .atlas-tag__remove { align-self: center; }
+  .atlas-filter-bar__chip { min-block-size: max(var(--_h), var(--atlas-size-target-min)); max-inline-size: 100%; }
+  .atlas-filter-bar__chip .atlas-tag__remove:disabled { color: var(--atlas-color-text-disabled); cursor: not-allowed; }
 
   .atlas-filter-bar__empty { margin: 0; color: var(--atlas-component-filter-bar-empty-text); }
 
-  .atlas-filter-bar > .atlas-button { --_h: inherit; min-block-size: max(var(--_h), var(--atlas-size-icon-lg)); font-size: inherit; }
+  .atlas-filter-bar > .atlas-button { --_h: inherit; min-block-size: max(var(--_h), var(--atlas-size-target-min)); font-size: inherit; }
+  @media (pointer: coarse) { .atlas-filter-bar > .atlas-button { min-block-size: max(var(--_h), var(--atlas-size-tap-target)); } }
   .atlas-filter-bar__add {
     --_bg: var(--atlas-component-filter-bar-add-bg);
     --_bg-hover: var(--atlas-color-action-secondary-bg-hover);

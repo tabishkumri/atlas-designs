@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "range-slider",
- "atlas": "1.67.4",
+ "atlas": "1.67.5",
  "status": "stable",
  "root": {
   "selector": ".atlas-range-slider",
@@ -22,7 +22,8 @@
   }
  ],
  "aria": {
-  "aria-labelledby": "Semantics(label: ...) from the label widget"
+  "aria-labelledby": "Semantics(label: ...) from the label widget",
+  "aria-label": "Semantics(label: ...)"
  },
  "variants": {
   "data-orientation": [
@@ -93,6 +94,10 @@
   },
   "aria-labelledby": {
    "attr": "aria-labelledby",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
    "type": "string"
   }
  },
@@ -199,7 +204,8 @@
   ],
   "name": {
    "from": [
-    "text"
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
