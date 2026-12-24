@@ -6,9 +6,9 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 17 of 116. Last reviewed: date-range (24 Dec 2026, main b5ed2bc). Entries 9-17 are in component-review-09-10.md, component-review-11.md through component-review-17.md (not yet merged into this file).
-- Next: error-summary (18 of 116).
-- Status: the Mac is reachable again (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907); the remaining recorded fixes are open and applied in the build loop, proven before any finding is marked fixed.
+- Reviewed: 18 of 116. Last reviewed: error-summary (24 Dec 2026, main e3fe3c3); its findings shipped in Atlas Design 1.67.1 (commit 5dc1b93, release 496109644), entry in component-review-18.md. Entries 9-18 are in component-review-09-10.md, component-review-11.md through component-review-18.md (not yet merged into this file).
+- Next: fab (19 of 116).
+- Status: the Mac is reachable (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907) and the error-summary fixes in 1.67.1 (commit 5dc1b93); the remaining recorded fixes are open and applied in the build loop, proven before any finding is marked fixed.
 
 ## Systemic fixes shipped in 1.67.0
 
