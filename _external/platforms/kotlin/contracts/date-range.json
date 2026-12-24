@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "date-range",
- "atlas": "1.67.1",
+ "atlas": "1.67.2",
  "status": "stable",
  "root": {
   "selector": ".atlas-date-range",
@@ -180,7 +180,8 @@
   ],
   "name": {
    "from": [
-    "text"
+    "text",
+    "aria-label"
    ]
   },
   "requiredAttrs": [],

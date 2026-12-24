@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "bottom-navigation",
- "atlas": "1.67.1",
+ "atlas": "1.67.2",
  "status": "stable",
  "root": {
   "selector": ".atlas-bottom-nav",
@@ -144,7 +144,8 @@
   "role": "Navigation landmark with links (not a tablist)",
   "name": {
    "from": [
-    "text"
+    "text",
+    "aria-label"
    ]
   },
   "requiredAttrs": [],

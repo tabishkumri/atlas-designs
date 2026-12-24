@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "prose",
   "version": "1.0.0",
-  "atlas": "1.67.1",
+  "atlas": "1.67.2",
   "status": "stable",
   "description": "Long-form content (articles, help pages, policies, release notes) written in plain semantic HTML inside one container.",
   "root": {

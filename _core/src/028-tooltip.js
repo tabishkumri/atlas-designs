@@ -57,5 +57,6 @@ const init$T = enhancer('.atlas-tooltip', (el) => {
     if (e.key === 'Escape' && isOpen(el)) { e.preventDefault(); e.stopPropagation(); hide('escape'); }
   }, true);
   d.add(() => { clearTimeout(showTimer); clearTimeout(hideTimer); hide(); });
+  return d.run;
 });
 

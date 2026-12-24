@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "badge",
- "atlas": "1.67.1",
+ "atlas": "1.67.2",
  "status": "stable",
  "root": {
   "selector": ".atlas-badge",
@@ -91,7 +91,8 @@
   "role": "Static text label",
   "name": {
    "from": [
-    "text"
+    "text",
+    "aria-label"
    ]
   },
   "requiredAttrs": [],

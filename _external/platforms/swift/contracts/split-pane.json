@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "split-pane",
- "atlas": "1.67.1",
+ "atlas": "1.67.2",
  "status": "stable",
  "root": {
   "selector": ".atlas-split-pane",
@@ -113,7 +113,8 @@
   "role": "separator",
   "name": {
    "from": [
-    "text"
+    "text",
+    "aria-label"
    ]
   },
   "requiredAttrs": [],

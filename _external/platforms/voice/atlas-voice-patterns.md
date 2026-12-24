@@ -1,4 +1,4 @@
-# Atlas Design 1.67.1: voice and conversational patterns
+# Atlas Design 1.67.2: voice and conversational patterns
 
 How a voice agent or conversational UI applies the Atlas contracts and `atlas-voice-tokens.json` to common flows. The machine-readable prompt tokens stay in `_external/platforms/voice/atlas-voice-tokens.json`; this page is the pattern guide.
 

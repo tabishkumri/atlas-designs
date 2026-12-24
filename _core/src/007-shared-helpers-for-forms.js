@@ -50,7 +50,7 @@ const isDisabled = (el) => el.disabled || el.getAttribute('aria-disabled') === '
 // aria-disabled and aria-busy preserve focus, so block their native click activation here.
 // This runs in capture before button-level and delegated application click handlers.
 document.addEventListener('click', (e) => {
-  const inactive = e.target.closest?.('.atlas-button[aria-disabled="true"], .atlas-button[aria-busy="true"], .atlas-icon-button[aria-disabled="true"], .atlas-icon-button[aria-busy="true"]');
+  const inactive = e.target.closest?.('.atlas-button[aria-disabled="true"], .atlas-button[aria-busy="true"], .atlas-icon-button[aria-disabled="true"], .atlas-icon-button[aria-busy="true"], .atlas-fab[aria-disabled="true"]');
   if (!inactive) return;
   e.preventDefault();
   e.stopImmediatePropagation();

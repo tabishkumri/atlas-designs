@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "rating",
- "atlas": "1.67.1",
+ "atlas": "1.67.2",
  "status": "stable",
  "root": {
   "selector": ".atlas-rating",
@@ -150,7 +150,8 @@
   ],
   "name": {
    "from": [
-    "text"
+    "text",
+    "aria-label"
    ]
   },
   "requiredAttrs": [],

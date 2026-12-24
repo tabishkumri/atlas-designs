@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "footer",
   "version": "1.0.0",
-  "atlas": "1.67.1",
+  "atlas": "1.67.2",
   "status": "stable",
   "description": "Page footer: a row of links, an optional legal line, and a top rule. <footer> at body level is the contentinfo landmark.",
   "root": {
@@ -57,7 +57,8 @@
     "role": "contentinfo",
     "name": {
       "from": [
-        "text"
+        "text",
+        "aria-label"
       ]
     },
     "requiredAttrs": [],

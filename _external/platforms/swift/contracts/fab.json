@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "fab",
- "atlas": "1.67.1",
+ "atlas": "1.67.2",
  "status": "stable",
  "root": {
   "selector": ".atlas-fab",
@@ -90,7 +90,7 @@
   },
   "data-atlas-tooltip-off": {
    "attr": "data-atlas-tooltip-off",
-   "type": "string"
+   "type": "boolean"
   },
   "aria-disabled": {
    "attr": "aria-disabled",
@@ -116,7 +116,10 @@
    "selector": ":focus-visible"
   },
   "disabled": {
-   "selector": "[aria-disabled=true]"
+   "selector": ":disabled"
+  },
+  "disabled-focusable": {
+   "selector": "[aria-disabled=\"true\"]"
   },
   "collapsed": {
    "selector": "[data-collapsed]"
@@ -142,7 +145,8 @@
   "role": "Native button",
   "name": {
    "from": [
-    "text"
+    "text",
+    "aria-label"
    ]
   },
   "requiredAttrs": [],

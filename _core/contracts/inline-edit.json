@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "inline-edit",
   "version": "1.0.0",
-  "atlas": "1.67.1",
+  "atlas": "1.67.2",
   "status": "stable",
   "description": "Text that becomes an input in place. Enter or F2 starts editing, Enter saves, Escape cancels, focus returns to the text and the result is announced.",
   "root": {
@@ -149,7 +149,8 @@
     ],
     "name": {
       "from": [
-        "text"
+        "text",
+        "aria-label"
       ]
     },
     "requiredAttrs": [],

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "bottom-navigation",
   "version": "1.0.0",
-  "atlas": "1.67.1",
+  "atlas": "1.67.2",
   "status": "stable",
   "description": "Bottom navigation bar of 3 to 5 top-level destinations for small screens: active state, badges, safe-area inset, optional hide on large screens.",
   "root": {
@@ -120,7 +120,8 @@
     "role": "Navigation landmark with links (not a tablist)",
     "name": {
       "from": [
-        "text"
+        "text",
+        "aria-label"
       ]
     },
     "requiredAttrs": [],

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "menubar",
   "version": "1.0.0",
-  "atlas": "1.67.1",
+  "atlas": "1.67.2",
   "status": "stable",
   "description": "Horizontal bar of menu triggers (File, Edit, View) with roving tabindex, arrows between triggers, submenus, typeahead and -aware keys.",
   "root": {
@@ -95,7 +95,8 @@
     ],
     "name": {
       "from": [
-        "text"
+        "text",
+        "aria-label"
       ]
     },
     "requiredAttrs": [],

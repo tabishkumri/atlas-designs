@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "bottom-sheet",
   "version": "1.0.0",
-  "atlas": "1.67.1",
+  "atlas": "1.67.2",
   "status": "stable",
   "description": "Sheet that rises from the bottom in a native dialog: modal or non-modal, drag handle, optional snap heights, safe-area aware. Centred dialog from 48rem.",
   "root": {
@@ -123,7 +123,8 @@
     "role": "dialog",
     "name": {
       "from": [
-        "text"
+        "text",
+        "aria-label"
       ]
     },
     "requiredAttrs": [],

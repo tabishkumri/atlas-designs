@@ -1102,7 +1102,7 @@ const contractExampleDocs = [];
     // Seed props from the spec's declared API (api.attributes) before merging observed example attributes,
     // so every documented attribute reaches the core contract and the four native contracts even when no example sets it.
     const BOOL_HTML = new Set(['disabled', 'required', 'readonly', 'checked', 'selected', 'multiple', 'open', 'hidden', 'inert', 'autofocus', 'novalidate', 'formnovalidate', 'reversed', 'loop', 'muted', 'controls', 'autoplay', 'playsinline', 'allowfullscreen', 'ismap', 'defer', 'async', 'nomodule', 'itemscope', 'range']);
-    const BOOL_DATA = new Set(['data-atlas-readonly', 'data-atlas-indeterminate', 'data-atlas-all', 'data-atlas-keep-open', 'data-atlas-loop', 'data-atlas-dismiss', 'data-atlas-closable', 'data-atlas-roving', 'data-atlas-show-today']);
+    const BOOL_DATA = new Set(['data-atlas-readonly', 'data-atlas-indeterminate', 'data-atlas-all', 'data-atlas-keep-open', 'data-atlas-loop', 'data-atlas-dismiss', 'data-atlas-closable', 'data-atlas-roving', 'data-atlas-show-today', 'data-atlas-tooltip-off']);
     const seeded = new Set();
     for (const rawEntry of s.api?.attributes || []) {
       const entry = String(rawEntry).trim();
@@ -1191,7 +1191,7 @@ const contractExampleDocs = [];
 
     const a11y = {
       role: s.a11y?.roles?.length ? (s.a11y.roles.length === 1 ? s.a11y.roles[0] : s.a11y.roles) : (s.a11y?.pattern || 'generic'),
-      name: { from: s.name === 'button' ? ['text', 'aria-label'] : s.name === 'text-field' ? ['label', 'aria-label', 'aria-labelledby'] : s.name === 'dialog' ? ['aria-labelledby', 'aria-label'] : ['text'] },
+      name: { from: s.name === 'text-field' ? ['label', 'aria-label', 'aria-labelledby'] : s.name === 'dialog' ? ['aria-labelledby', 'aria-label'] : (s.name === 'button' || (s.a11y?.aria || []).includes('aria-label')) ? ['text', 'aria-label'] : ['text'] },
       requiredAttrs: [],
     };
     if (s.name === 'text-field') a11y.labelRequired = true;

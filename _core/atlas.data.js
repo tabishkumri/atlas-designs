@@ -14518,7 +14518,11 @@ window.ATLAS_DATA = {
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=true]"
+     "how": ":disabled"
+    },
+    {
+     "name": "disabled-focusable",
+     "how": "[aria-disabled=\"true\"]"
     },
     {
      "name": "collapsed",
@@ -14569,7 +14573,9 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-body-small-weight",
-    "--atlas-typography-heading-h5-size"
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-weight"
    ],
    "a11y": {
     "pattern": "Native button",
@@ -14637,6 +14643,10 @@ window.ATLAS_DATA = {
      "html": "<div class=\"atlas-cluster\" data-align=\"center\">\n  <button type=\"button\" class=\"atlas-fab\" data-extended><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12.5 4.5 3 3L7 16H4v-3z\"/></svg><span class=\"atlas-fab__label\">Compose</span></button>\n  <button type=\"button\" class=\"atlas-fab\" data-extended data-variant=\"secondary\" data-size=\"sm\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 4v12M4 10h12\"/></svg><span class=\"atlas-fab__label\">New item</span></button>\n  <button type=\"button\" class=\"atlas-fab\" data-extended data-collapsed><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12.5 4.5 3 3L7 16H4v-3z\"/></svg><span class=\"atlas-fab__label\">Collapsed (label kept for screen readers)</span></button>\n</div>"
     },
     {
+     "title": "Collapse on scroll",
+     "html": "<div class=\"atlas-border atlas-radius-lg atlas-bg-canvas ds-stage\">\n  <div class=\"ds-stage ds-pad-3\" id=\"fab-scroll-demo\" data-h=\"10\" data-scroll tabindex=\"0\" role=\"region\" aria-label=\"Scrollable feed\">\n    <div class=\"atlas-stack\" data-gap=\"3\">\n      <div class=\"atlas-card\"><div class=\"atlas-card__body\"><p class=\"atlas-type-body-sm atlas-color-secondary\">Card one. Scroll down and the FAB collapses to its icon; scroll up and it expands.</p></div></div>\n      <div class=\"atlas-card\"><div class=\"atlas-card__body\"><p class=\"atlas-type-body-sm atlas-color-secondary\">Card two.</p></div></div>\n      <div class=\"atlas-card\"><div class=\"atlas-card__body\"><p class=\"atlas-type-body-sm atlas-color-secondary\">Card three.</p></div></div>\n      <div class=\"atlas-card\"><div class=\"atlas-card__body\"><p class=\"atlas-type-body-sm atlas-color-secondary\">Card four.</p></div></div>\n      <div class=\"atlas-card\"><div class=\"atlas-card__body\"><p class=\"atlas-type-body-sm atlas-color-secondary\">Card five.</p></div></div>\n      <div class=\"atlas-card\"><div class=\"atlas-card__body\"><p class=\"atlas-type-body-sm atlas-color-secondary\">Card six.</p></div></div>\n    </div>\n  </div>\n  <button type=\"button\" class=\"atlas-fab\" data-extended data-position=\"end\" data-contain data-atlas-collapse-on-scroll=\"#fab-scroll-demo\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12.5 4.5 3 3L7 16H4v-3z\"/></svg><span class=\"atlas-fab__label\">Compose</span></button>\n</div>"
+    },
+    {
      "title": "Position helper, contained",
      "html": "<div class=\"atlas-border atlas-radius-lg atlas-bg-canvas ds-stage\" data-h=\"10\">\n  <button type=\"button\" class=\"atlas-fab\" data-position=\"end\" data-contain aria-label=\"Add\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 4v12M4 10h12\"/></svg></button>\n  <button type=\"button\" class=\"atlas-fab\" data-position=\"start\" data-contain data-variant=\"secondary\" data-size=\"sm\" aria-label=\"Search\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"m13.5 13.5 3.5 3.5\"/></svg></button>\n  <button type=\"button\" class=\"atlas-fab\" data-position=\"center\" data-contain data-extended data-size=\"sm\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12.5 4.5 3 3L7 16H4v-3z\"/></svg><span class=\"atlas-fab__label\">Write</span></button>\n</div>"
     },
@@ -14668,7 +14678,9 @@ window.ATLAS_DATA = {
      "Icon-only: <button class=\"atlas-fab\" aria-label=\"Create\"><svg/></button>",
      "Extended: add data-extended and <span class=\"atlas-fab__label\">",
      "Pin it: data-position=\"end|start|center\"",
-     "Shrink on scroll: data-atlas-collapse-on-scroll on an extended FAB"
+     "Shrink on scroll: data-atlas-collapse-on-scroll on an extended FAB",
+     "An icon-only FAB gets a tooltip from its aria-label automatically; data-atlas-tip overrides the text and data-atlas-tooltip-off removes it",
+     "Collapse on scroll watches the page by default; pass a selector in data-atlas-collapse-on-scroll to watch one scroll container"
     ],
     "whenToUse": "The single most important action of a mobile or content screen (create, compose).",
     "whenNotToUse": "Several equal actions (button group, toolbar), desktop forms (button).",
@@ -35729,6 +35741,11 @@ window.ATLAS_DATA = {
    "version": "1.67.1",
    "date": "2026-12-24",
    "summary": "Atlas Design 1.67.1: component review 18, error-summary, fixed in place. The error links' 24px minimum target now uses the pointer-target role (--atlas-size-target-min, the same 24px, 44px on coarse pointers unchanged); the spec's link slot is marked optional to match the contract (the canonical example is an empty shell the enhancer fills, so the docs now print it optional); aria-labelledby is listed in the documented API; the keyboard table adds Tab between the error links; the atlas:invalid detail names the item shape {id, label, message}; the notes say the message lands in each .atlas-field__error and that data-atlas-label-title-one and -other replace the generated heading; the component token descriptions drop the icon-ink boilerplate and name the border what it is, the inline-start accent bar. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.1."
+  },
+  {
+   "version": "1.67.2",
+   "date": "2026-12-24",
+   "summary": "Atlas Design 1.67.2: component review 19, fab, fixed in place, with two systemic contract fixes. Accessible-name sources now include aria-label for every component whose a11y API lists aria-label (48 components gain it; button and text-field unchanged), and data-atlas-tooltip-off is typed as a boolean flag in the core and native contracts. fab: aria-disabled FABs no longer activate, because the shared click guard now covers .atlas-fab[aria-disabled=true], blocking click, Enter and Space while the button stays focusable; the fixed FAB's scroll padding includes --atlas-fab-offset-block and the bottom safe-area inset; the lg extended FAB uses the full heading-h5 pair (size, 24px leading, 600 weight) rather than heading-h5 size over body-small leading; the spec documents the native disabled state beside the focusable aria-disabled one; the hints explain the automatic icon-only tooltip, data-atlas-tip, data-atlas-tooltip-off and the selector form of collapse-on-scroll; and a new Collapse on scroll example shows the extended FAB pinned in a scrollable region. Found through the fab tooltip: the tooltip enhancer never returned its teardown, so every repeat init re-ran its setup on the same tooltip, duplicating trigger listeners and restoring the aria-describedby the fab enhancer deliberately removes when the tooltip text repeats the aria-label; it now returns its teardown. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.2."
   }
  ],
  "colorPalettes": {

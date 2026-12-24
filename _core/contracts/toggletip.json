@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "toggletip",
   "version": "1.0.0",
-  "atlas": "1.67.1",
+  "atlas": "1.67.2",
   "status": "stable",
   "description": "Info button that opens a short status message. Works for touch, keyboard and screen readers; use instead of a tooltip for essential hints.",
   "root": {
@@ -55,7 +55,8 @@
     "role": "status",
     "name": {
       "from": [
-        "text"
+        "text",
+        "aria-label"
       ]
     },
     "requiredAttrs": [],

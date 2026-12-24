@@ -1,4 +1,4 @@
-# Embedded and automotive: Atlas Design 1.67.1 palette and guidance
+# Embedded and automotive: Atlas Design 1.67.2 palette and guidance
 
 The machine-readable palette is `_external/platforms/embedded/atlas-embedded-palette.json` (`atlas.embedded/1`). It is generated from the same semantic tokens as every other export, plus the high-contrast overrides, so a vehicle or embedded screen shows the same meaning as the web, email and voice surfaces. This page says how to use it.
 

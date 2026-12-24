@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "fab",
   "version": "1.0.0",
-  "atlas": "1.67.1",
+  "atlas": "1.67.2",
   "status": "stable",
   "description": "Floating action button: the one primary action of a screen. Sizes, extended with label, position helper with safe areas, tooltip for icon-only.",
   "root": {
@@ -62,7 +62,7 @@
     },
     "data-atlas-tooltip-off": {
       "attr": "data-atlas-tooltip-off",
-      "type": "string"
+      "type": "boolean"
     },
     "aria-disabled": {
       "attr": "aria-disabled",
@@ -104,7 +104,10 @@
       "selector": ":focus-visible"
     },
     "disabled": {
-      "selector": "[aria-disabled=true]"
+      "selector": ":disabled"
+    },
+    "disabled-focusable": {
+      "selector": "[aria-disabled=\"true\"]"
     },
     "collapsed": {
       "selector": "[data-collapsed]"
@@ -114,7 +117,8 @@
     "role": "Native button",
     "name": {
       "from": [
-        "text"
+        "text",
+        "aria-label"
       ]
     },
     "requiredAttrs": [],
@@ -163,7 +167,9 @@
       "Icon-only: <button class=\"atlas-fab\" aria-label=\"Create\"><svg/></button>",
       "Extended: add data-extended and <span class=\"atlas-fab__label\">",
       "Pin it: data-position=\"end|start|center\"",
-      "Shrink on scroll: data-atlas-collapse-on-scroll on an extended FAB"
+      "Shrink on scroll: data-atlas-collapse-on-scroll on an extended FAB",
+      "An icon-only FAB gets a tooltip from its aria-label automatically; data-atlas-tip overrides the text and data-atlas-tooltip-off removes it",
+      "Collapse on scroll watches the page by default; pass a selector in data-atlas-collapse-on-scroll to watch one scroll container"
     ],
     "whenToUse": "The single most important action of a mobile or content screen (create, compose).",
     "whenNotToUse": "Several equal actions (button group, toolbar), desktop forms (button).",

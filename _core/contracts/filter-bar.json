@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "filter-bar",
   "version": "1.0.0",
-  "atlas": "1.67.1",
+  "atlas": "1.67.2",
   "status": "stable",
   "description": "Row of applied filter chips with remove buttons, an Add filter menu and Clear all. Announces changes, keeps focus, wraps in narrow containers.",
   "root": {
@@ -117,7 +117,8 @@
     ],
     "name": {
       "from": [
-        "text"
+        "text",
+        "aria-label"
       ]
     },
     "requiredAttrs": [],

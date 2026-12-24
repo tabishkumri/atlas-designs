@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "skip-link",
   "version": "1.0.0",
-  "atlas": "1.67.1",
+  "atlas": "1.67.2",
   "status": "stable",
   "description": "First element on the page; hidden until focused, then jumps past repeated navigation to the main content.",
   "root": {
