@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "file-upload",
- "atlas": "1.67.3",
+ "atlas": "1.67.4",
  "status": "stable",
  "root": {
   "selector": ".atlas-file-upload",
@@ -18,8 +18,9 @@
   }
  ],
  "aria": {
+  "aria-disabled": ".disabled(true) plus .accessibilityValue(\"Disabled\")",
   "aria-busy": ".accessibilityValue(\"Loading\")",
-  "aria-disabled": ".disabled(true) plus .accessibilityValue(\"Disabled\")"
+  "aria-invalid": ".accessibilityValue(error text) with colorBorderDanger"
  },
  "variants": {
   "data-state": [
@@ -56,6 +57,50 @@
    "attr": "data-atlas-max-files",
    "type": "string"
   },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
+  "data-atlas-label-type-rejected": {
+   "attr": "data-atlas-label-type-rejected",
+   "type": "string"
+  },
+  "data-atlas-label-too-large": {
+   "attr": "data-atlas-label-too-large",
+   "type": "string"
+  },
+  "data-atlas-label-too-many-one": {
+   "attr": "data-atlas-label-too-many-one",
+   "type": "string"
+  },
+  "data-atlas-label-too-many-other": {
+   "attr": "data-atlas-label-too-many-other",
+   "type": "string"
+  },
+  "data-atlas-label-remove": {
+   "attr": "data-atlas-label-remove",
+   "type": "string"
+  },
+  "data-atlas-label-removed": {
+   "attr": "data-atlas-label-removed",
+   "type": "string"
+  },
+  "data-atlas-label-selected-one": {
+   "attr": "data-atlas-label-selected-one",
+   "type": "string"
+  },
+  "data-atlas-label-selected-other": {
+   "attr": "data-atlas-label-selected-other",
+   "type": "string"
+  },
   "data-max-size": {
    "attr": "data-max-size",
    "type": "string"
@@ -63,34 +108,29 @@
   "data-max-files": {
    "attr": "data-max-files",
    "type": "string"
-  },
-  "aria-busy": {
-   "attr": "aria-busy",
-   "type": "boolean"
-  },
-  "aria-disabled": {
-   "attr": "aria-disabled",
-   "type": "boolean"
   }
  },
  "states": {
   "dragover": {
-   "selector": ".atlas-file-upload__zone[data-state=\"dragover\"]"
+   "selector": "data-state=\"dragover\" on .atlas-file-upload__zone turns the dashed border solid in the brand colour while files are dragged over it"
   },
   "uploading": {
-   "selector": ".atlas-file-upload__item[data-state=\"progress\"]"
+   "selector": "data-state=\"progress\" on .atlas-file-upload__item marks a row still uploading, with its .atlas-progress bar across the row"
   },
   "done": {
-   "selector": ".atlas-file-upload__item[data-state=\"done\"]"
+   "selector": "data-state=\"done\" on .atlas-file-upload__item marks a finished upload in the success border and text colour"
   },
   "failed": {
-   "selector": ".atlas-file-upload__item[data-state=\"error\"]"
+   "selector": "data-state=\"error\" on .atlas-file-upload__item marks a failed upload or a rejected file, with the .atlas-file-upload__error message in the row"
+  },
+  "invalid": {
+   "selector": "aria-invalid=\"true\" on .atlas-file-upload (set by the enhancer when a file is rejected) turns the zone border to the danger colour"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": "a disabled input dims the zone; aria-disabled=\"true\" on the root dims it and stops drops and added files"
   },
   "busy": {
-   "selector": "[aria-busy=\"true\"]"
+   "selector": "aria-busy=\"true\" on .atlas-file-upload shows a spinner in the zone"
   }
  },
  "slots": {
@@ -106,6 +146,20 @@
    "required": false,
    "el": [
     "div"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-file-upload__icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  },
+  "instructions": {
+   "selector": ".atlas-file-upload__instructions",
+   "required": false,
+   "el": [
+    "p"
    ]
   },
   "input": {
@@ -201,6 +255,9 @@
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
+   "The native file input is the control; the drop zone only adds drag and drop, so keyboard and touch users choose files the native way.",
+   "Rejected files (type, size or over the file cap) are listed in an error row with text, announced politely, and the root gets aria-invalid=\"true\".",
+   "Each row's remove button is named \"Remove {name}\"; after a removal focus moves to the next row's remove button, else back to the input.",
    "Changes are announced politely."
   ]
  },

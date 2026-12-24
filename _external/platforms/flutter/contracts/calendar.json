@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "calendar",
- "atlas": "1.67.3",
+ "atlas": "1.67.4",
  "status": "stable",
  "root": {
   "selector": ".atlas-calendar",

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "hero",
   "version": "1.0.0",
-  "atlas": "1.67.3",
+  "atlas": "1.67.4",
   "status": "stable",
   "description": "Page hero with an overline, an h1, a lead paragraph, two actions and an optional metrics slot.",
   "root": {

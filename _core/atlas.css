@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.67.3: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.67.4: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -5843,6 +5843,8 @@
   @media (pointer: coarse) { .atlas-file-upload__input::file-selector-button { min-block-size: var(--atlas-size-tap-target); } }
 
   .atlas-file-upload__list { display: grid; gap: var(--atlas-density-space-px8); margin: 0; padding: 0; list-style: none; }
+  /* The enhancer creates the list up front; an empty one must not add the stack gap under the zone. */
+  .atlas-file-upload__list:empty { display: none; }
   .atlas-file-upload__item {
     display: flex;
     flex-wrap: wrap;
@@ -5863,8 +5865,7 @@
      the file's type, where the upload got to, and a retry when it failed. */
   .atlas-file-upload__type { flex: none; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-label-medium-size); line-height: var(--atlas-typography-label-medium-leading); letter-spacing: var(--atlas-typography-label-medium-tracking); text-transform: uppercase; }
   .atlas-file-upload__state { flex: none; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); font-variant-numeric: tabular-nums; }
-  .atlas-file-upload__item[data-state="progress"] { flex-wrap: wrap; background: var(--atlas-color-bg-surface); }
-  .atlas-file-upload__item[data-state="done"] { flex-wrap: wrap; border-color: var(--atlas-color-status-success-border); }
+  .atlas-file-upload__item[data-state="done"] { border-color: var(--atlas-color-status-success-border); }
   .atlas-file-upload__item[data-state="done"] .atlas-file-upload__state { color: var(--atlas-color-status-success-text); }
   .atlas-file-upload__item[data-state="error"] .atlas-file-upload__state { color: var(--atlas-color-status-danger-text); }
   /* The bar spans the row beneath the name, so the name and the numbers stay on one line above it. */
@@ -5886,7 +5887,6 @@
     font-size: var(--atlas-typography-body-small-size);
     line-height: var(--atlas-typography-display-large-leading);
   }
-  .atlas-file-upload__item[data-state="error"] { flex-wrap: wrap; }
   .atlas-file-upload__remove {
     flex: none;
     display: inline-flex;

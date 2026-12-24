@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "rating",
- "atlas": "1.67.3",
+ "atlas": "1.67.4",
  "status": "stable",
  "root": {
   "selector": ".atlas-rating",

@@ -14981,6 +14981,18 @@ window.ATLAS_DATA = {
      "el": "div"
     },
     {
+     "part": "icon",
+     "selector": ".atlas-file-upload__icon",
+     "required": false,
+     "el": "svg aria-hidden"
+    },
+    {
+     "part": "instructions",
+     "selector": ".atlas-file-upload__instructions",
+     "required": false,
+     "el": "p"
+    },
+    {
      "part": "input",
      "selector": ".atlas-file-upload__input",
      "required": true,
@@ -15001,7 +15013,7 @@ window.ATLAS_DATA = {
     {
      "part": "name",
      "selector": ".atlas-file-upload__name",
-     "required": true,
+     "required": false,
      "el": "span"
     },
     {
@@ -15044,27 +15056,31 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "dragover",
-     "how": ".atlas-file-upload__zone[data-state=\"dragover\"]"
+     "how": "data-state=\"dragover\" on .atlas-file-upload__zone turns the dashed border solid in the brand colour while files are dragged over it"
     },
     {
      "name": "uploading",
-     "how": ".atlas-file-upload__item[data-state=\"progress\"]"
+     "how": "data-state=\"progress\" on .atlas-file-upload__item marks a row still uploading, with its .atlas-progress bar across the row"
     },
     {
      "name": "done",
-     "how": ".atlas-file-upload__item[data-state=\"done\"]"
+     "how": "data-state=\"done\" on .atlas-file-upload__item marks a finished upload in the success border and text colour"
     },
     {
      "name": "failed",
-     "how": ".atlas-file-upload__item[data-state=\"error\"]"
+     "how": "data-state=\"error\" on .atlas-file-upload__item marks a failed upload or a rejected file, with the .atlas-file-upload__error message in the row"
+    },
+    {
+     "name": "invalid",
+     "how": "aria-invalid=\"true\" on .atlas-file-upload (set by the enhancer when a file is rejected) turns the zone border to the danger colour"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": "a disabled input dims the zone; aria-disabled=\"true\" on the root dims it and stops drops and added files"
     },
     {
      "name": "busy",
-     "how": "[aria-busy=\"true\"]"
+     "how": "aria-busy=\"true\" on .atlas-file-upload shows a spinner in the zone"
     }
    ],
    "tokens": [
@@ -15128,6 +15144,8 @@ window.ATLAS_DATA = {
    "a11y": {
     "pattern": "Native file input",
     "aria": [
+     "aria-busy",
+     "aria-disabled",
      "aria-invalid",
      "aria-label"
     ],
@@ -15142,6 +15160,9 @@ window.ATLAS_DATA = {
     "dragAlternative": "The native file button is always present",
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
+     "The native file input is the control; the drop zone only adds drag and drop, so keyboard and touch users choose files the native way.",
+     "Rejected files (type, size or over the file cap) are listed in an error row with text, announced politely, and the root gets aria-invalid=\"true\".",
+     "Each row's remove button is named \"Remove {name}\"; after a removal focus moves to the next row's remove button, else back to the input.",
      "Changes are announced politely."
     ],
     "roles": []
@@ -15168,6 +15189,17 @@ window.ATLAS_DATA = {
      "multiple",
      "data-atlas-max-size",
      "data-atlas-max-files",
+     "aria-disabled",
+     "aria-busy",
+     "aria-invalid",
+     "data-atlas-label-type-rejected",
+     "data-atlas-label-too-large",
+     "data-atlas-label-too-many-one",
+     "data-atlas-label-too-many-other",
+     "data-atlas-label-remove",
+     "data-atlas-label-removed",
+     "data-atlas-label-selected-one",
+     "data-atlas-label-selected-other",
      "data-max-size (deprecated, use data-atlas-max-size)",
      "data-max-files (deprecated, use data-atlas-max-files)"
     ]
@@ -15199,22 +15231,27 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Uploading, done and failed, with a retry",
-     "html": "<div class=\"atlas-file-upload\">\n  <div class=\"atlas-file-upload__zone\">\n    <p class=\"atlas-file-upload__instructions\">Drag and drop files here, or choose them.</p>\n    <input class=\"atlas-file-upload__input\" type=\"file\" multiple accept=\".pdf,.png\" aria-label=\"Add documents\">\n  </div>\n  <ul class=\"atlas-file-upload__list\" role=\"list\">\n    <li class=\"atlas-file-upload__item\" data-state=\"progress\">\n      <span class=\"atlas-file-upload__name\">november-2026.pdf</span>\n      <span class=\"atlas-file-upload__type\">PDF</span>\n      <span class=\"atlas-file-upload__meta\">1.2 MB</span>\n      <span class=\"atlas-file-upload__state\">64%</span>\n      <button type=\"button\" class=\"atlas-file-upload__remove\" aria-label=\"Cancel uploading november-2026.pdf\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n      <div class=\"atlas-progress\">\n        <progress class=\"atlas-progress__bar\" max=\"100\" value=\"64\" aria-label=\"november-2026.pdf\"></progress>\n      </div>\n    </li>\n    <li class=\"atlas-file-upload__item\" data-state=\"done\">\n      <span class=\"atlas-file-upload__name\">trade-licence.pdf</span>\n      <span class=\"atlas-file-upload__type\">PDF</span>\n      <span class=\"atlas-file-upload__meta\">840 KB</span>\n      <span class=\"atlas-file-upload__state\">Done</span>\n      <button type=\"button\" class=\"atlas-file-upload__remove\" aria-label=\"Remove trade-licence.pdf\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n    </li>\n    <li class=\"atlas-file-upload__item\" data-state=\"error\">\n      <span class=\"atlas-file-upload__name\">report.exe</span>\n      <span class=\"atlas-file-upload__type\">EXE</span>\n      <span class=\"atlas-file-upload__meta\">2.1 MB</span>\n      <span class=\"atlas-file-upload__state\">Failed</span>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Try again</button>\n      <button type=\"button\" class=\"atlas-file-upload__remove\" aria-label=\"Remove report.exe\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n      <p class=\"atlas-file-upload__error\">report.exe is not an accepted file type. Choose a PDF or a PNG.</p>\n    </li>\n  </ul>\n</div>"
+     "html": "<div class=\"atlas-file-upload\">\n  <div class=\"atlas-file-upload__zone\">\n    <p class=\"atlas-file-upload__instructions\">Drag and drop files here, or choose them.</p>\n    <input class=\"atlas-file-upload__input\" type=\"file\" multiple accept=\".pdf,.png\" aria-label=\"Add documents\">\n  </div>\n  <ul class=\"atlas-file-upload__list\" role=\"list\">\n    <li class=\"atlas-file-upload__item\" data-state=\"progress\">\n      <span class=\"atlas-file-upload__name\">november-2026.pdf</span>\n      <span class=\"atlas-file-upload__type\">PDF</span>\n      <span class=\"atlas-file-upload__meta\">1.2 MB</span>\n      <span class=\"atlas-file-upload__state\">64%</span>\n      <button type=\"button\" class=\"atlas-file-upload__remove\" aria-label=\"Cancel uploading november-2026.pdf\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n      <div class=\"atlas-progress\">\n        <progress class=\"atlas-progress__bar\" max=\"100\" value=\"64\" aria-label=\"Uploading november-2026.pdf\"></progress>\n      </div>\n    </li>\n    <li class=\"atlas-file-upload__item\" data-state=\"done\">\n      <span class=\"atlas-file-upload__name\">trade-licence.pdf</span>\n      <span class=\"atlas-file-upload__type\">PDF</span>\n      <span class=\"atlas-file-upload__meta\">840 KB</span>\n      <span class=\"atlas-file-upload__state\">Done</span>\n      <button type=\"button\" class=\"atlas-file-upload__remove\" aria-label=\"Remove trade-licence.pdf\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n    </li>\n    <li class=\"atlas-file-upload__item\" data-state=\"error\">\n      <span class=\"atlas-file-upload__name\">report.exe</span>\n      <span class=\"atlas-file-upload__type\">EXE</span>\n      <span class=\"atlas-file-upload__meta\">2.1 MB</span>\n      <span class=\"atlas-file-upload__state\">Failed</span>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Try again</button>\n      <button type=\"button\" class=\"atlas-file-upload__remove\" aria-label=\"Remove report.exe\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n      <p class=\"atlas-file-upload__error\">report.exe is not an accepted file type. Choose a PDF or a PNG.</p>\n    </li>\n  </ul>\n</div>"
     },
     {
      "title": "The list standing alone, as a document centre",
      "html": "<ul class=\"atlas-file-upload__list\" role=\"list\" aria-label=\"Your documents\">\n  <li class=\"atlas-file-upload__item\" data-state=\"done\">\n    <span class=\"atlas-file-upload__name\">November 2026 statement</span>\n    <span class=\"atlas-file-upload__type\">PDF</span>\n    <span class=\"atlas-file-upload__meta\">240 KB</span>\n    <span class=\"atlas-file-upload__state\"><time datetime=\"2026-12-14\">14/Dec/2026</time></span>\n    <button type=\"button\" class=\"atlas-file-upload__remove\" aria-label=\"Remove November 2026 statement\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n  </li>\n  <li class=\"atlas-file-upload__item\" data-state=\"done\">\n    <span class=\"atlas-file-upload__name\">Salary certificate</span>\n    <span class=\"atlas-file-upload__type\">PDF</span>\n    <span class=\"atlas-file-upload__meta\">96 KB</span>\n    <span class=\"atlas-file-upload__state\"><time datetime=\"2026-12-02\">02/Dec/2026</time></span>\n    <button type=\"button\" class=\"atlas-file-upload__remove\" aria-label=\"Remove Salary certificate\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n  </li>\n  <li class=\"atlas-file-upload__item\" data-state=\"error\">\n    <span class=\"atlas-file-upload__name\">ID card.jpg</span>\n    <span class=\"atlas-file-upload__type\">JPG</span>\n    <span class=\"atlas-file-upload__meta\">4.8 MB</span>\n    <span class=\"atlas-file-upload__state\">Failed</span>\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Try again</button>\n    <button type=\"button\" class=\"atlas-file-upload__remove\" aria-label=\"Remove ID card.jpg\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n    <p class=\"atlas-file-upload__error\">ID card.jpg is over the 2 MB limit for an identity document.</p>\n  </li>\n</ul>"
+    },
+    {
+     "title": "Translated labels",
+     "html": "<div lang=\"es\" data-atlas-label-remove=\"Quitar {name}\" data-atlas-label-removed=\"{name} quitado\" data-atlas-label-selected-one=\"{n} archivo seleccionado\" data-atlas-label-selected-other=\"{n} archivos seleccionados\">\n  <div class=\"atlas-file-upload\">\n    <div class=\"atlas-file-upload__zone\">\n      <p class=\"atlas-file-upload__instructions\">Arrastra archivos aquí o elige.</p>\n      <input class=\"atlas-file-upload__input\" id=\"fu-es\" name=\"files\" type=\"file\" multiple aria-label=\"Elegir archivos\">\n    </div>\n  </div>\n</div>"
     }
    ],
    "doDont": {
     "do": [
      "State limits in the hint",
-     "Say where an upload got to on the row itself, and offer a retry when it failed",
+     "Say where an upload got to on the row itself, and offer a retry when an upload failed",
      "Keep the type label and the size on the row, so a list of documents reads without the chooser"
     ],
     "dont": [
      "Make drag and drop the only way",
-     "Drop a failed file from the list: the row is the record of what happened"
+     "Drop a failed file from the list: the row is the record of what happened",
+     "Hide the native file input: style its button with ::file-selector-button so the picker and keyboard stay native"
     ]
    },
    "related": [
@@ -15225,12 +15262,15 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "data-atlas-max-size is bytes",
+     "data-atlas-max-size is bytes and data-atlas-max-files is a count of files; files past the cap are listed as rejected",
      "Invalid files are listed with an error and not submitted",
-     "A row keeps the file's type in .atlas-file-upload__type, where the upload got to in .atlas-file-upload__state, and the failure in .atlas-file-upload__error",
-     "An uploading row carries .atlas-progress as its last child: it takes the full width under the name",
+     "A row keeps the file's type in .atlas-file-upload__type, where the upload got to in .atlas-file-upload__state, and the failure in .atlas-file-upload__error; the rows the enhancer builds carry the name, type label, size and a Remove button",
+     "An uploading row carries .atlas-progress as its last child: it takes the full width under the name. The row already shows the file name and percentage, so the nested progress carries only the bar with aria-label=\"Uploading {name}\"; standalone, compose progress with .atlas-progress__header",
      "The list stands alone: a document centre lists the same rows with no chooser above them",
-     "The retry is an ordinary button in the row (atlas-button, secondary, sm); there is no retry class"
+     "The retry is an ordinary button in the row (atlas-button, secondary, sm); there is no retry class",
+     "A file rejected by validation (type, size, count) is listed in a data-state=\"error\" row and needs no retry: remove it or choose another file; a failed upload row says Failed and carries a Try again button",
+     "Translate the enhancer's messages with data-atlas-label-* on the root or an ancestor: type-rejected (default \"{name} is not an accepted file type\"), too-large (\"{name} is larger than {size}\"), too-many-one (\"Only {n} file is allowed\") and too-many-other (\"Only {n} files are allowed\"), remove (\"Remove {name}\"), removed (\"{name} removed\"), selected-one (\"{n} file selected\") and selected-other (\"{n} files selected\")",
+     "Set disabled on the input to stop the native picker; aria-disabled=\"true\" on the root dims the zone and the enhancer ignores drops and picked files"
     ],
     "whenToUse": "Attach files.",
     "whenNotToUse": "Large resumable uploads.",
@@ -35766,6 +35806,11 @@ window.ATLAS_DATA = {
    "version": "1.67.3",
    "date": "2026-12-24",
    "summary": "Atlas Design 1.67.3: component review 20, field, fixed in place. The field enhancer now creates the .atlas-field__error paragraph when data-atlas-validate is set and the markup has none (before, validation showed nothing), and announces a message that appears on blur through the polite live region, once per message. The spec documents the .atlas-field__group slot it already styles, with a Fieldset group in a row example for data-orientation=horizontal, adds the floating-label hook data-filled, lists data-disabled and data-filled in the documented API (both typed as boolean flags in the contracts, which also types transfer-list's data-disabled), writes the invalid, loading and disabled states in words rather than selectors, and says the error message sits beside a danger-filled icon disc rather than on status-danger-bg. The checkbox Select all example moves data-atlas-scope to a wrapper so the checkbox hook no longer reaches the field contract as a field prop, and the checkbox hints name the hook. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.3. The spec also marks .atlas-field__label optional to match the contract, because the checkbox, slider and switch error examples wrap a self-labelled control in .atlas-field with no field label. The Label at the start and Floating label examples now label the combobox Country with matching codes (es Spain, jp Japan, it Italy, ie Ireland) instead of City offering mismatched codes."
+  },
+  {
+   "version": "1.67.4",
+   "date": "2026-12-24",
+   "summary": "Atlas Design 1.67.4: component review 21, file-upload, fixed in place. The enhancer's Remove button no longer double-fires atlas:change or overwrites the removal announcement: the internal guard that was read but never set now wraps the native input and change events, so removing announces \"{name} removed\" once, repeated rejection reasons are announced once rather than per file, and files added by drag and drop fire the same native events as removals. Rows the enhancer builds now carry the .atlas-file-upload__type label from the extension or MIME subtype, files under 1 KB show their byte size instead of 0 kB, the selection and file-cap announcements are singular-aware (data-atlas-label-selected-one, -selected-other, -too-many-one and -too-many-other), and aria-disabled=\"true\" on the root now blocks picked files as well as drops and dragover highlighting. Section 27 drops the two dead rules that repeated the base item's flex-wrap and background, and an empty .atlas-file-upload__list is hidden, so the list the enhancer creates up front no longer adds a 12px gap under the zone. The spec lists the .atlas-file-upload__instructions and .atlas-file-upload__icon parts it styles and uses (marking .atlas-file-upload__name optional, since only rows carry it), adds the invalid state and writes all states in words, names the eight data-atlas-label-* hooks, aria-disabled, aria-busy and aria-invalid in the documented API with their defaults and placeholders, adds a Translated labels example, corrects the uploading row's progress name to \"Uploading november-2026.pdf\" with a hint that the row already labels the bar, explains that a validation-rejected row needs no retry while a failed upload does, and adds a Don't against hiding the native input. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.4."
   }
  ],
  "colorPalettes": {

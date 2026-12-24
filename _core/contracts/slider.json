@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "slider",
   "version": "1.0.0",
-  "atlas": "1.67.3",
+  "atlas": "1.67.4",
   "status": "stable",
   "description": "Native range input with fill, output and a dual-thumb variant with numeric alternatives.",
   "root": {

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "toggle-button",
   "version": "1.0.0",
-  "atlas": "1.67.3",
+  "atlas": "1.67.4",
   "status": "stable",
   "description": "Button that holds an on/off state through aria-pressed. Label stays the same in both states.",
   "root": {

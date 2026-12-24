@@ -1,6 +1,6 @@
 {
  "$pattern": "atlas.platforms/1",
- "version": "1.67.3",
+ "version": "1.67.4",
  "generatedBy": "node _core/build.mjs (_core/platforms.mjs)",
  "sources": [
   "_core/primitives.json",
@@ -164,7 +164,7 @@
  ],
  "native": {
   "$contract": "atlas.native/1",
-  "version": "1.67.3",
+  "version": "1.67.4",
   "components": 116,
   "contracts": 464,
   "primitives": 24,

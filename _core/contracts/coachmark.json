@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "coachmark",
   "version": "1.0.0",
-  "atlas": "1.67.3",
+  "atlas": "1.67.4",
   "status": "stable",
   "description": "Anchored bubble that points at one control: a step counter, a title, a body and its actions. Place it against the element it describes.",
   "root": {

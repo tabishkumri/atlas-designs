@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "quote",
   "version": "1.0.0",
-  "atlas": "1.67.3",
+  "atlas": "1.67.4",
   "status": "stable",
   "description": "Block quotation with its source: a blockquote inside a figure, attributed in the figcaption with cite.",
   "root": {

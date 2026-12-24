@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "export-menu",
   "version": "1.0.0",
-  "atlas": "1.67.3",
+  "atlas": "1.67.4",
   "status": "stable",
   "description": "One control that asks the server for a file in one of a few formats, each with a line on what it is for.",
   "root": {
