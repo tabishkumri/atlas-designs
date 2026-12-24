@@ -1,6 +1,6 @@
-# Atlas Design 1.67.0, full documentation
+# Atlas Design 1.67.1, full documentation
 
-# Atlas Design 1.67.0: Overview
+# Atlas Design 1.67.1: Overview
 
 What Atlas is and how it is built.
 
@@ -113,7 +113,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.67.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.67.1'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -174,7 +174,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.67.0: Components
+# Atlas Design 1.67.1: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -615,16 +615,16 @@ Region at the top of a form that lists every error as a link to its field. [See 
 - **Use for:** Forms with more than one error.
 - **Not for:** Single inline error (field).
 - **Type:** component. **CSS section:** `error-summary`. **JS enhancer:** `error-summary`. **Native base:** section[aria-labelledby] with links. **Status:** stable.
-- **Anatomy:** `.atlas-error-summary`, `.atlas-error-summary__title`, `.atlas-error-summary__list`, `.atlas-error-summary__link`
+- **Anatomy:** `.atlas-error-summary`, `.atlas-error-summary__title`, `.atlas-error-summary__list`, `.atlas-error-summary__link` (optional)
 - **Variants:** `none` one look: a titled list of links, one per field in error
 - **States:** hidden (`[hidden]`)
-- **Keyboard:** Enter: Follow link, focus the field
+- **Keyboard:** Enter: Follow link, focus the field; Tab: Move between the error links
 - **Accessibility:** Error summary region; min target 24px (44px on coarse pointers). Heading gets focus on submit failure; no role=alert needed. Each link moves focus to the field.
 - **Events:** `atlas:invalid`
-- **API:** attributes `data-atlas-form`, `data-atlas-label-title-one`, `data-atlas-label-title-other`, `data-form (deprecated, use data-atlas-form)`, `data-label-title-one (deprecated, use data-atlas-label-title-one)`, `data-label-title-other (deprecated, use data-atlas-label-title-other)`
+- **API:** attributes `aria-labelledby`, `data-atlas-form`, `data-atlas-label-title-one`, `data-atlas-label-title-other`, `data-form (deprecated, use data-atlas-form)`, `data-label-title-one (deprecated, use data-atlas-label-title-one)`, `data-label-title-other (deprecated, use data-atlas-label-title-other)`
 - **Do:** Place it above the form, before the first field; Link text names the field and the problem
 - **Don't:** Use only colour or only a toast
-- **Notes:** data-atlas-form validates on submit and fills the list. Server-rendered lists work without JS.
+- **Notes:** data-atlas-form validates on submit and fills the list. Server-rendered lists work without JS. Each control sits in an .atlas-field with a .atlas-field__error line; the message lands there and the field gets aria-describedby and aria-invalid. data-atlas-label-title-one and data-atlas-label-title-other replace the generated heading; use {n} for the count.
 - **Related:** field, text-field
 
 Canonical:
@@ -4056,7 +4056,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.67.0: Tokens
+# Atlas Design 1.67.1: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
 
@@ -5385,7 +5385,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-control-lg` | `3rem` | `--atlas-dimension-control-lg` | Height role for large and touch-first controls; its own control dimension value with compact and spacious steps. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 | `--atlas-size-icon-sm` | `1rem` | `--atlas-dimension-icon-sm` | 16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
 | `--atlas-size-icon-md` | `1.25rem` | `--atlas-dimension-icon-md` | 20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar. |  |
-| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar. |  |
+| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar. |  |
 | `--atlas-size-avatar-sm` | `1.5rem` | `--atlas-dimension-avatar-sm` | Small avatar size role (24px). Used by avatar. |  |
 | `--atlas-size-avatar-md` | `2rem` | `--atlas-dimension-avatar-md` | Default avatar size role (32px). Used by avatar. |  |
 | `--atlas-size-avatar-lg` | `2.5rem` | `--atlas-dimension-avatar-lg` | Large avatar size role (40px). Used by avatar. |  |
@@ -5395,7 +5395,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-icon-xs` | `0.75rem` | `--atlas-dimension-icon-xs` | 12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input. |  |
 | `--atlas-size-icon-xl` | `2rem` | `--atlas-dimension-icon-xl` | 32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag. |  |
 | `--atlas-size-icon-2xl` | `2.5rem` | `--atlas-dimension-icon-2xl` | 40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton. |  |
-| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by icon-button. |  |
+| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary and icon-button. |  |
 
 ### State roles
 
@@ -5843,8 +5843,8 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
 | `--atlas-component-error-summary-root-bg` | `--atlas-color-bg-surface` | `#ffffff` | Error summary fill. |
-| `--atlas-component-error-summary-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Error summary text and icon ink. |
-| `--atlas-component-error-summary-root-border` | `--atlas-color-action-danger-bg` | `#d5322f` | Error summary outline colour. |
+| `--atlas-component-error-summary-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Error summary text. |
+| `--atlas-component-error-summary-root-border` | `--atlas-color-action-danger-bg` | `#d5322f` | Error summary start accent bar colour. |
 
 ### fab
 
@@ -6748,7 +6748,7 @@ Total 683 tokens.
 
 ---
 
-# Atlas Design 1.67.0: Accessibility
+# Atlas Design 1.67.1: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -6963,7 +6963,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [copy-button](../../index.html#c/copy-button) | Enter, Space: Copy and show the confirmation; focus stays on the button |
 | [date-picker](../../index.html#c/date-picker) | Arrow keys: Day or week (flip in ); Home, End: Start, end of week; PageUp, PageDown: Month; Shift+PageUp/Down: Year; Enter, Space: Select; Escape: Close, focus the button; Alt+ArrowDown: Open from input |
 | [date-range](../../index.html#c/date-range) | Arrow keys: Move by day or week; the preview follows; Home, End: Start, end of the week; PageUp, PageDown: Previous, next month (Shift: year); Enter, Space: Choose the start, then the end; Escape: Cancel a pending range |
-| [error-summary](../../index.html#c/error-summary) | Enter: Follow link, focus the field |
+| [error-summary](../../index.html#c/error-summary) | Enter: Follow link, focus the field; Tab: Move between the error links |
 | [fab](../../index.html#c/fab) | Enter / Space: Activate; Escape: Dismiss the tooltip (focus stays); Tab: Focus. The tooltip shows on keyboard focus |
 | [field](../../index.html#c/field) | Tab / Shift+Tab: Move into and out of the control inside; the wrapper itself takes no focus; Enter: Submit the form from a single-line control inside (native) |
 | [file-upload](../../index.html#c/file-upload) | Enter, Space: Open file picker (native); Tab: Move from the chooser to each row's retry and remove buttons |
@@ -7067,7 +7067,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.67.0: Governance
+# Atlas Design 1.67.1: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7075,7 +7075,7 @@ Ownership of core, changes by RFC pull request, semver, deprecation, the changel
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.67.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.67.1 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7143,7 +7143,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.67.0: Platforms
+# Atlas Design 1.67.1: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7151,7 +7151,7 @@ The platform matrix, the generated token exports and the native contracts and pr
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.67.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.67.1, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

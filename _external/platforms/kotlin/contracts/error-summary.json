@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "error-summary",
- "atlas": "1.67.0",
+ "atlas": "1.67.1",
  "status": "stable",
  "root": {
   "selector": ".atlas-error-summary",
@@ -22,6 +22,10 @@
  },
  "variants": {},
  "props": {
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  },
   "data-atlas-form": {
    "attr": "data-atlas-form",
    "type": "string"
@@ -44,10 +48,6 @@
   },
   "data-label-title-other": {
    "attr": "data-label-title-other",
-   "type": "string"
-  },
-  "aria-labelledby": {
-   "attr": "aria-labelledby",
    "type": "string"
   }
  },
@@ -98,6 +98,10 @@
    {
     "keys": "Enter",
     "action": "Follow link, focus the field"
+   },
+   {
+    "keys": "Tab",
+    "action": "Move between the error links"
    }
   ],
   "wcag": [

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.67.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.67.1: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -6067,7 +6067,7 @@
   .atlas-error-summary__list { margin: 0; padding-inline-start: var(--atlas-density-space-px20); display: grid; gap: var(--atlas-density-space-px4); }
   .atlas-error-summary__link {
     display: inline-block;
-    min-block-size: var(--atlas-size-icon-lg);
+    min-block-size: var(--atlas-size-target-min);
     padding-block: var(--atlas-density-space-px4);
     color: var(--atlas-color-text-link);
     text-decoration: underline;

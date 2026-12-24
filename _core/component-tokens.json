@@ -1759,7 +1759,7 @@
       "text": {
         "$type": "color",
         "$value": "{color.text.primary}",
-        "$description": "Error summary text and icon ink.",
+        "$description": "Error summary text.",
         "$extensions": {
           "atlas": {
             "cssVar": "--atlas-component-error-summary-root-text"
@@ -1769,7 +1769,7 @@
       "border": {
         "$type": "color",
         "$value": "{color.action.danger.bg}",
-        "$description": "Error summary outline colour.",
+        "$description": "Error summary start accent bar colour.",
         "$extensions": {
           "atlas": {
             "cssVar": "--atlas-component-error-summary-root-border"

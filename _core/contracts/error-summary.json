@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "error-summary",
   "version": "1.0.0",
-  "atlas": "1.67.0",
+  "atlas": "1.67.1",
   "status": "stable",
   "description": "Region at the top of a form that lists every error as a link to its field.",
   "root": {
@@ -12,6 +12,10 @@
     ]
   },
   "props": {
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    },
     "data-atlas-form": {
       "attr": "data-atlas-form",
       "type": "string"
@@ -38,10 +42,6 @@
       "attr": "data-label-title-other",
       "type": "string",
       "deprecated": true
-    },
-    "aria-labelledby": {
-      "attr": "aria-labelledby",
-      "type": "string"
     }
   },
   "slots": {
@@ -91,6 +91,10 @@
       {
         "keys": "Enter",
         "action": "Follow link, focus the field"
+      },
+      {
+        "keys": "Tab",
+        "action": "Move between the error links"
       }
     ],
     "wcag": [
@@ -109,7 +113,7 @@
   "events": [
     {
       "name": "atlas:invalid",
-      "detail": "{count, items}"
+      "detail": "{count, items: [{id, label, message}]}"
     }
   ],
   "tokens": [
@@ -120,7 +124,9 @@
   "ai": {
     "usageHints": [
       "data-atlas-form validates on submit and fills the list",
-      "Server-rendered lists work without JS"
+      "Server-rendered lists work without JS",
+      "Each control sits in an .atlas-field with a .atlas-field__error line; the message lands there and the field gets aria-describedby and aria-invalid",
+      "data-atlas-label-title-one and data-atlas-label-title-other replace the generated heading; use {n} for the count"
     ],
     "whenToUse": "Forms with more than one error.",
     "whenNotToUse": "Single inline error (field)."

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "stat",
- "atlas": "1.67.0",
+ "atlas": "1.67.1",
  "status": "stable",
  "root": {
   "selector": ".atlas-stat",

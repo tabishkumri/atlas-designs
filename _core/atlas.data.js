@@ -8388,7 +8388,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8508,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by icon-button.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary and icon-button.",
    "m": {
     "base": [
      "",
@@ -14306,7 +14306,7 @@ window.ATLAS_DATA = {
     {
      "part": "link",
      "selector": ".atlas-error-summary__link",
-     "required": true,
+     "required": false,
      "el": "a"
     }
    ],
@@ -14334,9 +14334,9 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px8",
     "--atlas-radius-control",
     "--atlas-radius-pill",
-    "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-typography-body-small-size",
     "--atlas-typography-display-large-leading",
     "--atlas-typography-heading-h5-leading",
@@ -14368,16 +14368,21 @@ window.ATLAS_DATA = {
     {
      "keys": "Enter",
      "action": "Follow link, focus the field"
+    },
+    {
+     "keys": "Tab",
+     "action": "Move between the error links"
     }
    ],
    "events": [
     {
      "name": "atlas:invalid",
-     "detail": "{count, items}"
+     "detail": "{count, items: [{id, label, message}]}"
     }
    ],
    "api": {
     "attributes": [
+     "aria-labelledby",
      "data-atlas-form",
      "data-atlas-label-title-one",
      "data-atlas-label-title-other",
@@ -14424,7 +14429,9 @@ window.ATLAS_DATA = {
    "ai": {
     "usageHints": [
      "data-atlas-form validates on submit and fills the list",
-     "Server-rendered lists work without JS"
+     "Server-rendered lists work without JS",
+     "Each control sits in an .atlas-field with a .atlas-field__error line; the message lands there and the field gets aria-describedby and aria-invalid",
+     "data-atlas-label-title-one and data-atlas-label-title-other replace the generated heading; use {n} for the count"
     ],
     "whenToUse": "Forms with more than one error.",
     "whenNotToUse": "Single inline error (field)."
@@ -35717,6 +35724,11 @@ window.ATLAS_DATA = {
    "version": "1.67.0",
    "date": "2026-12-24",
    "summary": "Atlas Design 1.67.0: the contract builder now seeds every component's props from its documented API. Contract props are built from spec.api.attributes before observed example attributes, so attributes a component documents but no example happens to set reach the core contract and the four native contracts: 204 props added across 55 components and none lost. Date-picker gains name, value, min, max, locale, first-day, format-hint, data-numerals and disabled; calendar gains data-atlas-numerals (string) and data-atlas-readonly (boolean); checkbox gains its two behaviour flags and the deprecated aliases marked deprecated; combobox gains name, value, wrap and disabled; copy-button gains reset and its failure-label hooks; the deprecated API names are carried as deprecated props across the board. In _core/validate.mjs the slot scan now counts a nested component root that carries one of the contract's own slot classes (an input.atlas-text-field.atlas-datetime__field), restoring field.required on datetime and control.required on affix in the core and native contracts. Contracts, docs, native contracts and kit regenerated with no token changes; 086-entry.js bumps to 1.67.0."
+  },
+  {
+   "version": "1.67.1",
+   "date": "2026-12-24",
+   "summary": "Atlas Design 1.67.1: component review 18, error-summary, fixed in place. The error links' 24px minimum target now uses the pointer-target role (--atlas-size-target-min, the same 24px, 44px on coarse pointers unchanged); the spec's link slot is marked optional to match the contract (the canonical example is an empty shell the enhancer fills, so the docs now print it optional); aria-labelledby is listed in the documented API; the keyboard table adds Tab between the error links; the atlas:invalid detail names the item shape {id, label, message}; the notes say the message lands in each .atlas-field__error and that data-atlas-label-title-one and -other replace the generated heading; the component token descriptions drop the icon-ink boilerplate and name the border what it is, the inline-start accent bar. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.1."
   }
  ],
  "colorPalettes": {
