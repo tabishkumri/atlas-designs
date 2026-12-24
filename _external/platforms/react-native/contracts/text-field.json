@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "text-field",
- "atlas": "1.67.5",
+ "atlas": "1.67.6",
  "status": "stable",
  "root": {
   "selector": ".atlas-text-field",
@@ -21,7 +21,8 @@
   "aria-busy": "accessibilityState={{ busy: true }}",
   "aria-describedby": "accessibilityHint",
   "aria-invalid": "aria-invalid plus error text",
-  "aria-label": "accessibilityLabel"
+  "aria-label": "accessibilityLabel",
+  "aria-labelledby": "aria-labelledby"
  },
  "variants": {
   "data-size": [
@@ -84,6 +85,10 @@
   },
   "data-variant": {
    "attr": "data-variant",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
    "type": "string"
   }
  },

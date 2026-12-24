@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "badge",
   "version": "1.0.0",
-  "atlas": "1.67.5",
+  "atlas": "1.67.6",
   "status": "stable",
   "description": "Small status or count label. Meaning is in the text; tone adds icon, border and colour. Variants subtle, solid, outline and ghost (no fill or border, tone text); sizes sm, md, lg.",
   "root": {

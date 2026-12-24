@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "icon-button",
- "atlas": "1.67.5",
+ "atlas": "1.67.6",
  "status": "stable",
  "root": {
   "selector": ".atlas-icon-button",
@@ -23,7 +23,8 @@
   "aria-disabled": ".disabled(true) plus .accessibilityValue(\"Disabled\")",
   "aria-expanded": ".accessibilityValue(expanded ? \"Expanded\" : \"Collapsed\")",
   "aria-haspopup": ".accessibilityHint(\"Opens menu\")",
-  "aria-label": ".accessibilityLabel"
+  "aria-label": ".accessibilityLabel",
+  "aria-labelledby": ".accessibilityLabel(Text(...))"
  },
  "variants": {
   "data-variant": [
@@ -132,14 +133,39 @@
   "data-atlas-tooltip": {
    "attr": "data-atlas-tooltip",
    "type": "string"
+  },
+  "type": {
+   "attr": "type",
+   "type": "enum",
+   "values": [
+    "button",
+    "submit",
+    "reset"
+   ],
+   "default": "button",
+   "required": true
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
   }
  },
  "states": {
   "disabled": {
    "selector": ":disabled"
   },
+  "disabled-focusable": {
+   "selector": "[aria-disabled=\"true\"]"
+  },
   "loading": {
-   "selector": "[aria-busy=\"true\"]"
+   "selector": "[aria-busy=\"true\"]",
+   "when": {
+    "aria-busy": "true"
+   },
+   "requires": {
+    "aria-disabled": "true"
+   },
+   "description": "Keep focus. aria-busy must be paired with aria-disabled; the click handler ignores activation."
   },
   "focus": {
    "selector": ":focus-visible"
@@ -164,8 +190,8 @@
   "role": "button",
   "name": {
    "from": [
-    "text",
-    "aria-label"
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
@@ -177,15 +203,19 @@
   ],
   "wcag": [
    "1.1.1",
+   "1.4.3",
    "1.4.11",
    "2.1.1",
+   "2.4.7",
    "2.5.3",
    "2.5.8",
    "4.1.2"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
-   "A tooltip is extra help, never the name."
+   "Always set type=\"button\" unless the button submits a form.",
+   "aria-label or aria-labelledby names the button; a tooltip is extra help, never the name.",
+   "aria-busy keeps focus; pair it with aria-disabled so the click guard ignores activation."
   ]
  },
  "tokens": [

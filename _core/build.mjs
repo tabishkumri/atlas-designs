@@ -1166,7 +1166,7 @@ const contractExampleDocs = [];
       if (!props['aria-label']) props['aria-label'] = { attr: 'aria-label', type: 'string' };
       if (!props['aria-labelledby']) props['aria-labelledby'] = { attr: 'aria-labelledby', type: 'string' };
     }
-    if (s.name === 'button') {
+    if (el.includes('button')) {
       props.type = { attr: 'type', type: 'enum', values: ['button', 'submit', 'reset'], default: 'button', required: true, requiredFor: ['button'] };
     }
 
@@ -1188,15 +1188,17 @@ const contractExampleDocs = [];
       const how = String(st.how || '').trim();
       if (!how) continue;
       const obj = { selector: how };
-      if (s.name === 'button' && st.name === 'loading') { obj.when = { 'aria-busy': 'true' }; obj.requires = { 'aria-disabled': 'true' }; obj.description = 'Keep focus. aria-busy must be paired with aria-disabled; the click handler ignores activation.'; }
+      if ((s.name === 'button' || s.name === 'icon-button') && st.name === 'loading') { obj.when = { 'aria-busy': 'true' }; obj.requires = { 'aria-disabled': 'true' }; obj.description = 'Keep focus. aria-busy must be paired with aria-disabled; the click handler ignores activation.'; }
       if (s.name === 'text-field' && st.name === 'disabled') obj.when = { disabled: true };
       if (s.name === 'text-field' && st.name === 'readonly') obj.when = { readonly: true };
       states[st.name] = obj;
     }
 
+    const nameFrom = Array.isArray(s.a11y?.nameFrom) ? s.a11y.nameFrom : rootRoleGroup ? ['aria-label', 'aria-labelledby'] : s.name === 'text-field' ? ['label', 'aria-label', 'aria-labelledby'] : s.name === 'dialog' ? ['aria-labelledby', 'aria-label'] : (s.name === 'button' || (s.a11y?.aria || []).includes('aria-label')) ? ['text', 'aria-label'] : ['text'];
+    if (nameFrom.includes('aria-labelledby') && !props['aria-labelledby']) props['aria-labelledby'] = { attr: 'aria-labelledby', type: 'string' };
     const a11y = {
       role: s.a11y?.roles?.length ? (s.a11y.roles.length === 1 ? s.a11y.roles[0] : s.a11y.roles) : (s.a11y?.pattern || 'generic'),
-      name: { from: Array.isArray(s.a11y?.nameFrom) ? s.a11y.nameFrom : rootRoleGroup ? ['aria-label', 'aria-labelledby'] : s.name === 'text-field' ? ['label', 'aria-label', 'aria-labelledby'] : s.name === 'dialog' ? ['aria-labelledby', 'aria-label'] : (s.name === 'button' || (s.a11y?.aria || []).includes('aria-label')) ? ['text', 'aria-label'] : ['text'] },
+      name: { from: nameFrom },
       requiredAttrs: [],
     };
     if (s.name === 'text-field') a11y.labelRequired = true;

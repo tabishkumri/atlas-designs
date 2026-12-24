@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "icon-button",
   "version": "1.0.0",
-  "atlas": "1.67.5",
+  "atlas": "1.67.6",
   "status": "stable",
   "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks.",
   "root": {
@@ -91,6 +91,24 @@
     "data-atlas-tooltip": {
       "attr": "data-atlas-tooltip",
       "type": "string"
+    },
+    "type": {
+      "attr": "type",
+      "type": "enum",
+      "values": [
+        "button",
+        "submit",
+        "reset"
+      ],
+      "default": "button",
+      "required": true,
+      "requiredFor": [
+        "button"
+      ]
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
     }
   },
   "slots": {
@@ -106,8 +124,18 @@
     "disabled": {
       "selector": ":disabled"
     },
+    "disabled-focusable": {
+      "selector": "[aria-disabled=\"true\"]"
+    },
     "loading": {
-      "selector": "[aria-busy=\"true\"]"
+      "selector": "[aria-busy=\"true\"]",
+      "when": {
+        "aria-busy": "true"
+      },
+      "requires": {
+        "aria-disabled": "true"
+      },
+      "description": "Keep focus. aria-busy must be paired with aria-disabled; the click handler ignores activation."
     },
     "focus": {
       "selector": ":focus-visible"
@@ -123,8 +151,8 @@
     "role": "button",
     "name": {
       "from": [
-        "text",
-        "aria-label"
+        "aria-label",
+        "aria-labelledby"
       ]
     },
     "requiredAttrs": [],
@@ -136,15 +164,19 @@
     ],
     "wcag": [
       "1.1.1",
+      "1.4.3",
       "1.4.11",
       "2.1.1",
+      "2.4.7",
       "2.5.3",
       "2.5.8",
       "4.1.2"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-      "A tooltip is extra help, never the name."
+      "Always set type=\"button\" unless the button submits a form.",
+      "aria-label or aria-labelledby names the button; a tooltip is extra help, never the name.",
+      "aria-busy keeps focus; pair it with aria-disabled so the click guard ignores activation."
     ]
   },
   "events": [],
@@ -167,7 +199,8 @@
       "data-appearance solid|soft|outline|ghost with data-tone composes a look; data-variant keeps the original named looks",
       "aria-label is required",
       "Icon svg gets aria-hidden=\"true\"",
-      "Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class=\"atlas-icon-button\" aria-label=\"...\">)."
+      "Always set type=\"button\" unless the button submits a form",
+      "Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class=\"atlas-icon-button\" type=\"button\" aria-label=\"...\">)."
     ],
     "whenToUse": "Compact toolbars and row actions.",
     "whenNotToUse": "Actions that need a visible text label.",

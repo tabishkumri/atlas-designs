@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "fab",
- "atlas": "1.67.5",
+ "atlas": "1.67.6",
  "status": "stable",
  "root": {
   "selector": ".atlas-fab",
@@ -103,6 +103,17 @@
   "data-collapsed": {
    "attr": "data-collapsed",
    "type": "boolean"
+  },
+  "type": {
+   "attr": "type",
+   "type": "enum",
+   "values": [
+    "button",
+    "submit",
+    "reset"
+   ],
+   "default": "button",
+   "required": true
   }
  },
  "states": {
