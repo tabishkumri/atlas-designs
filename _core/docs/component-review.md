@@ -6,9 +6,9 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 18 of 116. Last reviewed: error-summary (24 Dec 2026, main e3fe3c3); its findings shipped in Atlas Design 1.67.1 (commit 5dc1b93, release 496109644), entry in component-review-18.md. Entries 9-18 are in component-review-09-10.md, component-review-11.md through component-review-18.md (not yet merged into this file).
-- Next: fab (19 of 116).
-- Status: the Mac is reachable (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907) and the error-summary fixes in 1.67.1 (commit 5dc1b93); the remaining recorded fixes are open and applied in the build loop, proven before any finding is marked fixed.
+- Reviewed: 19 of 116. Last reviewed: fab (24 Dec 2026, main 93e4d94); its findings shipped in Atlas Design 1.67.2 (commit af95e79, release 496126541), entry in component-review-19.md. Entries 9-19 are in component-review-09-10.md, component-review-11.md through component-review-19.md (not yet merged into this file).
+- Next: field (20 of 116).
+- Status: the Mac is reachable (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907), the error-summary fixes in 1.67.1 (commit 5dc1b93) and the fab review and contract fixes in 1.67.2 (commit af95e79); the remaining recorded fixes, including the systemic native-contract note cleanup (fab F8), are open and applied in the build loop, proven before any finding is marked fixed.
 
 ## Systemic fixes shipped in 1.67.0
 

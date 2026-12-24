@@ -1,0 +1,41 @@
+# Atlas Design: component review notes (19)
+
+Entry for fab (19 of 116), reviewed 24 Dec 2026 at Atlas 1.67.1, main `93e4d94`. Its fixes shipped in Atlas Design 1.67.2 (commit `af95e79`, tag v1.67.2, release 496126541). Append it to `_core/docs/component-review.md` after the entries in `_core/docs/component-review-09-10.md` through `_core/docs/component-review-18.md`, before its `## Reviewed` list, and set the cursor to 19 of 116, next: field (20 of 116).
+
+## 19. fab (reviewed 24 Dec 2026)
+
+Source read at main `93e4d94` (Atlas 1.67.1): contract `_core/contracts/fab.json`, CSS section 80 in `_core/atlas.css`, spec in `_core/atlas.data.js`, enhancer `_core/src/061-fab.js`, helpers `_core/src/007-shared-helpers-for-forms.js` (shared click guard) and `_core/src/023-shared-helpers-for-overlays.js` (enhancer, hook, hasHook), tooltip enhancer `_core/src/028-tooltip.js`, generated `_core/docs/components.md` and `_core/docs/accessibility.md`, `_core/component-tokens.json`, and the four native contracts.
+
+Present and correct: five HTML examples (icon-only sizes/variants/shapes, extended with label and collapsed, contained positions, disabled) plus a new Collapse on scroll example; CSS section 80; progressive enhancer 061 (sets type=button when missing, warns when an icon-only FAB has no name, builds the icon-only tooltip around aria-label with data-atlas-tip override and data-atlas-tooltip-off opt-out, collapses on scroll with atlas:collapse `{collapsed}`); contract and docs; class registry. Accessible states verified: hover, active, focus (global :focus-visible ring), disabled, disabled-focusable, collapsed; target size 40px visual (sm) with a transparent ::before lifting coarse pointers to 44px via --atlas-size-tap-target, and 48px/64px for the default and lg sizes; logical properties throughout (inset-inline-*, padding-inline, margin-inline) so position end/start and the safe-area max() mirror in RTL; reduced-motion transition guard; print hides the FAB; forced-colors keeps its border. Contrasts pass in both themes (primary, secondary, accent fills with their text; disabled text on disabled fill). Spec tokens match section 80 exactly; the three component tokens (root.bg, root.text, root.bg-hover) map to action.primary roles and their descriptions are accurate. Do's and Don'ts accurate and lean. In chromium the docs route rendered 13 FABs, 7 icon-only ones got a tooltip, extended ones none, hover showed the tooltip and Escape closed it, with no console errors and axe zero serious or critical on fab and tooltip.
+
+### F1 (medium, behaviour and accessibility): an aria-disabled FAB still activates
+
+The CSS styles `:disabled` and `[aria-disabled="true"]`, and the notes tell authors to use aria-disabled so the button stays focusable, but the shared capture-phase click guard in `_core/src/007-shared-helpers-for-forms.js` covered only `.atlas-button` and `.atlas-icon-button`. A focused aria-disabled FAB fired its click handlers on click, Enter and Space. Fix: add `.atlas-fab[aria-disabled="true"]` to the guard selector. Verified in chromium: a cancelable click on the disabled example is defaultPrevented, its click listener never runs, and Enter does not activate it while the button keeps focus. Status: fixed in 1.67.2 (commit af95e79, release 496126541).
+
+### F2 (medium, contract and accessibility): accessible-name sources omit aria-label
+
+The contract declared `a11y.name.from: ["text"]`, yet an icon-only FAB has no text and the docs and notes require aria-label for it; the same default applied to every other component whose a11y API lists aria-label (icon-button, copy-button and 45 more). Fix, systemic, in `_core/build.mjs`: `a11y.name.from` includes `aria-label` for every component whose `a11y.aria` lists aria-label (button and text-field keep their richer lists; 48 contracts gain it in the core and the four native contracts). fab now reads `["text", "aria-label"]`. Status: fixed in 1.67.2 (commit af95e79).
+
+### F3 (medium, behaviour and accessibility, found through the fab tooltip): the tooltip enhancer never returned its teardown
+
+`_core/src/028-tooltip.js` ended its setup without `return d.run;`. The shared enhancer treats a falsy setup result as "not enhanced" and does not register the element, so every repeat `Atlas.init()` (which the docs browser runs per route render, and any SPA re-init would) re-ran tooltip setup on the same tooltip element. That duplicated pointerenter, pointerleave, focusin, focusout, pointerenter/leave and document keydown listeners on each FAB trigger, and re-set `aria-describedby="atlas-fab-tip-N"` after the fab enhancer had deliberately removed it when the tooltip text equals the aria-label (the docs note promises the name is not announced twice). Fix: return `d.run` at the end of the tooltip setup. Verified in chromium: the attribute history shows one set and one remove per FAB, the final icon-only FAB has no aria-describedby, a custom `data-atlas-tip` still gets aria-describedby to its tooltip, `data-atlas-tooltip-off` adds no tooltip, hover opens the tooltip and Escape closes it; smoke on all 134 routes clean and axe clean on fab and tooltip. Status: fixed in 1.67.2 (commit af95e79).
+
+### F4 (low, typography tokens): the lg extended FAB used heading-h5 size over body-small leading
+
+`.atlas-fab[data-extended][data-size="lg"]` set `font-size: var(--atlas-typography-heading-h5-size)` only, leaving the root's body-small leading (18px) and weight (400) on a 16px label. Fix: use the full heading-h5 pair, size with `--atlas-typography-heading-h5-leading` (24px) and `--atlas-typography-heading-h5-weight` (600), adding both tokens to the spec's token list. Verified computed line-height 24px, font-size 16px, weight 600. Status: fixed in 1.67.2 (commit af95e79).
+
+### F5 (low, WCAG 2.4.11): the fixed FAB's scroll padding ignored the offset hook and the safe-area inset
+
+The `:root:has(.atlas-fab[data-position]:not([data-contain]))` rule added `96px + --atlas-bottom-nav-offset` of scroll padding, but the fixed FAB itself sits at `space-stack-default + --atlas-fab-offset-block + --atlas-bottom-nav-offset + env(safe-area-inset-bottom)`. With `--atlas-fab-offset-block` set or a bottom safe area, the FAB sat higher than the padding allowed and could cover focused content. Fix: include `--atlas-fab-offset-block` and `env(safe-area-inset-bottom)` in the scroll-padding calc. Status: fixed in 1.67.2 (commit af95e79).
+
+### F6 (low, contract typing): data-atlas-tooltip-off was typed as a string
+
+The enhancer reads it with `hasHook` (attribute presence), so it is a boolean flag, but no example sets it, so the builder seeded it as a string prop in the core and native contracts. Fix, systemic, in `_core/build.mjs`: add `data-atlas-tooltip-off` to `BOOL_DATA`; the prop is now boolean everywhere. Status: fixed in 1.67.2 (commit af95e79).
+
+### F7 (low, spec and docs accuracy): the disabled state and the tooltip and scroll behaviour were under-documented
+
+The spec listed only `disabled` how `[aria-disabled=true]` although the CSS styles `:disabled` too; usage hints did not say the icon-only tooltip is automatic, what `data-atlas-tip` and `data-atlas-tooltip-off` change, or that `data-atlas-collapse-on-scroll` accepts a selector; and no example showed collapse-on-scroll. Fix: split the states into `disabled` (`:disabled`) and `disabled-focusable` (`[aria-disabled="true"]`) as button does; add the two usage hints; add the Collapse on scroll example (extended FAB pinned inside a ds-stage preview beside a scrollable feed). Verified in chromium: the example's feed scrolls, scrolling down collapses the FAB and emits atlas:collapse `{collapsed: true}`, scrolling to the top expands it and emits `{collapsed: false}`, and the FAB stays inside its stage. Status: fixed in 1.67.2 (commit af95e79).
+
+### F8 (low, native contracts, systemic, open): the four native contracts carry web-only keyboard rows and notes
+
+The swift, kotlin, flutter and react-native fab contracts copy the web keyboard table (Escape dismisses the tooltip, Tab shows it) and web-only notes (aria-label, scroll-padding, aria-disabled). The same systemic finding is recorded for date-picker and date-range; it needs a change in the native contract generator so platform-specific notes stop being copied. Status: open (systemic, not yet applied).
