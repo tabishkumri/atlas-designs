@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.67.6: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.67.7: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -7560,6 +7560,8 @@ function init$9(root = document) {
     if (multiline) el.setAttribute('data-multiline', '');
     const lab = el.querySelector('label.atlas-inline-edit__label, label');
     if (!input.id) input.id = uid('atlas-ie');
+    const autoPlaceholder = !!a('placeholder') && !input.hasAttribute('placeholder');
+    if (autoPlaceholder) input.setAttribute('placeholder', a('placeholder'));
 
     const fieldName = () => (lab ? lab.textContent.trim() : (input.getAttribute('aria-label') || '')) || label$2(el, 'field', 'value');
     const placeholderText = () => a('placeholder') || input.getAttribute('placeholder') || label$2(el, 'empty', 'Add a value');
@@ -7626,7 +7628,7 @@ function init$9(root = document) {
       el.toggleAttribute('data-invalid', !!msg || input.getAttribute('aria-invalid') === 'true');
     };
     describe(input, hint.id, true);
-    hint.textContent = label$2(el, 'hint', multiline ? 'Press Control Enter to save, Escape to cancel.' : 'Press Enter to save, Escape to cancel.');
+    hint.textContent = label$2(el, 'hint', multiline ? 'Press Control or Command Enter to save, Escape to cancel.' : 'Press Enter to save, Escape to cancel.');
 
     let committed = input.value;
     let editing = false;
@@ -7712,11 +7714,19 @@ function init$9(root = document) {
     });
     on(editor, 'focusout', (e) => {
       if (!editing || (e.relatedTarget && editor.contains(e.relatedTarget)) || !document.hasFocus()) return;
-      const mode = a('blur') || 'save';
+      const blurAttr = a('blur');
+      const mode = blurAttr === 'cancel' || blurAttr === 'none' ? blurAttr : 'save';
       if (mode === 'save') save('blur', false); else if (mode === 'cancel') cancel('blur', false);
     });
     const form = el.closest('form');
     if (form) on(form, 'reset', () => setTimeout(() => { if (editing) exit(false); committed = input.value; setError(''); renderValue(); }));
+    // A committed value that fails validation would otherwise block submit on an input hidden inside the closed editor.
+    on(input, 'invalid', (e) => {
+      if (editing) return;
+      e.preventDefault();
+      start('submit');
+      if (editing) save('submit');
+    });
     let lockKey = `${input.disabled}${input.readOnly}`;
     const mo = new MutationObserver(() => {
       const k = `${input.disabled}${input.readOnly}`;
@@ -7747,6 +7757,7 @@ function init$9(root = document) {
       editor.remove();
       if (ownErr) err.remove();
       describe(input, hint.id, false);
+      if (autoPlaceholder) input.removeAttribute('placeholder');
       el.removeAttribute('data-editing'); el.removeAttribute('data-empty'); el.removeAttribute('data-multiline');
       delete el.atlasInlineEdit;
     };
@@ -10586,7 +10597,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.67.6';
+const version = '1.67.7';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.67.6: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.67.7: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -11310,7 +11310,7 @@
     flex: 1 1 var(--atlas-density-space-px128);
     inline-size: 100%;
     min-inline-size: 0;
-    min-block-size: max(var(--_h), var(--atlas-size-icon-lg));
+    min-block-size: max(var(--_h), var(--atlas-size-target-min));
     margin: 0;
     padding-block: var(--atlas-density-space-px4);
     padding-inline: var(--atlas-density-space-px8);
@@ -11324,7 +11324,7 @@
   textarea.atlas-inline-edit__input { resize: block; min-block-size: calc(var(--_h) * 2); }
   .atlas-inline-edit__input:hover:not(:disabled, [readonly]) { border-color: var(--atlas-color-border-strong); }
   .atlas-inline-edit__input:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
-  .atlas-inline-edit__input[aria-invalid="true"] { border-color: var(--atlas-color-action-danger-bg); box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-action-danger-bg); }
+  .atlas-inline-edit__input[aria-invalid="true"] { border-color: var(--atlas-color-border-danger); box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-border-danger); }
   .atlas-inline-edit__input::placeholder { color: var(--atlas-color-text-placeholder); opacity: 1; }
 
   /* Display button */
@@ -11337,7 +11337,7 @@
     box-sizing: border-box;
     min-inline-size: 0;
     max-inline-size: 100%;
-    min-block-size: max(var(--_h), var(--atlas-size-icon-lg));
+    min-block-size: max(var(--_h), var(--atlas-size-target-min));
     margin: 0;
     padding-block: var(--atlas-density-space-px4);
     padding-inline: var(--atlas-density-space-px8);
@@ -11357,12 +11357,13 @@
   button.atlas-inline-edit__display:hover:not(:disabled) { background: var(--atlas-color-bg-hover); border-color: var(--atlas-color-border-subtle); }
   button.atlas-inline-edit__display:active:not(:disabled) { background: var(--atlas-color-bg-active); }
   button.atlas-inline-edit__display:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
-  .atlas-inline-edit__icon { display: inline-grid; flex: none; place-items: center; color: var(--atlas-color-text-secondary); opacity: 0; transition: opacity var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
+  .atlas-inline-edit__icon { display: inline-grid; flex: none; place-items: center; color: var(--atlas-component-inline-edit-label-text); opacity: 0; transition: opacity var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
   .atlas-inline-edit__icon > svg { inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); fill: none; stroke: currentColor; }
   button.atlas-inline-edit__display:is(:hover, :focus-visible) > .atlas-inline-edit__icon { opacity: 1; }
   @media (hover: none) { .atlas-inline-edit__icon { opacity: 1; } }
 
-  .atlas-inline-edit[data-variant="outlined"] button.atlas-inline-edit__display { border-color: var(--atlas-color-border-input); background: var(--atlas-color-bg-surface); inline-size: 100%; }
+  .atlas-inline-edit[data-variant="outlined"] .atlas-inline-edit__display { border-color: var(--atlas-color-border-input); background: var(--atlas-color-bg-surface); inline-size: 100%; }
+  .atlas-inline-edit[data-variant="outlined"][data-readonly] .atlas-inline-edit__display { background: var(--atlas-color-bg-surface-sunken); border-color: var(--atlas-color-border-default); }
   .atlas-inline-edit[data-variant="outlined"] .atlas-inline-edit__icon { opacity: 1; margin-inline-start: auto; }
   .atlas-inline-edit[data-variant="outlined"] button.atlas-inline-edit__display:hover:not(:disabled) { border-color: var(--atlas-color-border-strong); }
 
@@ -11374,14 +11375,15 @@
   .atlas-inline-edit[data-editing] .atlas-inline-edit__label { color: var(--atlas-color-text-primary); }
 
   /* States */
-  .atlas-inline-edit[data-invalid] button.atlas-inline-edit__display { border-color: var(--atlas-color-action-danger-bg); }
+  .atlas-inline-edit[data-invalid] .atlas-inline-edit__display { border-color: var(--atlas-color-border-danger); }
   .atlas-inline-edit .atlas-field__error { margin-block: var(--atlas-density-space-px4) 0; }
   .atlas-inline-edit[data-disabled] { color: var(--atlas-color-text-disabled); }
   .atlas-inline-edit[data-disabled] .atlas-inline-edit__label, .atlas-inline-edit[data-disabled][data-empty] .atlas-inline-edit__value { color: var(--atlas-color-text-disabled); }
-  .atlas-inline-edit[data-disabled] button.atlas-inline-edit__display { cursor: not-allowed; }
-  .atlas-inline-edit[data-disabled][data-variant="outlined"] button.atlas-inline-edit__display { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); }
+  .atlas-inline-edit[data-disabled] .atlas-inline-edit__display { cursor: not-allowed; }
+  .atlas-inline-edit[data-disabled][data-variant="outlined"] .atlas-inline-edit__display { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); }
   .atlas-inline-edit__input:disabled { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); color: var(--atlas-color-text-disabled); cursor: not-allowed; }
   .atlas-inline-edit__input[readonly] { background: var(--atlas-color-bg-surface-sunken); border-color: var(--atlas-color-border-default); }
+  @media (pointer: coarse) { .atlas-inline-edit__input, .atlas-inline-edit__display { min-block-size: max(var(--_h), var(--atlas-size-tap-target)); } }
   @media (prefers-reduced-motion: reduce) { .atlas-inline-edit__display, .atlas-inline-edit__icon { transition: none; } }
 }
 

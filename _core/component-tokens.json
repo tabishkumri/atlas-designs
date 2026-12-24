@@ -2013,7 +2013,7 @@
       "text": {
         "$type": "color",
         "$value": "{color.text.primary}",
-        "$description": "Inline edit text and icon ink.",
+        "$description": "Inline edit value text.",
         "$extensions": {
           "atlas": {
             "cssVar": "--atlas-component-inline-edit-root-text"

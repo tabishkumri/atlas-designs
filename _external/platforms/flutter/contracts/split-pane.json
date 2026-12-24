@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "split-pane",
- "atlas": "1.67.6",
+ "atlas": "1.67.7",
  "status": "stable",
  "root": {
   "selector": ".atlas-split-pane",

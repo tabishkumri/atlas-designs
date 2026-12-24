@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "drawer",
   "version": "1.0.0",
-  "atlas": "1.67.6",
+  "atlas": "1.67.7",
   "status": "stable",
   "description": "Side or bottom panel. Modal variant is a <dialog>; non-modal variant is a popover and is not a dialog.",
   "root": {

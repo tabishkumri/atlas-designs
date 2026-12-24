@@ -8388,7 +8388,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8448,7 +8448,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-tap-target",
    "l": "semantic",
    "t": "dimension",
-   "d": "Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-bar, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar.",
+   "d": "Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-bar, filter-pills, icon-button, inline-edit, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8508,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar and icon-button.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button and inline-edit.",
    "m": {
     "base": [
      "",
@@ -15915,27 +15915,27 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "editing",
-     "how": "[data-editing]"
+     "how": "data-editing on the root swaps the display button for the editor: the input, Save and Cancel show and the view is hidden"
     },
     {
      "name": "empty",
-     "how": "[data-empty]"
+     "how": "data-empty on the root when the committed value is empty; the placeholder text shows in the secondary text colour, italic"
     },
     {
      "name": "invalid",
-     "how": "input[aria-invalid=\"true\"]"
+     "how": "aria-invalid=\"true\" on the input (mirrored as data-invalid on the root) turns the input border and the display outline to the danger border colour and shows the error line linked by aria-describedby"
     },
     {
      "name": "disabled",
-     "how": "input:disabled"
+     "how": "disabled on the input disables the display button and dims the label, value and outlined border; the enhancer adds data-disabled to the root"
     },
     {
      "name": "read only",
-     "how": "input[readonly]"
+     "how": "readonly on the input replaces the display button with a plain span of the value (the enhancer adds data-readonly to the root); the outlined variant keeps its box in the read-only surface colour"
     },
     {
      "name": "multiline",
-     "how": "[data-multiline]"
+     "how": "a textarea input adds data-multiline to the root: the value keeps its line breaks and Control+Enter or Command+Enter saves"
     }
    ],
    "a11y": {
@@ -15967,7 +15967,8 @@ window.ATLAS_DATA = {
      "Focus moves to the input on edit and returns to the display button after Enter, Escape or the buttons. Leaving by pointer or Tab does not steal focus back.",
      "Saved, cancelled and validation messages go to the polite live region; errors also show as text linked with aria-describedby.",
      "Validation uses native constraints (required, type, pattern, minlength, maxlength). An invalid value keeps the editor open.",
-     "The input keeps its name and value in the form at all times, so the committed value submits without JavaScript logic."
+     "The input keeps its name and value in the form at all times, so the committed value submits without JavaScript logic.",
+     "A form submit with a committed value that fails validation opens the editor on the field, shows the error and focuses the input, so a required field is never blocked silently while its input is hidden."
     ]
    },
    "keyboard": [
@@ -16019,10 +16020,19 @@ window.ATLAS_DATA = {
    "api": {
     "attributes": [
      "data-atlas-inline-edit",
-     "data-atlas-blur",
+     "data-atlas-blur=save|cancel|none",
      "data-atlas-buttons",
      "data-atlas-placeholder",
-     "data-atlas-trim"
+     "data-atlas-trim",
+     "data-atlas-label-edit",
+     "data-atlas-label-save",
+     "data-atlas-label-cancel",
+     "data-atlas-label-hint",
+     "data-atlas-label-invalid",
+     "data-atlas-label-saved",
+     "data-atlas-label-cancelled",
+     "data-atlas-label-empty",
+     "data-atlas-label-field"
     ],
     "properties": [
      "atlasInlineEdit.value",
@@ -16042,7 +16052,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Outlined multiline",
-     "html": "<div class=\"atlas-inline-edit\" data-atlas-inline-edit data-variant=\"outlined\">\n  <label class=\"atlas-inline-edit__label\" for=\"ie-desc\">Description</label>\n  <textarea class=\"atlas-inline-edit__input\" id=\"ie-desc\" rows=\"3\">Design system for the serviceing suite.</textarea>\n</div>"
+     "html": "<div class=\"atlas-inline-edit\" data-atlas-inline-edit data-variant=\"outlined\">\n  <label class=\"atlas-inline-edit__label\" for=\"ie-desc\">Description</label>\n  <textarea class=\"atlas-inline-edit__input\" id=\"ie-desc\" rows=\"3\">Design system for the servicing suite.</textarea>\n</div>"
     },
     {
      "title": "Validation",
@@ -16051,6 +16061,18 @@ window.ATLAS_DATA = {
     {
      "title": "Keyboard only",
      "html": "<div class=\"atlas-inline-edit\" data-atlas-inline-edit data-atlas-buttons=\"false\" data-atlas-blur=\"cancel\">\n  <label class=\"atlas-inline-edit__label\" for=\"ie-tag\">Tagline</label>\n  <input class=\"atlas-inline-edit__input\" id=\"ie-tag\" value=\"Clear and quick\">\n</div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-inline-edit\" data-atlas-inline-edit data-size=\"sm\">\n    <label class=\"atlas-inline-edit__label\" for=\"ie-sm\">Short name</label>\n    <input class=\"atlas-inline-edit__input\" id=\"ie-sm\" value=\"Atlas\">\n  </div>\n  <div class=\"atlas-inline-edit\" data-atlas-inline-edit>\n    <label class=\"atlas-inline-edit__label\" for=\"ie-md\">Project name</label>\n    <input class=\"atlas-inline-edit__input\" id=\"ie-md\" value=\"Atlas redesign\">\n  </div>\n  <div class=\"atlas-inline-edit\" data-atlas-inline-edit data-size=\"lg\">\n    <label class=\"atlas-inline-edit__label\" for=\"ie-lg\">Workspace title</label>\n    <input class=\"atlas-inline-edit__input\" id=\"ie-lg\" value=\"Northwind workspace\">\n  </div>\n</div>"
+    },
+    {
+     "title": "Read-only, disabled and empty",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-inline-edit\" data-atlas-inline-edit data-variant=\"outlined\">\n    <label class=\"atlas-inline-edit__label\" for=\"ie-ro\">Owner</label>\n    <input class=\"atlas-inline-edit__input\" id=\"ie-ro\" value=\"Ana Ruiz\" readonly>\n  </div>\n  <div class=\"atlas-inline-edit\" data-atlas-inline-edit>\n    <label class=\"atlas-inline-edit__label\" for=\"ie-dis\">Owner</label>\n    <input class=\"atlas-inline-edit__input\" id=\"ie-dis\" value=\"Ana Ruiz\" disabled>\n  </div>\n  <div class=\"atlas-inline-edit\" data-atlas-inline-edit data-atlas-placeholder=\"Add a note\">\n    <label class=\"atlas-inline-edit__label\" for=\"ie-empty\">Note</label>\n    <input class=\"atlas-inline-edit__input\" id=\"ie-empty\" value=\"\">\n  </div>\n</div>"
+    },
+    {
+     "title": "Translated labels",
+     "html": "<div class=\"atlas-inline-edit\" data-atlas-inline-edit\n     data-atlas-label-edit=\"Editar {label}: {value}\" data-atlas-label-save=\"Guardar {label}\"\n     data-atlas-label-cancel=\"Cancelar la edición de {label}\" data-atlas-label-hint=\"Pulsa Intro para guardar, Escape para cancelar.\"\n     data-atlas-label-invalid=\"Introduce un valor válido\" data-atlas-label-saved=\"{label} guardado\"\n     data-atlas-label-cancelled=\"Edición cancelada\" data-atlas-label-empty=\"Añade un valor\" data-atlas-label-field=\"valor\">\n  <label class=\"atlas-inline-edit__label\" for=\"ie-i18n\">Nombre del proyecto</label>\n  <input class=\"atlas-inline-edit__input\" id=\"ie-i18n\" value=\"Rediseño de Atlas\">\n</div>"
     }
    ],
    "doDont": {
@@ -16076,8 +16098,10 @@ window.ATLAS_DATA = {
      "Use the native required, type, pattern, maxlength attributes for validation",
      "Use a textarea for multiline; Control+Enter saves there",
      "Listen to atlas:save for the new value; use atlas:beforesave and setError() for server checks",
-     "data-atlas-blur is save, cancel or none; data-variant=\"outlined\" keeps the border visible",
-     "Needs the extended group initialised"
+     "data-atlas-blur is save, cancel or none (default save); data-variant=\"outlined\" keeps the border visible",
+     "data-atlas-buttons=\"false\" hides Save and Cancel; data-atlas-trim=\"false\" keeps leading and trailing spaces (a textarea is never trimmed); data-atlas-placeholder sets the text shown when empty, on the display and as the input placeholder",
+     "Atlas.init() initialises inline-edit with the extended group on load; call Atlas.extended.init(root) for markup added later",
+     "Translate the enhancer messages with data-atlas-label-* on the root or an ancestor: edit (default \"Edit {label}: {value}\"), save (\"Save {label}\"), cancel (\"Cancel editing {label}\"), hint (\"Press Enter to save, Escape to cancel.\"), invalid (\"Enter a valid value\"), saved (\"{label} saved\"), cancelled (\"Edit cancelled\"), empty (\"Add a value\") and field (\"value\", used as the label name when the input has no label or aria-label)"
     ],
     "whenToUse": "Renaming or tweaking a single value in context, such as a title, owner or note.",
     "whenNotToUse": "Several related fields, or values that need explicit review before saving.",
@@ -16089,12 +16113,12 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-color-action-danger-bg",
     "--atlas-color-bg-active",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-surface",
     "--atlas-color-bg-surface-sunken",
+    "--atlas-color-border-danger",
     "--atlas-color-border-default",
     "--atlas-color-border-focus",
     "--atlas-color-border-input",
@@ -16117,8 +16141,9 @@ window.ATLAS_DATA = {
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
-    "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-leading",
@@ -35870,6 +35895,11 @@ window.ATLAS_DATA = {
    "version": "1.67.6",
    "date": "2026-12-24",
    "summary": "Atlas Design 1.67.6: component review 23, icon-button, fixed in place. The truncated Do line \"Flip directional icons with \" is a complete instruction again (mirror directional icons in right-to-left pages with transform: scaleX(-1) on the svg); the icon-only button takes its accessible name from aria-label or aria-labelledby only (a11y.name.from, and aria-labelledby is now a prop), never from text; every button-rooted contract now carries the type prop (button, copy-button, fab, icon-button, tag, toggle-button) and the docs say to set type=\"button\"; disabled icon buttons match the button component again (a disabled primary or danger keeps the disabled fill, while the default and ghost looks stay borderless instead of gaining a subtle outline); the disabled-focusable state [aria-disabled=\"true\"] is documented and the loading state requires aria-disabled (the base click guard already ignores both); the a11y list covers the ARIA the component uses and adds 1.4.3 and 2.4.7; a11y notes, Do/Don't and AI hints cover type, aria-disabled and tooltip-as-name; the appearance example now shows the info and warning tones; the hover hint states the real sizes; related names copy-button. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.6."
+  },
+  {
+   "version": "1.67.7",
+   "date": "2026-12-24",
+   "summary": "Atlas Design 1.67.7: component review 24, inline-edit, fixed in place. On coarse pointers the display button and the input now reach the 44px tap target (Save and Cancel already inherit it from icon-button); the 24px floors use --atlas-size-target-min instead of the icon size token; the invalid border and ring use --atlas-color-border-danger rather than the action fill token; the icon takes the inline-edit label ink token and the component token descriptions match. A form submit with an invalid committed value now opens the editor, shows the error and focuses the input instead of blocking silently on the hidden input; data-atlas-placeholder also fills the input placeholder (and is removed on teardown); the blur handler falls back to save for unknown data-atlas-blur values; the multiline hint names Command as well as Control. The outlined variant keeps its box in the read-only state, and the disabled cursor and disabled outline cover the read-only span; there is one coarse-pointer rule. data-atlas-blur is an enum (save, cancel, none), data-atlas-buttons and data-atlas-trim are typed boolean, and the nine data-atlas-label-* hooks are documented in the API. States are written in words, the stale extended-group hint is replaced with the real initialisation note, the attributes are explained with their defaults, the misspelt example text is fixed, and examples add sizes, read-only/disabled/empty and translated labels. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.7."
   }
  ],
  "colorPalettes": {

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "masked-input",
   "version": "1.0.0",
-  "atlas": "1.67.6",
+  "atlas": "1.67.7",
   "status": "stable",
   "description": "Text field that formats input against a pattern (phone, date, card, ID) with caret-safe editing, paste handling and a screen reader hint.",
   "root": {

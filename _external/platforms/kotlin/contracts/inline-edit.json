@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "inline-edit",
- "atlas": "1.67.6",
+ "atlas": "1.67.7",
  "status": "stable",
  "root": {
   "selector": ".atlas-inline-edit",
@@ -30,6 +30,11 @@
    "sm",
    "md",
    "lg"
+  ],
+  "data-atlas-blur": [
+   "save",
+   "cancel",
+   "none"
   ]
  },
  "props": {
@@ -55,7 +60,12 @@
   },
   "data-atlas-blur": {
    "attr": "data-atlas-blur",
-   "type": "string"
+   "type": "enum",
+   "values": [
+    "save",
+    "cancel",
+    "none"
+   ]
   },
   "data-atlas-buttons": {
    "attr": "data-atlas-buttons",
@@ -67,27 +77,63 @@
   },
   "data-atlas-trim": {
    "attr": "data-atlas-trim",
+   "type": "boolean"
+  },
+  "data-atlas-label-edit": {
+   "attr": "data-atlas-label-edit",
+   "type": "string"
+  },
+  "data-atlas-label-save": {
+   "attr": "data-atlas-label-save",
+   "type": "string"
+  },
+  "data-atlas-label-cancel": {
+   "attr": "data-atlas-label-cancel",
+   "type": "string"
+  },
+  "data-atlas-label-hint": {
+   "attr": "data-atlas-label-hint",
+   "type": "string"
+  },
+  "data-atlas-label-invalid": {
+   "attr": "data-atlas-label-invalid",
+   "type": "string"
+  },
+  "data-atlas-label-saved": {
+   "attr": "data-atlas-label-saved",
+   "type": "string"
+  },
+  "data-atlas-label-cancelled": {
+   "attr": "data-atlas-label-cancelled",
+   "type": "string"
+  },
+  "data-atlas-label-empty": {
+   "attr": "data-atlas-label-empty",
+   "type": "string"
+  },
+  "data-atlas-label-field": {
+   "attr": "data-atlas-label-field",
    "type": "string"
   }
  },
  "states": {
   "editing": {
-   "selector": "[data-editing]"
+   "selector": "data-editing on the root swaps the display button for the editor: the input, Save and Cancel show and the view is hidden"
   },
   "empty": {
-   "selector": "[data-empty]"
+   "selector": "data-empty on the root when the committed value is empty; the placeholder text shows in the secondary text colour, italic"
   },
   "invalid": {
-   "selector": "input[aria-invalid=\"true\"]"
+   "selector": "aria-invalid=\"true\" on the input (mirrored as data-invalid on the root) turns the input border and the display outline to the danger border colour and shows the error line linked by aria-describedby"
   },
   "disabled": {
-   "selector": "input:disabled"
+   "selector": "disabled on the input disables the display button and dims the label, value and outlined border; the enhancer adds data-disabled to the root"
   },
   "read only": {
-   "selector": "input[readonly]"
+   "selector": "readonly on the input replaces the display button with a plain span of the value (the enhancer adds data-readonly to the root); the outlined variant keeps its box in the read-only surface colour"
   },
   "multiline": {
-   "selector": "[data-multiline]"
+   "selector": "a textarea input adds data-multiline to the root: the value keeps its line breaks and Control+Enter or Command+Enter saves"
   }
  },
  "slots": {
@@ -211,7 +257,8 @@
    "Focus moves to the input on edit and returns to the display button after Enter, Escape or the buttons. Leaving by pointer or Tab does not steal focus back.",
    "Saved, cancelled and validation messages go to the polite live region; errors also show as text linked with aria-describedby.",
    "Validation uses native constraints (required, type, pattern, minlength, maxlength). An invalid value keeps the editor open.",
-   "The input keeps its name and value in the form at all times, so the committed value submits without JavaScript logic."
+   "The input keeps its name and value in the form at all times, so the committed value submits without JavaScript logic.",
+   "A form submit with a committed value that fails validation opens the editor on the field, shows the error and focuses the input, so a required field is never blocked silently while its input is hidden."
   ]
  },
  "tokens": [
