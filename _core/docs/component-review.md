@@ -6,9 +6,14 @@ Fixes are recorded here with the exact change needed, so they can be applied in 
 
 ## Cursor
 
-- Reviewed: 8 of 116. Last reviewed: affix (23 Dec 2026, Atlas 1.66.0, main c79e5a9).
-- Next: button (9 of 116).
-- Status: fixes recorded, not applied (the Mac is unreachable since 20 Dec 2026, so no build, commit, tag or release).
+- Reviewed: 17 of 116. Last reviewed: date-range (24 Dec 2026, main b5ed2bc). Entries 9-17 are in component-review-09-10.md, component-review-11.md through component-review-17.md (not yet merged into this file).
+- Next: error-summary (18 of 116).
+- Status: the Mac is reachable again (24 Dec 2026). The systemic fixes recorded below shipped in Atlas Design 1.67.0 (commit 910b907); the remaining recorded fixes are open and applied in the build loop, proven before any finding is marked fixed.
+
+## Systemic fixes shipped in 1.67.0
+
+- Contract props seeded from the documented API (date-picker F2, calendar F3, checkbox F9, and the builder half of button F5, combobox F8/F9, copy-button F1/F2): `_core/build.mjs` seeds `props` from `spec.api.attributes` before merging observed example attributes, so documented attributes that no example uses reach the core contract and the four native contracts (204 props added across 55 components, none lost; deprecated API names carry `deprecated: true`).
+- Nested slot scan (datetime F1, affix F4): `_core/validate.mjs` counts a nested component root that carries one of the contract's own slot classes (e.g. `input.atlas-text-field.atlas-datetime__field`) without descending into it, so `field.required` on datetime and `control.required` on affix are true again in the core and native contracts.
 
 ## Order (from _core/contracts/index.json)
 
@@ -88,6 +93,8 @@ Source read at main `66d7db1` (Atlas 1.66.0): contract `_core/contracts/datetime
 Present and correct: HTML examples (two: one row, stacked for a narrow column), CSS section 112, no JS enhancer (matches the spec's `jsEnhancer: null` and `js: none`; native `input type=date` plus `input type=time`), contract, docs, token list matches the CSS (the three component tokens plus `--atlas-density-gap-control`, body-small size and leading). Native keyboard (Tab moves from the date field to the time field, typing and arrows edit the segments), focus ring on each field from the global `:where(:focus-visible)` rule, no raw colours, label contrast 16.93:1 light and dark, zone contrast 13.11:1 light and 14.42:1 dark (both AAA), control height 40px at md and 44px on coarse pointers through the text-field's own `@media (pointer: coarse)` rule (matches minTarget), each input keeps its own aria-label and the group is named by `aria-labelledby`, documented usage accurate for web and mobile (native pickers carry their own keyboard on desktop and the OS picker on phones), Do's and Don'ts accurate and lean, nothing to remove.
 
 ### F1 (medium, contract consistency): the required field slot is marked optional in the contract
+
+Status: fixed in 1.67.0 (commit 910b907, release v1.67.0). The slot scan in `_core/validate.mjs` counts a nested component root that carries one of this contract's slot classes without descending into it; `field.required` is true in the core contract and the four native contracts after rebuild, and the build's drift, example validation and native generation checks pass.
 
 Spec anatomy has `field` (`required: true`) and the generated docs print `.atlas-datetime__field` as required, but `_core/contracts/datetime.json` (and the four native contracts generated from it) has `"field": { "selector": ".atlas-datetime__field", "required": false }`. Cause: the datetime inputs also carry `.atlas-text-field`, so `validate.mjs` gives them to the `text-field` contract in its owner map and the slot scan skips them as nested-component elements; the build's relaxation loop then flips `field.required` to false. Fix: in `_core/validate.mjs`, in the slot `gather` step inside `validateHtml`, count a nested component root that carries one of this contract's slot classes, without descending into it:
 
@@ -401,6 +408,8 @@ The second rule also stops the item keeping `surface-sunken` (near-black in dark
 Add `--atlas-color-bg-input-readonly` and `--atlas-color-border-default` to the spec's `tokens` list, and a state `readonly` (`how`: `[readonly]`).
 
 ### F4 (medium, contract consistency): the required control slot is marked optional in the contract
+
+Status: fixed in 1.67.0 (commit 910b907, release v1.67.0) with the datetime F1 change in `_core/validate.mjs`; `control.required` is true in the core and four native contracts after rebuild.
 
 Spec anatomy has `control` (`required: true`) and the docs print `.atlas-affix__control` as required, but `_core/contracts/affix.json` (and the four native contracts) has `"control": { "selector": ".atlas-affix__control", "required": false }`. Same cause as datetime F1: the control is also `.atlas-text-field`, so it is a nested component root, the slot scan in `_core/validate.mjs` skips it, and the relaxation loop in `_core/build.mjs` (line 1218) flips `required` to false. The fix recorded in datetime F1 (gather slot classes on a nested root without descending into it) resolves affix too; rebuild then.
 
