@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "navigation-rail",
   "version": "1.0.0",
-  "atlas": "1.67.9",
+  "atlas": "1.67.10",
   "status": "stable",
   "description": "Vertical rail of 3 to 7 destinations: icon with a short label, active indicator, badges. Expands to a full side navigation; icon-only variant gets tooltips.",
   "root": {

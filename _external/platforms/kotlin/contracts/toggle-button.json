@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "toggle-button",
- "atlas": "1.67.9",
+ "atlas": "1.67.10",
  "status": "stable",
  "root": {
   "selector": ".atlas-toggle-button",
@@ -18,7 +18,11 @@
   }
  ],
  "aria": {
-  "aria-pressed": "Modifier.semantics { toggleableState = ToggleableState.On/Off }"
+  "aria-pressed": "Modifier.semantics { toggleableState = ToggleableState.On/Off }",
+  "aria-disabled": "Modifier.semantics { disabled() }",
+  "aria-label": "Modifier.semantics { contentDescription = ... }",
+  "aria-labelledby": "contentDescription from the label node",
+  "aria-describedby": "Modifier.semantics { stateDescription = ... }"
  },
  "variants": {
   "data-size": [
@@ -35,11 +39,8 @@
     "sm",
     "md",
     "lg"
-   ]
-  },
-  "aria-pressed": {
-   "attr": "aria-pressed",
-   "type": "boolean"
+   ],
+   "default": "md"
   },
   "type": {
    "attr": "type",
@@ -51,17 +52,47 @@
    ],
    "default": "button",
    "required": true
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
+  },
+  "aria-pressed": {
+   "attr": "aria-pressed",
+   "type": "boolean"
+  },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
   }
  },
  "states": {
   "pressed": {
-   "selector": "[aria-pressed=\"true\"]"
+   "selector": "[aria-pressed=\"true\"] fills the button with the primary colour, switches the label ink and adds a check mark before the label so the state is not colour alone"
+  },
+  "hover": {
+   "selector": ":hover steps the fill, and on a pressed button uses the pressed hover fill"
+  },
+  "active": {
+   "selector": ":active deepens the fill while the pointer is down"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": ":disabled dims the fill and label and blocks clicks; [aria-disabled=\"true\"] keeps the button focusable and the enhancer ignores activation"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible draws the focus ring"
   }
  },
  "slots": {
@@ -84,7 +115,9 @@
   "role": "button",
   "name": {
    "from": [
-    "text"
+    "text",
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
@@ -96,14 +129,21 @@
   ],
   "wcag": [
    "1.4.1",
+   "1.4.3",
    "1.4.11",
    "2.1.1",
+   "2.4.7",
    "2.5.3",
+   "2.5.8",
    "4.1.2"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
-   "Pressed adds a check glyph, not colour alone."
+   "Pressed adds a check glyph, not colour alone.",
+   "Set aria-pressed to \"true\" or \"false\" in the markup; the enhancer sets false when it is missing.",
+   "The label stays the same in both states; the state lives in aria-pressed, not in the words.",
+   "Set type=\"button\" so the toggle does not submit a form.",
+   "With aria-disabled=\"true\" the button stays focusable and the enhancer ignores activation; disabled removes it from the tab order."
   ]
  },
  "tokens": [
@@ -121,6 +161,51 @@
    "ref": "--atlas-component-toggle-button-root-border",
    "semantic": "color.action.secondary.border",
    "token": "colorActionSecondaryBorder"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-root-bg-hover",
+   "semantic": "color.action.secondary.bg-hover",
+   "token": "colorActionSecondaryBgHover"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-root-bg-active",
+   "semantic": "color.action.secondary.bg-active",
+   "token": "colorActionSecondaryBgActive"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-pressed-bg",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-pressed-text",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-pressed-bg-hover",
+   "semantic": "color.action.primary.bg-hover",
+   "token": "colorActionPrimaryBgHover"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-pressed-bg-active",
+   "semantic": "color.action.primary.bg-active",
+   "token": "colorActionPrimaryBgActive"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-disabled-bg",
+   "semantic": "color.bg.disabled",
+   "token": "colorBgDisabled"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-disabled-text",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-disabled-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
   }
  ]
 }

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "toggle-button",
   "version": "1.0.0",
-  "atlas": "1.67.9",
+  "atlas": "1.67.10",
   "status": "stable",
   "description": "Button that holds an on/off state through aria-pressed. Label stays the same in both states.",
   "root": {
@@ -19,11 +19,8 @@
         "sm",
         "md",
         "lg"
-      ]
-    },
-    "aria-pressed": {
-      "attr": "aria-pressed",
-      "type": "boolean"
+      ],
+      "default": "md"
     },
     "type": {
       "attr": "type",
@@ -38,6 +35,30 @@
       "requiredFor": [
         "button"
       ]
+    },
+    "disabled": {
+      "attr": "disabled",
+      "type": "boolean"
+    },
+    "aria-pressed": {
+      "attr": "aria-pressed",
+      "type": "boolean"
+    },
+    "aria-disabled": {
+      "attr": "aria-disabled",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
     }
   },
   "slots": {
@@ -58,20 +79,28 @@
   },
   "states": {
     "pressed": {
-      "selector": "[aria-pressed=\"true\"]"
+      "selector": "[aria-pressed=\"true\"] fills the button with the primary colour, switches the label ink and adds a check mark before the label so the state is not colour alone"
+    },
+    "hover": {
+      "selector": ":hover steps the fill, and on a pressed button uses the pressed hover fill"
+    },
+    "active": {
+      "selector": ":active deepens the fill while the pointer is down"
     },
     "disabled": {
-      "selector": ":disabled"
+      "selector": ":disabled dims the fill and label and blocks clicks; [aria-disabled=\"true\"] keeps the button focusable and the enhancer ignores activation"
     },
     "focus": {
-      "selector": ":focus-visible"
+      "selector": ":focus-visible draws the focus ring"
     }
   },
   "a11y": {
     "role": "button",
     "name": {
       "from": [
-        "text"
+        "text",
+        "aria-label",
+        "aria-labelledby"
       ]
     },
     "requiredAttrs": [],
@@ -83,34 +112,58 @@
     ],
     "wcag": [
       "1.4.1",
+      "1.4.3",
       "1.4.11",
       "2.1.1",
+      "2.4.7",
       "2.5.3",
+      "2.5.8",
       "4.1.2"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-      "Pressed adds a check glyph, not colour alone."
+      "Pressed adds a check glyph, not colour alone.",
+      "Set aria-pressed to \"true\" or \"false\" in the markup; the enhancer sets false when it is missing.",
+      "The label stays the same in both states; the state lives in aria-pressed, not in the words.",
+      "Set type=\"button\" so the toggle does not submit a form.",
+      "With aria-disabled=\"true\" the button stays focusable and the enhancer ignores activation; disabled removes it from the tab order."
     ]
   },
   "events": [
     {
       "name": "atlas:change",
-      "detail": "{value: boolean}"
+      "detail": "{value, source}"
     }
   ],
   "tokens": [
     "--atlas-component-toggle-button-root-bg",
     "--atlas-component-toggle-button-root-text",
-    "--atlas-component-toggle-button-root-border"
+    "--atlas-component-toggle-button-root-border",
+    "--atlas-component-toggle-button-root-bg-hover",
+    "--atlas-component-toggle-button-root-bg-active",
+    "--atlas-component-toggle-button-pressed-bg",
+    "--atlas-component-toggle-button-pressed-text",
+    "--atlas-component-toggle-button-pressed-bg-hover",
+    "--atlas-component-toggle-button-pressed-bg-active",
+    "--atlas-component-toggle-button-disabled-bg",
+    "--atlas-component-toggle-button-disabled-text",
+    "--atlas-component-toggle-button-disabled-border"
   ],
   "ai": {
     "usageHints": [
-      "State lives in aria-pressed",
-      "JS only flips the attribute"
+      "State lives in aria-pressed (\"true\" or \"false\"); the label never changes",
+      "The enhancer only flips aria-pressed and fires atlas:change with {value, source}",
+      "aria-pressed is not submitted with a form: listen for atlas:change and keep a hidden input in step",
+      "Set type=\"button\"; wrap several toggles in .atlas-button-group with role=\"group\" and an aria-label",
+      "aria-disabled=\"true\" keeps focus and blocks the toggle; disabled removes it from the tab order"
     ],
-    "whenToUse": "Formatting toggles, filters on/off.",
-    "whenNotToUse": "Settings that save instantly (switch)."
+    "whenToUse": "A single independent on/off toggle whose label stays the same, such as Bold, Mute or Pin.",
+    "whenNotToUse": "A setting that saves immediately (use switch), choosing one of several options (use segmented-control or a radio group), or removable filter chips (use filter-bar).",
+    "commonMistakes": [
+      "Swapping the label between Mute and Unmute",
+      "Omitting type inside a form submits it",
+      "Using a toggle for a one-of-many choice"
+    ]
   },
   "examples": [
     {

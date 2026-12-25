@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "button-group",
- "atlas": "1.67.9",
+ "atlas": "1.67.10",
  "status": "stable",
  "root": {
   "selector": ".atlas-button-group",

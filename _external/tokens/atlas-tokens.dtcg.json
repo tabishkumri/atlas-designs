@@ -12051,6 +12051,100 @@
        "cssVar": "--atlas-component-toggle-button-root-border"
       }
      }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.action.secondary.bg-hover}",
+     "$description": "Toggle button fill on hover.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggle-button-root-bg-hover"
+      }
+     }
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.action.secondary.bg-active}",
+     "$description": "Toggle button fill while pressed down.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggle-button-root-bg-active"
+      }
+     }
+    }
+   },
+   "pressed": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.action.primary.bg}",
+     "$description": "Pressed toggle fill and outline colour.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggle-button-pressed-bg"
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.action.primary.text}",
+     "$description": "Pressed toggle label, icon and check ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggle-button-pressed-text"
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.action.primary.bg-hover}",
+     "$description": "Pressed toggle fill on hover.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggle-button-pressed-bg-hover"
+      }
+     }
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.action.primary.bg-active}",
+     "$description": "Pressed toggle fill while pressed down.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggle-button-pressed-bg-active"
+      }
+     }
+    }
+   },
+   "disabled": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.bg.disabled}",
+     "$description": "Disabled toggle fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggle-button-disabled-bg"
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.text.disabled}",
+     "$description": "Disabled toggle label, icon and check ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggle-button-disabled-text"
+      }
+     }
+    },
+    "border": {
+     "$type": "color",
+     "$value": "{color.border.subtle}",
+     "$description": "Disabled toggle outline colour.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggle-button-disabled-border"
+      }
+     }
     }
    }
   },

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "timeline",
   "version": "1.0.0",
-  "atlas": "1.67.9",
+  "atlas": "1.67.10",
   "status": "stable",
   "description": "Chronological ordered list with decorative markers and <time> values.",
   "root": {

@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.67.9: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.67.10: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -488,7 +488,7 @@ const isDisabled = (el) => el.disabled || el.getAttribute('aria-disabled') === '
 // aria-disabled and aria-busy preserve focus, so block their native click activation here.
 // This runs in capture before button-level and delegated application click handlers.
 document.addEventListener('click', (e) => {
-  const inactive = e.target.closest?.('.atlas-button[aria-disabled="true"], .atlas-button[aria-busy="true"], .atlas-icon-button[aria-disabled="true"], .atlas-icon-button[aria-busy="true"], .atlas-fab[aria-disabled="true"]');
+  const inactive = e.target.closest?.('.atlas-button[aria-disabled="true"], .atlas-button[aria-busy="true"], .atlas-icon-button[aria-disabled="true"], .atlas-icon-button[aria-busy="true"], .atlas-fab[aria-disabled="true"], .atlas-toggle-button[aria-disabled="true"]');
   if (!inactive) return;
   e.preventDefault();
   e.stopImmediatePropagation();
@@ -539,7 +539,8 @@ function placeFixed(popup, anchor, { gap = 4 } = {}) {
 
 function init$18(root = document) {
   return enhance('toggle-button', root, '.atlas-toggle-button', (el) => {
-    if (!el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', 'false');
+    const added = !el.hasAttribute('aria-pressed');
+    if (added) el.setAttribute('aria-pressed', 'false');
     const onClick = () => {
       if (isDisabled(el)) return;
       const value = el.getAttribute('aria-pressed') !== 'true';
@@ -547,7 +548,10 @@ function init$18(root = document) {
       emit(el, 'change', { value, source: 'toggle-button' });
     };
     el.addEventListener('click', onClick);
-    return () => el.removeEventListener('click', onClick);
+    return () => {
+      el.removeEventListener('click', onClick);
+      if (added) el.removeAttribute('aria-pressed');
+    };
   });
 }
 
@@ -10616,7 +10620,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.67.9';
+const version = '1.67.10';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

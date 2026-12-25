@@ -20361,7 +20361,7 @@ window.ATLAS_DATA = {
    "variants": {
     "data-size": [
      "sm",
-     "md",
+     "md (default)",
      "lg"
     ]
    },
@@ -20373,31 +20373,37 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "pressed",
-     "how": "[aria-pressed=\"true\"]"
+     "how": "[aria-pressed=\"true\"] fills the button with the primary colour, switches the label ink and adds a check mark before the label so the state is not colour alone"
+    },
+    {
+     "name": "hover",
+     "how": ":hover steps the fill, and on a pressed button uses the pressed hover fill"
+    },
+    {
+     "name": "active",
+     "how": ":active deepens the fill while the pointer is down"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": ":disabled dims the fill and label and blocks clicks; [aria-disabled=\"true\"] keeps the button focusable and the enhancer ignores activation"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible draws the focus ring"
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-heavy",
-    "--atlas-chevron-rotate",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-action-primary-bg-active",
-    "--atlas-color-action-primary-bg-hover",
-    "--atlas-color-action-primary-text",
-    "--atlas-color-action-secondary-bg-active",
-    "--atlas-color-action-secondary-bg-hover",
-    "--atlas-color-bg-disabled",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-disabled",
+    "--atlas-component-toggle-button-disabled-bg",
+    "--atlas-component-toggle-button-disabled-border",
+    "--atlas-component-toggle-button-disabled-text",
+    "--atlas-component-toggle-button-pressed-bg",
+    "--atlas-component-toggle-button-pressed-bg-active",
+    "--atlas-component-toggle-button-pressed-bg-hover",
+    "--atlas-component-toggle-button-pressed-text",
     "--atlas-component-toggle-button-root-bg",
+    "--atlas-component-toggle-button-root-bg-active",
+    "--atlas-component-toggle-button-root-bg-hover",
     "--atlas-component-toggle-button-root-border",
     "--atlas-component-toggle-button-root-text",
     "--atlas-density-control-padding-x",
@@ -20413,6 +20419,7 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-body-small-weight",
+    "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size"
    ],
    "a11y": {
@@ -20420,19 +20427,35 @@ window.ATLAS_DATA = {
     "roles": [
      "button"
     ],
+    "nameFrom": [
+     "text",
+     "aria-label",
+     "aria-labelledby"
+    ],
     "aria": [
-     "aria-pressed"
+     "aria-pressed",
+     "aria-disabled",
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby"
     ],
     "wcag": [
      "1.4.1",
+     "1.4.3",
      "1.4.11",
      "2.1.1",
+     "2.4.7",
      "2.5.3",
+     "2.5.8",
      "4.1.2"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-     "Pressed adds a check glyph, not colour alone."
+     "Pressed adds a check glyph, not colour alone.",
+     "Set aria-pressed to \"true\" or \"false\" in the markup; the enhancer sets false when it is missing.",
+     "The label stays the same in both states; the state lives in aria-pressed, not in the words.",
+     "Set type=\"button\" so the toggle does not submit a form.",
+     "With aria-disabled=\"true\" the button stays focusable and the enhancer ignores activation; disabled removes it from the tab order."
     ]
    },
    "keyboard": [
@@ -20444,9 +20467,20 @@ window.ATLAS_DATA = {
    "events": [
     {
      "name": "atlas:change",
-     "detail": "{value: boolean}"
+     "detail": "{value, source}"
     }
    ],
+   "api": {
+    "attributes": [
+     "type=button|submit|reset",
+     "disabled",
+     "aria-pressed",
+     "aria-disabled",
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby"
+    ]
+   },
    "examples": [
     {
      "title": "Canonical",
@@ -20465,29 +20499,54 @@ window.ATLAS_DATA = {
      "html": "<div class=\"atlas-cluster\" data-gap=\"3\"><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\" disabled>Off</button><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"true\" disabled>On</button></div>"
     },
     {
+     "title": "Focusable disabled (aria-disabled)",
+     "html": "<div class=\"atlas-cluster\" data-gap=\"3\"><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\" aria-disabled=\"true\">Off</button><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"true\" aria-disabled=\"true\">On</button></div>"
+    },
+    {
+     "title": "With icon",
+     "html": "<div class=\"atlas-cluster\" data-gap=\"3\"><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\"><svg class=\"atlas-toggle-button__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\" stroke-width=\"2\"/></svg>Pin</button><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"true\"><svg class=\"atlas-toggle-button__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\" stroke-width=\"2\"/></svg>Pin</button></div>"
+    },
+    {
      "title": "Hover, pressed and focus",
      "html": "<p class=\"atlas-field__hint\">Hover steps the background; pressed fills it and adds a check mark so the state is not colour alone. Tab to see the ring.</p>\n<div class=\"atlas-cluster\" data-gap=\"3\"><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\">Mute</button><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"true\">Pinned</button></div>"
     }
    ],
    "doDont": {
     "do": [
-     "Keep the label constant"
+     "Keep the label constant",
+     "Set type=\"button\" so the toggle does not submit a form",
+     "Set aria-pressed=\"true\" or \"false\" in the markup and let the enhancer flip it",
+     "Wrap several toggles in a button-group with role=\"group\" and an aria-label"
     ],
     "dont": [
-     "Swap the label between \"Mute\" and \"Unmute\""
+     "Swap the label between \"Mute\" and \"Unmute\"",
+     "Show pressed with colour alone: keep the built-in check glyph",
+     "Use a toggle for a one-of-many choice (use segmented-control or a radio group)",
+     "Use an icon-only toggle without aria-label: an icon carries no accessible name"
     ]
    },
    "related": [
     "switch",
-    "button"
+    "button",
+    "button-group",
+    "segmented-control",
+    "filter-pills"
    ],
    "ai": {
     "usageHints": [
-     "State lives in aria-pressed",
-     "JS only flips the attribute"
+     "State lives in aria-pressed (\"true\" or \"false\"); the label never changes",
+     "The enhancer only flips aria-pressed and fires atlas:change with {value, source}",
+     "aria-pressed is not submitted with a form: listen for atlas:change and keep a hidden input in step",
+     "Set type=\"button\"; wrap several toggles in .atlas-button-group with role=\"group\" and an aria-label",
+     "aria-disabled=\"true\" keeps focus and blocks the toggle; disabled removes it from the tab order"
     ],
-    "whenToUse": "Formatting toggles, filters on/off.",
-    "whenNotToUse": "Settings that save instantly (switch)."
+    "whenToUse": "A single independent on/off toggle whose label stays the same, such as Bold, Mute or Pin.",
+    "whenNotToUse": "A setting that saves immediately (use switch), choosing one of several options (use segmented-control or a radio group), or removable filter chips (use filter-bar).",
+    "commonMistakes": [
+     "Swapping the label between Mute and Unmute",
+     "Omitting type inside a form submits it",
+     "Using a toggle for a one-of-many choice"
+    ]
    }
   },
   {
@@ -35558,7 +35617,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 379,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 455,
+   "componentTokens": 464,
    "contracts": 116
   }
  },
@@ -36015,6 +36074,11 @@ window.ATLAS_DATA = {
    "version": "1.67.9",
    "date": "2026-12-25",
    "summary": "Atlas Design 1.67.9: component review 43, time-picker, fixed in place. The invalid outline is scoped to editable inputs and covers native :user-invalid, so a disabled or read-only picker no longer keeps the danger ring and a required native time input shows the invalid frame; the invalid border and ring use --atlas-color-border-danger through a component token; the 24px floors use --atlas-size-target-min; the input and list use the body typography roles (body-base, body-small, body-large) instead of heading roles. The component token layer grows from 3 to 17 tokens covering the placeholder, hover, focus, invalid, disabled, read-only, toggle, popup and option colours. The listbox enhancer restores the input's name, type, placeholder, autocomplete, inputmode, dir and ARIA attributes on teardown, falls back to en when data-atlas-locale or lang is invalid, and its value setter clears the value and shows the matching error for a malformed or out-of-range time. The API documents the four data-atlas-label-* message hooks, the native input attributes and aria-label/aria-labelledby/aria-describedby; the accessible-name source is label, aria-label or aria-labelledby; the native variant's 12/24 hour note now says the browser locale; the placeholder Do applies to the listbox variant only; states are written in words; examples add sizes, disabled and read-only, invalid with an error message and a locale with translated labels. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.9."
+  },
+  {
+   "version": "1.67.10",
+   "date": "2026-12-25",
+   "summary": "Atlas Design 1.67.10: component review 44, toggle-button, fixed in place. The component token layer grows from 3 to 12 tokens covering the hover and active fills, the pressed fill, label and hover and active fills, and the disabled fill, outline and label, so every state can be overridden without touching semantic tokens. Pressed and disabled no longer fight on hover: the hover and active rules skip pressed and disabled buttons, so a disabled or aria-disabled toggle keeps its disabled fill instead of turning pressed-hover. The check glyph is a clipped shape rather than a rotated inline-end border, so it keeps its shape in right-to-left pages, drops the borrowed select chevron property, and joins the forced-colors block; the icon slot leads the label. The lg size takes the heading-h5 leading with its size and the sm rule drops its repeated font size. The a11y metadata names text, aria-label and aria-labelledby as the accessible-name sources, lists aria-disabled, aria-label, aria-labelledby and aria-describedby, adds 1.4.3, 2.4.7 and 2.5.8, and the docs state aria-pressed, aria-disabled, disabled, type and the API attributes; the event detail is {value, source}; states are written in words and add hover and active; examples add a focusable disabled pair and an icon toggle; Do and Don't, whenToUse, whenNotToUse, usageHints, related and notes are fuller; the enhancer removes an aria-pressed it added on teardown and the shared aria-disabled click guard covers toggle-button. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.10."
   }
  ],
  "colorPalettes": {

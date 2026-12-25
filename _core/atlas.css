@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.67.9: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.67.10: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1529,6 +1529,15 @@
     --atlas-component-toggle-button-root-bg: var(--atlas-color-action-secondary-bg);
     --atlas-component-toggle-button-root-text: var(--atlas-color-action-secondary-text);
     --atlas-component-toggle-button-root-border: var(--atlas-color-action-secondary-border);
+    --atlas-component-toggle-button-root-bg-hover: var(--atlas-color-action-secondary-bg-hover);
+    --atlas-component-toggle-button-root-bg-active: var(--atlas-color-action-secondary-bg-active);
+    --atlas-component-toggle-button-pressed-bg: var(--atlas-color-action-primary-bg);
+    --atlas-component-toggle-button-pressed-text: var(--atlas-color-action-primary-text);
+    --atlas-component-toggle-button-pressed-bg-hover: var(--atlas-color-action-primary-bg-hover);
+    --atlas-component-toggle-button-pressed-bg-active: var(--atlas-color-action-primary-bg-active);
+    --atlas-component-toggle-button-disabled-bg: var(--atlas-color-bg-disabled);
+    --atlas-component-toggle-button-disabled-text: var(--atlas-color-text-disabled);
+    --atlas-component-toggle-button-disabled-border: var(--atlas-color-border-subtle);
     --atlas-component-transfer-list-root-text: var(--atlas-color-text-primary);
     --atlas-component-transfer-list-list-bg: var(--atlas-color-bg-surface);
     --atlas-component-transfer-list-count-text: var(--atlas-color-text-secondary);
@@ -4329,35 +4338,36 @@
     line-height: var(--atlas-typography-body-small-leading);
     cursor: pointer;
     user-select: none;
-    transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard);
+    transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard),
+      border-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard),
+      outline-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard);
   }
-  .atlas-toggle-button[data-size="sm"] { --_h: var(--atlas-size-control-sm); font-size: var(--atlas-typography-body-small-size); }
-  .atlas-toggle-button[data-size="lg"] { --_h: var(--atlas-size-control-lg); font-size: var(--atlas-typography-heading-h5-size); }
-  .atlas-toggle-button:hover { background: var(--atlas-color-action-secondary-bg-hover); }
-  .atlas-toggle-button:active { background: var(--atlas-color-action-secondary-bg-active); }
+  .atlas-toggle-button[data-size="sm"] { --_h: var(--atlas-size-control-sm); }
+  .atlas-toggle-button[data-size="lg"] { --_h: var(--atlas-size-control-lg); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
+  .atlas-toggle-button:not([aria-pressed="true"], :disabled, [aria-disabled="true"]):hover { background: var(--atlas-component-toggle-button-root-bg-hover); }
+  .atlas-toggle-button:not([aria-pressed="true"], :disabled, [aria-disabled="true"]):active { background: var(--atlas-component-toggle-button-root-bg-active); }
 
   /* Pressed: filled primary plus a check-mark glyph so state is not colour alone (1.4.1). */
   .atlas-toggle-button[aria-pressed="true"] {
-    background: var(--atlas-color-action-primary-bg);
-    border-color: var(--atlas-color-action-primary-bg);
-    color: var(--atlas-color-action-primary-text);
+    background: var(--atlas-component-toggle-button-pressed-bg);
+    border-color: var(--atlas-component-toggle-button-pressed-bg);
+    color: var(--atlas-component-toggle-button-pressed-text);
   }
-  .atlas-toggle-button[aria-pressed="true"]:hover { background: var(--atlas-color-action-primary-bg-hover); }
-  .atlas-toggle-button[aria-pressed="true"]:active { background: var(--atlas-color-action-primary-bg-active); }
+  .atlas-toggle-button[aria-pressed="true"]:not(:disabled, [aria-disabled="true"]):hover { background: var(--atlas-component-toggle-button-pressed-bg-hover); }
+  .atlas-toggle-button[aria-pressed="true"]:not(:disabled, [aria-disabled="true"]):active { background: var(--atlas-component-toggle-button-pressed-bg-active); }
+  /* The tick is a clipped shape, not a rotated border, so it keeps its shape in right-to-left pages and forced colors. */
   .atlas-toggle-button[aria-pressed="true"]::before {
     content: "";
     flex: none;
-    box-sizing: border-box;
-    inline-size: 0.4em;
+    inline-size: 0.7em;
     block-size: 0.7em;
-    margin-block-end: 0.15em;
-    border-inline-end: var(--atlas-border-heavy) solid currentColor;
-    border-block-end: var(--atlas-border-heavy) solid currentColor;
-    transform: rotate(var(--atlas-chevron-rotate, 45deg));
+    background: currentColor;
+    clip-path: polygon(14% 52%, 24% 42%, 42% 60%, 78% 22%, 88% 32%, 42% 80%);
   }
 
   .atlas-toggle-button__icon {
     flex: none;
+    order: -1;
     inline-size: var(--atlas-size-icon-sm);
     block-size: var(--atlas-size-icon-sm);
     fill: none;
@@ -4366,9 +4376,9 @@
 
   .atlas-toggle-button:disabled,
   .atlas-toggle-button[aria-disabled="true"] {
-    background: var(--atlas-color-bg-disabled);
-    border-color: var(--atlas-color-border-subtle);
-    color: var(--atlas-color-text-disabled);
+    background: var(--atlas-component-toggle-button-disabled-bg);
+    border-color: var(--atlas-component-toggle-button-disabled-border);
+    color: var(--atlas-component-toggle-button-disabled-text);
     cursor: not-allowed;
   }
 
@@ -13035,7 +13045,8 @@
     .atlas-checkbox__input:checked,
     .atlas-checkbox__input:indeterminate,
     .atlas-radio-group__input:checked,
-    .atlas-switch__input:checked {
+    .atlas-switch__input:checked,
+    .atlas-toggle-button[aria-pressed="true"] {
       forced-color-adjust: none;
       background: Highlight;
       border-color: Highlight;

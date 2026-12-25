@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "navbar",
- "atlas": "1.67.9",
+ "atlas": "1.67.10",
  "status": "stable",
  "root": {
   "selector": ".atlas-navbar",

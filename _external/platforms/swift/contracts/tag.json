@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "tag",
- "atlas": "1.67.9",
+ "atlas": "1.67.10",
  "status": "stable",
  "root": {
   "selector": ".atlas-tag",

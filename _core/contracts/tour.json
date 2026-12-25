@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tour",
   "version": "1.0.0",
-  "atlas": "1.67.9",
+  "atlas": "1.67.10",
   "status": "stable",
   "description": "Product tour of coachmarks: one step popover at a time, anchored to a target over a spotlight scrim. Next, Back, Skip, progress dots, focus management, Escape.",
   "root": {
