@@ -5,10 +5,11 @@ review-37 restore commit `6b41a05` touched docs only). Its findings are all open
 MacBook is off for the macOS reinstall (the Mac is not connected), and every fix below needs
 `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts, the native contracts and the docs,
 which the GitHub API route cannot do. The automation state carries cursor 38; next: switch (39 of 116).
-`_core/docs/component-review.md` now prints cursor 38. CI for `2d57785` verified this run: workflow run
-51709043567, job `ci` concluded success at 2026-12-25T02:30:36Z; job `visual` is `continue-on-error:
-true` and failed on its known Linux-vs-macOS fonts only. This pass also restored `component-review-37.md`
-to the fuller `4d76ede` text and appended the four parallel-pass addenda (commit `6b41a05`).
+`_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. CI for `2d57785`
+verified this run: workflow run 51709043567, job `ci` concluded success at 2026-12-25T02:30:36Z; job
+`visual` is `continue-on-error: true` and failed on its known Linux-vs-macOS fonts only. This pass also
+restored `component-review-37.md` to the fuller `4d76ede` text and appended the four parallel-pass
+addenda (commit `6b41a05`).
 
 ## 38. split-button (reviewed 25 Dec 2026)
 
