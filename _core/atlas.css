@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.67.10: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.67.11: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1539,8 +1539,17 @@
     --atlas-component-toggle-button-disabled-text: var(--atlas-color-text-disabled);
     --atlas-component-toggle-button-disabled-border: var(--atlas-color-border-subtle);
     --atlas-component-transfer-list-root-text: var(--atlas-color-text-primary);
-    --atlas-component-transfer-list-list-bg: var(--atlas-color-bg-surface);
     --atlas-component-transfer-list-count-text: var(--atlas-color-text-secondary);
+    --atlas-component-transfer-list-list-bg: var(--atlas-color-bg-surface);
+    --atlas-component-transfer-list-list-border: var(--atlas-color-border-input);
+    --atlas-component-transfer-list-list-border-invalid: var(--atlas-color-border-danger);
+    --atlas-component-transfer-list-list-bg-readonly: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-transfer-list-list-border-readonly: var(--atlas-color-border-default);
+    --atlas-component-transfer-list-list-bg-disabled: var(--atlas-color-bg-disabled);
+    --atlas-component-transfer-list-list-border-disabled: var(--atlas-color-border-subtle);
+    --atlas-component-transfer-list-option-bg-hover: var(--atlas-color-bg-hover);
+    --atlas-component-transfer-list-option-bg-selected: var(--atlas-color-bg-selected);
+    --atlas-component-transfer-list-option-text-disabled: var(--atlas-color-text-disabled);
     --atlas-component-accordion-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-accordion-root-text: var(--atlas-color-text-primary);
     --atlas-component-accordion-root-border: var(--atlas-color-border-default);
@@ -11216,14 +11225,14 @@
    Panel: header with title (+ count built by JS) and <ul class="atlas-transfer-list__list" role="listbox" data-atlas-list> of <li class="atlas-transfer-list__option" role="option">.
    Size via data-size. States: data-disabled, data-readonly, aria-invalid on a list. Stacks vertically below 28rem (JS sets data-stacked) or with data-layout="stacked". */
 @layer atlas.components {
-  .atlas-transfer-list { --_row: max(var(--atlas-size-control-md), var(--atlas-size-icon-lg)); --_rows: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--atlas-density-space-px12); box-sizing: border-box; inline-size: 100%; min-inline-size: 0; color: var(--atlas-component-transfer-list-root-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
-  .atlas-transfer-list[data-size="sm"] { --_row: max(var(--atlas-size-control-sm), var(--atlas-size-icon-lg)); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
-  .atlas-transfer-list[data-size="lg"] { --_row: max(var(--atlas-size-control-lg), var(--atlas-size-icon-lg)); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
-  @media (pointer: coarse) { .atlas-transfer-list { --_row: var(--atlas-size-tap-target); } }
+  .atlas-transfer-list { --_row: max(var(--atlas-size-control-md), var(--atlas-size-target-min)); --_rows: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--atlas-density-space-px12); box-sizing: border-box; inline-size: 100%; min-inline-size: 0; color: var(--atlas-component-transfer-list-root-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
+  .atlas-transfer-list[data-size="sm"] { --_row: max(var(--atlas-size-control-sm), var(--atlas-size-target-min)); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-transfer-list[data-size="lg"] { --_row: max(var(--atlas-size-control-lg), var(--atlas-size-target-min)); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
+  @media (pointer: coarse) { .atlas-transfer-list, .atlas-transfer-list[data-size] { --_row: var(--atlas-size-tap-target); } }
 
   .atlas-transfer-list__panel { display: flex; flex-direction: column; gap: var(--atlas-density-space-px4); min-inline-size: 0; align-self: start; }
   .atlas-transfer-list__header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--atlas-density-space-px12); }
-  .atlas-transfer-list__title { color: var(--atlas-color-text-primary); }
+  .atlas-transfer-list__title { color: var(--atlas-component-transfer-list-root-text); }
   .atlas-transfer-list__count { color: var(--atlas-component-transfer-list-count-text); font-size: var(--atlas-typography-body-small-size); }
 
   .atlas-transfer-list__list {
@@ -11239,20 +11248,20 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     list-style: none;
-    border: var(--atlas-border-default) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-default) solid var(--atlas-component-transfer-list-list-border);
     border-radius: var(--atlas-radius-control);
     background: var(--atlas-component-transfer-list-list-bg);
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-transfer-list-root-text);
   }
   .atlas-transfer-list__list:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
-  .atlas-transfer-list__list[aria-invalid="true"] { border-color: var(--atlas-color-border-danger); box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-action-danger-bg); }
+  .atlas-transfer-list__list[aria-invalid="true"] { border-color: var(--atlas-component-transfer-list-list-border-invalid); box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-component-transfer-list-list-border-invalid); }
   /* Empty list: a message drawn from data-empty-text (set by JS) so the listbox keeps no non-option children. */
   .atlas-transfer-list__list:not(:has([role="option"]))::before {
     content: attr(data-empty-text);
     display: grid;
     place-items: center;
     min-block-size: var(--_row);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-transfer-list-count-text);
     font-style: italic;
   }
 
@@ -11270,8 +11279,8 @@
     cursor: pointer;
     user-select: none;
   }
-  .atlas-transfer-list__option:hover { background: var(--atlas-color-bg-hover); }
-  .atlas-transfer-list__option[aria-selected="true"] { background: var(--atlas-color-bg-selected); }
+  .atlas-transfer-list__option:hover { background: var(--atlas-component-transfer-list-option-bg-hover); }
+  .atlas-transfer-list__option[aria-selected="true"] { background: var(--atlas-component-transfer-list-option-bg-selected); }
   /* Check mark at the inline end: selected is shape as well as tint. */
   .atlas-transfer-list__option[aria-selected="true"]::after {
     content: "";
@@ -11291,14 +11300,16 @@
     outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus);
     outline-offset: calc(var(--atlas-border-emphasis) * -1);
   }
-  .atlas-transfer-list__option[aria-disabled="true"] { color: var(--atlas-color-text-disabled); cursor: not-allowed; background: transparent; }
+  .atlas-transfer-list__option[aria-disabled="true"] { color: var(--atlas-component-transfer-list-option-text-disabled); cursor: not-allowed; background: transparent; }
 
   /* Move buttons */
   .atlas-transfer-list__actions { display: flex; flex-direction: column; gap: var(--atlas-density-space-px8); align-items: center; }
   .atlas-transfer-list__actions .atlas-icon-button > svg { --_flip: 1; --_rot: 0deg; transform: scaleX(var(--_flip)) rotate(var(--_rot)); }
   .atlas-transfer-list__actions [data-atlas-dir="back"] > svg { --_flip: -1; }
+  /* In right-to-left pages the panels swap sides, so the horizontal arrows turn round. */
+  [dir="rtl"] .atlas-transfer-list__actions .atlas-icon-button > svg { --_flip: -1; }
+  [dir="rtl"] .atlas-transfer-list__actions [data-atlas-dir="back"] > svg { --_flip: 1; }
 
-  .atlas-transfer-list__actions .atlas-icon-button[aria-disabled="true"] { cursor: not-allowed; }
 
   /* Stacked: panels one above the other, buttons in a row between them, arrows turn to point down and up. */
   .atlas-transfer-list:is([data-stacked], [data-layout="stacked"]) { grid-template-columns: minmax(0, 1fr); }
@@ -11307,12 +11318,12 @@
   .atlas-transfer-list:is([data-stacked], [data-layout="stacked"]) .atlas-transfer-list__actions [data-atlas-dir="back"] > svg { --_rot: -90deg; }
 
   /* States */
-  .atlas-transfer-list[data-readonly] .atlas-transfer-list__list { background: var(--atlas-color-bg-surface-sunken); border-color: var(--atlas-color-border-default); }
+  .atlas-transfer-list[data-readonly] .atlas-transfer-list__list { background: var(--atlas-component-transfer-list-list-bg-readonly); border-color: var(--atlas-component-transfer-list-list-border-readonly); }
   .atlas-transfer-list[data-readonly] .atlas-transfer-list__option { cursor: default; }
   .atlas-transfer-list[data-readonly] .atlas-transfer-list__option:hover { background: transparent; }
-  .atlas-transfer-list[data-readonly] .atlas-transfer-list__option[aria-selected="true"]:hover { background: var(--atlas-color-bg-selected); }
-  .atlas-transfer-list[data-disabled] .atlas-transfer-list__list { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); color: var(--atlas-color-text-disabled); }
-  .atlas-transfer-list[data-disabled] .atlas-transfer-list__option { cursor: not-allowed; color: var(--atlas-color-text-disabled); }
+  .atlas-transfer-list[data-readonly] .atlas-transfer-list__option[aria-selected="true"]:hover { background: var(--atlas-component-transfer-list-option-bg-selected); }
+  .atlas-transfer-list[data-disabled] .atlas-transfer-list__list { background: var(--atlas-component-transfer-list-list-bg-disabled); border-color: var(--atlas-component-transfer-list-list-border-disabled); color: var(--atlas-component-transfer-list-option-text-disabled); }
+  .atlas-transfer-list[data-disabled] .atlas-transfer-list__option { cursor: not-allowed; color: var(--atlas-component-transfer-list-option-text-disabled); }
   .atlas-transfer-list[data-disabled] .atlas-transfer-list__option:hover { background: transparent; }
   .atlas-transfer-list[data-disabled] .atlas-transfer-list__option[aria-selected="true"] { background: transparent; }
 }

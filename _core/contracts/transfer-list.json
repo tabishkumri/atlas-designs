@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "transfer-list",
   "version": "1.0.0",
-  "atlas": "1.67.10",
+  "atlas": "1.67.11",
   "status": "stable",
   "description": "Two multi-select listboxes with buttons that move items between them. Select with Space or click, move with Enter, Alt+Arrow or the buttons.",
   "root": {
@@ -44,6 +44,10 @@
       "attr": "data-atlas-value",
       "type": "string"
     },
+    "data-stacked": {
+      "attr": "data-stacked",
+      "type": "boolean"
+    },
     "data-disabled": {
       "attr": "data-disabled",
       "type": "boolean"
@@ -52,16 +56,56 @@
       "attr": "data-readonly",
       "type": "boolean"
     },
-    "data-stacked": {
-      "attr": "data-stacked",
-      "type": "string"
-    },
     "aria-label": {
       "attr": "aria-label",
       "type": "string"
     },
     "aria-labelledby": {
       "attr": "aria-labelledby",
+      "type": "string"
+    },
+    "aria-invalid": {
+      "attr": "aria-invalid",
+      "type": "boolean"
+    },
+    "data-atlas-label-available": {
+      "attr": "data-atlas-label-available",
+      "type": "string"
+    },
+    "data-atlas-label-chosen": {
+      "attr": "data-atlas-label-chosen",
+      "type": "string"
+    },
+    "data-atlas-label-empty": {
+      "attr": "data-atlas-label-empty",
+      "type": "string"
+    },
+    "data-atlas-label-move": {
+      "attr": "data-atlas-label-move",
+      "type": "string"
+    },
+    "data-atlas-label-move-all": {
+      "attr": "data-atlas-label-move-all",
+      "type": "string"
+    },
+    "data-atlas-label-move-selected": {
+      "attr": "data-atlas-label-move-selected",
+      "type": "string"
+    },
+    "data-atlas-label-count": {
+      "attr": "data-atlas-label-count",
+      "type": "string"
+    },
+    "data-atlas-label-hint": {
+      "attr": "data-atlas-label-hint",
+      "type": "string"
+    },
+    "data-atlas-label-moved-one": {
+      "attr": "data-atlas-label-moved-one",
+      "type": "string"
+    },
+    "data-atlas-label-moved-many": {
+      "attr": "data-atlas-label-moved-many",
       "type": "string"
     }
   },
@@ -125,22 +169,22 @@
   },
   "states": {
     "invalid": {
-      "selector": "list[aria-invalid=\"true\"]"
+      "selector": "aria-invalid=\"true\" on the chosen list turns its border and inner ring to the danger border colour; link an error message with aria-describedby"
     },
     "disabled": {
-      "selector": "[data-disabled]"
+      "selector": "data-disabled on the root dims both lists and their options, disables the move buttons and takes the lists out of the tab order"
     },
     "read only": {
-      "selector": "[data-readonly]"
+      "selector": "data-readonly on the root shows a sunken list, keeps the selection visible and blocks every change"
     },
     "selected option": {
-      "selector": "[aria-selected=\"true\"]"
+      "selector": "aria-selected=\"true\" on an option fills it with the selected background and draws a check mark at the inline end"
     },
     "disabled option": {
-      "selector": "option[aria-disabled=\"true\"]"
+      "selector": "aria-disabled=\"true\" on an option dims the row, takes the not-allowed cursor and blocks selecting or moving it"
     },
     "stacked (narrow)": {
-      "selector": "[data-stacked]"
+      "selector": "data-stacked on the root, set by the enhancer below 28rem or forced with data-layout=\"stacked\", stacks the panels and turns the arrows down and up"
     }
   },
   "a11y": {
@@ -178,8 +222,8 @@
         "action": "Move the selected options (or the focused one) to the other list"
       },
       {
-        "keys": "Alt+ArrowRight, Alt+ArrowLeft",
-        "action": "Move to the other list in that direction"
+        "keys": "Alt+ArrowRight, Alt+ArrowLeft, Alt+ArrowDown, Alt+ArrowUp",
+        "action": "Move the selected options (or the focused one) to the other list in that direction (right and left side by side, down and up when stacked; reversed in right-to-left pages)"
       },
       {
         "keys": "Escape",
@@ -191,7 +235,8 @@
       }
     ],
     "wcag": [
-      "1.3.1",
+      "1.4.1",
+      "1.4.3",
       "1.4.11",
       "2.1.1",
       "2.4.7",
@@ -226,17 +271,28 @@
   ],
   "tokens": [
     "--atlas-component-transfer-list-root-text",
+    "--atlas-component-transfer-list-count-text",
     "--atlas-component-transfer-list-list-bg",
-    "--atlas-component-transfer-list-count-text"
+    "--atlas-component-transfer-list-list-border",
+    "--atlas-component-transfer-list-list-border-invalid",
+    "--atlas-component-transfer-list-list-bg-readonly",
+    "--atlas-component-transfer-list-list-border-readonly",
+    "--atlas-component-transfer-list-list-bg-disabled",
+    "--atlas-component-transfer-list-list-border-disabled",
+    "--atlas-component-transfer-list-option-bg-hover",
+    "--atlas-component-transfer-list-option-bg-selected",
+    "--atlas-component-transfer-list-option-text-disabled"
   ],
   "ai": {
     "usageHints": [
       "Exactly two [data-atlas-list] listboxes inside the root, in available then chosen order",
       "Give every option data-atlas-value; submitted values are the second list's options",
       "Name each list with aria-labelledby pointing at its title; the root needs aria-label",
-      "The move buttons are built by JS; do not add them by hand",
-      "Put aria-invalid on the chosen list and describe it with an error paragraph",
-      "Needs the extended group initialised"
+      "The move buttons, counts, hints and hidden fields are built by JS; do not add them by hand",
+      "Put aria-invalid on the chosen list and link the error message with aria-describedby",
+      "Translate the counts, hint, empty message, button names and announcements with the data-atlas-label-* keys on the root; {selected}, {total}, {list}, {item} and {count} are filled in",
+      "data-layout=\"stacked\" forces the stacked layout; otherwise the enhancer stacks the panels below 28rem and mirrors the arrows in right-to-left pages",
+      "The enhancer mirrors the chosen values on the root as data-atlas-value, comma separated; only data-atlas-name posts one hidden field per chosen value"
     ],
     "whenToUse": "Picking a subset from a moderate list when seeing both the pool and the result matters, such as assigning roles.",
     "whenNotToUse": "Choosing one value, or very long lists (use a combobox, tag input or data grid).",

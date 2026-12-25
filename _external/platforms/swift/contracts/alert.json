@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "alert",
- "atlas": "1.67.10",
+ "atlas": "1.67.11",
  "status": "stable",
  "root": {
   "selector": ".atlas-alert",

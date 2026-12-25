@@ -24,6 +24,7 @@ function init$a(root = document) {
     const isReadonly = () => el.hasAttribute('data-readonly');
     const locked = () => isDisabled() || isReadonly();
     const rtl = () => getComputedStyle(el).direction === 'rtl';
+    const ownStacked = !el.hasAttribute('data-stacked');
 
     const opts = (L) => [...L.querySelectorAll('[role="option"]')];
     const isOptOff = (o) => o.getAttribute('aria-disabled') === 'true';
@@ -34,7 +35,13 @@ function init$a(root = document) {
 
     // Original order, so an item returns to where it started.
     const order = new Map();
-    [...opts(A), ...opts(B)].forEach((o, i) => { order.set(o, i); if (!o.id) o.id = uid('atlas-tl-opt'); if (!o.hasAttribute('aria-selected')) o.setAttribute('aria-selected', 'false'); });
+    const preAttr = new Map();
+    [...opts(A), ...opts(B)].forEach((o, i) => {
+      order.set(o, i);
+      preAttr.set(o, { id: o.getAttribute('id'), selected: o.getAttribute('aria-selected') });
+      if (!o.id) o.id = uid('atlas-tl-opt');
+      if (!o.hasAttribute('aria-selected')) o.setAttribute('aria-selected', 'false');
+    });
     const initialChosen = opts(B).map((o) => o.id);
 
     const state = new Map(); // list -> { active, anchor, buffer, timer }
@@ -124,9 +131,9 @@ function init$a(root = document) {
       if (scroll) reveal(L, o);
     };
     const ensureActive = (L) => { const s = state.get(L); if (!s.active || !s.active.isConnected || s.active.parentElement !== L) setActive(L, opts(L)[0] || null, false); };
-    const choose = (o, on) => {
+    const choose = (o) => {
       if (isOptOff(o) || locked()) return;
-      o.setAttribute('aria-selected', String(o.getAttribute('aria-selected') !== 'true' ));
+      o.setAttribute('aria-selected', String(o.getAttribute('aria-selected') !== 'true'));
     };
     const range = (L, to) => {
       if (!to) return; // an empty list leaves nothing to range over
@@ -222,7 +229,7 @@ function init$a(root = document) {
           e.preventDefault();
           moveSelected(L, 'keyboard');
         } else if (k === 'Escape') {
-          if (sel(L).length) { e.preventDefault(); e.stopPropagation(); list.forEach((o) => o.setAttribute('aria-selected', 'false')); syncChrome(); }
+          if (!locked() && sel(L).length) { e.preventDefault(); e.stopPropagation(); list.forEach((o) => o.setAttribute('aria-selected', 'false')); syncChrome(); }
         } else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
           clearTimeout(s.timer); s.buffer += k.toLowerCase(); s.timer = setTimeout(() => { s.buffer = ''; }, 600);
           const from = s.buffer.length > 1 ? cur : cur + 1;
@@ -258,7 +265,7 @@ function init$a(root = document) {
     mo.observe(el, { attributes: true, attributeFilter: ['data-disabled', 'data-readonly'] });
 
     let ro;
-    if (!el.hasAttribute('data-layout') && typeof ResizeObserver !== 'undefined') {
+    if (!el.hasAttribute('data-layout') && ownStacked && typeof ResizeObserver !== 'undefined') {
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       ro = new ResizeObserver(() => { const w = el.getBoundingClientRect().width; if (w) el.toggleAttribute('data-stacked', w < STACK_AT_REM * rem); });
       ro.observe(el);
@@ -286,6 +293,7 @@ function init$a(root = document) {
     syncChrome();
     return () => {
       off.forEach((f) => f());
+      for (const L of lists) clearTimeout(state.get(L).timer);
       mo.disconnect();
       if (ro) ro.disconnect();
       hiddenWrap.remove();
@@ -298,7 +306,13 @@ function init$a(root = document) {
         const d = (L.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && !x.startsWith('atlas-tl-hint'));
         if (d.length) L.setAttribute('aria-describedby', d.join(' ')); else L.removeAttribute('aria-describedby');
       }
-      el.removeAttribute('data-stacked');
+      if (ownStacked) el.removeAttribute('data-stacked');
+      for (const [o, a] of preAttr) {
+        o.removeAttribute('data-active');
+        if (a.id === null) o.removeAttribute('id'); else o.setAttribute('id', a.id);
+        if (a.selected === null) o.removeAttribute('aria-selected'); else o.setAttribute('aria-selected', a.selected);
+      }
+      el.removeAttribute('data-atlas-value');
       delete el.atlasTransferList;
     };
   });

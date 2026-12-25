@@ -10,4 +10,4 @@ The governance charter for Atlas Design is [_core/docs/governance.md](_core/docs
 - Telemetry is off by default: `Atlas.telemetry` sends nothing until a product calls `Atlas.telemetry.enable(endpoint)` with its own endpoint; aggregate events only, no personal data or per-user identifiers.
 - Platform matrix: [_core/docs/platforms.md](_core/docs/platforms.md).
 
-Applies from 1.67.10.
+Applies from 1.67.11.

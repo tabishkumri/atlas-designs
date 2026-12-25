@@ -2859,10 +2859,22 @@
       "text": {
         "$type": "color",
         "$value": "{color.text.primary}",
-        "$description": "Transfer list text and icon ink.",
+        "$description": "Transfer list text.",
         "$extensions": {
           "atlas": {
             "cssVar": "--atlas-component-transfer-list-root-text"
+          }
+        }
+      }
+    },
+    "count": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "Transfer list count and empty message ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-transfer-list-count-text"
           }
         }
       }
@@ -2877,16 +2889,96 @@
             "cssVar": "--atlas-component-transfer-list-list-bg"
           }
         }
-      }
-    },
-    "count": {
-      "text": {
+      },
+      "border": {
         "$type": "color",
-        "$value": "{color.text.secondary}",
-        "$description": "Transfer list count text and icon ink.",
+        "$value": "{color.border.input}",
+        "$description": "Transfer list list outline.",
         "$extensions": {
           "atlas": {
-            "cssVar": "--atlas-component-transfer-list-count-text"
+            "cssVar": "--atlas-component-transfer-list-list-border"
+          }
+        }
+      },
+      "border-invalid": {
+        "$type": "color",
+        "$value": "{color.border.danger}",
+        "$description": "Transfer list list outline and ring when invalid.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-transfer-list-list-border-invalid"
+          }
+        }
+      },
+      "bg-readonly": {
+        "$type": "color",
+        "$value": "{color.bg.surface-sunken}",
+        "$description": "Transfer list list fill when read only.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-transfer-list-list-bg-readonly"
+          }
+        }
+      },
+      "border-readonly": {
+        "$type": "color",
+        "$value": "{color.border.default}",
+        "$description": "Transfer list list outline when read only.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-transfer-list-list-border-readonly"
+          }
+        }
+      },
+      "bg-disabled": {
+        "$type": "color",
+        "$value": "{color.bg.disabled}",
+        "$description": "Transfer list list fill when disabled.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-transfer-list-list-bg-disabled"
+          }
+        }
+      },
+      "border-disabled": {
+        "$type": "color",
+        "$value": "{color.border.subtle}",
+        "$description": "Transfer list list outline when disabled.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-transfer-list-list-border-disabled"
+          }
+        }
+      }
+    },
+    "option": {
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.bg.hover}",
+        "$description": "Transfer list option fill on hover.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-transfer-list-option-bg-hover"
+          }
+        }
+      },
+      "bg-selected": {
+        "$type": "color",
+        "$value": "{color.bg.selected}",
+        "$description": "Transfer list selected option fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-transfer-list-option-bg-selected"
+          }
+        }
+      },
+      "text-disabled": {
+        "$type": "color",
+        "$value": "{color.text.disabled}",
+        "$description": "Transfer list disabled list and option ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-transfer-list-option-text-disabled"
           }
         }
       }

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "tag",
- "atlas": "1.67.10",
+ "atlas": "1.67.11",
  "status": "stable",
  "root": {
   "selector": ".atlas-tag",

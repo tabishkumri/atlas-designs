@@ -8388,7 +8388,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8508,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox and time-picker.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -20628,27 +20628,27 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "invalid",
-     "how": "list[aria-invalid=\"true\"]"
+     "how": "aria-invalid=\"true\" on the chosen list turns its border and inner ring to the danger border colour; link an error message with aria-describedby"
     },
     {
      "name": "disabled",
-     "how": "[data-disabled]"
+     "how": "data-disabled on the root dims both lists and their options, disables the move buttons and takes the lists out of the tab order"
     },
     {
      "name": "read only",
-     "how": "[data-readonly]"
+     "how": "data-readonly on the root shows a sunken list, keeps the selection visible and blocks every change"
     },
     {
      "name": "selected option",
-     "how": "[aria-selected=\"true\"]"
+     "how": "aria-selected=\"true\" on an option fills it with the selected background and draws a check mark at the inline end"
     },
     {
      "name": "disabled option",
-     "how": "option[aria-disabled=\"true\"]"
+     "how": "aria-disabled=\"true\" on an option dims the row, takes the not-allowed cursor and blocks selecting or moving it"
     },
     {
      "name": "stacked (narrow)",
-     "how": "[data-stacked]"
+     "how": "data-stacked on the root, set by the enhancer below 28rem or forced with data-layout=\"stacked\", stacks the panels and turns the arrows down and up"
     }
    ],
    "a11y": {
@@ -20670,7 +20670,8 @@ window.ATLAS_DATA = {
      "aria-selected"
     ],
     "wcag": [
-     "1.3.1",
+     "1.4.1",
+     "1.4.3",
      "1.4.11",
      "2.1.1",
      "2.4.7",
@@ -20711,8 +20712,8 @@ window.ATLAS_DATA = {
      "action": "Move the selected options (or the focused one) to the other list"
     },
     {
-     "keys": "Alt+ArrowRight, Alt+ArrowLeft",
-     "action": "Move to the other list in that direction"
+     "keys": "Alt+ArrowRight, Alt+ArrowLeft, Alt+ArrowDown, Alt+ArrowUp",
+     "action": "Move the selected options (or the focused one) to the other list in that direction (right and left side by side, down and up when stacked; reversed in right-to-left pages)"
     },
     {
      "keys": "Escape",
@@ -20744,10 +20745,24 @@ window.ATLAS_DATA = {
      "data-atlas-list",
      "data-atlas-name",
      "data-atlas-value",
+     "data-size",
+     "data-layout",
+     "data-stacked",
      "data-disabled",
      "data-readonly",
-     "data-stacked",
-     "data-layout"
+     "aria-label",
+     "aria-labelledby",
+     "aria-invalid",
+     "data-atlas-label-available",
+     "data-atlas-label-chosen",
+     "data-atlas-label-empty",
+     "data-atlas-label-move",
+     "data-atlas-label-move-all",
+     "data-atlas-label-move-selected",
+     "data-atlas-label-count",
+     "data-atlas-label-hint",
+     "data-atlas-label-moved-one",
+     "data-atlas-label-moved-many"
     ],
     "properties": [
      "atlasTransferList.values",
@@ -20772,13 +20787,29 @@ window.ATLAS_DATA = {
     {
      "title": "Read only",
      "html": "<div class=\"atlas-transfer-list\" data-atlas-transfer-list data-readonly role=\"group\" aria-label=\"Assigned roles\" data-size=\"sm\">\n  <div class=\"atlas-transfer-list__panel\">\n    <div class=\"atlas-transfer-list__header\"><span class=\"atlas-transfer-list__title\" id=\"tlr-a\">Available</span></div>\n    <ul class=\"atlas-transfer-list__list\" role=\"listbox\" aria-labelledby=\"tlr-a\" data-atlas-list>\n      <li class=\"atlas-transfer-list__option\" role=\"option\">Editor</li>\n    </ul>\n  </div>\n  <div class=\"atlas-transfer-list__panel\">\n    <div class=\"atlas-transfer-list__header\"><span class=\"atlas-transfer-list__title\" id=\"tlr-c\">Assigned</span></div>\n    <ul class=\"atlas-transfer-list__list\" role=\"listbox\" aria-labelledby=\"tlr-c\" data-atlas-list>\n      <li class=\"atlas-transfer-list__option\" role=\"option\">Viewer</li>\n    </ul>\n  </div>\n</div>"
+    },
+    {
+     "title": "Stacked, small",
+     "html": "<p class=\"atlas-field__hint\">data-size=\"sm\" tightens the rows; data-layout=\"stacked\" places the panels one above the other and turns the arrows down and up.</p>\n<div class=\"atlas-transfer-list\" data-atlas-transfer-list data-layout=\"stacked\" data-size=\"sm\" role=\"group\" aria-label=\"Assign teams\">\n  <div class=\"atlas-transfer-list__panel\">\n    <div class=\"atlas-transfer-list__header\"><span class=\"atlas-transfer-list__title\" id=\"tls-a\">Available</span></div>\n    <ul class=\"atlas-transfer-list__list\" role=\"listbox\" aria-labelledby=\"tls-a\" data-atlas-list>\n      <li class=\"atlas-transfer-list__option\" role=\"option\" data-atlas-value=\"north\">North</li>\n      <li class=\"atlas-transfer-list__option\" role=\"option\" data-atlas-value=\"south\">South</li>\n    </ul>\n  </div>\n  <div class=\"atlas-transfer-list__panel\">\n    <div class=\"atlas-transfer-list__header\"><span class=\"atlas-transfer-list__title\" id=\"tls-c\">Assigned</span></div>\n    <ul class=\"atlas-transfer-list__list\" role=\"listbox\" aria-labelledby=\"tls-c\" data-atlas-list>\n      <li class=\"atlas-transfer-list__option\" role=\"option\" data-atlas-value=\"west\">West</li>\n    </ul>\n  </div>\n</div>"
+    },
+    {
+     "title": "Disabled",
+     "html": "<div class=\"atlas-transfer-list\" data-atlas-transfer-list data-disabled role=\"group\" aria-label=\"Assign roles\">\n  <div class=\"atlas-transfer-list__panel\">\n    <div class=\"atlas-transfer-list__header\"><span class=\"atlas-transfer-list__title\" id=\"tldis-a\">Available</span></div>\n    <ul class=\"atlas-transfer-list__list\" role=\"listbox\" aria-labelledby=\"tldis-a\" data-atlas-list>\n      <li class=\"atlas-transfer-list__option\" role=\"option\" data-atlas-value=\"editor\" aria-selected=\"true\">Editor</li>\n      <li class=\"atlas-transfer-list__option\" role=\"option\" data-atlas-value=\"reviewer\">Reviewer</li>\n    </ul>\n  </div>\n  <div class=\"atlas-transfer-list__panel\">\n    <div class=\"atlas-transfer-list__header\"><span class=\"atlas-transfer-list__title\" id=\"tldis-c\">Assigned</span></div>\n    <ul class=\"atlas-transfer-list__list\" role=\"listbox\" aria-labelledby=\"tldis-c\" data-atlas-list>\n      <li class=\"atlas-transfer-list__option\" role=\"option\" data-atlas-value=\"viewer\">Viewer</li>\n    </ul>\n  </div>\n</div>"
+    },
+    {
+     "title": "Invalid",
+     "html": "<div class=\"atlas-field\">\n  <div class=\"atlas-transfer-list\" data-atlas-transfer-list role=\"group\" aria-label=\"Assign roles (at least one)\">\n    <div class=\"atlas-transfer-list__panel\">\n      <div class=\"atlas-transfer-list__header\"><span class=\"atlas-transfer-list__title\" id=\"tlinv-a\">Available</span></div>\n      <ul class=\"atlas-transfer-list__list\" role=\"listbox\" aria-labelledby=\"tlinv-a\" data-atlas-list>\n        <li class=\"atlas-transfer-list__option\" role=\"option\" data-atlas-value=\"editor\">Editor</li>\n      </ul>\n    </div>\n    <div class=\"atlas-transfer-list__panel\">\n      <div class=\"atlas-transfer-list__header\"><span class=\"atlas-transfer-list__title\" id=\"tlinv-c\">Assigned</span></div>\n      <ul class=\"atlas-transfer-list__list\" role=\"listbox\" aria-labelledby=\"tlinv-c\" aria-invalid=\"true\" aria-describedby=\"tlinv-err\" data-atlas-list></ul>\n    </div>\n  </div>\n  <p class=\"atlas-field__error\" id=\"tlinv-err\">Assign at least one role.</p>\n</div>"
+    },
+    {
+     "title": "Translated labels",
+     "html": "<div class=\"atlas-transfer-list\" data-atlas-transfer-list role=\"group\" aria-label=\"Asignar roles\" lang=\"es\" data-atlas-label-available=\"Disponibles\" data-atlas-label-chosen=\"Asignados\" data-atlas-label-empty=\"Sin elementos\" data-atlas-label-move=\"Mover elementos\" data-atlas-label-move-all=\"Mover todo a {list}\" data-atlas-label-move-selected=\"Mover seleccionados a {list}\" data-atlas-label-count=\"{selected} de {total} seleccionados\" data-atlas-label-hint=\"Espacio selecciona. Intro mueve la selección a {list}.\" data-atlas-label-moved-one=\"{item} movido a {list}\" data-atlas-label-moved-many=\"{count} elementos movidos a {list}\">\n  <div class=\"atlas-transfer-list__panel\">\n    <div class=\"atlas-transfer-list__header\"><span class=\"atlas-transfer-list__title\" id=\"tles-a\">Disponibles</span></div>\n    <ul class=\"atlas-transfer-list__list\" role=\"listbox\" aria-labelledby=\"tles-a\" data-atlas-list>\n      <li class=\"atlas-transfer-list__option\" role=\"option\" data-atlas-value=\"editor\">Editor</li>\n    </ul>\n  </div>\n  <div class=\"atlas-transfer-list__panel\">\n    <div class=\"atlas-transfer-list__header\"><span class=\"atlas-transfer-list__title\" id=\"tles-c\">Asignados</span></div>\n    <ul class=\"atlas-transfer-list__list\" role=\"listbox\" aria-labelledby=\"tles-c\" data-atlas-list>\n      <li class=\"atlas-transfer-list__option\" role=\"option\" data-atlas-value=\"viewer\">Visor</li>\n    </ul>\n  </div>\n</div>"
     }
    ],
    "doDont": {
     "do": [
      "Name both lists and the group so each move is announced clearly",
      "Keep labels short; they wrap but long ones are hard to scan",
-     "Show an error under the chosen list (aria-invalid) when a minimum is required"
+     "Link an error message with aria-describedby on the chosen list when aria-invalid is set"
     ],
     "dont": [
      "Use it for choosing one option (use a select or radio group)",
@@ -20796,9 +20827,11 @@ window.ATLAS_DATA = {
      "Exactly two [data-atlas-list] listboxes inside the root, in available then chosen order",
      "Give every option data-atlas-value; submitted values are the second list's options",
      "Name each list with aria-labelledby pointing at its title; the root needs aria-label",
-     "The move buttons are built by JS; do not add them by hand",
-     "Put aria-invalid on the chosen list and describe it with an error paragraph",
-     "Needs the extended group initialised"
+     "The move buttons, counts, hints and hidden fields are built by JS; do not add them by hand",
+     "Put aria-invalid on the chosen list and link the error message with aria-describedby",
+     "Translate the counts, hint, empty message, button names and announcements with the data-atlas-label-* keys on the root; {selected}, {total}, {list}, {item} and {count} are filled in",
+     "data-layout=\"stacked\" forces the stacked layout; otherwise the enhancer stacks the panels below 28rem and mirrors the arrows in right-to-left pages",
+     "The enhancer mirrors the chosen values on the root as data-atlas-value, comma separated; only data-atlas-name posts one hidden field per chosen value"
     ],
     "whenToUse": "Picking a subset from a moderate list when seeing both the pool and the result matters, such as assigning roles.",
     "whenNotToUse": "Choosing one value, or very long lists (use a combobox, tag input or data grid).",
@@ -20812,21 +20845,18 @@ window.ATLAS_DATA = {
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
     "--atlas-chevron-rotate",
-    "--atlas-color-action-danger-bg",
-    "--atlas-color-bg-disabled",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-bg-surface-sunken",
-    "--atlas-color-border-danger",
-    "--atlas-color-border-default",
     "--atlas-color-border-focus",
-    "--atlas-color-border-input",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
     "--atlas-component-transfer-list-count-text",
     "--atlas-component-transfer-list-list-bg",
+    "--atlas-component-transfer-list-list-bg-disabled",
+    "--atlas-component-transfer-list-list-bg-readonly",
+    "--atlas-component-transfer-list-list-border",
+    "--atlas-component-transfer-list-list-border-disabled",
+    "--atlas-component-transfer-list-list-border-invalid",
+    "--atlas-component-transfer-list-list-border-readonly",
+    "--atlas-component-transfer-list-option-bg-hover",
+    "--atlas-component-transfer-list-option-bg-selected",
+    "--atlas-component-transfer-list-option-text-disabled",
     "--atlas-component-transfer-list-root-text",
     "--atlas-density-space-px12",
     "--atlas-density-space-px2",
@@ -20840,8 +20870,8 @@ window.ATLAS_DATA = {
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
-    "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-space-inline-loose",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
@@ -35617,7 +35647,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 379,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 464,
+   "componentTokens": 473,
    "contracts": 116
   }
  },
@@ -36079,6 +36109,11 @@ window.ATLAS_DATA = {
    "version": "1.67.10",
    "date": "2026-12-25",
    "summary": "Atlas Design 1.67.10: component review 44, toggle-button, fixed in place. The component token layer grows from 3 to 12 tokens covering the hover and active fills, the pressed fill, label and hover and active fills, and the disabled fill, outline and label, so every state can be overridden without touching semantic tokens. Pressed and disabled no longer fight on hover: the hover and active rules skip pressed and disabled buttons, so a disabled or aria-disabled toggle keeps its disabled fill instead of turning pressed-hover. The check glyph is a clipped shape rather than a rotated inline-end border, so it keeps its shape in right-to-left pages, drops the borrowed select chevron property, and joins the forced-colors block; the icon slot leads the label. The lg size takes the heading-h5 leading with its size and the sm rule drops its repeated font size. The a11y metadata names text, aria-label and aria-labelledby as the accessible-name sources, lists aria-disabled, aria-label, aria-labelledby and aria-describedby, adds 1.4.3, 2.4.7 and 2.5.8, and the docs state aria-pressed, aria-disabled, disabled, type and the API attributes; the event detail is {value, source}; states are written in words and add hover and active; examples add a focusable disabled pair and an icon toggle; Do and Don't, whenToUse, whenNotToUse, usageHints, related and notes are fuller; the enhancer removes an aria-pressed it added on teardown and the shared aria-disabled click guard covers toggle-button. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.10."
+  },
+  {
+   "version": "1.67.11",
+   "date": "2026-12-25",
+   "summary": "Atlas Design 1.67.11: component review 45, transfer-list, fixed in place. On coarse pointers the 44px row target now beats the data-size rules, so sm rows no longer drop to 32px on touch, and the 24px row floors use the target-min token instead of the icon size. The invalid list paints its border and inner ring with the danger border token instead of the solid danger fill. The move arrows mirror in right-to-left pages, matching the keyboard direction the enhancer already reversed. The enhancer honours an authored data-stacked (the resize observer no longer clears it), Escape no longer clears the selection in a read-only or disabled list, and teardown restores authored option ids and aria-selected, drops its own data-stacked and data-atlas-value, and clears the type-ahead timers. The component token layer grows from 3 to 12 tokens covering the list outline, the invalid, read-only and disabled list fills and outlines, and the option hover, selected and disabled ink; the root description drops its icon claim and the count description names the empty message ink. data-stacked is typed boolean in the contracts; the 10 data-atlas-label-* keys, data-size, data-layout, aria-label, aria-labelledby and aria-invalid are documented and seeded into the contract props; states are written in words and the phantom option[aria-disabled] selector is gone; wcag adds 1.4.1 and 1.4.3; the keyboard row covers Alt+ArrowDown and Alt+ArrowUp and right-to-left reversal; the stale extended-group hint is removed and the hints cover the label keys, stacked layout and data-atlas-value mirror; examples add Stacked small, Disabled, Invalid with an error message and Translated labels. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.11."
   }
  ],
  "colorPalettes": {
