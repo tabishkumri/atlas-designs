@@ -23,7 +23,7 @@ Source read at main `3aca5bd` (Atlas 1.67.8): spec in `_core/atlas.data.js`, con
 `_external/platforms/{flutter,kotlin,react-native,swift}/contracts/switch.json`.
 
 Present and correct: spec, CSS section 23, core contract, four native contracts, docs, class registry and
-eight examples all exist. The spec's 36-token list equals the 36 `--atlas-*` names section 23 references,
+seven examples all exist. The spec's 36-token list equals the 36 `--atlas-*` names section 23 references,
 checked programmatically (none missing, none unused); the only literals are `0`, `100%` and the
 transparent-free `color-mix` percentages. No raw colours or lengths. Contrast passes in both themes for
 every resting state: label `text.primary` 16.93:1 light and 16.93:1 dark on the surface, state word
@@ -122,9 +122,10 @@ So the core contract's token list and all four native contracts expose none of t
 component tokens cannot restyle a hover, invalid or disabled switch, and the invalid role would follow a
 future change to the danger button fill. The three tone hovers are `color-mix()` expressions with the
 **thumb ink** mixed into the track at `state.hover`, and have no component tokens at all — note they
-lighten the track in light theme (danger tone hover: thumb contrast 4.85:1 → 4.40:1, still above the 3:1
-non-text threshold) and darken it in dark theme, the opposite direction to the brand hover, which
-darkens in light (7.55:1 → 10.23:1) and lightens in dark (10.88:1 → 7.58:1).
+lighten the track in light theme and darken it in dark theme (danger tone thumb contrast 4.85:1 → about
+4.17:1 light, 8.20:1 → about 6.90:1 dark, both still above the 3:1 non-text threshold), the opposite
+direction to the brand hover, whose token darkens the light-theme track and lightens the dark-theme track
+(thumb contrast rises in both: 7.55:1 → 10.23:1 light, 10.88:1 → 14.34:1 dark).
 
 Fix in `_core/component-tokens.json`, under `switch.control`:
 
@@ -255,10 +256,51 @@ The four generated native contracts mirror the core contract and their role rows
 "native Switch with Semantics(label: ...)", Kotlin "Modifier.semantics { role = Role.Switch } plus native
 Switch", React Native "accessibilityRole=\"switch\" plus accessibilityState checked", Swift ".isToggle
 plus native Toggle" — but they carry the same thin aria list and WCAG list (F7), the selector-only
-states (F8), only the 11 current component tokens (16 + 3 after F4) and no mapping for the loading,
+states (F8), only the 11 current component tokens (21 after F4) and no mapping for the loading,
 invalid or disabled visual states to native props (e.g. Flutter Switch's onChanged null while busy, RN
 disabled, Compose enabled = false). Open (systemic) until the build pass rebuilds them from the
 corrected spec.
+
+### F13 (medium, accessibility contrast): the invalid outline is invisible on a checked switch
+
+Once F1 restores the invalid outline on a checked default-tone switch, the outline is still the danger
+action fill against the checked track fill: 2px `#d5322f` on `brand.700` `#05588c` is 1.56:1 in light,
+and `#f8877b` on `#84c7ff` is 1.33:1 in dark — both under the 3:1 that 1.4.11 asks of a state indicator.
+The three tone switches lose the outline entirely (F1). On an unchecked switch the danger outline meets
+4.85:1 light and 7.05:1 dark against the surface, so only the checked case fails. Fix: draw the invalid
+cue outside the filled track, where it sits on the surface, rather than as a border merging into the
+fill; for example give the input an outer ring that leaves a surface gap and coexists with the focus
+ring:
+
+```css
+.atlas-switch__input:is([aria-invalid="true"], :user-invalid) {
+  outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-danger);
+  outline-offset: var(--atlas-focus-ring-offset);
+}
+```
+
+The offset leaves a gap of the real surface, so the ring meets 4.85:1 light / 7.05:1 dark; apply it after
+the tone rules. `:focus-visible` draws the shared focus ring on the same `outline`, so while focused the
+focus ring replaces the invalid ring (combine both with a `box-shadow` second ring if both must show);
+the `aria-describedby` error message (F7) still names the problem. No current danger semantic role
+reaches 3:1 against both checked fills (the light and dark fills point opposite ways), so a border
+colour swap cannot fix this alone.
+
+### F14 (low, CSS state consistency): the disabled state word stays at full strength
+
+`.atlas-switch:has(.atlas-switch__input:disabled) { color: var(--atlas-color-text-disabled); }` dims
+the label, but `.atlas-switch__state { color: var(--atlas-color-text-secondary); }` declares its own
+colour and wins over the inherited disabled colour, so an On/Off word stays full-strength beside a
+disabled switch. Fix in section 23:
+
+```css
+.atlas-switch:has(.atlas-switch__input:disabled) .atlas-switch__state { color: var(--atlas-color-text-disabled); }
+```
+
+and map it through the component `state.text-disabled` token from F4. The state span also sets only
+`--atlas-typography-body-small-size` and inherits the root 22px line height; set
+`--atlas-typography-body-small-leading` so it uses the full body-small role (add that token to the
+spec's `tokens` list).
 
 ## Systemic notes from this pass
 
