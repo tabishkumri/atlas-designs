@@ -1,10 +1,12 @@
 # Atlas Design: component review notes (45)
 
 Entry for transfer-list (45 of 116), reviewed 25 Dec 2026 at main `78461caf` (Atlas 1.67.10) and fixed in place
-in Atlas Design 1.67.11, commit `f11262e8`, tag `v1.67.11`. CI for f11262e8 was started at 2026-12-25T17:13Z
-(workflow run 51820073517 job `ci`, with atlas runs 51820073462 and 51820079324) and is verified by the next
-check-back; the `visual` job is informational (continue-on-error) and fails on its known Linux-vs-macOS fonts
-only. The tag v1.67.11 is pushed. The GitHub Release object is held for the owner's yes under the tabishkumri
+in Atlas Design 1.67.11, commit `f11262e8`, tag `v1.67.11`. CI verified for f11262e8: workflow run 51820073517
+job `ci` success at 2026-12-25T17:18:55Z (build check, DTCG schema, lifecycle proof, syntax check, validator
+fixtures, smoke harness, smoke in Chromium, Firefox and WebKit, seven-width smoke, axe-core across every route,
+canvas proof and headless proof), workflow runs 51820073462 and 51820079324 (`atlas`) success at
+2026-12-25T17:16:04Z and 2026-12-25T17:15:36Z; the `visual` job is informational (continue-on-error) and
+failed on its known Linux-vs-macOS fonts only. The tag v1.67.11 is pushed. The GitHub Release object is held for the owner's yes under the tabishkumri
 account (act_01maq32dh3s3eb1d2wd8gvd3n6; the v1.67.9 and v1.67.10 release actions still wait too). The
 automation state carries cursor 45; next: accordion (46 of 116).
 
@@ -179,5 +181,6 @@ move, API move, Escape clear, invalid border and ring colours, Spanish count/but
 matrix, authored data-stacked, teardown restoration, read-only Escape/Enter/buttons, axe zero violations on
 the route); WebKit additionally with touch emulation (pointer: coarse) computed 44px rows for sm and md. CI for
 f11262e8: workflow run 51820073517 job `ci` and atlas runs 51820073462 and 51820079324 started at
-2026-12-25T17:13Z, verified by the next check-back; findings marked fixed above were applied, rebuilt, rechecked
-locally and wait on that CI.
+2026-12-25T17:13Z; the `ci` job is success at 2026-12-25T17:18:55Z and both atlas runs are success at
+17:16:04Z and 17:15:36Z. All findings marked fixed above were applied, rebuilt and rechecked locally, and CI is
+green.
