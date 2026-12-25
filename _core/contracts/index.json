@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "1.67.8",
+  "atlas": "1.67.9",
   "count": 116,
   "contracts": [
     {
@@ -564,7 +564,7 @@
         ]
       },
       "file": "_core/contracts/time-picker.json",
-      "description": "Time field in the text-field frame: native time input, or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max."
+      "description": "Time field in the text-field frame: native time input (default), or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max."
     },
     {
       "name": "toggle-button",

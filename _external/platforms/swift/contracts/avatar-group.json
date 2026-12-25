@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "avatar-group",
- "atlas": "1.67.8",
+ "atlas": "1.67.9",
  "status": "stable",
  "root": {
   "selector": ".atlas-avatar-group",

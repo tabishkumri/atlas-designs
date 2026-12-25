@@ -19,13 +19,17 @@ function init$t(root = document) {
     const input = el.querySelector('input:not([type="hidden"])');
     if (!input) return undefined;
     const locale = () => a('locale') || lang(el) || 'en';
-    const cycle12 = () => (a('hour-cycle') ? a('hour-cycle') === '12' : (new Intl.DateTimeFormat(locale(), { hour: 'numeric' }).resolvedOptions().hour12 ?? false));
+    const intl = (options) => { try { return new Intl.DateTimeFormat(locale(), options); } catch (_) { return new Intl.DateTimeFormat('en', options); } };
+    const cycle12 = () => (a('hour-cycle') ? a('hour-cycle') === '12' : (intl({ hour: 'numeric' }).resolvedOptions().hour12 ?? false));
     const step = () => Math.max(1, parseInt(a('step') || '30', 10) || 30);
     const lo = () => toMin(a('min')) ?? 0;
     const hi = () => toMin(a('max')) ?? 24 * 60 - 1;
-    const fmt = (min) => new Intl.DateTimeFormat(locale(), { hour: 'numeric', minute: '2-digit', hourCycle: cycle12() ? 'h12' : 'h23', timeZone: 'UTC', numberingSystem: 'latn' }).format(new Date(Date.UTC(1970, 0, 1, 0, min)));
+    const fmt = (min) => intl({ hour: 'numeric', minute: '2-digit', hourCycle: cycle12() ? 'h12' : 'h23', timeZone: 'UTC', numberingSystem: 'latn' }).format(new Date(Date.UTC(1970, 0, 1, 0, min)));
     const example = () => fmt(cycle12() ? 9 * 60 + 30 : 14 * 60 + 30);
 
+    const origAttrs = {};
+    for (const k of ['type', 'name', 'placeholder', 'autocomplete', 'inputmode', 'dir', 'role', 'aria-autocomplete', 'aria-haspopup', 'aria-expanded', 'aria-controls', 'aria-activedescendant', 'aria-invalid', 'aria-describedby']) origAttrs[k] = input.getAttribute(k);
+    const origClass = input.classList.contains('atlas-time-picker__input');
     const name = a('name') || input.name || '';
     let initial = a('value') ?? input.getAttribute('value') ?? '';
     input.type = 'text';
@@ -220,10 +224,19 @@ function init$t(root = document) {
     el.atlasTimePicker = {
       get value() { return hidden.value; },
       set value(v) {
-        const m = toMin(v);
-        if (m !== null && !inRange(m)) {
+        const raw = String(v ?? '').trim();
+        if (!raw) { value = null; write(); setError(''); change('api'); return; }
+        const m = toMin(raw);
+        if (m === null) {
+          // same rule as a typed value: refuse it rather than clear silently
+          value = null; write();
+          setError(label$2(el, 'invalid', 'Enter a time such as {example}', { example: example() }));
+          change('api');
+          return;
+        }
+        if (!inRange(m)) {
           // same rule as a typed value: refuse it rather than put an out-of-range time in the form
-          value = null; hidden.value = '';
+          value = null; write();
           setError(label$2(el, 'out-of-range', 'Choose a time between {min} and {max}', { min: fmt(lo()), max: fmt(hi()) }));
           change('api');
           return;
@@ -236,7 +249,9 @@ function init$t(root = document) {
       mo.disconnect(); mo2.disconnect();
       hide('programmatic');
       toggle.remove(); hidden.remove(); list.remove();
-      ['role', 'aria-autocomplete', 'aria-haspopup', 'aria-expanded', 'aria-controls', 'aria-activedescendant'].forEach((k) => input.removeAttribute(k));
+      input.setCustomValidity?.('');
+      for (const [k, v] of Object.entries(origAttrs)) { if (v === null) input.removeAttribute(k); else input.setAttribute(k, v); }
+      if (!origClass) input.classList.remove('atlas-time-picker__input');
       delete el.atlasTimePicker;
     };
   });

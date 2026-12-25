@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.67.8: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.67.9: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1512,6 +1512,20 @@
     --atlas-component-time-picker-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-time-picker-root-text: var(--atlas-color-text-primary);
     --atlas-component-time-picker-root-border: var(--atlas-color-border-input);
+    --atlas-component-time-picker-control-placeholder-text: var(--atlas-color-text-placeholder);
+    --atlas-component-time-picker-control-border-hover: var(--atlas-color-border-strong);
+    --atlas-component-time-picker-control-border-focus: var(--atlas-color-border-focus);
+    --atlas-component-time-picker-control-border-invalid: var(--atlas-color-border-danger);
+    --atlas-component-time-picker-control-bg-disabled: var(--atlas-color-bg-disabled);
+    --atlas-component-time-picker-control-border-disabled: var(--atlas-color-border-subtle);
+    --atlas-component-time-picker-control-text-disabled: var(--atlas-color-text-disabled);
+    --atlas-component-time-picker-control-bg-readonly: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-time-picker-control-border-readonly: var(--atlas-color-border-default);
+    --atlas-component-time-picker-toggle-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-time-picker-toggle-bg-hover: var(--atlas-color-action-ghost-bg-hover);
+    --atlas-component-time-picker-popup-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-time-picker-option-bg-active: var(--atlas-color-bg-hover);
+    --atlas-component-time-picker-option-bg-selected: var(--atlas-color-bg-selected);
     --atlas-component-toggle-button-root-bg: var(--atlas-color-action-secondary-bg);
     --atlas-component-toggle-button-root-text: var(--atlas-color-action-secondary-text);
     --atlas-component-toggle-button-root-border: var(--atlas-color-action-secondary-border);
@@ -9515,21 +9529,21 @@
   }
   .atlas-time-picker[data-size="sm"] { --_h: var(--atlas-size-control-sm); }
   .atlas-time-picker[data-size="lg"] { --_h: var(--atlas-size-control-lg); }
-  .atlas-time-picker:hover:not(:has(:disabled, [readonly])) { border-color: var(--atlas-color-border-strong); }
-  .atlas-time-picker:has(.atlas-time-picker__input:focus-visible) { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
-  .atlas-time-picker:has(.atlas-time-picker__input[aria-invalid="true"]) { border-color: var(--atlas-color-action-danger-bg); box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-action-danger-bg); }
-  .atlas-time-picker:has(.atlas-time-picker__input:disabled) { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); }
-  .atlas-time-picker:has(.atlas-time-picker__input[readonly]) { background: var(--atlas-color-bg-surface-sunken); border-color: var(--atlas-color-border-default); }
+  .atlas-time-picker:hover:not(:has(:disabled, [readonly])) { border-color: var(--atlas-component-time-picker-control-border-hover); }
+  .atlas-time-picker:has(.atlas-time-picker__input:focus-visible) { outline: var(--atlas-border-emphasis) solid var(--atlas-component-time-picker-control-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
+  .atlas-time-picker:has(.atlas-time-picker__input:is([aria-invalid="true"], :user-invalid):not(:disabled, [readonly])) { border-color: var(--atlas-component-time-picker-control-border-invalid); box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-component-time-picker-control-border-invalid); }
+  .atlas-time-picker:has(.atlas-time-picker__input:disabled) { background: var(--atlas-component-time-picker-control-bg-disabled); border-color: var(--atlas-component-time-picker-control-border-disabled); }
+  .atlas-time-picker:has(.atlas-time-picker__input[readonly]) { background: var(--atlas-component-time-picker-control-bg-readonly); border-color: var(--atlas-component-time-picker-control-border-readonly); }
 
   .atlas-time-picker__input { flex: 1 1 4rem; box-sizing: border-box; min-inline-size: 0; min-block-size: calc(var(--_h, 2.5rem) - var(--atlas-density-space-px4) - var(--atlas-border-default) * 2); margin: 0; padding: 0; border: var(--atlas-border-none); outline: var(--atlas-border-emphasis) solid transparent; /* the wrapper draws the ring */
-    outline-offset: 0; background: transparent; color: inherit; font-family: var(--atlas-typography-heading-h6-family); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); font-variant-numeric: tabular-nums; text-align: start; }
-  .atlas-time-picker[data-size="sm"] .atlas-time-picker__input { font-size: var(--atlas-typography-body-small-size); }
-  .atlas-time-picker[data-size="lg"] .atlas-time-picker__input { font-size: var(--atlas-typography-heading-h5-size); }
+    outline-offset: 0; background: transparent; color: inherit; font-family: var(--atlas-typography-body-base-family); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); font-variant-numeric: tabular-nums; text-align: start; }
+  .atlas-time-picker[data-size="sm"] .atlas-time-picker__input { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-time-picker[data-size="lg"] .atlas-time-picker__input { font-size: var(--atlas-typography-body-large-size); line-height: var(--atlas-typography-body-large-leading); }
 
   .atlas-time-picker[data-variant="native"] > .atlas-time-picker__input { min-inline-size: 7rem; }
   .atlas-time-picker[data-variant="listbox"] > .atlas-time-picker__input { cursor: text; }
-  .atlas-time-picker__input::placeholder { color: var(--atlas-color-text-placeholder); opacity: 1; }
-  .atlas-time-picker__input:disabled { color: var(--atlas-color-text-disabled); cursor: not-allowed; }
+  .atlas-time-picker__input::placeholder { color: var(--atlas-component-time-picker-control-placeholder-text); opacity: 1; }
+  .atlas-time-picker__input:disabled { color: var(--atlas-component-time-picker-control-text-disabled); cursor: not-allowed; }
   /* Native time input: keep the browser's own spin/clock indicator; align it with the other controls. */
   .atlas-time-picker__input[type="time"]::-webkit-datetime-edit { padding: 0; }
   .atlas-time-picker__input[type="time"]::-webkit-calendar-picker-indicator { margin: 0; cursor: pointer; border-radius: var(--atlas-radius-inner); }
@@ -9541,37 +9555,37 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    inline-size: max(calc(var(--_h) - var(--atlas-density-space-px8)), var(--atlas-size-icon-lg));
-    block-size: max(calc(var(--_h) - var(--atlas-density-space-px8)), var(--atlas-size-icon-lg));
+    inline-size: max(calc(var(--_h) - var(--atlas-density-space-px8)), var(--atlas-size-target-min));
+    block-size: max(calc(var(--_h) - var(--atlas-density-space-px8)), var(--atlas-size-target-min));
     margin: 0;
     padding: 0;
     border: var(--atlas-border-none);
     border-radius: var(--atlas-radius-inner);
     background: transparent;
-    color: var(--atlas-color-action-ghost-text);
+    color: var(--atlas-component-time-picker-toggle-text);
     cursor: pointer;
   }
-  .atlas-time-picker__toggle:hover { background: var(--atlas-color-action-ghost-bg-hover); }
-  .atlas-time-picker__toggle:disabled { color: var(--atlas-color-text-disabled); background: transparent; cursor: not-allowed; }
+  .atlas-time-picker__toggle:hover { background: var(--atlas-component-time-picker-toggle-bg-hover); }
+  .atlas-time-picker__toggle:disabled { color: var(--atlas-component-time-picker-control-text-disabled); background: transparent; cursor: not-allowed; }
   .atlas-time-picker__toggle > svg { inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); fill: none; stroke: currentColor; pointer-events: none; }
   @media (pointer: coarse) { .atlas-time-picker { min-block-size: max(var(--_h), var(--atlas-size-tap-target)); } .atlas-time-picker__toggle { inline-size: var(--atlas-size-tap-target); block-size: var(--atlas-size-tap-target); } }
 
   /* Listbox popup */
-  .atlas-time-picker__list { position: fixed; inset: auto; inset-inline-start: var(--_x, 0); inset-block-start: var(--_y, 0); box-sizing: border-box; inline-size: max-content; min-inline-size: var(--_w, 8rem); max-block-size: min(var(--_max-block, 100dvh), 16rem); margin: 0; padding: var(--atlas-density-space-px4); overflow: auto; overscroll-behavior: contain; list-style: none; border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface-raised); color: var(--atlas-color-text-primary); box-shadow: var(--atlas-elevation-3); font-size: var(--atlas-typography-heading-h6-size); }
+  .atlas-time-picker__list { position: fixed; inset: auto; inset-inline-start: var(--_x, 0); inset-block-start: var(--_y, 0); box-sizing: border-box; inline-size: max-content; min-inline-size: var(--_w, 8rem); max-block-size: min(var(--_max-block, 100dvh), 16rem); margin: 0; padding: var(--atlas-density-space-px4); overflow: auto; overscroll-behavior: contain; list-style: none; border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-time-picker-popup-bg); color: var(--atlas-component-time-picker-root-text); box-shadow: var(--atlas-elevation-3); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
   .atlas-time-picker__list[hidden] { display: none; }
   .atlas-time-picker__option {
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    min-block-size: max(var(--atlas-size-control-md), var(--atlas-size-icon-lg));
+    min-block-size: max(var(--atlas-size-control-md), var(--atlas-size-target-min));
     padding-inline: var(--atlas-density-control-padding-x);
     border: var(--atlas-border-default) solid transparent;
     border-radius: var(--atlas-radius-control);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
   }
-  .atlas-time-picker__option[data-active] { background: var(--atlas-color-bg-hover); border-color: var(--atlas-color-border-strong); }
-  .atlas-time-picker__option[aria-selected="true"] { background: var(--atlas-color-bg-selected); }
+  .atlas-time-picker__option[data-active] { background: var(--atlas-component-time-picker-option-bg-active); border-color: var(--atlas-component-time-picker-control-border-hover); }
+  .atlas-time-picker__option[aria-selected="true"] { background: var(--atlas-component-time-picker-option-bg-selected); }
   .atlas-time-picker__option[aria-selected="true"]::after { content: "✓" / ""; margin-inline-start: auto; padding-inline-start: var(--atlas-density-space-px12); }
   @media (pointer: coarse) { .atlas-time-picker__option { min-block-size: var(--atlas-size-tap-target); } }
 }

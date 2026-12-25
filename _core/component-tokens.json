@@ -2576,6 +2576,154 @@
           }
         }
       }
+    },
+    "control": {
+      "placeholder-text": {
+        "$type": "color",
+        "$value": "{color.text.placeholder}",
+        "$description": "Placeholder text in the empty input.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-control-placeholder-text"
+          }
+        }
+      },
+      "border-hover": {
+        "$type": "color",
+        "$value": "{color.border.strong}",
+        "$description": "Outline on hover and the outline of the active option.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-control-border-hover"
+          }
+        }
+      },
+      "border-focus": {
+        "$type": "color",
+        "$value": "{color.border.focus}",
+        "$description": "Focus ring around the control.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-control-border-focus"
+          }
+        }
+      },
+      "border-invalid": {
+        "$type": "color",
+        "$value": "{color.border.danger}",
+        "$description": "Invalid outline and its inner ring.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-control-border-invalid"
+          }
+        }
+      },
+      "bg-disabled": {
+        "$type": "color",
+        "$value": "{color.bg.disabled}",
+        "$description": "Disabled field fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-control-bg-disabled"
+          }
+        }
+      },
+      "border-disabled": {
+        "$type": "color",
+        "$value": "{color.border.subtle}",
+        "$description": "Disabled field outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-control-border-disabled"
+          }
+        }
+      },
+      "text-disabled": {
+        "$type": "color",
+        "$value": "{color.text.disabled}",
+        "$description": "Disabled input text and toggle ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-control-text-disabled"
+          }
+        }
+      },
+      "bg-readonly": {
+        "$type": "color",
+        "$value": "{color.bg.surface-sunken}",
+        "$description": "Read-only field fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-control-bg-readonly"
+          }
+        }
+      },
+      "border-readonly": {
+        "$type": "color",
+        "$value": "{color.border.default}",
+        "$description": "Read-only field outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-control-border-readonly"
+          }
+        }
+      }
+    },
+    "toggle": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.action.ghost.text}",
+        "$description": "Toggle button icon ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-toggle-text"
+          }
+        }
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.action.ghost.bg-hover}",
+        "$description": "Toggle button fill on hover.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-toggle-bg-hover"
+          }
+        }
+      }
+    },
+    "popup": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface-raised}",
+        "$description": "Listbox popup fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-popup-bg"
+          }
+        }
+      }
+    },
+    "option": {
+      "bg-active": {
+        "$type": "color",
+        "$value": "{color.bg.hover}",
+        "$description": "Highlighted option fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-option-bg-active"
+          }
+        }
+      },
+      "bg-selected": {
+        "$type": "color",
+        "$value": "{color.bg.selected}",
+        "$description": "Selected option fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-time-picker-option-bg-selected"
+          }
+        }
+      }
     }
   },
   "toggle-button": {

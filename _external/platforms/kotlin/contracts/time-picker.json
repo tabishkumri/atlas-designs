@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "time-picker",
- "atlas": "1.67.8",
+ "atlas": "1.67.9",
  "status": "stable",
  "root": {
   "selector": ".atlas-time-picker",
@@ -25,7 +25,12 @@
    "native": "native semantics role plus contentDescription and stateDescription"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-label": "Modifier.semantics { contentDescription = ... }",
+  "aria-labelledby": "contentDescription from the label node",
+  "aria-describedby": "Modifier.semantics { stateDescription = ... }",
+  "aria-invalid": "Modifier.semantics { error(...) }"
+ },
  "variants": {
   "data-variant": [
    "native",
@@ -44,7 +49,8 @@
    "values": [
     "native",
     "listbox"
-   ]
+   ],
+   "default": "native"
   },
   "data-size": {
    "attr": "data-size",
@@ -53,7 +59,8 @@
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "default": "md"
   },
   "data-atlas-time-picker": {
    "attr": "data-atlas-time-picker",
@@ -86,26 +93,106 @@
   "data-atlas-locale": {
    "attr": "data-atlas-locale",
    "type": "string"
+  },
+  "data-atlas-label-choose-time": {
+   "attr": "data-atlas-label-choose-time",
+   "type": "string"
+  },
+  "data-atlas-label-times": {
+   "attr": "data-atlas-label-times",
+   "type": "string"
+  },
+  "data-atlas-label-invalid": {
+   "attr": "data-atlas-label-invalid",
+   "type": "string"
+  },
+  "data-atlas-label-out-of-range": {
+   "attr": "data-atlas-label-out-of-range",
+   "type": "string"
+  },
+  "type": {
+   "attr": "type",
+   "type": "string"
+  },
+  "name": {
+   "attr": "name",
+   "type": "string"
+  },
+  "value": {
+   "attr": "value",
+   "type": "string"
+  },
+  "placeholder": {
+   "attr": "placeholder",
+   "type": "string"
+  },
+  "min": {
+   "attr": "min",
+   "type": "string"
+  },
+  "max": {
+   "attr": "max",
+   "type": "string"
+  },
+  "step": {
+   "attr": "step",
+   "type": "string"
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
+  },
+  "readonly": {
+   "attr": "readonly",
+   "type": "boolean"
+  },
+  "required": {
+   "attr": "required",
+   "type": "boolean"
+  },
+  "autocomplete": {
+   "attr": "autocomplete",
+   "type": "string"
+  },
+  "inputmode": {
+   "attr": "inputmode",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
   }
  },
  "states": {
   "open": {
-   "selector": "input[aria-expanded=\"true\"]"
+   "selector": "the input has aria-expanded=\"true\" and the listbox popup is shown under the field"
   },
   "invalid": {
-   "selector": "[aria-invalid=\"true\"]"
+   "selector": "[aria-invalid=\"true\"] on the input, or native :user-invalid, draws the danger outline and inner ring on an editable field; pair it with an error message linked by aria-describedby"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": ":disabled on the input dims the fill, outline, text and toggle; the value cannot be changed"
   },
   "read only": {
-   "selector": "[readonly]"
+   "selector": "[readonly] on the input shows the sunken fill and blocks the list while the typed value stays readable"
   },
   "active option": {
-   "selector": "[data-active]"
+   "selector": "[data-active] on an option draws the hover fill and the strong outline; the enhancer keeps it on the option named by aria-activedescendant"
   },
   "selected option": {
-   "selector": "[aria-selected=\"true\"]"
+   "selector": "[aria-selected=\"true\"] on an option fills it with the selected background and draws a check mark at the inline end"
   }
  },
  "slots": {
@@ -153,7 +240,9 @@
   ],
   "name": {
    "from": [
-    "text"
+    "label",
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
@@ -177,6 +266,14 @@
    {
     "keys": "Tab",
     "action": "Close the list and commit the typed time"
+   },
+   {
+    "keys": "Ctrl/Cmd+A",
+    "action": "Select all in the input"
+   },
+   {
+    "keys": "Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z",
+    "action": "Undo and redo typing"
    }
   ],
   "wcag": [
@@ -191,10 +288,12 @@
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
-   "Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood.",
+   "Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood; on a phone the numeric keypad enters digits, so pick a 12-hour time from the list.",
    "DOM focus stays in the input; the highlighted option is exposed with aria-activedescendant.",
    "The value is submitted as HH:MM (24 hour) whatever the display format.",
-   "The native variant follows the page language for 12 or 24 hour display; use the listbox variant to force one."
+   "The native variant follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en.",
+   "The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model.",
+   "The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor."
   ]
  },
  "tokens": [
@@ -212,6 +311,76 @@
    "ref": "--atlas-component-time-picker-root-border",
    "semantic": "color.border.input",
    "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-time-picker-control-placeholder-text",
+   "semantic": "color.text.placeholder",
+   "token": "colorTextPlaceholder"
+  },
+  {
+   "ref": "--atlas-component-time-picker-control-border-hover",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-time-picker-control-border-focus",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-time-picker-control-border-invalid",
+   "semantic": "color.border.danger",
+   "token": "colorBorderDanger"
+  },
+  {
+   "ref": "--atlas-component-time-picker-control-bg-disabled",
+   "semantic": "color.bg.disabled",
+   "token": "colorBgDisabled"
+  },
+  {
+   "ref": "--atlas-component-time-picker-control-border-disabled",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-time-picker-control-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
+  },
+  {
+   "ref": "--atlas-component-time-picker-control-bg-readonly",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-time-picker-control-border-readonly",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-time-picker-toggle-text",
+   "semantic": "color.action.ghost.text",
+   "token": "colorActionGhostText"
+  },
+  {
+   "ref": "--atlas-component-time-picker-toggle-bg-hover",
+   "semantic": "color.action.ghost.bg-hover",
+   "token": "colorActionGhostBgHover"
+  },
+  {
+   "ref": "--atlas-component-time-picker-popup-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-time-picker-option-bg-active",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-time-picker-option-bg-selected",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
   }
  ]
 }

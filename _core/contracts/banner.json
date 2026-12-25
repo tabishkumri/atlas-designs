@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "banner",
   "version": "1.0.0",
-  "atlas": "1.67.8",
+  "atlas": "1.67.9",
   "status": "stable",
   "description": "Persistent page-level notice across the width of a page or section. Tone via data-tone (brand, neutral, info, success, warning, danger); appearance via data-appearance: surface (default), soft or solid. Optional dismiss. Not the banner landmark.",
   "root": {

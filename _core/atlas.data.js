@@ -8388,7 +8388,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8508,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit and listbox.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox and time-picker.",
    "m": {
     "base": [
      "",
@@ -20022,7 +20022,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "time-picker",
    "jsEnhancer": "time-picker",
-   "description": "Time field in the text-field frame: native time input, or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max.",
+   "description": "Time field in the text-field frame: native time input (default), or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max.",
    "native": "input type=time",
    "js": "progressive",
    "anatomy": [
@@ -20059,12 +20059,12 @@ window.ATLAS_DATA = {
    ],
    "variants": {
     "data-variant": [
-     "native",
+     "native (default)",
      "listbox"
     ],
     "data-size": [
      "sm",
-     "md",
+     "md (default)",
      "lg"
     ]
    },
@@ -20076,27 +20076,27 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": "input[aria-expanded=\"true\"]"
+     "how": "the input has aria-expanded=\"true\" and the listbox popup is shown under the field"
     },
     {
      "name": "invalid",
-     "how": "[aria-invalid=\"true\"]"
+     "how": "[aria-invalid=\"true\"] on the input, or native :user-invalid, draws the danger outline and inner ring on an editable field; pair it with an error message linked by aria-describedby"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": ":disabled on the input dims the fill, outline, text and toggle; the value cannot be changed"
     },
     {
      "name": "read only",
-     "how": "[readonly]"
+     "how": "[readonly] on the input shows the sunken fill and blocks the list while the typed value stays readable"
     },
     {
      "name": "active option",
-     "how": "[data-active]"
+     "how": "[data-active] on an option draws the hover fill and the strong outline; the enhancer keeps it on the option named by aria-activedescendant"
     },
     {
      "name": "selected option",
-     "how": "[aria-selected=\"true\"]"
+     "how": "[aria-selected=\"true\"] on an option fills it with the selected background and draws a check mark at the inline end"
     }
    ],
    "a11y": {
@@ -20106,13 +20106,21 @@ window.ATLAS_DATA = {
      "listbox",
      "option"
     ],
+    "nameFrom": [
+     "label",
+     "aria-label",
+     "aria-labelledby"
+    ],
     "aria": [
      "aria-activedescendant",
      "aria-autocomplete",
      "aria-controls",
+     "aria-describedby",
      "aria-expanded",
      "aria-haspopup",
      "aria-invalid",
+     "aria-label",
+     "aria-labelledby",
      "aria-selected"
     ],
     "wcag": [
@@ -20127,10 +20135,12 @@ window.ATLAS_DATA = {
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-     "Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood.",
+     "Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood; on a phone the numeric keypad enters digits, so pick a 12-hour time from the list.",
      "DOM focus stays in the input; the highlighted option is exposed with aria-activedescendant.",
      "The value is submitted as HH:MM (24 hour) whatever the display format.",
-     "The native variant follows the page language for 12 or 24 hour display; use the listbox variant to force one."
+     "The native variant follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en.",
+     "The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model.",
+     "The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor."
     ]
    },
    "keyboard": [
@@ -20153,6 +20163,14 @@ window.ATLAS_DATA = {
     {
      "keys": "Tab",
      "action": "Close the list and commit the typed time"
+    },
+    {
+     "keys": "Ctrl/Cmd+A",
+     "action": "Select all in the input"
+    },
+    {
+     "keys": "Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z",
+     "action": "Undo and redo typing"
     }
    ],
    "events": [
@@ -20178,7 +20196,27 @@ window.ATLAS_DATA = {
      "data-atlas-max",
      "data-atlas-value",
      "data-atlas-name",
-     "data-atlas-locale"
+     "data-atlas-locale",
+     "data-atlas-label-choose-time",
+     "data-atlas-label-times",
+     "data-atlas-label-invalid",
+     "data-atlas-label-out-of-range",
+     "type",
+     "name",
+     "value",
+     "placeholder",
+     "min",
+     "max",
+     "step",
+     "disabled",
+     "readonly",
+     "required",
+     "autocomplete",
+     "inputmode",
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid"
     ],
     "properties": [
      "atlasTimePicker.value"
@@ -20196,16 +20234,34 @@ window.ATLAS_DATA = {
     {
      "title": "24 hour, office hours",
      "html": "<div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-atlas-hour-cycle=\"24\" data-atlas-step=\"15\" data-atlas-min=\"08:00\" data-atlas-max=\"18:00\" data-atlas-name=\"pickup\">\n  <input class=\"atlas-time-picker__input\" aria-label=\"Pick-up time\">\n</div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<p class=\"atlas-field__hint\">Small, medium (default) and large share the control heights of the other fields.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tps-sm\">Start (sm)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"native\" data-size=\"sm\">\n      <input class=\"atlas-time-picker__input\" type=\"time\" id=\"tps-sm\" name=\"tps-sm\" value=\"08:00\">\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tps-md\">Start (md)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"native\">\n      <input class=\"atlas-time-picker__input\" type=\"time\" id=\"tps-md\" name=\"tps-md\" value=\"09:30\">\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tps-lg\">Start (lg)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"native\" data-size=\"lg\">\n      <input class=\"atlas-time-picker__input\" type=\"time\" id=\"tps-lg\" name=\"tps-lg\" value=\"11:00\">\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Disabled and read-only",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tpd\">Pick-up (disabled)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"native\">\n      <input class=\"atlas-time-picker__input\" type=\"time\" id=\"tpd\" name=\"tpd\" value=\"09:30\" disabled>\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tpr\">Drop-off (read-only)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-atlas-hour-cycle=\"24\" data-atlas-value=\"17:00\" data-atlas-name=\"tpr\">\n      <input class=\"atlas-time-picker__input\" id=\"tpr\" readonly>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Invalid with error message",
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"tpi\">Appointment time</label>\n  <p class=\"atlas-field__hint\" id=\"tpi-hint\">Office hours are 08:00 to 18:00.</p>\n  <div class=\"atlas-time-picker\" data-variant=\"native\">\n    <input class=\"atlas-time-picker__input\" type=\"time\" id=\"tpi\" name=\"tpi\" value=\"19:00\" aria-invalid=\"true\" aria-describedby=\"tpi-hint tpi-err\" min=\"08:00\" max=\"18:00\">\n  </div>\n  <p class=\"atlas-field__error\" id=\"tpi-err\">Choose a time between 08:00 and 18:00.</p>\n</div>"
+    },
+    {
+     "title": "Locale and translated labels",
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"tpl\">Heure de rendez-vous</label>\n  <div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-atlas-hour-cycle=\"12\" data-atlas-step=\"30\" data-atlas-locale=\"fr-FR\" data-atlas-value=\"14:30\" data-atlas-name=\"tpl\" data-atlas-label-choose-time=\"Choisir l'heure\" data-atlas-label-times=\"Heures\" data-atlas-label-invalid=\"Saisissez une heure, par exemple {example}\" data-atlas-label-out-of-range=\"Choisissez une heure entre {min} et {max}\">\n    <input class=\"atlas-time-picker__input\" id=\"tpl\">\n  </div>\n</div>"
     }
    ],
    "doDont": {
     "do": [
      "Use the native variant when the browser's own picker is enough",
-     "Show an example of the expected format as the placeholder"
+     "Give the input a label and a name",
+     "Show the expected format through the listbox placeholder; the enhancer fills one when none is set"
     ],
     "dont": [
      "Offer a step finer than people can plan with",
-     "Make the list the only way to enter a time"
+     "Make the list the only way to enter a time",
+     "Rely on placeholder on a native input type=time, which browsers ignore"
     ]
    },
    "related": [
@@ -20219,7 +20275,10 @@ window.ATLAS_DATA = {
      "Native: put input type=time inside .atlas-time-picker, no JS",
      "Listbox: add data-variant=\"listbox\" data-atlas-time-picker",
      "Submitted value is HH:MM 24 hour",
-     "data-label-position works through .atlas-field; floating needs placeholder=\" \" on the listbox input"
+     "data-label-position works through .atlas-field; floating needs placeholder=\" \" on the listbox input",
+     "The listbox enhancer fills the placeholder with the expected format when none is set; input type=time ignores placeholder",
+     "Name the input with a <label for> or aria-label/aria-labelledby; the four messages can be translated with data-atlas-label-choose-time, -times, -invalid and -out-of-range",
+     "atlasTimePicker.value takes HH:MM; an empty string clears it, and a malformed or out-of-range time clears the value and shows the matching error"
     ],
     "whenToUse": "Picking a time of day with a known step, such as appointments.",
     "whenNotToUse": "Durations or free-form timestamps; a date and time together (pair with date-picker)."
@@ -20228,24 +20287,24 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-action-danger-bg",
-    "--atlas-color-action-ghost-bg-hover",
-    "--atlas-color-action-ghost-text",
-    "--atlas-color-bg-disabled",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-bg-surface-raised",
-    "--atlas-color-bg-surface-sunken",
     "--atlas-color-border-default",
-    "--atlas-color-border-focus",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-placeholder",
-    "--atlas-color-text-primary",
+    "--atlas-component-time-picker-control-bg-disabled",
+    "--atlas-component-time-picker-control-bg-readonly",
+    "--atlas-component-time-picker-control-border-disabled",
+    "--atlas-component-time-picker-control-border-focus",
+    "--atlas-component-time-picker-control-border-hover",
+    "--atlas-component-time-picker-control-border-invalid",
+    "--atlas-component-time-picker-control-border-readonly",
+    "--atlas-component-time-picker-control-placeholder-text",
+    "--atlas-component-time-picker-control-text-disabled",
+    "--atlas-component-time-picker-option-bg-active",
+    "--atlas-component-time-picker-option-bg-selected",
+    "--atlas-component-time-picker-popup-bg",
     "--atlas-component-time-picker-root-bg",
     "--atlas-component-time-picker-root-border",
     "--atlas-component-time-picker-root-text",
+    "--atlas-component-time-picker-toggle-bg-hover",
+    "--atlas-component-time-picker-toggle-text",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-px12",
     "--atlas-density-space-px2",
@@ -20261,15 +20320,17 @@ window.ATLAS_DATA = {
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
-    "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-time-picker-max-inline-size",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h5-size",
-    "--atlas-typography-heading-h6-family",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-body-base-family",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ]
   },
   {
@@ -35497,7 +35558,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 379,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 441,
+   "componentTokens": 455,
    "contracts": 116
   }
  },
@@ -35949,6 +36010,11 @@ window.ATLAS_DATA = {
    "version": "1.67.8",
    "date": "2026-12-24",
    "summary": "Atlas Design 1.67.8: component review 25, listbox, fixed in place. The accessible name source in the contract is aria-label or aria-labelledby (role=listbox takes no name from its contents) and the a11y list carries the eleven ARIA attributes the component uses, with 1.4.1, 2.4.7 and 2.5.8 added to the WCAG list. The invalid border uses --atlas-color-border-danger instead of the action fill token; the 24px option floor uses --atlas-size-target-min; disabled and read-only listboxes give their options the not-allowed and default cursor. Examples: a Horizontal example for aria-orientation, the Grouped example labels match its cities (Madrid and Barcelona under Spain, Tokyo and Osaka under Japan), and the busy list leaves the States example (the Loading example keeps it). States are written in words and add invalid and loading; the API lists all ten attributes and the notes explain option markup, role=option, data-value and the hidden inputs; the keyboard table adds ArrowLeft and ArrowRight for horizontal lists; Do/Don't, whenToUse and the a11y notes are fuller; the enhancer fills missing role=option and its teardown removes the generated hidden inputs and active state. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.8."
+  },
+  {
+   "version": "1.67.9",
+   "date": "2026-12-25",
+   "summary": "Atlas Design 1.67.9: component review 43, time-picker, fixed in place. The invalid outline is scoped to editable inputs and covers native :user-invalid, so a disabled or read-only picker no longer keeps the danger ring and a required native time input shows the invalid frame; the invalid border and ring use --atlas-color-border-danger through a component token; the 24px floors use --atlas-size-target-min; the input and list use the body typography roles (body-base, body-small, body-large) instead of heading roles. The component token layer grows from 3 to 17 tokens covering the placeholder, hover, focus, invalid, disabled, read-only, toggle, popup and option colours. The listbox enhancer restores the input's name, type, placeholder, autocomplete, inputmode, dir and ARIA attributes on teardown, falls back to en when data-atlas-locale or lang is invalid, and its value setter clears the value and shows the matching error for a malformed or out-of-range time. The API documents the four data-atlas-label-* message hooks, the native input attributes and aria-label/aria-labelledby/aria-describedby; the accessible-name source is label, aria-label or aria-labelledby; the native variant's 12/24 hour note now says the browser locale; the placeholder Do applies to the listbox variant only; states are written in words; examples add sizes, disabled and read-only, invalid with an error message and a locale with translated labels. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.9."
   }
  ],
  "colorPalettes": {
