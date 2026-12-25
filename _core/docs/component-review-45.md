@@ -172,7 +172,7 @@ good fixture, export and bad fixture, `node _core/lifecycle-proof.mjs` 9 cases, 
 `_core/*.mjs` and `_core/atlas.js`, validator good fixture and bad fixture exit 1, `node _core/smoke.mjs
 --harness` (134 routes) on the Mac. Chromium will not start on this Mac right after launch (GPU / icudtl.dat
 environment failure, same as reviews 43 and 44), so browser proof ran in Firefox and WebKit on the Mac: the
-134-route smoke loaded clean in Firefox, and a targeted transfer-list proof passed 43 checks in each engine
+134-route smoke loaded clean in Firefox and WebKit, and a targeted transfer-list proof passed 43 checks in each engine
 (7 examples enhanced, 4 move buttons, button labels, counts, click select, move to chosen, hidden fields
 `roles:editor`/`roles:viewer`, data-atlas-value mirror, atlas:change detail, move back, Space toggle, Enter
 move, API move, Escape clear, invalid border and ring colours, Spanish count/button/hint labels, RTL flip and
