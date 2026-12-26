@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "listbox",
   "version": "1.0.0",
-  "atlas": "1.92.0",
+  "atlas": "1.93.0",
   "status": "stable",
   "description": "Always-visible listbox, single or multiple, with one tab stop and aria-activedescendant.",
   "root": {

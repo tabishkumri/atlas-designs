@@ -23546,26 +23546,26 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": "[data-state=open] (on the region)"
+     "how": "the region carries data-state=\"open\": its dashed outline turns solid and takes the primary action colour; the menu shows in the top layer at the pointer"
     },
     {
      "name": "checked",
-     "how": "[aria-checked=true] (menu item)"
+     "how": "a checkable item carries aria-checked=\"true\" and shows its tick (menu surface rules)"
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=true] (menu item)"
+     "how": "an item carries aria-disabled=\"true\" and takes the disabled ink (menu surface rules)"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible draws the shared 2px focus ring on the focused item"
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-border-strong",
     "--atlas-component-context-menu-context-region-bg",
+    "--atlas-component-context-menu-context-region-border",
+    "--atlas-component-context-menu-context-region-border-open",
     "--atlas-component-context-menu-context-region-text",
     "--atlas-component-context-menu-hint-text",
     "--atlas-density-control-padding-x",
@@ -23602,7 +23602,9 @@ window.ATLAS_DATA = {
      "2.5.1",
      "2.5.8",
      "3.2.1",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3",
+     "1.4.11"
     ],
     "minTarget": "item height of at least 24px (44px on coarse pointers)",
     "notes": [
@@ -36439,7 +36441,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 586,
+   "componentTokens": 588,
    "contracts": 116
   }
  },
@@ -37031,6 +37033,11 @@ window.ATLAS_DATA = {
    "version": "1.92.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.92.0: component review fixes for command-palette (53 of 116), first pass. The palette text moves from the heading-h6 role to body-base and the search input from heading-h5 to body-large; the elevation, scrim, search divider, search glyph, placeholder and focus underline, the close button ink and its hover and pressed fills, and the result hover, selected, indicator and disabled colours move to thirteen new component tokens, and the spec token list follows the stylesheet; states read as prose and cover open, active result, disabled result, empty and focus; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7; the notes cover focus staying in the input, the status count and the underline focus."
+  },
+  {
+   "version": "1.93.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.93.0: component review fixes for context-menu (54 of 116), first pass. The region outline and its open colour move to two new component tokens (the menu surface itself stays on the menu component tokens), and the spec token list follows the stylesheet; states read as prose and cover open, checked, disabled and focus; the WCAG list gains 1.4.3 and 1.4.11."
   }
  ],
  "colorPalettes": {

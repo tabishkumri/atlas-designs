@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "divider",
   "version": "1.0.0",
-  "atlas": "1.92.0",
+  "atlas": "1.93.0",
   "status": "stable",
   "description": "Horizontal or vertical separator. <hr> when decorative, role=separator when labelled or vertical.",
   "root": {

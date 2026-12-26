@@ -1,13 +1,15 @@
 <!-- Source file, not generated: node _core/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Semantic token audit
 
-Audit of all 380 semantic tokens (370 in `_core/semantics.json` plus 10 feedback cue tokens in `_core/feedback.json`) for Atlas Design 1.92.0 (26 December 2026). Every token was checked one by one for resolved value in every mode, primitive references, component use in `_core/atlas.css` and `_core/atlas.js`, duplicate value/purpose, purpose, name, definition and inheritance into components.
+Audit of all 380 semantic tokens (370 in `_core/semantics.json` plus 10 feedback cue tokens in `_core/feedback.json`) for Atlas Design 1.93.0 (26 December 2026). Every token was checked one by one for resolved value in every mode, primitive references, component use in `_core/atlas.css` and `_core/atlas.js`, duplicate value/purpose, purpose, name, definition and inheritance into components.
 
 **Counts:** 380 audited = **357 stable** + **0 experimental** + **23 deprecated**. Stable tokens are inherited by at least one component or foundation section, or are a semantic role consumed by another token, a density expression or the contrast matrix; deprecated tokens are old names kept as working aliases to their replacement. No token carries the experimental status any more.
 
-**Verification status:** verified for 1.92.0 — the header, every count and the token statuses match `_core/semantics.json` and `_core/feedback.json` as built, and the build fails if this header, the counts or this line drift from the release.
+**Verification status:** verified for 1.93.0 — the header, every count and the token statuses match `_core/semantics.json` and `_core/feedback.json` as built, and the build fails if this header, the counts or this line drift from the release.
 
 **Status vocabulary:** **stable** (no `$extensions.atlas.status`), **experimental** (`$extensions.atlas.status: "experimental"`), **deprecated** (`$extensions.atlas.status: "deprecated"`; still shipped and checked, description names the replacement, and the token names its removal release 2.0.0 in `$extensions.atlas.removalVersion` and carries `"$deprecated": true`). Every colour role is backed by a primitive palette; the semantic layer holds aliases, never raw literals. The build rejects any other status value and fails on any stable semantic token with no consumer other than the declared feedback cues.
+
+**What changed in 1.93.0:** no semantic token changed. The 1.93.0 context-menu review adds two context-menu component tokens aliasing the region outline and its open colour. Counts stay 380 tokens: 357 stable, 0 experimental, 23 deprecated.
 
 **What changed in 1.92.0:** no semantic token changed. The 1.92.0 command-palette review adds thirteen command-palette component tokens aliasing the elevation, scrim, search row, close button and result roles. Counts stay 380 tokens: 357 stable, 0 experimental, 23 deprecated.
 

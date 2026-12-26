@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "time-picker",
   "version": "1.0.0",
-  "atlas": "1.92.0",
+  "atlas": "1.93.0",
   "status": "stable",
   "description": "Time field in the text-field frame: native time input (default), or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max.",
   "root": {

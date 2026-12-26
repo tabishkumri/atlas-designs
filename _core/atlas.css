@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.92.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.93.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1689,6 +1689,8 @@
     --atlas-component-command-palette-item-text-disabled: var(--atlas-color-text-disabled);
     --atlas-component-context-menu-context-region-bg: var(--atlas-color-bg-surface);
     --atlas-component-context-menu-context-region-text: var(--atlas-color-text-primary);
+    --atlas-component-context-menu-context-region-border: var(--atlas-color-border-strong);
+    --atlas-component-context-menu-context-region-border-open: var(--atlas-color-action-primary-bg);
     --atlas-component-context-menu-hint-text: var(--atlas-color-text-secondary);
     --atlas-component-disclosure-root-text: var(--atlas-color-text-primary);
     --atlas-component-disclosure-summary-text: var(--atlas-color-text-link);
@@ -11144,12 +11146,12 @@
   .atlas-context-region {
     box-sizing: border-box;
     padding: var(--atlas-density-space-px16);
-    border: var(--atlas-border-default) dashed var(--atlas-color-border-strong);
+    border: var(--atlas-border-default) dashed var(--atlas-component-context-menu-context-region-border);
     border-radius: var(--atlas-radius-surface);
     background: var(--atlas-component-context-menu-context-region-bg);
     color: var(--atlas-component-context-menu-context-region-text);
   }
-  .atlas-context-region[data-state="open"] { border-style: solid; border-color: var(--atlas-color-action-primary-bg); }
+  .atlas-context-region[data-state="open"] { border-style: solid; border-color: var(--atlas-component-context-menu-context-region-border-open); }
   /* Suppress the touch callout and text selection that fight a long press, only on the region surface. */
   [data-atlas-context-menu] { -webkit-touch-callout: none; }
   .atlas-context-region { user-select: none; }

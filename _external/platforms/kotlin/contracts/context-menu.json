@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "context-menu",
- "atlas": "1.92.0",
+ "atlas": "1.93.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-context-menu",
@@ -69,16 +69,16 @@
  },
  "states": {
   "open": {
-   "selector": "[data-state=open] (on the region)"
+   "selector": "the region carries data-state=\"open\": its dashed outline turns solid and takes the primary action colour; the menu shows in the top layer at the pointer"
   },
   "checked": {
-   "selector": "[aria-checked=true] (menu item)"
+   "selector": "a checkable item carries aria-checked=\"true\" and shows its tick (menu surface rules)"
   },
   "disabled": {
-   "selector": "[aria-disabled=true] (menu item)"
+   "selector": "an item carries aria-disabled=\"true\" and takes the disabled ink (menu surface rules)"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible draws the shared 2px focus ring on the focused item"
   }
  },
  "slots": {
@@ -181,7 +181,9 @@
    "2.5.1",
    "2.5.8",
    "3.2.1",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3",
+   "1.4.11"
   ],
   "minTarget": "item height of at least 24px (44px on coarse pointers)",
   "notes": [
@@ -202,6 +204,16 @@
    "ref": "--atlas-component-context-menu-context-region-text",
    "semantic": "color.text.primary",
    "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-context-menu-context-region-border",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-context-menu-context-region-border-open",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
   },
   {
    "ref": "--atlas-component-context-menu-hint-text",

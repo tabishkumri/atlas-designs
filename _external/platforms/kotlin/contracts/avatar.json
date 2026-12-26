@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "avatar",
- "atlas": "1.92.0",
+ "atlas": "1.93.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-avatar",

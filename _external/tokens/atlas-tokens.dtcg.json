@@ -13734,6 +13734,26 @@
        "cssVar": "--atlas-component-context-menu-context-region-text"
       }
      }
+    },
+    "border": {
+     "$type": "color",
+     "$value": "{color.border.strong}",
+     "$description": "Region outline.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-context-menu-context-region-border"
+      }
+     }
+    },
+    "border-open": {
+     "$type": "color",
+     "$value": "{color.action.primary.bg}",
+     "$description": "Region outline while its menu is open.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-context-menu-context-region-border-open"
+      }
+     }
     }
    },
    "hint": {
