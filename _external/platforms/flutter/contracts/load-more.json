@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "load-more",
- "atlas": "2.38",
+ "atlas": "2.39",
  "status": "stable",
  "root": {
   "selector": ".atlas-load-more",

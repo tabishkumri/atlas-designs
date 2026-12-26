@@ -8333,7 +8333,7 @@
    "text": {
     "$type": "color",
     "$value": "{color.text.primary}",
-    "$description": "List text and icon ink.",
+    "$description": "List and title text.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-list-root-text"
@@ -8343,7 +8343,7 @@
    "bg": {
     "$type": "color",
     "$value": "{color.bg.surface}",
-    "$description": "List fill.",
+    "$description": "Bordered variant fill.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-list-root-bg"
@@ -8355,11 +8355,61 @@
    "text": {
     "$type": "color",
     "$value": "{color.text.secondary}",
-    "$description": "List meta text and icon ink.",
+    "$description": "Meta and trailing value text.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-list-meta-text"
      }
+    }
+   }
+  },
+  "border": {
+   "$type": "color",
+   "$value": "{color.border.default}",
+   "$description": "Bordered variant outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-list-border"
+    }
+   }
+  },
+  "border-subtle": {
+   "$type": "color",
+   "$value": "{color.border.subtle}",
+   "$description": "Row divider between items.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-list-border-subtle"
+    }
+   }
+  },
+  "hover-bg": {
+   "$type": "color",
+   "$value": "{color.bg.hover}",
+   "$description": "Row link fill on hover.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-list-hover-bg"
+    }
+   }
+  },
+  "selected-bg": {
+   "$type": "color",
+   "$value": "{color.bg.selected}",
+   "$description": "Current or selected row fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-list-selected-bg"
+    }
+   }
+  },
+  "accent": {
+   "$type": "color",
+   "$value": "{color.action.primary.bg}",
+   "$description": "Current row start bar.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-list-accent"
     }
    }
   }

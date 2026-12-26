@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "list",
   "version": "1.0.0",
-  "atlas": "2.38",
+  "atlas": "2.39",
   "status": "stable",
   "description": "Plain, divided or bordered list. Interactive rows are links or buttons that fill the row.",
   "root": {
@@ -20,6 +20,14 @@
         "divided",
         "bordered"
       ]
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
     }
   },
   "slots": {
@@ -53,57 +61,87 @@
     }
   },
   "states": {
+    "none": {
+      "selector": "static: rows stack in one column with inline padding and no divider; data-variant=\"plain\" removes the inline padding so rows align with surrounding text"
+    },
+    "divided": {
+      "selector": "data-variant=\"divided\" draws a rule between rows"
+    },
+    "bordered": {
+      "selector": "data-variant=\"bordered\" adds an outline, a control radius, the surface fill and clips the row corners"
+    },
     "current": {
-      "selector": "[aria-current=page|true] on .atlas-list__link"
+      "selector": "aria-current=\"page\" or \"true\" on a row link fills the row and draws a heavy bar at the inline start (mirrored in right-to-left pages)"
     },
     "hover": {
-      "selector": ":hover on .atlas-list__link (title underlines)"
+      "selector": "hovering a row link fills it and underlines the title"
     },
     "focus": {
-      "selector": ":focus-visible on .atlas-list__link"
+      "selector": "the row link takes the focus ring inside the clipped row, inset so the clip does not cut it off"
     }
   },
   "a11y": {
     "role": "list",
     "name": {
       "from": [
-        "text"
+        "aria-label",
+        "aria-labelledby"
       ]
     },
     "requiredAttrs": [],
     "keyboard": [
       {
         "keys": "Tab",
-        "action": "Move between row links"
+        "action": "Move between row controls (links and buttons); plain rows take no focus"
+      },
+      {
+        "keys": "Enter",
+        "action": "Follow the focused link or activate the focused button"
+      },
+      {
+        "keys": "Space",
+        "action": "Activate the focused button row"
       }
     ],
     "wcag": [
       "1.3.1",
+      "1.4.3",
       "2.1.1",
+      "2.4.7",
       "2.5.8"
     ],
-    "minTarget": "24px (44px on coarse pointers)",
+    "minTarget": "24px (64px or more per row; 44px link height on coarse pointers)",
     "notes": [
-      "role=list restores semantics in Safari",
-      "aria-current on selected row"
+      "role=list restores list semantics in Safari and VoiceOver",
+      "Name the list with aria-label or aria-labelledby only when a label helps: a list takes its name from the author, not its items",
+      "aria-current=\"page\" or \"true\" marks the current or selected row; the start bar and fill show it without colour alone",
+      "A row link or button fills the row so the whole row is one target; button rows need type=\"button\""
     ]
   },
   "events": [],
   "tokens": [
     "--atlas-component-list-root-text",
     "--atlas-component-list-root-bg",
-    "--atlas-component-list-meta-text"
+    "--atlas-component-list-meta-text",
+    "--atlas-component-list-border",
+    "--atlas-component-list-border-subtle",
+    "--atlas-component-list-hover-bg",
+    "--atlas-component-list-selected-bg",
+    "--atlas-component-list-accent"
   ],
   "ai": {
     "usageHints": [
-      "ul needs role=\"list\"",
-      "Row link class: atlas-list__link",
+      "Always put role=\"list\" on the ul; Safari drops list semantics without it",
+      "Default (no data-variant) is an undivided padded list; plain drops the inline padding, divided adds rules, bordered adds an outline and fill",
+      "For interactive rows make the a or button the row link class atlas-list__link so the row is one target; aria-current marks the current page or selected row",
       "Choosing (How do I show records?): Otherwise → List (<ul class=\"atlas-list\" role=\"list\">)."
     ],
-    "whenToUse": "Simple collections.",
-    "whenNotToUse": "Multi-column data: table.",
+    "whenToUse": "Simple collections of records: menus, settings, people, invoices, files, search results in a narrow column.",
+    "whenNotToUse": "Multi-column data (use table) or editing cells (use data-grid).",
     "commonMistakes": [
-      "Missing role=list"
+      "Missing role=list on the ul",
+      "Putting a link inside a row alongside other buttons instead of making the row itself the link",
+      "Nesting interactive controls inside a row link or button"
     ]
   },
   "examples": [

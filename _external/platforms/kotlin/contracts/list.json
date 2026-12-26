@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "list",
- "atlas": "2.38",
+ "atlas": "2.39",
  "status": "stable",
  "root": {
   "selector": ".atlas-list",
@@ -17,7 +17,10 @@
    "native": "native semantics role plus contentDescription and stateDescription"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-label": "Modifier.semantics { contentDescription = ... }",
+  "aria-labelledby": "contentDescription from the label node"
+ },
  "variants": {
   "data-variant": [
    "plain",
@@ -34,17 +37,34 @@
     "divided",
     "bordered"
    ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
   }
  },
  "states": {
+  "none": {
+   "selector": "static: rows stack in one column with inline padding and no divider; data-variant=\"plain\" removes the inline padding so rows align with surrounding text"
+  },
+  "divided": {
+   "selector": "data-variant=\"divided\" draws a rule between rows"
+  },
+  "bordered": {
+   "selector": "data-variant=\"bordered\" adds an outline, a control radius, the surface fill and clips the row corners"
+  },
   "current": {
-   "selector": "[aria-current=page|true] on .atlas-list__link"
+   "selector": "aria-current=\"page\" or \"true\" on a row link fills the row and draws a heavy bar at the inline start (mirrored in right-to-left pages)"
   },
   "hover": {
-   "selector": ":hover on .atlas-list__link (title underlines)"
+   "selector": "hovering a row link fills it and underlines the title"
   },
   "focus": {
-   "selector": ":focus-visible on .atlas-list__link"
+   "selector": "the row link takes the focus ring inside the clipped row, inset so the clip does not cut it off"
   }
  },
  "slots": {
@@ -81,25 +101,38 @@
   "role": "list",
   "name": {
    "from": [
-    "text"
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
   "keyboard": [
    {
     "keys": "Tab",
-    "action": "Move between row links"
+    "action": "Move between row controls (links and buttons); plain rows take no focus"
+   },
+   {
+    "keys": "Enter",
+    "action": "Follow the focused link or activate the focused button"
+   },
+   {
+    "keys": "Space",
+    "action": "Activate the focused button row"
    }
   ],
   "wcag": [
    "1.3.1",
+   "1.4.3",
    "2.1.1",
+   "2.4.7",
    "2.5.8"
   ],
-  "minTarget": "24px (44px on coarse pointers)",
+  "minTarget": "24px (64px or more per row; 44px link height on coarse pointers)",
   "notes": [
-   "role=list restores semantics in Safari",
-   "aria-current on selected row"
+   "role=list restores list semantics in Safari and VoiceOver",
+   "Name the list with aria-label or aria-labelledby only when a label helps: a list takes its name from the author, not its items",
+   "aria-current=\"page\" or \"true\" marks the current or selected row; the start bar and fill show it without colour alone",
+   "A row link or button fills the row so the whole row is one target; button rows need type=\"button\""
   ]
  },
  "tokens": [
@@ -117,6 +150,31 @@
    "ref": "--atlas-component-list-meta-text",
    "semantic": "color.text.secondary",
    "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-list-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-list-border-subtle",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-list-hover-bg",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-list-selected-bg",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-list-accent",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
   }
  ]
 }

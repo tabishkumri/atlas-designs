@@ -8404,7 +8404,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8524,7 +8524,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, switch, tag-input, time-picker and transfer-list.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, list, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, switch, tag-input, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -32683,6 +32683,12 @@ window.ATLAS_DATA = {
    "description": "Plain, divided or bordered list. Interactive rows are links or buttons that fill the row.",
    "native": "ul[role=list]",
    "js": "none",
+   "api": {
+    "attributes": [
+     "aria-label",
+     "aria-labelledby"
+    ]
+   },
    "anatomy": [
     {
      "part": "root",
@@ -32729,26 +32735,43 @@ window.ATLAS_DATA = {
    },
    "states": [
     {
+     "name": "none",
+     "how": "static: rows stack in one column with inline padding and no divider; data-variant=\"plain\" removes the inline padding so rows align with surrounding text"
+    },
+    {
+     "name": "divided",
+     "how": "data-variant=\"divided\" draws a rule between rows"
+    },
+    {
+     "name": "bordered",
+     "how": "data-variant=\"bordered\" adds an outline, a control radius, the surface fill and clips the row corners"
+    },
+    {
      "name": "current",
-     "how": "[aria-current=page|true] on .atlas-list__link"
+     "how": "aria-current=\"page\" or \"true\" on a row link fills the row and draws a heavy bar at the inline start (mirrored in right-to-left pages)"
     },
     {
      "name": "hover",
-     "how": ":hover on .atlas-list__link (title underlines)"
+     "how": "hovering a row link fills it and underlines the title"
     },
     {
      "name": "focus",
-     "how": ":focus-visible on .atlas-list__link"
+     "how": "the row link takes the focus ring inside the clipped row, inset so the clip does not cut it off"
     }
    ],
    "doDont": {
     "do": [
-     "Add role=list on ul",
-     "Use a link or button as the row target"
+     "Add role=list on the ul: Safari and VoiceOver drop list semantics when list-style is none",
+     "Put one link or button per row so the whole row is a single target",
+     "Mark the current page or selected row with aria-current",
+     "Use data-variant divided or bordered when rows need separation",
+     "Keep the title and meta in separate spans so long titles wrap without pushing the trailing value out"
     ],
     "dont": [
-     "Put several buttons in the link",
-     "Use for tabular data"
+     "Put several buttons inside a row link",
+     "Nest interactive controls inside a row link or button",
+     "Use a list for tabular data with columns",
+     "Rely on colour alone for the current row: keep aria-current and the start bar"
     ]
    },
    "related": [
@@ -32757,14 +32780,17 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "ul needs role=\"list\"",
-     "Row link class: atlas-list__link",
+     "Always put role=\"list\" on the ul; Safari drops list semantics without it",
+     "Default (no data-variant) is an undivided padded list; plain drops the inline padding, divided adds rules, bordered adds an outline and fill",
+     "For interactive rows make the a or button the row link class atlas-list__link so the row is one target; aria-current marks the current page or selected row",
      "Choosing (How do I show records?): Otherwise → List (<ul class=\"atlas-list\" role=\"list\">)."
     ],
-    "whenToUse": "Simple collections.",
-    "whenNotToUse": "Multi-column data: table.",
+    "whenToUse": "Simple collections of records: menus, settings, people, invoices, files, search results in a narrow column.",
+    "whenNotToUse": "Multi-column data (use table) or editing cells (use data-grid).",
     "commonMistakes": [
-     "Missing role=list"
+     "Missing role=list on the ul",
+     "Putting a link inside a row alongside other buttons instead of making the row itself the link",
+     "Nesting interactive controls inside a row link or button"
     ]
    },
    "tokens": [
@@ -32772,25 +32798,24 @@ window.ATLAS_DATA = {
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
     "--atlas-border-none",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-border-default",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-list-accent",
+    "--atlas-component-list-border",
+    "--atlas-component-list-border-subtle",
+    "--atlas-component-list-hover-bg",
     "--atlas-component-list-meta-text",
     "--atlas-component-list-root-bg",
     "--atlas-component-list-root-text",
+    "--atlas-component-list-selected-bg",
     "--atlas-density-control-padding-x",
     "--atlas-density-row-height",
     "--atlas-density-space-px12",
     "--atlas-density-space-px8",
     "--atlas-radius-control",
-    "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-typography-body-small-leading",
-    "--atlas-typography-body-small-size"
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-body-small-tracking"
    ],
    "a11y": {
     "pattern": "List of items / links",
@@ -32798,23 +32823,41 @@ window.ATLAS_DATA = {
      "list"
     ],
     "aria": [
-     "aria-current"
+     "aria-current",
+     "aria-label",
+     "aria-labelledby"
+    ],
+    "nameFrom": [
+     "aria-label",
+     "aria-labelledby"
     ],
     "wcag": [
      "1.3.1",
+     "1.4.3",
      "2.1.1",
+     "2.4.7",
      "2.5.8"
     ],
-    "minTarget": "24px (44px on coarse pointers)",
+    "minTarget": "24px (64px or more per row; 44px link height on coarse pointers)",
     "notes": [
-     "role=list restores semantics in Safari",
-     "aria-current on selected row"
+     "role=list restores list semantics in Safari and VoiceOver",
+     "Name the list with aria-label or aria-labelledby only when a label helps: a list takes its name from the author, not its items",
+     "aria-current=\"page\" or \"true\" marks the current or selected row; the start bar and fill show it without colour alone",
+     "A row link or button fills the row so the whole row is one target; button rows need type=\"button\""
     ]
    },
    "keyboard": [
     {
      "keys": "Tab",
-     "action": "Move between row links"
+     "action": "Move between row controls (links and buttons); plain rows take no focus"
+    },
+    {
+     "keys": "Enter",
+     "action": "Follow the focused link or activate the focused button"
+    },
+    {
+     "keys": "Space",
+     "action": "Activate the focused button row"
     }
    ],
    "examples": [
@@ -32836,7 +32879,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Long titles wrap and never push the trailing value out",
-     "html": "<ul class=\"atlas-list\" role=\"list\" data-variant=\"bordered\">\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Annual maintenance agreement for the Gulf Horizon Real Estate head office and all regional service locations</span><span class=\"atlas-list__meta\">Contract GH-2026-00418, renewal pending legal review</span></span><span class=\"atlas-list__end\"><bdi>56,200.00</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Supercalifragilisticexpialidocious_account_reconciliation_report_final_v2_approved.pdf</span><span class=\"atlas-list__meta\">Uploaded by Japan Lee</span></span><span class=\"atlas-list__end\"><bdi>2.4 MB</bdi></span></li>\n  </ul>"
+     "html": "<ul class=\"atlas-list\" role=\"list\" data-variant=\"bordered\">\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Annual maintenance agreement for the Gulf Horizon Real Estate head office and all regional service locations</span><span class=\"atlas-list__meta\">Contract GH-2026-00418, renewal pending legal review</span></span><span class=\"atlas-list__end\"><bdi>56,200.00</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Supercalifragilisticexpialidocious_account_reconciliation_report_final_v2_approved.pdf</span><span class=\"atlas-list__meta\">Uploaded by Priya Nair</span></span><span class=\"atlas-list__end\"><bdi>2.4 MB</bdi></span></li>\n  </ul>"
     }
    ]
   },
@@ -36873,7 +36916,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 840,
+   "componentTokens": 845,
    "contracts": 116
   }
  },
@@ -37695,6 +37738,11 @@ window.ATLAS_DATA = {
    "version": "2.38",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.38: component review fixes for kbd (99 of 116). Four new component tokens cover the subtle outline, inverse ink, pressed fill and separator ink; the sm and lg sizes take their body leadings, the symbol key and the separator take the body-small leading instead of the display-large leading, and lg uses the body-base size; states read as prose and cover pressed, platform-resolved, sizes and variants."
+  },
+  {
+   "version": "2.39",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.39: component review fixes for list (100 of 116). Five new component tokens cover the bordered outline, row dividers, hover fill, current row fill and start bar; title and trailing value read existing list tokens; meta takes the body-small tracking; the 24px link floor uses the target-min token; the current row bar mirrors in right-to-left pages; states read as prose; the WCAG list gains 1.4.3 and 2.4.7, the name comes from aria-label or aria-labelledby with those props in the contract, the keyboard map adds Enter and Space, and Do/Don't, hints and one example name are corrected."
   }
  ],
  "colorPalettes": {

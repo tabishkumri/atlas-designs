@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "notification-row",
   "version": "1.0.0",
-  "atlas": "2.38",
+  "atlas": "2.39",
   "status": "stable",
   "description": "One thing that happened: icon, title, body, when, unread state and a link, in a list that carries its own unread count.",
   "root": {

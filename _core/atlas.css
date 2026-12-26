@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.38: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.39: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2059,6 +2059,11 @@
     --atlas-component-list-root-text: var(--atlas-color-text-primary);
     --atlas-component-list-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-list-meta-text: var(--atlas-color-text-secondary);
+    --atlas-component-list-border: var(--atlas-color-border-default);
+    --atlas-component-list-border-subtle: var(--atlas-color-border-subtle);
+    --atlas-component-list-hover-bg: var(--atlas-color-bg-hover);
+    --atlas-component-list-selected-bg: var(--atlas-color-bg-selected);
+    --atlas-component-list-accent: var(--atlas-color-action-primary-bg);
     --atlas-component-media-frame-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-media-caption-text: var(--atlas-color-text-secondary);
     --atlas-component-media-transcript-text: var(--atlas-color-text-link);
@@ -9171,15 +9176,15 @@
     padding-block: var(--atlas-density-space-px8);
     padding-inline: var(--atlas-density-control-padding-x);
   }
-  .atlas-list[data-variant="divided"] > .atlas-list__item + .atlas-list__item { border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
-  .atlas-list[data-variant="bordered"] { border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-control); background: var(--atlas-component-list-root-bg); overflow: hidden; }
-  .atlas-list[data-variant="bordered"] > .atlas-list__item + .atlas-list__item { border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .atlas-list[data-variant="divided"] > .atlas-list__item + .atlas-list__item { border-block-start: var(--atlas-border-default) solid var(--atlas-component-list-border-subtle); }
+  .atlas-list[data-variant="bordered"] { border: var(--atlas-border-default) solid var(--atlas-component-list-border); border-radius: var(--atlas-radius-control); background: var(--atlas-component-list-root-bg); overflow: hidden; }
+  .atlas-list[data-variant="bordered"] > .atlas-list__item + .atlas-list__item { border-block-start: var(--atlas-border-default) solid var(--atlas-component-list-border-subtle); }
   .atlas-list[data-variant="plain"] > .atlas-list__item { padding-inline: 0; }
 
   .atlas-list__main { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; }
-  .atlas-list__title { color: var(--atlas-color-text-primary); overflow-wrap: anywhere; }
-  .atlas-list__meta { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-component-list-meta-text); overflow-wrap: anywhere; }
-  .atlas-list__end { flex: none; display: flex; align-items: center; gap: var(--atlas-density-space-px8); color: var(--atlas-color-text-secondary); font-variant-numeric: tabular-nums; }
+  .atlas-list__title { color: var(--atlas-component-list-root-text); overflow-wrap: anywhere; }
+  .atlas-list__meta { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-body-small-tracking); color: var(--atlas-component-list-meta-text); overflow-wrap: anywhere; }
+  .atlas-list__end { flex: none; display: flex; align-items: center; gap: var(--atlas-density-space-px8); color: var(--atlas-component-list-meta-text); font-variant-numeric: tabular-nums; }
 
   /* Interactive row: the link/button fills the row so the full row is the target (>= row height, >= 24px). */
   .atlas-list__link {
@@ -9188,7 +9193,7 @@
     gap: var(--atlas-density-space-px12);
     flex: 1 1 auto;
     min-inline-size: 0;
-    min-block-size: var(--atlas-size-icon-lg);
+    min-block-size: var(--atlas-size-target-min);
     margin-block: calc(var(--atlas-density-space-px8) * -1);
     margin-inline: calc(var(--atlas-density-control-padding-x) * -1);
     padding-block: var(--atlas-density-space-px8);
@@ -9202,10 +9207,11 @@
     cursor: pointer;
     inline-size: calc(100% + var(--atlas-density-control-padding-x) * 2);
   }
-  .atlas-list__link:hover { background: var(--atlas-color-bg-hover); }
+  .atlas-list__link:hover { background: var(--atlas-component-list-hover-bg); }
   .atlas-list__link:hover .atlas-list__title { text-decoration: underline; text-decoration-thickness: var(--atlas-border-default); }
   .atlas-list__link:focus-visible { outline-offset: calc(var(--atlas-border-emphasis) * -1); }
-  .atlas-list__link[aria-current="true"], .atlas-list__link[aria-current="page"] { background: var(--atlas-color-bg-selected); box-shadow: inset var(--atlas-border-heavy) 0 0 var(--atlas-color-action-primary-bg); }
+  .atlas-list__link[aria-current="true"], .atlas-list__link[aria-current="page"] { background: var(--atlas-component-list-selected-bg); box-shadow: inset var(--atlas-border-heavy) 0 0 var(--atlas-component-list-accent); }
+  [dir="rtl"] .atlas-list__link[aria-current="true"], [dir="rtl"] .atlas-list__link[aria-current="page"] { box-shadow: inset calc(var(--atlas-border-heavy) * -1) 0 0 var(--atlas-component-list-accent); }
 
   .atlas-list__item:has(.atlas-list__link) { overflow: hidden; }
 
