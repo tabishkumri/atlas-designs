@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.78.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.79.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1386,9 +1386,16 @@
     --atlas-component-select-filled-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-switch-control-bg: var(--atlas-color-bg-surface);
     --atlas-component-switch-control-border: var(--atlas-color-border-input);
+    --atlas-component-switch-control-border-hover: var(--atlas-color-border-strong);
+    --atlas-component-switch-control-invalid: var(--atlas-color-border-danger);
+    --atlas-component-switch-control-bg-disabled: var(--atlas-color-bg-disabled);
+    --atlas-component-switch-control-border-disabled: var(--atlas-color-border-subtle);
+    --atlas-component-switch-control-thumb-disabled: var(--atlas-color-text-disabled);
     --atlas-component-switch-control-checked-bg: var(--atlas-color-action-primary-bg);
     --atlas-component-switch-control-checked-bg-hover: var(--atlas-color-action-primary-bg-hover);
     --atlas-component-switch-control-thumb: var(--atlas-color-action-primary-text);
+    --atlas-component-switch-root-text: var(--atlas-color-text-primary);
+    --atlas-component-switch-state-text: var(--atlas-color-text-secondary);
     --atlas-component-switch-neutral-bg: var(--atlas-color-bg-inverse);
     --atlas-component-switch-neutral-thumb: var(--atlas-color-text-inverse);
     --atlas-component-switch-success-bg: var(--atlas-color-status-success-solid-bg);
@@ -5427,7 +5434,7 @@
 
 /* Atlas switch. <input type=checkbox role="switch"> repainted as a track; the thumb is its ::before. */
 @layer atlas.components {
-  .atlas-switch { display: inline-flex; align-items: center; gap: var(--atlas-density-space-px12); min-block-size: var(--atlas-size-icon-lg); color: var(--atlas-color-text-primary); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); cursor: pointer; }
+  .atlas-switch { display: inline-flex; align-items: center; gap: var(--atlas-density-space-px12); min-block-size: var(--atlas-size-target-min); color: var(--atlas-component-switch-root-text); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); cursor: pointer; }
   .atlas-switch[data-label-position="start"] { flex-direction: row-reverse; justify-content: space-between; }
   @media (pointer: coarse) { .atlas-switch { min-block-size: var(--atlas-size-tap-target); } }
 
@@ -5435,6 +5442,7 @@
     --_w: var(--atlas-density-space-px40);
     --_h: var(--atlas-density-space-px24);
     --_gap: var(--atlas-density-space-px2);
+    --_dir: 1;
     appearance: none;
     position: relative;
     flex: none;
@@ -5449,6 +5457,7 @@
     cursor: inherit;
     transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard);
   }
+  :dir(rtl) .atlas-switch__input, [dir="rtl"] .atlas-switch__input { --_dir: -1; }
   .atlas-switch[data-size="sm"] .atlas-switch__input { --_w: var(--atlas-density-space-px32); --_h: var(--atlas-density-space-px20); }
   .atlas-switch[data-size="lg"] .atlas-switch__input { --_w: var(--atlas-density-space-px48); --_h: var(--atlas-density-space-px32); }
 
@@ -5466,31 +5475,32 @@
     translate: 0 0;
     transition: translate var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard);
   }
-  .atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid="true"]) { border-color: var(--atlas-color-border-strong); color: var(--atlas-color-border-strong); }
-  .atlas-switch:hover .atlas-switch__input:checked:not(:disabled) { background: var(--atlas-component-switch-control-checked-bg-hover); border-color: var(--atlas-component-switch-control-checked-bg-hover); }
+  .atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid="true"], :user-invalid, [aria-busy="true"]) { border-color: var(--atlas-component-switch-control-border-hover); color: var(--atlas-component-switch-control-border-hover); }
+  .atlas-switch:hover .atlas-switch__input:checked:not(:disabled, [aria-invalid="true"], :user-invalid) { background: var(--atlas-component-switch-control-checked-bg-hover); border-color: var(--atlas-component-switch-control-checked-bg-hover); }
   .atlas-switch__input:checked {
     background: var(--atlas-component-switch-control-checked-bg);
     border-color: var(--atlas-component-switch-control-checked-bg);
     color: var(--atlas-component-switch-control-thumb);
   }
   .atlas-switch__input:checked::before {
-    translate: calc(var(--_w) - var(--_h)) 0;
+    translate: calc((var(--_w) - var(--_h)) * var(--_dir)) 0;
   }
 
-  .atlas-switch__input:is([aria-invalid="true"], :user-invalid) { border-color: var(--atlas-color-action-danger-bg); }
   .atlas-switch__input:disabled {
-    background: var(--atlas-color-bg-disabled);
-    border-color: var(--atlas-color-border-subtle);
-    color: var(--atlas-color-text-disabled);
+    background: var(--atlas-component-switch-control-bg-disabled);
+    border-color: var(--atlas-component-switch-control-border-disabled);
+    color: var(--atlas-component-switch-control-thumb-disabled);
     cursor: not-allowed;
   }
   .atlas-switch:has(.atlas-switch__input:disabled) { color: var(--atlas-color-text-disabled); cursor: not-allowed; }
   .atlas-switch__input[aria-busy="true"] { cursor: progress; }
+  .atlas-switch:has(.atlas-switch__input[aria-busy="true"]) { cursor: progress; pointer-events: none; }
   .atlas-switch__input[aria-busy="true"]::before { opacity: var(--atlas-state-disabled); }
 
   .atlas-switch__label { min-inline-size: 0; overflow-wrap: anywhere; }
   /* Optional visible state word. Shown by CSS from :checked so it never drifts from the control. */
-  .atlas-switch__state { color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); }
+  .atlas-switch__state { color: var(--atlas-component-switch-state-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-switch:has(.atlas-switch__input:disabled) .atlas-switch__state { color: inherit; }
   .atlas-switch__input:not(:checked) ~ .atlas-switch__state [data-on],
   .atlas-switch__input:checked ~ .atlas-switch__state [data-off] { display: none; }
 
@@ -5499,12 +5509,15 @@
   }
 
   /* 1.56.0: data-tone switches the checked colour: brand (default), neutral, success, danger. */
-  .atlas-switch[data-tone="neutral"] .atlas-switch__input:checked { background: var(--atlas-component-switch-neutral-bg); border-color: var(--atlas-component-switch-neutral-bg); color: var(--atlas-component-switch-neutral-thumb); }
-  .atlas-switch[data-tone="neutral"]:hover .atlas-switch__input:checked:not(:disabled) { background: color-mix(in oklab, var(--atlas-component-switch-neutral-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-neutral-bg)); border-color: color-mix(in oklab, var(--atlas-component-switch-neutral-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-neutral-bg)); }
-  .atlas-switch[data-tone="success"] .atlas-switch__input:checked { background: var(--atlas-component-switch-success-bg); border-color: var(--atlas-component-switch-success-bg); color: var(--atlas-component-switch-success-thumb); }
-  .atlas-switch[data-tone="success"]:hover .atlas-switch__input:checked:not(:disabled) { background: color-mix(in oklab, var(--atlas-component-switch-success-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-success-bg)); border-color: color-mix(in oklab, var(--atlas-component-switch-success-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-success-bg)); }
-  .atlas-switch[data-tone="danger"] .atlas-switch__input:checked { background: var(--atlas-component-switch-danger-bg); border-color: var(--atlas-component-switch-danger-bg); color: var(--atlas-component-switch-danger-thumb); }
-  .atlas-switch[data-tone="danger"]:hover .atlas-switch__input:checked:not(:disabled) { background: color-mix(in oklab, var(--atlas-component-switch-danger-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-danger-bg)); border-color: color-mix(in oklab, var(--atlas-component-switch-danger-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-danger-bg)); }
+  .atlas-switch[data-tone="neutral"] .atlas-switch__input:checked:not(:disabled, [aria-invalid="true"], :user-invalid) { background: var(--atlas-component-switch-neutral-bg); border-color: var(--atlas-component-switch-neutral-bg); color: var(--atlas-component-switch-neutral-thumb); }
+  .atlas-switch[data-tone="neutral"]:hover .atlas-switch__input:checked:not(:disabled, [aria-invalid="true"], :user-invalid) { background: color-mix(in oklab, var(--atlas-component-switch-neutral-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-neutral-bg)); border-color: color-mix(in oklab, var(--atlas-component-switch-neutral-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-neutral-bg)); }
+  .atlas-switch[data-tone="success"] .atlas-switch__input:checked:not(:disabled, [aria-invalid="true"], :user-invalid) { background: var(--atlas-component-switch-success-bg); border-color: var(--atlas-component-switch-success-bg); color: var(--atlas-component-switch-success-thumb); }
+  .atlas-switch[data-tone="success"]:hover .atlas-switch__input:checked:not(:disabled, [aria-invalid="true"], :user-invalid) { background: color-mix(in oklab, var(--atlas-component-switch-success-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-success-bg)); border-color: color-mix(in oklab, var(--atlas-component-switch-success-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-success-bg)); }
+  .atlas-switch[data-tone="danger"] .atlas-switch__input:checked:not(:disabled, [aria-invalid="true"], :user-invalid) { background: var(--atlas-component-switch-danger-bg); border-color: var(--atlas-component-switch-danger-bg); color: var(--atlas-component-switch-danger-thumb); }
+  .atlas-switch[data-tone="danger"]:hover .atlas-switch__input:checked:not(:disabled, [aria-invalid="true"], :user-invalid) { background: color-mix(in oklab, var(--atlas-component-switch-danger-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-danger-bg)); border-color: color-mix(in oklab, var(--atlas-component-switch-danger-thumb) calc(var(--atlas-state-hover) * 100%), var(--atlas-component-switch-danger-bg)); }
+
+  /* Invalid: an outer ring with a surface gap, so it reads on a checked fill in both themes (F13). */
+  .atlas-switch__input:is([aria-invalid="true"], :user-invalid) { border-color: var(--atlas-component-switch-control-invalid); outline: var(--atlas-border-emphasis) solid var(--atlas-component-switch-control-invalid); outline-offset: var(--atlas-focus-ring-offset); }
 }
 
 /* ==========================================================================

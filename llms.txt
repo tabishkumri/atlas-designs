@@ -1,8 +1,8 @@
 # Atlas Design
 
-> A general, industry-agnostic design system: one stylesheet, one script and one data file. 304 primitive, 380 semantic and 483 component tokens, 118 specifications (116 components, 2 foundations), rules, examples and contracts.
+> A general, industry-agnostic design system: one stylesheet, one script and one data file. 304 primitive, 380 semantic and 490 component tokens, 118 specifications (116 components, 2 foundations), rules, examples and contracts.
 
-Version 1.78.0, released 26 Dec 2026. Live at https://atlas-designs.netlify.app/.
+Version 1.79.0, released 26 Dec 2026. Live at https://atlas-designs.netlify.app/.
 
 Read `llms-full.txt` for every document in one file: overview and rules, components, tokens, accessibility, governance and platforms. Pages use Atlas classes only.
 Tokens use DTCG 2025.10 typed values pinned to version 2025.10. The pure export `_external/tokens/atlas-tokens.dtcg.json` is validated against the vendored official DTCG 2025.10 schema (`_core/schemas/dtcg-2025.10.json`) by the zero-dependency validator `_core/dtcg-schema.mjs` in the build and CI; the build also enforces that no stable semantic or component token depends on an experimental or deprecated primitive in any mode, contrast-high or brand context.

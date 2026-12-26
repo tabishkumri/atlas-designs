@@ -1,7 +1,7 @@
 {
  "$contract": "atlas.native-contract-index/1",
  "platform": "flutter",
- "atlas": "1.78.0",
+ "atlas": "1.79.0",
  "count": 116,
  "tokens": "_external/platforms/flutter/atlas_tokens.dart",
  "schema": "_external/platforms/flutter/contracts/schema.json",

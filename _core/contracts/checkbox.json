@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "checkbox",
   "version": "1.0.0",
-  "atlas": "1.78.0",
+  "atlas": "1.79.0",
   "status": "stable",
   "description": "Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all.",
   "root": {

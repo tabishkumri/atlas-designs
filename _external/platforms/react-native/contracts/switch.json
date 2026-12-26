@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "switch",
- "atlas": "1.78.0",
+ "atlas": "1.79.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-switch",
@@ -67,22 +67,22 @@
  },
  "states": {
   "checked": {
-   "selector": ":checked"
+   "selector": "default: no checked state shows a thumb at the inline start on the surface fill; :checked slides the thumb to the inline end and fills the track"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": ":disabled: the track and thumb flatten to the disabled fill and outline and the label dims; the switch cannot be changed"
   },
   "loading": {
-   "selector": "[aria-busy=\"true\"]"
+   "selector": "[aria-busy=\"true\"]: the thumb dims to half opacity and the cursor turns to progress"
   },
   "invalid": {
-   "selector": "[aria-invalid=\"true\"]"
+   "selector": "aria-invalid=\"true\" on the input, or :user-invalid: the track outline turns to the danger colour; pair it with an error message"
   },
   "hover": {
-   "selector": "[.atlas-switch:hover .atlas-switch__input]"
+   "selector": ".atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid=\"true\"]): a stronger outline and thumb on an unchecked, enabled switch"
   },
   "focus": {
-   "selector": "[.atlas-switch__input:focus-visible]"
+   "selector": ":focus-visible on the input: the shared focus ring"
   }
  },
  "slots": {
@@ -130,17 +130,23 @@
    }
   ],
   "wcag": [
+   "1.3.1",
    "1.4.1",
    "1.4.11",
    "2.1.1",
+   "2.4.7",
    "2.5.3",
    "2.5.8",
+   "3.3.1",
    "4.1.2"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
    "Label names the setting, not the state.",
-   "Optional .atlas-switch__state shows On/Off text."
+   "Optional .atlas-switch__state shows On/Off text.",
+   "Mark the state word aria-hidden=\"true\" so the accessible name does not change on toggle",
+   "Pair aria-invalid with a .atlas-field__error message linked by aria-describedby: the danger outline alone is not a message",
+   "Space toggles a native checkbox; Enter does nothing (unlike a button)"
   ]
  },
  "tokens": [
@@ -153,6 +159,31 @@
    "ref": "--atlas-component-switch-control-border",
    "semantic": "color.border.input",
    "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-switch-control-border-hover",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-switch-control-invalid",
+   "semantic": "color.border.danger",
+   "token": "colorBorderDanger"
+  },
+  {
+   "ref": "--atlas-component-switch-control-bg-disabled",
+   "semantic": "color.bg.disabled",
+   "token": "colorBgDisabled"
+  },
+  {
+   "ref": "--atlas-component-switch-control-border-disabled",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-switch-control-thumb-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
   },
   {
    "ref": "--atlas-component-switch-control-checked-bg",
@@ -168,6 +199,16 @@
    "ref": "--atlas-component-switch-control-thumb",
    "semantic": "color.action.primary.text",
    "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-switch-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-switch-state-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
   },
   {
    "ref": "--atlas-component-switch-neutral-bg",

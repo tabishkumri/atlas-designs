@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "calendar",
   "version": "1.0.0",
-  "atlas": "1.78.0",
+  "atlas": "1.79.0",
   "status": "stable",
   "description": "Inline month grid for picking one date. Native date input as fallback, APG grid keyboard, min, max, disabled dates, week start and .",
   "root": {

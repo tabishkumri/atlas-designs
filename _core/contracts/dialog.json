@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "dialog",
   "version": "1.0.0",
-  "atlas": "1.78.0",
+  "atlas": "1.79.0",
   "status": "stable",
   "description": "Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener. data-tone adds a confirmation accent on the top edge and title; data-appearance picks elevated (default) or flat.",
   "root": {

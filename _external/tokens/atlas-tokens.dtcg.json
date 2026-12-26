@@ -10389,6 +10389,56 @@
       }
      }
     },
+    "border-hover": {
+     "$type": "color",
+     "$value": "{color.border.strong}",
+     "$description": "Switch track outline and thumb ink on hover when off.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-switch-control-border-hover"
+      }
+     }
+    },
+    "invalid": {
+     "$type": "color",
+     "$value": "{color.border.danger}",
+     "$description": "Switch track outline when invalid.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-switch-control-invalid"
+      }
+     }
+    },
+    "bg-disabled": {
+     "$type": "color",
+     "$value": "{color.bg.disabled}",
+     "$description": "Switch track fill when disabled.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-switch-control-bg-disabled"
+      }
+     }
+    },
+    "border-disabled": {
+     "$type": "color",
+     "$value": "{color.border.subtle}",
+     "$description": "Switch track outline when disabled.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-switch-control-border-disabled"
+      }
+     }
+    },
+    "thumb-disabled": {
+     "$type": "color",
+     "$value": "{color.text.disabled}",
+     "$description": "Switch thumb ink when disabled.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-switch-control-thumb-disabled"
+      }
+     }
+    },
     "checked-bg": {
      "$type": "color",
      "$value": "{color.action.primary.bg}",
@@ -10420,10 +10470,34 @@
      }
     }
    },
+   "root": {
+    "text": {
+     "$type": "color",
+     "$value": "{color.text.primary}",
+     "$description": "Switch label text.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-switch-root-text"
+      }
+     }
+    }
+   },
+   "state": {
+    "text": {
+     "$type": "color",
+     "$value": "{color.text.secondary}",
+     "$description": "Switch state word text.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-switch-state-text"
+      }
+     }
+    }
+   },
    "neutral-bg": {
     "$type": "color",
     "$value": "{color.bg.inverse}",
-    "$description": "Switch checked track and thumb.",
+    "$description": "Switch checked track fill (neutral tone).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-switch-neutral-bg"
@@ -10433,7 +10507,7 @@
    "neutral-thumb": {
     "$type": "color",
     "$value": "{color.text.inverse}",
-    "$description": "Switch checked track and thumb.",
+    "$description": "Switch thumb ink (neutral tone).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-switch-neutral-thumb"
@@ -10443,7 +10517,7 @@
    "success-bg": {
     "$type": "color",
     "$value": "{color.status.success.solid-bg}",
-    "$description": "Switch checked track and thumb.",
+    "$description": "Switch checked track fill (success tone).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-switch-success-bg"
@@ -10453,7 +10527,7 @@
    "success-thumb": {
     "$type": "color",
     "$value": "{color.status.success.solid-text}",
-    "$description": "Switch checked track and thumb.",
+    "$description": "Switch thumb ink (success tone).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-switch-success-thumb"
@@ -10463,7 +10537,7 @@
    "danger-bg": {
     "$type": "color",
     "$value": "{color.action.danger.bg}",
-    "$description": "Switch checked track and thumb.",
+    "$description": "Switch checked track fill (danger tone).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-switch-danger-bg"
@@ -10473,7 +10547,7 @@
    "danger-thumb": {
     "$type": "color",
     "$value": "{color.action.danger.text}",
-    "$description": "Switch checked track and thumb.",
+    "$description": "Switch thumb ink (danger tone).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-switch-danger-thumb"

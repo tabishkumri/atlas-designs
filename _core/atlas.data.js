@@ -3705,7 +3705,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-focus-ring-offset",
    "l": "semantic",
    "t": "dimension",
-   "d": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, show-more, stepper, tag-input, time-picker and transfer-list.",
+   "d": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, show-more, stepper, switch, tag-input, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -8404,7 +8404,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8524,7 +8524,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, time-picker and transfer-list.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, switch, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -19658,7 +19658,7 @@ window.ATLAS_DATA = {
      "part": "state",
      "selector": ".atlas-switch__state",
      "required": false,
-     "el": "span"
+     "el": "span aria-hidden=true"
     }
    ],
    "variants": {
@@ -19686,47 +19686,48 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "checked",
-     "how": ":checked"
+     "how": "default: no checked state shows a thumb at the inline start on the surface fill; :checked slides the thumb to the inline end and fills the track"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": ":disabled: the track and thumb flatten to the disabled fill and outline and the label dims; the switch cannot be changed"
     },
     {
      "name": "loading",
-     "how": "[aria-busy=\"true\"]"
+     "how": "[aria-busy=\"true\"]: the thumb dims to half opacity and the cursor turns to progress"
     },
     {
      "name": "invalid",
-     "how": "[aria-invalid=\"true\"]"
+     "how": "aria-invalid=\"true\" on the input, or :user-invalid: the track outline turns to the danger colour; pair it with an error message"
     },
     {
      "name": "hover",
-     "how": "[.atlas-switch:hover .atlas-switch__input]"
+     "how": ".atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid=\"true\"]): a stronger outline and thumb on an unchecked, enabled switch"
     },
     {
      "name": "focus",
-     "how": "[.atlas-switch__input:focus-visible]"
+     "how": ":focus-visible on the input: the shared focus ring"
     }
    ],
    "tokens": [
     "--atlas-border-emphasis",
-    "--atlas-color-action-danger-bg",
-    "--atlas-color-bg-disabled",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
     "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
     "--atlas-component-switch-control-bg",
+    "--atlas-component-switch-control-bg-disabled",
     "--atlas-component-switch-control-border",
+    "--atlas-component-switch-control-border-disabled",
+    "--atlas-component-switch-control-border-hover",
     "--atlas-component-switch-control-checked-bg",
     "--atlas-component-switch-control-checked-bg-hover",
+    "--atlas-component-switch-control-invalid",
     "--atlas-component-switch-control-thumb",
+    "--atlas-component-switch-control-thumb-disabled",
     "--atlas-component-switch-danger-bg",
     "--atlas-component-switch-danger-thumb",
     "--atlas-component-switch-neutral-bg",
     "--atlas-component-switch-neutral-thumb",
+    "--atlas-component-switch-root-text",
+    "--atlas-component-switch-state-text",
     "--atlas-component-switch-success-bg",
     "--atlas-component-switch-success-thumb",
     "--atlas-density-space-px12",
@@ -19736,16 +19737,18 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px32",
     "--atlas-density-space-px40",
     "--atlas-density-space-px48",
+    "--atlas-focus-ring-offset",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-pill",
-    "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-state-disabled",
     "--atlas-state-hover",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "APG Switch",
@@ -19753,20 +19756,28 @@ window.ATLAS_DATA = {
      "switch"
     ],
     "aria": [
-     "aria-busy"
+     "aria-busy",
+     "aria-describedby",
+     "aria-invalid"
     ],
     "wcag": [
+     "1.3.1",
      "1.4.1",
      "1.4.11",
      "2.1.1",
+     "2.4.7",
      "2.5.3",
      "2.5.8",
+     "3.3.1",
      "4.1.2"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
      "Label names the setting, not the state.",
-     "Optional .atlas-switch__state shows On/Off text."
+     "Optional .atlas-switch__state shows On/Off text.",
+     "Mark the state word aria-hidden=\"true\" so the accessible name does not change on toggle",
+     "Pair aria-invalid with a .atlas-field__error message linked by aria-describedby: the danger outline alone is not a message",
+     "Space toggles a native checkbox; Enter does nothing (unlike a button)"
     ]
    },
    "keyboard": [
@@ -19782,24 +19793,28 @@ window.ATLAS_DATA = {
      "html": "<label class=\"atlas-switch\">\n  <input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" name=\"notify\">\n  <span class=\"atlas-switch__label\">Notifications</span>\n</label>"
     },
     {
+     "title": "On/Off state word",
+     "html": "<label class=\"atlas-switch\">\n  <input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" name=\"notify\" checked>\n  <span class=\"atlas-switch__label\">Notifications</span>\n  <span class=\"atlas-switch__state\" aria-hidden=\"true\"><span data-on>On</span><span data-off>Off</span></span>\n</label>"
+    },
+    {
      "title": "States",
-     "html": "<div class=\"atlas-stack\"><label class=\"atlas-switch\" ><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w1\" ><span class=\"atlas-switch__label\">Notifications</span></label><label class=\"atlas-switch\" ><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w2\" checked><span class=\"atlas-switch__label\">Dark theme</span></label><label class=\"atlas-switch\" ><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w3\" disabled><span class=\"atlas-switch__label\">Disabled off</span></label><label class=\"atlas-switch\" ><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w4\" checked disabled><span class=\"atlas-switch__label\">Disabled on</span></label><label class=\"atlas-switch\" ><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w5\" checked aria-busy=\"true\"><span class=\"atlas-switch__label\">Syncing</span></label><label class=\"atlas-switch\" ><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w6\" aria-invalid=\"true\"><span class=\"atlas-switch__label\">Invalid</span></label></div>"
+     "html": "<div class=\"atlas-stack\"><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w1\" ><span class=\"atlas-switch__label\">Notifications</span></label><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w2\" checked><span class=\"atlas-switch__label\">Dark theme</span></label><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w3\" disabled><span class=\"atlas-switch__label\">Disabled off</span></label><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w4\" checked disabled><span class=\"atlas-switch__label\">Disabled on</span></label><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w5\" checked aria-busy=\"true\"><span class=\"atlas-switch__label\">Syncing</span></label><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w6\" aria-invalid=\"true\"><span class=\"atlas-switch__label\">Invalid</span></label></div>"
     },
     {
      "title": "Sizes",
-     "html": "<div class=\"atlas-stack\"><label class=\"atlas-switch\" data-size=\"sm\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w7\" checked><span class=\"atlas-switch__label\">Small</span></label><label class=\"atlas-switch\" ><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w8\" checked><span class=\"atlas-switch__label\">Medium</span></label><label class=\"atlas-switch\" data-size=\"lg\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w9\" checked><span class=\"atlas-switch__label\">Large</span></label></div>"
+     "html": "<div class=\"atlas-stack\"><label class=\"atlas-switch\" data-size=\"sm\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w7\" checked><span class=\"atlas-switch__label\">Small</span></label><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w8\" checked><span class=\"atlas-switch__label\">Medium</span></label><label class=\"atlas-switch\" data-size=\"lg\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"w9\" checked><span class=\"atlas-switch__label\">Large</span></label></div>"
     },
     {
      "title": "Label at the start",
-     "html": "<div class=\"atlas-stack\"><label class=\"atlas-switch\" data-label-position=\"start\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"wa\" checked><span class=\"atlas-switch__label\">Wi-Fi</span></label></div>"
+     "html": "<label class=\"atlas-switch\" data-label-position=\"start\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" id=\"wa\" checked><span class=\"atlas-switch__label\">Wi-Fi</span></label>"
     },
     {
      "title": "Invalid with a message",
      "html": "<div class=\"atlas-field\"><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" aria-invalid=\"true\" aria-describedby=\"sw-i-err\"><span class=\"atlas-switch__label\">Accept cookies</span></label>\n  <p class=\"atlas-field__error\" id=\"sw-i-err\">This setting is required to continue.</p></div>"
     },
     {
-     "title": "Hover, active and focus",
-     "html": "<p class=\"atlas-field__hint\">Hover darkens the track. Tab to the sample to see the keyboard focus ring.</p>\n<div class=\"atlas-stack\"><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\"><span class=\"atlas-switch__label\">Email alerts</span></label></div>"
+     "title": "Hover and focus",
+     "html": "<div class=\"atlas-stack\"><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\"><span class=\"atlas-switch__label\">Email alerts</span></label></div>"
     },
     {
      "title": "Tones: brand, neutral, success and danger",
@@ -19808,10 +19823,13 @@ window.ATLAS_DATA = {
    ],
    "doDont": {
     "do": [
-     "Use for instant settings"
+     "Label the setting, not the state: the role announces on and off",
+     "Put the input and its label text inside one <label> so the text and the track are a single click target",
+     "Use for a setting that applies the moment it changes"
     ],
     "dont": [
-     "Use when a Save button is needed (checkbox)"
+     "Use when nothing applies until a Save button is pressed (checkbox)",
+     "Write \"On\" or \"Off\" in the label"
     ]
    },
    "related": [
@@ -19820,9 +19838,12 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "The input is the track; no extra markup",
-     "Label the setting, not \"On/Off\"",
-     "Choosing (How should they choose?): Does a setting apply the moment it changes? → Switch (<label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\">)."
+     "Wrap the input in the .atlas-switch label with role=\"switch\": Space toggles it, Enter does nothing",
+     "The state word is two spans inside .atlas-switch__state, [data-on] and [data-off]; CSS shows the word that matches :checked, so it never drifts from the control",
+     "Mark .atlas-switch__state aria-hidden=\"true\" so the accessible name does not change on toggle",
+     "data-size, data-tone and data-label-position go on the label root; data-tone sets the checked colour (brand by default)",
+     "aria-invalid turns the outline to the danger colour: add a .atlas-field__error message and link it with aria-describedby",
+     "While aria-busy is set the thumb dims and pointer changes are blocked; Space still toggles, so ignore change or set disabled until the save settles"
     ],
     "whenToUse": "Instant settings.",
     "whenNotToUse": "Form values submitted later."
@@ -36096,7 +36117,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 483,
+   "componentTokens": 490,
    "contracts": 116
   }
  },
@@ -36618,6 +36639,11 @@ window.ATLAS_DATA = {
    "version": "1.78.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.78.0: component review fixes for split-button (38). The outer corner radii apply again at equal specificity; the toggle and action reach the 44px coarse-pointer target and the 24px floor uses the target-minimum role; the enhancer wires aria-controls and popovertarget when the markup omits them so the menu enhancer attaches; remember clears a stale data-atlas-value and keeps an icon in the action while updating only its text; the Secondary example gains its chevron and menu items and new Danger, small and Remember the last choice examples show the variants; api strings place data-atlas-value on the action and data-atlas-align on the menu; the menu slot is documented optional with the wiring hint; wcag adds 1.4.3 and 1.4.11, aria adds aria-labelledby and aria-disabled, keyboard adds the Tab row, events describe atlas:action, atlas:change and the menu atlas:select; token descriptions corrected; the four native contracts map split-button to an action plus menu toggle."
+  },
+  {
+   "version": "1.79.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.79.0: component review fixes for switch (39). Tone, hover, disabled and invalid rules no longer override each other and the invalid cue is an outer ring on the surface so it reads on a checked fill; the checked thumb follows writing direction with a --_dir multiplier; a busy switch blocks pointer changes and dims, with the keyboard duty stated; the state word is documented as two spans and marked aria-hidden in the example and anatomy, and dims when disabled; the label uses the body-base role and the floor the target-minimum role; hover, invalid, disabled, label and state colours move to component tokens (the tone hovers stay color-mix over the tone tokens), the invalid role is color.border.danger and the tone token descriptions are corrected; states are selector plus prose; wcag and aria lists and the notes are extended; new On/Off state word example, Hover and focus retitled without the doc hint, stray spaces cleaned; Do's and Don'ts and usage hints updated."
   }
  ],
  "colorPalettes": {

@@ -1,6 +1,6 @@
-# Atlas Design 1.78.0, full documentation
+# Atlas Design 1.79.0, full documentation
 
-# Atlas Design 1.78.0: Overview
+# Atlas Design 1.79.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 483 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 490 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 483 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 490 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.78.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.79.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.78.0: Components
+# Atlas Design 1.79.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1271,12 +1271,12 @@ On/off setting that applies immediately. Native checkbox with role=switch. data-
 - **Type:** component. **CSS section:** `switch`. **JS enhancer:** none (CSS-only or native). **Native base:** input[type=checkbox][role=switch]. **Status:** stable.
 - **Anatomy:** `.atlas-switch`, `.atlas-switch__input`, `.atlas-switch__label`, `.atlas-switch__state` (optional)
 - **Variants:** `data-size` sm / md / lg; `data-label-position` end (default) / start; `data-tone` brand / neutral / success / danger
-- **States:** checked (`:checked`), disabled (`:disabled`), loading (`[aria-busy="true"]`), invalid (`[aria-invalid="true"]`), hover (`[.atlas-switch:hover .atlas-switch__input]`), focus (`[.atlas-switch__input:focus-visible]`)
+- **States:** checked (`default: no checked state shows a thumb at the inline start on the surface fill; :checked slides the thumb to the inline end and fills the track`), disabled (`:disabled: the track and thumb flatten to the disabled fill and outline and the label dims; the switch cannot be changed`), loading (`[aria-busy="true"]: the thumb dims to half opacity and the cursor turns to progress`), invalid (`aria-invalid="true" on the input, or :user-invalid: the track outline turns to the danger colour; pair it with an error message`), hover (`.atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid="true"]): a stronger outline and thumb on an unchecked, enabled switch`), focus (`:focus-visible on the input: the shared focus ring`)
 - **Keyboard:** Space: Toggle
-- **Accessibility:** APG Switch; roles switch; min target 24px (44px on coarse pointers). Label names the setting, not the state. Optional .atlas-switch__state shows On/Off text.
-- **Do:** Use for instant settings
-- **Don't:** Use when a Save button is needed (checkbox)
-- **Notes:** The input is the track; no extra markup. Label the setting, not "On/Off". Choosing (How should they choose?): Does a setting apply the moment it changes? → Switch (<label class="atlas-switch"><input class="atlas-switch__input" type="checkbox" role="switch">).
+- **Accessibility:** APG Switch; roles switch; min target 24px (44px on coarse pointers). Label names the setting, not the state. Optional .atlas-switch__state shows On/Off text. Mark the state word aria-hidden="true" so the accessible name does not change on toggle Pair aria-invalid with a .atlas-field__error message linked by aria-describedby: the danger outline alone is not a message Space toggles a native checkbox; Enter does nothing (unlike a button)
+- **Do:** Label the setting, not the state: the role announces on and off; Put the input and its label text inside one <label> so the text and the track are a single click target; Use for a setting that applies the moment it changes
+- **Don't:** Use when nothing applies until a Save button is pressed (checkbox); Write "On" or "Off" in the label
+- **Notes:** Wrap the input in the .atlas-switch label with role="switch": Space toggles it, Enter does nothing. The state word is two spans inside .atlas-switch__state, [data-on] and [data-off]; CSS shows the word that matches :checked, so it never drifts from the control. Mark .atlas-switch__state aria-hidden="true" so the accessible name does not change on toggle. data-size, data-tone and data-label-position go on the label root; data-tone sets the checked colour (brand by default). aria-invalid turns the outline to the danger colour: add a .atlas-field__error message and link it with aria-describedby. While aria-busy is set the thumb dims and pointer changes are blocked; Space still toggles, so ignore change or set disabled until the save settles.
 - **Related:** checkbox, toggle-button
 
 Canonical:
@@ -4083,7 +4083,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.78.0: Tokens
+# Atlas Design 1.79.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -4882,7 +4882,7 @@ Focus ring: click the sentence, then press Tab:
 
 | Token | Value | Refers to | Use | Status |
 |---|---|---|---|---|
-| `--atlas-focus-ring-offset` | `0.125rem` | `--atlas-space-px2` | Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, show-more, stepper, tag-input, time-picker and transfer-list. |  |
+| `--atlas-focus-ring-offset` | `0.125rem` | `--atlas-space-px2` | Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, show-more, stepper, switch, tag-input, time-picker and transfer-list. |  |
 | `--atlas-p-border-width-none` | `0px` |  | No border (0): explicitly clears an edge or resets a border on a component part. |  |
 | `--atlas-p-border-width-thin` | `1px` |  | 1px borders: fields, buttons, cards, dividers and rules. |  |
 | `--atlas-p-border-width-medium` | `2px` |  | 2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. |  |
@@ -5413,7 +5413,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-control-lg` | `3rem` | `--atlas-dimension-control-lg` | Height role for large and touch-first controls; its own control dimension value with compact and spacious steps. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 | `--atlas-size-icon-sm` | `1rem` | `--atlas-dimension-icon-sm` | 16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
 | `--atlas-size-icon-md` | `1.25rem` | `--atlas-dimension-icon-md` | 20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, tag and toolbar. |  |
-| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
+| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
 | `--atlas-size-avatar-sm` | `1.5rem` | `--atlas-dimension-avatar-sm` | Small avatar size role (24px). Used by avatar. |  |
 | `--atlas-size-avatar-md` | `2rem` | `--atlas-dimension-avatar-md` | Default avatar size role (32px). Used by avatar. |  |
 | `--atlas-size-avatar-lg` | `2.5rem` | `--atlas-dimension-avatar-lg` | Large avatar size role (40px). Used by avatar. |  |
@@ -5423,7 +5423,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-icon-xs` | `0.75rem` | `--atlas-dimension-icon-xs` | 12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input. |  |
 | `--atlas-size-icon-xl` | `2rem` | `--atlas-dimension-icon-xl` | 32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag. |  |
 | `--atlas-size-icon-2xl` | `2.5rem` | `--atlas-dimension-icon-2xl` | 40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton. |  |
-| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, time-picker and transfer-list. |  |
+| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, switch, time-picker and transfer-list. |  |
 
 ### State roles
 
@@ -5571,7 +5571,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 483 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 490 tokens across 116 components.
 
 ### button
 
@@ -5728,15 +5728,22 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 |---|---|---|---|
 | `--atlas-component-switch-control-bg` | `--atlas-color-bg-surface` | `#ffffff` | Switch track fill when off. |
 | `--atlas-component-switch-control-border` | `--atlas-color-border-input` | `#70757b` | Switch track outline when off. |
+| `--atlas-component-switch-control-border-hover` | `--atlas-color-border-strong` | `#70757b` | Switch track outline and thumb ink on hover when off. |
+| `--atlas-component-switch-control-invalid` | `--atlas-color-border-danger` | `#d5322f` | Switch track outline when invalid. |
+| `--atlas-component-switch-control-bg-disabled` | `--atlas-color-bg-disabled` | `#ebedef` | Switch track fill when disabled. |
+| `--atlas-component-switch-control-border-disabled` | `--atlas-color-border-subtle` | `#ebedef` | Switch track outline when disabled. |
+| `--atlas-component-switch-control-thumb-disabled` | `--atlas-color-text-disabled` | `#41464a` | Switch thumb ink when disabled. |
 | `--atlas-component-switch-control-checked-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Switch track fill when on. |
 | `--atlas-component-switch-control-checked-bg-hover` | `--atlas-color-action-primary-bg-hover` | `#00446e` | Switch track fill on hover when on. |
 | `--atlas-component-switch-control-thumb` | `--atlas-color-action-primary-text` | `#ffffff` | Switch thumb ink in the on state. |
-| `--atlas-component-switch-neutral-bg` | `--atlas-color-bg-inverse` | `#1a1d20` | Switch checked track and thumb. |
-| `--atlas-component-switch-neutral-thumb` | `--atlas-color-text-inverse` | `#ffffff` | Switch checked track and thumb. |
-| `--atlas-component-switch-success-bg` | `--atlas-color-status-success-solid-bg` | `#08743a` | Switch checked track and thumb. |
-| `--atlas-component-switch-success-thumb` | `--atlas-color-status-success-solid-text` | `#ffffff` | Switch checked track and thumb. |
-| `--atlas-component-switch-danger-bg` | `--atlas-color-action-danger-bg` | `#d5322f` | Switch checked track and thumb. |
-| `--atlas-component-switch-danger-thumb` | `--atlas-color-action-danger-text` | `#ffffff` | Switch checked track and thumb. |
+| `--atlas-component-switch-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Switch label text. |
+| `--atlas-component-switch-state-text` | `--atlas-color-text-secondary` | `#2d3135` | Switch state word text. |
+| `--atlas-component-switch-neutral-bg` | `--atlas-color-bg-inverse` | `#1a1d20` | Switch checked track fill (neutral tone). |
+| `--atlas-component-switch-neutral-thumb` | `--atlas-color-text-inverse` | `#ffffff` | Switch thumb ink (neutral tone). |
+| `--atlas-component-switch-success-bg` | `--atlas-color-status-success-solid-bg` | `#08743a` | Switch checked track fill (success tone). |
+| `--atlas-component-switch-success-thumb` | `--atlas-color-status-success-solid-text` | `#ffffff` | Switch thumb ink (success tone). |
+| `--atlas-component-switch-danger-bg` | `--atlas-color-action-danger-bg` | `#d5322f` | Switch checked track fill (danger tone). |
+| `--atlas-component-switch-danger-thumb` | `--atlas-color-action-danger-text` | `#ffffff` | Switch thumb ink (danger tone). |
 
 ### field
 
@@ -6819,7 +6826,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.78.0: Accessibility
+# Atlas Design 1.79.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -6967,7 +6974,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.2.2 | media |
 | 1.2.3 | media |
 | 1.2.5 | media |
-| 1.3.1 | 50 components |
+| 1.3.1 | 51 components |
 | 1.3.2 | layout |
 | 1.3.4 | bottom-sheet |
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
@@ -6990,7 +6997,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 2.4.4 | bottom-navigation, link, pagination, notification-row |
 | 2.4.5 | toc |
 | 2.4.6 | accordion, page-header, prose, row-actions, hero |
-| 2.4.7 | 46 components |
+| 2.4.7 | 47 components |
 | 2.4.8 | breadcrumb, sidenav, toc |
 | 2.4.10 | prose |
 | 2.4.11 | 16 components |
@@ -7004,7 +7011,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 3.2.3 | navbar |
 | 3.2.5 | link |
 | 3.2.6 | navbar |
-| 3.3.1 | color-picker, error-summary, field, file-upload, inline-edit, masked-input, passkey-button, tag-input, time-picker, transfer-list |
+| 3.3.1 | color-picker, error-summary, field, file-upload, inline-edit, masked-input, passkey-button, switch, tag-input, time-picker, transfer-list |
 | 3.3.2 | 20 components |
 | 3.3.3 | error-summary, field, inline-edit, tag-input |
 | 3.3.4 | alert-dialog, dialog |
@@ -7138,7 +7145,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.78.0: Governance
+# Atlas Design 1.79.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7146,7 +7153,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.78.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.79.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7214,7 +7221,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.78.0: Platforms
+# Atlas Design 1.79.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7222,7 +7229,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.78.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.79.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

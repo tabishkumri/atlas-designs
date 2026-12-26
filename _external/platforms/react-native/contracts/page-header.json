@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "page-header",
- "atlas": "1.78.0",
+ "atlas": "1.79.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-page-header",
