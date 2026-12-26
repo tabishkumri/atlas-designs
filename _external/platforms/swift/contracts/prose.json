@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "prose",
- "atlas": "2.41",
+ "atlas": "2.42",
  "status": "stable",
  "root": {
   "selector": ".atlas-prose",
@@ -57,6 +57,12 @@
  "states": {
   "none": {
    "selector": "static: type styles only; links inside keep the link states"
+  },
+  "rhythm": {
+   "selector": "the container rhythm lives in the base layer; inside a section each block gets 16px of space above it, and an aside gets its own padding and sunken fill"
+  },
+  "footer": {
+   "selector": "a footer inside the prose takes a rule above and the body-small size"
   }
  },
  "slots": {
@@ -97,7 +103,8 @@
    "1.3.1",
    "2.4.6",
    "2.4.10",
-   "1.4.8"
+   "1.4.8",
+   "1.4.3"
   ],
   "minTarget": "exempt when inline in text: prose styles links as text; the container adds no target",
   "notes": [

@@ -33319,6 +33319,14 @@ window.ATLAS_DATA = {
     {
      "name": "none",
      "how": "static: type styles only; links inside keep the link states"
+    },
+    {
+     "name": "rhythm",
+     "how": "the container rhythm lives in the base layer; inside a section each block gets 16px of space above it, and an aside gets its own padding and sunken fill"
+    },
+    {
+     "name": "footer",
+     "how": "a footer inside the prose takes a rule above and the body-small size"
     }
    ],
    "doDont": {
@@ -33358,13 +33366,13 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-text-secondary",
     "--atlas-component-prose-root-bg",
     "--atlas-component-prose-root-border",
     "--atlas-component-prose-root-text",
     "--atlas-density-space-px16",
     "--atlas-density-space-px8",
     "--atlas-radius-control",
+    "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
    ],
    "a11y": {
@@ -33382,7 +33390,8 @@ window.ATLAS_DATA = {
      "1.3.1",
      "2.4.6",
      "2.4.10",
-     "1.4.8"
+     "1.4.8",
+     "1.4.3"
     ],
     "notes": [
      "A section becomes a landmark only with an accessible name: add aria-labelledby",
@@ -37779,6 +37788,11 @@ window.ATLAS_DATA = {
    "version": "2.41",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.41: component review fixes for page-header (102 of 116). One new component token covers the page title ink (the description reads the breadcrumb ink token); the breadcrumb takes the body-small leading; states read as prose and cover static, size, borderless and action placement; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.42",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.42: component review fixes for prose (103 of 116). The header and footer read the prose ink token instead of the role; the footer takes the body-small leading; states read as prose and cover static, rhythm and footer; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {
