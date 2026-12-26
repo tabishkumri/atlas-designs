@@ -1,6 +1,8 @@
 # Atlas Design: component review notes (33)
 
-Entry for rating (33 of 116), reviewed 25 Dec 2026 at Atlas 1.67.8, main `51daf6b`. Its findings are all open: the review ran while the MacBook is off for the macOS reinstall (last seen 24 Dec 2026 21:21 UTC), and every code fix needs `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts and the docs, which the GitHub API route cannot do. The automation state carries cursor 33; next: search-field (34 of 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. The previous pass's commit `51daf6b` (review 32, range-slider) is verified: its `ci` job succeeded (run 51694670555, completed 00:38:13Z).
+Entry for rating (33 of 116), reviewed 25 Dec 2026 at Atlas 1.67.8, main `51daf6b`. At review, its findings were all open: the review ran while the MacBook is off for the macOS reinstall (last seen 24 Dec 2026 21:21 UTC), and every code fix needs `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts and the docs, which the GitHub API route cannot do. The automation state carries cursor 33; next: search-field (34 of 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. The previous pass's commit `51daf6b` (review 32, range-slider) is verified: its `ci` job succeeded (run 51694670555, completed 00:38:13Z).
+
+Resolution: applied in Atlas Design 1.73.0 (commit `5678ce90`, tag `v1.73.0`). Findings F1-F13 are fixed; the systemic native group role note stays open below.
 
 ## 33. rating (reviewed 25 Dec 2026)
 
@@ -20,11 +22,15 @@ Fix in section 86:
 - Stop the labels overlapping: `.atlas-rating__item:has(.atlas-rating__label[data-half]) .atlas-rating__label:not([data-half]) { inset-inline-start: 50%; }` and drop the no-op `z-index: var(--atlas-layer-base)` from the half label (remove `--atlas-layer-base` from the spec token list if nothing else needs it).
 - Re-test the half form after the fix: pointer on the start half selects the half value, on the end half the whole value; hover preview shows 0.5 then 1; the focus ring wraps the centred star; a whole-star rating on a coarse pointer keeps the star centred in the 44px cell; `data-size="sm"` centres the 20px star in its 24px cell.
 
+Status: fixed in 1.73.0 (5678ce90). One glyph sits per item in the item grid, centred, outside the labels; the labels hold only the hidden text and the half and whole labels split the item at 50% so the half star is reachable.
+
 ### F2 (medium, semantic tokens): target floors use the icon-size role instead of the target role
 
 `--_cell: max(var(--_star), var(--atlas-size-icon-lg))`, the item's `block-size: max(var(--_cell), var(--atlas-size-icon-lg))`, `min-block-size: max(var(--_star), var(--atlas-size-icon-lg))`, the half variant's `block-size: max(var(--_star), var(--atlas-size-icon-lg))` and `calc(var(--atlas-size-icon-lg) * 2)` all use the icon-size role (`--atlas-size-icon-lg`, 24px) as the 24px target floor. The target-size role exists at the same value: `--atlas-size-target-min` (1.5rem, the same fix recorded for show-more F2, footer F2, radio-group F2, range-slider F1). The star size itself (`--_star: var(--atlas-size-icon-lg)` for md, icon-md for sm, icon-xl for lg) is a glyph size and may stay on the icon roles.
 
 Fix: replace the four floors with `var(--atlas-size-target-min)` and the half cell with `calc(var(--atlas-size-target-min) * 2)`; add `--atlas-size-target-min` to the spec's `tokens` list (keep `--atlas-size-icon-lg`, it still sets the md star and the lg floor no longer needs it once the floors change). No visual change at comfortable density.
+
+Status: fixed in 1.73.0 (5678ce90). All target floors read `--atlas-size-target-min` and the half cell is `calc(var(--atlas-size-target-min) * 2)`; the spec token list swaps `--atlas-size-icon-lg` for `--atlas-size-target-min` where it was a floor.
 
 ### F3 (medium, accessibility and states): disabled and aria-disabled preview and change the value
 
@@ -34,17 +40,23 @@ Fix: replace the four floors with `var(--atlas-size-target-min)` and the half ce
 
 Fix: in the hover block, exclude a disabled fieldset and `aria-disabled` in both rules, for example `fieldset:not(:disabled) .atlas-rating:not([data-readonly], [aria-disabled="true"])` plus `:not(fieldset:disabled *)` where the rating is not inside a fieldset, and repeat the exclusion on the two fill rules. In `init$r`, treat `aria-disabled="true"` like read-only for changes (prevent pointer and key changes, keep focusability, as the aria-disabled pattern requires), or remove `aria-disabled` from section 86 and keep `fieldset:disabled` as the only disabled path; either way document the supported disabled attribute in `states` and the a11y notes.
 
+Status: fixed in 1.73.0 (5678ce90). Both hover preview rules exclude `[aria-disabled="true"]` and disabled-fieldset descendants, and the enhancer locks changes (pointer, keyboard, clear) for `data-readonly` and `aria-disabled` while keeping the radios focusable; `aria-disabled` is documented.
+
 ### F4 (medium, accessibility): the invalid state is colour-only, invisible at a full value, and sets no aria-invalid
 
 `.atlas-rating[data-invalid] { --_empty: var(--atlas-color-action-danger-bg); }` recolours only the empty-star outline. A rating with every star filled (5 of 5, or 10 of 10) shows no visual difference when invalid. Nothing in the CSS comment's promise ("the outline colour carries the state next to the error text") reaches the docs: no a11y note, no Do/Don't and no example asks for visible error text, and no code sets `aria-invalid` anywhere, so a screen reader is never told the rating is invalid. WCAG 3.3.1/3.3.2 are claimed through 3.3.2.
 
 Fix: on `[data-invalid]` set both `--_empty` and `--_full` to the danger colour (or add a ring) so the invalid state shows at any value; add an a11y note: "data-invalid is colour only: pair it with a visible error message linked by aria-describedby and set aria-invalid on the group and the radios"; set `aria-invalid="true"` on the radios from the enhancer when the root has `data-invalid` (and list `aria-invalid` in `api.attributes`), or document `aria-invalid="true"` on the inputs as required and add a complete example (see F7).
 
+Status: fixed in 1.73.0 (5678ce90). `data-invalid` sets both `--_empty` and `--_full` to the danger colour and the enhancer marks the radios `aria-invalid="true"` (removing only the ones it set) and watches the attribute; the invalid example pairs it with visible error text.
+
 ### F5 (medium, accessibility and JS): read-only state only reaches a fieldset, not the documented div role=radiogroup
 
 `init$r` does `const fs = el.closest('fieldset'); if (fs) { fs.setAttribute('role', 'radiogroup'); fs.setAttribute('aria-readonly', 'true'); }`. The anatomy explicitly allows `div role=radiogroup` (and the usage hint recommends it for a start label), and in that form read-only still blocks pointer and keyboard changes but announces nothing: no `aria-readonly` anywhere, no `role=radiogroup` is applied to the root, and nothing says the div group needs a name (a fieldset gets it from the legend, a div gets none). The teardown also leaves the injected `role` and `aria-readonly` on the fieldset.
 
 Fix in `init$r`: resolve the group as `const group = el.closest('fieldset, [role="radiogroup"]') || el;`, set `role="radiogroup"` on it if it is a fieldset and `aria-readonly="true"` on it, and restore the previous attributes in the returned cleanup. Add to `a11y.notes`: "A div role=radiogroup must carry aria-labelledby or aria-label; the aria-label attribute belongs on the group (or the role=img root for the static display), never on the bare interactive root". This also makes the `radiogroup` role in the a11y list reachable in both forms.
+
+Status: fixed in 1.73.0 (5678ce90). The enhancer resolves the group as `fieldset, [role="radiogroup"]` or the root itself, sets `role="radiogroup"` and `aria-readonly` on it, and restores every injected attribute on teardown.
 
 ### F6 (medium, accessibility, forced colors): the stars vanish in forced-colors mode
 
@@ -61,6 +73,8 @@ fieldset:disabled .atlas-rating__solid,
 
 Verify in Windows High Contrast (both light and dark) that the outline star, the filled star and the partial half fill stay distinguishable; the fill width is the value, so the shapes must both keep a system colour.
 
+Status: fixed in 1.73.0 (5678ce90). A rating block joins the forced-colors rules: outline star CanvasText, fill Highlight, disabled stars GrayText.
+
 ### F7 (medium, docs and examples): the three examples are fragments and none of the variants is shown
 
 - "Canonical" contains one item and the comment `<!-- repeat for values 2 to 5 -->`. Copied as the docs instruct ("Copy the markup, then change only text, values and ids"), it is a one-star control, not a rating.
@@ -71,6 +85,8 @@ Verify in Windows High Contrast (both light and dark) that the outline star, the
 
 Fix: replace the examples with complete, copyable markup: Canonical (all five stars, names 1 star … 5 stars), Allow half (fieldset + `div.atlas-rating[data-atlas-rating][data-allow-half]` with ten radios across five items using the corrected one-glyph item from F1), Clearable (`data-atlas-clearable`, a note that clicking the selected star again or Delete/Backspace clears and the form submits no value), Read only form, Invalid with visible error text and aria-describedby (see F4), Static display with five items, and Sizes (sm, md, lg). Add to `ai.usageHints`: "Click the selected star again (or press Delete/Backspace with data-atlas-clearable) to clear; the form then submits no value"; "The static display has one item per star and supports up to 10; the interactive form takes any count"; "The static display root is a span (the fill rules key on span.atlas-rating[data-readonly]) until F10 changes the selector". Rebuild so `components.md` and the four native contracts pick the examples up.
 
+Status: fixed in 1.73.0 (5678ce90). The examples are complete and copyable: Canonical, Allow half, Clearable, Read only form, Invalid with error message, Static display, Sizes.
+
 ### F8 (medium, contract and API surface): missing data-half, flags typed string, conditional slots
 
 - `data-half` is used on the input and the label of every half-star item and read by the CSS (`[data-half]:checked`, `[data-half]:hover`, `[data-half]:focus-visible`), yet it is missing from `api.attributes`, so the core contract and all four native contracts lack the prop.
@@ -78,9 +94,13 @@ Fix: replace the examples with complete, copyable markup: Canonical (all five st
 - `aria-readonly` is in `a11y.aria` and set by the enhancer but absent from `api.attributes`; `aria-invalid` should be there too (F4). `api.attributes` also omits `data-size`, so the docs API line lists everything but the size prop (it is under Variants, but the API list is incomplete).
 - In the spec anatomy `input` and `label` are `required: true`, while the core contract (and the four native ones) has `"required": false` for both. The static display shares the `.atlas-rating` root and has no inputs, so the builder's relaxation loop drops both to optional for every root. Fix: model the static form's slots separately (for example a `static` marker on the root or slot selectors keyed on `[role="img"] .atlas-rating__item`) so the interactive root keeps its required inputs and labels; align the spec anatomy and the contract, then rebuild.
 
+Status: fixed in 1.73.0 (5678ce90). `api.attributes` and the contracts carry `data-half`, `data-size`, `data-atlas-clearable`, `data-invalid`, `aria-readonly`, `aria-invalid`, `aria-disabled` and `aria-describedby`; both presence flags type boolean, and the builder and validator skip the interactive-only `input` and `label` slots only for display examples so the interactive root keeps them required.
+
 ### F9 (low, docs wording): states print bare selectors and read-only is listed twice without explanation
 
 Spec `states` are selector-only (`checked: input:checked`, `disabled: fieldset:disabled`, `read only: [data-readonly]`, `invalid: [data-invalid]`), so the docs and contracts print bare selectors (the show-more F4, count F6, radio-group F5, range-slider F9 pattern). Rewrite them as prose that says what the state looks like: checked (the chosen star and all stars before it are filled), disabled (a disabled fieldset dims the stars and removes the label pointer), read only (`data-readonly` blocks pointer and key changes while the radios stay in the form; the static display shares the attribute), invalid (`data-invalid` recolours the empty stars danger and must pair with error text). `data-readonly` is listed as both a variant and a state; keep it as a state (the static display is the "form" variant) or split the static display into its own documented variant. The minTarget line reads "24px (half stars: 24px half cells; 44px coarse pointer, whole stars)" — say "whole-star items are 44px on coarse pointers; half-star cells stay 24px". Add a Do: "Name every star in words inside its label (1 star, 2 stars …)" and a Don't: "Leave a star without its visually hidden text, so screen readers hear only the group".
+
+Status: fixed in 1.73.0 (5678ce90). The states are written in prose, the minTarget line explains coarse pointers and half cells, and the Do/Don't rows cover naming every star.
 
 ### F10 (low, static display CSS): the static form only works on a span and has an unguarded 10-item cap
 
@@ -88,9 +108,13 @@ All the static display rules are `span.atlas-rating[data-readonly] > .atlas-rati
 
 Fix: key the static display rules on `.atlas-rating[role="img"]` (or a dedicated data attribute) instead of `span.atlas-rating[data-readonly]`; add `.atlas-rating[role="img"] > .atlas-rating__item:nth-child(n + 11) { --_i: 10; }` so items past ten stay empty for values up to 10, or generate the index with a different mechanism; state the 10-star cap in the notes. Update the "Static display" usage hint and root documentation to match.
 
+Status: fixed in 1.73.0 (5678ce90). The static display rules key on `.atlas-rating[role="img"]` for a div or span, items past ten cap at `--_i: 10`, and the notes state the 10-star cap.
+
 ### F11 (low, component-token docs): "Rating empty." and "Rating full." do not describe the tokens
 
 In `_core/component-tokens.json`, `rating.root.empty.$description` is "Rating empty." and `rating.root.full.$description` is "Rating full." (the item outline one, "Rating item focus outline colour.", is fine). Describe what they colour: "Empty star outline colour." and "Filled star colour." (the same pass can tighten the terse descriptions across the other components).
+
+Status: fixed in 1.73.0 (5678ce90). The token descriptions read "Empty star outline colour." and "Filled star colour."
 
 ### F12 (low, JS behaviour and docs): label without for throws, state toggled later is missed, native events skipped
 
@@ -99,11 +123,15 @@ In `_core/component-tokens.json`, `rating.root.empty.$description` is "Rating em
 - `atlasRating.value = x` and the pointer/keyboard clear paths set `.checked` directly and never fire the native `input`/`change` events that choosing a star does, so listeners on the native radios see a different story from the `atlas:change` listeners. Route the setter and the clear through one change path that dispatches native `input` and `change` on the radio when the value changed (the range-slider F11 pattern).
 - The docs event detail is `{value, source}` but the `source` values (`input`, `pointer`, `keyboard`, `api`) are not listed; add them to the notes.
 
+Status: fixed in 1.73.0 (5678ce90). Click resolves the input through `target.control`; one commit path fires native `input` and `change` then `atlas:change` for pointer, keyboard and the API; a MutationObserver re-syncs state when `data-readonly`, `aria-disabled` or `data-invalid` change; the notes list the event sources.
+
 ### F13 (low, accessibility details)
 
 - Half-star focus: `.atlas-rating__item:has(.atlas-rating__input[data-half]:focus-visible) .atlas-rating__glyph { outline-offset: 0; }` only changes the outline offset on the one glyph, so arrowing between the half radio and the whole radio jumps the ring by 2px around the same star and never shows which half has focus. After the F1 restructure, draw the focus ring for the half radio on the half (for example outline the half label, or keep one offset and add an inset mark on the half side).
 - `.atlas-rating__input` is a hand copy of the `.atlas-visually-hidden` pattern and omits `white-space: nowrap` and `border: var(--atlas-border-none)` that the utility rule carries; add both so the hidden input matches the rest of the system.
 - The "Read only" CSS override `--_empty: var(--atlas-color-border-strong)` is identical to the base `--atlas-component-rating-root-empty` (`{color.border.strong}`): it is a no-op. Remove it or give read-only a real cue (the cursor change already exists).
+
+Status: fixed in 1.73.0 (5678ce90). Half focus rings the focused half label, the hidden input carries the visually-hidden border and nowrap, and the no-op read-only colour override is gone.
 
 ## Systemic notes from this pass
 
