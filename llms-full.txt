@@ -1,6 +1,6 @@
-# Atlas Design 1.100.0, full documentation
+# Atlas Design 1.101.0, full documentation
 
-# Atlas Design 1.100.0: Overview
+# Atlas Design 1.101.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 627 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 631 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 627 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 631 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.100.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.101.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.100.0: Components
+# Atlas Design 1.101.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -2200,7 +2200,7 @@ Horizontal bar of menu triggers (File, Edit, View) with roving tabindex, arrows 
 - **Type:** component. **CSS section:** `menubar`. **JS enhancer:** `menubar`. **Native base:** APG Menubar + popover. **Status:** stable.
 - **Anatomy:** `.atlas-menubar`, `.atlas-menubar__item`, `.atlas-menu` (optional), `.atlas-menubar__separator` (optional), `.atlas-menubar__spacer` (optional)
 - **Variants:** `data-variant` flat; `data-size` sm / lg
-- **States:** open (`[aria-expanded=true]`), disabled (`[aria-disabled=true]`), focus (`:focus-visible`)
+- **States:** hover (`:hover fills the trigger with the hover colour`), open (`aria-expanded="true" fills the trigger with the selected colour and underlines it, so the open state is not marked by colour alone`), disabled (`aria-disabled="true" shows the disabled ink and a not-allowed cursor; the trigger stays focusable`), focus (`:focus-visible draws the shared 2px focus ring`)
 - **Keyboard:** Arrow toward inline-end / inline-start: Next / previous trigger (wraps). While a menu is open, moves to the next menu and opens it; ArrowDown / Enter / Space: Open the menu, focus first item; ArrowUp: Open the menu, focus last item; Home / End: First / last trigger; Type a character: Typeahead to a trigger; Arrow toward inline-end (in menu): Open submenu, or next menu if the item has none; Arrow toward inline-start (in menu): Close submenu, or previous menu from a top-level menu; Escape: Close the menu, focus returns to its trigger; Tab: Close the menu and leave the bar
 - **Accessibility:** APG Menubar; roles menubar, menuitem, menu, none, separator; min target item height of at least 24px (44px on coarse pointers). One tab stop (roving tabindex). Tab leaves the bar; arrows move inside Wrap each trigger and its menu in <div role="none">; menus must be inside the bar element in the DOM For application commands only. Site navigation uses navbar (a disclosure, not role=menubar) Dropdowns are the menu component: items, checkboxes, radios and submenus work the same way Disabled items stay focusable (aria-disabled)
 - **Events:** `atlas:select`, `atlas:open`, `atlas:close`
@@ -4085,7 +4085,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.100.0: Tokens
+# Atlas Design 1.101.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5573,7 +5573,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 627 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 631 tokens across 116 components.
 
 ### button
 
@@ -6366,6 +6366,10 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-menubar-root-bg` | `--atlas-color-bg-surface` | `#ffffff` | Menubar fill. |
 | `--atlas-component-menubar-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Menubar text and icon ink. |
 | `--atlas-component-menubar-root-border` | `--atlas-color-border-default` | `#dbdee1` | Menubar outline colour. |
+| `--atlas-component-menubar-item-bg-hover` | `--atlas-color-bg-hover` | `#ebedef` | Trigger fill on hover. |
+| `--atlas-component-menubar-item-bg-selected` | `--atlas-color-bg-selected` | `#dff0ff` | Open trigger fill. |
+| `--atlas-component-menubar-item-indicator` | `--atlas-color-action-primary-bg` | `#05588c` | Open trigger underline. |
+| `--atlas-component-menubar-item-text-disabled` | `--atlas-color-text-disabled` | `#41464a` | Disabled trigger ink. |
 
 ### meter
 
@@ -6965,7 +6969,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.100.0: Accessibility
+# Atlas Design 1.101.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7119,11 +7123,11 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
 | 1.4.1 | 30 components |
 | 1.4.2 | media |
-| 1.4.3 | 41 components |
+| 1.4.3 | 42 components |
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
-| 1.4.11 | 68 components |
+| 1.4.11 | 69 components |
 | 1.4.12 | textarea, layout |
 | 1.4.13 | command-palette, context-menu, hover-card, lightbox, menu, menubar, popover, toggletip, tooltip |
 | 2.1.1 | 81 components |
@@ -7284,7 +7288,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.100.0: Governance
+# Atlas Design 1.101.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7292,7 +7296,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.100.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.101.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7360,7 +7364,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.100.0: Platforms
+# Atlas Design 1.101.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7368,7 +7372,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.100.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.101.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "menubar",
- "atlas": "1.100.0",
+ "atlas": "1.101.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-menubar",
@@ -79,14 +79,17 @@
   }
  },
  "states": {
+  "hover": {
+   "selector": ":hover fills the trigger with the hover colour"
+  },
   "open": {
-   "selector": "[aria-expanded=true]"
+   "selector": "aria-expanded=\"true\" fills the trigger with the selected colour and underlines it, so the open state is not marked by colour alone"
   },
   "disabled": {
-   "selector": "[aria-disabled=true]"
+   "selector": "aria-disabled=\"true\" shows the disabled ink and a not-allowed cursor; the trigger stays focusable"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible draws the shared 2px focus ring"
   }
  },
  "slots": {
@@ -178,7 +181,9 @@
    "2.4.3",
    "2.4.7",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3",
+   "1.4.11"
   ],
   "minTarget": "item height of at least 24px (44px on coarse pointers)",
   "notes": [
@@ -204,6 +209,26 @@
    "ref": "--atlas-component-menubar-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-menubar-item-bg-hover",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-menubar-item-bg-selected",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-menubar-item-indicator",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-menubar-item-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
   }
  ]
 }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.100.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.101.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1752,6 +1752,10 @@
     --atlas-component-menubar-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-menubar-root-text: var(--atlas-color-text-primary);
     --atlas-component-menubar-root-border: var(--atlas-color-border-default);
+    --atlas-component-menubar-item-bg-hover: var(--atlas-color-bg-hover);
+    --atlas-component-menubar-item-bg-selected: var(--atlas-color-bg-selected);
+    --atlas-component-menubar-item-indicator: var(--atlas-color-action-primary-bg);
+    --atlas-component-menubar-item-text-disabled: var(--atlas-color-text-disabled);
     --atlas-component-meter-root-text: var(--atlas-color-text-secondary);
     --atlas-component-meter-root-track: var(--atlas-color-bg-surface-sunken);
     --atlas-component-meter-root-good: var(--atlas-color-status-success-icon);
@@ -10162,9 +10166,9 @@
 /* Atlas menubar (APG Menubar). A horizontal bar of menu triggers; each opens an .atlas-menu popover (see menu).
    One tab stop on the bar, arrows move between triggers. For application commands (File, Edit, View), never for site navigation. */
 @layer atlas.components {
-  .atlas-menubar { --_h: var(--atlas-size-control-md); --_dir: 1; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px2); margin: 0; padding: var(--atlas-density-space-px4); border: var(--atlas-border-default) solid var(--atlas-component-menubar-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-menubar-root-bg); color: var(--atlas-component-menubar-root-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
+  .atlas-menubar { --_h: var(--atlas-size-control-md); --_dir: 1; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px2); margin: 0; padding: var(--atlas-density-space-px4); border: var(--atlas-border-default) solid var(--atlas-component-menubar-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-menubar-root-bg); color: var(--atlas-component-menubar-root-text); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
 
-  .atlas-menubar[data-size="sm"] { --_h: var(--atlas-size-control-sm); font-size: var(--atlas-typography-body-small-size); }
+  .atlas-menubar[data-size="sm"] { --_h: var(--atlas-size-control-sm); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-menubar[data-size="lg"] { --_h: var(--atlas-size-control-lg); }
 
   /* Flat: no frame, for application chrome and headers. */
@@ -10192,20 +10196,20 @@
     border: var(--atlas-border-default) solid transparent;
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-menubar-root-text);
     font: inherit;
     text-align: start;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
   }
-  .atlas-menubar__item:hover { background: var(--atlas-color-bg-hover); }
+  .atlas-menubar__item:hover { background: var(--atlas-component-menubar-item-bg-hover); }
   /* Open menu: filled and underlined, so the open trigger is not marked by colour alone. */
   .atlas-menubar__item[aria-expanded="true"] {
-    background: var(--atlas-color-bg-selected);
-    border-block-end-color: var(--atlas-color-action-primary-bg);
+    background: var(--atlas-component-menubar-item-bg-selected);
+    border-block-end-color: var(--atlas-component-menubar-item-indicator);
   }
-  .atlas-menubar__item[aria-disabled="true"] { color: var(--atlas-color-text-disabled); background: transparent; cursor: not-allowed; }
+  .atlas-menubar__item[aria-disabled="true"] { color: var(--atlas-component-menubar-item-text-disabled); background: transparent; cursor: not-allowed; }
 
   /* Trigger caret points down for a menu that opens below. */
   .atlas-menubar__item[aria-haspopup="menu"]::after {
@@ -10225,7 +10229,7 @@
     margin-block: var(--atlas-density-space-px4);
     margin-inline: var(--atlas-density-space-px4);
     border: var(--atlas-border-none);
-    border-inline-start: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border-inline-start: var(--atlas-border-default) solid var(--atlas-component-menubar-root-border);
   }
   .atlas-menubar__spacer { flex: 1 1 auto; }
 

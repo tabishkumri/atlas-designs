@@ -25342,28 +25342,30 @@ window.ATLAS_DATA = {
    },
    "states": [
     {
+     "name": "hover",
+     "how": ":hover fills the trigger with the hover colour"
+    },
+    {
      "name": "open",
-     "how": "[aria-expanded=true]"
+     "how": "aria-expanded=\"true\" fills the trigger with the selected colour and underlines it, so the open state is not marked by colour alone"
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=true]"
+     "how": "aria-disabled=\"true\" shows the disabled ink and a not-allowed cursor; the trigger stays focusable"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible draws the shared 2px focus ring"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-border-default",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
+    "--atlas-component-menubar-item-bg-hover",
+    "--atlas-component-menubar-item-bg-selected",
+    "--atlas-component-menubar-item-indicator",
+    "--atlas-component-menubar-item-text-disabled",
     "--atlas-component-menubar-root-bg",
     "--atlas-component-menubar-root-border",
     "--atlas-component-menubar-root-text",
@@ -25378,9 +25380,10 @@ window.ATLAS_DATA = {
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "APG Menubar",
@@ -25404,7 +25407,9 @@ window.ATLAS_DATA = {
      "2.4.3",
      "2.4.7",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3",
+     "1.4.11"
     ],
     "minTarget": "item height of at least 24px (44px on coarse pointers)",
     "notes": [
@@ -36526,7 +36531,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 627,
+   "componentTokens": 631,
    "contracts": 116
   }
  },
@@ -37158,6 +37163,11 @@ window.ATLAS_DATA = {
    "version": "1.100.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.100.0: component review fixes for menu (61 of 116), first pass. The menu text moves from the heading-h6 role to body-base and the shortcut ink takes the body-small leading; the elevation, the item hover and selected fills, the disabled and danger inks, the muted shortcut and group label ink and the separator divider move to seven new component tokens (the item ink reads the root text token), and the spec token list follows the stylesheet; states read as prose and cover open, item hover and focus, checked, disabled, danger and motion; the WCAG list gains 1.4.3, 1.4.11, 2.1.2 and 2.4.7."
+  },
+  {
+   "version": "1.101.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.101.0: component review fixes for menubar (62 of 116), first pass. The bar text moves from the heading-h6 role to body-base and the small size takes the body-small leading; the trigger hover and open fills, the open underline and the disabled ink move to four new component tokens (the trigger ink and the separator read the root text and root border tokens), and the spec token list follows the stylesheet; states read as prose and cover hover, open, disabled and focus; the WCAG list gains 1.4.3 and 1.4.11."
   }
  ],
  "colorPalettes": {
