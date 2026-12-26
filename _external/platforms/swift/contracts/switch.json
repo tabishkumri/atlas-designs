@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "switch",
- "atlas": "2.52",
+ "atlas": "2.53",
  "status": "stable",
  "root": {
   "selector": ".atlas-switch",

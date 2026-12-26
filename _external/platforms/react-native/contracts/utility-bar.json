@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "utility-bar",
- "atlas": "2.52",
+ "atlas": "2.53",
  "status": "stable",
  "root": {
   "selector": ".atlas-utility-bar",
@@ -22,10 +22,10 @@
  "props": {},
  "states": {
   "link hover": {
-   "selector": ".atlas-utility-bar__link:hover"
+   "selector": "a link softens to the secondary inverse ink; the underline stays so hover is not the only cue"
   },
   "focus": {
-   "selector": ".atlas-utility-bar :focus-visible"
+   "selector": "a keyboard focus inside the strip draws the inverse focus ring so it stays visible on the dark surface"
   }
  },
  "slots": {
@@ -85,8 +85,9 @@
   ],
   "wcag": [
    "1.3.1",
-   "1.4.3",
    "1.4.11",
+   "1.4.3",
+   "2.1.1",
    "2.4.7",
    "2.5.8"
   ],
@@ -112,6 +113,11 @@
    "ref": "--atlas-component-utility-bar-note-text",
    "semantic": "color.text.inverse-secondary",
    "token": "colorTextInverseSecondary"
+  },
+  {
+   "ref": "--atlas-component-utility-bar-focus-ring",
+   "semantic": "color.border.focus-on-inverse",
+   "token": "colorBorderFocusOnInverse"
   }
  ]
 }

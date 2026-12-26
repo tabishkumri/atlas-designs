@@ -19013,6 +19013,16 @@
       }
      }
     }
+   },
+   "focus-ring": {
+    "$type": "color",
+    "$value": "{color.border.focus-on-inverse}",
+    "$description": "Focus ring on the inverse strip.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-utility-bar-focus-ring"
+     }
+    }
    }
   },
   "cta-band": {

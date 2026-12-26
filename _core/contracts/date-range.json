@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "date-range",
   "version": "1.0.0",
-  "atlas": "2.52",
+  "atlas": "2.53",
   "status": "stable",
   "description": "Inline range calendar with one or two months, optional presets, hover and keyboard preview and a live summary. Start and end submit as two values.",
   "root": {

@@ -35807,17 +35807,15 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "link hover",
-     "how": ".atlas-utility-bar__link:hover"
+     "how": "a link softens to the secondary inverse ink; the underline stays so hover is not the only cue"
     },
     {
      "name": "focus",
-     "how": ".atlas-utility-bar :focus-visible"
+     "how": "a keyboard focus inside the strip draws the inverse focus ring so it stays visible on the dark surface"
     }
    ],
    "tokens": [
-    "--atlas-color-border-focus-on-inverse",
-    "--atlas-color-text-inverse",
-    "--atlas-color-text-inverse-secondary",
+    "--atlas-component-utility-bar-focus-ring",
     "--atlas-component-utility-bar-note-text",
     "--atlas-component-utility-bar-root-bg",
     "--atlas-component-utility-bar-root-text",
@@ -35839,8 +35837,9 @@ window.ATLAS_DATA = {
     ],
     "wcag": [
      "1.3.1",
-     "1.4.3",
      "1.4.11",
+     "1.4.3",
+     "2.1.1",
      "2.4.7",
      "2.5.8"
     ],
@@ -36982,7 +36981,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 919,
+   "componentTokens": 920,
    "contracts": 116
   }
  },
@@ -37874,6 +37873,11 @@ window.ATLAS_DATA = {
    "version": "2.52",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.52: component review fixes for row-actions (113 of 116). One new component token covers the destructive item ink at rest and on hover and focus; states read as prose and cover hover, open and danger item; the WCAG list gains 2.4.7."
+  },
+  {
+   "version": "2.53",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.53: component review fixes for utility-bar (114 of 116). One new component token covers the focus ring on the inverse strip; the links read the root text token and hover reads the note ink token; states read as prose and cover link hover and focus; the WCAG list gains 2.1.1."
   }
  ],
  "colorPalettes": {
