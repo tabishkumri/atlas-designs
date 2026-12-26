@@ -1,6 +1,6 @@
-# Atlas Design 2.44, full documentation
+# Atlas Design 2.45, full documentation
 
-# Atlas Design 2.44: Overview
+# Atlas Design 2.45: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 851 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 854 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 851 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 854 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '2.44'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '2.45'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 2.44: Components
+# Atlas Design 2.45: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -3759,14 +3759,14 @@ Canonical:
 
 #### split-pane
 
-Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical,  safe. [See it live](index.html#c/split-pane).
+Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical, right-to-left safe. [See it live](index.html#c/split-pane).
 
 - **Use for:** Resizable master-detail, editor plus output, or list plus preview layouts.
 - **Not for:** Fixed layouts (use the layout primitives) or a panel that slides over content (drawer).
 - **Type:** component. **CSS section:** `split-pane`. **JS enhancer:** `split-pane`. **Native base:** div role=separator (window splitter). **Status:** stable.
 - **Anatomy:** `.atlas-split-pane`, `.atlas-split-pane__pane`, `.atlas-split-pane__separator`
 - **Variants:** `data-orientation` horizontal / vertical; `data-variant` bordered
-- **States:** collapsed (`[data-collapsed]`), dragging (`[data-dragging]`), disabled (`.atlas-split-pane__separator[aria-disabled="true"]`), not collapsible (`data-atlas-collapsible=false`)
+- **States:** collapsed (`data-collapsed hides the primary pane and lets the secondary take the space; Enter on the separator toggles it when the pane is collapsible`), dragging (`data-dragging while a pointer drag is live: the panes stop taking pointer events and the line takes the active colour`), disabled (`aria-disabled="true" on the separator drops the grip, keeps the line and stops dragging`), not collapsible (`data-atlas-collapsible="false" turns off Enter to collapse`), orientation (`data-orientation horizontal (side by side, primary at the inline start) or vertical (stacked, primary on top)`)
 - **Keyboard:** Tab: Focus the separator (one tab stop); ArrowRight: Side by side: grow the primary pane by one step; ArrowLeft: Side by side: shrink the primary pane by one step; ArrowDown, ArrowUp: Stacked: grow or shrink the primary pane by one step; PageUp, PageDown: Grow or shrink by four steps; Home, End: Primary pane to its minimum or maximum size; Enter: Collapse the primary pane, or restore it (unless data-atlas-collapsible="false")
 - **Accessibility:** APG Window Splitter (role=separator, focusable, aria-valuenow, aria-controls); roles separator; min target 24px (the separator is a 24px wide gutter with a centred line and grip). The separator is focusable with aria-valuenow, the primary pane size as a percentage of the space beside it. aria-controls names the primary pane. aria-orientation is vertical for side by side panes (the line is vertical) and horizontal for stacked panes, as in the APG pattern. Collapsing sets aria-valuenow to 0 with aria-valuetext "Collapsed" and makes the collapsed pane inert so its controls leave the tab order. The divider line is 3:1 against the surface and the grip is a shape, so the handle is visible without colour. Pointer dragging has a keyboard equivalent (2.5.7).
 - **Events:** `atlas:resize`
@@ -4086,7 +4086,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 2.44: Tokens
+# Atlas Design 2.45: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5574,7 +5574,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 851 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 854 tokens across 116 components.
 
 ### button
 
@@ -6883,6 +6883,9 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-split-pane-root-line` | `--atlas-color-border-strong` | `#70757b` | Split pane line. |
 | `--atlas-component-split-pane-root-bg` | `--atlas-color-bg-surface` | `#ffffff` | Split pane fill. |
 | `--atlas-component-split-pane-separator-bg` | `--atlas-color-bg-hover` | `#ebedef` | Split pane separator fill. |
+| `--atlas-component-split-pane-border` | `--atlas-color-border-default` | `#dbdee1` | Bordered variant outline and disabled line. |
+| `--atlas-component-split-pane-line-active` | `--atlas-color-action-primary-bg` | `#05588c` | Separator line on hover and while dragging. |
+| `--atlas-component-split-pane-focus-ring` | `--atlas-color-border-focus` | `#05588c` | Separator focus ring. |
 
 ### stat
 
@@ -7190,7 +7193,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 2.44: Accessibility
+# Atlas Design 2.45: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7344,7 +7347,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
 | 1.4.1 | 31 components |
 | 1.4.2 | media |
-| 1.4.3 | 79 components |
+| 1.4.3 | 80 components |
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
@@ -7509,7 +7512,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 2.44: Governance
+# Atlas Design 2.45: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7517,7 +7520,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.44 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.45 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7585,7 +7588,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 2.44: Platforms
+# Atlas Design 2.45: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7593,7 +7596,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 2.44, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 2.45, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

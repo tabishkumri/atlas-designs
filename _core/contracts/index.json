@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "2.44",
+  "atlas": "2.45",
   "count": 116,
   "contracts": [
     {
@@ -1341,7 +1341,7 @@
         ]
       },
       "file": "_core/contracts/split-pane.json",
-      "description": "Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical,  safe."
+      "description": "Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical, right-to-left safe."
     },
     {
       "name": "stat",

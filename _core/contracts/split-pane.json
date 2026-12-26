@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "split-pane",
   "version": "1.0.0",
-  "atlas": "2.44",
+  "atlas": "2.45",
   "status": "stable",
-  "description": "Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical,  safe.",
+  "description": "Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical, right-to-left safe.",
   "root": {
     "selector": ".atlas-split-pane",
     "el": [
@@ -81,16 +81,19 @@
   },
   "states": {
     "collapsed": {
-      "selector": "[data-collapsed]"
+      "selector": "data-collapsed hides the primary pane and lets the secondary take the space; Enter on the separator toggles it when the pane is collapsible"
     },
     "dragging": {
-      "selector": "[data-dragging]"
+      "selector": "data-dragging while a pointer drag is live: the panes stop taking pointer events and the line takes the active colour"
     },
     "disabled": {
-      "selector": ".atlas-split-pane__separator[aria-disabled=\"true\"]"
+      "selector": "aria-disabled=\"true\" on the separator drops the grip, keeps the line and stops dragging"
     },
     "not collapsible": {
-      "selector": "data-atlas-collapsible=false"
+      "selector": "data-atlas-collapsible=\"false\" turns off Enter to collapse"
+    },
+    "orientation": {
+      "selector": "data-orientation horizontal (side by side, primary at the inline start) or vertical (stacked, primary on top)"
     }
   },
   "a11y": {
@@ -140,7 +143,8 @@
       "2.4.7",
       "2.5.7",
       "2.5.8",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3"
     ],
     "minTarget": "24px (the separator is a 24px wide gutter with a centred line and grip)",
     "notes": [
@@ -159,7 +163,10 @@
   "tokens": [
     "--atlas-component-split-pane-root-line",
     "--atlas-component-split-pane-root-bg",
-    "--atlas-component-split-pane-separator-bg"
+    "--atlas-component-split-pane-separator-bg",
+    "--atlas-component-split-pane-border",
+    "--atlas-component-split-pane-line-active",
+    "--atlas-component-split-pane-focus-ring"
   ],
   "ai": {
     "usageHints": [

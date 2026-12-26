@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.44: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.45: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2088,6 +2088,9 @@
     --atlas-component-split-pane-root-line: var(--atlas-color-border-strong);
     --atlas-component-split-pane-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-split-pane-separator-bg: var(--atlas-color-bg-hover);
+    --atlas-component-split-pane-border: var(--atlas-color-border-default);
+    --atlas-component-split-pane-line-active: var(--atlas-color-action-primary-bg);
+    --atlas-component-split-pane-focus-ring: var(--atlas-color-border-focus);
     --atlas-component-stat-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-stat-root-border: var(--atlas-color-border-default);
     --atlas-component-stat-label-text: var(--atlas-color-text-secondary);
@@ -11588,7 +11591,7 @@
   .atlas-split-pane[data-orientation="horizontal"] { grid-template-columns: var(--_primary) var(--_sep) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
   .atlas-split-pane[data-orientation="vertical"] { grid-template-rows: var(--_primary) var(--_sep) minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
   .atlas-split-pane[data-variant="bordered"] {
-    border: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-default) solid var(--atlas-component-split-pane-border);
     border-radius: var(--atlas-radius-surface);
     background: var(--atlas-component-split-pane-root-bg);
     overflow: clip;
@@ -11634,17 +11637,17 @@
     box-sizing: border-box;
     border: var(--atlas-border-default) solid var(--_line);
     border-radius: var(--atlas-radius-pill);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-split-pane-root-bg);
   }
   .atlas-split-pane[data-orientation="vertical"] > .atlas-split-pane__separator::after { inline-size: var(--atlas-density-space-px32); block-size: var(--atlas-density-space-px8); }
   .atlas-split-pane__separator:hover,
-  .atlas-split-pane[data-dragging] > .atlas-split-pane__separator { --_line: var(--atlas-color-action-primary-bg); }
+  .atlas-split-pane[data-dragging] > .atlas-split-pane__separator { --_line: var(--atlas-component-split-pane-line-active); }
   .atlas-split-pane__separator:hover::before,
   .atlas-split-pane[data-dragging] > .atlas-split-pane__separator::before { inline-size: var(--atlas-border-heavy); }
   .atlas-split-pane[data-orientation="vertical"] > .atlas-split-pane__separator:hover::before,
   .atlas-split-pane[data-orientation="vertical"][data-dragging] > .atlas-split-pane__separator::before { inline-size: 100%; block-size: var(--atlas-border-heavy); }
-  .atlas-split-pane__separator:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-emphasis) * -1); background: var(--atlas-component-split-pane-separator-bg); }
-  .atlas-split-pane__separator[aria-disabled="true"] { cursor: default; --_line: var(--atlas-color-border-default); }
+  .atlas-split-pane__separator:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-component-split-pane-focus-ring); outline-offset: calc(var(--atlas-border-emphasis) * -1); background: var(--atlas-component-split-pane-separator-bg); }
+  .atlas-split-pane__separator[aria-disabled="true"] { cursor: default; --_line: var(--atlas-component-split-pane-border); }
   .atlas-split-pane__separator[aria-disabled="true"]::after { display: none; }
   .atlas-split-pane[data-dragging] { user-select: none; }
   .atlas-split-pane[data-dragging] > .atlas-split-pane__pane { pointer-events: none; }

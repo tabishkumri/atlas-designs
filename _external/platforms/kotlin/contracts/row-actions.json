@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "row-actions",
- "atlas": "2.44",
+ "atlas": "2.45",
  "status": "stable",
  "root": {
   "selector": ".atlas-row-actions",

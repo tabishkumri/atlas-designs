@@ -17997,6 +17997,36 @@
       }
      }
     }
+   },
+   "border": {
+    "$type": "color",
+    "$value": "{color.border.default}",
+    "$description": "Bordered variant outline and disabled line.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-split-pane-border"
+     }
+    }
+   },
+   "line-active": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Separator line on hover and while dragging.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-split-pane-line-active"
+     }
+    }
+   },
+   "focus-ring": {
+    "$type": "color",
+    "$value": "{color.border.focus}",
+    "$description": "Separator focus ring.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-split-pane-focus-ring"
+     }
+    }
    }
   },
   "stat": {

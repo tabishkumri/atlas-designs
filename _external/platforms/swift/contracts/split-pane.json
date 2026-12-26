@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "split-pane",
- "atlas": "2.44",
+ "atlas": "2.45",
  "status": "stable",
  "root": {
   "selector": ".atlas-split-pane",
@@ -74,16 +74,19 @@
  },
  "states": {
   "collapsed": {
-   "selector": "[data-collapsed]"
+   "selector": "data-collapsed hides the primary pane and lets the secondary take the space; Enter on the separator toggles it when the pane is collapsible"
   },
   "dragging": {
-   "selector": "[data-dragging]"
+   "selector": "data-dragging while a pointer drag is live: the panes stop taking pointer events and the line takes the active colour"
   },
   "disabled": {
-   "selector": ".atlas-split-pane__separator[aria-disabled=\"true\"]"
+   "selector": "aria-disabled=\"true\" on the separator drops the grip, keeps the line and stops dragging"
   },
   "not collapsible": {
-   "selector": "data-atlas-collapsible=false"
+   "selector": "data-atlas-collapsible=\"false\" turns off Enter to collapse"
+  },
+  "orientation": {
+   "selector": "data-orientation horizontal (side by side, primary at the inline start) or vertical (stacked, primary on top)"
   }
  },
  "slots": {
@@ -156,7 +159,8 @@
    "2.4.7",
    "2.5.7",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3"
   ],
   "minTarget": "24px (the separator is a 24px wide gutter with a centred line and grip)",
   "notes": [
@@ -181,6 +185,21 @@
    "ref": "--atlas-component-split-pane-separator-bg",
    "semantic": "color.bg.hover",
    "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-split-pane-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-split-pane-line-active",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-split-pane-focus-ring",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
   }
  ]
 }

@@ -33820,7 +33820,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "split-pane",
    "jsEnhancer": "split-pane",
-   "description": "Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical,  safe.",
+   "description": "Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical, right-to-left safe.",
    "native": "div role=separator (window splitter)",
    "js": "progressive",
    "anatomy": [
@@ -33855,19 +33855,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "collapsed",
-     "how": "[data-collapsed]"
+     "how": "data-collapsed hides the primary pane and lets the secondary take the space; Enter on the separator toggles it when the pane is collapsible"
     },
     {
      "name": "dragging",
-     "how": "[data-dragging]"
+     "how": "data-dragging while a pointer drag is live: the panes stop taking pointer events and the line takes the active colour"
     },
     {
      "name": "disabled",
-     "how": ".atlas-split-pane__separator[aria-disabled=\"true\"]"
+     "how": "aria-disabled=\"true\" on the separator drops the grip, keeps the line and stops dragging"
     },
     {
      "name": "not collapsible",
-     "how": "data-atlas-collapsible=false"
+     "how": "data-atlas-collapsible=\"false\" turns off Enter to collapse"
+    },
+    {
+     "name": "orientation",
+     "how": "data-orientation horizontal (side by side, primary at the inline start) or vertical (stacked, primary on top)"
     }
    ],
    "a11y": {
@@ -33893,7 +33897,8 @@ window.ATLAS_DATA = {
      "2.4.7",
      "2.5.7",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "dragAlternative": "Focus the separator and use arrow keys, Home, End, PageUp, PageDown; Enter or a double click collapses and restores the primary pane.",
     "minTarget": "24px (the separator is a 24px wide gutter with a centred line and grip)",
@@ -34004,10 +34009,9 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-surface",
-    "--atlas-color-border-default",
-    "--atlas-color-border-focus",
+    "--atlas-component-split-pane-border",
+    "--atlas-component-split-pane-focus-ring",
+    "--atlas-component-split-pane-line-active",
     "--atlas-component-split-pane-root-bg",
     "--atlas-component-split-pane-root-line",
     "--atlas-component-split-pane-separator-bg",
@@ -36963,7 +36967,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 851,
+   "componentTokens": 854,
    "contracts": 116
   }
  },
@@ -37815,6 +37819,11 @@ window.ATLAS_DATA = {
    "version": "2.44",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.44: component review fixes for sparkline (105 of 116). Two new component tokens cover the bar baseline and the data table divider (the table reads the sparkline ink and caption tokens; the dataviz series colours stay on their chart roles); states read as prose and cover table visible, no data, enhanced and series; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.45",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.45: component review fixes for split-pane (106 of 116). Three new component tokens cover the bordered outline and disabled line, the active separator line and the focus ring (the grip reads the frame fill token); the description no longer carries the clipped phrase and now reads right-to-left safe; states read as prose and cover collapsed, dragging, disabled, not collapsible and orientation; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {
