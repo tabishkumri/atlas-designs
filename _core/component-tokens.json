@@ -7828,6 +7828,76 @@
      }
     }
    }
+  },
+  "border-subtle": {
+   "$type": "color",
+   "$value": "{color.border.subtle}",
+   "$description": "Header divider.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-code-block-border-subtle"
+    }
+   }
+  },
+  "text-secondary": {
+   "$type": "color",
+   "$value": "{color.text.secondary}",
+   "$description": "Header and status ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-code-block-text-secondary"
+    }
+   }
+  },
+  "button-border": {
+   "$type": "color",
+   "$value": "{color.action.secondary.border}",
+   "$description": "Copy button outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-code-block-button-border"
+    }
+   }
+  },
+  "button-bg": {
+   "$type": "color",
+   "$value": "{color.action.secondary.bg}",
+   "$description": "Copy button fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-code-block-button-bg"
+    }
+   }
+  },
+  "button-text": {
+   "$type": "color",
+   "$value": "{color.action.secondary.text}",
+   "$description": "Copy button ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-code-block-button-text"
+    }
+   }
+  },
+  "button-bg-hover": {
+   "$type": "color",
+   "$value": "{color.action.secondary.bg-hover}",
+   "$description": "Copy button fill on hover.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-code-block-button-bg-hover"
+    }
+   }
+  },
+  "button-bg-active": {
+   "$type": "color",
+   "$value": "{color.action.secondary.bg-active}",
+   "$description": "Copy button fill while pressed.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-code-block-button-bg-active"
+    }
+   }
   }
  },
  "data-grid": {

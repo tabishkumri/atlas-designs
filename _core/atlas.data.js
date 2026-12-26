@@ -31081,19 +31081,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "ready",
-     "how": "[data-atlas-ready] once the copy button is wired"
+     "how": "JS sets data-atlas-ready on the figure once the copy button is wired"
     },
     {
      "name": "copied",
-     "how": "the status slot reads Copied, cleared after 2 s"
+     "how": "the status slot reads \"Copied\" and clears after 2 s"
     },
     {
      "name": "copy failed",
-     "how": "the status slot reads Copy failed"
+     "how": "the status slot reads \"Copy failed\""
     },
     {
      "name": "focus",
-     "how": ":focus-visible on the pre, which scrolls"
+     "how": "the pre takes the focus ring, offset inside so the scroller does not clip it, and scrolls with the arrow keys"
+    },
+    {
+     "name": "wrap",
+     "how": "data-wrap on the figure lets long lines wrap anywhere instead of scrolling sideways"
     }
    ],
    "events": [
@@ -31135,16 +31139,16 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-action-secondary-bg",
-    "--atlas-color-action-secondary-bg-active",
-    "--atlas-color-action-secondary-bg-hover",
-    "--atlas-color-action-secondary-border",
-    "--atlas-color-action-secondary-text",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-secondary",
+    "--atlas-component-code-block-border-subtle",
+    "--atlas-component-code-block-button-bg",
+    "--atlas-component-code-block-button-bg-active",
+    "--atlas-component-code-block-button-bg-hover",
+    "--atlas-component-code-block-button-border",
+    "--atlas-component-code-block-button-text",
     "--atlas-component-code-block-root-bg",
     "--atlas-component-code-block-root-border",
     "--atlas-component-code-block-root-text",
+    "--atlas-component-code-block-text-secondary",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
@@ -31174,7 +31178,9 @@ window.ATLAS_DATA = {
     "wcag": [
      "1.4.10",
      "2.1.1",
-     "4.1.3"
+     "4.1.3",
+     "1.4.3",
+     "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -36799,7 +36805,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 812,
+   "componentTokens": 819,
    "contracts": 116
   }
  },
@@ -37586,6 +37592,11 @@ window.ATLAS_DATA = {
    "version": "2.31",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.31: component review fixes for chart-frame (92 of 116). Four new component tokens cover the swatch outline, table divider, link ink and secondary text, and the surface strokes reuse the frame fill token (the dataviz series and scale colours stay on their chart colour roles, which the build requires a chart rule to read directly); states read as prose and cover focus, open, series, scales and narrow; the WCAG list gains 1.4.3 and 2.4.7."
+  },
+  {
+   "version": "2.32",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.32: component review fixes for code-block (93 of 116). Seven new component tokens cover the header divider, header and status ink, and the copy button outline, fill, ink, hover and pressed fills; states read as prose and cover ready, copied, copy failed, focus and wrap; the WCAG list gains 1.4.3 and 2.4.7."
   }
  ],
  "colorPalettes": {

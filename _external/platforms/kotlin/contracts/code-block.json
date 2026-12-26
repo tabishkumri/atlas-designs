@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "code-block",
- "atlas": "2.31",
+ "atlas": "2.32",
  "status": "stable",
  "root": {
   "selector": ".atlas-code-block",
@@ -35,16 +35,19 @@
  },
  "states": {
   "ready": {
-   "selector": "[data-atlas-ready] once the copy button is wired"
+   "selector": "JS sets data-atlas-ready on the figure once the copy button is wired"
   },
   "copied": {
-   "selector": "the status slot reads Copied, cleared after 2 s"
+   "selector": "the status slot reads \"Copied\" and clears after 2 s"
   },
   "copy failed": {
-   "selector": "the status slot reads Copy failed"
+   "selector": "the status slot reads \"Copy failed\""
   },
   "focus": {
-   "selector": ":focus-visible on the pre, which scrolls"
+   "selector": "the pre takes the focus ring, offset inside so the scroller does not clip it, and scrolls with the arrow keys"
+  },
+  "wrap": {
+   "selector": "data-wrap on the figure lets long lines wrap anywhere instead of scrolling sideways"
   }
  },
  "slots": {
@@ -99,7 +102,9 @@
   "wcag": [
    "1.4.10",
    "2.1.1",
-   "4.1.3"
+   "4.1.3",
+   "1.4.3",
+   "2.4.7"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
@@ -123,6 +128,41 @@
    "ref": "--atlas-component-code-block-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-code-block-border-subtle",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-code-block-text-secondary",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-code-block-button-border",
+   "semantic": "color.action.secondary.border",
+   "token": "colorActionSecondaryBorder"
+  },
+  {
+   "ref": "--atlas-component-code-block-button-bg",
+   "semantic": "color.action.secondary.bg",
+   "token": "colorActionSecondaryBg"
+  },
+  {
+   "ref": "--atlas-component-code-block-button-text",
+   "semantic": "color.action.secondary.text",
+   "token": "colorActionSecondaryText"
+  },
+  {
+   "ref": "--atlas-component-code-block-button-bg-hover",
+   "semantic": "color.action.secondary.bg-hover",
+   "token": "colorActionSecondaryBgHover"
+  },
+  {
+   "ref": "--atlas-component-code-block-button-bg-active",
+   "semantic": "color.action.secondary.bg-active",
+   "token": "colorActionSecondaryBgActive"
   }
  ]
 }

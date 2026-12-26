@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.31: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.32: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2010,6 +2010,13 @@
     --atlas-component-code-block-root-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-code-block-root-text: var(--atlas-color-text-primary);
     --atlas-component-code-block-root-border: var(--atlas-color-border-default);
+    --atlas-component-code-block-border-subtle: var(--atlas-color-border-subtle);
+    --atlas-component-code-block-text-secondary: var(--atlas-color-text-secondary);
+    --atlas-component-code-block-button-border: var(--atlas-color-action-secondary-border);
+    --atlas-component-code-block-button-bg: var(--atlas-color-action-secondary-bg);
+    --atlas-component-code-block-button-text: var(--atlas-color-action-secondary-text);
+    --atlas-component-code-block-button-bg-hover: var(--atlas-color-action-secondary-bg-hover);
+    --atlas-component-code-block-button-bg-active: var(--atlas-color-action-secondary-bg-active);
     --atlas-component-data-grid-root-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-data-grid-editor-bg: var(--atlas-color-bg-surface);
     --atlas-component-data-grid-resize-buttons-bg: var(--atlas-color-bg-surface-raised);
@@ -9455,10 +9462,10 @@
     color: var(--atlas-component-code-block-root-text);
     overflow: hidden;
   }
-  .atlas-code-block__header { display: flex; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-px12); padding-block: var(--atlas-density-space-px4); padding-inline: var(--atlas-density-control-padding-x); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-code-block__header { display: flex; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-px12); padding-block: var(--atlas-density-space-px4); padding-inline: var(--atlas-density-control-padding-x); border-block-end: var(--atlas-border-default) solid var(--atlas-component-code-block-border-subtle); color: var(--atlas-component-code-block-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-code-block__lang { letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
   .atlas-code-block__tools { display: flex; align-items: center; gap: var(--atlas-density-space-px8); }
-  .atlas-code-block__status { color: var(--atlas-color-text-secondary); }
+  .atlas-code-block__status { color: var(--atlas-component-code-block-text-secondary); }
   .atlas-code-block__status:empty { display: none; }
   .atlas-code-block__copy {
     display: inline-flex;
@@ -9467,15 +9474,15 @@
     min-block-size: var(--atlas-size-control-sm);
     min-inline-size: var(--atlas-size-icon-lg);
     padding-inline: var(--atlas-density-space-px8);
-    border: var(--atlas-border-default) solid var(--atlas-color-action-secondary-border);
+    border: var(--atlas-border-default) solid var(--atlas-component-code-block-button-border);
     border-radius: var(--atlas-radius-inner);
-    background: var(--atlas-color-action-secondary-bg);
-    color: var(--atlas-color-action-secondary-text);
+    background: var(--atlas-component-code-block-button-bg);
+    color: var(--atlas-component-code-block-button-text);
     font: inherit;
     cursor: pointer;
   }
-  .atlas-code-block__copy:hover { background: var(--atlas-color-action-secondary-bg-hover); }
-  .atlas-code-block__copy:active { background: var(--atlas-color-action-secondary-bg-active); }
+  .atlas-code-block__copy:hover { background: var(--atlas-component-code-block-button-bg-hover); }
+  .atlas-code-block__copy:active { background: var(--atlas-component-code-block-button-bg-active); }
   .atlas-code-block__copy svg { inline-size: var(--atlas-size-icon-xs); block-size: var(--atlas-size-icon-xs); fill: none; stroke: currentColor; }
   @media (pointer: coarse) { .atlas-code-block__copy { min-block-size: var(--atlas-size-tap-target); } }
 

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "switch",
   "version": "1.0.0",
-  "atlas": "2.31",
+  "atlas": "2.32",
   "status": "stable",
   "description": "On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger.",
   "root": {
