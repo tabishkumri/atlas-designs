@@ -2453,6 +2453,76 @@
       "cssVar": "--atlas-component-password-field-input-text"
      }
     }
+   },
+   "border": {
+    "$type": "color",
+    "$value": "{color.border.input}",
+    "$description": "Input outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-password-field-input-border"
+     }
+    }
+   },
+   "placeholder": {
+    "$type": "color",
+    "$value": "{color.text.placeholder}",
+    "$description": "Placeholder ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-password-field-input-placeholder"
+     }
+    }
+   },
+   "invalid": {
+    "$type": "color",
+    "$value": "{color.border.danger}",
+    "$description": "Invalid outline and inset ring.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-password-field-input-invalid"
+     }
+    }
+   },
+   "readonly-bg": {
+    "$type": "color",
+    "$value": "{color.bg.input-readonly}",
+    "$description": "Read-only fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-password-field-input-readonly-bg"
+     }
+    }
+   },
+   "readonly-border": {
+    "$type": "color",
+    "$value": "{color.border.default}",
+    "$description": "Read-only outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-password-field-input-readonly-border"
+     }
+    }
+   },
+   "disabled-bg": {
+    "$type": "color",
+    "$value": "{color.bg.disabled}",
+    "$description": "Disabled fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-password-field-input-disabled-bg"
+     }
+    }
+   },
+   "disabled-border": {
+    "$type": "color",
+    "$value": "{color.border.subtle}",
+    "$description": "Disabled outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-password-field-input-disabled-border"
+     }
+    }
    }
   },
   "toggle": {
@@ -2464,6 +2534,36 @@
      "atlas": {
       "cssVar": "--atlas-component-password-field-toggle-text"
      }
+    }
+   },
+   "bg-hover": {
+    "$type": "color",
+    "$value": "{color.action.ghost.bg-hover}",
+    "$description": "Toggle hover fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-password-field-toggle-bg-hover"
+     }
+    }
+   },
+   "bg-active": {
+    "$type": "color",
+    "$value": "{color.action.ghost.bg-active}",
+    "$description": "Toggle pressed fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-password-field-toggle-bg-active"
+     }
+    }
+   }
+  },
+  "text-disabled": {
+   "$type": "color",
+   "$value": "{color.text.disabled}",
+   "$description": "Disabled input and toggle ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-password-field-text-disabled"
     }
    }
   }

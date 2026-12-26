@@ -16912,18 +16912,18 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-none",
-    "--atlas-color-action-ghost-bg-active",
-    "--atlas-color-action-ghost-bg-hover",
-    "--atlas-color-bg-disabled",
-    "--atlas-color-bg-input-readonly",
-    "--atlas-color-border-danger",
-    "--atlas-color-border-default",
-    "--atlas-color-border-input",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-placeholder",
     "--atlas-component-password-field-input-bg",
+    "--atlas-component-password-field-input-border",
+    "--atlas-component-password-field-input-disabled-bg",
+    "--atlas-component-password-field-input-disabled-border",
+    "--atlas-component-password-field-input-invalid",
+    "--atlas-component-password-field-input-placeholder",
+    "--atlas-component-password-field-input-readonly-bg",
+    "--atlas-component-password-field-input-readonly-border",
     "--atlas-component-password-field-input-text",
+    "--atlas-component-password-field-text-disabled",
+    "--atlas-component-password-field-toggle-bg-active",
+    "--atlas-component-password-field-toggle-bg-hover",
     "--atlas-component-password-field-toggle-text",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-px2",
@@ -16937,14 +16937,14 @@ window.ATLAS_DATA = {
     "--atlas-size-tap-target",
     "--atlas-size-target-min",
     "--atlas-space-inline-tight",
+    "--atlas-typography-body-base-family",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-base-weight",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
     "--atlas-typography-body-small-leading",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h5-leading",
-    "--atlas-typography-heading-h5-size",
-    "--atlas-typography-heading-h6-family",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-typography-heading-h6-weight"
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Native input with toggle button",
@@ -16961,7 +16961,8 @@ window.ATLAS_DATA = {
      "2.4.7",
      "2.5.8",
      "3.3.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "minTarget": "24px",
     "notes": [
@@ -36556,7 +36557,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 669,
+   "componentTokens": 679,
    "contracts": 116
   }
  },
@@ -37208,6 +37209,11 @@ window.ATLAS_DATA = {
    "version": "1.104.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.104.0: component review fixes for pagination (65 of 116), first pass. The pager text moves from the heading-h6 size to the body-base size and leading; the current page fill and outline and the disabled link ink move to three new component tokens (the hover and current ink reads the existing link text token), and the spec token list follows the stylesheet; states read as prose and cover current, hover, disabled and focus; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7."
+  },
+  {
+   "version": "1.105.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.105.0: component review fixes for password-field (66 of 116), first pass. The input text moves from the heading-h6 role to body-base and the large size from heading-h5 to body-large; the outline, placeholder ink, invalid outline, read-only fill and outline, disabled fill and outline, disabled ink and the toggle hover and active fills move to ten new component tokens (the disabled ink is one token read by the input and the toggle), and the spec token list follows the stylesheet; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

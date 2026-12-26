@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.104.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.105.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1509,7 +1509,17 @@
     --atlas-component-number-field-input-text: var(--atlas-color-text-primary);
     --atlas-component-password-field-input-bg: var(--atlas-color-bg-surface);
     --atlas-component-password-field-input-text: var(--atlas-color-text-primary);
+    --atlas-component-password-field-input-border: var(--atlas-color-border-input);
+    --atlas-component-password-field-input-placeholder: var(--atlas-color-text-placeholder);
+    --atlas-component-password-field-input-invalid: var(--atlas-color-border-danger);
+    --atlas-component-password-field-input-readonly-bg: var(--atlas-color-bg-input-readonly);
+    --atlas-component-password-field-input-readonly-border: var(--atlas-color-border-default);
+    --atlas-component-password-field-input-disabled-bg: var(--atlas-color-bg-disabled);
+    --atlas-component-password-field-input-disabled-border: var(--atlas-color-border-subtle);
     --atlas-component-password-field-toggle-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-password-field-toggle-bg-hover: var(--atlas-color-action-ghost-bg-hover);
+    --atlas-component-password-field-toggle-bg-active: var(--atlas-color-action-ghost-bg-active);
+    --atlas-component-password-field-text-disabled: var(--atlas-color-text-disabled);
     --atlas-component-pin-input-cell-bg: var(--atlas-color-bg-surface);
     --atlas-component-pin-input-cell-border: var(--atlas-color-border-input);
     --atlas-component-pin-input-input-text: var(--atlas-color-text-primary);
@@ -4831,20 +4841,20 @@
   .atlas-password-field[data-size="sm"] { --_h: var(--atlas-size-control-sm); }
   .atlas-password-field[data-size="lg"] { --_h: var(--atlas-size-control-lg); }
   .atlas-password-field[data-size="sm"] .atlas-password-field__input { padding-block: var(--atlas-density-space-px2); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
-  .atlas-password-field[data-size="lg"] .atlas-password-field__input { font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
+  .atlas-password-field[data-size="lg"] .atlas-password-field__input { font-size: var(--atlas-typography-body-large-size); line-height: var(--atlas-typography-body-large-leading); }
 
-  .atlas-password-field__input { box-sizing: border-box; flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; min-block-size: var(--_h); margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline-start: var(--atlas-density-control-padding-x); padding-inline-end: calc(max(var(--_h), var(--atlas-size-target-min)) + var(--atlas-density-space-px8)); border: var(--atlas-border-default) solid var(--atlas-color-border-input); border-radius: var(--atlas-radius-control); background: var(--atlas-component-password-field-input-bg); color: var(--atlas-component-password-field-input-text); font-family: var(--atlas-typography-heading-h6-family); font-size: var(--atlas-typography-heading-h6-size); font-weight: var(--atlas-typography-heading-h6-weight); line-height: var(--atlas-typography-heading-h6-leading); direction: ltr; text-align: start; }
+  .atlas-password-field__input { box-sizing: border-box; flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; min-block-size: var(--_h); margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline-start: var(--atlas-density-control-padding-x); padding-inline-end: calc(max(var(--_h), var(--atlas-size-target-min)) + var(--atlas-density-space-px8)); border: var(--atlas-border-default) solid var(--atlas-component-password-field-input-border); border-radius: var(--atlas-radius-control); background: var(--atlas-component-password-field-input-bg); color: var(--atlas-component-password-field-input-text); font-family: var(--atlas-typography-body-base-family); font-size: var(--atlas-typography-body-base-size); font-weight: var(--atlas-typography-body-base-weight); line-height: var(--atlas-typography-body-base-leading); direction: ltr; text-align: start; }
 
-  .atlas-password-field__input::placeholder { color: var(--atlas-color-text-placeholder); opacity: 1; }
+  .atlas-password-field__input::placeholder { color: var(--atlas-component-password-field-input-placeholder); opacity: 1; }
   .atlas-password-field__input:is([aria-invalid="true"], :user-invalid) {
-    border-color: var(--atlas-color-border-danger);
-    box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-border-danger);
+    border-color: var(--atlas-component-password-field-input-invalid);
+    box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-component-password-field-input-invalid);
   }
-  .atlas-password-field__input[readonly] { background: var(--atlas-color-bg-input-readonly); border-color: var(--atlas-color-border-default); }
+  .atlas-password-field__input[readonly] { background: var(--atlas-component-password-field-input-readonly-bg); border-color: var(--atlas-component-password-field-input-readonly-border); }
   .atlas-password-field__input:disabled {
-    background: var(--atlas-color-bg-disabled);
-    border-color: var(--atlas-color-border-subtle);
-    color: var(--atlas-color-text-disabled);
+    background: var(--atlas-component-password-field-input-disabled-bg);
+    border-color: var(--atlas-component-password-field-input-disabled-border);
+    color: var(--atlas-component-password-field-text-disabled);
     cursor: not-allowed;
   }
   .atlas-password-field__input[aria-busy="true"] { cursor: progress; }
@@ -4869,9 +4879,9 @@
     font: inherit;
     cursor: pointer;
   }
-  .atlas-password-field__toggle:hover { background: var(--atlas-color-action-ghost-bg-hover); }
-  .atlas-password-field__toggle:active { background: var(--atlas-color-action-ghost-bg-active); }
-  .atlas-password-field__toggle:disabled { color: var(--atlas-color-text-disabled); background: transparent; cursor: not-allowed; }
+  .atlas-password-field__toggle:hover { background: var(--atlas-component-password-field-toggle-bg-hover); }
+  .atlas-password-field__toggle:active { background: var(--atlas-component-password-field-toggle-bg-active); }
+  .atlas-password-field__toggle:disabled { color: var(--atlas-component-password-field-text-disabled); background: transparent; cursor: not-allowed; }
   .atlas-password-field__toggle > svg {
     inline-size: var(--atlas-size-icon-sm);
     block-size: var(--atlas-size-icon-sm);
