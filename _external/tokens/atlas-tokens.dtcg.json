@@ -13027,6 +13027,186 @@
       }
      }
     }
+   },
+   "brand-bg": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Brand tone disc fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-banner-brand-bg"
+     }
+    }
+   },
+   "brand-on": {
+    "$type": "color",
+    "$value": "{color.action.primary.text}",
+    "$description": "Brand tone disc glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-banner-brand-on"
+     }
+    }
+   },
+   "brand-soft-bg": {
+    "$type": "color",
+    "$value": "{color.bg.brand-subtle}",
+    "$description": "Brand tone wash for the soft appearance.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-banner-brand-soft-bg"
+     }
+    }
+   },
+   "info": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.status.info.solid-bg}",
+     "$description": "Info tone disc fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-info-bg"
+      }
+     }
+    },
+    "on": {
+     "$type": "color",
+     "$value": "{color.status.info.solid-text}",
+     "$description": "Info tone disc glyph.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-info-on"
+      }
+     }
+    },
+    "soft-bg": {
+     "$type": "color",
+     "$value": "{color.status.info.bg}",
+     "$description": "Info tone wash for the soft appearance.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-info-soft-bg"
+      }
+     }
+    }
+   },
+   "success": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.status.success.solid-bg}",
+     "$description": "Success tone disc fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-success-bg"
+      }
+     }
+    },
+    "on": {
+     "$type": "color",
+     "$value": "{color.status.success.solid-text}",
+     "$description": "Success tone disc glyph.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-success-on"
+      }
+     }
+    },
+    "soft-bg": {
+     "$type": "color",
+     "$value": "{color.status.success.bg}",
+     "$description": "Success tone wash for the soft appearance.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-success-soft-bg"
+      }
+     }
+    }
+   },
+   "warning": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.status.warning.solid-bg}",
+     "$description": "Warning tone disc fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-warning-bg"
+      }
+     }
+    },
+    "on": {
+     "$type": "color",
+     "$value": "{color.status.warning.solid-text}",
+     "$description": "Warning tone disc glyph.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-warning-on"
+      }
+     }
+    },
+    "soft-bg": {
+     "$type": "color",
+     "$value": "{color.status.warning.bg}",
+     "$description": "Warning tone wash for the soft appearance.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-warning-soft-bg"
+      }
+     }
+    }
+   },
+   "danger": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.status.danger.solid-bg}",
+     "$description": "Danger tone disc fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-danger-bg"
+      }
+     }
+    },
+    "on": {
+     "$type": "color",
+     "$value": "{color.status.danger.solid-text}",
+     "$description": "Danger tone disc glyph.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-danger-on"
+      }
+     }
+    },
+    "soft-bg": {
+     "$type": "color",
+     "$value": "{color.status.danger.bg}",
+     "$description": "Danger tone wash for the soft appearance.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-danger-soft-bg"
+      }
+     }
+    }
+   },
+   "neutral": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.text.secondary}",
+     "$description": "Neutral tone disc fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-neutral-bg"
+      }
+     }
+    },
+    "soft-bg": {
+     "$type": "color",
+     "$value": "{color.bg.surface-sunken}",
+     "$description": "Neutral tone wash for the soft appearance.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-banner-neutral-soft-bg"
+      }
+     }
+    }
    }
   },
   "bottom-navigation": {

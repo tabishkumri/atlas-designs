@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "alert",
   "version": "1.0.0",
-  "atlas": "1.87.0",
+  "atlas": "1.88.0",
   "status": "stable",
   "description": "Inline message with a tone, icon and text. Tone via data-tone (info, success, warning, danger, neutral, brand); appearance via data-appearance: surface (default, neutral surface with a tone edge bar), soft (tone wash), solid (tone fill) or outline (tone outline on the page). Static by default; add role only when it appears dynamically.",
   "root": {

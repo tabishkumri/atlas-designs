@@ -1,6 +1,6 @@
-# Atlas Design 1.87.0, full documentation
+# Atlas Design 1.88.0, full documentation
 
-# Atlas Design 1.87.0: Overview
+# Atlas Design 1.88.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 534 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 551 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 534 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 551 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.87.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.88.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.87.0: Components
+# Atlas Design 1.88.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1746,14 +1746,14 @@ Persistent page-level notice across the width of a page or section. Tone via dat
 - **Type:** component. **CSS section:** `banner`. **JS enhancer:** `banner`. **Native base:** section[aria-label]. **Status:** stable.
 - **Anatomy:** `.atlas-banner`, `.atlas-banner__icon` (optional), `.atlas-banner__text`, `.atlas-banner__actions` (optional), `.atlas-banner__dismiss` (optional)
 - **Variants:** `data-tone` brand / neutral / info / success / warning / danger; `data-appearance` surface / soft / solid
-- **States:** hidden (`[hidden]`)
-- **Keyboard:** Enter / Space: Activate dismiss
-- **Accessibility:** Region (labelled); roles region; min target 24px (44px on coarse pointers). Do not use role=banner: reserved for the page header landmark Not sticky by design (a sticky banner hides focus); apps that need it must add scroll-padding Persisting the dismissal is the app job: listen for atlas:dismiss Exposed to machines: aria-label names the region and data-tone carries the tone.
+- **States:** hidden (`the banner carries hidden: it takes no space and is not announced`), dismiss hover (`the dismiss button takes the hover fill and shows its outline on hover`), focus (`:focus-visible draws the shared 2px focus ring on the dismiss button and the action links`)
+- **Keyboard:** Enter / Space: Activate the dismiss button or an action link when focused; Tab / Shift+Tab: Move between the action links and the dismiss button
+- **Accessibility:** Region (labelled); roles region; min target 24px (44px on coarse pointers). Do not use role=banner: reserved for the page header landmark Not sticky by design (a sticky banner hides focus); apps that need it must add scroll-padding Persisting the dismissal is the app job: listen for atlas:dismiss Exposed to machines: aria-label names the region and data-tone carries the tone. The dismiss button is a real <button type="button"> with an aria-label, and the icon is aria-hidden. Icon plus text carries the tone, colour is secondary.
 - **Events:** `atlas:beforeclose`, `atlas:dismiss`
 - **API:** attributes `data-tone`, `data-atlas-dismiss`
-- **Do:** Give the section an aria-label naming the notice; Link to detail instead of long text
-- **Don't:** Use role=banner; Show several at once
-- **Notes:** section with aria-label, not role=banner. Machine contract: data-tone names the tone, the message is real text inside the labelled region, and aria-label says what the banner is about. Choosing (How do I tell the user something?): Does it affect the whole product or session? → Banner (<section class="atlas-banner">).
+- **Do:** Give the section an aria-label naming the notice; Link to detail instead of long text; Say what to do next, in the action link or the text; Give the dismiss button an aria-label
+- **Don't:** Use role=banner; Show several at once; Rely on the tone colour alone; the icon and text carry it; Make it sticky without scroll padding for keyboard focus
+- **Notes:** section with aria-label, not role=banner. Tone via data-tone: brand (default), neutral, info, success, warning or danger. Appearance via data-appearance: surface (default), soft or solid. The dismiss button needs data-atlas-dismiss and an aria-label; listen for atlas:dismiss to persist the close. Machine contract: data-tone names the tone, the message is real text inside the labelled region, and aria-label says what the banner is about. Choosing (How do I tell the user something?): Does it affect the whole product or session? → Banner (<section class="atlas-banner">).
 - **Related:** alert, toast
 
 Basic:
@@ -4084,7 +4084,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.87.0: Tokens
+# Atlas Design 1.88.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5572,7 +5572,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 534 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 551 tokens across 116 components.
 
 ### button
 
@@ -6176,6 +6176,23 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-banner-root-bg` | `--atlas-color-bg-surface` | `#ffffff` | Banner fill. |
 | `--atlas-component-banner-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Banner text and icon ink. |
 | `--atlas-component-banner-root-border` | `--atlas-color-border-default` | `#dbdee1` | Banner outline colour. |
+| `--atlas-component-banner-brand-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Brand tone disc fill. |
+| `--atlas-component-banner-brand-on` | `--atlas-color-action-primary-text` | `#ffffff` | Brand tone disc glyph. |
+| `--atlas-component-banner-brand-soft-bg` | `--atlas-color-bg-brand-subtle` | `#dff0ff` | Brand tone wash for the soft appearance. |
+| `--atlas-component-banner-info-bg` | `--atlas-color-status-info-solid-bg` | `#005759` | Info tone disc fill. |
+| `--atlas-component-banner-info-on` | `--atlas-color-status-info-solid-text` | `#ffffff` | Info tone disc glyph. |
+| `--atlas-component-banner-info-soft-bg` | `--atlas-color-status-info-bg` | `#d2ecec` | Info tone wash for the soft appearance. |
+| `--atlas-component-banner-success-bg` | `--atlas-color-status-success-solid-bg` | `#08743a` | Success tone disc fill. |
+| `--atlas-component-banner-success-on` | `--atlas-color-status-success-solid-text` | `#ffffff` | Success tone disc glyph. |
+| `--atlas-component-banner-success-soft-bg` | `--atlas-color-status-success-bg` | `#d5eeda` | Success tone wash for the soft appearance. |
+| `--atlas-component-banner-warning-bg` | `--atlas-color-status-warning-solid-bg` | `#934c00` | Warning tone disc fill. |
+| `--atlas-component-banner-warning-on` | `--atlas-color-status-warning-solid-text` | `#ffffff` | Warning tone disc glyph. |
+| `--atlas-component-banner-warning-soft-bg` | `--atlas-color-status-warning-bg` | `#f8e4d0` | Warning tone wash for the soft appearance. |
+| `--atlas-component-banner-danger-bg` | `--atlas-color-status-danger-solid-bg` | `#d5322f` | Danger tone disc fill. |
+| `--atlas-component-banner-danger-on` | `--atlas-color-status-danger-solid-text` | `#ffffff` | Danger tone disc glyph. |
+| `--atlas-component-banner-danger-soft-bg` | `--atlas-color-status-danger-bg` | `#ffddd9` | Danger tone wash for the soft appearance. |
+| `--atlas-component-banner-neutral-bg` | `--atlas-color-text-secondary` | `#2d3135` | Neutral tone disc fill. |
+| `--atlas-component-banner-neutral-soft-bg` | `--atlas-color-bg-surface-sunken` | `#ebedef` | Neutral tone wash for the soft appearance. |
 
 ### bottom-navigation
 
@@ -6871,7 +6888,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.87.0: Accessibility
+# Atlas Design 1.88.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7029,7 +7046,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
-| 1.4.11 | 59 components |
+| 1.4.11 | 60 components |
 | 1.4.12 | textarea, layout |
 | 1.4.13 | command-palette, context-menu, hover-card, menu, menubar, popover, toggletip, tooltip |
 | 2.1.1 | 80 components |
@@ -7042,7 +7059,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 2.4.4 | bottom-navigation, link, pagination, notification-row |
 | 2.4.5 | toc |
 | 2.4.6 | page-header, prose, row-actions, hero |
-| 2.4.7 | 50 components |
+| 2.4.7 | 51 components |
 | 2.4.8 | breadcrumb, sidenav, toc |
 | 2.4.10 | prose |
 | 2.4.11 | 16 components |
@@ -7117,7 +7134,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [accordion](index.html#c/accordion) | Enter / Space: Toggle the section (native summary behaviour); ArrowDown / ArrowUp: Move focus to the next or previous summary, wrapping at the ends; Home / End: Move focus to the first or last summary; Tab / Shift+Tab: Move focus to the next or previous summary or control |
 | [alert](index.html#c/alert) | Enter / Space: Activate the dismiss button or an action link when focused; Tab / Shift+Tab: Move between the action links and the dismiss button |
 | [alert-dialog](index.html#c/alert-dialog) | Tab / Shift+Tab: Cycle inside the dialog; Enter / Space: Activate the focused footer button; Escape: Cancel (unless data-atlas-escape="block") |
-| [banner](index.html#c/banner) | Enter / Space: Activate dismiss |
+| [banner](index.html#c/banner) | Enter / Space: Activate the dismiss button or an action link when focused; Tab / Shift+Tab: Move between the action links and the dismiss button |
 | [bottom-navigation](index.html#c/bottom-navigation) | Tab / Shift+Tab: Move between destinations; Enter: Follow the link (button items: Enter or Space) |
 | [bottom-sheet](index.html#c/bottom-sheet) | Tab / Shift+Tab: Cycle through the controls inside (modal: trapped by the browser); Escape: Close the sheet, focus returns to the opener; ArrowUp / ArrowDown (on the handle button): Next taller / shorter snap height; Home / End (on the handle button): Shortest / tallest snap height; Enter / Space (on the handle button): Cycle to the next snap height |
 | [breadcrumb](index.html#c/breadcrumb) | Enter: Follow link |
@@ -7190,7 +7207,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.87.0: Governance
+# Atlas Design 1.88.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7198,7 +7215,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.87.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.88.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7266,7 +7283,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.87.0: Platforms
+# Atlas Design 1.88.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7274,7 +7291,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.87.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.88.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

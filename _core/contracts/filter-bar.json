@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "filter-bar",
   "version": "1.0.0",
-  "atlas": "1.87.0",
+  "atlas": "1.88.0",
   "status": "stable",
   "description": "Row of applied filter chips with remove buttons, an Add filter menu and Clear all. Announces changes, keeps focus, wraps in narrow containers.",
   "root": {

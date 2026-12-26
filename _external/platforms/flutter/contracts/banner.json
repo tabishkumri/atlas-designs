@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "banner",
- "atlas": "1.87.0",
+ "atlas": "1.88.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-banner",
@@ -68,7 +68,13 @@
  },
  "states": {
   "hidden": {
-   "selector": "[hidden]"
+   "selector": "the banner carries hidden: it takes no space and is not announced"
+  },
+  "dismiss hover": {
+   "selector": "the dismiss button takes the hover fill and shows its outline on hover"
+  },
+  "focus": {
+   "selector": ":focus-visible draws the shared 2px focus ring on the dismiss button and the action links"
   }
  },
  "slots": {
@@ -120,13 +126,19 @@
   "keyboard": [
    {
     "keys": "Enter / Space",
-    "action": "Activate dismiss"
+    "action": "Activate the dismiss button or an action link when focused"
+   },
+   {
+    "keys": "Tab / Shift+Tab",
+    "action": "Move between the action links and the dismiss button"
    }
   ],
   "wcag": [
    "1.4.1",
    "1.4.3",
+   "1.4.11",
    "2.1.1",
+   "2.4.7",
    "2.4.11",
    "2.5.8"
   ],
@@ -135,7 +147,9 @@
    "Do not use role=banner: reserved for the page header landmark",
    "Not sticky by design (a sticky banner hides focus); apps that need it must add scroll-padding",
    "Persisting the dismissal is the app job: listen for atlas:dismiss",
-   "Exposed to machines: aria-label names the region and data-tone carries the tone."
+   "Exposed to machines: aria-label names the region and data-tone carries the tone.",
+   "The dismiss button is a real <button type=\"button\"> with an aria-label, and the icon is aria-hidden.",
+   "Icon plus text carries the tone, colour is secondary."
   ]
  },
  "tokens": [
@@ -153,6 +167,91 @@
    "ref": "--atlas-component-banner-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-banner-brand-bg",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-banner-brand-on",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-banner-brand-soft-bg",
+   "semantic": "color.bg.brand-subtle",
+   "token": "colorBgBrandSubtle"
+  },
+  {
+   "ref": "--atlas-component-banner-info-bg",
+   "semantic": "color.status.info.solid-bg",
+   "token": "colorStatusInfoSolidBg"
+  },
+  {
+   "ref": "--atlas-component-banner-info-on",
+   "semantic": "color.status.info.solid-text",
+   "token": "colorStatusInfoSolidText"
+  },
+  {
+   "ref": "--atlas-component-banner-info-soft-bg",
+   "semantic": "color.status.info.bg",
+   "token": "colorStatusInfoBg"
+  },
+  {
+   "ref": "--atlas-component-banner-success-bg",
+   "semantic": "color.status.success.solid-bg",
+   "token": "colorStatusSuccessSolidBg"
+  },
+  {
+   "ref": "--atlas-component-banner-success-on",
+   "semantic": "color.status.success.solid-text",
+   "token": "colorStatusSuccessSolidText"
+  },
+  {
+   "ref": "--atlas-component-banner-success-soft-bg",
+   "semantic": "color.status.success.bg",
+   "token": "colorStatusSuccessBg"
+  },
+  {
+   "ref": "--atlas-component-banner-warning-bg",
+   "semantic": "color.status.warning.solid-bg",
+   "token": "colorStatusWarningSolidBg"
+  },
+  {
+   "ref": "--atlas-component-banner-warning-on",
+   "semantic": "color.status.warning.solid-text",
+   "token": "colorStatusWarningSolidText"
+  },
+  {
+   "ref": "--atlas-component-banner-warning-soft-bg",
+   "semantic": "color.status.warning.bg",
+   "token": "colorStatusWarningBg"
+  },
+  {
+   "ref": "--atlas-component-banner-danger-bg",
+   "semantic": "color.status.danger.solid-bg",
+   "token": "colorStatusDangerSolidBg"
+  },
+  {
+   "ref": "--atlas-component-banner-danger-on",
+   "semantic": "color.status.danger.solid-text",
+   "token": "colorStatusDangerSolidText"
+  },
+  {
+   "ref": "--atlas-component-banner-danger-soft-bg",
+   "semantic": "color.status.danger.bg",
+   "token": "colorStatusDangerBg"
+  },
+  {
+   "ref": "--atlas-component-banner-neutral-bg",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-banner-neutral-soft-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
   }
  ]
 }

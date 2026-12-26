@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "banner",
   "version": "1.0.0",
-  "atlas": "1.87.0",
+  "atlas": "1.88.0",
   "status": "stable",
   "description": "Persistent page-level notice across the width of a page or section. Tone via data-tone (brand, neutral, info, success, warning, danger); appearance via data-appearance: surface (default), soft or solid. Optional dismiss. Not the banner landmark.",
   "root": {
@@ -81,7 +81,13 @@
   },
   "states": {
     "hidden": {
-      "selector": "[hidden]"
+      "selector": "the banner carries hidden: it takes no space and is not announced"
+    },
+    "dismiss hover": {
+      "selector": "the dismiss button takes the hover fill and shows its outline on hover"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the shared 2px focus ring on the dismiss button and the action links"
     }
   },
   "a11y": {
@@ -96,13 +102,19 @@
     "keyboard": [
       {
         "keys": "Enter / Space",
-        "action": "Activate dismiss"
+        "action": "Activate the dismiss button or an action link when focused"
+      },
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move between the action links and the dismiss button"
       }
     ],
     "wcag": [
       "1.4.1",
       "1.4.3",
+      "1.4.11",
       "2.1.1",
+      "2.4.7",
       "2.4.11",
       "2.5.8"
     ],
@@ -111,7 +123,9 @@
       "Do not use role=banner: reserved for the page header landmark",
       "Not sticky by design (a sticky banner hides focus); apps that need it must add scroll-padding",
       "Persisting the dismissal is the app job: listen for atlas:dismiss",
-      "Exposed to machines: aria-label names the region and data-tone carries the tone."
+      "Exposed to machines: aria-label names the region and data-tone carries the tone.",
+      "The dismiss button is a real <button type=\"button\"> with an aria-label, and the icon is aria-hidden.",
+      "Icon plus text carries the tone, colour is secondary."
     ]
   },
   "events": [
@@ -128,11 +142,31 @@
   "tokens": [
     "--atlas-component-banner-root-bg",
     "--atlas-component-banner-root-text",
-    "--atlas-component-banner-root-border"
+    "--atlas-component-banner-root-border",
+    "--atlas-component-banner-brand-bg",
+    "--atlas-component-banner-brand-on",
+    "--atlas-component-banner-brand-soft-bg",
+    "--atlas-component-banner-info-bg",
+    "--atlas-component-banner-info-on",
+    "--atlas-component-banner-info-soft-bg",
+    "--atlas-component-banner-success-bg",
+    "--atlas-component-banner-success-on",
+    "--atlas-component-banner-success-soft-bg",
+    "--atlas-component-banner-warning-bg",
+    "--atlas-component-banner-warning-on",
+    "--atlas-component-banner-warning-soft-bg",
+    "--atlas-component-banner-danger-bg",
+    "--atlas-component-banner-danger-on",
+    "--atlas-component-banner-danger-soft-bg",
+    "--atlas-component-banner-neutral-bg",
+    "--atlas-component-banner-neutral-soft-bg"
   ],
   "ai": {
     "usageHints": [
       "section with aria-label, not role=banner",
+      "Tone via data-tone: brand (default), neutral, info, success, warning or danger",
+      "Appearance via data-appearance: surface (default), soft or solid",
+      "The dismiss button needs data-atlas-dismiss and an aria-label; listen for atlas:dismiss to persist the close",
       "Machine contract: data-tone names the tone, the message is real text inside the labelled region, and aria-label says what the banner is about.",
       "Choosing (How do I tell the user something?): Does it affect the whole product or session? → Banner (<section class=\"atlas-banner\">)."
     ],

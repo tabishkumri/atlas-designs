@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "tooltip",
- "atlas": "1.87.0",
+ "atlas": "1.88.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-tooltip",

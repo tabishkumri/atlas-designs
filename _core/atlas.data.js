@@ -22300,37 +22300,44 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "hidden",
-     "how": "[hidden]"
+     "how": "the banner carries hidden: it takes no space and is not announced"
+    },
+    {
+     "name": "dismiss hover",
+     "how": "the dismiss button takes the hover fill and shows its outline on hover"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible draws the shared 2px focus ring on the dismiss button and the action links"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-heavy",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-action-primary-text",
-    "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
-    "--atlas-color-bg-surface",
-    "--atlas-color-bg-surface-sunken",
     "--atlas-color-border-default",
-    "--atlas-color-status-danger-bg",
-    "--atlas-color-status-danger-solid-bg",
-    "--atlas-color-status-danger-solid-text",
-    "--atlas-color-status-info-bg",
-    "--atlas-color-status-info-solid-bg",
-    "--atlas-color-status-info-solid-text",
-    "--atlas-color-status-success-bg",
-    "--atlas-color-status-success-solid-bg",
-    "--atlas-color-status-success-solid-text",
-    "--atlas-color-status-warning-bg",
-    "--atlas-color-status-warning-solid-bg",
-    "--atlas-color-status-warning-solid-text",
     "--atlas-color-text-link",
     "--atlas-color-text-link-hover",
-    "--atlas-color-text-secondary",
+    "--atlas-component-banner-brand-bg",
+    "--atlas-component-banner-brand-on",
+    "--atlas-component-banner-brand-soft-bg",
+    "--atlas-component-banner-danger-bg",
+    "--atlas-component-banner-danger-on",
+    "--atlas-component-banner-danger-soft-bg",
+    "--atlas-component-banner-info-bg",
+    "--atlas-component-banner-info-on",
+    "--atlas-component-banner-info-soft-bg",
+    "--atlas-component-banner-neutral-bg",
+    "--atlas-component-banner-neutral-soft-bg",
     "--atlas-component-banner-root-bg",
     "--atlas-component-banner-root-border",
     "--atlas-component-banner-root-text",
+    "--atlas-component-banner-success-bg",
+    "--atlas-component-banner-success-on",
+    "--atlas-component-banner-success-soft-bg",
+    "--atlas-component-banner-warning-bg",
+    "--atlas-component-banner-warning-on",
+    "--atlas-component-banner-warning-soft-bg",
     "--atlas-density-gap-control",
     "--atlas-density-space-px10",
     "--atlas-density-space-px12",
@@ -22342,9 +22349,8 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
     "--atlas-state-pressed",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-typography-quote-leading"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size"
    ],
    "a11y": {
     "pattern": "Region (labelled)",
@@ -22357,7 +22363,9 @@ window.ATLAS_DATA = {
     "wcag": [
      "1.4.1",
      "1.4.3",
+     "1.4.11",
      "2.1.1",
+     "2.4.7",
      "2.4.11",
      "2.5.8"
     ],
@@ -22366,13 +22374,19 @@ window.ATLAS_DATA = {
      "Do not use role=banner: reserved for the page header landmark",
      "Not sticky by design (a sticky banner hides focus); apps that need it must add scroll-padding",
      "Persisting the dismissal is the app job: listen for atlas:dismiss",
-     "Exposed to machines: aria-label names the region and data-tone carries the tone."
+     "Exposed to machines: aria-label names the region and data-tone carries the tone.",
+     "The dismiss button is a real <button type=\"button\"> with an aria-label, and the icon is aria-hidden.",
+     "Icon plus text carries the tone, colour is secondary."
     ]
    },
    "keyboard": [
     {
      "keys": "Enter / Space",
-     "action": "Activate dismiss"
+     "action": "Activate the dismiss button or an action link when focused"
+    },
+    {
+     "keys": "Tab / Shift+Tab",
+     "action": "Move between the action links and the dismiss button"
     }
    ],
    "events": [
@@ -22409,11 +22423,15 @@ window.ATLAS_DATA = {
    "doDont": {
     "do": [
      "Give the section an aria-label naming the notice",
-     "Link to detail instead of long text"
+     "Link to detail instead of long text",
+     "Say what to do next, in the action link or the text",
+     "Give the dismiss button an aria-label"
     ],
     "dont": [
      "Use role=banner",
-     "Show several at once"
+     "Show several at once",
+     "Rely on the tone colour alone; the icon and text carry it",
+     "Make it sticky without scroll padding for keyboard focus"
     ]
    },
    "related": [
@@ -22423,6 +22441,9 @@ window.ATLAS_DATA = {
    "ai": {
     "usageHints": [
      "section with aria-label, not role=banner",
+     "Tone via data-tone: brand (default), neutral, info, success, warning or danger",
+     "Appearance via data-appearance: surface (default), soft or solid",
+     "The dismiss button needs data-atlas-dismiss and an aria-label; listen for atlas:dismiss to persist the close",
      "Machine contract: data-tone names the tone, the message is real text inside the labelled region, and aria-label says what the banner is about.",
      "Choosing (How do I tell the user something?): Does it affect the whole product or session? → Banner (<section class=\"atlas-banner\">)."
     ],
@@ -36369,7 +36390,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 534,
+   "componentTokens": 551,
    "contracts": 116
   }
  },
@@ -36936,6 +36957,11 @@ window.ATLAS_DATA = {
    "version": "1.87.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.87.0: component review fixes for alert-dialog (48 of 116), first pass. The dialog text moves from the heading-h6 role to body-base and the title from the pull-quote role to heading-h5; the four tone discs, the scrim, the elevation and the description ink move to eleven new component tokens, and the spec token list follows the stylesheet; states read as prose and cover closed and open, the backdrop and focus; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7; the keyboard table adds Enter / Space; Do's, Don'ts, notes and usage hints are expanded; a new example shows the warning tone with the safe action focused."
+  },
+  {
+   "version": "1.88.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.88.0: component review fixes for banner (49 of 116), first pass. The banner text moves from the heading-h6 role to body-base and the icon and dismiss margins read the body-base leading instead of the pull-quote leading; the six tone discs and their soft washes move to seventeen new component tokens (the neutral glyph reads the root fill token, since the build keeps one token per value) beside the three root tokens, and the spec token list follows the stylesheet; states read as prose and cover hidden, the dismiss hover and focus; the WCAG list gains 1.4.11 and 2.4.7; the keyboard table adds Tab; Do's, Don'ts, notes and usage hints are expanded."
   }
  ],
  "colorPalettes": {
