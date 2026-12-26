@@ -18967,6 +18967,16 @@
       }
      }
     }
+   },
+   "danger-text": {
+    "$type": "color",
+    "$value": "{color.action.danger-ghost.text}",
+    "$description": "Destructive item ink, at rest and on hover and focus.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-row-actions-danger-text"
+     }
+    }
    }
   },
   "utility-bar": {

@@ -35640,15 +35640,15 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "hover",
-     "how": ".atlas-row-actions__trigger:hover"
+     "how": "the trigger darkens to its hover ink; the hovered menu item fills with the shared menu hover fill"
     },
     {
      "name": "open",
-     "how": ":popover-open on .atlas-row-actions__menu"
+     "how": "the popover menu opens from the trigger under the cell and lists the actions with the destructive item last behind a separator"
     },
     {
      "name": "danger item",
-     "how": ".atlas-menu__item[data-variant=\"danger\"]"
+     "how": "data-variant=\"danger\" on the last menu item sets its ink to the destructive ink and its hover surface to the danger fill"
     }
    ],
    "api": {
@@ -35695,7 +35695,7 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-color-action-danger-ghost-text",
+    "--atlas-component-row-actions-danger-text",
     "--atlas-component-row-actions-menu-bg",
     "--atlas-component-row-actions-trigger-text",
     "--atlas-component-row-actions-trigger-text-hover"
@@ -35714,11 +35714,12 @@ window.ATLAS_DATA = {
     ],
     "wcag": [
      "1.3.1",
-     "1.4.3",
      "1.4.11",
+     "1.4.3",
      "2.1.1",
      "2.4.3",
      "2.4.6",
+     "2.4.7",
      "2.5.3",
      "2.5.8",
      "4.1.2"
@@ -36981,7 +36982,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 918,
+   "componentTokens": 919,
    "contracts": 116
   }
  },
@@ -37868,6 +37869,11 @@ window.ATLAS_DATA = {
    "version": "2.51",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.51: component review fixes for export-menu (112 of 116). The description ink reads the format text token, the last direct role read in the section; states read as prose and cover open, item disabled and hover. No component token was added; the CSS audit line count is corrected to the built 13,618 lines."
+  },
+  {
+   "version": "2.52",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.52: component review fixes for row-actions (113 of 116). One new component token covers the destructive item ink at rest and on hover and focus; states read as prose and cover hover, open and danger item; the WCAG list gains 2.4.7."
   }
  ],
  "colorPalettes": {

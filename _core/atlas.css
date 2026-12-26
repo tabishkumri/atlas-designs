@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.51: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.52: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2181,6 +2181,7 @@
     --atlas-component-row-actions-trigger-text: var(--atlas-color-icon-secondary);
     --atlas-component-row-actions-trigger-text-hover: var(--atlas-color-icon-primary);
     --atlas-component-row-actions-menu-bg: var(--atlas-color-action-danger-ghost-bg-hover);
+    --atlas-component-row-actions-danger-text: var(--atlas-color-action-danger-ghost-text);
     --atlas-component-utility-bar-root-bg: var(--atlas-color-bg-inverse);
     --atlas-component-utility-bar-root-text: var(--atlas-color-text-inverse);
     --atlas-component-utility-bar-note-text: var(--atlas-color-text-inverse-secondary);
@@ -13008,10 +13009,10 @@
   .atlas-row-actions__trigger:hover { color: var(--atlas-component-row-actions-trigger-text-hover); }
   .atlas-row-actions__menu { --atlas-menu-min-inline-size: 12rem; }
   /* The last item takes things away: its ink, its hover surface and the separator above it all say so. */
-  .atlas-row-actions__menu .atlas-menu__item[data-variant="danger"] { color: var(--atlas-color-action-danger-ghost-text); }
+  .atlas-row-actions__menu .atlas-menu__item[data-variant="danger"] { color: var(--atlas-component-row-actions-danger-text); }
   .atlas-row-actions__menu .atlas-menu__item[data-variant="danger"]:is(:hover, :focus-visible) {
     background: var(--atlas-component-row-actions-menu-bg);
-    color: var(--atlas-color-action-danger-ghost-text);
+    color: var(--atlas-component-row-actions-danger-text);
   }
 }
 
