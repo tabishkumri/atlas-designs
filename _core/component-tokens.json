@@ -4763,6 +4763,36 @@
       "cssVar": "--atlas-component-hover-card-root-border"
      }
     }
+   },
+   "shadow": {
+    "$type": "shadow",
+    "$value": "{elevation.4}",
+    "$description": "Hover card elevation.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-hover-card-root-shadow"
+     }
+    }
+   }
+  },
+  "muted-text": {
+   "$type": "color",
+   "$value": "{color.text.secondary}",
+   "$description": "Subtitle, body and meta ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-hover-card-muted-text"
+    }
+   }
+  },
+  "divider": {
+   "$type": "color",
+   "$value": "{color.border.subtle}",
+   "$description": "Footer top divider.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-hover-card-divider"
+    }
    }
   }
  },

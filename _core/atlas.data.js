@@ -6202,7 +6202,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-4",
    "l": "semantic",
    "t": "shadow",
-   "d": "Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by fab, hover-card, toast and tour.",
+   "d": "Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by fab, toast and tour.",
    "m": {
     "theme:light": [
      "",
@@ -24433,36 +24433,37 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": ":popover-open"
+     "how": "the card is :popover-open in the top layer, placed beside its trigger"
     },
     {
      "name": "trigger-expanded",
-     "how": "[aria-expanded=true]"
+     "how": "the trigger link carries aria-expanded=\"true\": its dotted underline turns solid"
     },
     {
      "name": "placed",
-     "how": "[data-placed]"
+     "how": "data-placed is set once the position helper has anchored the card; until then it stays hidden"
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-hover-card-divider",
+    "--atlas-component-hover-card-muted-text",
     "--atlas-component-hover-card-root-bg",
     "--atlas-component-hover-card-root-border",
+    "--atlas-component-hover-card-root-shadow",
     "--atlas-component-hover-card-root-text",
     "--atlas-density-gap-control",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
-    "--atlas-elevation-4",
     "--atlas-hover-card-max-inline-size",
     "--atlas-hover-card-padding",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-surface",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h6-leading",
@@ -24484,7 +24485,9 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.4.3",
      "2.4.11",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3",
+     "2.4.7"
     ],
     "minTarget": "24px for controls inside",
     "notes": [
@@ -24496,20 +24499,12 @@ window.ATLAS_DATA = {
    },
    "keyboard": [
     {
-     "keys": "Tab (to trigger)",
-     "action": "Focus the trigger; the card opens"
-    },
-    {
-     "keys": "Tab (from trigger)",
-     "action": "Move into the card links and buttons, then on"
-    },
-    {
      "keys": "Escape",
-     "action": "Close the card, focus stays"
+     "action": "Dismiss the card; focus stays on the trigger"
     },
     {
-     "keys": "Enter (on trigger)",
-     "action": "Follow the link (the keyboard alternative)"
+     "keys": "Tab / Shift+Tab",
+     "action": "Move from the trigger into the card and on out of it (focus is never trapped)"
     }
    ],
    "events": [
@@ -36484,7 +36479,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 607,
+   "componentTokens": 610,
    "contracts": 116
   }
  },
@@ -37096,6 +37091,11 @@ window.ATLAS_DATA = {
    "version": "1.96.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.96.0: component review fixes for drawer (57 of 116), first pass. The drawer text moves from the heading-h6 role to body-base and the title from the pull-quote role to heading-h5; the elevation, the scrim, the body ink, the footer divider and the close button ink and its hover and pressed fills move to seven new component tokens, and the spec token list follows the stylesheet; states read as prose and cover open, modal, focus and motion; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7."
+  },
+  {
+   "version": "1.97.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.97.0: component review fixes for hover-card (58 of 116), first pass. The card text moves from the heading-h6 role to body-base; the elevation, the muted subtitle, body and meta ink, and the footer divider move to three new component tokens (the title reads the root text token), and the spec token list follows the stylesheet; states read as prose and cover open, the expanded trigger and placement; the WCAG list gains 1.4.3 and 2.4.7; the keyboard table names Escape and the non-trapping Tab order."
   }
  ],
  "colorPalettes": {

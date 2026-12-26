@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "hover-card",
- "atlas": "1.96.0",
+ "atlas": "1.97.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-hover-card",
@@ -60,13 +60,13 @@
  },
  "states": {
   "open": {
-   "selector": ":popover-open"
+   "selector": "the card is :popover-open in the top layer, placed beside its trigger"
   },
   "trigger-expanded": {
-   "selector": "[aria-expanded=true]"
+   "selector": "the trigger link carries aria-expanded=\"true\": its dotted underline turns solid"
   },
   "placed": {
-   "selector": "[data-placed]"
+   "selector": "data-placed is set once the position helper has anchored the card; until then it stays hidden"
   }
  },
  "slots": {
@@ -130,20 +130,12 @@
   "requiredAttrs": [],
   "keyboard": [
    {
-    "keys": "Tab (to trigger)",
-    "action": "Focus the trigger; the card opens"
-   },
-   {
-    "keys": "Tab (from trigger)",
-    "action": "Move into the card links and buttons, then on"
-   },
-   {
     "keys": "Escape",
-    "action": "Close the card, focus stays"
+    "action": "Dismiss the card; focus stays on the trigger"
    },
    {
-    "keys": "Enter (on trigger)",
-    "action": "Follow the link (the keyboard alternative)"
+    "keys": "Tab / Shift+Tab",
+    "action": "Move from the trigger into the card and on out of it (focus is never trapped)"
    }
   ],
   "wcag": [
@@ -151,7 +143,9 @@
    "2.1.1",
    "2.4.3",
    "2.4.11",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3",
+   "2.4.7"
   ],
   "minTarget": "24px for controls inside",
   "notes": [
@@ -176,6 +170,21 @@
    "ref": "--atlas-component-hover-card-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-hover-card-root-shadow",
+   "semantic": "elevation.4",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-hover-card-muted-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-hover-card-divider",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
   }
  ]
 }
