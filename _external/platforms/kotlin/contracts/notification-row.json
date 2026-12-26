@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "notification-row",
- "atlas": "2.49",
+ "atlas": "2.50",
  "status": "stable",
  "root": {
   "selector": ".atlas-notification-row",
@@ -74,13 +74,16 @@
  },
  "states": {
   "unread": {
-   "selector": ".atlas-notification-row[data-unread=\"true\"]"
+   "selector": "data-unread=\"true\" on the row gives it the brand wash, the strong edge and the dot before the title, and the list count counts it"
   },
   "hover": {
-   "selector": ".atlas-notification-row:hover"
+   "selector": "the row fills with the hover colour and the title underlines"
   },
   "focus": {
-   "selector": ":has(.atlas-notification-row__title:focus-visible) on the row"
+   "selector": "tabbing to the title draws the focus ring around the whole row while the title keeps no outline of its own"
+  },
+  "tone": {
+   "selector": "data-tone on the icon fills its disc with the info, success, warning or danger tone"
   }
  },
  "slots": {
@@ -177,6 +180,7 @@
    "1.4.11",
    "2.1.1",
    "2.4.4",
+   "2.4.7",
    "2.5.8",
    "4.1.2"
   ],
@@ -185,7 +189,8 @@
    "The count is a status region, so it is announced once when it changes, not per row",
    "The list carries aria-label so it can be told apart from other lists on the page",
    "The row's focus ring comes from the title's :focus-visible, drawn on the row",
-   "Unread is a dot plus the count in words, so it is never colour alone"
+   "Unread is a dot plus the count in words, so it is never colour alone",
+   "In forced colors the unread dot paints Highlight, so unread stays visible on each row"
   ]
  },
  "tokens": [
@@ -203,6 +208,101 @@
    "ref": "--atlas-component-notification-row-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-notification-row-secondary-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-notification-row-hover-bg",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-notification-row-unread-bg",
+   "semantic": "color.bg.brand-muted",
+   "token": "colorBgBrandMuted"
+  },
+  {
+   "ref": "--atlas-component-notification-row-unread-border",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-notification-row-unread-dot",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-notification-row-focus-ring",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-notification-row-icon-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-notification-row-icon-ink",
+   "semantic": "color.icon.secondary",
+   "token": "colorIconSecondary"
+  },
+  {
+   "ref": "--atlas-component-notification-row-info-bg",
+   "semantic": "color.status.info.bg",
+   "token": "colorStatusInfoBg"
+  },
+  {
+   "ref": "--atlas-component-notification-row-info-icon",
+   "semantic": "color.status.info.icon",
+   "token": "colorStatusInfoIcon"
+  },
+  {
+   "ref": "--atlas-component-notification-row-success-bg",
+   "semantic": "color.status.success.bg",
+   "token": "colorStatusSuccessBg"
+  },
+  {
+   "ref": "--atlas-component-notification-row-success-icon",
+   "semantic": "color.status.success.icon",
+   "token": "colorStatusSuccessIcon"
+  },
+  {
+   "ref": "--atlas-component-notification-row-warning-bg",
+   "semantic": "color.status.warning.bg",
+   "token": "colorStatusWarningBg"
+  },
+  {
+   "ref": "--atlas-component-notification-row-warning-icon",
+   "semantic": "color.status.warning.icon",
+   "token": "colorStatusWarningIcon"
+  },
+  {
+   "ref": "--atlas-component-notification-row-danger-bg",
+   "semantic": "color.status.danger.bg",
+   "token": "colorStatusDangerBg"
+  },
+  {
+   "ref": "--atlas-component-notification-row-danger-icon",
+   "semantic": "color.status.danger.icon",
+   "token": "colorStatusDangerIcon"
+  },
+  {
+   "ref": "--atlas-component-notification-row-link-text",
+   "semantic": "color.text.link",
+   "token": "colorTextLink"
+  },
+  {
+   "ref": "--atlas-component-notification-row-link-hover",
+   "semantic": "color.text.link-hover",
+   "token": "colorTextLinkHover"
+  },
+  {
+   "ref": "--atlas-component-notification-row-time-text",
+   "semantic": "color.text.tertiary",
+   "token": "colorTextTertiary"
   }
  ]
 }

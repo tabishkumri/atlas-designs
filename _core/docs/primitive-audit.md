@@ -1,13 +1,15 @@
 <!-- Source file, not generated: node _core/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Primitive token audit
 
-Audit of all 304 primitive tokens in `_core/primitives.json` for Atlas Design 2.49 (27 December 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into the semantic layer.
+Audit of all 304 primitive tokens in `_core/primitives.json` for Atlas Design 2.50 (27 December 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into the semantic layer.
 
 **Counts:** 304 audited = **254 stable** + **0 experimental** + **50 deprecated**. Stable tokens are inherited by the semantic layer, the high-contrast overrides or a kept alias, or are kept as a defined scale step with a clear purpose; experimental tokens are labelled in the docs and held for review before promotion; deprecated tokens are old names kept as working aliases to their replacement for the governance deprecation window.
 
-**Verification status:** verified for 2.49 — the header, every count and the token statuses match `_core/primitives.json` as built, and the build fails if this header, the counts or this line drift from the release.
+**Verification status:** verified for 2.50 — the header, every count and the token statuses match `_core/primitives.json` as built, and the build fails if this header, the counts or this line drift from the release.
 
 **Status vocabulary:** every token carries one of three statuses. **stable** (no `$extensions.atlas.status`), **experimental** (`$extensions.atlas.status: "experimental"`, usable but may change before promotion), **deprecated** (`$extensions.atlas.status: "deprecated"`, still shipped and checked but no longer recommended; its description names the replacement, and every deprecated token names its removal release 2.0.0 in `$extensions.atlas.removalVersion` and carries `"$deprecated": true`). The build rejects any other value and rejects a deprecated token without a removal release.
+
+**What changed in 2.50:** no primitive token changed. The 2.50 release is the notification-row review: nineteen component tokens alias the list count and body text, the unread fill, edge and dot, the hover fill, the focus ring, the icon disc and ink, the four tone pairs, the title link inks and the timestamp. Tokens, components and contracts otherwise stay as they were in 2.49.
 
 **What changed in 2.49:** no primitive token changed. The 2.49 release is the timeline review: five component tokens alias the connector line and the four marker tones. Tokens, components and contracts otherwise stay as they were in 2.48.
 

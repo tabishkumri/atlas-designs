@@ -35231,7 +35231,7 @@ window.ATLAS_DATA = {
     }
    ],
    "variants": {
-    "data-tone": [
+    "icon data-tone": [
      "info",
      "success",
      "warning",
@@ -35244,15 +35244,19 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "unread",
-     "how": ".atlas-notification-row[data-unread=\"true\"]"
+     "how": "data-unread=\"true\" on the row gives it the brand wash, the strong edge and the dot before the title, and the list count counts it"
     },
     {
      "name": "hover",
-     "how": ".atlas-notification-row:hover"
+     "how": "the row fills with the hover colour and the title underlines"
     },
     {
      "name": "focus",
-     "how": ":has(.atlas-notification-row__title:focus-visible) on the row"
+     "how": "tabbing to the title draws the focus ring around the whole row while the title keeps no outline of its own"
+    },
+    {
+     "name": "tone",
+     "how": "data-tone on the icon fills its disc with the info, success, warning or danger tone"
     }
    ],
    "events": [
@@ -35292,7 +35296,8 @@ window.ATLAS_DATA = {
      "The count lives in the list, not in the rows: the enhancer counts data-unread=\"true\" and writes All read, 1 unread or N unread",
      "The row's hover and focus ring belong to the row because the title's link covers it, so a row is one target",
      "The unread dot is drawn by the stylesheet on the title, so it costs no extra element",
-     "timestamps use <time datetime> and the short form the screen needs"
+     "timestamps use <time datetime> and the short form the screen needs",
+     "data-tone sits on the icon span, not the row, and fills its disc with the chosen tone"
     ],
     "whenToUse": "A notifications centre, an alerts panel, the last few things that happened on an account.",
     "whenNotToUse": "A message that interrupts: use toast or alert. A list that never changes: use list.",
@@ -35304,28 +35309,28 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-brand-muted",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-surface-sunken",
-    "--atlas-color-border-focus",
-    "--atlas-color-border-strong",
-    "--atlas-color-icon-secondary",
-    "--atlas-color-status-danger-bg",
-    "--atlas-color-status-danger-icon",
-    "--atlas-color-status-info-bg",
-    "--atlas-color-status-info-icon",
-    "--atlas-color-status-success-bg",
-    "--atlas-color-status-success-icon",
-    "--atlas-color-status-warning-bg",
-    "--atlas-color-status-warning-icon",
-    "--atlas-color-text-link",
-    "--atlas-color-text-link-hover",
-    "--atlas-color-text-secondary",
-    "--atlas-color-text-tertiary",
+    "--atlas-component-notification-row-danger-bg",
+    "--atlas-component-notification-row-danger-icon",
+    "--atlas-component-notification-row-focus-ring",
+    "--atlas-component-notification-row-hover-bg",
+    "--atlas-component-notification-row-icon-bg",
+    "--atlas-component-notification-row-icon-ink",
+    "--atlas-component-notification-row-info-bg",
+    "--atlas-component-notification-row-info-icon",
+    "--atlas-component-notification-row-link-hover",
+    "--atlas-component-notification-row-link-text",
     "--atlas-component-notification-row-root-bg",
     "--atlas-component-notification-row-root-border",
     "--atlas-component-notification-row-root-text",
+    "--atlas-component-notification-row-secondary-text",
+    "--atlas-component-notification-row-success-bg",
+    "--atlas-component-notification-row-success-icon",
+    "--atlas-component-notification-row-time-text",
+    "--atlas-component-notification-row-unread-bg",
+    "--atlas-component-notification-row-unread-border",
+    "--atlas-component-notification-row-unread-dot",
+    "--atlas-component-notification-row-warning-bg",
+    "--atlas-component-notification-row-warning-icon",
     "--atlas-density-space-px12",
     "--atlas-density-space-px2",
     "--atlas-density-space-px4",
@@ -35353,7 +35358,6 @@ window.ATLAS_DATA = {
     ],
     "aria": [
      "aria-label",
-     "data-unread",
      "role=status"
     ],
     "wcag": [
@@ -35362,6 +35366,7 @@ window.ATLAS_DATA = {
      "1.4.11",
      "2.1.1",
      "2.4.4",
+     "2.4.7",
      "2.5.8",
      "4.1.2"
     ],
@@ -35370,7 +35375,8 @@ window.ATLAS_DATA = {
      "The count is a status region, so it is announced once when it changes, not per row",
      "The list carries aria-label so it can be told apart from other lists on the page",
      "The row's focus ring comes from the title's :focus-visible, drawn on the row",
-     "Unread is a dot plus the count in words, so it is never colour alone"
+     "Unread is a dot plus the count in words, so it is never colour alone",
+     "In forced colors the unread dot paints Highlight, so unread stays visible on each row"
     ]
    },
    "keyboard": [
@@ -35386,11 +35392,11 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Two unread rows and one already read",
-     "html": "<div class=\"atlas-notification-list\" data-atlas-notification-list>\n  <p class=\"atlas-notification-list__count\" role=\"status\">2 unread</p>\n  <ul class=\"atlas-notification-list__items\" aria-label=\"Notifications\">\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"success\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4.5 10.5 3.5 3.5 7.5-8\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-salary\">Salary credited</a>\n          <p class=\"atlas-notification-row__body\">$1,84,500.00 from Meridian Systems arrived in the operating account.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T09:12\">09:12</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"warning\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3.5 17.5 17h-15z\"/><path d=\"M10 8v4M10 14.5v.5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-limit\">Daily limit nearly used</a>\n          <p class=\"atlas-notification-row__body\">2,000.00 USD of the 20,000.00 USD daily transfer limit is left.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-14T18:40\">Yesterday</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-statement\">November statement is ready</a>\n          <p class=\"atlas-notification-row__body\"><time datetime=\"2026-11-01\">01/Nov/2026</time> to <time datetime=\"2026-11-30\">30/Nov/2026</time>, all four accounts.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-12\">12 Dec</time>\n      </div>\n    </li>\n  </ul>\n</div>"
+     "html": "<div class=\"atlas-notification-list\" data-atlas-notification-list>\n  <p class=\"atlas-notification-list__count\" role=\"status\">2 unread</p>\n  <ul class=\"atlas-notification-list__items\" aria-label=\"Notifications\">\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"success\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4.5 10.5 3.5 3.5 7.5-8\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-salary\">Salary credited</a>\n          <p class=\"atlas-notification-row__body\">$184,500.00 from Meridian Systems arrived in the operating account.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T09:12\">09:12</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"warning\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3.5 17.5 17h-15z\"/><path d=\"M10 8v4M10 14.5v.5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-limit\">Daily limit nearly used</a>\n          <p class=\"atlas-notification-row__body\">Daily transfer limit left: 2,000.00 USD of 20,000.00 USD.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-14T18:40\">Yesterday</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-statement\">November statement is ready</a>\n          <p class=\"atlas-notification-row__body\"><time datetime=\"2026-11-01\">01/Nov/2026</time> to <time datetime=\"2026-11-30\">30/Nov/2026</time>, all four accounts.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-12\">12 Dec</time>\n      </div>\n    </li>\n  </ul>\n</div>"
     },
     {
      "title": "Everything read, and a failure the customer must act on",
-     "html": "<div class=\"atlas-notification-list\" data-atlas-notification-list>\n  <p class=\"atlas-notification-list__count\" role=\"status\">All read</p>\n  <ul class=\"atlas-notification-list__items\" aria-label=\"Notifications\">\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"danger\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10\" cy=\"10\" r=\"7.5\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-failed\">Transfer returned</a>\n          <p class=\"atlas-notification-row__body\">The receiving provider returned 2,400.00 USD to Japan Lee. No money left the account.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T11:02\">11:02</time>\n      </div>\n    </li>\n  </ul>\n</div>"
+     "html": "<div class=\"atlas-notification-list\" data-atlas-notification-list>\n  <p class=\"atlas-notification-list__count\" role=\"status\">All read</p>\n  <ul class=\"atlas-notification-list__items\" aria-label=\"Notifications\">\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"danger\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10\" cy=\"10\" r=\"7.5\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-failed\">Transfer returned</a>\n          <p class=\"atlas-notification-row__body\">The receiving provider returned 2,400.00 USD to the sender. No money left the account.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T11:02\">11:02</time>\n      </div>\n    </li>\n  </ul>\n</div>"
     }
    ]
   },
@@ -36976,7 +36982,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 899,
+   "componentTokens": 918,
    "contracts": 116
   }
  },
@@ -37853,6 +37859,11 @@ window.ATLAS_DATA = {
    "version": "2.49",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.49: component review fixes for timeline (110 of 116). Five new component tokens cover the connector line and marker edge with the current outline, and the brand, success, warning and danger markers (the body copy reads the time ink token); states read as prose and cover current and tone; the WCAG list gains 1.4.3 and 1.4.11."
+  },
+  {
+   "version": "2.50",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.50: component review fixes for notification-row (111 of 116). Nineteen new component tokens cover the list count and row body text, the unread fill, edge and dot, the hover fill, the focus ring, the default icon disc and ink, the four icon tone pairs, the title link ink and its hover and the timestamp; states read as prose and cover unread, hover, focus and tone; the WCAG list gains 2.4.7; the unread dot paints a system Highlight fill in forced colors; data-unread leaves the ARIA list, the variant names the icon it goes on and the example copy is cleaned up."
   }
  ],
  "colorPalettes": {

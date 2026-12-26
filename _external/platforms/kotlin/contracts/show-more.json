@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "show-more",
- "atlas": "2.49",
+ "atlas": "2.50",
  "status": "stable",
  "root": {
   "selector": ".atlas-show-more",

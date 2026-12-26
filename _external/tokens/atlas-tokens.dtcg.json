@@ -18686,7 +18686,7 @@
     "text": {
      "$type": "color",
      "$value": "{color.text.primary}",
-     "$description": "Notification row text and icon ink.",
+     "$description": "Notification row text.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-notification-row-root-text"
@@ -18701,6 +18701,196 @@
       "atlas": {
        "cssVar": "--atlas-component-notification-row-root-border"
       }
+     }
+    }
+   },
+   "secondary-text": {
+    "$type": "color",
+    "$value": "{color.text.secondary}",
+    "$description": "List count and row body text.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-secondary-text"
+     }
+    }
+   },
+   "hover-bg": {
+    "$type": "color",
+    "$value": "{color.bg.hover}",
+    "$description": "Row fill on hover.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-hover-bg"
+     }
+    }
+   },
+   "unread-bg": {
+    "$type": "color",
+    "$value": "{color.bg.brand-muted}",
+    "$description": "Unread row fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-unread-bg"
+     }
+    }
+   },
+   "unread-border": {
+    "$type": "color",
+    "$value": "{color.border.strong}",
+    "$description": "Unread row outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-unread-border"
+     }
+    }
+   },
+   "unread-dot": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Unread dot before the title.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-unread-dot"
+     }
+    }
+   },
+   "focus-ring": {
+    "$type": "color",
+    "$value": "{color.border.focus}",
+    "$description": "Focus outline around the row.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-focus-ring"
+     }
+    }
+   },
+   "icon-bg": {
+    "$type": "color",
+    "$value": "{color.bg.surface-sunken}",
+    "$description": "Icon disc fill without a tone.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-icon-bg"
+     }
+    }
+   },
+   "icon-ink": {
+    "$type": "color",
+    "$value": "{color.icon.secondary}",
+    "$description": "Icon glyph without a tone.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-icon-ink"
+     }
+    }
+   },
+   "info-bg": {
+    "$type": "color",
+    "$value": "{color.status.info.bg}",
+    "$description": "Info tone icon disc fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-info-bg"
+     }
+    }
+   },
+   "info-icon": {
+    "$type": "color",
+    "$value": "{color.status.info.icon}",
+    "$description": "Info tone icon glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-info-icon"
+     }
+    }
+   },
+   "success-bg": {
+    "$type": "color",
+    "$value": "{color.status.success.bg}",
+    "$description": "Success tone icon disc fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-success-bg"
+     }
+    }
+   },
+   "success-icon": {
+    "$type": "color",
+    "$value": "{color.status.success.icon}",
+    "$description": "Success tone icon glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-success-icon"
+     }
+    }
+   },
+   "warning-bg": {
+    "$type": "color",
+    "$value": "{color.status.warning.bg}",
+    "$description": "Warning tone icon disc fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-warning-bg"
+     }
+    }
+   },
+   "warning-icon": {
+    "$type": "color",
+    "$value": "{color.status.warning.icon}",
+    "$description": "Warning tone icon glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-warning-icon"
+     }
+    }
+   },
+   "danger-bg": {
+    "$type": "color",
+    "$value": "{color.status.danger.bg}",
+    "$description": "Danger tone icon disc fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-danger-bg"
+     }
+    }
+   },
+   "danger-icon": {
+    "$type": "color",
+    "$value": "{color.status.danger.icon}",
+    "$description": "Danger tone icon glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-danger-icon"
+     }
+    }
+   },
+   "link-text": {
+    "$type": "color",
+    "$value": "{color.text.link}",
+    "$description": "Title link ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-link-text"
+     }
+    }
+   },
+   "link-hover": {
+    "$type": "color",
+    "$value": "{color.text.link-hover}",
+    "$description": "Title link ink on hover.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-link-hover"
+     }
+    }
+   },
+   "time-text": {
+    "$type": "color",
+    "$value": "{color.text.tertiary}",
+    "$description": "Timestamp ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-notification-row-time-text"
      }
     }
    }
