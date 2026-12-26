@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.99.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.100.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1742,6 +1742,13 @@
     --atlas-component-menu-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-menu-root-text: var(--atlas-color-text-primary);
     --atlas-component-menu-root-border: var(--atlas-color-border-default);
+    --atlas-component-menu-root-shadow: var(--atlas-elevation-3);
+    --atlas-component-menu-item-bg-hover: var(--atlas-color-bg-hover);
+    --atlas-component-menu-item-bg-selected: var(--atlas-color-bg-selected);
+    --atlas-component-menu-item-text-disabled: var(--atlas-color-text-disabled);
+    --atlas-component-menu-item-text-danger: var(--atlas-color-status-danger-text);
+    --atlas-component-menu-muted-text: var(--atlas-color-text-secondary);
+    --atlas-component-menu-separator-border: var(--atlas-color-border-subtle);
     --atlas-component-menubar-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-menubar-root-text: var(--atlas-color-text-primary);
     --atlas-component-menubar-root-border: var(--atlas-color-border-default);
@@ -6830,7 +6837,7 @@
 /* Atlas menu (action menu / dropdown). The menu itself is the popover surface: <div class="atlas-menu" role="menu" popover>.
    Items are native <button role="menuitem"> so click, Enter and Space work without ARIA key code. */
 @layer atlas.components {
-  .atlas-menu { --_dir: 1; box-sizing: border-box; position: fixed; inset-block: var(--_y, 0) auto; inset-inline: var(--_x, 0) auto; margin: 0; padding: var(--atlas-density-space-px4); inline-size: max-content; min-inline-size: max(var(--_min-inline, 0rem), var(--atlas-menu-min-inline-size, 11rem)); max-inline-size: min(var(--atlas-menu-max-inline-size, 22rem), calc(100vw - var(--atlas-density-space-px16))); max-block-size: var(--_max-block, 100dvh); overflow: auto; overscroll-behavior: contain; border: var(--atlas-border-default) solid var(--atlas-component-menu-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-menu-root-bg); color: var(--atlas-component-menu-root-text); box-shadow: var(--atlas-elevation-3); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
+  .atlas-menu { --_dir: 1; box-sizing: border-box; position: fixed; inset-block: var(--_y, 0) auto; inset-inline: var(--_x, 0) auto; margin: 0; padding: var(--atlas-density-space-px4); inline-size: max-content; min-inline-size: max(var(--_min-inline, 0rem), var(--atlas-menu-min-inline-size, 11rem)); max-inline-size: min(var(--atlas-menu-max-inline-size, 22rem), calc(100vw - var(--atlas-density-space-px16))); max-block-size: var(--_max-block, 100dvh); overflow: auto; overscroll-behavior: contain; border: var(--atlas-border-default) solid var(--atlas-component-menu-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-menu-root-bg); color: var(--atlas-component-menu-root-text); box-shadow: var(--atlas-component-menu-root-shadow); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
 
   .atlas-menu[data-atlas-ready]:popover-open:not([data-placed]) { visibility: hidden; }
 
@@ -6859,7 +6866,7 @@
     border: var(--atlas-border-default) solid transparent;
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-menu-root-text);
     font: inherit;
     text-align: start;
     text-decoration: none;
@@ -6867,16 +6874,16 @@
   }
 
   .atlas-menu__item:hover,
-  .atlas-menu__item:focus-visible { background: var(--atlas-color-bg-hover); }
+  .atlas-menu__item:focus-visible { background: var(--atlas-component-menu-item-bg-hover); }
   /* The menu is overflow:auto, so the ring is drawn inside the item to avoid clipping. */
   .atlas-menu__item:focus-visible { outline-offset: calc(var(--atlas-border-emphasis) * -1); }
-  .atlas-menu__item[aria-checked="true"] { background: var(--atlas-color-bg-selected); }
-  .atlas-menu__item[aria-disabled="true"] { color: var(--atlas-color-text-disabled); cursor: not-allowed; background: transparent; }
-  .atlas-menu__item[data-variant="danger"] { color: var(--atlas-color-status-danger-text); }
+  .atlas-menu__item[aria-checked="true"] { background: var(--atlas-component-menu-item-bg-selected); }
+  .atlas-menu__item[aria-disabled="true"] { color: var(--atlas-component-menu-item-text-disabled); cursor: not-allowed; background: transparent; }
+  .atlas-menu__item[data-variant="danger"] { color: var(--atlas-component-menu-item-text-danger); }
 
   .atlas-menu__item svg { flex: none; inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); }
   .atlas-menu__label { flex: 1 1 auto; min-inline-size: 0; overflow-wrap: anywhere; }
-  .atlas-menu__shortcut { color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); }
+  .atlas-menu__shortcut { color: var(--atlas-component-menu-muted-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
 
   /* Check mark slot for menuitemcheckbox and menuitemradio: put an inline SVG check inside. */
   .atlas-menu__check {
@@ -6905,10 +6912,10 @@
     margin-block: var(--atlas-density-space-px4);
     margin-inline: calc(var(--atlas-density-space-px4) * -1);
     border: var(--atlas-border-none);
-    border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle);
+    border-block-start: var(--atlas-border-default) solid var(--atlas-component-menu-separator-border);
   }
 
-  .atlas-menu__group-label { padding-block: var(--atlas-density-space-px6) var(--atlas-density-space-px4); padding-inline: var(--atlas-density-control-padding-x); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
+  .atlas-menu__group-label { padding-block: var(--atlas-density-space-px6) var(--atlas-density-space-px4); padding-inline: var(--atlas-density-control-padding-x); color: var(--atlas-component-menu-muted-text); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
 
   @media (pointer: coarse) {
     .atlas-menu__item { min-block-size: var(--atlas-size-tap-target); }

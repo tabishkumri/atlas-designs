@@ -4999,6 +4999,78 @@
       "cssVar": "--atlas-component-menu-root-border"
      }
     }
+   },
+   "shadow": {
+    "$type": "shadow",
+    "$value": "{elevation.3}",
+    "$description": "Menu surface elevation.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-menu-root-shadow"
+     }
+    }
+   }
+  },
+  "item": {
+   "bg-hover": {
+    "$type": "color",
+    "$value": "{color.bg.hover}",
+    "$description": "Item fill on hover and focus.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-menu-item-bg-hover"
+     }
+    }
+   },
+   "bg-selected": {
+    "$type": "color",
+    "$value": "{color.bg.selected}",
+    "$description": "Checked item fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-menu-item-bg-selected"
+     }
+    }
+   },
+   "text-disabled": {
+    "$type": "color",
+    "$value": "{color.text.disabled}",
+    "$description": "Disabled item ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-menu-item-text-disabled"
+     }
+    }
+   },
+   "text-danger": {
+    "$type": "color",
+    "$value": "{color.status.danger.text}",
+    "$description": "Danger item ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-menu-item-text-danger"
+     }
+    }
+   }
+  },
+  "muted-text": {
+   "$type": "color",
+   "$value": "{color.text.secondary}",
+   "$description": "Shortcut and group label ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-menu-muted-text"
+    }
+   }
+  },
+  "separator-border": {
+   "$type": "color",
+   "$value": "{color.border.subtle}",
+   "$description": "Separator divider.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-menu-separator-border"
+    }
    }
   }
  },

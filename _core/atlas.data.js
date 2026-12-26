@@ -6186,7 +6186,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-3",
    "l": "semantic",
    "t": "shadow",
-   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, menu, navbar, popover, select, skip-link, tag-input, time-picker and toggletip.",
+   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, navbar, popover, select, skip-link, tag-input, time-picker and toggletip.",
    "m": {
     "theme:light": [
      "",
@@ -25085,37 +25085,48 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": ":popover-open"
+     "how": "the menu is :popover-open in the top layer, placed beside its trigger"
+    },
+    {
+     "name": "item-hover-focus",
+     "how": ":hover or :focus-visible fills the item with the hover colour and draws the ring inside the item so the scrolling menu does not clip it"
     },
     {
      "name": "checked",
-     "how": "[aria-checked=true]"
+     "how": "aria-checked=\"true\" fills a menuitemcheckbox or menuitemradio with the selected colour and shows the check slot"
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=true]"
+     "how": "aria-disabled=\"true\" shows the disabled ink and a not-allowed cursor; the item stays focusable"
+    },
+    {
+     "name": "danger",
+     "how": "data-variant=\"danger\" on an item shows the danger ink"
+    },
+    {
+     "name": "motion",
+     "how": "the menu fades in and out; reduced motion skips the transition"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-border-subtle",
-    "--atlas-color-status-danger-text",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-menu-item-bg-hover",
+    "--atlas-component-menu-item-bg-selected",
+    "--atlas-component-menu-item-text-danger",
+    "--atlas-component-menu-item-text-disabled",
+    "--atlas-component-menu-muted-text",
     "--atlas-component-menu-root-bg",
     "--atlas-component-menu-root-border",
+    "--atlas-component-menu-root-shadow",
     "--atlas-component-menu-root-text",
+    "--atlas-component-menu-separator-border",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-px10",
     "--atlas-density-space-px16",
     "--atlas-density-space-px4",
     "--atlas-density-space-px6",
-    "--atlas-elevation-3",
     "--atlas-menu-max-inline-size",
     "--atlas-menu-min-inline-size",
     "--atlas-motion-duration-fast",
@@ -25126,9 +25137,10 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-2xs",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
     "--atlas-typography-overline-leading",
     "--atlas-typography-overline-size",
     "--atlas-typography-overline-tracking"
@@ -25157,7 +25169,11 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.4.3",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3",
+     "1.4.11",
+     "2.1.2",
+     "2.4.7"
     ],
     "minTarget": "item height of at least 24px (44px on coarse pointers)",
     "notes": [
@@ -36510,7 +36526,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 620,
+   "componentTokens": 627,
    "contracts": 116
   }
  },
@@ -37137,6 +37153,11 @@ window.ATLAS_DATA = {
    "version": "1.99.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.99.0: component review fixes for link (60 of 116), first pass. The focus ring, the subtle hover ink, the inverse ink, the visited ink and the disabled ink move to five new component tokens (the inverse text is one token read twice), and the spec token list follows the stylesheet; states read as prose and cover hover, visited, disabled and focus; the WCAG list gains 1.4.11 and 2.4.11; the notes, Do's and Don'ts are expanded."
+  },
+  {
+   "version": "1.100.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.100.0: component review fixes for menu (61 of 116), first pass. The menu text moves from the heading-h6 role to body-base and the shortcut ink takes the body-small leading; the elevation, the item hover and selected fills, the disabled and danger inks, the muted shortcut and group label ink and the separator divider move to seven new component tokens (the item ink reads the root text token), and the spec token list follows the stylesheet; states read as prose and cover open, item hover and focus, checked, disabled, danger and motion; the WCAG list gains 1.4.3, 1.4.11, 2.1.2 and 2.4.7."
   }
  ],
  "colorPalettes": {

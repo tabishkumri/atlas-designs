@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "menu",
- "atlas": "1.99.0",
+ "atlas": "1.100.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-menu",
@@ -93,13 +93,22 @@
  },
  "states": {
   "open": {
-   "selector": ":popover-open"
+   "selector": "the menu is :popover-open in the top layer, placed beside its trigger"
+  },
+  "item-hover-focus": {
+   "selector": ":hover or :focus-visible fills the item with the hover colour and draws the ring inside the item so the scrolling menu does not clip it"
   },
   "checked": {
-   "selector": "[aria-checked=true]"
+   "selector": "aria-checked=\"true\" fills a menuitemcheckbox or menuitemradio with the selected colour and shows the check slot"
   },
   "disabled": {
-   "selector": "[aria-disabled=true]"
+   "selector": "aria-disabled=\"true\" shows the disabled ink and a not-allowed cursor; the item stays focusable"
+  },
+  "danger": {
+   "selector": "data-variant=\"danger\" on an item shows the danger ink"
+  },
+  "motion": {
+   "selector": "the menu fades in and out; reduced motion skips the transition"
   }
  },
  "slots": {
@@ -198,7 +207,11 @@
    "2.1.1",
    "2.4.3",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3",
+   "1.4.11",
+   "2.1.2",
+   "2.4.7"
   ],
   "minTarget": "item height of at least 24px (44px on coarse pointers)",
   "notes": [
@@ -223,6 +236,41 @@
    "ref": "--atlas-component-menu-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-menu-root-shadow",
+   "semantic": "elevation.3",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-menu-item-bg-hover",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-menu-item-bg-selected",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-menu-item-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
+  },
+  {
+   "ref": "--atlas-component-menu-item-text-danger",
+   "semantic": "color.status.danger.text",
+   "token": "colorStatusDangerText"
+  },
+  {
+   "ref": "--atlas-component-menu-muted-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-menu-separator-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
   }
  ]
 }
