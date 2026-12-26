@@ -2933,6 +2933,19 @@
      }
     }
    },
+   "input-hover": {
+    "$type": "color",
+    "$value": "{color.neutral.600}",
+    "$description": "Form control outline on hover; one step darker than border.input in light and lighter in dark, so the hover state reads in both themes and still meets 3:1 against surface and canvas.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-border-input-hover",
+      "modes": {
+       "dark": "{color.neutral.100}"
+      }
+     }
+    }
+   },
    "focus": {
     "$type": "color",
     "$value": "{color.brand.700}",
@@ -10290,6 +10303,16 @@
       }
      }
     },
+    "border-hover": {
+     "$type": "color",
+     "$value": "{color.border.input-hover}",
+     "$description": "Select field outline on hover.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-select-control-border-hover"
+      }
+     }
+    },
     "invalid": {
      "$type": "color",
      "$value": "{color.border.danger}",
@@ -10315,7 +10338,7 @@
     "bg-hover": {
      "$type": "color",
      "$value": "{color.bg.hover}",
-     "$description": "Option fill on hover.",
+     "$description": "Option fill on hover in the styled open list (Chrome and Edge); the native list is drawn by the OS.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-select-option-bg-hover"
@@ -10325,7 +10348,7 @@
     "bg-selected": {
      "$type": "color",
      "$value": "{color.bg.selected}",
-     "$description": "Selected option fill.",
+     "$description": "Chosen option fill in the styled open list (Chrome and Edge); the native list is drawn by the OS.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-select-option-bg-selected"

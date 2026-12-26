@@ -589,6 +589,19 @@
      }
     }
    },
+   "input-hover": {
+    "$type": "color",
+    "$value": "{color.neutral.600}",
+    "$description": "Form control outline on hover; one step darker than border.input in light and lighter in dark, so the hover state reads in both themes and still meets 3:1 against surface and canvas.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-border-input-hover",
+      "modes": {
+       "dark": "{color.neutral.100}"
+      }
+     }
+    }
+   },
    "focus": {
     "$type": "color",
     "$value": "{color.brand.700}",

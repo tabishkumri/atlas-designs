@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "text-field",
   "version": "1.0.0",
-  "atlas": "1.75.0",
+  "atlas": "1.76.0",
   "status": "stable",
   "description": "Single-line text input for text, email, tel, url, and month or week entry. data-appearance picks outline (default), filled or flush.",
   "root": {

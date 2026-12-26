@@ -281,8 +281,15 @@ export function validateHtml(html, contracts, options = {}) {
     const skipSlots = (options.skipSlots && options.skipSlots[name]) || [];
     for (const [sname, slot] of Object.entries(contract.slots)) {
       const cls = slot.selector.slice(1);
-      const found = subtree.filter(e => hasClass(e, cls));
+      let found = subtree.filter(e => hasClass(e, cls));
       const min = slot.required && !skipSlots.includes(sname) ? Math.max(1, slot.min ?? 1) : (slot.min ?? 0);
+      // A wrapper slot (for example .atlas-select-wrap around <select>) is an ancestor of the root, not a
+      // descendant: when the slot is required and the subtree has none, an ancestor carrying the class satisfies it.
+      if (slot.required && found.length < min) {
+        const above = [];
+        for (let p = rootEl.parent; p && p.tag !== '#root'; p = p.parent) if (hasClass(p, cls)) above.push(p);
+        if (above.length) found = above;
+      }
       if (found.length < min) {
         err(rootEl, 'ATLAS_SLOT_MISSING', `${label}: required slot "${sname}" (${slot.selector}) is missing`, { component: name, part: sname, expected: slot.selector, got: '(missing)' });
       }

@@ -522,6 +522,18 @@
      }
     }
    },
+   "input-hover": {
+    "$type": "color",
+    "$value": "{color.neutral.950}",
+    "$description": "High-contrast input outline on hover (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
    "focus": {
     "$type": "color",
     "$value": "{color.neutral.950}",

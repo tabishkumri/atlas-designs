@@ -141,6 +141,12 @@ const ARIA_MAP = {
 };
 
 const COMPONENT_ROLE_MAP = {
+  select: {
+    swift: 'Picker with .pickerStyle(.menu) for a single choice, and a List of rows with .isSelected for the open menu (UIKit: UIPickerView or a UIButton menu)',
+    kotlin: 'ExposedDropdownMenuBox with ExposedDropdownMenuDefaults.TrailingIcon and DropdownMenuItem rows; for a multiple or size>1 list use a LazyColumn whose rows set Modifier.selectable(selected = ...)',
+    flutter: 'DropdownMenu (or DropdownButtonFormField), with Semantics(selected: ..., label: ...) on each option; a multiple or size>1 list is a ListView of Semantics(selected: ...) rows',
+    'react-native': 'a picker package, or a Pressable trigger that opens a Modal list whose rows set accessibilityRole="button" and accessibilityState={{ selected }}',
+  },
   'segmented-control': {
     swift: 'Picker with .pickerStyle(.segmented) (UISegmentedControl, .selectedSegmentIndex)',
     kotlin: 'SingleChoiceSegmentedButtonRow with SegmentedButton',

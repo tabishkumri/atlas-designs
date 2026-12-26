@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "notification-row",
   "version": "1.0.0",
-  "atlas": "1.75.0",
+  "atlas": "1.76.0",
   "status": "stable",
   "description": "One thing that happened: icon, title, body, when, unread state and a link, in a list that carries its own unread count.",
   "root": {
@@ -49,7 +49,7 @@
   "slots": {
     "list": {
       "selector": ".atlas-notification-list",
-      "required": false,
+      "required": true,
       "el": [
         "div"
       ]
@@ -63,7 +63,7 @@
     },
     "items": {
       "selector": ".atlas-notification-list__items",
-      "required": false,
+      "required": true,
       "el": [
         "ul"
       ]

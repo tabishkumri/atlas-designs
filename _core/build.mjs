@@ -2043,7 +2043,7 @@ const addMatrix = (cat, fg, bg, min) => MATRIX_PAIRS.push({ cat, fg, bg, min });
   addMatrix('core', 'color.text.primary', 'color.bg.selection', 4.5);
   for (const bg of surfaces) addMatrix('icons', 'color.caret', bg, 3);
   for (const fg of ['color.text.inverse','color.text.inverse-secondary','color.text.link-inverse']) for (const bg of ['color.bg.inverse','color.bg.inverse-subtle']) addMatrix('core', fg, bg, 4.5);
-  for (const fg of ['color.border.strong','color.border.input','color.border.danger','color.border.selected','color.border.brand']) for (const bg of ['color.bg.canvas','color.bg.surface']) addMatrix('core', fg, bg, 3);
+  for (const fg of ['color.border.strong','color.border.input','color.border.input-hover','color.border.danger','color.border.selected','color.border.brand']) for (const bg of ['color.bg.canvas','color.bg.surface']) addMatrix('core', fg, bg, 3);
 
   for (const fg of ['color.icon.primary','color.icon.secondary']) for (const bg of ['color.bg.canvas','color.bg.surface','color.bg.surface-raised']) addMatrix('icons', fg, bg, 3);
   for (const tok of ['comment','punctuation','keyword','string','number','function','type','variable','constant']) addMatrix('syntax', `color.code.${tok}`, 'color.bg.surface-sunken', 4.5);

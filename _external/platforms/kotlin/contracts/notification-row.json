@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "notification-row",
- "atlas": "1.75.0",
+ "atlas": "1.76.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-notification-row",
@@ -86,7 +86,7 @@
  "slots": {
   "list": {
    "selector": ".atlas-notification-list",
-   "required": false,
+   "required": true,
    "el": [
     "div"
    ]
@@ -100,7 +100,7 @@
   },
   "items": {
    "selector": ".atlas-notification-list__items",
-   "required": false,
+   "required": true,
    "el": [
     "ul"
    ]

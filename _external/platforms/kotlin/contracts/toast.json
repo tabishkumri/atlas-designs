@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "toast",
- "atlas": "1.75.0",
+ "atlas": "1.76.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-toast",

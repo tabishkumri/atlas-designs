@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "select",
   "version": "1.0.0",
-  "atlas": "1.75.0",
+  "atlas": "1.76.0",
   "status": "stable",
   "description": "Native select with a CSS chevron. data-appearance picks outline (default), filled or flush. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used.",
   "root": {
@@ -30,9 +30,45 @@
         "flush"
       ]
     },
-    "aria-busy": {
-      "attr": "aria-busy",
+    "name": {
+      "attr": "name",
+      "type": "string"
+    },
+    "value": {
+      "attr": "value",
+      "type": "string"
+    },
+    "disabled": {
+      "attr": "disabled",
       "type": "boolean"
+    },
+    "required": {
+      "attr": "required",
+      "type": "boolean"
+    },
+    "multiple": {
+      "attr": "multiple",
+      "type": "boolean"
+    },
+    "size": {
+      "attr": "size",
+      "type": "string"
+    },
+    "selected": {
+      "attr": "selected",
+      "type": "boolean"
+    },
+    "autocomplete": {
+      "attr": "autocomplete",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
     },
     "aria-describedby": {
       "attr": "aria-describedby",
@@ -42,19 +78,15 @@
       "attr": "aria-invalid",
       "type": "boolean"
     },
-    "aria-label": {
-      "attr": "aria-label",
-      "type": "string"
-    },
-    "aria-labelledby": {
-      "attr": "aria-labelledby",
-      "type": "string"
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
     }
   },
   "slots": {
     "wrap": {
       "selector": ".atlas-select-wrap",
-      "required": false,
+      "required": true,
       "el": [
         "div"
       ]
@@ -69,16 +101,19 @@
   },
   "states": {
     "invalid": {
-      "selector": "[aria-invalid=\"true\"], :user-invalid"
+      "selector": "[aria-invalid=\"true\"] or :user-invalid: outline turns the invalid colour and doubles; pair it with the message through aria-describedby"
     },
     "disabled": {
-      "selector": ":disabled"
+      "selector": ":disabled: disabled fill and ink, not-allowed cursor"
     },
     "loading": {
-      "selector": "[aria-busy=\"true\"]"
+      "selector": ".atlas-field__control[aria-busy=\"true\"]: the field spinner takes the chevron's place; aria-busy on the select itself shows a progress cursor"
     },
     "hover": {
-      "selector": ":hover"
+      "selector": ":hover on a select that is not disabled: outline moves to the hover border"
+    },
+    "open": {
+      "selector": ".atlas-select:open: outline takes the focus colour and the chevron flips; styled list in Chrome and Edge"
     }
   },
   "a11y": {
@@ -101,7 +136,11 @@
         "action": "Move focus to and from the select"
       },
       {
-        "keys": "Space, or Alt+ArrowDown",
+        "keys": "Space",
+        "action": "Open or close the option list"
+      },
+      {
+        "keys": "Alt+ArrowDown",
         "action": "Open the option list"
       },
       {
@@ -119,10 +158,26 @@
       {
         "keys": "Enter",
         "action": "Choose the highlighted option and close the list"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close the list without changing the value"
+      },
+      {
+        "keys": "Ctrl/Shift+Arrow",
+        "action": "Extend the selection in the list box (multiple or size greater than 1)"
+      },
+      {
+        "keys": "Ctrl+A",
+        "action": "Select every option in the list box (multiple or size greater than 1)"
       }
     ],
     "wcag": [
+      "1.3.1",
       "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
       "3.2.2",
       "3.3.2",
       "4.1.2"
@@ -131,13 +186,15 @@
     "notes": [
       "Never navigate or submit on change (3.2.2).",
       "Native select has no readonly: use disabled with a stated reason, or show the value as text.",
-      "The component ships no script: the open list, its type-ahead and its keys are the browser’s."
+      "The component ships no script: the open list, its type-ahead and its keys are the browser’s.",
+      "While loading, aria-busy on the .atlas-field__control wrapper shows the spinner in the chevron's place; aria-busy on the select itself changes the cursor to progress."
     ]
   },
   "events": [],
   "tokens": [
     "--atlas-component-select-control-bg",
     "--atlas-component-select-control-border",
+    "--atlas-component-select-control-border-hover",
     "--atlas-component-select-control-invalid",
     "--atlas-component-select-control-bg-disabled",
     "--atlas-component-select-option-bg-hover",
@@ -150,7 +207,8 @@
       "Long or searchable lists use combobox",
       "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form",
       "Group related options with optgroup; the grouped example shows it",
-      "Choosing (How should they choose?): One of about 5 to 15 options? → Select (<div class=\"atlas-select-wrap\"><select class=\"atlas-select\">)."
+      "Choosing (How should they choose?): One of about 5 to 15 options? → Select (<div class=\"atlas-select-wrap\"><select class=\"atlas-select\">).",
+      "The option hover and chosen fills style only the styled open list in Chrome and Edge 135+; the native list is drawn by the OS"
     ],
     "whenToUse": "Pick one of 5 to 15 options.",
     "whenNotToUse": "Searchable lists (combobox)."

@@ -1,13 +1,15 @@
 <!-- Source file, not generated: node _core/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Semantic token audit
 
-Audit of all 379 semantic tokens (369 in `_core/semantics.json` plus 10 feedback cue tokens in `_core/feedback.json`) for Atlas Design 1.75.0 (26 December 2026). Every token was checked one by one for resolved value in every mode, primitive references, component use in `_core/atlas.css` and `_core/atlas.js`, duplicate value/purpose, purpose, name, definition and inheritance into components.
+Audit of all 380 semantic tokens (370 in `_core/semantics.json` plus 10 feedback cue tokens in `_core/feedback.json`) for Atlas Design 1.76.0 (26 December 2026). Every token was checked one by one for resolved value in every mode, primitive references, component use in `_core/atlas.css` and `_core/atlas.js`, duplicate value/purpose, purpose, name, definition and inheritance into components.
 
-**Counts:** 379 audited = **356 stable** + **0 experimental** + **23 deprecated**. Stable tokens are inherited by at least one component or foundation section, or are a semantic role consumed by another token, a density expression or the contrast matrix; deprecated tokens are old names kept as working aliases to their replacement. No token carries the experimental status any more.
+**Counts:** 380 audited = **357 stable** + **0 experimental** + **23 deprecated**. Stable tokens are inherited by at least one component or foundation section, or are a semantic role consumed by another token, a density expression or the contrast matrix; deprecated tokens are old names kept as working aliases to their replacement. No token carries the experimental status any more.
 
-**Verification status:** verified for 1.75.0 — the header, every count and the token statuses match `_core/semantics.json` and `_core/feedback.json` as built, and the build fails if this header, the counts or this line drift from the release.
+**Verification status:** verified for 1.76.0 — the header, every count and the token statuses match `_core/semantics.json` and `_core/feedback.json` as built, and the build fails if this header, the counts or this line drift from the release.
 
 **Status vocabulary:** **stable** (no `$extensions.atlas.status`), **experimental** (`$extensions.atlas.status: "experimental"`), **deprecated** (`$extensions.atlas.status: "deprecated"`; still shipped and checked, description names the replacement, and the token names its removal release 2.0.0 in `$extensions.atlas.removalVersion` and carries `"$deprecated": true`). Every colour role is backed by a primitive palette; the semantic layer holds aliases, never raw literals. The build rejects any other status value and fails on any stable semantic token with no consumer other than the declared feedback cues.
+
+**What changed in 1.76.0:** one semantic token added: `color.border.input-hover` (light `{color.neutral.600}`, dark `{color.neutral.100}`, high contrast `{color.neutral.950}` and `{color.white}`), the form control outline on hover, one step from `color.border.input` so the hover state reads in both themes and still meets 3:1 against surface and canvas. It is consumed by the new `select.control.border-hover` component token. The rest of the 1.76.0 release applies the select component review fixes with existing roles (target-minimum for the open list option floors, body-base typography for the control, the px128 density token for the open list height cap). Counts: 380 tokens: 357 stable, 0 experimental, 23 deprecated.
 
 **What changed in 1.75.0:** no semantic token changed. The 1.75.0 release applies the component review fixes for segmented-control: the CSS uses existing semantic roles (target-minimum for the 24px floors, border-heavy for the selected bottom bar, heading-h5 and label-medium typography for the label and legend) and the new segmented-control.segmented.border-invalid component token maps to {color.border.danger}; the rest is spec, contract, example and token-description work. Tokens, components and contracts otherwise stay as they were in 1.74.0.
 
@@ -61,7 +63,7 @@ Audit of all 379 semantic tokens (369 in `_core/semantics.json` plus 10 feedback
 |---|---|---|
 | `audio` | 4 | Feedback cue tokens for opt-in audio cues (declared for native surfaces and tools). |
 | `border` | 4 | Semantic border width roles (default, emphasis, heavy, none). |
-| `color` | 150 | Semantic colour roles for surfaces, text, borders, actions, accent, status, dataviz, icons, syntax, brand and graphics. |
+| `color` | 151 | Semantic colour roles for surfaces, text, borders, actions, accent, status, dataviz, icons, syntax, brand and graphics. |
 | `container` | 6 | Container width roles sm to 2xl and the prose reading measure. |
 | `density` | 44 | Density multiplier, row height, control padding and gaps (7 roles), density.space.0, 18 pixel-named density spacing steps and 18 deprecated step aliases. |
 | `elevation` | 6 | Elevation shadow roles 0 to 5. |
@@ -145,6 +147,7 @@ Audit of all 379 semantic tokens (369 in `_core/semantics.json` plus 10 feedback
 | `color.border.focus-on-inverse` | Focus ring on inverse surfaces in both themes; use on inverse buttons and links. | 6 components (button, card, cta-band, +3 more); Layout primitives ×1 | stable | pass | Inherited, single purpose, accurate name, definition names when to use it, no duplicate role. |
 | `color.border.focus-on-nav` | Focus ring on the dark navigation, bottom navigation and lightbox surfaces in both themes; meets 3:1. | 3 components (bottom-navigation, lightbox, navbar) | stable | pass | Inherited, single purpose, accurate name, definition names when to use it, no duplicate role. |
 | `color.border.input` | Form control outline; meets 3:1 against surface, canvas, sunken and hover washes. | 29 components (affix, checkbox, choice-card, +26 more) | stable | pass | Inherited, single purpose, accurate name, definition names when to use it, no duplicate role. |
+| `color.border.input-hover` | Form control outline on hover; one step darker than border.input in light and lighter in dark, still at least 3:1 on surface and canvas. | 1 component (select) | stable | pass | Inherited, single purpose, accurate name, definition names when to use it, no duplicate role. |
 | `color.border.inverse` | Border on inverse surfaces, such as an outlined inverse button. | 1 component (card) | stable | pass | Inherited, single purpose, accurate name, definition names when to use it, no duplicate role. |
 | `color.border.inverse-muted` | Divider on inverse surfaces such as inverse sections. | 1 component (hero) | stable | pass | Inherited, single purpose, accurate name, definition names when to use it, no duplicate role. |
 | `color.border.selected` | Selected card or option outline; pair with a check mark or selected surface. | 1 component (choice-card) | stable | pass | Inherited, single purpose, accurate name, definition names when to use it, no duplicate role. |

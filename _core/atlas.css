@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.75.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.76.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -771,6 +771,7 @@
     --atlas-color-border-default: var(--atlas-p-color-neutral-200);
     --atlas-color-border-strong: var(--atlas-p-color-neutral-500);
     --atlas-color-border-input: var(--atlas-p-color-neutral-500);
+    --atlas-color-border-input-hover: var(--atlas-p-color-neutral-600);
     --atlas-color-border-focus: var(--atlas-p-color-brand-700);
     --atlas-color-border-focus-on-inverse: var(--atlas-p-color-brand-300);
     --atlas-color-border-danger: var(--atlas-p-color-danger-500);
@@ -928,6 +929,7 @@
     --atlas-color-border-default: var(--atlas-p-color-neutral-600);
     --atlas-color-border-strong: var(--atlas-p-color-neutral-300);
     --atlas-color-border-input: var(--atlas-p-color-neutral-300);
+    --atlas-color-border-input-hover: var(--atlas-p-color-neutral-100);
     --atlas-color-border-focus: var(--atlas-p-color-brand-300);
     --atlas-color-border-focus-on-inverse: var(--atlas-p-color-brand-800);
     --atlas-color-border-danger: var(--atlas-p-color-danger-300);
@@ -1086,6 +1088,7 @@
       --atlas-color-border-default: var(--atlas-p-color-neutral-600);
       --atlas-color-border-strong: var(--atlas-p-color-neutral-300);
       --atlas-color-border-input: var(--atlas-p-color-neutral-300);
+      --atlas-color-border-input-hover: var(--atlas-p-color-neutral-100);
       --atlas-color-border-focus: var(--atlas-p-color-brand-300);
       --atlas-color-border-focus-on-inverse: var(--atlas-p-color-brand-800);
       --atlas-color-border-danger: var(--atlas-p-color-danger-300);
@@ -1375,6 +1378,7 @@
     --atlas-component-checkbox-control-check: var(--atlas-color-action-primary-text);
     --atlas-component-select-control-bg: var(--atlas-color-bg-surface);
     --atlas-component-select-control-border: var(--atlas-color-border-input);
+    --atlas-component-select-control-border-hover: var(--atlas-color-border-input-hover);
     --atlas-component-select-control-invalid: var(--atlas-color-border-danger);
     --atlas-component-select-control-bg-disabled: var(--atlas-color-bg-disabled);
     --atlas-component-select-option-bg-hover: var(--atlas-color-bg-hover);
@@ -1811,6 +1815,7 @@
     --atlas-color-border-default: var(--atlas-p-color-neutral-700);
     --atlas-color-border-strong: var(--atlas-p-color-neutral-900);
     --atlas-color-border-input: var(--atlas-p-color-neutral-900);
+    --atlas-color-border-input-hover: var(--atlas-p-color-neutral-950);
     --atlas-color-border-focus: var(--atlas-p-color-neutral-950);
     --atlas-color-border-danger: var(--atlas-p-color-danger-800);
     --atlas-color-border-focus-on-inverse: var(--atlas-p-color-brand-300);
@@ -1959,6 +1964,7 @@
     --atlas-color-border-default: var(--atlas-p-color-neutral-400);
     --atlas-color-border-strong: var(--atlas-p-color-white);
     --atlas-color-border-input: var(--atlas-p-color-neutral-100);
+    --atlas-color-border-input-hover: var(--atlas-p-color-white);
     --atlas-color-border-focus: var(--atlas-p-color-white);
     --atlas-color-border-danger: var(--atlas-p-color-danger-200);
     --atlas-color-border-focus-on-inverse: var(--atlas-p-color-brand-900);
@@ -2108,6 +2114,7 @@
       --atlas-color-border-default: var(--atlas-p-color-neutral-400);
       --atlas-color-border-strong: var(--atlas-p-color-white);
       --atlas-color-border-input: var(--atlas-p-color-neutral-100);
+      --atlas-color-border-input-hover: var(--atlas-p-color-white);
       --atlas-color-border-focus: var(--atlas-p-color-white);
       --atlas-color-border-danger: var(--atlas-p-color-danger-200);
       --atlas-color-border-focus-on-inverse: var(--atlas-p-color-brand-900);
@@ -2259,6 +2266,7 @@
       --atlas-color-border-default: var(--atlas-p-color-neutral-700);
       --atlas-color-border-strong: var(--atlas-p-color-neutral-900);
       --atlas-color-border-input: var(--atlas-p-color-neutral-900);
+      --atlas-color-border-input-hover: var(--atlas-p-color-neutral-950);
       --atlas-color-border-focus: var(--atlas-p-color-neutral-950);
       --atlas-color-border-danger: var(--atlas-p-color-danger-800);
       --atlas-color-border-focus-on-inverse: var(--atlas-p-color-brand-300);
@@ -2407,6 +2415,7 @@
       --atlas-color-border-default: var(--atlas-p-color-neutral-400);
       --atlas-color-border-strong: var(--atlas-p-color-white);
       --atlas-color-border-input: var(--atlas-p-color-neutral-100);
+      --atlas-color-border-input-hover: var(--atlas-p-color-white);
       --atlas-color-border-focus: var(--atlas-p-color-white);
       --atlas-color-border-danger: var(--atlas-p-color-danger-200);
       --atlas-color-border-focus-on-inverse: var(--atlas-p-color-brand-900);
@@ -2557,6 +2566,7 @@
       --atlas-color-border-default: var(--atlas-p-color-neutral-400);
       --atlas-color-border-strong: var(--atlas-p-color-white);
       --atlas-color-border-input: var(--atlas-p-color-neutral-100);
+      --atlas-color-border-input-hover: var(--atlas-p-color-white);
       --atlas-color-border-focus: var(--atlas-p-color-white);
       --atlas-color-border-danger: var(--atlas-p-color-danger-200);
       --atlas-color-border-focus-on-inverse: var(--atlas-p-color-brand-900);
@@ -4920,10 +4930,10 @@
 
 /* Atlas select. Native <select> with a CSS chevron. Where supported, the open list is a styled Atlas surface (base-select). */
 @layer atlas.components {
-  .atlas-select { --_h: var(--atlas-size-control-md); appearance: none; box-sizing: border-box; inline-size: 100%; min-inline-size: 0; min-block-size: var(--_h); margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline-start: var(--atlas-density-control-padding-x); padding-inline-end: calc(var(--atlas-density-control-padding-x) + var(--atlas-size-icon-sm) + var(--atlas-density-space-px4)); border: var(--atlas-border-default) solid var(--atlas-component-select-control-border); border-radius: var(--atlas-radius-control); background-color: var(--atlas-component-select-control-bg); color: var(--atlas-color-text-primary); font-family: var(--atlas-typography-heading-h6-family); font-size: var(--atlas-typography-heading-h6-size); font-weight: var(--atlas-typography-heading-h6-weight); line-height: var(--atlas-typography-heading-h6-leading); text-align: start; text-overflow: ellipsis; cursor: pointer; }
+  .atlas-select { --_h: var(--atlas-size-control-md); appearance: none; box-sizing: border-box; inline-size: 100%; min-inline-size: 0; min-block-size: var(--_h); margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline-start: var(--atlas-density-control-padding-x); padding-inline-end: calc(var(--atlas-density-control-padding-x) + var(--atlas-size-icon-sm) + var(--atlas-density-space-px4)); border: var(--atlas-border-default) solid var(--atlas-component-select-control-border); border-radius: var(--atlas-radius-control); background-color: var(--atlas-component-select-control-bg); color: var(--atlas-color-text-primary); font-family: var(--atlas-typography-body-base-family); font-size: var(--atlas-typography-body-base-size); font-weight: var(--atlas-typography-body-base-weight); line-height: var(--atlas-typography-body-base-leading); letter-spacing: var(--atlas-typography-body-base-tracking); text-align: start; text-overflow: ellipsis; cursor: pointer; }
   .atlas-select[data-size="sm"] { --_h: var(--atlas-size-control-sm); padding-block: var(--atlas-density-space-px2); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-select[data-size="lg"] { --_h: var(--atlas-size-control-lg); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
-  .atlas-select:hover:not(:disabled) { border-color: var(--atlas-color-border-strong); }
+  .atlas-select:hover:not(:disabled) { border-color: var(--atlas-component-select-control-border-hover); }
   .atlas-select:is([aria-invalid="true"], :user-invalid) {
     border-color: var(--atlas-component-select-control-invalid);
     box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-component-select-control-invalid);
@@ -4965,11 +4975,11 @@
   @media (pointer: coarse) { .atlas-select { min-block-size: max(var(--_h), var(--atlas-size-tap-target)); } }
 
   /* Customisable select: where the browser supports appearance: base-select (Chrome and Edge 135+), the option list
-     is an Atlas surface: it matches the field width, sits 4px below it, scrolls past 20rem, marks the chosen option
+     is an Atlas surface: it is at least as wide as the field, sits 4px below it, scrolls past its height cap, marks the chosen option
      with a check and follows theme and density. Elsewhere the classic native list above is used. Single selects only. */
   @supports (appearance: base-select) {
     .atlas-select:not([multiple], [size]:not([size="1"])) { appearance: base-select; display: flex; align-items: center; }
-    .atlas-select:not([multiple], [size]:not([size="1"]))::picker-icon { display: none; } /* the wrapper draws the chevron */
+    .atlas-select-wrap .atlas-select:not([multiple], [size]:not([size="1"]))::picker-icon { display: none; } /* the wrapper draws the chevron */
     .atlas-select-wrap:has(.atlas-select:open) { --atlas-chevron-rotate: 225deg; }
     .atlas-select-wrap:has(.atlas-select:open)::after { margin-block-start: calc(var(--atlas-offset-optical) * -1); }
     .atlas-select:open { border-color: var(--atlas-color-border-focus); }
@@ -4977,7 +4987,7 @@
       appearance: base-select;
       box-sizing: border-box;
       min-inline-size: anchor-size(inline);
-      max-block-size: min(20rem, 60dvh);
+      max-block-size: min(calc(var(--atlas-density-space-px128) * 2.5), 60dvh);
       margin-block: var(--atlas-density-space-px4);
       padding: var(--atlas-density-space-px4);
       overflow-y: auto;
@@ -4999,12 +5009,13 @@
       display: flex;
       align-items: center;
       gap: var(--atlas-density-space-px8);
-      min-block-size: var(--atlas-size-icon-lg);
+      min-block-size: var(--atlas-size-target-min);
       padding: var(--atlas-density-space-px6) var(--atlas-density-space-px8);
       border-radius: var(--atlas-radius-inner);
       background: transparent;
       cursor: pointer;
     }
+    @media (pointer: coarse) { .atlas-select option { min-block-size: var(--atlas-size-tap-target); } }
     .atlas-select option::checkmark { order: 1; margin-inline-start: auto; color: var(--atlas-color-text-brand); }
     .atlas-select option:hover { background: var(--atlas-component-select-option-bg-hover); }
     .atlas-select option:checked { background: var(--atlas-component-select-option-bg-selected); }
@@ -5013,17 +5024,16 @@
     .atlas-select optgroup { padding: var(--atlas-density-space-px8) 0 0; color: var(--atlas-color-text-tertiary); font-size: var(--atlas-typography-overline-size); font-weight: var(--atlas-typography-body-small-weight); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
     .atlas-select optgroup + optgroup { margin-block-start: var(--atlas-density-space-px4); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
     .atlas-select optgroup :is(legend, option) { padding-inline: var(--atlas-density-space-px8); }
-    .atlas-select optgroup option { color: var(--atlas-color-text-primary); font-size: var(--atlas-typography-heading-h6-size); letter-spacing: normal; text-transform: none; }
+    .atlas-select optgroup option { color: var(--atlas-color-text-primary); font-size: var(--atlas-typography-body-base-size); letter-spacing: normal; text-transform: none; }
   }
 
 
   /* 1.56.0: data-appearance: outline (default), filled, flush. */
   .atlas-select[data-appearance="outline"] { border-color: var(--atlas-component-select-control-border); background-color: var(--atlas-component-select-control-bg); }
   .atlas-select[data-appearance="filled"] { background-color: var(--atlas-component-select-filled-bg); border-color: var(--atlas-color-border-input); }
-  .atlas-select[data-appearance="filled"]:hover:not(:disabled) { border-color: var(--atlas-color-border-strong); }
+  .atlas-select[data-appearance="filled"]:hover:not(:disabled) { border-color: var(--atlas-component-select-control-border-hover); }
   .atlas-select[data-appearance="filled"]:is([aria-invalid="true"], :user-invalid) { border-color: var(--atlas-component-select-control-invalid); }
   .atlas-select[data-appearance="filled"]:disabled { background-color: var(--atlas-component-select-control-bg-disabled); border-color: var(--atlas-color-border-subtle); }
-  .atlas-select[data-appearance="filled"] option { background: var(--atlas-component-select-filled-bg); }
   .atlas-select[data-appearance="flush"] {
     padding-inline-start: 0;
     border: var(--atlas-border-none);
@@ -5031,13 +5041,17 @@
     border-radius: var(--atlas-radius-zero);
     background-color: transparent;
   }
-  .atlas-select[data-appearance="flush"]:hover:not(:disabled) { border-block-end-color: var(--atlas-color-border-strong); }
+  .atlas-select[data-appearance="flush"]:hover:not(:disabled) { border-block-end-color: var(--atlas-component-select-control-border-hover); }
   .atlas-select[data-appearance="flush"]:is([aria-invalid="true"], :user-invalid) {
     border-block-end: var(--atlas-border-emphasis) solid var(--atlas-component-select-control-invalid);
     box-shadow: none;
   }
   .atlas-select[data-appearance="flush"]:disabled { background-color: transparent; border-block-end-color: var(--atlas-color-border-subtle); }
-  .atlas-select[data-appearance="flush"] option { background: var(--atlas-component-select-control-bg); }
+  /* Classic native list only: the styled open list (base-select) keeps its own hover and chosen fills. */
+  @supports not (appearance: base-select) {
+    .atlas-select[data-appearance="filled"] option { background: var(--atlas-component-select-filled-bg); }
+    .atlas-select[data-appearance="flush"] option { background: var(--atlas-component-select-control-bg); }
+  }
 }
 
 /* ==========================================================================

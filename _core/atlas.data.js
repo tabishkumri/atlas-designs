@@ -4414,6 +4414,22 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-color-border-input-hover",
+   "l": "semantic",
+   "t": "color",
+   "d": "Form control outline on hover; one step darker than border.input in light and lighter in dark, so the hover state reads in both themes and still meets 3:1 against surface and canvas.",
+   "m": {
+    "theme:light": [
+     "",
+     "color.neutral.600"
+    ],
+    "theme:dark": [
+     "",
+     "color.neutral.100"
+    ]
+   }
+  },
+  {
    "v": "--atlas-color-border-focus",
    "l": "semantic",
    "t": "color",
@@ -8388,7 +8404,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8524,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, time-picker and transfer-list.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -18869,7 +18885,7 @@ window.ATLAS_DATA = {
     {
      "part": "wrap",
      "selector": ".atlas-select-wrap",
-     "required": false,
+     "required": true,
      "el": "div"
     },
     {
@@ -18899,19 +18915,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "invalid",
-     "how": "[aria-invalid=\"true\"], :user-invalid"
+     "how": "[aria-invalid=\"true\"] or :user-invalid: outline turns the invalid colour and doubles; pair it with the message through aria-describedby"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": ":disabled: disabled fill and ink, not-allowed cursor"
     },
     {
      "name": "loading",
-     "how": "[aria-busy=\"true\"]"
+     "how": ".atlas-field__control[aria-busy=\"true\"]: the field spinner takes the chevron's place; aria-busy on the select itself shows a progress cursor"
     },
     {
      "name": "hover",
-     "how": ":hover"
+     "how": ":hover on a select that is not disabled: outline moves to the hover border"
+    },
+    {
+     "name": "open",
+     "how": ".atlas-select:open: outline takes the focus colour and the chevron flips; styled list in Chrome and Edge"
     }
    ],
    "tokens": [
@@ -18923,7 +18943,6 @@ window.ATLAS_DATA = {
     "--atlas-color-border-default",
     "--atlas-color-border-focus",
     "--atlas-color-border-input",
-    "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
     "--atlas-color-text-brand",
     "--atlas-color-text-disabled",
@@ -18933,11 +18952,13 @@ window.ATLAS_DATA = {
     "--atlas-component-select-control-bg",
     "--atlas-component-select-control-bg-disabled",
     "--atlas-component-select-control-border",
+    "--atlas-component-select-control-border-hover",
     "--atlas-component-select-control-invalid",
     "--atlas-component-select-filled-bg",
     "--atlas-component-select-option-bg-hover",
     "--atlas-component-select-option-bg-selected",
     "--atlas-density-control-padding-x",
+    "--atlas-density-space-px128",
     "--atlas-density-space-px2",
     "--atlas-density-space-px4",
     "--atlas-density-space-px6",
@@ -18953,18 +18974,19 @@ window.ATLAS_DATA = {
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-2xs",
-    "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
+    "--atlas-typography-body-base-family",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-base-tracking",
+    "--atlas-typography-body-base-weight",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-body-small-weight",
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
-    "--atlas-typography-heading-h6-family",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-typography-heading-h6-weight",
     "--atlas-typography-overline-size",
     "--atlas-typography-overline-tracking"
    ],
@@ -18978,7 +19000,11 @@ window.ATLAS_DATA = {
      "aria-invalid"
     ],
     "wcag": [
+     "1.3.1",
      "1.4.11",
+     "2.1.1",
+     "2.4.7",
+     "2.5.8",
      "3.2.2",
      "3.3.2",
      "4.1.2"
@@ -18987,7 +19013,8 @@ window.ATLAS_DATA = {
     "notes": [
      "Never navigate or submit on change (3.2.2).",
      "Native select has no readonly: use disabled with a stated reason, or show the value as text.",
-     "The component ships no script: the open list, its type-ahead and its keys are the browser’s."
+     "The component ships no script: the open list, its type-ahead and its keys are the browser’s.",
+     "While loading, aria-busy on the .atlas-field__control wrapper shows the spinner in the chevron's place; aria-busy on the select itself changes the cursor to progress."
     ]
    },
    "keyboard": [
@@ -18996,7 +19023,11 @@ window.ATLAS_DATA = {
      "action": "Move focus to and from the select"
     },
     {
-     "keys": "Space, or Alt+ArrowDown",
+     "keys": "Space",
+     "action": "Open or close the option list"
+    },
+    {
+     "keys": "Alt+ArrowDown",
      "action": "Open the option list"
     },
     {
@@ -19014,6 +19045,18 @@ window.ATLAS_DATA = {
     {
      "keys": "Enter",
      "action": "Choose the highlighted option and close the list"
+    },
+    {
+     "keys": "Escape",
+     "action": "Close the list without changing the value"
+    },
+    {
+     "keys": "Ctrl/Shift+Arrow",
+     "action": "Extend the selection in the list box (multiple or size greater than 1)"
+    },
+    {
+     "keys": "Ctrl+A",
+     "action": "Select every option in the list box (multiple or size greater than 1)"
     }
    ],
    "events": [],
@@ -19024,7 +19067,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Basic",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"s1\">Country</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"s1\" name=\"country\" autocomplete=\"country-name\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"s1\">Country</label>\n  <div class=\"atlas-select-wrap\">\n    <select class=\"atlas-select\" id=\"s1\" name=\"country\" autocomplete=\"country-name\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n  </div>\n</div>"
     },
     {
      "title": "Grouped options (optgroup)",
@@ -19032,19 +19075,19 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Sizes",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-select-wrap\">\n    <select class=\"atlas-select\" id=\"s2\" data-size=\"sm\" aria-label=\"Small\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n  </div>\n  <div class=\"atlas-select-wrap\">\n    <select class=\"atlas-select\" id=\"s3\" aria-label=\"Medium\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n  </div>\n  <div class=\"atlas-select-wrap\">\n    <select class=\"atlas-select\" id=\"s4\" data-size=\"lg\" aria-label=\"Large\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"s2\">Country, small</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"s2\" data-size=\"sm\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"s3\">Country, medium</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"s3\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"s4\">Country, large</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"s4\" data-size=\"lg\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n</div>"
     },
     {
      "title": "States",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"s5\">Invalid</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"s5\" aria-invalid=\"true\" aria-describedby=\"s5-err\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n    <p class=\"atlas-field__error\" id=\"s5-err\">Choose a country.</p></div>\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"s6\">Disabled</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"s6\" disabled><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"s7\">Loading options</label>\n    <div class=\"atlas-field__control\" aria-busy=\"true\">\n      <div class=\"atlas-select-wrap\">\n        <select class=\"atlas-select\" id=\"s7\" aria-busy=\"true\"><option>Loading</option></select>\n      </div>\n    </div>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"s5\">Invalid</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"s5\" aria-invalid=\"true\" aria-describedby=\"s5-err\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n    <p class=\"atlas-field__error\" id=\"s5-err\">Choose a country.</p></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"s6\">Disabled</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"s6\" disabled><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"s7\">Loading options</label>\n    <div class=\"atlas-field__control\" aria-busy=\"true\">\n      <div class=\"atlas-select-wrap\">\n        <select class=\"atlas-select\" id=\"s7\" aria-busy=\"true\"><option>Loading</option></select>\n      </div>\n    </div>\n  </div>\n</div>"
     },
     {
      "title": "Multiple",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"s8\">Languages</label>\n    <select class=\"atlas-select\" id=\"s8\" multiple size=\"4\" name=\"lang\"><option>German</option><option selected>English</option><option>French</option><option>Urdu</option></select>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"s8\">Languages (select all that apply)</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"s8\" multiple size=\"4\" name=\"lang\" aria-describedby=\"s8-hint\"><option>German</option><option selected>English</option><option>French</option><option>Urdu</option></select>\n    </div>\n    <p class=\"atlas-field__hint\" id=\"s8-hint\">Hold Ctrl (Windows) or Command (macOS) to select more than one.</p>\n  </div>\n</div>"
     },
     {
-     "title": "Open list: matches the field, scrolls, marks the choice",
-     "html": "<p class=\"atlas-field__hint\">Open it: in Chrome and Edge the list is an Atlas surface; other browsers show their native list.</p>\n<div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"s9\">Currency</label>\n  <div class=\"atlas-select-wrap\">\n    <select class=\"atlas-select\" id=\"s9\" name=\"currency\"><optgroup label=\"Gulf\"><option selected>Ireland dollars (USD)</option><option>Italy dollars (USD)</option><option>Portugali dollars (QAR)</option><option>Greecei dinar (KWD)</option><option>Austriai dinar (BHD)</option><option>Denmarki rial (OMR)</option></optgroup><optgroup label=\"Other\"><option>US dollar (USD)</option><option>Euro (EUR)</option><option>Pound sterling (GBP)</option><option>Irish dollars (USD)</option><option>Singapore dollar (SGD)</option><option disabled>Japanese yen (JPY)</option></optgroup></select>\n  </div>\n</div>"
+     "title": "Open list: at least as wide as the field, scrolls, marks the choice",
+     "html": "<p class=\"atlas-field__hint\">Open it: in Chrome and Edge 135+ the list is an Atlas surface; other browsers show their native list.</p>\n<div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"s9\">Currency</label>\n  <div class=\"atlas-select-wrap\">\n    <select class=\"atlas-select\" id=\"s9\" name=\"currency\"><optgroup label=\"Gulf\"><option selected>UAE dirham (AED)</option><option>Qatari riyal (QAR)</option><option>Kuwaiti dinar (KWD)</option><option>Bahraini dinar (BHD)</option><option>Omani rial (OMR)</option><option>Saudi riyal (SAR)</option></optgroup><optgroup label=\"Other\"><option>US dollar (USD)</option><option>Euro (EUR)</option><option>Pound sterling (GBP)</option><option>Indian rupee (INR)</option><option>Singapore dollar (SGD)</option><option disabled>Japanese yen (JPY)</option></optgroup></select>\n  </div>\n</div>"
     },
     {
      "title": "Options with secondary detail in the label",
@@ -19052,7 +19095,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Loading",
-     "html": "<p class=\"atlas-field__hint\">aria-busy on the control wrapper shows a spinner at the inline end.</p>\n<div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"sl-1\">City</label>\n  <div class=\"atlas-field__control\" aria-busy=\"true\">\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"sl-1\" aria-busy=\"true\"><option>Loading cities</option></select>\n    </div>\n  </div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">aria-busy on the field control wrapper shows a spinner at the inline end and takes the chevron's place; aria-busy on the select itself changes the cursor to progress.</p>\n<div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"sl-1\">City</label>\n  <div class=\"atlas-field__control\" aria-busy=\"true\">\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"sl-1\" aria-busy=\"true\"><option>Loading cities</option></select>\n    </div>\n  </div>\n</div>"
     },
     {
      "title": "Read only alternative",
@@ -19068,7 +19111,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Floating label",
-     "html": "<p class=\"atlas-field__hint\">The label sits inside the control and moves onto the border on focus or when there is a value. Inputs, textareas, number, password, search and combobox need placeholder=\" \" so the CSS can tell empty from filled.</p>\n<div class=\"atlas-form\" data-label-position=\"floating\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"slf1\">Country</label>\n    <p class=\"atlas-field__hint\" id=\"slf1-hint\">Where you live.</p>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"slf1\" name=\"slf1\" aria-describedby=\"slf1-hint\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"slf2\">Country (invalid)</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"slf2\" name=\"slf2\" aria-describedby=\"slf2-err\" aria-invalid=\"true\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n    <p class=\"atlas-field__error\" id=\"slf2-err\">Choose a country.</p></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"slf3\">Country (disabled)</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"slf3\" name=\"slf3\" disabled><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">On a select the label always sits on the border, because the control always shows a value. Inputs, textareas, number, password, search and combobox need placeholder=\" \" so the CSS can tell empty from filled.</p>\n<div class=\"atlas-form\" data-label-position=\"floating\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"slf1\">Country</label>\n    <p class=\"atlas-field__hint\" id=\"slf1-hint\">Where you live.</p>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"slf1\" name=\"slf1\" aria-describedby=\"slf1-hint\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"slf2\">Country (invalid)</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"slf2\" name=\"slf2\" aria-describedby=\"slf2-err\" aria-invalid=\"true\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n    <p class=\"atlas-field__error\" id=\"slf2-err\">Choose a country.</p></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"slf3\">Country (disabled)</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"slf3\" name=\"slf3\" disabled><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n</div>"
     },
     {
      "title": "Appearance: filled and flush",
@@ -19077,10 +19120,12 @@ window.ATLAS_DATA = {
    ],
    "doDont": {
     "do": [
-     "Wrap in .atlas-select-wrap for the chevron"
+     "Wrap every single select in .atlas-select-wrap: it draws the chevron and the open-state flip",
+     "Give the select a visible label in .atlas-field__label (or aria-label where no label shows)"
     ],
     "dont": [
-     "Change page on change"
+     "Change page on change",
+     "Use select for more than about 15 options or a searchable list (combobox)"
     ]
    },
    "related": [
@@ -19094,10 +19139,28 @@ window.ATLAS_DATA = {
      "Long or searchable lists use combobox",
      "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form",
      "Group related options with optgroup; the grouped example shows it",
-     "Choosing (How should they choose?): One of about 5 to 15 options? → Select (<div class=\"atlas-select-wrap\"><select class=\"atlas-select\">)."
+     "Choosing (How should they choose?): One of about 5 to 15 options? → Select (<div class=\"atlas-select-wrap\"><select class=\"atlas-select\">).",
+     "The option hover and chosen fills style only the styled open list in Chrome and Edge 135+; the native list is drawn by the OS"
     ],
     "whenToUse": "Pick one of 5 to 15 options.",
     "whenNotToUse": "Searchable lists (combobox)."
+   },
+   "api": {
+    "attributes": [
+     "name",
+     "value",
+     "disabled",
+     "required",
+     "multiple",
+     "size",
+     "selected",
+     "autocomplete",
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-busy"
+    ]
    }
   },
   {
@@ -35947,10 +36010,10 @@ window.ATLAS_DATA = {
    "primitiveTokens": 304,
    "experimentalPrimitiveTokens": 0,
    "deprecatedPrimitiveTokens": 50,
-   "semanticTokens": 379,
+   "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 482,
+   "componentTokens": 483,
    "contracts": 116
   }
  },
@@ -36457,6 +36520,11 @@ window.ATLAS_DATA = {
    "version": "1.75.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.75.0: component review fixes for segmented-control (35). The selected segment gains an inset bottom bar so selection is not colour alone, and forced-colors paints the checked and disabled-checked segment with system colours; the coarse-pointer rule raises the inline size to the 44px tap target and the 24px floors use the target-minimum role; the focus ring is drawn inside the label edge; the invalid outline uses the new segmented-control.segmented.border-invalid component token; the sm label keeps the body-small leading and lg takes the heading-h5 size and leading; the legend gets label-medium typography, a visible legend sits above the track, and a Visible legend example shows it; states are written as selector plus prose (checked, disabled, invalid, hover, focus); a11y WCAG adds 1.3.1, 2.4.7 and 3.3.2 and the notes cover naming, keyboard, selection cue and legend placement; keyboard adds Space, arrow wrap and the single Tab stop; api.attributes lists the radio and group attributes so the core and four native contracts carry them; the four native contracts map segmented-control to the platform segmented control; examples drop the stray space, fix the size legends, disable the checked segment and rename Hover, selected and focus; Do's and Don'ts and usage hints distinguish tabs; token descriptions corrected; segmented-control joins the visual baseline routes."
+  },
+  {
+   "version": "1.76.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.76.0: component review fixes for select (36). The chevron wrapper is required and the picker icon hides only inside it, so a wrapped select shows one chevron in Chrome and Edge; the filled and flush option fills move behind @supports not (appearance: base-select) so the styled open list keeps its hover and chosen fills; a new color.border.input-hover semantic role and select.control.border-hover component token (with a high-contrast override) make the hover outline visibly change; option rows use the target-minimum role with a 44px coarse-pointer rule; the control typography moves from heading-h6 to body-base; the open list height cap reads the px128 density token; states are written as selector plus prose (invalid, disabled, loading, hover, open) and the loading note covers the wrapper spinner and select cursor; keyboard adds Space toggle, Escape, Alt+ArrowDown, Ctrl/Shift+Arrow and Ctrl+A; WCAG adds 1.3.1, 2.1.1, 2.4.7 and 2.5.8; api.attributes carries the native select attributes into the core and four native contracts; the four native contracts map select to the platform picker and selected state; the open-list example lists real currencies, Sizes and Multiple have visible labels, wrapped multiple select and a hint, and the Basic, States and Multiple examples drop stray spaces; Do's and Don'ts and usage hints updated; the select visual baseline is refreshed."
   }
  ],
  "colorPalettes": {
