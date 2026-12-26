@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.77.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.78.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -10531,17 +10531,20 @@
     max-inline-size: 100%;
   }
   .atlas-split-button > .atlas-button { border-radius: 0; }
-  .atlas-split-button__action {
-    min-inline-size: 0;
+  .atlas-split-button__action { min-inline-size: 0; }
+  /* Outer corners: equal specificity to .atlas-split-button > .atlas-button so the later longhands win over the zeroed shorthand. */
+  .atlas-split-button > .atlas-split-button__action {
     border-start-start-radius: var(--atlas-radius-control);
     border-end-start-radius: var(--atlas-radius-control);
+  }
+  .atlas-split-button > .atlas-split-button__toggle {
+    border-start-end-radius: var(--atlas-radius-control);
+    border-end-end-radius: var(--atlas-radius-control);
   }
   .atlas-split-button__toggle {
     flex: none;
     padding-inline: var(--atlas-component-split-button-toggle-padding);
-    min-inline-size: max(var(--_h), var(--atlas-size-icon-lg));
-    border-start-end-radius: var(--atlas-radius-control);
-    border-end-end-radius: var(--atlas-radius-control);
+    min-inline-size: max(var(--_h), var(--atlas-size-target-min));
     /* Divider between the two halves, in the text colour so it shows on every variant. */
     border-inline-start-color: var(--_fg);
   }
@@ -10552,6 +10555,10 @@
   .atlas-split-button > .atlas-button:is(:hover, :focus-visible, [aria-expanded="true"]) { z-index: var(--atlas-layer-base); }
   .atlas-split-button[data-variant="secondary"] > .atlas-split-button__toggle { border-inline-start-color: var(--atlas-component-split-button-toggle-border); }
   .atlas-split-button[data-variant="secondary"] > .atlas-split-button__action { border-inline-end-width: 0; }
+  @media (pointer: coarse) {
+    .atlas-split-button > .atlas-split-button__toggle,
+    .atlas-split-button > .atlas-split-button__action { min-inline-size: max(var(--_h), var(--atlas-size-tap-target)); }
+  }
   @media (prefers-reduced-motion: reduce) { .atlas-split-button__toggle > svg { transition: none; } }
 }
 

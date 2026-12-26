@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "split-button",
   "version": "1.0.0",
-  "atlas": "1.77.0",
+  "atlas": "1.78.0",
   "status": "stable",
-  "description": "A primary action joined to a menu button. The menu is the Atlas menu with its popover, roving focus and positioner. Optionally remembers the last choice.",
+  "description": "A primary action joined to a menu button. The menu is the Atlas menu with its popover, roving focus and positioner. Optionally remembers the last choice: remember updates the primary action's label and value for the current page only (not persisted across loads).",
   "root": {
     "selector": ".atlas-split-button",
     "el": [
@@ -104,6 +104,10 @@
     "requiredAttrs": [],
     "keyboard": [
       {
+        "keys": "Tab",
+        "action": "Move from the action to the toggle; in the open menu, closes it and moves on from the toggle"
+      },
+      {
         "keys": "Enter, Space",
         "action": "On the action: run it. On the toggle: open the menu"
       },
@@ -122,6 +126,8 @@
     ],
     "wcag": [
       "1.3.1",
+      "1.4.3",
+      "1.4.11",
       "2.1.1",
       "2.4.7",
       "2.5.8",
@@ -131,21 +137,23 @@
     "notes": [
       "The menu button has its own name (More save options) so it is not announced as a second Save.",
       "Menu keyboard and dismissal come from the Atlas menu: Escape, light dismiss and focus restore.",
-      "The root is a group with a label that names the whole control."
+      "The root is a group with a label that names the whole control.",
+      "The toggle's aria-controls must match the menu's id (and popovertarget when present) so the menu enhancer wires it as the trigger",
+      "Full menu keys (Home, End, typeahead, submenu arrows) come from the menu component"
     ]
   },
   "events": [
     {
       "name": "atlas:action",
-      "detail": "{value}"
+      "detail": "{value} (action's data-atlas-value, else its text)"
     },
     {
       "name": "atlas:change",
-      "detail": "{value, label} (remember mode)"
+      "detail": "{value, label} (remember mode only; current page)"
     },
     {
       "name": "atlas:select",
-      "detail": "{value, item} (from the menu)"
+      "detail": "{value, item, checked, source} - the menu's event bubbling from the menu; atlas:open and atlas:close bubble the same way"
     }
   ],
   "tokens": [
@@ -155,10 +163,11 @@
   ],
   "ai": {
     "usageHints": [
-      "Needs the overlays group (menu) initialised",
-      "Put data-variant and data-size on the root; JS copies them to both buttons",
-      "data-atlas-remember makes the chosen item the new primary action",
-      "The menu opens aligned to the toggle's end (data-atlas-align=\"end\")"
+      "Needs the overlays group (menu) initialised; the menu is a .atlas-menu with role=menu, an id and popover, as the third child",
+      "The toggle needs aria-haspopup=\"menu\" and aria-controls=<menu id>; the menu enhancer wires the toggle as its trigger only when they match",
+      "Put data-variant and data-size on the root; JS copies them to both buttons; put type=\"button\" on both buttons unless the action submits a form",
+      "data-atlas-value on the action sets the atlas:action value (defaults to its text); data-atlas-align on the menu is start | center | end (JS defaults to end)",
+      "data-atlas-remember makes the chosen item the new primary action for the current page only (not persisted across loads)"
     ],
     "whenToUse": "One default action plus a few close alternatives, such as Save and Save as draft.",
     "whenNotToUse": "Unrelated actions (menu button) or one action (button)."

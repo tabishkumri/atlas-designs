@@ -2545,7 +2545,7 @@
    "border": {
     "$type": "color",
     "$value": "{color.border.subtle}",
-    "$description": "Split button outline colour.",
+    "$description": "Split button divider colour when a half is disabled.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-split-button-root-border"
@@ -2557,7 +2557,7 @@
    "border": {
     "$type": "color",
     "$value": "{color.action.secondary.border}",
-    "$description": "Split button toggle outline colour.",
+    "$description": "Split button divider colour in the secondary variant.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-split-button-toggle-border"

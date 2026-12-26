@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "avatar-group",
- "atlas": "1.77.0",
+ "atlas": "1.78.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-avatar-group",

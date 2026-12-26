@@ -141,6 +141,12 @@ const ARIA_MAP = {
 };
 
 const COMPONENT_ROLE_MAP = {
+  'split-button': {
+    swift: 'an action Button next to a Menu toggle button (.accessibilityLabel naming the options); group both with .accessibilityElement(children: .contain) and a container label',
+    kotlin: 'a Row of the action Button and an IconButton that opens a DropdownMenu; the root Row carries Modifier.semantics(mergeDescendants = true) { contentDescription = ... }',
+    flutter: 'a Row of ElevatedButton (or TextButton for secondary) and an IconButton opening a MenuAnchor or PopupMenuButton; wrap the Row in Semantics(container: true, label: ...)',
+    'react-native': 'a View row holding a Pressable action and a Pressable toggle (accessibilityRole="button", accessibilityState {{ expanded }}) that opens a Modal or popover menu; the root View carries accessibilityLabel',
+  },
   slider: {
     swift: 'Slider(value:in:step:) for one thumb, or Slider(value:in:) bound to a ClosedRange for the dual variant, each thumb with its own accessibilityLabel and accessibilityValue',
     kotlin: 'Slider with SliderState for one thumb; RangeSlider for data-range, each thumb with its own contentDescription and stateDescription',

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "button",
   "version": "1.0.0",
-  "atlas": "1.77.0",
+  "atlas": "1.78.0",
   "status": "stable",
   "description": "Action button with data-variant looks (primary, secondary, ghost, danger, link, inverse, ghost-inverse), or compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger); three sizes and a loading state.",
   "root": {
@@ -118,6 +118,10 @@
     },
     "data-atlas-tour-start": {
       "attr": "data-atlas-tour-start",
+      "type": "string"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
       "type": "string"
     },
     "data-pc-set": {

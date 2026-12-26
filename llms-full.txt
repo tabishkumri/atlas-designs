@@ -1,6 +1,6 @@
-# Atlas Design 1.77.0, full documentation
+# Atlas Design 1.78.0, full documentation
 
-# Atlas Design 1.77.0: Overview
+# Atlas Design 1.78.0: Overview
 
 What Atlas is and how it is built.
 
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.77.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.78.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.77.0: Components
+# Atlas Design 1.78.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1229,21 +1229,21 @@ Canonical:
 
 #### split-button
 
-A primary action joined to a menu button. The menu is the Atlas menu with its popover, roving focus and positioner. Optionally remembers the last choice. [See it live](index.html#c/split-button).
+A primary action joined to a menu button. The menu is the Atlas menu with its popover, roving focus and positioner. Optionally remembers the last choice: remember updates the primary action's label and value for the current page only (not persisted across loads). [See it live](index.html#c/split-button).
 
 - **Use for:** One default action plus a few close alternatives, such as Save and Save as draft.
 - **Not for:** Unrelated actions (menu button) or one action (button).
 - **Type:** component. **CSS section:** `split-button`. **JS enhancer:** `split-button`. **Native base:** button + popover menu. **Status:** stable.
-- **Anatomy:** `.atlas-split-button`, `.atlas-split-button__action`, `.atlas-split-button__toggle`, `.atlas-menu`
+- **Anatomy:** `.atlas-split-button`, `.atlas-split-button__action`, `.atlas-split-button__toggle`, `.atlas-menu` (optional)
 - **Variants:** `data-variant` primary / secondary / danger; `data-size` sm / md / lg; `data-atlas-remember` (present)
 - **States:** open (`.atlas-split-button__toggle[aria-expanded="true"]`), disabled (`button:disabled`), busy (`[aria-busy="true"]`)
-- **Keyboard:** Enter, Space: On the action: run it. On the toggle: open the menu; Alt+ArrowDown: Open the menu from the action; ArrowDown, ArrowUp: On the toggle: open at first or last item. In the menu: move; Escape: Close the menu and return focus to the toggle
-- **Accessibility:** APG Menu Button next to a button; roles group, menu, menuitem; min target 24px (44px on coarse pointers). The menu button has its own name (More save options) so it is not announced as a second Save. Menu keyboard and dismissal come from the Atlas menu: Escape, light dismiss and focus restore. The root is a group with a label that names the whole control.
+- **Keyboard:** Tab: Move from the action to the toggle; in the open menu, closes it and moves on from the toggle; Enter, Space: On the action: run it. On the toggle: open the menu; Alt+ArrowDown: Open the menu from the action; ArrowDown, ArrowUp: On the toggle: open at first or last item. In the menu: move; Escape: Close the menu and return focus to the toggle
+- **Accessibility:** APG Menu Button next to a button; roles group, menu, menuitem; min target 24px (44px on coarse pointers). The menu button has its own name (More save options) so it is not announced as a second Save. Menu keyboard and dismissal come from the Atlas menu: Escape, light dismiss and focus restore. The root is a group with a label that names the whole control. The toggle's aria-controls must match the menu's id (and popovertarget when present) so the menu enhancer wires it as the trigger Full menu keys (Home, End, typeahead, submenu arrows) come from the menu component
 - **Events:** `atlas:action`, `atlas:change`, `atlas:select`
-- **API:** attributes `data-atlas-split-button`, `data-atlas-remember`, `data-atlas-value`, `data-atlas-align (on the menu)`; cssHooks `--atlas-menu-min-inline-size`
-- **Do:** Make the action the safest, most common choice; Name the toggle so it differs from the action
-- **Don't:** Put unrelated actions in the menu; Use it for site navigation (use a menu or link list)
-- **Notes:** Needs the overlays group (menu) initialised. Put data-variant and data-size on the root; JS copies them to both buttons. data-atlas-remember makes the chosen item the new primary action. The menu opens aligned to the toggle's end (data-atlas-align="end").
+- **API:** attributes `data-atlas-split-button`, `data-atlas-remember`, `data-atlas-value (on the action; defaults to its text)`, `data-atlas-align (on the menu: start \| center \| end; JS defaults to end)`; cssHooks `--atlas-menu-min-inline-size`
+- **Do:** Make the action the safest, most common choice; Name the toggle so it differs from the action, and point its aria-controls at the menu id
+- **Don't:** Put unrelated actions in the menu; Use it for site navigation (use a menu or link list); Rely on data-atlas-remember across page loads, or on it keeping an icon in the action
+- **Notes:** Needs the overlays group (menu) initialised; the menu is a .atlas-menu with role=menu, an id and popover, as the third child. The toggle needs aria-haspopup="menu" and aria-controls=<menu id>; the menu enhancer wires the toggle as its trigger only when they match. Put data-variant and data-size on the root; JS copies them to both buttons; put type="button" on both buttons unless the action submits a form. data-atlas-value on the action sets the atlas:action value (defaults to its text); data-atlas-align on the menu is start | center | end (JS defaults to end). data-atlas-remember makes the chosen item the new primary action for the current page only (not persisted across loads).
 - **Related:** menu, button, button-group
 
 Canonical:
@@ -4083,7 +4083,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.77.0: Tokens
+# Atlas Design 1.78.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5413,17 +5413,17 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-control-lg` | `3rem` | `--atlas-dimension-control-lg` | Height role for large and touch-first controls; its own control dimension value with compact and spacious steps. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 | `--atlas-size-icon-sm` | `1rem` | `--atlas-dimension-icon-sm` | 16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
 | `--atlas-size-icon-md` | `1.25rem` | `--atlas-dimension-icon-md` | 20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, tag and toolbar. |  |
-| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
+| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
 | `--atlas-size-avatar-sm` | `1.5rem` | `--atlas-dimension-avatar-sm` | Small avatar size role (24px). Used by avatar. |  |
 | `--atlas-size-avatar-md` | `2rem` | `--atlas-dimension-avatar-md` | Default avatar size role (32px). Used by avatar. |  |
 | `--atlas-size-avatar-lg` | `2.5rem` | `--atlas-dimension-avatar-lg` | Large avatar size role (40px). Used by avatar. |  |
 | `--atlas-size-avatar-xl` | `4rem` | `--atlas-dimension-avatar-xl` | Extra-large avatar size role (64px). Used by avatar. |  |
-| `--atlas-size-tap-target` | `2.75rem` | `--atlas-dimension-target-comfortable` | Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-bar, filter-pills, icon-button, inline-edit, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar. |  |
+| `--atlas-size-tap-target` | `2.75rem` | `--atlas-dimension-target-comfortable` | Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-bar, filter-pills, icon-button, inline-edit, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, split-button, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar. |  |
 | `--atlas-size-icon-2xs` | `0.5rem` | `--atlas-dimension-icon-2xs` | 8px glyph and indicator size role. Used by accordion, breadcrumb, data-grid, disclosure, export-menu, menu, navbar, select, sidenav, table, toc and tree-view. |  |
 | `--atlas-size-icon-xs` | `0.75rem` | `--atlas-dimension-icon-xs` | 12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input. |  |
 | `--atlas-size-icon-xl` | `2rem` | `--atlas-dimension-icon-xl` | 32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag. |  |
 | `--atlas-size-icon-2xl` | `2.5rem` | `--atlas-dimension-icon-2xl` | 40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton. |  |
-| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, time-picker and transfer-list. |  |
+| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, time-picker and transfer-list. |  |
 
 ### State roles
 
@@ -6025,8 +6025,8 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
-| `--atlas-component-split-button-root-border` | `--atlas-color-border-subtle` | `#ebedef` | Split button outline colour. |
-| `--atlas-component-split-button-toggle-border` | `--atlas-color-action-secondary-border` | `#066fb0` | Split button toggle outline colour. |
+| `--atlas-component-split-button-root-border` | `--atlas-color-border-subtle` | `#ebedef` | Split button divider colour when a half is disabled. |
+| `--atlas-component-split-button-toggle-border` | `--atlas-color-action-secondary-border` | `#066fb0` | Split button divider colour in the secondary variant. |
 | `--atlas-component-split-button-toggle-padding` | `--atlas-density-space-px8` | `0.5rem * 1` | Split button toggle inner spacing; follows density. |
 
 ### tag-input
@@ -6819,7 +6819,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.77.0: Accessibility
+# Atlas Design 1.78.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -6973,11 +6973,11 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
 | 1.4.1 | 30 components |
 | 1.4.2 | media |
-| 1.4.3 | 27 components |
+| 1.4.3 | 28 components |
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
-| 1.4.11 | 56 components |
+| 1.4.11 | 57 components |
 | 1.4.12 | textarea, layout |
 | 1.4.13 | command-palette, context-menu, hover-card, menu, menubar, popover, toggletip, tooltip |
 | 2.1.1 | 80 components |
@@ -7054,7 +7054,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [segmented-control](index.html#c/segmented-control) | Arrow keys: Move and select (native); wrap from last to first and back; Space: Select the focused segment; Tab: Enter the group on the checked segment (the first when none is checked); Tab again leaves the group |
 | [select](index.html#c/select) | Tab / Shift+Tab: Move focus to and from the select; Space: Open or close the option list; Alt+ArrowDown: Open the option list; ArrowUp / ArrowDown: Move to the previous or next option; Home / End: First / last option in the open list; A letter or digit: Jump to the next option that starts with it (type-ahead); Enter: Choose the highlighted option and close the list; Escape: Close the list without changing the value; Ctrl/Shift+Arrow: Extend the selection in the list box (multiple or size greater than 1); Ctrl+A: Select every option in the list box (multiple or size greater than 1) |
 | [slider](index.html#c/slider) | Tab: Moves between the two thumbs in a dual slider; Arrow keys: Step; PageUp, PageDown: Big step; Home, End: Min, max |
-| [split-button](index.html#c/split-button) | Enter, Space: On the action: run it. On the toggle: open the menu; Alt+ArrowDown: Open the menu from the action; ArrowDown, ArrowUp: On the toggle: open at first or last item. In the menu: move; Escape: Close the menu and return focus to the toggle |
+| [split-button](index.html#c/split-button) | Tab: Move from the action to the toggle; in the open menu, closes it and moves on from the toggle; Enter, Space: On the action: run it. On the toggle: open the menu; Alt+ArrowDown: Open the menu from the action; ArrowDown, ArrowUp: On the toggle: open at first or last item. In the menu: move; Escape: Close the menu and return focus to the toggle |
 | [switch](index.html#c/switch) | Space: Toggle |
 | [tag-input](index.html#c/tag-input) | Enter, comma: Add the typed value as a chip; Backspace (empty input): Remove the last chip; ArrowLeft at caret start: Move focus to the last chip; ArrowLeft, ArrowRight on a chip: Move between chips; past the last returns to the input; Delete, Backspace on a chip: Remove it and focus the next chip or the input; ArrowDown, ArrowUp: Open suggestions, move the highlight; Escape: Close suggestions |
 | [text-field](index.html#c/text-field) | Tab / Shift+Tab: Move focus into and out of the field; Enter: Submit the form the field is in; a single-line field never takes a newline; ArrowLeft / ArrowRight, Home / End: Move the caret; Ctrl+A, then type: Replace the whole value |
@@ -7138,7 +7138,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.77.0: Governance
+# Atlas Design 1.78.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7146,7 +7146,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.77.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.78.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7214,7 +7214,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.77.0: Platforms
+# Atlas Design 1.78.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7222,7 +7222,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.77.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.78.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

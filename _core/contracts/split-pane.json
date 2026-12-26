@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "split-pane",
   "version": "1.0.0",
-  "atlas": "1.77.0",
+  "atlas": "1.78.0",
   "status": "stable",
   "description": "Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical,  safe.",
   "root": {

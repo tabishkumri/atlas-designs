@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "menu",
- "atlas": "1.77.0",
+ "atlas": "1.78.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-menu",
@@ -112,7 +112,7 @@
   },
   "item": {
    "selector": ".atlas-menu__item",
-   "required": false,
+   "required": true,
    "el": [
     "button"
    ]

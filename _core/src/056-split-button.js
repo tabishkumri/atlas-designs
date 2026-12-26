@@ -17,8 +17,13 @@ function init$q(root = document) {
     if (!el.hasAttribute('role')) el.setAttribute('role', 'group');
     toggle.setAttribute('aria-haspopup', 'menu');
     if (!toggle.hasAttribute('aria-expanded')) toggle.setAttribute('aria-expanded', 'false');
-    const menu = toggle.getAttribute('aria-controls') ? document.getElementById(toggle.getAttribute('aria-controls')) : el.querySelector('[role="menu"]');
-    if (menu && !menu.hasAttribute('data-atlas-align')) menu.setAttribute('data-atlas-align', 'end');
+    const menu = (toggle.getAttribute('aria-controls') && document.getElementById(toggle.getAttribute('aria-controls'))) || el.querySelector('[role="menu"]');
+    if (menu) {
+      if (!menu.id) menu.id = uid('atlas-split-menu');
+      if (!toggle.hasAttribute('aria-controls')) toggle.setAttribute('aria-controls', menu.id);
+      if (!toggle.hasAttribute('popovertarget') && menu.hasAttribute('popover')) toggle.setAttribute('popovertarget', menu.id);
+      if (!menu.hasAttribute('data-atlas-align')) menu.setAttribute('data-atlas-align', 'end');
+    }
 
     const onKey = (e) => {
       if (e.key === 'ArrowDown' && e.altKey && !toggle.disabled && toggle.getAttribute('aria-expanded') !== 'true') { e.preventDefault(); toggle.click(); }
@@ -28,9 +33,14 @@ function init$q(root = document) {
       const d = e.detail || {};
       if (!el.hasAttribute('data-atlas-remember') || !d.item || d.checked !== undefined) return;
       const text = d.item.querySelector('.atlas-menu__label')?.textContent.trim() || d.item.textContent.trim();
-      action.textContent = text;
+      const labelEl = action.querySelector('.atlas-button__label');
+      if (labelEl) labelEl.textContent = text;
+      else if (action.querySelector('svg')) {
+        for (const n of [...action.childNodes]) if (n.nodeType === 3) n.remove();
+        action.appendChild(document.createTextNode(text));
+      } else action.textContent = text;
       const v = hook$1(d.item, 'value');
-      if (v !== null) action.setAttribute('data-atlas-value', v);
+      if (v !== null) action.setAttribute('data-atlas-value', v); else action.removeAttribute('data-atlas-value');
       emit(el, 'change', { value: v ?? text, label: text });
     };
     menu?.addEventListener('atlas:select', onSelect);

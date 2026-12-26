@@ -8404,7 +8404,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8464,7 +8464,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-tap-target",
    "l": "semantic",
    "t": "dimension",
-   "d": "Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-bar, filter-pills, icon-button, inline-edit, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar.",
+   "d": "Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-bar, filter-pills, icon-button, inline-edit, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, split-button, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8524,7 +8524,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, time-picker and transfer-list.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -19422,7 +19422,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "split-button",
    "jsEnhancer": "split-button",
-   "description": "A primary action joined to a menu button. The menu is the Atlas menu with its popover, roving focus and positioner. Optionally remembers the last choice.",
+   "description": "A primary action joined to a menu button. The menu is the Atlas menu with its popover, roving focus and positioner. Optionally remembers the last choice: remember updates the primary action's label and value for the current page only (not persisted across loads).",
    "native": "button + popover menu",
    "js": "progressive",
    "anatomy": [
@@ -19442,12 +19442,12 @@ window.ATLAS_DATA = {
      "part": "toggle",
      "selector": ".atlas-split-button__toggle",
      "required": true,
-     "el": "button aria-haspopup=menu"
+     "el": "button aria-haspopup=menu aria-controls=<menu id>"
     },
     {
      "part": "menu",
      "selector": ".atlas-menu",
-     "required": true,
+     "required": false,
      "el": "div role=menu popover"
     }
    ],
@@ -19497,10 +19497,14 @@ window.ATLAS_DATA = {
      "aria-expanded",
      "aria-haspopup",
      "aria-label",
-     "aria-busy"
+     "aria-labelledby",
+     "aria-busy",
+     "aria-disabled"
     ],
     "wcag": [
      "1.3.1",
+     "1.4.3",
+     "1.4.11",
      "2.1.1",
      "2.4.7",
      "2.5.8",
@@ -19510,10 +19514,16 @@ window.ATLAS_DATA = {
     "notes": [
      "The menu button has its own name (More save options) so it is not announced as a second Save.",
      "Menu keyboard and dismissal come from the Atlas menu: Escape, light dismiss and focus restore.",
-     "The root is a group with a label that names the whole control."
+     "The root is a group with a label that names the whole control.",
+     "The toggle's aria-controls must match the menu's id (and popovertarget when present) so the menu enhancer wires it as the trigger",
+     "Full menu keys (Home, End, typeahead, submenu arrows) come from the menu component"
     ]
    },
    "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Move from the action to the toggle; in the open menu, closes it and moves on from the toggle"
+    },
     {
      "keys": "Enter, Space",
      "action": "On the action: run it. On the toggle: open the menu"
@@ -19534,23 +19544,23 @@ window.ATLAS_DATA = {
    "events": [
     {
      "name": "atlas:action",
-     "detail": "{value}"
+     "detail": "{value} (action's data-atlas-value, else its text)"
     },
     {
      "name": "atlas:change",
-     "detail": "{value, label} (remember mode)"
+     "detail": "{value, label} (remember mode only; current page)"
     },
     {
      "name": "atlas:select",
-     "detail": "{value, item} (from the menu)"
+     "detail": "{value, item, checked, source} - the menu's event bubbling from the menu; atlas:open and atlas:close bubble the same way"
     }
    ],
    "api": {
     "attributes": [
      "data-atlas-split-button",
      "data-atlas-remember",
-     "data-atlas-value",
-     "data-atlas-align (on the menu)"
+     "data-atlas-value (on the action; defaults to its text)",
+     "data-atlas-align (on the menu: start | center | end; JS defaults to end)"
     ],
     "cssHooks": [
      "--atlas-menu-min-inline-size"
@@ -19563,17 +19573,26 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Secondary",
-     "html": "<div class=\"atlas-split-button\" data-atlas-split-button role=\"group\" aria-label=\"Export options\" data-variant=\"secondary\">\n  <button type=\"button\" class=\"atlas-button atlas-split-button__action\">Export</button>\n  <button type=\"button\" class=\"atlas-button atlas-split-button__toggle\" aria-label=\"More export options\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"sb2-menu\" popovertarget=\"sb2-menu\"></button>\n  <div id=\"sb2-menu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-label=\"Export options\"></div>\n</div>"
+     "html": "<div class=\"atlas-split-button\" data-atlas-split-button role=\"group\" aria-label=\"Export options\" data-variant=\"secondary\">\n  <button type=\"button\" class=\"atlas-button atlas-split-button__action\">Export</button>\n  <button type=\"button\" class=\"atlas-button atlas-split-button__toggle\" aria-label=\"More export options\"\n          aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"sb2-menu\" popovertarget=\"sb2-menu\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\" stroke-width=\"2\"/></svg>\n  </button>\n  <div id=\"sb2-menu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-label=\"Export options\">\n    <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-value=\"csv\">Export as CSV</button>\n    <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-value=\"pdf\">Export as PDF</button>\n  </div>\n</div>"
+    },
+    {
+     "title": "Danger, small",
+     "html": "<div class=\"atlas-split-button\" data-atlas-split-button role=\"group\" aria-label=\"Delete options\" data-variant=\"danger\" data-size=\"sm\">\n  <button type=\"button\" class=\"atlas-button atlas-split-button__action\">Delete</button>\n  <button type=\"button\" class=\"atlas-button atlas-split-button__toggle\" aria-label=\"More delete options\"\n          aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"sb3-menu\" popovertarget=\"sb3-menu\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\" stroke-width=\"2\"/></svg>\n  </button>\n  <div id=\"sb3-menu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-label=\"Delete options\">\n    <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\">Delete permanently</button>\n    <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\">Move to trash</button>\n  </div>\n</div>"
+    },
+    {
+     "title": "Remember the last choice",
+     "html": "<p class=\"atlas-field__hint\">Choosing an item makes it the primary action for this page; it is not kept across page loads.</p>\n<div class=\"atlas-split-button\" data-atlas-split-button data-atlas-remember role=\"group\" aria-label=\"Save options\">\n  <button type=\"button\" class=\"atlas-button atlas-split-button__action\" data-atlas-value=\"save\">Save</button>\n  <button type=\"button\" class=\"atlas-button atlas-split-button__toggle\" aria-label=\"More save options\"\n          aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"sb4-menu\" popovertarget=\"sb4-menu\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\" stroke-width=\"2\"/></svg>\n  </button>\n  <div id=\"sb4-menu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-label=\"Save options\">\n    <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-value=\"save-close\">Save and close</button>\n    <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-value=\"save-draft\">Save as draft</button>\n  </div>\n</div>"
     }
    ],
    "doDont": {
     "do": [
      "Make the action the safest, most common choice",
-     "Name the toggle so it differs from the action"
+     "Name the toggle so it differs from the action, and point its aria-controls at the menu id"
     ],
     "dont": [
      "Put unrelated actions in the menu",
-     "Use it for site navigation (use a menu or link list)"
+     "Use it for site navigation (use a menu or link list)",
+     "Rely on data-atlas-remember across page loads, or on it keeping an icon in the action"
     ]
    },
    "related": [
@@ -19583,10 +19602,11 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "Needs the overlays group (menu) initialised",
-     "Put data-variant and data-size on the root; JS copies them to both buttons",
-     "data-atlas-remember makes the chosen item the new primary action",
-     "The menu opens aligned to the toggle's end (data-atlas-align=\"end\")"
+     "Needs the overlays group (menu) initialised; the menu is a .atlas-menu with role=menu, an id and popover, as the third child",
+     "The toggle needs aria-haspopup=\"menu\" and aria-controls=<menu id>; the menu enhancer wires the toggle as its trigger only when they match",
+     "Put data-variant and data-size on the root; JS copies them to both buttons; put type=\"button\" on both buttons unless the action submits a form",
+     "data-atlas-value on the action sets the atlas:action value (defaults to its text); data-atlas-align on the menu is start | center | end (JS defaults to end)",
+     "data-atlas-remember makes the chosen item the new primary action for the current page only (not persisted across loads)"
     ],
     "whenToUse": "One default action plus a few close alternatives, such as Save and Save as draft.",
     "whenNotToUse": "Unrelated actions (menu button) or one action (button)."
@@ -19599,8 +19619,9 @@ window.ATLAS_DATA = {
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-control",
-    "--atlas-size-icon-lg",
-    "--atlas-size-icon-sm"
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-size-target-min"
    ]
   },
   {
@@ -36592,6 +36613,11 @@ window.ATLAS_DATA = {
    "version": "1.77.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.77.0: component review fixes for slider (37). The thumb and control box hold the 24px target-minimum role with the 44px track box on coarse pointers; the dual rail is driven by custom properties and follows disabled and invalid through :has(); the thumb, fill and dual rail read the slider.input.bg component token; the numeric inputs no longer snap the slider to minimum when cleared and follow typing, restoring the box on blur; events split into atlas:input and atlas:change with { value, source }; the fill gradients follow writing direction with :dir(rtl); anatomy adds header, control and numbers and the label span form; aria-valuetext is written only when a unit is set; states are selector plus prose (invalid, disabled, focus, hover, active); wcag, aria and notes are extended; keyboard adds the dual Tab row; api.attributes carries the slider hooks and native range attributes; the four native contracts map slider to the platform slider and RangeSlider; examples drop the duplicate Single and add a dual disabled/invalid example, bind and prefill the dual output, add names and reword hints; token descriptions corrected; related links range-slider."
+  },
+  {
+   "version": "1.78.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.78.0: component review fixes for split-button (38). The outer corner radii apply again at equal specificity; the toggle and action reach the 44px coarse-pointer target and the 24px floor uses the target-minimum role; the enhancer wires aria-controls and popovertarget when the markup omits them so the menu enhancer attaches; remember clears a stale data-atlas-value and keeps an icon in the action while updating only its text; the Secondary example gains its chevron and menu items and new Danger, small and Remember the last choice examples show the variants; api strings place data-atlas-value on the action and data-atlas-align on the menu; the menu slot is documented optional with the wiring hint; wcag adds 1.4.3 and 1.4.11, aria adds aria-labelledby and aria-disabled, keyboard adds the Tab row, events describe atlas:action, atlas:change and the menu atlas:select; token descriptions corrected; the four native contracts map split-button to an action plus menu toggle."
   }
  ],
  "colorPalettes": {
@@ -36871,6 +36897,7 @@ window.ATLAS_DATA = {
   "atlas-button",
   "atlas-button-group",
   "atlas-button__icon",
+  "atlas-button__label",
   "atlas-cal",
   "atlas-calendar",
   "atlas-calendar__action",
@@ -37490,6 +37517,7 @@ window.ATLAS_DATA = {
   "atlas-split-button",
   "atlas-split-button__action",
   "atlas-split-button__toggle",
+  "atlas-split-menu",
   "atlas-split-pane",
   "atlas-split-pane__pane",
   "atlas-split-pane__separator",

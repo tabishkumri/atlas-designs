@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "button",
- "atlas": "1.77.0",
+ "atlas": "1.78.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-button",
@@ -163,6 +163,10 @@
   },
   "data-atlas-tour-start": {
    "attr": "data-atlas-tour-start",
+   "type": "string"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
    "type": "string"
   },
   "data-pc-set": {

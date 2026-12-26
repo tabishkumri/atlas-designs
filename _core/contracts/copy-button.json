@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "copy-button",
   "version": "1.0.0",
-  "atlas": "1.77.0",
+  "atlas": "1.78.0",
   "status": "stable",
   "description": "Button that copies text to the clipboard, with a selection fallback, then confirms with an icon, label and live-region announcement.",
   "root": {

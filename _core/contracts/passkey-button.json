@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "passkey-button",
   "version": "1.0.0",
-  "atlas": "1.77.0",
+  "atlas": "1.78.0",
   "status": "stable",
   "description": "A real button for signing in with a passkey, with the states the ceremony goes through and a plain fallback where the browser has no WebAuthn.",
   "root": {
