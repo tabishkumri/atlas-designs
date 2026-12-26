@@ -7,6 +7,8 @@ the MacBook is off for the macOS reinstall (the Mac is not connected), and every
 which the GitHub API route cannot do. The automation state carries cursor 40; next: text-field (41 of
 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it.
 
+Resolution: applied in Atlas Design 1.80.0 (commit `9b203bca`). All findings F1-F18 are fixed; the component layer adds 16 tokens and parts that share one colour reuse the token that carries it (the chip outline and highlighted option outline read the field outline, the disabled chip fill reads the field fill, the suggestion outline and the disabled chip outline share one token, and the highlighted option fill reads the hover token), because the build keeps one token per value in a component.
+
 CI for `a5b9e18` verified this run: workflow run 51716615355, job `ci` concluded success at
 2026-12-25T03:29:52Z; the `visual` job is `continue-on-error: true` and failed on its known
 Linux-vs-macOS fonts only (it does not fail the workflow).
@@ -54,6 +56,7 @@ editable inputs or clear the shadow in both later rules:
 ```
 (and keep the invalid cue off disabled/readonly controls, matching switch F1's rule for tone/disabled).
 
+Status: fixed in 1.80.0 (9b203bca). The invalid rule scopes to `.atlas-tag-input__input[aria-invalid="true"]:not(:disabled, [readonly])`, so a disabled or read-only control keeps its own border and fill.
 ### F2 (medium, semantic roles and forced colors): invalid uses the danger button fill and an inset border-width shadow, and vanishes in high contrast
 
 `.atlas-tag-input:has(...[aria-invalid="true"])` uses `--atlas-color-action-danger-bg` (the danger
@@ -68,6 +71,7 @@ the 2px cue with a real outline/box-shadow token rather than `--atlas-border-def
 forced-colors rule (for example a `Highlight` outline on the root when the input is invalid, coexisting
 with the focus ring and the selected-option border).
 
+Status: fixed in 1.80.0 (9b203bca). The invalid cue is a real 2px outline in the new `root.invalid` token (`color.border.danger`), and a forced-colors block paints the invalid outline CanvasText and the chips CanvasText/GrayText so High Contrast keeps a cue.
 ### F3 (medium, accessibility contrast and disabled/read-only states): disabled chips lose their outline and fill, and read-only boundary contrast falls under 3:1
 
 - `.atlas-tag-input:has(.atlas-tag-input__input:disabled) .atlas-tag-input__chip` sets
@@ -88,6 +92,7 @@ through component tokens (F5), and raise the read-only boundary to a visible rol
 `border.default` on the surface in light and `border.strong` or a sunken-plus-border pair that clears
 3:1) — re-check both themes programmatically.
 
+Status: fixed in 1.80.0 (9b203bca). Disabled chips keep a visible edge (`chip.border-disabled`, border.default), the field fill as their background and disabled ink; the read-only outline reads `root.border-readonly` (border.strong) at 3.96:1 light and 11.25:1 dark against the read-only fill.
 ### F4 (medium, typography and sizes): heading roles on a form label, size line-heights left behind, and the sm control grows past its height
 
 - `.atlas-tag-input` uses `--atlas-typography-heading-h6-size` / `-leading` (14/22) for the field text and
@@ -107,6 +112,7 @@ leading), drop `--atlas-typography-heading-h6-size`, `-leading`, `--atlas-typogr
 `--atlas-typography-quote-leading` from the spec `tokens` list, add the body roles used, and re-prove the
 three control heights (32 / 40 / 48).
 
+Status: fixed in 1.80.0 (9b203bca). The field and suggestion text use body-base, sm body-small with its leading, lg body-large with its leading, and the input takes the root leading, so the sm control renders at 32px; the spec token list swaps the heading and quote roles for the body roles.
 ### F5 (medium, component token layer): only three tokens exist, so the chips, remove button, suggestions and every state bypass the component layer
 
 `_core/component-tokens.json` holds only `tag-input.root.{bg,text,border}`. Section 85 draws the hover
@@ -133,6 +139,7 @@ Use them in section 85, update the spec `tokens` list, and rebuild so the core c
 native contracts carry them. One sweep across section 3's `--atlas-component-*` block and
 `_core/platforms-native.mjs` can carry this with the other form-family fixes.
 
+Status: fixed in 1.80.0 (9b203bca). New component tokens root.border-hover, root.invalid, root.bg-disabled, root.border-disabled, root.bg-readonly, root.border-readonly, chip.bg, chip.border-disabled, chip.text-disabled, remove.bg-hover, remove.bg-active, suggestions.bg and empty.text, with shared colours reading the one token that carries them; the CSS uses them and the spec list follows.
 ### F6 (medium, progressive enhancement claim vs examples): without JavaScript the canonical example neither shows nor submits the list
 
 The contract note and the JS header both say the input is a progressive enhancement whose no-JS fallback
@@ -149,6 +156,7 @@ Fix the canonical example to a true fallback:
 (keeping `data-atlas-name` and `data-atlas-value` on the wrapper is then optional), update the a11y note
 to say the fallback needs `name` and a comma list in `value`, and add a usage hint saying so.
 
+Status: fixed in 1.80.0 (9b203bca). The canonical example gives the input name="to" and value="ana@example.com, bo@example.com" so the no-JS copy shows and submits the list; the a11y notes and a usage hint say the fallback needs name and a comma list, and the other examples carry name and value too.
 ### F7 (low, anatomy and contracts): two styled, documented-by-registry classes are missing from the anatomy
 
 Section 85 styles `.atlas-tag-input__text` (the chip's label span) and `.atlas-tag-input__empty` (the
@@ -157,6 +165,7 @@ anatomy part: the spec, contract and four native contracts list only chips, chip
 suggestions and option. Add `text` (`.atlas-tag-input__text`, span, built by JS) and `empty`
 (`.atlas-tag-input__empty`, li, built by JS) to `anatomy`; rebuild so docs and contracts print them.
 
+Status: fixed in 1.80.0 (9b203bca). Anatomy adds `text` and `empty`, so the contract, docs and the four native contracts list them.
 ### F8 (low, docs wording): the states list prints bare selectors and omits focus and the option states
 
 Spec `states[].how` is `input[aria-invalid="true"]`, `input:disabled`, `input[readonly]`, `[data-empty]`,
@@ -171,6 +180,7 @@ switch F8). Rewrite as prose, and add the states the CSS really has:
 - hover: `.atlas-tag-input:hover:not(:has(:disabled, [readonly])): a stronger outline on an enabled, editable control`
 - focus: `:focus-visible on the input: the shared focus ring on the wrapper; on a remove button: the ring moves to the button`
 
+Status: fixed in 1.80.0 (9b203bca). States read as prose: invalid, disabled, read only, empty, highlighted suggestion, hover and focus.
 ### F9 (low, examples): no size example and no state examples
 
 Only three examples exist (Canonical, Suggestions, List only, maximum three). `data-size` sm/md/lg in
@@ -181,6 +191,7 @@ by side) and one state example block (an invalid field with error text, a disabl
 chips, a read-only field) plus a suggestions example shown open or described; rebuild so the docs preview
 and contract carry them.
 
+Status: fixed in 1.80.0 (9b203bca). New Sizes (sm and lg) and Invalid, disabled and read only examples exercise the variants, the states and the error wiring.
 ### F10 (low, keyboard and usage accuracy): the keyboard table is thinner and partly wrong about the code
 
 Checked against `054-tag-input.js`:
@@ -198,6 +209,7 @@ Checked against `054-tag-input.js`:
 
 Rewrite those rows in the spec `keyboard` and notes.
 
+Status: fixed in 1.80.0 (9b203bca). The keyboard table matches the code: Enter or the delimiter adds (Enter picks a highlighted suggestion first, the delimiter follows data-atlas-delimiters), Backspace removes the last chip, the inline-start arrow reaches the chips, arrows move between chips, Home and End, Delete and Backspace, ArrowDown opens and ArrowUp moves, Tab closes, Escape closes; paste splitting is a usage hint.
 ### F11 (low, API documentation): several real hooks and all user-facing strings are undocumented
 
 The contract API lists 12 `data-atlas-*` attributes, but the JS also reads:
@@ -215,6 +227,7 @@ The JS header comment also promises `-min` ("required count message uses native 
 never reads `data-atlas-min`. Add these to `api.attributes` / `ai.usageHints` / `events` and delete the
 `-min` line.
 
+Status: fixed in 1.80.0 (9b203bca). api.attributes documents the data-atlas-label-<key> hooks, the datalist merge, data-size, add-on-blur as a presence flag, the delimiter default and the enum and numeric types; the header comment drops the `-min` promise; a usage hint names the API methods.
 ### F12 (low, contract prop types): flag and enum attributes are typed as plain strings
 
 `_core/contracts/tag-input.json` `props`: `data-atlas-add-on-blur` is `"type": "string"` though it is a
@@ -222,6 +235,7 @@ boolean flag; `data-atlas-type` should be an enum (`text`, `email`); `data-atlas
 (`reject`, `ignore`, `allow`, default reject); `data-atlas-max` and `data-atlas-max-length` are numeric
 strings; `data-atlas-delimiters` should note the default `,`. Fix the spec API typing and rebuild.
 
+Status: fixed in 1.80.0 (9b203bca). The api entries carry their types (type=text|email, duplicates=reject|ignore|allow, max and max-length numeric), so the contract props follow.
 ### F13 (low, docs: Do's, Don'ts and usage hints): thin, and the Don't contradicts the example
 
 `doDont` is two items each, and the other docs are stale. The Don't says "Use it for a fixed set of
@@ -242,6 +256,7 @@ three", is a fixed set of four suggestions with `data-atlas-allow-custom="false"
   sets the error text"; "Values submit as one hidden input per chip under data-atlas-name (or the input's
   own name)"; "Read or change values with el.atlasTagInput.values, .add(v), .remove(v), .clear()".
 
+Status: fixed in 1.80.0 (9b203bca). Do's cover the hint, the remove button, the message and the closed list with allow-custom=false; Don'ts cover single choice and binary sets, hiding the error and silently accepting values; the usage hints cover data-size, labels, validation, paste, the API and the fallback.
 ### F14 (low, accessibility metadata and notes): missing notes for localisation, the JS-created error, the list and RTL
 
 `a11y.notes` has four good lines. Add: "All user-facing strings can be localised with
@@ -253,6 +268,7 @@ list semantics survive (or add an explicit role) before relying on it"; "In RTL 
 `a11y.aria` that `aria-current` is not used and nothing else is missing — the 8-name list matches the
 script exactly.
 
+Status: fixed in 1.80.0 (9b203bca). The notes add localisation, the script-made error paragraph, the display-contents list caveat, RTL arrows and that aria-current is unused with the aria list matching the script.
 ### F15 (low, JS behaviour): small API and teardown inconsistencies
 
 - Duplicate detection is case-insensitive (`has()` lowercases) but `remove(value)` matches exactly
@@ -270,6 +286,7 @@ script exactly.
 
 These are small; fix in the same build pass as the CSS fixes.
 
+Status: fixed in 1.80.0 (9b203bca). remove() matches case-insensitively like duplicate detection; initial duplicates that are dropped raise the error text and atlas:invalid; an author autocomplete is preserved; teardown restores name and autocomplete and drops the script's own aria-describedby; setError removes aria-invalid only when the script set it; a chip body or text click focuses the input.
 ### F16 (low, semantic tokens / raw values): raw rem lengths in section 85
 
 Section 85 uses `flex: 1 1 6rem`, `min-inline-size: 4rem`, the suggestions fallback
@@ -279,6 +296,7 @@ root always sets `--_h` and the JS sets `--_w`, `--_max-block`; remove the dead 
 tokens (or record an explicit exemption) for the input's basis, minimum and the suggestion list's max
 height, the same gap recorded for date-range and datetime `9rem`.
 
+Status: fixed in 1.80.0 (9b203bca). The raw lengths read density tokens (px96 basis, px64 minimum, px128 fallback width, px128 + px96 height cap) and the dead `--_h`, `--_w` and `--_max-block` fallbacks are gone.
 ### F17 (low, native contracts): the combobox mapping cannot take free text, and the chips are unmapped
 
 The four generated native contracts mirror the core contract (same 5 states as raw selectors, the 8-name
@@ -295,12 +313,15 @@ Add a per-component native override in `_core/platforms-native.mjs` describing t
 text field with a label, a wrapped row of removable chips as buttons, and the suggestion list popup),
 then rebuild the four contracts.
 
+Status: fixed in 1.80.0 (9b203bca). A tag-input entry in `COMPONENT_ROLE_MAP` describes the editable field with removable chips and the suggestion list on all four platforms; the four native contracts are rebuilt.
 ### F18 (low, token role): the 24px floor uses an icon size token
 
 `.atlas-tag-input__chip { min-block-size: var(--atlas-size-icon-lg); }` and
 `.atlas-tag-input__remove { inline-size/block-size: var(--atlas-size-icon-lg); }` hold the 24px pointers
 floor with an icon role. `--atlas-size-target-min` is the same 1.5rem: use it for the chip/remove floor
 (show-more F2, footer F2, switch F5, split-button F12) and swap it into the spec `tokens` list.
+
+Status: fixed in 1.80.0 (9b203bca). The chip and remove floors read `--atlas-size-target-min`, and the spec token list swaps icon-lg out.
 
 ## Systemic notes from this pass
 
