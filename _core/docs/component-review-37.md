@@ -9,6 +9,8 @@ still prints cursor 25 until the build pass edits it. The previous pass's commit
 select) is verified: workflow run 51704171309 concluded success at 2026-12-25T01:52:09Z (job `ci` success;
 job `visual` is `continue-on-error: true` and reported its known Linux-vs-macOS font failure at 01:46:53Z).
 
+Resolution: applied in Atlas Design 1.77.0 (commit `4374d640`). All findings F1-F17 and addenda A1-A4 are fixed; the four native contracts map slider to the platform slider and RangeSlider.
+
 Note (25 Dec 2026, pass 38): a duplicate parallel pass had committed a shorter review 37 at `2d57785`
 that overwrote the version at `4d76ede`; this file restores the `4d76ede` text and appends the four
 findings that existed only in the shorter copy as the Addenda below.
@@ -65,6 +67,7 @@ role. If a 32px touch thumb is wanted instead, it needs a token (range-slider `d
 `--atlas-density-space-px32`) and then the claim becomes true; either way the CSS and the metadata must
 match.
 
+Status: fixed in 1.77.0 (4374d640). The thumb and control box floor on `--atlas-size-target-min`, the coarse rule sets the thumb to the target role and the input block size to `--atlas-size-tap-target` (44px track box), `minTarget` reads 24px (thumb 24px; 44px track box on coarse pointers), and the spec token list swaps icon-md and icon-lg for target-min.
 ### F2 (medium, CSS states): the dual-thumb rail ignores disabled and invalid
 
 In `data-range` mode the native tracks are `background: transparent`, so the disabled rules
@@ -96,6 +99,7 @@ custom properties and state rules:
 (`:has()` is Baseline per the support policy; the tokens are already in the spec's list.) Add a disabled
 and an invalid `data-range` example or extend the "States" example so the states are covered.
 
+Status: fixed in 1.77.0 (4374d640). The dual rail reads `--_rail` and `--_rail-fill`; `:has()` rules switch them to bg.disabled / border.subtle when disabled and action.danger.bg when invalid; a new "Dual thumb: disabled and invalid" example covers both states.
 ### F3 (medium, semantic token inheritance): the thumb and the dual rail bypass the component token
 
 `--atlas-component-slider-input-bg` (`slider.input.bg` -> `{color.action.primary.bg}`) is the component's
@@ -109,6 +113,7 @@ the thin fill bar but leaves the thumb and the dual rail in the default brand co
 token then also carries the dual rail, so its description in `_core/component-tokens.json` should say so
 (F14).
 
+Status: fixed in 1.77.0 (4374d640). The resting thumb fill and ring, the Firefox progress and the dual rail fill read `--atlas-component-slider-input-bg`; the token description says what it paints.
 ### F4 (medium, JS behaviour): clearing a numeric input snaps the slider to its minimum
 
 In `init$11`, `fromNumber` reads `Number(num.value)`. `Number("")` is `0`, not `NaN`, so when the box is
@@ -134,6 +139,7 @@ and listen on `input` as well as `change` so the slider follows the typed value 
 (guarded by the empty check above), or state in the docs that the number inputs commit on change. Restore
 the number box to the slider value on blur when it was left empty, so the two controls never disagree.
 
+Status: fixed in 1.77.0 (4374d640). `fromNumber` keeps the slider where it is on an empty or non-finite value, clamps and skips an unchanged value, follows input and change, and the blur handler restores the box to the slider value.
 ### F5 (medium, accessibility docs accuracy): the drag alternative promises a track click the dual variant has no
 
 `a11y.dragAlternative` reads "Keyboard arrows, click on track, and optional numeric inputs
@@ -146,6 +152,7 @@ not have the click it advertises. Fix the text: "Keyboard arrows, and numeric in
 [data-atlas-slider-number] on a dual slider (2.5.7); the thumb pointer drag and, on a single slider, a
 click on the track". It prints in the contract and the docs Accessibility line.
 
+Status: fixed in 1.77.0 (4374d640). `dragAlternative` now reads "Keyboard arrows, and numeric inputs [data-atlas-slider-number] on a dual slider (2.5.7); the thumb pointer drag and, on a single slider, a click on the track".
 ### F6 (low, events and docs accuracy): `atlas:change` detail differs by variant, fires on every input, and `atlas:input` is missing
 
 `events` is `[{ name: "atlas:change", detail: "{value}" }]`. The enhancer emits on every native `input`
@@ -158,6 +165,7 @@ separates `atlas:input` (while moving) from `atlas:change` (commit). Fix: follow
 `fireNative` when a number field commits), both with `{ value, source }` where `value` is a number or, with
 `data-range`, `[min, max]`; update `events[]` and rebuild the contract and the four native contracts.
 
+Status: fixed in 1.77.0 (4374d640). The enhancer emits `atlas:input` on input and `atlas:change` on change and from the numeric inputs, both with `{ value, source }` and value a number or `[min, max]` with data-range; the spec events carry both.
 ### F7 (low, RTL): the fill gradients are physical `to right`
 
 The single-slider track (`background: linear-gradient(to right, var(--atlas-component-slider-input-bg)
@@ -170,6 +178,7 @@ either build the fill without a gradient (like range-slider) or add `[dir="rtl"]
 switching the direction to `to left`, and add the range-slider note to `a11y.notes`: "Arrow Left and
 Right follow the reading direction on a horizontal slider; Up always increases".
 
+Status: fixed in 1.77.0 (4374d640). The single track and the dual rail take their gradient direction from `--_to` with a `:dir(rtl)` override, and the a11y notes say arrow keys follow the reading direction.
 ### F8 (low, anatomy and contracts): the header, control and numbers wrappers are undocumented
 
 Section 24 styles `.atlas-slider__header`, `.atlas-slider__control` and `.atlas-slider__numbers`; every
@@ -192,6 +201,7 @@ and after `number`:
 
 Then rebuild so the slots reach the core contract, the native contracts and the docs Anatomy line.
 
+Status: fixed in 1.77.0 (4374d640). Anatomy adds the header (required), control (required) and numbers (optional) slots so the contract, native contracts and docs carry them.
 ### F9 (low, accessibility metadata): the wcag list and aria list are thin and the notes are empty
 
 `a11y.wcag` is `["1.4.11", "2.1.1", "2.5.7", "2.5.8", "4.1.2"]`; the same block cites a label (1.3.1) and
@@ -208,6 +218,7 @@ aria-labelledby, and give each range input its own aria-label or label; each thu
 with a message through aria-describedby". Rebuild so the contract and the four native contracts carry
 them.
 
+Status: fixed in 1.77.0 (4374d640). WCAG adds 1.3.1 and 2.4.7, aria lists aria-label, aria-labelledby, aria-valuetext, aria-describedby and aria-invalid, and the notes cover the dual group, the unit, the numeric alternative, the invalid message and arrow-key direction.
 ### F10 (low, states and docs wording): bare selectors, hover and active missing, `:user-invalid` omitted
 
 `states[].how` is `:disabled`, `[aria-invalid="true"]`, `:focus-visible`, so the docs print "disabled
@@ -224,6 +235,7 @@ which are not listed. Fix the `how` strings in selector-first form:
 
 The contract copies `how` into `selector`, so keep the selector recognisable.
 
+Status: fixed in 1.77.0 (4374d640). States are selector plus prose: invalid, disabled, focus, hover and active.
 ### F11 (low, example accuracy): the hint describes a ring that grows on hover
 
 The "Hover, active and focus" example's hint says "Hover enlarges the thumb ring; dragging presses it."
@@ -232,6 +244,7 @@ changes only `background`, and `box-shadow: 0 0 0 var(--atlas-border-default) ..
 `inline-size`/`block-size` are constant in every state. Reword: "Hover darkens the thumb fill; dragging
 presses it. Tab to the sample to see the focus ring."
 
+Status: fixed in 1.77.0 (4374d640). The hint reads "Hover darkens the thumb fill; dragging presses it. Tab to the sample to see the focus ring."
 ### F12 (low, examples and markup)
 
 - "Single" is the Canonical slider again ("Volume 40%", same markup) wrapped in an `.atlas-stack`, and it
@@ -246,6 +259,7 @@ presses it. Tab to the sample to see the focus ring."
   `name="price-min"` / `name="price-max"` to the two ranges (the numbers are the alternative UI), or say
   in the notes that the range inputs carry the names.
 
+Status: fixed in 1.77.0 (4374d640). The duplicate Single example is dropped; the dual hint reads "Or type the two prices in the boxes to set the range exactly."; the leading-space unit is documented in the usage hints; the dual range inputs carry name price-min / price-max.
 ### F13 (low, accessibility, colour alone): the invalid state is shown by colour only in the States example
 
 The "States" example has an "Invalid" slider with `aria-invalid="true"` and no message; the only cue is
@@ -254,6 +268,7 @@ example already pairs it with `.atlas-field__error` ("Discounts above 50% need a
 message-less invalid slider from "States" (or give it a visible message) and add a Don't: "Rely on the
 thumb colour alone to say invalid: show the message and wire it with aria-describedby".
 
+Status: fixed in 1.77.0 (4374d640). The message-less invalid slider is dropped from States (Invalid with a message covers it) and a Don't says not to rely on the thumb colour alone.
 ### F14 (low, component-token docs)
 
 `slider.label.text` and `slider.output.text` read "Slider label text and icon ink." and "Slider output
@@ -262,6 +277,7 @@ and footer F6). `slider.input.bg` "Slider input fill." does not say what it pain
 `_core/component-tokens.json`: "Slider label text.", "Slider output text." and "Slider filled track, dual
 rail segment and thumb fill." (after F3 makes the last one true).
 
+Status: fixed in 1.77.0 (4374d640). Token descriptions: "Slider label text.", "Slider output text." and "Slider filled track, dual rail segment and thumb fill."
 ### F15 (low, contract props, shared blocker): `data-atlas-slider-number` is not in the API list
 
 `api.attributes` is `["data-range", "data-atlas-unit", "data-unit (deprecated, use data-atlas-unit)"]`.
@@ -275,6 +291,7 @@ observation filter in `_core/build.mjs` - the shared blocker already recorded on
 F8, calendar F5, copy-button F2, search-field F8, segmented-control F15 and select F15; no new blocker,
 they flow once that builder pass lands.
 
+Status: fixed in 1.77.0 (4374d640). `api.attributes` adds data-atlas-slider-number, the deprecated data-slider-number and the native range attributes (type, name, value, min, max, step, disabled); the core contract props carry all of them.
 ### F16 (low, native contracts): the role row is the generic slider phrase and never names the dual-thumb control
 
 `_core/platforms-native.mjs` maps the role word only, so all four generated contracts read "Slider with
@@ -290,6 +307,7 @@ single control (`Slider(value:in:step:)` / `Slider(value: valueRange:)` / Compos
 SwiftUI; a slider package in React Native) with one labelled, readable value per thumb; then rebuild the
 four contracts.
 
+Status: fixed in 1.77.0 (4374d640). `COMPONENT_ROLE_MAP` carries slider rows for Swift, Kotlin, Flutter and React Native naming the single Slider and the dual RangeSlider or two-thumb control with a label and value per thumb; the four native contracts are rebuilt.
 ### F17 (low, docs: Do/Don't, related and usage hints)
 
 `doDont` is one line each ("Provide a numeric input for precise values" / "Hide the current value"),
@@ -305,6 +323,8 @@ aria-label and name the group with aria-labelledby", "The number inputs need cla
 atlas-slider__number\" and data-atlas-slider-number=\"min\" or \"max\"", "data-atlas-unit feeds the
 output and aria-valuetext".
 
+Status: fixed in 1.77.0 (4374d640). Do adds the visible label and output, Don't adds the exact-number and colour-alone rules, related links range-slider, and the usage hints cover the dual markup, per-thumb names, the numeric input classes and data-atlas-unit.
+
 ## Addenda from the parallel pass (merged 25 Dec 2026)
 
 Four findings existed only in the shorter review 37 copy committed at `2d57785`; they are merged here
@@ -317,6 +337,7 @@ The dual example's group label is `<span class="atlas-slider__label" id="pr">`, 
 from the examples. Fix: set the `label` slot's `el` to `["label", "span"]` in the spec's anatomy and
 rebuild so the contract and docs agree with the markup.
 
+Status: fixed in 1.77.0 (4374d640). The label slot's el is ["label", "span"] in the spec and the contract.
 ### A2 (with F9, keyboard docs): a dual slider has two tab stops, unlisted
 
 The keyboard table lists only the keys every native range has (Arrows, PageUp/PageDown, Home/End). In a
@@ -325,6 +346,7 @@ thumbs; range-slider lists "Tab: Each thumb is one tab stop". Fix: add
 `{ "keys": "Tab", "action": "Moves between the two thumbs in a dual slider" }` to `keyboard` (spec),
 keeping the three native rows; rebuild so the contract and the native contracts carry it.
 
+Status: fixed in 1.77.0 (4374d640). Keyboard gains the Tab row (moves between the two thumbs in a dual slider) ahead of the three native rows.
 ### A3 (with F9, JS accessibility): aria-valuetext is written even when there is no unit
 
 `render()` always sets `aria-valuetext` to `${v}${unit}`. With no `data-atlas-unit`, that writes the bare
@@ -332,12 +354,15 @@ number, which overrides the browser's own value announcement for nothing; with a
 Fix in `_core/src/015-slider.js`: set `aria-valuetext` only when `unit !== ''`, otherwise
 `removeAttribute('aria-valuetext')`, so the native value is announced as usual.
 
+Status: fixed in 1.77.0 (4374d640). `render()` sets aria-valuetext only when a unit is set and removes it otherwise.
 ### A4 (with F12, example accuracy): the dual example leaves the output unbound and blank before JS
 
 In "Dual thumb with numeric alternative": the `<output>` has no `for`, the two range inputs have no ids,
 and the output is empty until JS runs, while the Canonical example pre-fills its output. Fix: give the
 inputs `id="pr-min"` and `id="pr-max"`, add `for="pr-min pr-max"` to the output, and pre-fill it with
 `200 EGP - 700 EGP` so the no-JS copy still shows the value.
+
+Status: fixed in 1.77.0 (4374d640). The dual example gives the ranges ids pr-min / pr-max, the output for="pr-min pr-max" and the prefilled value 200 EGP – 700 EGP.
 
 ## Systemic notes from this pass
 
