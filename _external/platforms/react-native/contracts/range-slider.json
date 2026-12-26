@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "range-slider",
- "atlas": "1.109.0",
+ "atlas": "1.110.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-range-slider",
@@ -108,19 +108,22 @@
  },
  "states": {
   "focus": {
-   "selector": ":focus-visible on a thumb draws the shared 2px focus ring"
+   "selector": ":focus-visible on a thumb draws the 2px focus ring with the standard offset"
   },
   "dragging": {
-   "selector": "[data-dragging] while a pointer drags a thumb: the active thumb darkens and the cursor reads grabbing"
+   "selector": "data-dragging on the root: the active thumb goes to the dragged fill and a grabbing cursor, above its neighbour"
+  },
+  "hover": {
+   "selector": "a thumb takes the hover fill"
   },
   "disabled": {
-   "selector": "[data-disabled] or a disabled fieldset: the rail, fill and knob dim, the thumbs leave the tab order with aria-disabled and the native inputs are disabled so nothing submits"
+   "selector": "data-disabled or a disabled fieldset: the rail takes the disabled fill, the range the subtle border and the knobs the disabled ink"
   },
   "read only": {
-   "selector": "[data-readonly]: the value cannot be changed and the thumb keeps the default cursor"
+   "selector": "data-readonly: rail, fill and knobs take the strong border colour; the thumb stays focused and readable"
   },
   "invalid": {
-   "selector": "[data-invalid]: the fill and knob turn danger and the thumbs get aria-invalid; pair it with visible error text, since colour alone is not enough"
+   "selector": "data-invalid: the fill and knobs take the danger fill; hover takes the danger hover fill"
   }
  },
  "slots": {
@@ -243,7 +246,8 @@
    "2.4.7",
    "2.5.7",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3"
   ],
   "minTarget": "24px minimum (sm 24px; md 28px, lg 32px at comfortable density; clamped to the 24px floor in compact density; 44px hit area on coarse pointers)",
   "notes": [
@@ -271,6 +275,61 @@
    "ref": "--atlas-component-range-slider-label-text",
    "semantic": "color.text.primary",
    "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-range-slider-thumb-border",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-range-slider-focus-ring",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-range-slider-muted-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-range-slider-strong",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-range-slider-danger",
+   "semantic": "color.action.danger.bg",
+   "token": "colorActionDangerBg"
+  },
+  {
+   "ref": "--atlas-component-range-slider-danger-hover",
+   "semantic": "color.action.danger.bg-hover",
+   "token": "colorActionDangerBgHover"
+  },
+  {
+   "ref": "--atlas-component-range-slider-disabled-rail",
+   "semantic": "color.bg.disabled",
+   "token": "colorBgDisabled"
+  },
+  {
+   "ref": "--atlas-component-range-slider-disabled-fill",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-range-slider-disabled-knob",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
+  },
+  {
+   "ref": "--atlas-component-range-slider-knob-hover",
+   "semantic": "color.action.primary.bg-hover",
+   "token": "colorActionPrimaryBgHover"
+  },
+  {
+   "ref": "--atlas-component-range-slider-knob-active",
+   "semantic": "color.action.primary.bg-active",
+   "token": "colorActionPrimaryBgActive"
   }
  ]
 }

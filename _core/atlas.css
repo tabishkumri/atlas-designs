@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.109.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.110.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1539,6 +1539,17 @@
     --atlas-component-range-slider-root-fill: var(--atlas-color-action-primary-bg);
     --atlas-component-range-slider-root-rail: var(--atlas-color-border-input);
     --atlas-component-range-slider-label-text: var(--atlas-color-text-primary);
+    --atlas-component-range-slider-thumb-border: var(--atlas-color-bg-surface);
+    --atlas-component-range-slider-focus-ring: var(--atlas-color-border-focus);
+    --atlas-component-range-slider-muted-text: var(--atlas-color-text-secondary);
+    --atlas-component-range-slider-strong: var(--atlas-color-border-strong);
+    --atlas-component-range-slider-danger: var(--atlas-color-action-danger-bg);
+    --atlas-component-range-slider-danger-hover: var(--atlas-color-action-danger-bg-hover);
+    --atlas-component-range-slider-disabled-rail: var(--atlas-color-bg-disabled);
+    --atlas-component-range-slider-disabled-fill: var(--atlas-color-border-subtle);
+    --atlas-component-range-slider-disabled-knob: var(--atlas-color-text-disabled);
+    --atlas-component-range-slider-knob-hover: var(--atlas-color-action-primary-bg-hover);
+    --atlas-component-range-slider-knob-active: var(--atlas-color-action-primary-bg-active);
     --atlas-component-rating-root-empty: var(--atlas-color-border-strong);
     --atlas-component-rating-root-full: var(--atlas-color-action-primary-bg);
     --atlas-component-rating-item-outline: var(--atlas-color-border-focus);
@@ -11936,7 +11947,7 @@
     --_track: var(--atlas-density-space-px6);
     --_fill: var(--atlas-component-range-slider-root-fill);
     --_rail: var(--atlas-component-range-slider-root-rail);
-    --_knob: var(--atlas-color-action-primary-bg);
+    --_knob: var(--atlas-component-range-slider-root-fill);
     display: grid;
     gap: var(--atlas-density-space-px4);
     min-inline-size: 0;
@@ -11947,11 +11958,11 @@
 
   .atlas-range-slider__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--atlas-density-space-px12); }
   .atlas-range-slider__label { color: var(--atlas-component-range-slider-label-text); font-size: var(--atlas-typography-label-medium-size); line-height: var(--atlas-typography-label-medium-leading); letter-spacing: var(--atlas-typography-label-medium-tracking); }
-  .atlas-range-slider__output { color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .atlas-range-slider__output { color: var(--atlas-component-range-slider-muted-text); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .atlas-range-slider__control { position: relative; isolation: isolate; box-sizing: border-box; min-block-size: max(var(--_thumb), var(--atlas-size-control-sm)); touch-action: pan-y; }
   /* Before enhancement: the native inputs, stacked. */
-  .atlas-range-slider__input { inline-size: 100%; margin: 0; accent-color: var(--atlas-color-action-primary-bg); }
+  .atlas-range-slider__input { inline-size: 100%; margin: 0; accent-color: var(--atlas-component-range-slider-root-fill); }
   .atlas-range-slider__input[hidden] { display: none; }
 
   .atlas-range-slider__track {
@@ -11981,7 +11992,7 @@
     inline-size: var(--_thumb);
     block-size: var(--_thumb);
     margin-block-start: calc(var(--_thumb) / -2);
-    border: var(--atlas-border-heavy) solid var(--atlas-color-bg-surface);
+    border: var(--atlas-border-heavy) solid var(--atlas-component-range-slider-thumb-border);
     border-radius: var(--atlas-radius-pill);
     background: var(--_knob);
     box-shadow: 0 0 0 var(--atlas-border-default) var(--_knob);
@@ -11990,9 +12001,9 @@
   }
   .atlas-range-slider__thumb[data-active] { z-index: var(--atlas-layer-sticky); }
   .atlas-range-slider[data-dragging] .atlas-range-slider__thumb { cursor: grabbing; }
-  .atlas-range-slider__thumb:hover { --_knob: var(--atlas-color-action-primary-bg-hover); }
-  .atlas-range-slider[data-dragging] .atlas-range-slider__thumb[data-active] { --_knob: var(--atlas-color-action-primary-bg-active); }
-  .atlas-range-slider__thumb:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
+  .atlas-range-slider__thumb:hover { --_knob: var(--atlas-component-range-slider-knob-hover); }
+  .atlas-range-slider[data-dragging] .atlas-range-slider__thumb[data-active] { --_knob: var(--atlas-component-range-slider-knob-active); }
+  .atlas-range-slider__thumb:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-component-range-slider-focus-ring); outline-offset: var(--atlas-focus-ring-offset); }
   /* Coarse pointers: the thumb keeps its look, its hit area grows to 44px. */
   @media (pointer: coarse) {
     .atlas-range-slider__thumb::after {
@@ -12009,9 +12020,9 @@
   }
 
   /* Ticks (data-atlas-ticks): marks and optional value labels under the track. Zero-width boxes keep the labels centred in either direction. */
-  .atlas-range-slider__ticks { position: relative; block-size: var(--atlas-density-space-px24); margin-inline: calc(var(--_thumb) / 2); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; }
+  .atlas-range-slider__ticks { position: relative; block-size: var(--atlas-density-space-px24); margin-inline: calc(var(--_thumb) / 2); color: var(--atlas-component-range-slider-muted-text); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; }
   .atlas-range-slider__tick { position: absolute; inset-block-start: 0; inset-inline-start: calc(var(--_p) * 100%); inline-size: 0; display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
-  .atlas-range-slider__tick::before { content: ""; display: block; inline-size: var(--atlas-border-default); block-size: var(--atlas-density-space-px6); background: var(--atlas-color-border-strong); }
+  .atlas-range-slider__tick::before { content: ""; display: block; inline-size: var(--atlas-border-default); block-size: var(--atlas-density-space-px6); background: var(--atlas-component-range-slider-strong); }
 
   /* Vertical: value grows upward. The control needs a length (--atlas-range-slider-length, default 8rem). */
   .atlas-range-slider[data-orientation="vertical"] { justify-items: start; inline-size: fit-content; }
@@ -12023,12 +12034,12 @@
   .atlas-range-slider[data-orientation="vertical"] .atlas-range-slider__ticks { display: none; }
 
   /* States */
-  .atlas-range-slider[data-readonly] { --_fill: var(--atlas-color-border-strong); --_knob: var(--atlas-color-border-strong); }
+  .atlas-range-slider[data-readonly] { --_fill: var(--atlas-component-range-slider-strong); --_knob: var(--atlas-component-range-slider-strong); }
   .atlas-range-slider[data-readonly] .atlas-range-slider__thumb { cursor: default; }
-  .atlas-range-slider[data-readonly] .atlas-range-slider__thumb:hover { --_knob: var(--atlas-color-border-strong); }
-  .atlas-range-slider[data-invalid] { --_fill: var(--atlas-color-action-danger-bg); --_knob: var(--atlas-color-action-danger-bg); }
-  .atlas-range-slider[data-invalid] .atlas-range-slider__thumb:hover { --_knob: var(--atlas-color-action-danger-bg-hover); }
-  .atlas-range-slider[data-disabled], fieldset:disabled .atlas-range-slider { --_rail: var(--atlas-color-bg-disabled); --_fill: var(--atlas-color-border-subtle); --_knob: var(--atlas-color-text-disabled); }
+  .atlas-range-slider[data-readonly] .atlas-range-slider__thumb:hover { --_knob: var(--atlas-component-range-slider-strong); }
+  .atlas-range-slider[data-invalid] { --_fill: var(--atlas-component-range-slider-danger); --_knob: var(--atlas-component-range-slider-danger); }
+  .atlas-range-slider[data-invalid] .atlas-range-slider__thumb:hover { --_knob: var(--atlas-component-range-slider-danger-hover); }
+  .atlas-range-slider[data-disabled], fieldset:disabled .atlas-range-slider { --_rail: var(--atlas-component-range-slider-disabled-rail); --_fill: var(--atlas-component-range-slider-disabled-fill); --_knob: var(--atlas-component-range-slider-disabled-knob); }
   .atlas-range-slider[data-disabled] .atlas-range-slider__thumb, fieldset:disabled .atlas-range-slider__thumb { cursor: not-allowed; box-shadow: none; }
 }
 

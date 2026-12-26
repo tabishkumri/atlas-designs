@@ -17884,23 +17884,27 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "focus",
-     "how": ":focus-visible on a thumb draws the shared 2px focus ring"
+     "how": ":focus-visible on a thumb draws the 2px focus ring with the standard offset"
     },
     {
      "name": "dragging",
-     "how": "[data-dragging] while a pointer drags a thumb: the active thumb darkens and the cursor reads grabbing"
+     "how": "data-dragging on the root: the active thumb goes to the dragged fill and a grabbing cursor, above its neighbour"
+    },
+    {
+     "name": "hover",
+     "how": "a thumb takes the hover fill"
     },
     {
      "name": "disabled",
-     "how": "[data-disabled] or a disabled fieldset: the rail, fill and knob dim, the thumbs leave the tab order with aria-disabled and the native inputs are disabled so nothing submits"
+     "how": "data-disabled or a disabled fieldset: the rail takes the disabled fill, the range the subtle border and the knobs the disabled ink"
     },
     {
      "name": "read only",
-     "how": "[data-readonly]: the value cannot be changed and the thumb keeps the default cursor"
+     "how": "data-readonly: rail, fill and knobs take the strong border colour; the thumb stays focused and readable"
     },
     {
      "name": "invalid",
-     "how": "[data-invalid]: the fill and knob turn danger and the thumbs get aria-invalid; pair it with visible error text, since colour alone is not enough"
+     "how": "data-invalid: the fill and knobs take the danger fill; hover takes the danger hover fill"
     }
    ],
    "a11y": {
@@ -17927,7 +17931,8 @@ window.ATLAS_DATA = {
      "2.4.7",
      "2.5.7",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "dragAlternative": "Arrow and Page keys, Home and End, and pressing the track to move the nearest thumb",
     "minTarget": "24px minimum (sm 24px; md 28px, lg 32px at comfortable density; clamped to the 24px floor in compact density; 44px hit area on coarse pointers)",
@@ -18064,21 +18069,20 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
-    "--atlas-color-action-danger-bg",
-    "--atlas-color-action-danger-bg-hover",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-action-primary-bg-active",
-    "--atlas-color-action-primary-bg-hover",
-    "--atlas-color-bg-disabled",
-    "--atlas-color-bg-surface",
-    "--atlas-color-border-focus",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-secondary",
+    "--atlas-component-range-slider-danger",
+    "--atlas-component-range-slider-danger-hover",
+    "--atlas-component-range-slider-disabled-fill",
+    "--atlas-component-range-slider-disabled-knob",
+    "--atlas-component-range-slider-disabled-rail",
+    "--atlas-component-range-slider-focus-ring",
+    "--atlas-component-range-slider-knob-active",
+    "--atlas-component-range-slider-knob-hover",
     "--atlas-component-range-slider-label-text",
+    "--atlas-component-range-slider-muted-text",
     "--atlas-component-range-slider-root-fill",
     "--atlas-component-range-slider-root-rail",
+    "--atlas-component-range-slider-strong",
+    "--atlas-component-range-slider-thumb-border",
     "--atlas-density-space-px12",
     "--atlas-density-space-px128",
     "--atlas-density-space-px24",
@@ -36592,7 +36596,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 699,
+   "componentTokens": 710,
    "contracts": 116
   }
  },
@@ -37269,6 +37273,11 @@ window.ATLAS_DATA = {
    "version": "1.109.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.109.0: component review fixes for radio-group (70 of 116), first pass. The option label ink and the disabled option label ink now read existing component tokens (the legend text token and the input dot-disabled token, since the build keeps one token per value) and the spec token list follows the stylesheet; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "1.110.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.110.0: component review fixes for range-slider (71 of 116), first pass. Eleven new component tokens cover the thumb ring, focus ring, output and tick ink, tick and read-only strong colour, danger and danger hover fills, disabled rail, fill and knob, and knob hover and active fills (the knob resting fill and the native accent read the root fill token), and the spec token list follows the stylesheet; states read as prose and cover focus, dragging, hover, disabled, read only and invalid; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

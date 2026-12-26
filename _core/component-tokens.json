@@ -2778,6 +2778,118 @@
      }
     }
    }
+  },
+  "thumb-border": {
+   "$type": "color",
+   "$value": "{color.bg.surface}",
+   "$description": "Thumb ring against the page.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-range-slider-thumb-border"
+    }
+   }
+  },
+  "focus-ring": {
+   "$type": "color",
+   "$value": "{color.border.focus}",
+   "$description": "Thumb focus ring.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-range-slider-focus-ring"
+    }
+   }
+  },
+  "muted-text": {
+   "$type": "color",
+   "$value": "{color.text.secondary}",
+   "$description": "Output and tick ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-range-slider-muted-text"
+    }
+   }
+  },
+  "strong": {
+   "$type": "color",
+   "$value": "{color.border.strong}",
+   "$description": "Tick marks and the read-only fill and knob.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-range-slider-strong"
+    }
+   }
+  },
+  "danger": {
+   "$type": "color",
+   "$value": "{color.action.danger.bg}",
+   "$description": "Invalid fill and knob.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-range-slider-danger"
+    }
+   }
+  },
+  "danger-hover": {
+   "$type": "color",
+   "$value": "{color.action.danger.bg-hover}",
+   "$description": "Invalid knob hover.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-range-slider-danger-hover"
+    }
+   }
+  },
+  "disabled-rail": {
+   "$type": "color",
+   "$value": "{color.bg.disabled}",
+   "$description": "Disabled rail.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-range-slider-disabled-rail"
+    }
+   }
+  },
+  "disabled-fill": {
+   "$type": "color",
+   "$value": "{color.border.subtle}",
+   "$description": "Disabled fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-range-slider-disabled-fill"
+    }
+   }
+  },
+  "disabled-knob": {
+   "$type": "color",
+   "$value": "{color.text.disabled}",
+   "$description": "Disabled knob.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-range-slider-disabled-knob"
+    }
+   }
+  },
+  "knob": {
+   "hover": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg-hover}",
+    "$description": "Knob hover fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-range-slider-knob-hover"
+     }
+    }
+   },
+   "active": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg-active}",
+    "$description": "Knob dragged fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-range-slider-knob-active"
+     }
+    }
+   }
   }
  },
  "rating": {
