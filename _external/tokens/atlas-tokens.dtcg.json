@@ -15665,6 +15665,48 @@
       }
      }
     }
+   },
+   "item": {
+    "text": {
+     "$type": "color",
+     "$value": "{color.text.secondary}",
+     "$description": "Link ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-sidenav-item-text"
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.bg.hover}",
+     "$description": "Link fill on hover.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-sidenav-item-bg-hover"
+      }
+     }
+    },
+    "bg-current": {
+     "$type": "color",
+     "$value": "{color.bg.selected}",
+     "$description": "Current link fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-sidenav-item-bg-current"
+      }
+     }
+    },
+    "indicator": {
+     "$type": "color",
+     "$value": "{color.action.primary.bg}",
+     "$description": "Current link edge bar.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-sidenav-item-indicator"
+      }
+     }
+    }
    }
   },
   "skeleton": {

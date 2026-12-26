@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.112.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.113.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1871,6 +1871,10 @@
     --atlas-component-sidenav-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-sidenav-root-text: var(--atlas-color-text-primary);
     --atlas-component-sidenav-root-border: var(--atlas-color-border-default);
+    --atlas-component-sidenav-item-text: var(--atlas-color-text-secondary);
+    --atlas-component-sidenav-item-bg-hover: var(--atlas-color-bg-hover);
+    --atlas-component-sidenav-item-bg-current: var(--atlas-color-bg-selected);
+    --atlas-component-sidenav-item-indicator: var(--atlas-color-action-primary-bg);
     --atlas-component-skeleton-block-bg: var(--atlas-color-bg-skeleton);
     --atlas-component-skeleton-block-bg-skeleton-shimmer: var(--atlas-color-bg-skeleton-shimmer);
     --atlas-component-skeleton-root-gap: var(--atlas-density-space-px8);
@@ -8066,7 +8070,7 @@
 
 /* Atlas sidenav: native links in nested lists, disclosure buttons for groups, optional collapse to an icon rail. */
 @layer atlas.components {
-  .atlas-sidenav { --_dir: 1; box-sizing: border-box; inline-size: var(--atlas-sidenav-inline-size, 16rem); max-inline-size: 100%; padding: var(--atlas-density-space-px8); border-inline-end: var(--atlas-border-default) solid var(--atlas-component-sidenav-root-border); background: var(--atlas-component-sidenav-root-bg); color: var(--atlas-component-sidenav-root-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
+  .atlas-sidenav { --_dir: 1; box-sizing: border-box; inline-size: var(--atlas-sidenav-inline-size, 16rem); max-inline-size: 100%; padding: var(--atlas-density-space-px8); border-inline-end: var(--atlas-border-default) solid var(--atlas-component-sidenav-root-border); background: var(--atlas-component-sidenav-root-bg); color: var(--atlas-component-sidenav-root-text); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
 
   .atlas-sidenav[data-sticky] { position: sticky; inset-block-start: 0; max-block-size: 100dvh; overflow: auto; }
   .atlas-sidenav[data-state="collapsed"] { inline-size: calc(var(--atlas-size-control-md) + var(--atlas-density-space-px16)); }
@@ -8091,7 +8095,7 @@
     border-inline-start-width: var(--atlas-border-heavy);
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-sidenav-item-text);
     font: inherit;
     text-align: start;
     text-decoration: none;
@@ -8100,12 +8104,12 @@
 
   .atlas-sidenav__link:hover,
   .atlas-sidenav__group-toggle:hover,
-  .atlas-sidenav__collapse:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); text-decoration: none; }
+  .atlas-sidenav__collapse:hover { background: var(--atlas-component-sidenav-item-bg-hover); color: var(--atlas-component-sidenav-root-text); text-decoration: none; }
 
   .atlas-sidenav__link[aria-current="page"] {
-    background: var(--atlas-color-bg-selected);
-    border-inline-start-color: var(--atlas-color-action-primary-bg);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-sidenav-item-bg-current);
+    border-inline-start-color: var(--atlas-component-sidenav-item-indicator);
+    color: var(--atlas-component-sidenav-root-text);
   }
 
   .atlas-sidenav__group-toggle::after {

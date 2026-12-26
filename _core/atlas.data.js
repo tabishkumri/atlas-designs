@@ -27252,26 +27252,33 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "current",
-     "how": "[aria-current=page]"
+     "how": "aria-current=\"page\" on a link: selected fill, primary ink and the inline-start edge bar in the brand colour"
     },
     {
      "name": "group open",
-     "how": "[aria-expanded=true]"
+     "how": "aria-expanded on the group toggle: the chevron rotates to point down and the nested list shows"
     },
     {
      "name": "collapsed",
-     "how": "[data-state=collapsed]"
+     "how": "data-state=\"collapsed\" on the sidenav: the width narrows to an icon rail and labels stay in the accessibility tree; group chevrons hide and nested lists lose their indent"
+    },
+    {
+     "name": "hover",
+     "how": "a link or toggle takes the hover fill and primary ink"
+    },
+    {
+     "name": "focus",
+     "how": "focus-visible draws the shared focus ring"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-sidenav-item-bg-current",
+    "--atlas-component-sidenav-item-bg-hover",
+    "--atlas-component-sidenav-item-indicator",
+    "--atlas-component-sidenav-item-text",
     "--atlas-component-sidenav-root-bg",
     "--atlas-component-sidenav-root-border",
     "--atlas-component-sidenav-root-text",
@@ -27289,8 +27296,8 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-2xs",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size"
    ],
    "a11y": {
     "pattern": "Navigation + disclosure",
@@ -27308,7 +27315,9 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.4.1",
      "2.4.8",
-     "2.5.8"
+     "2.5.8",
+     "1.4.3",
+     "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -36599,7 +36608,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 722,
+   "componentTokens": 726,
    "contracts": 116
   }
  },
@@ -37291,6 +37300,11 @@ window.ATLAS_DATA = {
    "version": "1.112.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.112.0: component review fixes for navigation-rail (73 of 116). Nine new component tokens cover the rail edge border, item hover ink and fill, disabled ink, current pill fill and edge bar, and badge count ink and info fills (the badge ring reads the rail fill token, since the build keeps one token per value); the expanded rail text moves from the heading-h6 role to body-base and the badge leading from display-large to body-small; states read as prose and cover current, disabled, expanded, hover, focus and the icons-only variant; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "1.113.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.113.0: component review fixes for sidenav (74 of 116). Four new component tokens cover the link ink, hover fill, current fill and current edge bar (hover and current ink read the sidenav text token, since the build keeps one token per value), and the sidenav text moves from the heading-h6 role to body-base; states read as prose and cover current, group open, collapsed, hover and focus; the WCAG list gains 1.4.3 and 2.4.7."
   }
  ],
  "colorPalettes": {

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "sidenav",
   "version": "1.0.0",
-  "atlas": "1.112.0",
+  "atlas": "1.113.0",
   "status": "stable",
   "description": "Vertical navigation of links with collapsible groups and an optional icon rail. Collapse state is exposed through an event.",
   "root": {
@@ -82,13 +82,19 @@
   },
   "states": {
     "current": {
-      "selector": "[aria-current=page]"
+      "selector": "aria-current=\"page\" on a link: selected fill, primary ink and the inline-start edge bar in the brand colour"
     },
     "group open": {
-      "selector": "[aria-expanded=true]"
+      "selector": "aria-expanded on the group toggle: the chevron rotates to point down and the nested list shows"
     },
     "collapsed": {
-      "selector": "[data-state=collapsed]"
+      "selector": "data-state=\"collapsed\" on the sidenav: the width narrows to an icon rail and labels stay in the accessibility tree; group chevrons hide and nested lists lose their indent"
+    },
+    "hover": {
+      "selector": "a link or toggle takes the hover fill and primary ink"
+    },
+    "focus": {
+      "selector": "focus-visible draws the shared focus ring"
     }
   },
   "a11y": {
@@ -115,7 +121,9 @@
       "2.1.1",
       "2.4.1",
       "2.4.8",
-      "2.5.8"
+      "2.5.8",
+      "1.4.3",
+      "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -133,7 +141,11 @@
   "tokens": [
     "--atlas-component-sidenav-root-bg",
     "--atlas-component-sidenav-root-text",
-    "--atlas-component-sidenav-root-border"
+    "--atlas-component-sidenav-root-border",
+    "--atlas-component-sidenav-item-text",
+    "--atlas-component-sidenav-item-bg-hover",
+    "--atlas-component-sidenav-item-bg-current",
+    "--atlas-component-sidenav-item-indicator"
   ],
   "ai": {
     "usageHints": [

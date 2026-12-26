@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "sidenav",
- "atlas": "1.112.0",
+ "atlas": "1.113.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-sidenav",
@@ -46,13 +46,19 @@
  },
  "states": {
   "current": {
-   "selector": "[aria-current=page]"
+   "selector": "aria-current=\"page\" on a link: selected fill, primary ink and the inline-start edge bar in the brand colour"
   },
   "group open": {
-   "selector": "[aria-expanded=true]"
+   "selector": "aria-expanded on the group toggle: the chevron rotates to point down and the nested list shows"
   },
   "collapsed": {
-   "selector": "[data-state=collapsed]"
+   "selector": "data-state=\"collapsed\" on the sidenav: the width narrows to an icon rail and labels stay in the accessibility tree; group chevrons hide and nested lists lose their indent"
+  },
+  "hover": {
+   "selector": "a link or toggle takes the hover fill and primary ink"
+  },
+  "focus": {
+   "selector": "focus-visible draws the shared focus ring"
   }
  },
  "slots": {
@@ -130,7 +136,9 @@
    "2.1.1",
    "2.4.1",
    "2.4.8",
-   "2.5.8"
+   "2.5.8",
+   "1.4.3",
+   "2.4.7"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
@@ -154,6 +162,26 @@
    "ref": "--atlas-component-sidenav-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-sidenav-item-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-sidenav-item-bg-hover",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-sidenav-item-bg-current",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-sidenav-item-indicator",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
   }
  ]
 }
