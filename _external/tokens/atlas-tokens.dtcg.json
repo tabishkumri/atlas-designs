@@ -16977,6 +16977,56 @@
       }
      }
     }
+   },
+   "button-border": {
+    "$type": "color",
+    "$value": "{color.action.secondary.border}",
+    "$description": "Prev and Next outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-carousel-button-border"
+     }
+    }
+   },
+   "button-bg-hover": {
+    "$type": "color",
+    "$value": "{color.action.secondary.bg-hover}",
+    "$description": "Prev and Next fill on hover.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-carousel-button-bg-hover"
+     }
+    }
+   },
+   "button-bg-active": {
+    "$type": "color",
+    "$value": "{color.action.secondary.bg-active}",
+    "$description": "Prev and Next fill while pressed.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-carousel-button-bg-active"
+     }
+    }
+   },
+   "button-text-disabled": {
+    "$type": "color",
+    "$value": "{color.text.disabled}",
+    "$description": "Disabled Prev or Next ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-carousel-button-text-disabled"
+     }
+    }
+   },
+   "button-bg-disabled": {
+    "$type": "color",
+    "$value": "{color.bg.disabled}",
+    "$description": "Disabled Prev or Next fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-carousel-button-bg-disabled"
+     }
+    }
    }
   },
   "chart-frame": {

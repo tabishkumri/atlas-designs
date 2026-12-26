@@ -30592,19 +30592,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "ready",
-     "how": "[data-atlas-ready] set by JS; before that the buttons are hidden"
+     "how": "JS sets data-atlas-ready on the root; before that the Prev and Next buttons stay hidden and the native scroll and focusable viewport still work"
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=true] on Prev at the first slide and on Next at the last"
+     "how": "aria-disabled=\"true\" on Prev at the first slide and on Next at the last paints them disabled and blocks the click"
     },
     {
      "name": "off-screen",
-     "how": "[inert] on every slide less than 60% visible"
+     "how": "slides less than 60% visible take inert so their content leaves the tab order"
     },
     {
      "name": "focus",
-     "how": ":focus-visible on the viewport, which scrolls with the arrow keys"
+     "how": "the viewport takes a focus ring and scrolls with the arrow keys; the offset pulls the ring inside so the scroller does not clip it"
+    },
+    {
+     "name": "per-view",
+     "how": "data-per-view 2 or 3 sizes the slides in one view; below a 40rem container every slide falls back to full width"
     }
    ],
    "events": [
@@ -30641,13 +30645,13 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-carousel-slide-size",
-    "--atlas-color-action-secondary-bg-active",
-    "--atlas-color-action-secondary-bg-hover",
-    "--atlas-color-action-secondary-border",
-    "--atlas-color-bg-disabled",
-    "--atlas-color-text-disabled",
     "--atlas-component-carousel-button-bg",
+    "--atlas-component-carousel-button-bg-active",
+    "--atlas-component-carousel-button-bg-disabled",
+    "--atlas-component-carousel-button-bg-hover",
+    "--atlas-component-carousel-button-border",
     "--atlas-component-carousel-button-text",
+    "--atlas-component-carousel-button-text-disabled",
     "--atlas-component-carousel-status-text",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
@@ -30658,6 +30662,7 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
    ],
    "a11y": {
@@ -30675,7 +30680,9 @@ window.ATLAS_DATA = {
      "2.2.2",
      "2.5.1",
      "2.5.7",
-     "2.5.8"
+     "2.5.8",
+     "1.4.3",
+     "2.4.7"
     ],
     "dragAlternative": "Prev/Next buttons",
     "minTarget": "24px (44px on coarse pointers)",
@@ -36780,7 +36787,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 803,
+   "componentTokens": 808,
    "contracts": 116
   }
  },
@@ -37557,6 +37564,11 @@ window.ATLAS_DATA = {
    "version": "2.29",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.29: component review fixes for card (90 of 116). Ten new component tokens cover the outline, text, raised and filled fills, secondary ink, focus ring, inverse outline, inverse secondary ink, inverse hover fill and inverse focus ring; states read as prose and cover variants, padding and orientation, interactive, hover and focus; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.30",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.30: component review fixes for carousel (91 of 116). Five new component tokens cover the button outline, hover and pressed fills, and the disabled fill and ink; the status line gains the body-small leading; states read as prose and cover ready, disabled, off-screen, focus and per-view; the WCAG list gains 1.4.3 and 2.4.7."
   }
  ],
  "colorPalettes": {

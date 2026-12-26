@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.29: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.30: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1995,6 +1995,11 @@
     --atlas-component-carousel-button-bg: var(--atlas-color-action-secondary-bg);
     --atlas-component-carousel-button-text: var(--atlas-color-action-secondary-text);
     --atlas-component-carousel-status-text: var(--atlas-color-text-secondary);
+    --atlas-component-carousel-button-border: var(--atlas-color-action-secondary-border);
+    --atlas-component-carousel-button-bg-hover: var(--atlas-color-action-secondary-bg-hover);
+    --atlas-component-carousel-button-bg-active: var(--atlas-color-action-secondary-bg-active);
+    --atlas-component-carousel-button-text-disabled: var(--atlas-color-text-disabled);
+    --atlas-component-carousel-button-bg-disabled: var(--atlas-color-bg-disabled);
     --atlas-component-chart-frame-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-chart-frame-root-text: var(--atlas-color-text-primary);
     --atlas-component-chart-frame-root-border: var(--atlas-color-border-default);
@@ -9357,7 +9362,7 @@
 
   .atlas-carousel:not([data-atlas-ready]) .atlas-carousel__buttons { display: none; } /* native scroll + focusable viewport still work without JS */
   .atlas-carousel__controls { display: flex; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-px12); }
-  .atlas-carousel__status { color: var(--atlas-component-carousel-status-text); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; }
+  .atlas-carousel__status { color: var(--atlas-component-carousel-status-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); font-variant-numeric: tabular-nums; }
   .atlas-carousel__buttons { display: flex; gap: var(--atlas-density-space-px8); }
   .atlas-carousel__button {
     display: inline-grid;
@@ -9365,15 +9370,15 @@
     inline-size: var(--atlas-size-control-md);
     block-size: var(--atlas-size-control-md);
     min-inline-size: var(--atlas-size-icon-lg);
-    border: var(--atlas-border-default) solid var(--atlas-color-action-secondary-border);
+    border: var(--atlas-border-default) solid var(--atlas-component-carousel-button-border);
     border-radius: var(--atlas-radius-control);
     background: var(--atlas-component-carousel-button-bg);
     color: var(--atlas-component-carousel-button-text);
     cursor: pointer;
   }
-  .atlas-carousel__button:hover { background: var(--atlas-color-action-secondary-bg-hover); }
-  .atlas-carousel__button:active { background: var(--atlas-color-action-secondary-bg-active); }
-  .atlas-carousel__button[aria-disabled="true"] { color: var(--atlas-color-text-disabled); background: var(--atlas-color-bg-disabled); cursor: not-allowed; }
+  .atlas-carousel__button:hover { background: var(--atlas-component-carousel-button-bg-hover); }
+  .atlas-carousel__button:active { background: var(--atlas-component-carousel-button-bg-active); }
+  .atlas-carousel__button[aria-disabled="true"] { color: var(--atlas-component-carousel-button-text-disabled); background: var(--atlas-component-carousel-button-bg-disabled); cursor: not-allowed; }
   .atlas-carousel__button svg { inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); fill: none; stroke: currentColor; }
   @media (pointer: coarse) { .atlas-carousel__button { inline-size: var(--atlas-size-tap-target); block-size: var(--atlas-size-tap-target); } }
 

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "carousel",
   "version": "1.0.0",
-  "atlas": "2.29",
+  "atlas": "2.30",
   "status": "stable",
   "description": "Scroll-snap carousel with required Prev/Next buttons. No auto-rotation.",
   "root": {
@@ -76,16 +76,19 @@
   },
   "states": {
     "ready": {
-      "selector": "[data-atlas-ready] set by JS; before that the buttons are hidden"
+      "selector": "JS sets data-atlas-ready on the root; before that the Prev and Next buttons stay hidden and the native scroll and focusable viewport still work"
     },
     "disabled": {
-      "selector": "[aria-disabled=true] on Prev at the first slide and on Next at the last"
+      "selector": "aria-disabled=\"true\" on Prev at the first slide and on Next at the last paints them disabled and blocks the click"
     },
     "off-screen": {
-      "selector": "[inert] on every slide less than 60% visible"
+      "selector": "slides less than 60% visible take inert so their content leaves the tab order"
     },
     "focus": {
-      "selector": ":focus-visible on the viewport, which scrolls with the arrow keys"
+      "selector": "the viewport takes a focus ring and scrolls with the arrow keys; the offset pulls the ring inside so the scroller does not clip it"
+    },
+    "per-view": {
+      "selector": "data-per-view 2 or 3 sizes the slides in one view; below a 40rem container every slide falls back to full width"
     }
   },
   "a11y": {
@@ -119,7 +122,9 @@
       "2.2.2",
       "2.5.1",
       "2.5.7",
-      "2.5.8"
+      "2.5.8",
+      "1.4.3",
+      "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -138,7 +143,12 @@
   "tokens": [
     "--atlas-component-carousel-button-bg",
     "--atlas-component-carousel-button-text",
-    "--atlas-component-carousel-status-text"
+    "--atlas-component-carousel-status-text",
+    "--atlas-component-carousel-button-border",
+    "--atlas-component-carousel-button-bg-hover",
+    "--atlas-component-carousel-button-bg-active",
+    "--atlas-component-carousel-button-text-disabled",
+    "--atlas-component-carousel-button-bg-disabled"
   ],
   "ai": {
     "usageHints": [

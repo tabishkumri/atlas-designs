@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "carousel",
- "atlas": "2.29",
+ "atlas": "2.30",
  "status": "stable",
  "root": {
   "selector": ".atlas-carousel",
@@ -70,16 +70,19 @@
  },
  "states": {
   "ready": {
-   "selector": "[data-atlas-ready] set by JS; before that the buttons are hidden"
+   "selector": "JS sets data-atlas-ready on the root; before that the Prev and Next buttons stay hidden and the native scroll and focusable viewport still work"
   },
   "disabled": {
-   "selector": "[aria-disabled=true] on Prev at the first slide and on Next at the last"
+   "selector": "aria-disabled=\"true\" on Prev at the first slide and on Next at the last paints them disabled and blocks the click"
   },
   "off-screen": {
-   "selector": "[inert] on every slide less than 60% visible"
+   "selector": "slides less than 60% visible take inert so their content leaves the tab order"
   },
   "focus": {
-   "selector": ":focus-visible on the viewport, which scrolls with the arrow keys"
+   "selector": "the viewport takes a focus ring and scrolls with the arrow keys; the offset pulls the ring inside so the scroller does not clip it"
+  },
+  "per-view": {
+   "selector": "data-per-view 2 or 3 sizes the slides in one view; below a 40rem container every slide falls back to full width"
   }
  },
  "slots": {
@@ -143,7 +146,9 @@
    "2.2.2",
    "2.5.1",
    "2.5.7",
-   "2.5.8"
+   "2.5.8",
+   "1.4.3",
+   "2.4.7"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
@@ -168,6 +173,31 @@
    "ref": "--atlas-component-carousel-status-text",
    "semantic": "color.text.secondary",
    "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-carousel-button-border",
+   "semantic": "color.action.secondary.border",
+   "token": "colorActionSecondaryBorder"
+  },
+  {
+   "ref": "--atlas-component-carousel-button-bg-hover",
+   "semantic": "color.action.secondary.bg-hover",
+   "token": "colorActionSecondaryBgHover"
+  },
+  {
+   "ref": "--atlas-component-carousel-button-bg-active",
+   "semantic": "color.action.secondary.bg-active",
+   "token": "colorActionSecondaryBgActive"
+  },
+  {
+   "ref": "--atlas-component-carousel-button-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
+  },
+  {
+   "ref": "--atlas-component-carousel-button-bg-disabled",
+   "semantic": "color.bg.disabled",
+   "token": "colorBgDisabled"
   }
  ]
 }
