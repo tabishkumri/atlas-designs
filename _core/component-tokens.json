@@ -6548,6 +6548,66 @@
      }
     }
    }
+  },
+  "border": {
+   "$type": "color",
+   "$value": "{color.border.input}",
+   "$description": "Connector and marker outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-stepper-border"
+    }
+   }
+  },
+  "accent": {
+   "$type": "color",
+   "$value": "{color.action.primary.bg}",
+   "$description": "Complete connector, complete marker and the current marker outline and fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-stepper-accent"
+    }
+   }
+  },
+  "accent-text": {
+   "$type": "color",
+   "$value": "{color.action.primary.text}",
+   "$description": "Current marker digit.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-stepper-accent-text"
+    }
+   }
+  },
+  "focus-ring": {
+   "$type": "color",
+   "$value": "{color.border.focus}",
+   "$description": "Focus outline on step buttons and panels.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-stepper-focus-ring"
+    }
+   }
+  },
+  "text-disabled": {
+   "$type": "color",
+   "$value": "{color.text.disabled}",
+   "$description": "Disabled step button ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-stepper-text-disabled"
+    }
+   }
+  },
+  "text-current": {
+   "$type": "color",
+   "$value": "{color.text.primary}",
+   "$description": "Current step label ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-stepper-text-current"
+    }
+   }
   }
  },
  "toast": {

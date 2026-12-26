@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "stepper",
   "version": "1.0.0",
-  "atlas": "1.116.0",
+  "atlas": "1.117.0",
   "status": "stable",
   "description": "Wizard progress as an ordered list. State uses marker shape and text, not colour alone. Horizontal or vertical. The wizard variant makes each step a button that switches its panel (aria-current=\"step\", aria-controls, panels with hidden); it is a stepper, not tabs (never role=\"tablist\").",
   "root": {
@@ -115,13 +115,25 @@
   },
   "states": {
     "current": {
-      "selector": "[aria-current=step]"
+      "selector": "aria-current=\"step\" or data-state=\"current\": the marker fills with the brand colour and takes its inverse digit, and the label takes primary ink"
     },
     "complete": {
-      "selector": "[data-state=complete]"
+      "selector": "data-state=\"complete\": the marker shows a check in the brand colour and the connector toward the next step takes the brand colour"
+    },
+    "upcoming": {
+      "selector": "the default: an outlined marker with the step number and muted ink"
     },
     "wizard": {
-      "selector": ".atlas-stepper[data-variant=\"wizard\"] with button.atlas-stepper__link steps and aria-controls"
+      "selector": "data-variant=\"wizard\" makes each step a button with aria-controls that switches its panel; the panels use hidden"
+    },
+    "disabled": {
+      "selector": "a disabled step button takes the disabled ink and a not-allowed cursor"
+    },
+    "focus": {
+      "selector": "focus-visible on a step button or panel draws the shared focus ring"
+    },
+    "vertical and narrow": {
+      "selector": "data-orientation=\"vertical\" stacks the steps with a side connector; a narrow viewport stacks the horizontal stepper and hides the connectors"
     }
   },
   "a11y": {
@@ -163,7 +175,9 @@
       "1.4.11",
       "2.1.1",
       "2.5.8",
-      "3.3.7"
+      "3.3.7",
+      "1.4.3",
+      "2.4.7"
     ],
     "minTarget": "24px",
     "notes": [
@@ -183,7 +197,13 @@
   "tokens": [
     "--atlas-component-stepper-link-bg",
     "--atlas-component-stepper-link-text",
-    "--atlas-component-stepper-link-text-link"
+    "--atlas-component-stepper-link-text-link",
+    "--atlas-component-stepper-border",
+    "--atlas-component-stepper-accent",
+    "--atlas-component-stepper-accent-text",
+    "--atlas-component-stepper-focus-ring",
+    "--atlas-component-stepper-text-disabled",
+    "--atlas-component-stepper-text-current"
   ],
   "ai": {
     "usageHints": [

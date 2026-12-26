@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "stepper",
- "atlas": "1.116.0",
+ "atlas": "1.117.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-stepper",
@@ -80,13 +80,25 @@
  },
  "states": {
   "current": {
-   "selector": "[aria-current=step]"
+   "selector": "aria-current=\"step\" or data-state=\"current\": the marker fills with the brand colour and takes its inverse digit, and the label takes primary ink"
   },
   "complete": {
-   "selector": "[data-state=complete]"
+   "selector": "data-state=\"complete\": the marker shows a check in the brand colour and the connector toward the next step takes the brand colour"
+  },
+  "upcoming": {
+   "selector": "the default: an outlined marker with the step number and muted ink"
   },
   "wizard": {
-   "selector": ".atlas-stepper[data-variant=\"wizard\"] with button.atlas-stepper__link steps and aria-controls"
+   "selector": "data-variant=\"wizard\" makes each step a button with aria-controls that switches its panel; the panels use hidden"
+  },
+  "disabled": {
+   "selector": "a disabled step button takes the disabled ink and a not-allowed cursor"
+  },
+  "focus": {
+   "selector": "focus-visible on a step button or panel draws the shared focus ring"
+  },
+  "vertical and narrow": {
+   "selector": "data-orientation=\"vertical\" stacks the steps with a side connector; a narrow viewport stacks the horizontal stepper and hides the connectors"
   }
  },
  "slots": {
@@ -188,7 +200,9 @@
    "1.4.11",
    "2.1.1",
    "2.5.8",
-   "3.3.7"
+   "3.3.7",
+   "1.4.3",
+   "2.4.7"
   ],
   "minTarget": "24px",
   "notes": [
@@ -214,6 +228,36 @@
    "ref": "--atlas-component-stepper-link-text-link",
    "semantic": "color.text.link",
    "token": "colorTextLink"
+  },
+  {
+   "ref": "--atlas-component-stepper-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-stepper-accent",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-stepper-accent-text",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-stepper-focus-ring",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-stepper-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
+  },
+  {
+   "ref": "--atlas-component-stepper-text-current",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
   }
  ]
 }

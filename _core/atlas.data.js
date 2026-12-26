@@ -27827,31 +27827,45 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "current",
-     "how": "[aria-current=step]"
+     "how": "aria-current=\"step\" or data-state=\"current\": the marker fills with the brand colour and takes its inverse digit, and the label takes primary ink"
     },
     {
      "name": "complete",
-     "how": "[data-state=complete]"
+     "how": "data-state=\"complete\": the marker shows a check in the brand colour and the connector toward the next step takes the brand colour"
+    },
+    {
+     "name": "upcoming",
+     "how": "the default: an outlined marker with the step number and muted ink"
     },
     {
      "name": "wizard",
-     "how": ".atlas-stepper[data-variant=\"wizard\"] with button.atlas-stepper__link steps and aria-controls"
+     "how": "data-variant=\"wizard\" makes each step a button with aria-controls that switches its panel; the panels use hidden"
+    },
+    {
+     "name": "disabled",
+     "how": "a disabled step button takes the disabled ink and a not-allowed cursor"
+    },
+    {
+     "name": "focus",
+     "how": "focus-visible on a step button or panel draws the shared focus ring"
+    },
+    {
+     "name": "vertical and narrow",
+     "how": "data-orientation=\"vertical\" stacks the steps with a side connector; a narrow viewport stacks the horizontal stepper and hides the connectors"
     }
    ],
    "tokens": [
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-action-primary-text",
-    "--atlas-color-bg-canvas",
-    "--atlas-color-border-focus",
-    "--atlas-color-border-input",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-stepper-accent",
+    "--atlas-component-stepper-accent-text",
+    "--atlas-component-stepper-border",
+    "--atlas-component-stepper-focus-ring",
     "--atlas-component-stepper-link-bg",
     "--atlas-component-stepper-link-text",
     "--atlas-component-stepper-link-text-link",
+    "--atlas-component-stepper-text-current",
+    "--atlas-component-stepper-text-disabled",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
     "--atlas-density-space-px24",
@@ -27865,8 +27879,7 @@ window.ATLAS_DATA = {
     "--atlas-space-stack-default",
     "--atlas-stepper-bg",
     "--atlas-typography-body-small-leading",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-display-large-leading"
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Ordered list with aria-current=step; wizard steps are buttons with aria-controls and a region panel",
@@ -27883,7 +27896,9 @@ window.ATLAS_DATA = {
      "1.4.11",
      "2.1.1",
      "2.5.8",
-     "3.3.7"
+     "3.3.7",
+     "1.4.3",
+     "2.4.7"
     ],
     "minTarget": "24px",
     "notes": [
@@ -36625,7 +36640,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 727,
+   "componentTokens": 733,
    "contracts": 116
   }
  },
@@ -37337,6 +37352,11 @@ window.ATLAS_DATA = {
    "version": "1.116.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.116.0: component review fixes for spinner (77 of 116). The description no longer promises a pulse under reduced motion (the ring simply stops) and the states read as prose covering the resting spinner, the spinning ring and the reduced-motion stop; the WCAG list gains 4.1.2 for the status role."
+  },
+  {
+   "version": "1.117.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.117.0: component review fixes for stepper (78 of 116). Six new component tokens cover the connector and marker outline, the brand accent, the inverse current digit, the focus ring, disabled ink and current label ink (muted ink, link ink and surface read the existing link tokens); the marker leading moves from display-large to body-small; states read as prose and cover current, complete, upcoming, wizard, disabled, focus and the vertical and narrow layouts; the WCAG list gains 1.4.3 and 2.4.7."
   }
  ],
  "colorPalettes": {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.116.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.117.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1888,6 +1888,12 @@
     --atlas-component-stepper-link-bg: var(--atlas-color-bg-canvas);
     --atlas-component-stepper-link-text: var(--atlas-color-text-secondary);
     --atlas-component-stepper-link-text-link: var(--atlas-color-text-link);
+    --atlas-component-stepper-border: var(--atlas-color-border-input);
+    --atlas-component-stepper-accent: var(--atlas-color-action-primary-bg);
+    --atlas-component-stepper-accent-text: var(--atlas-color-action-primary-text);
+    --atlas-component-stepper-focus-ring: var(--atlas-color-border-focus);
+    --atlas-component-stepper-text-disabled: var(--atlas-color-text-disabled);
+    --atlas-component-stepper-text-current: var(--atlas-color-text-primary);
     --atlas-component-toast-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-toast-root-text: var(--atlas-color-status-info-text);
     --atlas-component-toast-root-text-primary: var(--atlas-color-text-primary);
@@ -8251,9 +8257,9 @@
     position: absolute;
     inset-block-start: calc(var(--atlas-size-icon-lg) / 2);
     inset-inline: calc(var(--atlas-size-icon-lg) + var(--atlas-space-inline-default)) 0;
-    border-block-start: var(--atlas-border-emphasis) solid var(--atlas-color-border-input);
+    border-block-start: var(--atlas-border-emphasis) solid var(--atlas-component-stepper-border);
   }
-  .atlas-stepper__step[data-state="complete"]:not(:last-child)::before { border-block-start-color: var(--atlas-color-action-primary-bg); }
+  .atlas-stepper__step[data-state="complete"]:not(:last-child)::before { border-block-start-color: var(--atlas-component-stepper-accent); }
 
   .atlas-stepper__link {
     position: relative; /* paints above the connector (::before comes earlier in tree order) */
@@ -8281,11 +8287,11 @@
     cursor: pointer;
   }
   button.atlas-stepper__link:hover { text-decoration: underline; }
-  button.atlas-stepper__link:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
-  button.atlas-stepper__link:disabled { color: var(--atlas-color-text-disabled); cursor: not-allowed; text-decoration: none; }
-  .atlas-stepper__step[aria-current="step"] .atlas-stepper__link { color: var(--atlas-color-text-primary); }
+  button.atlas-stepper__link:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-component-stepper-focus-ring); outline-offset: var(--atlas-focus-ring-offset); }
+  button.atlas-stepper__link:disabled { color: var(--atlas-component-stepper-text-disabled); cursor: not-allowed; text-decoration: none; }
+  .atlas-stepper__step[aria-current="step"] .atlas-stepper__link { color: var(--atlas-component-stepper-text-current); }
   .atlas-stepper[data-variant="wizard"] .atlas-stepper__step[data-state="complete"] .atlas-stepper__link,
-  .atlas-stepper[data-variant="wizard"] .atlas-stepper__step[data-state="upcoming"] .atlas-stepper__link { color: var(--atlas-color-text-secondary); }
+  .atlas-stepper[data-variant="wizard"] .atlas-stepper__step[data-state="upcoming"] .atlas-stepper__link { color: var(--atlas-component-stepper-link-text); }
 
   .atlas-stepper__marker {
     flex: none;
@@ -8294,31 +8300,31 @@
     box-sizing: border-box;
     inline-size: var(--atlas-size-icon-lg);
     block-size: var(--atlas-size-icon-lg);
-    border: var(--atlas-border-emphasis) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-emphasis) solid var(--atlas-component-stepper-border);
     border-radius: var(--atlas-radius-pill);
-    background: var(--atlas-stepper-bg, var(--atlas-color-bg-canvas));
-    color: var(--atlas-color-text-secondary);
+    background: var(--atlas-stepper-bg, var(--atlas-component-stepper-link-bg));
+    color: var(--atlas-component-stepper-link-text);
     font-size: var(--atlas-typography-body-small-size);
-    line-height: var(--atlas-typography-display-large-leading);
+    line-height: var(--atlas-typography-body-small-leading);
     font-variant-numeric: tabular-nums;
   }
   .atlas-stepper__marker svg { inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); }
 
   .atlas-stepper__label { min-inline-size: 0; overflow-wrap: anywhere; line-height: var(--atlas-size-icon-lg); }
-  .atlas-stepper__hint { display: block; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-stepper__hint { display: block; color: var(--atlas-component-stepper-link-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-stepper__panels { margin-block-start: var(--atlas-density-space-px24); }
   .atlas-stepper__panel { min-inline-size: 0; }
-  .atlas-stepper__panel:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
+  .atlas-stepper__panel:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-component-stepper-focus-ring); outline-offset: var(--atlas-focus-ring-offset); }
 
-  .atlas-stepper__step[data-state="complete"] .atlas-stepper__marker { border-color: var(--atlas-color-action-primary-bg); color: var(--atlas-color-action-primary-bg); }
+  .atlas-stepper__step[data-state="complete"] .atlas-stepper__marker { border-color: var(--atlas-component-stepper-accent); color: var(--atlas-component-stepper-accent); }
   .atlas-stepper__step[aria-current="step"] .atlas-stepper__marker,
   .atlas-stepper__step[data-state="current"] .atlas-stepper__marker {
-    border-color: var(--atlas-color-action-primary-bg);
-    background: var(--atlas-color-action-primary-bg);
-    color: var(--atlas-color-action-primary-text);
+    border-color: var(--atlas-component-stepper-accent);
+    background: var(--atlas-component-stepper-accent);
+    color: var(--atlas-component-stepper-accent-text);
   }
   .atlas-stepper__step[aria-current="step"] .atlas-stepper__label,
-  .atlas-stepper__step[data-state="current"] .atlas-stepper__label { color: var(--atlas-color-text-primary); }
+  .atlas-stepper__step[data-state="current"] .atlas-stepper__label { color: var(--atlas-component-stepper-text-current); }
 
   /* Vertical */
   .atlas-stepper[data-orientation="vertical"] { flex-direction: column; gap: var(--atlas-density-space-px16); }
@@ -8327,9 +8333,9 @@
     inset-block: calc(var(--atlas-size-icon-lg) + var(--atlas-density-space-px4)) calc(var(--atlas-space-stack-default) * -1);
     inset-inline: calc(var(--atlas-size-icon-lg) / 2) auto;
     border-block-start: 0;
-    border-inline-start: var(--atlas-border-emphasis) solid var(--atlas-color-border-input);
+    border-inline-start: var(--atlas-border-emphasis) solid var(--atlas-component-stepper-border);
   }
-  .atlas-stepper[data-orientation="vertical"] .atlas-stepper__step[data-state="complete"]:not(:last-child)::before { border-inline-start-color: var(--atlas-color-action-primary-bg); }
+  .atlas-stepper[data-orientation="vertical"] .atlas-stepper__step[data-state="complete"]:not(:last-child)::before { border-inline-start-color: var(--atlas-component-stepper-accent); }
 
   /* Narrow screens: steps stack. */
   @media (max-width: 39.9375rem) /* atlas-bp: sm */ {
