@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.86.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.87.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1609,6 +1609,17 @@
     --atlas-component-alert-dialog-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-alert-dialog-root-text: var(--atlas-color-text-primary);
     --atlas-component-alert-dialog-root-border: var(--atlas-color-border-default);
+    --atlas-component-alert-dialog-root-backdrop: var(--atlas-color-bg-scrim);
+    --atlas-component-alert-dialog-root-shadow: var(--atlas-elevation-5);
+    --atlas-component-alert-dialog-description-text: var(--atlas-color-text-secondary);
+    --atlas-component-alert-dialog-info-bg: var(--atlas-color-status-info-solid-bg);
+    --atlas-component-alert-dialog-info-on: var(--atlas-color-status-info-solid-text);
+    --atlas-component-alert-dialog-success-bg: var(--atlas-color-status-success-solid-bg);
+    --atlas-component-alert-dialog-success-on: var(--atlas-color-status-success-solid-text);
+    --atlas-component-alert-dialog-warning-bg: var(--atlas-color-status-warning-solid-bg);
+    --atlas-component-alert-dialog-warning-on: var(--atlas-color-status-warning-solid-text);
+    --atlas-component-alert-dialog-danger-bg: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-alert-dialog-danger-on: var(--atlas-color-status-danger-solid-text);
     --atlas-component-banner-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-banner-root-text: var(--atlas-color-text-primary);
     --atlas-component-banner-root-border: var(--atlas-color-border-default);
@@ -6361,11 +6372,11 @@
 /* Atlas alert dialog. Same native <dialog> mechanics as dialog, narrower, with a status icon slot.
    Markup carries role="alertdialog" and aria-describedby (required). */
 @layer atlas.components {
-  .atlas-alert-dialog { --_max-inline: var(--atlas-alert-dialog-max-inline-size, 26rem); --_distance: var(--atlas-density-space-px16); --_tone: var(--atlas-color-status-info-solid-bg); --_on: var(--atlas-color-status-info-solid-text); box-sizing: border-box; inline-size: 100%; max-inline-size: min(var(--_max-inline), calc(100% - var(--atlas-density-space-px32))); max-block-size: calc(100dvh - var(--atlas-density-space-px32)); margin: auto; padding: 0; overflow: hidden; border: var(--atlas-border-default) solid var(--atlas-component-alert-dialog-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-alert-dialog-root-bg); color: var(--atlas-component-alert-dialog-root-text); box-shadow: var(--atlas-elevation-5); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); overscroll-behavior: contain; }
+  .atlas-alert-dialog { --_max-inline: var(--atlas-alert-dialog-max-inline-size, 26rem); --_distance: var(--atlas-density-space-px16); --_tone: var(--atlas-component-alert-dialog-info-bg); --_on: var(--atlas-component-alert-dialog-info-on); box-sizing: border-box; inline-size: 100%; max-inline-size: min(var(--_max-inline), calc(100% - var(--atlas-density-space-px32))); max-block-size: calc(100dvh - var(--atlas-density-space-px32)); margin: auto; padding: 0; overflow: hidden; border: var(--atlas-border-default) solid var(--atlas-component-alert-dialog-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-alert-dialog-root-bg); color: var(--atlas-component-alert-dialog-root-text); box-shadow: var(--atlas-component-alert-dialog-root-shadow); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); overscroll-behavior: contain; }
 
-  .atlas-alert-dialog[data-tone="danger"] { --_tone: var(--atlas-color-status-danger-solid-bg); --_on: var(--atlas-color-status-danger-solid-text); }
-  .atlas-alert-dialog[data-tone="warning"] { --_tone: var(--atlas-color-status-warning-solid-bg); --_on: var(--atlas-color-status-warning-solid-text); }
-  .atlas-alert-dialog[data-tone="success"] { --_tone: var(--atlas-color-status-success-solid-bg); --_on: var(--atlas-color-status-success-solid-text); }
+  .atlas-alert-dialog[data-tone="danger"] { --_tone: var(--atlas-component-alert-dialog-danger-bg); --_on: var(--atlas-component-alert-dialog-danger-on); }
+  .atlas-alert-dialog[data-tone="warning"] { --_tone: var(--atlas-component-alert-dialog-warning-bg); --_on: var(--atlas-component-alert-dialog-warning-on); }
+  .atlas-alert-dialog[data-tone="success"] { --_tone: var(--atlas-component-alert-dialog-success-bg); --_on: var(--atlas-component-alert-dialog-success-on); }
 
   .atlas-alert-dialog[open] {
     display: grid;
@@ -6374,7 +6385,7 @@
     padding: var(--atlas-density-space-px20);
   }
 
-  .atlas-alert-dialog::backdrop { background: var(--atlas-color-bg-scrim); }
+  .atlas-alert-dialog::backdrop { background: var(--atlas-component-alert-dialog-root-backdrop); }
 
   :root:has(.atlas-alert-dialog:modal) {
     overflow: hidden;
@@ -6391,12 +6402,12 @@
     color: var(--_on);
   }
 
-  .atlas-alert-dialog__title { margin: 0; font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-quote-tracking); font-weight: var(--atlas-typography-quote-weight); overflow-wrap: anywhere; }
+  .atlas-alert-dialog__title { margin: 0; font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); letter-spacing: var(--atlas-typography-heading-h5-tracking); font-weight: var(--atlas-typography-heading-h5-weight); overflow-wrap: anywhere; }
 
   .atlas-alert-dialog__description {
     grid-column: 2;
     margin: var(--atlas-density-space-px8) 0 0;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-alert-dialog-description-text);
     overflow-wrap: anywhere;
   }
 

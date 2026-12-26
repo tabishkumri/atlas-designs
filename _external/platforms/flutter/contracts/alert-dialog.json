@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "alert-dialog",
- "atlas": "1.86.0",
+ "atlas": "1.87.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-alert-dialog",
@@ -64,8 +64,17 @@
   }
  },
  "states": {
+  "closed": {
+   "selector": "the dialog has no open attribute: it is not shown and takes no space"
+  },
   "open": {
-   "selector": "[open]"
+   "selector": "the dialog carries open: it shows as a centred modal over the scrim, in a two column grid with the icon beside the title and description"
+  },
+  "backdrop": {
+   "selector": "::backdrop paints the scrim over the page while the dialog is modal"
+  },
+  "focus": {
+   "selector": ":focus-visible draws the shared 2px focus ring on the footer buttons; focus stays inside the dialog while it is open"
   }
  },
  "slots": {
@@ -116,7 +125,11 @@
   "keyboard": [
    {
     "keys": "Tab / Shift+Tab",
-    "action": "Cycle inside dialog"
+    "action": "Cycle inside the dialog"
+   },
+   {
+    "keys": "Enter / Space",
+    "action": "Activate the focused footer button"
    },
    {
     "keys": "Escape",
@@ -124,19 +137,24 @@
    }
   ],
   "wcag": [
+   "1.4.3",
+   "1.4.11",
    "2.1.1",
    "2.1.2",
    "2.4.3",
+   "2.4.7",
    "2.5.8",
    "3.3.4",
    "4.1.2"
   ],
   "minTarget": "24px",
   "notes": [
-   "aria-describedby is required (JS wires it from __description if missing)",
+   "aria-describedby is required (JS wires it from .atlas-alert-dialog__description if missing)",
+   "aria-labelledby points at the title heading",
    "Initial focus: [data-atlas-initial-focus], [autofocus], else first non-danger footer button",
    "Never light-dismisses; closedby is forced to closerequest",
-   "data-atlas-escape=\"block\" ignores Esc for irreversible confirmations (actions remain)"
+   "data-atlas-escape=\"block\" ignores Esc for irreversible confirmations (actions remain)",
+   "The page behind the dialog does not scroll while it is modal; the dialog itself scrolls inside its max height"
   ]
  },
  "tokens": [
@@ -154,6 +172,61 @@
    "ref": "--atlas-component-alert-dialog-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-root-backdrop",
+   "semantic": "color.bg.scrim",
+   "token": "colorBgScrim"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-root-shadow",
+   "semantic": "elevation.5",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-description-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-info-bg",
+   "semantic": "color.status.info.solid-bg",
+   "token": "colorStatusInfoSolidBg"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-info-on",
+   "semantic": "color.status.info.solid-text",
+   "token": "colorStatusInfoSolidText"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-success-bg",
+   "semantic": "color.status.success.solid-bg",
+   "token": "colorStatusSuccessSolidBg"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-success-on",
+   "semantic": "color.status.success.solid-text",
+   "token": "colorStatusSuccessSolidText"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-warning-bg",
+   "semantic": "color.status.warning.solid-bg",
+   "token": "colorStatusWarningSolidBg"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-warning-on",
+   "semantic": "color.status.warning.solid-text",
+   "token": "colorStatusWarningSolidText"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-danger-bg",
+   "semantic": "color.status.danger.solid-bg",
+   "token": "colorStatusDangerSolidBg"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-danger-on",
+   "semantic": "color.status.danger.solid-text",
+   "token": "colorStatusDangerSolidText"
   }
  ]
 }

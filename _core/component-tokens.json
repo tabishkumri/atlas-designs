@@ -3567,6 +3567,124 @@
       "cssVar": "--atlas-component-alert-dialog-root-border"
      }
     }
+   },
+   "backdrop": {
+    "$type": "color",
+    "$value": "{color.bg.scrim}",
+    "$description": "Scrim behind the modal dialog.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-dialog-root-backdrop"
+     }
+    }
+   },
+   "shadow": {
+    "$type": "shadow",
+    "$value": "{elevation.5}",
+    "$description": "Dialog elevation.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-dialog-root-shadow"
+     }
+    }
+   }
+  },
+  "description-text": {
+   "$type": "color",
+   "$value": "{color.text.secondary}",
+   "$description": "Description body text.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-alert-dialog-description-text"
+    }
+   }
+  },
+  "info": {
+   "bg": {
+    "$type": "color",
+    "$value": "{color.status.info.solid-bg}",
+    "$description": "Info tone icon disc fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-dialog-info-bg"
+     }
+    }
+   },
+   "on": {
+    "$type": "color",
+    "$value": "{color.status.info.solid-text}",
+    "$description": "Info tone icon glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-dialog-info-on"
+     }
+    }
+   }
+  },
+  "success": {
+   "bg": {
+    "$type": "color",
+    "$value": "{color.status.success.solid-bg}",
+    "$description": "Success tone icon disc fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-dialog-success-bg"
+     }
+    }
+   },
+   "on": {
+    "$type": "color",
+    "$value": "{color.status.success.solid-text}",
+    "$description": "Success tone icon glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-dialog-success-on"
+     }
+    }
+   }
+  },
+  "warning": {
+   "bg": {
+    "$type": "color",
+    "$value": "{color.status.warning.solid-bg}",
+    "$description": "Warning tone icon disc fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-dialog-warning-bg"
+     }
+    }
+   },
+   "on": {
+    "$type": "color",
+    "$value": "{color.status.warning.solid-text}",
+    "$description": "Warning tone icon glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-dialog-warning-on"
+     }
+    }
+   }
+  },
+  "danger": {
+   "bg": {
+    "$type": "color",
+    "$value": "{color.status.danger.solid-bg}",
+    "$description": "Danger tone icon disc fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-dialog-danger-bg"
+     }
+    }
+   },
+   "on": {
+    "$type": "color",
+    "$value": "{color.status.danger.solid-text}",
+    "$description": "Danger tone icon glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-dialog-danger-on"
+     }
+    }
    }
   }
  },

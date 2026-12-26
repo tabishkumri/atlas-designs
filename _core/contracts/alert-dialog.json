@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "alert-dialog",
   "version": "1.0.0",
-  "atlas": "1.86.0",
+  "atlas": "1.87.0",
   "status": "stable",
   "description": "Modal alertdialog for confirmations. Focus starts on the least destructive action; description is required.",
   "root": {
@@ -80,8 +80,17 @@
     }
   },
   "states": {
+    "closed": {
+      "selector": "the dialog has no open attribute: it is not shown and takes no space"
+    },
     "open": {
-      "selector": "[open]"
+      "selector": "the dialog carries open: it shows as a centred modal over the scrim, in a two column grid with the icon beside the title and description"
+    },
+    "backdrop": {
+      "selector": "::backdrop paints the scrim over the page while the dialog is modal"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the shared 2px focus ring on the footer buttons; focus stays inside the dialog while it is open"
     }
   },
   "a11y": {
@@ -95,7 +104,11 @@
     "keyboard": [
       {
         "keys": "Tab / Shift+Tab",
-        "action": "Cycle inside dialog"
+        "action": "Cycle inside the dialog"
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "Activate the focused footer button"
       },
       {
         "keys": "Escape",
@@ -103,19 +116,24 @@
       }
     ],
     "wcag": [
+      "1.4.3",
+      "1.4.11",
       "2.1.1",
       "2.1.2",
       "2.4.3",
+      "2.4.7",
       "2.5.8",
       "3.3.4",
       "4.1.2"
     ],
     "minTarget": "24px",
     "notes": [
-      "aria-describedby is required (JS wires it from __description if missing)",
+      "aria-describedby is required (JS wires it from .atlas-alert-dialog__description if missing)",
+      "aria-labelledby points at the title heading",
       "Initial focus: [data-atlas-initial-focus], [autofocus], else first non-danger footer button",
       "Never light-dismisses; closedby is forced to closerequest",
-      "data-atlas-escape=\"block\" ignores Esc for irreversible confirmations (actions remain)"
+      "data-atlas-escape=\"block\" ignores Esc for irreversible confirmations (actions remain)",
+      "The page behind the dialog does not scroll while it is modal; the dialog itself scrolls inside its max height"
     ]
   },
   "events": [
@@ -136,12 +154,25 @@
   "tokens": [
     "--atlas-component-alert-dialog-root-bg",
     "--atlas-component-alert-dialog-root-text",
-    "--atlas-component-alert-dialog-root-border"
+    "--atlas-component-alert-dialog-root-border",
+    "--atlas-component-alert-dialog-root-backdrop",
+    "--atlas-component-alert-dialog-root-shadow",
+    "--atlas-component-alert-dialog-description-text",
+    "--atlas-component-alert-dialog-info-bg",
+    "--atlas-component-alert-dialog-info-on",
+    "--atlas-component-alert-dialog-success-bg",
+    "--atlas-component-alert-dialog-success-on",
+    "--atlas-component-alert-dialog-warning-bg",
+    "--atlas-component-alert-dialog-warning-on",
+    "--atlas-component-alert-dialog-danger-bg",
+    "--atlas-component-alert-dialog-danger-on"
   ],
   "ai": {
     "usageHints": [
-      "Always include aria-describedby text",
+      "Always include aria-labelledby and aria-describedby text",
       "Put the safe action first and mark data-atlas-initial-focus",
+      "Tone via data-tone: info (default), success, warning or danger",
+      "Open it with a button carrying command=\"show-modal\" and commandfor pointing at the dialog id",
       "Choosing (Which button?): Does it delete something or can it not be undone? → Danger button, confirmed with an alert dialog (data-variant=\"danger\").",
       "Choosing (How do I tell the user something?): Must they decide before anything else happens? → Alert dialog (<dialog class=\"atlas-alert-dialog\">)."
     ],

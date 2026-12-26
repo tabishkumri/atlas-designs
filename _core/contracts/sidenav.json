@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "sidenav",
   "version": "1.0.0",
-  "atlas": "1.86.0",
+  "atlas": "1.87.0",
   "status": "stable",
   "description": "Vertical navigation of links with collapsible groups and an optional icon rail. Collapse state is exposed through an event.",
   "root": {

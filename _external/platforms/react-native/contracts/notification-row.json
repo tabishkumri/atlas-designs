@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "notification-row",
- "atlas": "1.86.0",
+ "atlas": "1.87.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-notification-row",

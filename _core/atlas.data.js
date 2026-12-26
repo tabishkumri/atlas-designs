@@ -6218,7 +6218,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-5",
    "l": "semantic",
    "t": "shadow",
-   "d": "Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by alert-dialog, bottom-sheet, command-palette and drawer.",
+   "d": "Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by bottom-sheet, command-palette and drawer.",
    "m": {
     "theme:light": [
      "",
@@ -22069,45 +22069,57 @@ window.ATLAS_DATA = {
    },
    "states": [
     {
+     "name": "closed",
+     "how": "the dialog has no open attribute: it is not shown and takes no space"
+    },
+    {
      "name": "open",
-     "how": "[open]"
+     "how": "the dialog carries open: it shows as a centred modal over the scrim, in a two column grid with the icon beside the title and description"
+    },
+    {
+     "name": "backdrop",
+     "how": "::backdrop paints the scrim over the page while the dialog is modal"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible draws the shared 2px focus ring on the footer buttons; focus stays inside the dialog while it is open"
     }
    ],
    "tokens": [
     "--atlas-alert-dialog-max-inline-size",
     "--atlas-border-default",
-    "--atlas-color-bg-scrim",
-    "--atlas-color-status-danger-solid-bg",
-    "--atlas-color-status-danger-solid-text",
-    "--atlas-color-status-info-solid-bg",
-    "--atlas-color-status-info-solid-text",
-    "--atlas-color-status-success-solid-bg",
-    "--atlas-color-status-success-solid-text",
-    "--atlas-color-status-warning-solid-bg",
-    "--atlas-color-status-warning-solid-text",
-    "--atlas-color-text-secondary",
+    "--atlas-component-alert-dialog-danger-bg",
+    "--atlas-component-alert-dialog-danger-on",
+    "--atlas-component-alert-dialog-description-text",
+    "--atlas-component-alert-dialog-info-bg",
+    "--atlas-component-alert-dialog-info-on",
+    "--atlas-component-alert-dialog-root-backdrop",
     "--atlas-component-alert-dialog-root-bg",
     "--atlas-component-alert-dialog-root-border",
+    "--atlas-component-alert-dialog-root-shadow",
     "--atlas-component-alert-dialog-root-text",
+    "--atlas-component-alert-dialog-success-bg",
+    "--atlas-component-alert-dialog-success-on",
+    "--atlas-component-alert-dialog-warning-bg",
+    "--atlas-component-alert-dialog-warning-on",
     "--atlas-density-gap-control",
     "--atlas-density-space-px16",
     "--atlas-density-space-px20",
     "--atlas-density-space-px32",
     "--atlas-density-space-px6",
     "--atlas-density-space-px8",
-    "--atlas-elevation-5",
     "--atlas-motion-duration-base",
     "--atlas-motion-easing-decelerate",
     "--atlas-motion-easing-standard",
     "--atlas-radius-pill",
     "--atlas-radius-surface",
     "--atlas-size-icon-xl",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-typography-quote-leading",
-    "--atlas-typography-quote-size",
-    "--atlas-typography-quote-tracking",
-    "--atlas-typography-quote-weight"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-tracking",
+    "--atlas-typography-heading-h5-weight"
    ],
    "a11y": {
     "pattern": "APG Alert Dialog",
@@ -22119,25 +22131,34 @@ window.ATLAS_DATA = {
      "aria-describedby"
     ],
     "wcag": [
+     "1.4.3",
+     "1.4.11",
      "2.1.1",
      "2.1.2",
      "2.4.3",
+     "2.4.7",
      "2.5.8",
      "3.3.4",
      "4.1.2"
     ],
     "minTarget": "24px",
     "notes": [
-     "aria-describedby is required (JS wires it from __description if missing)",
+     "aria-describedby is required (JS wires it from .atlas-alert-dialog__description if missing)",
+     "aria-labelledby points at the title heading",
      "Initial focus: [data-atlas-initial-focus], [autofocus], else first non-danger footer button",
      "Never light-dismisses; closedby is forced to closerequest",
-     "data-atlas-escape=\"block\" ignores Esc for irreversible confirmations (actions remain)"
+     "data-atlas-escape=\"block\" ignores Esc for irreversible confirmations (actions remain)",
+     "The page behind the dialog does not scroll while it is modal; the dialog itself scrolls inside its max height"
     ]
    },
    "keyboard": [
     {
      "keys": "Tab / Shift+Tab",
-     "action": "Cycle inside dialog"
+     "action": "Cycle inside the dialog"
+    },
+    {
+     "keys": "Enter / Space",
+     "action": "Activate the focused footer button"
     },
     {
      "keys": "Escape",
@@ -22177,16 +22198,24 @@ window.ATLAS_DATA = {
     {
      "title": "Destructive confirm that ignores Escape (data-atlas-escape=\"block\")",
      "html": "<p class=\"atlas-field__hint\">data-atlas-escape=\"block\" ignores Esc, so an irreversible choice has to be cancelled with a button.</p>\n<button type=\"button\" class=\"atlas-button\" data-variant=\"danger\" command=\"show-modal\" commandfor=\"dlg-close-account\">Close account</button>\n<dialog id=\"dlg-close-account\" class=\"atlas-alert-dialog\" role=\"alertdialog\" data-tone=\"danger\" data-atlas-escape=\"block\" aria-labelledby=\"dlg-close-title\" aria-describedby=\"dlg-close-desc\">\n  <svg class=\"atlas-alert-dialog__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 18 17H2z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>\n  <h2 id=\"dlg-close-title\" class=\"atlas-alert-dialog__title\">Close this account?</h2>\n  <p id=\"dlg-close-desc\" class=\"atlas-alert-dialog__description\">Statements, cards and scheduled payments are cancelled. This cannot be undone.</p>\n  <form method=\"dialog\" class=\"atlas-alert-dialog__footer\">\n    <button type=\"submit\" class=\"atlas-button\" data-variant=\"secondary\" value=\"cancel\" data-atlas-initial-focus>Keep account</button>\n    <button type=\"submit\" class=\"atlas-button\" data-variant=\"danger\" value=\"close\">Close account</button>\n  </form>\n</dialog>"
+    },
+    {
+     "title": "Warning tone with the safe action focused",
+     "html": "<button type=\"button\" class=\"atlas-button\" command=\"show-modal\" commandfor=\"dlg-discard\">Discard draft</button>\n<dialog id=\"dlg-discard\" class=\"atlas-alert-dialog\" role=\"alertdialog\" data-tone=\"warning\" aria-labelledby=\"dlg-discard-title\" aria-describedby=\"dlg-discard-desc\">\n  <svg class=\"atlas-alert-dialog__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 18 17H2z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>\n  <h2 id=\"dlg-discard-title\" class=\"atlas-alert-dialog__title\">Discard this draft?</h2>\n  <p id=\"dlg-discard-desc\" class=\"atlas-alert-dialog__description\">The draft was never published. Discarding it removes the last saved version.</p>\n  <form method=\"dialog\" class=\"atlas-alert-dialog__footer\">\n    <button type=\"submit\" class=\"atlas-button\" data-variant=\"secondary\" value=\"cancel\" data-atlas-initial-focus>Keep writing</button>\n    <button type=\"submit\" class=\"atlas-button\" data-variant=\"danger\" value=\"discard\">Discard draft</button>\n  </form>\n</dialog>"
     }
    ],
    "doDont": {
     "do": [
      "Name the object and the consequence in the title",
-     "Label buttons with verbs (\"Delete project\"), not \"OK\""
+     "Label buttons with verbs (\"Delete project\"), not \"OK\"",
+     "Put the safe action first and mark data-atlas-initial-focus on it",
+     "Write the description so it explains what happens next"
     ],
     "dont": [
-     "Use for non-critical info",
-     "Focus the destructive action first"
+     "Use for non-critical info or for a form (dialog)",
+     "Focus the destructive action first",
+     "Use generic OK and Cancel labels",
+     "Block Escape on anything that can be undone"
     ]
    },
    "related": [
@@ -22195,8 +22224,10 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "Always include aria-describedby text",
+     "Always include aria-labelledby and aria-describedby text",
      "Put the safe action first and mark data-atlas-initial-focus",
+     "Tone via data-tone: info (default), success, warning or danger",
+     "Open it with a button carrying command=\"show-modal\" and commandfor pointing at the dialog id",
      "Choosing (Which button?): Does it delete something or can it not be undone? → Danger button, confirmed with an alert dialog (data-variant=\"danger\").",
      "Choosing (How do I tell the user something?): Must they decide before anything else happens? → Alert dialog (<dialog class=\"atlas-alert-dialog\">)."
     ],
@@ -36338,7 +36369,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 523,
+   "componentTokens": 534,
    "contracts": 116
   }
  },
@@ -36900,6 +36931,11 @@ window.ATLAS_DATA = {
    "version": "1.86.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.86.0: component review fixes for alert (47 of 116), first pass. The alert text moves from the heading-h6 role to body-base and the icon centring reads the body-base leading instead of the pull-quote leading, with the duplicated :has icon rule removed; the neutral outline, the info outline and all six soft-appearance washes move to eight new component tokens beside the tone tokens, and the spec token list follows the stylesheet; states read as prose and cover hidden, the dismiss hover and focus; the WCAG list gains 2.4.7 and the aria list names role and aria-label; the keyboard table adds Tab; Do's, Don'ts, notes and usage hints are expanded."
+  },
+  {
+   "version": "1.87.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.87.0: component review fixes for alert-dialog (48 of 116), first pass. The dialog text moves from the heading-h6 role to body-base and the title from the pull-quote role to heading-h5; the four tone discs, the scrim, the elevation and the description ink move to eleven new component tokens, and the spec token list follows the stylesheet; states read as prose and cover closed and open, the backdrop and focus; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7; the keyboard table adds Enter / Space; Do's, Don'ts, notes and usage hints are expanded; a new example shows the warning tone with the safe action focused."
   }
  ],
  "colorPalettes": {
