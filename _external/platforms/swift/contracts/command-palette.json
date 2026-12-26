@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "command-palette",
- "atlas": "1.91.0",
+ "atlas": "1.92.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-command-palette",
@@ -98,16 +98,19 @@
  },
  "states": {
   "open": {
-   "selector": "[open]"
+   "selector": "the dialog carries open: it shows as a column with the search row on top and the scrolling result list below"
   },
   "active-result": {
-   "selector": "[aria-selected=true]"
+   "selector": "the item carries aria-selected=\"true\": it takes the selected fill and a start-edge indicator bar, and the input points at it with aria-activedescendant"
   },
   "disabled-result": {
-   "selector": "[aria-disabled=true]"
+   "selector": "the item carries aria-disabled=\"true\": it takes the disabled ink and a not-allowed cursor"
   },
   "empty": {
-   "selector": ".atlas-command-palette__empty:not([hidden])"
+   "selector": "the empty message shows when nothing matches and the status region announces the count"
+  },
+  "focus": {
+   "selector": "the search row shows a 2px underline in the focus colour while the input is focused-visible; the close button takes the shared ring"
   }
  },
  "slots": {
@@ -290,7 +293,10 @@
    "2.4.11",
    "3.2.2",
    "4.1.2",
-   "4.1.3"
+   "4.1.3",
+   "1.4.3",
+   "1.4.11",
+   "2.4.7"
   ],
   "minTarget": "result row >= 44px",
   "notes": [
@@ -298,7 +304,10 @@
    "Focus stays in the input; the active result is aria-activedescendant and aria-selected. Disabled results are skipped",
    "The result count and \"No results\" are spoken through a role=status region inside the dialog (the page behind is inert)",
    "The hotkey is opt-in (data-atlas-hotkey) and always has a visible button as the alternative (2.1.4 does not apply: it needs a modifier)",
-   "Active result is a fill plus an inline-start bar, not colour alone"
+   "Active result is a fill plus an inline-start bar, not colour alone",
+   "Focus stays in the search input; the active result is exposed with aria-activedescendant and aria-selected.",
+   "The status region announces how many results match as the query changes.",
+   "The search row shows its focus as an underline in the focus colour because the rounded dialog would clip an outer ring."
   ]
  },
  "tokens": [
@@ -316,6 +325,71 @@
    "ref": "--atlas-component-command-palette-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-command-palette-root-shadow",
+   "semantic": "elevation.5",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-command-palette-root-backdrop",
+   "semantic": "color.bg.scrim",
+   "token": "colorBgScrim"
+  },
+  {
+   "ref": "--atlas-component-command-palette-search-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-command-palette-search-icon",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-command-palette-search-placeholder",
+   "semantic": "color.text.placeholder",
+   "token": "colorTextPlaceholder"
+  },
+  {
+   "ref": "--atlas-component-command-palette-search-focus",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-command-palette-close-text",
+   "semantic": "color.action.ghost.text",
+   "token": "colorActionGhostText"
+  },
+  {
+   "ref": "--atlas-component-command-palette-close-bg-hover",
+   "semantic": "color.action.ghost.bg-hover",
+   "token": "colorActionGhostBgHover"
+  },
+  {
+   "ref": "--atlas-component-command-palette-close-bg-active",
+   "semantic": "color.action.ghost.bg-active",
+   "token": "colorActionGhostBgActive"
+  },
+  {
+   "ref": "--atlas-component-command-palette-item-bg-hover",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-command-palette-item-bg-selected",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-command-palette-item-indicator",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-command-palette-item-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
   }
  ]
 }

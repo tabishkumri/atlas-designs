@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.91.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.92.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1674,6 +1674,19 @@
     --atlas-component-command-palette-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-command-palette-root-text: var(--atlas-color-text-primary);
     --atlas-component-command-palette-root-border: var(--atlas-color-border-default);
+    --atlas-component-command-palette-root-shadow: var(--atlas-elevation-5);
+    --atlas-component-command-palette-root-backdrop: var(--atlas-color-bg-scrim);
+    --atlas-component-command-palette-search-border: var(--atlas-color-border-subtle);
+    --atlas-component-command-palette-search-icon: var(--atlas-color-text-secondary);
+    --atlas-component-command-palette-search-placeholder: var(--atlas-color-text-placeholder);
+    --atlas-component-command-palette-search-focus: var(--atlas-color-border-focus);
+    --atlas-component-command-palette-close-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-command-palette-close-bg-hover: var(--atlas-color-action-ghost-bg-hover);
+    --atlas-component-command-palette-close-bg-active: var(--atlas-color-action-ghost-bg-active);
+    --atlas-component-command-palette-item-bg-hover: var(--atlas-color-bg-hover);
+    --atlas-component-command-palette-item-bg-selected: var(--atlas-color-bg-selected);
+    --atlas-component-command-palette-item-indicator: var(--atlas-color-action-primary-bg);
+    --atlas-component-command-palette-item-text-disabled: var(--atlas-color-text-disabled);
     --atlas-component-context-menu-context-region-bg: var(--atlas-color-bg-surface);
     --atlas-component-context-menu-context-region-text: var(--atlas-color-text-primary);
     --atlas-component-context-menu-hint-text: var(--atlas-color-text-secondary);
@@ -10256,12 +10269,12 @@
 /* Atlas command-palette. A native <dialog> (showModal) holding a search input and a listbox of commands.
    Focus stays in the input; the active result is exposed with aria-activedescendant. */
 @layer atlas.components {
-  .atlas-command-palette { --_max-inline: var(--atlas-command-palette-max-inline-size, 36rem); box-sizing: border-box; inline-size: 100%; max-inline-size: min(var(--_max-inline), calc(100% - var(--atlas-density-space-px32))); max-block-size: min(32rem, calc(100dvh - var(--atlas-density-space-px64))); margin-block: 10dvh auto; margin-inline: auto; padding: 0; overflow: hidden; border: var(--atlas-border-default) solid var(--atlas-component-command-palette-root-border); border-radius: var(--atlas-radius-overlay); background: var(--atlas-component-command-palette-root-bg); color: var(--atlas-component-command-palette-root-text); box-shadow: var(--atlas-elevation-5); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); overscroll-behavior: contain; }
+  .atlas-command-palette { --_max-inline: var(--atlas-command-palette-max-inline-size, 36rem); box-sizing: border-box; inline-size: 100%; max-inline-size: min(var(--_max-inline), calc(100% - var(--atlas-density-space-px32))); max-block-size: min(32rem, calc(100dvh - var(--atlas-density-space-px64))); margin-block: 10dvh auto; margin-inline: auto; padding: 0; overflow: hidden; border: var(--atlas-border-default) solid var(--atlas-component-command-palette-root-border); border-radius: var(--atlas-radius-overlay); background: var(--atlas-component-command-palette-root-bg); color: var(--atlas-component-command-palette-root-text); box-shadow: var(--atlas-component-command-palette-root-shadow); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); overscroll-behavior: contain; }
   .atlas-command-palette[data-size="sm"] { --_max-inline: var(--atlas-command-palette-max-inline-size, 26rem); }
   .atlas-command-palette[data-size="lg"] { --_max-inline: var(--atlas-command-palette-max-inline-size, 48rem); }
 
   .atlas-command-palette[open] { display: flex; flex-direction: column; }
-  .atlas-command-palette::backdrop { background: var(--atlas-color-bg-scrim); }
+  .atlas-command-palette::backdrop { background: var(--atlas-component-command-palette-root-backdrop); }
   :root:has(.atlas-command-palette:modal) { overflow: hidden; scrollbar-gutter: stable; }
 
   .atlas-command-palette__search {
@@ -10269,7 +10282,7 @@
     display: flex;
     flex: none;
     align-items: center;
-    border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle);
+    border-block-end: var(--atlas-border-default) solid var(--atlas-component-command-palette-search-border);
   }
   .atlas-command-palette__icon {
     position: absolute;
@@ -10277,17 +10290,17 @@
     inline-size: var(--atlas-size-icon-md);
     block-size: var(--atlas-size-icon-md);
     fill: none;
-    stroke: var(--atlas-color-text-secondary);
+    stroke: var(--atlas-component-command-palette-search-icon);
     pointer-events: none;
   }
-  .atlas-command-palette__input { appearance: none; box-sizing: border-box; flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; min-block-size: calc(var(--atlas-size-control-lg) + var(--atlas-density-space-px8)); margin: 0; padding-block: var(--atlas-density-space-px8); padding-inline-start: calc(var(--atlas-density-space-px16) + var(--atlas-size-icon-md) + var(--atlas-density-space-px12)); padding-inline-end: calc(var(--atlas-size-tap-target) + var(--atlas-density-space-px8)); border: var(--atlas-border-none); border-radius: 0; background: transparent; color: var(--atlas-color-text-primary); font-family: var(--atlas-typography-heading-h5-family); font-size: var(--atlas-typography-heading-h5-size); font-weight: var(--atlas-typography-heading-h5-weight); line-height: var(--atlas-typography-heading-h5-leading); text-align: start; }
-  .atlas-command-palette__input::placeholder { color: var(--atlas-color-text-placeholder); opacity: 1; }
+  .atlas-command-palette__input { appearance: none; box-sizing: border-box; flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; min-block-size: calc(var(--atlas-size-control-lg) + var(--atlas-density-space-px8)); margin: 0; padding-block: var(--atlas-density-space-px8); padding-inline-start: calc(var(--atlas-density-space-px16) + var(--atlas-size-icon-md) + var(--atlas-density-space-px12)); padding-inline-end: calc(var(--atlas-size-tap-target) + var(--atlas-density-space-px8)); border: var(--atlas-border-none); border-radius: 0; background: transparent; color: var(--atlas-component-command-palette-root-text); font-family: var(--atlas-typography-body-large-family); font-size: var(--atlas-typography-body-large-size); font-weight: var(--atlas-typography-body-large-weight); line-height: var(--atlas-typography-body-large-leading); text-align: start; }
+  .atlas-command-palette__input::placeholder { color: var(--atlas-component-command-palette-search-placeholder); opacity: 1; }
   /* The search field fills the top of a rounded dialog, so a ring around it would be cut off by the corners.
      Focus shows as a full-width underline in the focus colour instead (2px, 3:1 against the surface: WCAG 2.4.7, 2.4.13). */
   .atlas-command-palette__input:focus-visible { outline: none; }
   .atlas-command-palette__search:has(.atlas-command-palette__input:focus-visible) {
-    border-block-end-color: var(--atlas-color-border-focus);
-    box-shadow: inset 0 calc(var(--atlas-border-emphasis) * -1 + var(--atlas-border-default)) 0 0 var(--atlas-color-border-focus);
+    border-block-end-color: var(--atlas-component-command-palette-search-focus);
+    box-shadow: inset 0 calc(var(--atlas-border-emphasis) * -1 + var(--atlas-border-default)) 0 0 var(--atlas-component-command-palette-search-focus);
   }
   .atlas-command-palette__input::-webkit-search-cancel-button,
   .atlas-command-palette__input::-webkit-search-decoration { appearance: none; display: none; }
@@ -10307,11 +10320,11 @@
     border: var(--atlas-border-default) solid transparent;
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-action-ghost-text);
+    color: var(--atlas-component-command-palette-close-text);
     cursor: pointer;
   }
-  .atlas-command-palette__close:hover { background: var(--atlas-color-action-ghost-bg-hover); }
-  .atlas-command-palette__close:active { background: var(--atlas-color-action-ghost-bg-active); }
+  .atlas-command-palette__close:hover { background: var(--atlas-component-command-palette-close-bg-hover); }
+  .atlas-command-palette__close:active { background: var(--atlas-component-command-palette-close-bg-active); }
   .atlas-command-palette__close svg { inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); fill: none; stroke: currentColor; }
   @media (pointer: coarse) {
     .atlas-command-palette__close { inline-size: var(--atlas-size-tap-target); block-size: var(--atlas-size-tap-target); }
@@ -10343,18 +10356,18 @@
     user-select: none;
   }
   .atlas-command-palette__item[hidden] { display: none; }
-  .atlas-command-palette__item:hover { background: var(--atlas-color-bg-hover); }
+  .atlas-command-palette__item:hover { background: var(--atlas-component-command-palette-item-bg-hover); }
   /* Active result: filled plus a bar at the inline start, so it is not marked by colour alone. */
-  .atlas-command-palette__item[aria-selected="true"] { background: var(--atlas-color-bg-selected); }
+  .atlas-command-palette__item[aria-selected="true"] { background: var(--atlas-component-command-palette-item-bg-selected); }
   .atlas-command-palette__item[aria-selected="true"]::before {
     content: "";
     position: absolute;
     inset-block: var(--atlas-space-stack-tight);
     inset-inline-start: 0;
-    border-inline-start: var(--atlas-border-heavy) solid var(--atlas-color-action-primary-bg);
+    border-inline-start: var(--atlas-border-heavy) solid var(--atlas-component-command-palette-item-indicator);
     border-radius: var(--atlas-radius-pill);
   }
-  .atlas-command-palette__item[aria-disabled="true"] { color: var(--atlas-color-text-disabled); background: transparent; cursor: not-allowed; }
+  .atlas-command-palette__item[aria-disabled="true"] { color: var(--atlas-component-command-palette-item-text-disabled); background: transparent; cursor: not-allowed; }
 
   .atlas-command-palette__item-icon {
     flex: none;

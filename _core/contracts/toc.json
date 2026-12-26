@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "toc",
   "version": "1.0.0",
-  "atlas": "1.91.0",
+  "atlas": "1.92.0",
   "status": "stable",
   "description": "On-this-page contents: in-page links with a scrollspy (IntersectionObserver) that sets aria-current=\"location\". Nested, sticky, collapses on small screens.",
   "root": {

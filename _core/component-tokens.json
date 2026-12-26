@@ -4267,6 +4267,142 @@
       "cssVar": "--atlas-component-command-palette-root-border"
      }
     }
+   },
+   "shadow": {
+    "$type": "shadow",
+    "$value": "{elevation.5}",
+    "$description": "Palette elevation.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-root-shadow"
+     }
+    }
+   },
+   "backdrop": {
+    "$type": "color",
+    "$value": "{color.bg.scrim}",
+    "$description": "Scrim behind the palette.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-root-backdrop"
+     }
+    }
+   }
+  },
+  "search": {
+   "border": {
+    "$type": "color",
+    "$value": "{color.border.subtle}",
+    "$description": "Search row bottom divider.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-search-border"
+     }
+    }
+   },
+   "icon": {
+    "$type": "color",
+    "$value": "{color.text.secondary}",
+    "$description": "Search glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-search-icon"
+     }
+    }
+   },
+   "placeholder": {
+    "$type": "color",
+    "$value": "{color.text.placeholder}",
+    "$description": "Search placeholder ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-search-placeholder"
+     }
+    }
+   },
+   "focus": {
+    "$type": "color",
+    "$value": "{color.border.focus}",
+    "$description": "Search focus underline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-search-focus"
+     }
+    }
+   }
+  },
+  "close": {
+   "text": {
+    "$type": "color",
+    "$value": "{color.action.ghost.text}",
+    "$description": "Close button glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-close-text"
+     }
+    }
+   },
+   "bg-hover": {
+    "$type": "color",
+    "$value": "{color.action.ghost.bg-hover}",
+    "$description": "Close button hover fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-close-bg-hover"
+     }
+    }
+   },
+   "bg-active": {
+    "$type": "color",
+    "$value": "{color.action.ghost.bg-active}",
+    "$description": "Close button pressed fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-close-bg-active"
+     }
+    }
+   }
+  },
+  "item": {
+   "bg-hover": {
+    "$type": "color",
+    "$value": "{color.bg.hover}",
+    "$description": "Result hover fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-item-bg-hover"
+     }
+    }
+   },
+   "bg-selected": {
+    "$type": "color",
+    "$value": "{color.bg.selected}",
+    "$description": "Active result fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-item-bg-selected"
+     }
+    }
+   },
+   "indicator": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Active result start bar.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-item-indicator"
+     }
+    }
+   },
+   "text-disabled": {
+    "$type": "color",
+    "$value": "{color.text.disabled}",
+    "$description": "Disabled result ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-command-palette-item-text-disabled"
+     }
+    }
    }
   }
  },

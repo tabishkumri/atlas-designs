@@ -6218,7 +6218,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-5",
    "l": "semantic",
    "t": "shadow",
-   "d": "Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by command-palette and drawer.",
+   "d": "Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by drawer.",
    "m": {
     "theme:light": [
      "",
@@ -23256,19 +23256,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": "[open]"
+     "how": "the dialog carries open: it shows as a column with the search row on top and the scrolling result list below"
     },
     {
      "name": "active-result",
-     "how": "[aria-selected=true]"
+     "how": "the item carries aria-selected=\"true\": it takes the selected fill and a start-edge indicator bar, and the input points at it with aria-activedescendant"
     },
     {
      "name": "disabled-result",
-     "how": "[aria-disabled=true]"
+     "how": "the item carries aria-disabled=\"true\": it takes the disabled ink and a not-allowed cursor"
     },
     {
      "name": "empty",
-     "how": ".atlas-command-palette__empty:not([hidden])"
+     "how": "the empty message shows when nothing matches and the status region announces the count"
+    },
+    {
+     "name": "focus",
+     "how": "the search row shows a 2px underline in the focus colour while the input is focused-visible; the close button takes the shared ring"
     }
    ],
    "tokens": [
@@ -23276,23 +23280,26 @@ window.ATLAS_DATA = {
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
     "--atlas-border-none",
-    "--atlas-color-action-ghost-bg-active",
-    "--atlas-color-action-ghost-bg-hover",
-    "--atlas-color-action-ghost-text",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-scrim",
-    "--atlas-color-bg-selected",
-    "--atlas-color-border-focus",
     "--atlas-color-border-subtle",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-placeholder",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
     "--atlas-command-palette-max-inline-size",
+    "--atlas-component-command-palette-close-bg-active",
+    "--atlas-component-command-palette-close-bg-hover",
+    "--atlas-component-command-palette-close-text",
+    "--atlas-component-command-palette-item-bg-hover",
+    "--atlas-component-command-palette-item-bg-selected",
+    "--atlas-component-command-palette-item-indicator",
+    "--atlas-component-command-palette-item-text-disabled",
+    "--atlas-component-command-palette-root-backdrop",
     "--atlas-component-command-palette-root-bg",
     "--atlas-component-command-palette-root-border",
+    "--atlas-component-command-palette-root-shadow",
     "--atlas-component-command-palette-root-text",
+    "--atlas-component-command-palette-search-border",
+    "--atlas-component-command-palette-search-focus",
+    "--atlas-component-command-palette-search-icon",
+    "--atlas-component-command-palette-search-placeholder",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
     "--atlas-density-space-px32",
@@ -23300,7 +23307,6 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px6",
     "--atlas-density-space-px64",
     "--atlas-density-space-px8",
-    "--atlas-elevation-5",
     "--atlas-motion-duration-base",
     "--atlas-motion-easing-decelerate",
     "--atlas-motion-easing-standard",
@@ -23315,14 +23321,14 @@ window.ATLAS_DATA = {
     "--atlas-size-tap-target",
     "--atlas-space-inline-default",
     "--atlas-space-stack-tight",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-large-family",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
+    "--atlas-typography-body-large-weight",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h5-family",
-    "--atlas-typography-heading-h5-leading",
-    "--atlas-typography-heading-h5-size",
-    "--atlas-typography-heading-h5-weight",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
     "--atlas-typography-overline-leading",
     "--atlas-typography-overline-size",
     "--atlas-typography-overline-tracking"
@@ -23353,7 +23359,10 @@ window.ATLAS_DATA = {
      "2.4.11",
      "3.2.2",
      "4.1.2",
-     "4.1.3"
+     "4.1.3",
+     "1.4.3",
+     "1.4.11",
+     "2.4.7"
     ],
     "minTarget": "result row >= 44px",
     "notes": [
@@ -23361,7 +23370,10 @@ window.ATLAS_DATA = {
      "Focus stays in the input; the active result is aria-activedescendant and aria-selected. Disabled results are skipped",
      "The result count and \"No results\" are spoken through a role=status region inside the dialog (the page behind is inert)",
      "The hotkey is opt-in (data-atlas-hotkey) and always has a visible button as the alternative (2.1.4 does not apply: it needs a modifier)",
-     "Active result is a fill plus an inline-start bar, not colour alone"
+     "Active result is a fill plus an inline-start bar, not colour alone",
+     "Focus stays in the search input; the active result is exposed with aria-activedescendant and aria-selected.",
+     "The status region announces how many results match as the query changes.",
+     "The search row shows its focus as an underline in the focus colour because the rounded dialog would clip an outer ring."
     ]
    },
    "keyboard": [
@@ -36427,7 +36439,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 573,
+   "componentTokens": 586,
    "contracts": 116
   }
  },
@@ -37014,6 +37026,11 @@ window.ATLAS_DATA = {
    "version": "1.91.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.91.0: component review fixes for breadcrumb (52 of 116), first pass. The separator's second stroke now reads the same item border component token as its first, so the raw secondary text role leaves the section and the spec token list; states read as prose and cover current, focus and wrap; the WCAG list gains 1.4.3 and 2.4.7; the notes cover the aria-label, the current page and the target height; the keyboard table adds Tab; Do's, Don'ts, usage hints and common mistakes are expanded."
+  },
+  {
+   "version": "1.92.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.92.0: component review fixes for command-palette (53 of 116), first pass. The palette text moves from the heading-h6 role to body-base and the search input from heading-h5 to body-large; the elevation, scrim, search divider, search glyph, placeholder and focus underline, the close button ink and its hover and pressed fills, and the result hover, selected, indicator and disabled colours move to thirteen new component tokens, and the spec token list follows the stylesheet; states read as prose and cover open, active result, disabled result, empty and focus; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7; the notes cover focus staying in the input, the status count and the underline focus."
   }
  ],
  "colorPalettes": {
