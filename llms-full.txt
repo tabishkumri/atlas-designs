@@ -1,6 +1,6 @@
-# Atlas Design 1.97.0, full documentation
+# Atlas Design 1.98.0, full documentation
 
-# Atlas Design 1.97.0: Overview
+# Atlas Design 1.98.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 610 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 615 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 610 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 615 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.97.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.98.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.97.0: Components
+# Atlas Design 1.98.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -2094,12 +2094,13 @@ Full-screen image viewer in a native dialog: previous and next, zoom, caption, a
 - **Type:** component. **CSS section:** `lightbox`. **JS enhancer:** `lightbox`. **Native base:** dialog (showModal) + links. **Status:** stable.
 - **Anatomy:** `.atlas-lightbox-gallery` (optional), `.atlas-lightbox__thumb`, `.atlas-lightbox`, `.atlas-lightbox__bar`, `.atlas-lightbox__counter` (optional), `.atlas-lightbox__tools` (optional), `.atlas-lightbox__button`, `.atlas-lightbox__zoom-level` (optional), `.atlas-lightbox__figure`, `.atlas-lightbox__stage`, `.atlas-lightbox__image`, `.atlas-lightbox__nav` (optional), `.atlas-lightbox__caption` (optional)
 - **Variants:** `none` one look: a full-screen dialog with the image, its caption and the controls
-- **States:** open (`[open]`), zoomed (`[data-zoomed]`), loading (`.atlas-lightbox__image[data-state=loading]`), error (`.atlas-lightbox__image[data-state=error]`), disabled (`[aria-disabled=true] (previous at the first image, zoom limits)`), focus (`:focus-visible`)
+- **States:** open (`the dialog carries open: it shows as a grid with the bar, the stage and the caption row`), zoomed (`data-zoomed lets the image pan by touch and the arrow keys scroll it instead of changing image`), loading (`the image carries data-state="loading" until it decodes, with a placeholder background`), error (`the image carries data-state="error": the broken-image message shows with the caption`), disabled (`aria-disabled="true" on previous at the first image (or next at the last, without looping) and on zoom at its limits`), focus (`:focus-visible draws the 2px focus ring in the on-nav focus colour`)
 - **Keyboard:** Arrow toward inline-end / inline-start: Next / previous image (not while zoomed with focus on the image: then they scroll); Home / End: First / last image; + / - / 0: Zoom in / zoom out / reset; Tab / Shift+Tab: Move between the controls (trapped in the dialog); Escape: Close the viewer, focus returns to the current thumbnail
+- **Accessibility:** APG Dialog (Modal) with an image viewer; roles dialog; min target 24px for the bar buttons (44px on coarse pointers). showModal() makes the rest of the page inert: that is the focus trap; Escape closes and focus returns to the thumbnail Thumbnails are real links to the full image with alt text, so the gallery works without JavaScript Arrow keys, Home and End move between images, except while zoomed with focus on the image Plus, minus and 0 zoom in, out and reset; the zoom level is announced and buttons are marked aria-disabled at the limits The counter and the live region announce which image is showing The viewer uses a dark nav surface in both themes, with tested text and focus pairs
 - **Events:** `atlas:change`, `atlas:zoom`, `atlas:open`, `atlas:close`, `atlas:beforeclose`
 - **API:** attributes `data-atlas-lightbox="<dialog id>" (on each thumbnail link)`, `data-atlas-caption`, `data-atlas-alt`, `data-atlas-loop (dialog: wrap around)`, `data-atlas-lightbox-action="prev\|next\|zoom-in\|zoom-out\|zoom-reset"`, `data-atlas-close`; methods `openLightbox(dialog, index, opener)`, `closeLightbox(dialog)`; cssHooks `--atlas-lightbox-thumb-size`
-- **Do:** Link each thumbnail to the full image and give it real alt text; Preload only the neighbouring images; Offer a visible previous and next button as well as swipe
-- **Don't:** Make swipe the only way to move; Open it on hover; Use it for a single decorative image
+- **Do:** Link each thumbnail to the full image and give it real alt text; Preload only the neighbouring images; Offer a visible previous and next button as well as swipe; Name the dialog with aria-label or aria-labelledby
+- **Don't:** Make swipe the only way to move; Open it on hover; Use it for a single decorative image; Leave the counter or the live region silent when the image changes
 - **Notes:** Thumbnails: <a class="atlas-lightbox__thumb" href="full.jpg" data-atlas-lightbox="id" data-atlas-caption><img alt></a>. Viewer: <dialog id class="atlas-lightbox" aria-label> with __bar, __figure (__stage > __image, __nav, __caption). Buttons use data-atlas-lightbox-action; close uses data-atlas-close. Wrap around: data-atlas-loop on the dialog. Listen for atlas:change.
 - **Related:** dialog, carousel, figure, drawer
 
@@ -4084,7 +4085,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.97.0: Tokens
+# Atlas Design 1.98.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5572,7 +5573,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 610 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 615 tokens across 116 components.
 
 ### button
 
@@ -6324,6 +6325,11 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-lightbox-root-bg` | `--atlas-color-bg-nav` | `#35274c` | Lightbox fill. |
 | `--atlas-component-lightbox-root-text` | `--atlas-color-text-on-nav` | `#ffffff` | Lightbox text and icon ink. |
 | `--atlas-component-lightbox-thumb-bg` | `--atlas-color-bg-surface-sunken` | `#ebedef` | Lightbox thumb fill. |
+| `--atlas-component-lightbox-thumb-border` | `--atlas-color-border-default` | `#dbdee1` | Thumbnail outline. |
+| `--atlas-component-lightbox-thumb-border-hover` | `--atlas-color-action-primary-bg` | `#05588c` | Thumbnail outline on hover. |
+| `--atlas-component-lightbox-root-backdrop` | `--atlas-color-bg-scrim` | `#1b1e228c` | Viewer scrim and overlay fills. |
+| `--atlas-component-lightbox-root-focus-ring` | `--atlas-color-border-focus-on-nav` | `#84c7ff` | Focus ring on the dark viewer surface. |
+| `--atlas-component-lightbox-nav-text` | `--atlas-color-text-on-nav-muted` | `#ebedef` | Counter, zoom level and button outlines. |
 
 ### link
 
@@ -6947,7 +6953,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.97.0: Accessibility
+# Atlas Design 1.98.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7101,31 +7107,31 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
 | 1.4.1 | 30 components |
 | 1.4.2 | media |
-| 1.4.3 | 39 components |
+| 1.4.3 | 40 components |
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
-| 1.4.11 | 65 components |
+| 1.4.11 | 66 components |
 | 1.4.12 | textarea, layout |
-| 1.4.13 | command-palette, context-menu, hover-card, menu, menubar, popover, toggletip, tooltip |
-| 2.1.1 | 80 components |
-| 2.1.2 | alert-dialog, bottom-sheet, context-menu, dialog, drawer, tour |
+| 1.4.13 | command-palette, context-menu, hover-card, lightbox, menu, menubar, popover, toggletip, tooltip |
+| 2.1.1 | 81 components |
+| 2.1.2 | alert-dialog, bottom-sheet, context-menu, dialog, drawer, lightbox, tour |
 | 2.2.1 | toast, tour |
 | 2.2.2 | progress-circle, skeleton, spinner, carousel, media |
 | 2.3.3 | copy-button, progress-circle |
 | 2.4.1 | bottom-navigation, navbar, sidenav, skip-link, toc |
-| 2.4.3 | 23 components |
+| 2.4.3 | 24 components |
 | 2.4.4 | bottom-navigation, link, pagination, notification-row |
 | 2.4.5 | toc |
 | 2.4.6 | page-header, prose, row-actions, hero |
-| 2.4.7 | 58 components |
+| 2.4.7 | 59 components |
 | 2.4.8 | breadcrumb, sidenav, toc |
 | 2.4.10 | prose |
 | 2.4.11 | 16 components |
 | 2.5.1 | context-menu, carousel |
 | 2.5.3 | button, copy-button, icon-button, inline-edit, passkey-button, switch, toggle-button, tag, row-actions |
 | 2.5.7 | color-picker, date-picker, date-range, file-upload, range-slider, slider, bottom-sheet, drawer, carousel, data-grid, split-pane |
-| 2.5.8 | 77 components |
+| 2.5.8 | 78 components |
 | 3.1.4 | text |
 | 3.2.1 | context-menu |
 | 3.2.2 | filter-bar, select, command-palette |
@@ -7266,7 +7272,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.97.0: Governance
+# Atlas Design 1.98.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7274,7 +7280,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.97.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.98.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7342,7 +7348,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.97.0: Platforms
+# Atlas Design 1.98.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7350,7 +7356,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.97.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.98.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

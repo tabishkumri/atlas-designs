@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.97.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.98.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1726,6 +1726,11 @@
     --atlas-component-lightbox-root-bg: var(--atlas-color-bg-nav);
     --atlas-component-lightbox-root-text: var(--atlas-color-text-on-nav);
     --atlas-component-lightbox-thumb-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-lightbox-thumb-border: var(--atlas-color-border-default);
+    --atlas-component-lightbox-thumb-border-hover: var(--atlas-color-action-primary-bg);
+    --atlas-component-lightbox-root-backdrop: var(--atlas-color-bg-scrim);
+    --atlas-component-lightbox-root-focus-ring: var(--atlas-color-border-focus-on-nav);
+    --atlas-component-lightbox-nav-text: var(--atlas-color-text-on-nav-muted);
     --atlas-component-link-root-text: var(--atlas-color-text-link);
     --atlas-component-link-root-text-hover: var(--atlas-color-text-link-hover);
     --atlas-component-link-root-text-subtle: var(--atlas-color-text-secondary);
@@ -12103,18 +12108,18 @@
   .atlas-lightbox__thumb {
     display: block;
     overflow: hidden;
-    border: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-default) solid var(--atlas-component-lightbox-thumb-border);
     border-radius: var(--atlas-radius-control);
     background: var(--atlas-component-lightbox-thumb-bg);
     line-height: 0;
   }
   .atlas-lightbox__thumb img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-  .atlas-lightbox__thumb:hover { border-color: var(--atlas-color-action-primary-bg); }
+  .atlas-lightbox__thumb:hover { border-color: var(--atlas-component-lightbox-thumb-border-hover); }
 
-  .atlas-lightbox { --_dir: 1; box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; block-size: 100dvh; max-block-size: 100dvh; margin: 0; padding: 0; overflow: hidden; border: var(--atlas-border-none); border-radius: 0; background: var(--atlas-component-lightbox-root-bg); color: var(--atlas-component-lightbox-root-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); overscroll-behavior: contain; }
+  .atlas-lightbox { --_dir: 1; box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; block-size: 100dvh; max-block-size: 100dvh; margin: 0; padding: 0; overflow: hidden; border: var(--atlas-border-none); border-radius: 0; background: var(--atlas-component-lightbox-root-bg); color: var(--atlas-component-lightbox-root-text); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); overscroll-behavior: contain; }
   .atlas-lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-  .atlas-lightbox::backdrop { background: var(--atlas-color-bg-scrim); }
-  .atlas-lightbox :focus-visible { outline-color: var(--atlas-color-border-focus-on-nav); }
+  .atlas-lightbox::backdrop { background: var(--atlas-component-lightbox-root-backdrop); }
+  .atlas-lightbox :focus-visible { outline-color: var(--atlas-component-lightbox-root-focus-ring); }
   :root:has(.atlas-lightbox:modal) { overflow: hidden; }
 
   .atlas-lightbox__bar {
@@ -12124,7 +12129,7 @@
     padding-block: max(var(--atlas-density-space-px8), env(safe-area-inset-top, 0px)) var(--atlas-density-space-px8);
     padding-inline: max(var(--atlas-density-space-px12), env(safe-area-inset-left, 0px)) max(var(--atlas-density-space-px12), env(safe-area-inset-right, 0px));
   }
-  .atlas-lightbox__counter { margin-inline-end: auto; color: var(--atlas-color-text-on-nav-muted); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+  .atlas-lightbox__counter { margin-inline-end: auto; color: var(--atlas-component-lightbox-nav-text); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
   .atlas-lightbox__tools { display: flex; align-items: center; gap: var(--atlas-density-space-px4); }
 
   .atlas-lightbox__button {
@@ -12139,14 +12144,14 @@
     border: var(--atlas-border-default) solid transparent;
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-text-on-nav);
+    color: var(--atlas-component-lightbox-root-text);
     cursor: pointer;
   }
-  .atlas-lightbox__button:hover { background: var(--atlas-color-bg-scrim); border-color: var(--atlas-color-text-on-nav-muted); }
+  .atlas-lightbox__button:hover { background: var(--atlas-component-lightbox-root-backdrop); border-color: var(--atlas-component-lightbox-nav-text); }
   .atlas-lightbox__button[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   .atlas-lightbox__button[aria-disabled="true"]:hover { background: transparent; border-color: transparent; }
   .atlas-lightbox__button svg { inline-size: var(--atlas-size-icon-md); block-size: var(--atlas-size-icon-md); fill: none; stroke: currentColor; pointer-events: none; }
-  .atlas-lightbox__zoom-level { min-inline-size: var(--atlas-density-space-px40); color: var(--atlas-color-text-on-nav-muted); font-variant-numeric: tabular-nums; text-align: center; }
+  .atlas-lightbox__zoom-level { min-inline-size: var(--atlas-density-space-px40); color: var(--atlas-component-lightbox-nav-text); font-variant-numeric: tabular-nums; text-align: center; }
 
   .atlas-lightbox__figure { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-block-size: 0; margin: 0; }
   .atlas-lightbox__stage {
@@ -12177,22 +12182,22 @@
     grid-area: 1 / 1;
     margin: 0;
     padding: var(--atlas-density-space-px16);
-    border: var(--atlas-border-default) solid var(--atlas-color-text-on-nav-muted);
+    border: var(--atlas-border-default) solid var(--atlas-component-lightbox-nav-text);
     border-radius: var(--atlas-radius-control);
-    color: var(--atlas-color-text-on-nav);
+    color: var(--atlas-component-lightbox-root-text);
   }
 
   .atlas-lightbox__caption {
     margin: 0;
     padding-block: var(--atlas-density-space-px12) max(var(--atlas-density-space-px12), env(safe-area-inset-bottom, 0px));
     padding-inline: max(var(--atlas-density-space-px16), env(safe-area-inset-left, 0px)) max(var(--atlas-density-space-px16), env(safe-area-inset-right, 0px));
-    color: var(--atlas-color-text-on-nav);
+    color: var(--atlas-component-lightbox-root-text);
     text-align: center;
     overflow-wrap: anywhere;
   }
   .atlas-lightbox__caption:empty { display: none; }
 
-  .atlas-lightbox__nav { position: absolute; inset-block-start: 50%; translate: 0 -50%; z-index: var(--atlas-layer-base); background: var(--atlas-color-bg-scrim); border-color: var(--atlas-color-text-on-nav-muted); }
+  .atlas-lightbox__nav { position: absolute; inset-block-start: 50%; translate: 0 -50%; z-index: var(--atlas-layer-base); background: var(--atlas-component-lightbox-root-backdrop); border-color: var(--atlas-component-lightbox-nav-text); }
   .atlas-lightbox__nav[data-dir="prev"] { inset-inline-start: max(var(--atlas-space-inline-default), env(safe-area-inset-left, 0px)); }
   .atlas-lightbox__nav[data-dir="next"] { inset-inline-end: max(var(--atlas-space-inline-default), env(safe-area-inset-right, 0px)); }
   /* The arrows point toward the direction they move in, so they follow the inline axis. */

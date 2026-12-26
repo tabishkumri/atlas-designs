@@ -14137,6 +14137,56 @@
       }
      }
     }
+   },
+   "thumb-border": {
+    "$type": "color",
+    "$value": "{color.border.default}",
+    "$description": "Thumbnail outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-lightbox-thumb-border"
+     }
+    }
+   },
+   "thumb-border-hover": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Thumbnail outline on hover.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-lightbox-thumb-border-hover"
+     }
+    }
+   },
+   "root-backdrop": {
+    "$type": "color",
+    "$value": "{color.bg.scrim}",
+    "$description": "Viewer scrim and overlay fills.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-lightbox-root-backdrop"
+     }
+    }
+   },
+   "root-focus-ring": {
+    "$type": "color",
+    "$value": "{color.border.focus-on-nav}",
+    "$description": "Focus ring on the dark viewer surface.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-lightbox-root-focus-ring"
+     }
+    }
+   },
+   "nav-text": {
+    "$type": "color",
+    "$value": "{color.text.on-nav-muted}",
+    "$description": "Counter, zoom level and button outlines.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-lightbox-nav-text"
+     }
+    }
    }
   },
   "link": {

@@ -24677,41 +24677,40 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": "[open]"
+     "how": "the dialog carries open: it shows as a grid with the bar, the stage and the caption row"
     },
     {
      "name": "zoomed",
-     "how": "[data-zoomed]"
+     "how": "data-zoomed lets the image pan by touch and the arrow keys scroll it instead of changing image"
     },
     {
      "name": "loading",
-     "how": ".atlas-lightbox__image[data-state=loading]"
+     "how": "the image carries data-state=\"loading\" until it decodes, with a placeholder background"
     },
     {
      "name": "error",
-     "how": ".atlas-lightbox__image[data-state=error]"
+     "how": "the image carries data-state=\"error\": the broken-image message shows with the caption"
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=true] (previous at the first image, zoom limits)"
+     "how": "aria-disabled=\"true\" on previous at the first image (or next at the last, without looping) and on zoom at its limits"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible draws the 2px focus ring in the on-nav focus colour"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-none",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-scrim",
-    "--atlas-color-border-default",
-    "--atlas-color-border-focus-on-nav",
-    "--atlas-color-text-on-nav",
-    "--atlas-color-text-on-nav-muted",
+    "--atlas-component-lightbox-nav-text",
+    "--atlas-component-lightbox-root-backdrop",
     "--atlas-component-lightbox-root-bg",
+    "--atlas-component-lightbox-root-focus-ring",
     "--atlas-component-lightbox-root-text",
     "--atlas-component-lightbox-thumb-bg",
+    "--atlas-component-lightbox-thumb-border",
+    "--atlas-component-lightbox-thumb-border-hover",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
     "--atlas-density-space-px4",
@@ -24726,17 +24725,39 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
     "--atlas-space-inline-default",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size"
    ],
-   "a11y": [
-    "pattern",
-    "roles",
-    "aria",
-    "wcag",
-    "minTarget",
-    "notes"
-   ],
+   "a11y": {
+    "pattern": "APG Dialog (Modal) with an image viewer",
+    "roles": [
+     "dialog"
+    ],
+    "aria": [
+     "aria-label",
+     "aria-labelledby",
+     "aria-live"
+    ],
+    "wcag": [
+     "1.4.3",
+     "1.4.11",
+     "1.4.13",
+     "2.1.1",
+     "2.1.2",
+     "2.4.3",
+     "2.4.7",
+     "2.5.8"
+    ],
+    "minTarget": "24px for the bar buttons (44px on coarse pointers)",
+    "notes": [
+     "showModal() makes the rest of the page inert: that is the focus trap; Escape closes and focus returns to the thumbnail",
+     "Thumbnails are real links to the full image with alt text, so the gallery works without JavaScript",
+     "Arrow keys, Home and End move between images, except while zoomed with focus on the image",
+     "Plus, minus and 0 zoom in, out and reset; the zoom level is announced and buttons are marked aria-disabled at the limits",
+     "The counter and the live region announce which image is showing",
+     "The viewer uses a dark nav surface in both themes, with tested text and focus pairs"
+    ]
+   },
    "keyboard": [
     {
      "keys": "Arrow toward inline-end / inline-start",
@@ -24817,12 +24838,14 @@ window.ATLAS_DATA = {
     "do": [
      "Link each thumbnail to the full image and give it real alt text",
      "Preload only the neighbouring images",
-     "Offer a visible previous and next button as well as swipe"
+     "Offer a visible previous and next button as well as swipe",
+     "Name the dialog with aria-label or aria-labelledby"
     ],
     "dont": [
      "Make swipe the only way to move",
      "Open it on hover",
-     "Use it for a single decorative image"
+     "Use it for a single decorative image",
+     "Leave the counter or the live region silent when the image changes"
     ]
    },
    "related": [
@@ -36479,7 +36502,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 610,
+   "componentTokens": 615,
    "contracts": 116
   }
  },
@@ -37096,6 +37119,11 @@ window.ATLAS_DATA = {
    "version": "1.97.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.97.0: component review fixes for hover-card (58 of 116), first pass. The card text moves from the heading-h6 role to body-base; the elevation, the muted subtitle, body and meta ink, and the footer divider move to three new component tokens (the title reads the root text token), and the spec token list follows the stylesheet; states read as prose and cover open, the expanded trigger and placement; the WCAG list gains 1.4.3 and 2.4.7; the keyboard table names Escape and the non-trapping Tab order."
+  },
+  {
+   "version": "1.98.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.98.0: component review fixes for lightbox (59 of 116), first pass. The spec a11y block was broken: it held a list of key names instead of values, so the contract shipped with role generic and no WCAG list; it is now a full a11y object (dialog role, aria-label and aria-labelledby, live region, eight criteria, notes) and the regenerated contract follows. The viewer text moves from the heading-h6 role to body-base; the backdrop and overlay fill, the on-nav muted and active ink, the focus ring, the thumbnail outline and its hover colour move to five new component tokens (the active on-nav ink reads the root text token, since the build keeps one token per value), and the spec token list follows the stylesheet; states read as prose and cover open, zoomed, loading, error, disabled and focus; Do's and Don'ts are expanded."
   }
  ],
  "colorPalettes": {

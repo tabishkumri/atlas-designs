@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "lightbox",
- "atlas": "1.97.0",
+ "atlas": "1.98.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-lightbox",
@@ -13,8 +13,8 @@
  },
  "role": [
   {
-   "source": "generic",
-   "native": "native semantics role plus contentDescription and stateDescription"
+   "source": "dialog",
+   "native": "Dialog with Modifier.semantics { paneTitle = ... }"
   }
  ],
  "aria": {
@@ -68,22 +68,22 @@
  },
  "states": {
   "open": {
-   "selector": "[open]"
+   "selector": "the dialog carries open: it shows as a grid with the bar, the stage and the caption row"
   },
   "zoomed": {
-   "selector": "[data-zoomed]"
+   "selector": "data-zoomed lets the image pan by touch and the arrow keys scroll it instead of changing image"
   },
   "loading": {
-   "selector": ".atlas-lightbox__image[data-state=loading]"
+   "selector": "the image carries data-state=\"loading\" until it decodes, with a placeholder background"
   },
   "error": {
-   "selector": ".atlas-lightbox__image[data-state=error]"
+   "selector": "the image carries data-state=\"error\": the broken-image message shows with the caption"
   },
   "disabled": {
-   "selector": "[aria-disabled=true] (previous at the first image, zoom limits)"
+   "selector": "aria-disabled=\"true\" on previous at the first image (or next at the last, without looping) and on zoom at its limits"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible draws the 2px focus ring in the on-nav focus colour"
   }
  },
  "slots": {
@@ -180,10 +180,11 @@
   }
  },
  "a11y": {
-  "role": "generic",
+  "role": "dialog",
   "name": {
    "from": [
-    "text"
+    "text",
+    "aria-label"
    ]
   },
   "requiredAttrs": [],
@@ -209,9 +210,25 @@
     "action": "Close the viewer, focus returns to the current thumbnail"
    }
   ],
-  "wcag": [],
-  "minTarget": "",
-  "notes": []
+  "wcag": [
+   "1.4.3",
+   "1.4.11",
+   "1.4.13",
+   "2.1.1",
+   "2.1.2",
+   "2.4.3",
+   "2.4.7",
+   "2.5.8"
+  ],
+  "minTarget": "24px for the bar buttons (44px on coarse pointers)",
+  "notes": [
+   "showModal() makes the rest of the page inert: that is the focus trap; Escape closes and focus returns to the thumbnail",
+   "Thumbnails are real links to the full image with alt text, so the gallery works without JavaScript",
+   "Arrow keys, Home and End move between images, except while zoomed with focus on the image",
+   "Plus, minus and 0 zoom in, out and reset; the zoom level is announced and buttons are marked aria-disabled at the limits",
+   "The counter and the live region announce which image is showing",
+   "The viewer uses a dark nav surface in both themes, with tested text and focus pairs"
+  ]
  },
  "tokens": [
   {
@@ -228,6 +245,31 @@
    "ref": "--atlas-component-lightbox-thumb-bg",
    "semantic": "color.bg.surface-sunken",
    "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-lightbox-thumb-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-lightbox-thumb-border-hover",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-lightbox-root-backdrop",
+   "semantic": "color.bg.scrim",
+   "token": "colorBgScrim"
+  },
+  {
+   "ref": "--atlas-component-lightbox-root-focus-ring",
+   "semantic": "color.border.focus-on-nav",
+   "token": "colorBorderFocusOnNav"
+  },
+  {
+   "ref": "--atlas-component-lightbox-nav-text",
+   "semantic": "color.text.on-nav-muted",
+   "token": "colorTextOnNavMuted"
   }
  ]
 }
