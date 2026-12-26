@@ -62,7 +62,7 @@ const [llms, index, jsFile] = await Promise.all([get(`${BASE}/llms.txt`), get(`$
 const versionRead = [];
 if (!llms.ok) fail('version', 'llms.txt', `HTTP ${llms.status || llms.error}`);
 else {
-  const m = llms.text.match(/^Version (\d+\.\d+\.\d+)/m);
+  const m = llms.text.match(/^Version (\d+\.\d+(?:\.\d+)?)/m);
   if (!m) fail('version', 'llms.txt', 'no "Version X.Y.Z" line');
   else { versionRead.push('llms.txt ' + m[1]); if (m[1] !== expectVersion) fail('version', 'llms.txt', `reads ${m[1]}, expected ${expectVersion}`); }
 }

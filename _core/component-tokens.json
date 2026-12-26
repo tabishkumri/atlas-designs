@@ -7208,6 +7208,76 @@
      }
     }
    }
+  },
+  "scrim": {
+   "$type": "color",
+   "$value": "{color.bg.scrim}",
+   "$description": "Scrim dim behind the spotlight and around the card.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-tour-scrim"
+    }
+   }
+  },
+  "spotlight-border": {
+   "$type": "color",
+   "$value": "{color.border.focus-on-inverse}",
+   "$description": "Spotlight outline on the scrim.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-tour-spotlight-border"
+    }
+   }
+  },
+  "card-border": {
+   "$type": "color",
+   "$value": "{color.border.default}",
+   "$description": "Card outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-tour-card-border"
+    }
+   }
+  },
+  "accent": {
+   "$type": "color",
+   "$value": "{color.action.primary.bg}",
+   "$description": "Card top accent and the current dot.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-tour-accent"
+    }
+   }
+  },
+  "card-shadow": {
+   "$type": "shadow",
+   "$value": "{elevation.4}",
+   "$description": "Card lift above the page.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-tour-card-shadow"
+    }
+   }
+  },
+  "dot-border": {
+   "$type": "color",
+   "$value": "{color.border.strong}",
+   "$description": "Dots outline and completed dot fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-tour-dot-border"
+    }
+   }
+  },
+  "footer-border": {
+   "$type": "color",
+   "$value": "{color.border.subtle}",
+   "$description": "Footer divider.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-tour-footer-border"
+    }
+   }
   }
  },
  "tree-view": {

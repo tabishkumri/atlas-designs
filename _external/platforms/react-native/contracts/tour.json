@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "tour",
- "atlas": "1.123.0",
+ "atlas": "2.24",
  "status": "stable",
  "root": {
   "selector": ".atlas-tour",
@@ -102,16 +102,22 @@
  },
  "states": {
   "current step": {
-   "selector": ".atlas-tour__dot[aria-current=step]"
+   "selector": "aria-current=\"step\" on the progress dot: it fills with the brand colour and stretches wide, so the step is not marked by colour alone"
   },
   "completed step": {
-   "selector": ".atlas-tour__dot[data-state=done]"
+   "selector": "data-state=\"done\" on the dot fills it with the strong border colour"
   },
   "centred (no target)": {
-   "selector": ".atlas-tour__card[data-centered]"
+   "selector": "data-centered on the card pins it to the middle of the viewport when a step has no target; the scrim dims"
+  },
+  "spotlight": {
+   "selector": "a transparent box sits over the target and its huge outline paints the dim around it; data-hidden hides it"
+  },
+  "placed and motion": {
+   "selector": "the enhancer sets data-placed once the card is on screen; the card fades and the spotlight slides only when motion is allowed"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": "focus-visible keeps the shared focus ring on the step controls"
   }
  },
  "slots": {
@@ -241,7 +247,9 @@
    "2.4.7",
    "2.4.11",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3",
+   "1.4.11"
   ],
   "minTarget": "buttons >= 24px",
   "notes": [
@@ -268,6 +276,41 @@
    "ref": "--atlas-component-tour-body-text",
    "semantic": "color.text.secondary",
    "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-tour-scrim",
+   "semantic": "color.bg.scrim",
+   "token": "colorBgScrim"
+  },
+  {
+   "ref": "--atlas-component-tour-spotlight-border",
+   "semantic": "color.border.focus-on-inverse",
+   "token": "colorBorderFocusOnInverse"
+  },
+  {
+   "ref": "--atlas-component-tour-card-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-tour-accent",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-tour-card-shadow",
+   "semantic": "elevation.4",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-tour-dot-border",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-tour-footer-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
   }
  ]
 }

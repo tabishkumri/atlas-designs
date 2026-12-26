@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.123.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.24: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1951,6 +1951,13 @@
     --atlas-component-tour-card-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-tour-card-text: var(--atlas-color-text-primary);
     --atlas-component-tour-body-text: var(--atlas-color-text-secondary);
+    --atlas-component-tour-scrim: var(--atlas-color-bg-scrim);
+    --atlas-component-tour-spotlight-border: var(--atlas-color-border-focus-on-inverse);
+    --atlas-component-tour-card-border: var(--atlas-color-border-default);
+    --atlas-component-tour-accent: var(--atlas-color-action-primary-bg);
+    --atlas-component-tour-card-shadow: var(--atlas-elevation-4);
+    --atlas-component-tour-dot-border: var(--atlas-color-border-strong);
+    --atlas-component-tour-footer-border: var(--atlas-color-border-subtle);
     --atlas-component-tree-view-tree-text: var(--atlas-color-text-primary);
     --atlas-component-tree-view-icon-text: var(--atlas-color-text-secondary);
     --atlas-component-tree-view-row-bg: var(--atlas-color-bg-hover);
@@ -12400,7 +12407,7 @@
   }
   /* The scrim catches pointer events so the page behind is not operated during the tour. It only dims when a step has no target. */
   .atlas-tour__scrim { inset: 0; inline-size: 100%; block-size: 100%; }
-  .atlas-tour__scrim[data-dim] { background: var(--atlas-color-bg-scrim); }
+  .atlas-tour__scrim[data-dim] { background: var(--atlas-component-tour-scrim); }
 
   /* Spotlight: a transparent box over the target; the outline draws the dimming around it (outlines follow the radius). */
   .atlas-tour__spotlight {
@@ -12408,38 +12415,38 @@
     inset-inline-start: var(--_x, 0);
     inline-size: var(--_w, 0);
     block-size: var(--_h, 0);
-    border: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus-on-inverse);
+    border: var(--atlas-border-emphasis) solid var(--atlas-component-tour-spotlight-border);
     border-radius: var(--atlas-radius-control);
-    outline: 200vmax solid var(--atlas-color-bg-scrim);
+    outline: 200vmax solid var(--atlas-component-tour-scrim);
     pointer-events: none;
   }
   .atlas-tour__spotlight[data-hidden] { visibility: hidden; }
 
-  .atlas-tour__card { --_w: var(--atlas-tour-max-inline-size, 20rem); box-sizing: border-box; position: fixed; inset-block: var(--_y, 0) auto; inset-inline: var(--_x, 0) auto; margin: 0; padding: var(--atlas-density-space-px16); inline-size: max-content; min-inline-size: min(calc(var(--atlas-density-space-px96) * 2), calc(100vw - var(--atlas-density-space-px16))); max-inline-size: min(var(--_w), calc(100vw - var(--atlas-density-space-px16))); max-block-size: var(--_max-block, 100dvh); overflow: auto; overscroll-behavior: contain; border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-block-start: var(--atlas-border-heavy) solid var(--atlas-color-action-primary-bg); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-tour-card-bg); color: var(--atlas-component-tour-card-text); box-shadow: var(--atlas-elevation-4); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); text-align: start; z-index: var(--atlas-layer-toast); }
+  .atlas-tour__card { --_w: var(--atlas-tour-max-inline-size, 20rem); box-sizing: border-box; position: fixed; inset-block: var(--_y, 0) auto; inset-inline: var(--_x, 0) auto; margin: 0; padding: var(--atlas-density-space-px16); inline-size: max-content; min-inline-size: min(calc(var(--atlas-density-space-px96) * 2), calc(100vw - var(--atlas-density-space-px16))); max-inline-size: min(var(--_w), calc(100vw - var(--atlas-density-space-px16))); max-block-size: var(--_max-block, 100dvh); overflow: auto; overscroll-behavior: contain; border: var(--atlas-border-default) solid var(--atlas-component-tour-card-border); border-block-start: var(--atlas-border-heavy) solid var(--atlas-component-tour-accent); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-tour-card-bg); color: var(--atlas-component-tour-card-text); box-shadow: var(--atlas-component-tour-card-shadow); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); text-align: start; z-index: var(--atlas-layer-toast); }
   .atlas-tour__card[data-atlas-ready]:popover-open:not([data-placed]):not([data-centered]) { visibility: hidden; }
   /* A step without a target is centred in the viewport. */
   .atlas-tour__card[data-centered] { inset: 0; margin: auto; block-size: fit-content; }
 
-  .atlas-tour__title { margin: 0 0 var(--atlas-density-space-px8); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); letter-spacing: var(--atlas-typography-heading-h5-tracking); font-weight: var(--atlas-typography-heading-h5-weight); color: var(--atlas-color-text-primary); overflow-wrap: anywhere; }
+  .atlas-tour__title { margin: 0 0 var(--atlas-density-space-px8); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); letter-spacing: var(--atlas-typography-heading-h5-tracking); font-weight: var(--atlas-typography-heading-h5-weight); color: var(--atlas-component-tour-card-text); overflow-wrap: anywhere; }
   .atlas-tour__body { margin: 0; color: var(--atlas-component-tour-body-text); overflow-wrap: anywhere; }
   .atlas-tour__body > * + * { margin-block-start: var(--atlas-density-space-px8); }
 
   .atlas-tour__progress { display: flex; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-px12); margin-block-start: var(--atlas-density-space-px12); }
-  .atlas-tour__count { color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; }
+  .atlas-tour__count { color: var(--atlas-component-tour-body-text); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; }
   .atlas-tour__dots { display: flex; gap: var(--atlas-density-space-px6); margin: 0; padding: 0; list-style: none; }
   .atlas-tour__dot {
     box-sizing: border-box;
     inline-size: var(--atlas-density-space-px8);
     block-size: var(--atlas-density-space-px8);
-    border: var(--atlas-border-default) solid var(--atlas-color-border-strong);
+    border: var(--atlas-border-default) solid var(--atlas-component-tour-dot-border);
     border-radius: var(--atlas-radius-pill);
     background: transparent;
   }
-  .atlas-tour__dot[data-state="done"] { background: var(--atlas-color-border-strong); }
+  .atlas-tour__dot[data-state="done"] { background: var(--atlas-component-tour-dot-border); }
   /* Current dot: filled and stretched, so it is not marked by colour alone. */
-  .atlas-tour__dot[aria-current="step"] { inline-size: var(--atlas-density-space-px20); border-color: var(--atlas-color-action-primary-bg); background: var(--atlas-color-action-primary-bg); }
+  .atlas-tour__dot[aria-current="step"] { inline-size: var(--atlas-density-space-px20); border-color: var(--atlas-component-tour-accent); background: var(--atlas-component-tour-accent); }
 
-  .atlas-tour__footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-gap-control); margin-block-start: var(--atlas-density-space-px12); padding-block-start: var(--atlas-density-space-px12); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .atlas-tour__footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-gap-control); margin-block-start: var(--atlas-density-space-px12); padding-block-start: var(--atlas-density-space-px12); border-block-start: var(--atlas-border-default) solid var(--atlas-component-tour-footer-border); }
   .atlas-tour__footer [data-atlas-tour-skip] { margin-inline-end: auto; }
 
   @media (prefers-reduced-motion: no-preference) {

@@ -104,7 +104,7 @@ const AGENT = JSON.parse(read('_core/agent-interaction.json'));
 const customCss = read('_core/brands.css');
 
 const version = (js.match(/^const version = '([^']+)';$/m) || [])[1];
-if (!version || !/^\d+\.\d+\.\d+$/.test(version)) { console.error("_core/src/086-entry.js: const version = 'X.Y.Z'; not found."); process.exit(1); }
+if (!version || !/^\d+\.\d+(?:\.\d+)?$/.test(version)) { console.error("_core/src/086-entry.js: const version = 'X.Y'; not found."); process.exit(1); }
 
 // ---------------------------------------------------------------- 2. tokens
 const TYPES = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'number', 'duration', 'cubicBezier', 'shadow']);
@@ -746,7 +746,7 @@ function cssBanners(text) { return [...text.matchAll(BANNER)].map((m) => ({ n: +
   css = css.replace(BANNER, (m0, num, title) => m0.replace(/ {3}\d+\. /, `   ${++n}. `));
   const list = cssBanners(css).map((x) => `   ${String(x.n).padStart(3)}. ${x.title}`).join('\n');
   css = css.replace(/( {3}Contents\n)(?: +\d+\. [^\n]*\n)+/, (m0, a) => `${a}${list}\n`);
-  css = css.replace(/Atlas Design \d+\.\d+\.\d+: the complete stylesheet/, `Atlas Design ${version}: the complete stylesheet`);
+  css = css.replace(/Atlas Design \d+\.\d+(?:\.\d+)?: the complete stylesheet/, `Atlas Design ${version}: the complete stylesheet`);
 }
 
 // atlas.js: version line and contents list
@@ -754,7 +754,7 @@ function cssBanners(text) { return [...text.matchAll(BANNER)].map((m) => ({ n: +
   const heads = [...js.matchAll(/\/\/ =+\n\/\/ ([^\n]+)\n\/\/ =+\n/g)].map((m) => m[1]).filter((x) => !/^Atlas Design /.test(x));
   const list = heads.map((h, i) => `//   ${String(i + 1).padStart(3)}. ${h}`).join('\n');
   js = js.replace(/(\/\/ Contents\n)(\/\/ +\d+\.[^\n]*\n)+/, `$1${list}\n`);
-  js = js.replace(/Atlas Design \d+\.\d+\.\d+: all component scripting/, `Atlas Design ${version}: all component scripting`);
+  js = js.replace(/Atlas Design \d+\.\d+(?:\.\d+)?: all component scripting/, `Atlas Design ${version}: all component scripting`);
 }
 
 // ---------------------------------------------------------------- 4. brands
@@ -1857,7 +1857,7 @@ const consumerReport = { internal: 0, external: [], publicApi: [], experimental:
     for (const [f, label, list] of [['_core/docs/primitive-audit.md', 'primitive', primTok], ['_core/docs/semantic-audit.md', 'semantic', semTok]]) {
       if (!exists(f)) { fail(`${f}: audit document is missing.`); continue; }
       const txt = read(f);
-      const vm = txt.match(/for Atlas Design (\d+\.\d+\.\d+)/);
+      const vm = txt.match(/for Atlas Design (\d+\.\d+(?:\.\d+)?)/);
       if (!vm) fail(`${f}: header must say "for Atlas Design ${version}".`);
       else if (vm[1] !== version) fail(`${f}: audit header is for Atlas Design ${vm[1]}, but this build is ${version}; update the header and counts.`);
       if (!/Verification status:/i.test(txt)) fail(`${f}: a "Verification status:" line is required beside the audit version.`);

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tour",
   "version": "1.0.0",
-  "atlas": "1.123.0",
+  "atlas": "2.24",
   "status": "stable",
   "description": "Product tour of coachmarks: one step popover at a time, anchored to a target over a spotlight scrim. Next, Back, Skip, progress dots, focus management, Escape.",
   "root": {
@@ -152,16 +152,22 @@
   },
   "states": {
     "current step": {
-      "selector": ".atlas-tour__dot[aria-current=step]"
+      "selector": "aria-current=\"step\" on the progress dot: it fills with the brand colour and stretches wide, so the step is not marked by colour alone"
     },
     "completed step": {
-      "selector": ".atlas-tour__dot[data-state=done]"
+      "selector": "data-state=\"done\" on the dot fills it with the strong border colour"
     },
     "centred (no target)": {
-      "selector": ".atlas-tour__card[data-centered]"
+      "selector": "data-centered on the card pins it to the middle of the viewport when a step has no target; the scrim dims"
+    },
+    "spotlight": {
+      "selector": "a transparent box sits over the target and its huge outline paints the dim around it; data-hidden hides it"
+    },
+    "placed and motion": {
+      "selector": "the enhancer sets data-placed once the card is on screen; the card fades and the spotlight slides only when motion is allowed"
     },
     "focus": {
-      "selector": ":focus-visible"
+      "selector": "focus-visible keeps the shared focus ring on the step controls"
     }
   },
   "a11y": {
@@ -205,7 +211,9 @@
       "2.4.7",
       "2.4.11",
       "2.5.8",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3",
+      "1.4.11"
     ],
     "minTarget": "buttons >= 24px",
     "notes": [
@@ -234,7 +242,14 @@
   "tokens": [
     "--atlas-component-tour-card-bg",
     "--atlas-component-tour-card-text",
-    "--atlas-component-tour-body-text"
+    "--atlas-component-tour-body-text",
+    "--atlas-component-tour-scrim",
+    "--atlas-component-tour-spotlight-border",
+    "--atlas-component-tour-card-border",
+    "--atlas-component-tour-accent",
+    "--atlas-component-tour-card-shadow",
+    "--atlas-component-tour-dot-border",
+    "--atlas-component-tour-footer-border"
   ],
   "ai": {
     "usageHints": [

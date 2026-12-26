@@ -6202,7 +6202,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-4",
    "l": "semantic",
    "t": "shadow",
-   "d": "Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by fab and tour.",
+   "d": "Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by fab.",
    "m": {
     "theme:light": [
      "",
@@ -29347,19 +29347,27 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "current step",
-     "how": ".atlas-tour__dot[aria-current=step]"
+     "how": "aria-current=\"step\" on the progress dot: it fills with the brand colour and stretches wide, so the step is not marked by colour alone"
     },
     {
      "name": "completed step",
-     "how": ".atlas-tour__dot[data-state=done]"
+     "how": "data-state=\"done\" on the dot fills it with the strong border colour"
     },
     {
      "name": "centred (no target)",
-     "how": ".atlas-tour__card[data-centered]"
+     "how": "data-centered on the card pins it to the middle of the viewport when a step has no target; the scrim dims"
+    },
+    {
+     "name": "spotlight",
+     "how": "a transparent box sits over the target and its huge outline paints the dim around it; data-hidden hides it"
+    },
+    {
+     "name": "placed and motion",
+     "how": "the enhancer sets data-placed once the card is on screen; the card fades and the spotlight slides only when motion is allowed"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": "focus-visible keeps the shared focus ring on the step controls"
     }
    ],
    "tokens": [
@@ -29367,17 +29375,16 @@ window.ATLAS_DATA = {
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
     "--atlas-border-none",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-scrim",
-    "--atlas-color-border-default",
-    "--atlas-color-border-focus-on-inverse",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-tour-accent",
     "--atlas-component-tour-body-text",
     "--atlas-component-tour-card-bg",
+    "--atlas-component-tour-card-border",
+    "--atlas-component-tour-card-shadow",
     "--atlas-component-tour-card-text",
+    "--atlas-component-tour-dot-border",
+    "--atlas-component-tour-footer-border",
+    "--atlas-component-tour-scrim",
+    "--atlas-component-tour-spotlight-border",
     "--atlas-density-gap-control",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
@@ -29385,7 +29392,6 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px6",
     "--atlas-density-space-px8",
     "--atlas-density-space-px96",
-    "--atlas-elevation-4",
     "--atlas-layer-toast",
     "--atlas-motion-duration-base",
     "--atlas-motion-duration-fast",
@@ -29394,13 +29400,13 @@ window.ATLAS_DATA = {
     "--atlas-radius-pill",
     "--atlas-radius-surface",
     "--atlas-tour-max-inline-size",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-heading-h5-tracking",
-    "--atlas-typography-heading-h5-weight",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-heading-h5-weight"
    ],
    "a11y": {
     "pattern": "Non-modal dialog (popover) with managed focus",
@@ -29426,7 +29432,9 @@ window.ATLAS_DATA = {
      "2.4.7",
      "2.4.11",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3",
+     "1.4.11"
     ],
     "minTarget": "buttons >= 24px",
     "notes": [
@@ -36719,7 +36727,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 769,
+   "componentTokens": 776,
    "contracts": 116
   }
  },
@@ -37466,6 +37474,11 @@ window.ATLAS_DATA = {
    "version": "1.123.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.123.0: component review fixes for tooltip (84 of 116). The stylesheet already reads only its two surface tokens, so only the spec changes: states read as prose and cover open, placed, anchor positioning, motion and the popover fallback; the WCAG list gains 1.4.3 and 2.4.7."
+  },
+  {
+   "version": "2.24",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.24: component review fixes for tour (85 of 116). Seven new component tokens cover the scrim, spotlight outline, card outline and lift, brand accent, dot outline and footer divider (the title and count read the existing card and body ink tokens); the card text moves from the heading-h6 role to body-base; states read as prose and cover the current step, completed step, centred card, spotlight, placed and motion, and focus; the WCAG list gains 1.4.3 and 1.4.11. From this release the version follows the owner scheme: 2.24 for 1.124."
   }
  ],
  "colorPalettes": {
