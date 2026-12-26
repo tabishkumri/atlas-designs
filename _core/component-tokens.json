@@ -9312,6 +9312,56 @@
      }
     }
    }
+  },
+  "line": {
+   "$type": "color",
+   "$value": "{color.border.strong}",
+   "$description": "Connector line, marker edge and current outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-timeline-line"
+    }
+   }
+  },
+  "brand-marker": {
+   "$type": "color",
+   "$value": "{color.action.primary.bg}",
+   "$description": "Brand tone marker.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-timeline-brand-marker"
+    }
+   }
+  },
+  "success-marker": {
+   "$type": "color",
+   "$value": "{color.status.success.solid-bg}",
+   "$description": "Success tone marker.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-timeline-success-marker"
+    }
+   }
+  },
+  "warning-marker": {
+   "$type": "color",
+   "$value": "{color.status.warning.solid-bg}",
+   "$description": "Warning tone marker.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-timeline-warning-marker"
+    }
+   }
+  },
+  "danger-marker": {
+   "$type": "color",
+   "$value": "{color.status.danger.solid-bg}",
+   "$description": "Danger tone marker.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-timeline-danger-marker"
+    }
+   }
   }
  },
  "notification-row": {

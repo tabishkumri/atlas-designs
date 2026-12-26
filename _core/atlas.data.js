@@ -35095,15 +35095,14 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-emphasis",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-border-strong",
-    "--atlas-color-status-danger-solid-bg",
-    "--atlas-color-status-success-solid-bg",
-    "--atlas-color-status-warning-solid-bg",
-    "--atlas-color-text-secondary",
+    "--atlas-component-timeline-brand-marker",
+    "--atlas-component-timeline-danger-marker",
+    "--atlas-component-timeline-line",
     "--atlas-component-timeline-marker-bg",
+    "--atlas-component-timeline-success-marker",
     "--atlas-component-timeline-time-text",
     "--atlas-component-timeline-title-text",
+    "--atlas-component-timeline-warning-marker",
     "--atlas-density-space-px12",
     "--atlas-density-space-px2",
     "--atlas-density-space-px20",
@@ -35122,7 +35121,9 @@ window.ATLAS_DATA = {
     ],
     "wcag": [
      "1.3.1",
-     "1.4.1"
+     "1.4.1",
+     "1.4.11",
+     "1.4.3"
     ],
     "notes": [
      "Marker is aria-hidden; state must also be in text",
@@ -35154,7 +35155,11 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "current",
-     "how": "[aria-current=\"step\"] or [data-current] on an item outlines its marker"
+     "how": "aria-current=\"step\" or data-current on an item outlines its marker with an offset ring"
+    },
+    {
+     "name": "tone",
+     "how": "data-tone brand, success, warning or danger fills the marker with that tone"
     }
    ]
   },
@@ -36971,7 +36976,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 894,
+   "componentTokens": 899,
    "contracts": 116
   }
  },
@@ -37843,6 +37848,11 @@ window.ATLAS_DATA = {
    "version": "2.48",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.48: component review fixes for tag (109 of 116). Twenty-eight new component tokens cover the brand wash, the four soft tone pairs, the four solid tone pairs, the three outline tone edges and the danger edge, the brand ink and edge, the outline fill, the selected fill and edge and the remove button hover and pressed fills; the lg size moves to body-base with its leading; states read as prose and cover pressed, selected and hover; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.49",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.49: component review fixes for timeline (110 of 116). Five new component tokens cover the connector line and marker edge with the current outline, and the brand, success, warning and danger markers (the body copy reads the time ink token); states read as prose and cover current and tone; the WCAG list gains 1.4.3 and 1.4.11."
   }
  ],
  "colorPalettes": {
