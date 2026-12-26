@@ -20845,7 +20845,9 @@ window.ATLAS_DATA = {
      "The value is submitted as HH:MM (24 hour) whatever the display format.",
      "The native variant follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en.",
      "The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model.",
-     "The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor."
+     "The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor.",
+     "The enhancer writes its own message paragraph (.atlas-time-picker__error with the .atlas-field__error styling) directly after the component and links it with aria-describedby; an authored .atlas-field__error is never overwritten, and a picker outside .atlas-field still shows the message.",
+     "A picker with no .atlas-field wrapper keeps its message under the control; only the field-level hint and counter belong to .atlas-field."
     ]
    },
    "keyboard": [
@@ -20983,7 +20985,9 @@ window.ATLAS_DATA = {
      "data-label-position works through .atlas-field; floating needs placeholder=\" \" on the listbox input",
      "The listbox enhancer fills the placeholder with the expected format when none is set; input type=time ignores placeholder",
      "Name the input with a <label for> or aria-label/aria-labelledby; the four messages can be translated with data-atlas-label-choose-time, -times, -invalid and -out-of-range",
-     "atlasTimePicker.value takes HH:MM; an empty string clears it, and a malformed or out-of-range time clears the value and shows the matching error"
+     "atlasTimePicker.value takes HH:MM; an empty string clears it, and a malformed or out-of-range time clears the value and shows the matching error",
+     "data-atlas-value and data-atlas-name are observed: changing either resets the value or the submitted name; changing data-atlas-min or -max re-checks the value and clears it with the out-of-range message",
+     "The error text is the component's own paragraph after the wrapper, linked by aria-describedby; leave the authored .atlas-field__error for your own field message"
     ],
     "whenToUse": "Picking a time of day with a known step, such as appointments.",
     "whenNotToUse": "Durations or free-form timestamps; a date and time together (pair with date-picker)."
@@ -20992,14 +20996,12 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-border-default",
     "--atlas-component-time-picker-control-bg-disabled",
     "--atlas-component-time-picker-control-bg-readonly",
     "--atlas-component-time-picker-control-border-disabled",
     "--atlas-component-time-picker-control-border-focus",
     "--atlas-component-time-picker-control-border-hover",
     "--atlas-component-time-picker-control-border-invalid",
-    "--atlas-component-time-picker-control-border-readonly",
     "--atlas-component-time-picker-control-placeholder-text",
     "--atlas-component-time-picker-control-text-disabled",
     "--atlas-component-time-picker-option-bg-active",
@@ -36284,7 +36286,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 514,
+   "componentTokens": 513,
    "contracts": 116
   }
  },
@@ -36826,6 +36828,11 @@ window.ATLAS_DATA = {
    "version": "1.82.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.82.0: component review fixes for textarea (42). The invalid cue applies only to editable fields, hover no longer strips the danger outline, and the cue is a real emphasis border with a forced-colors rule; hover now visibly moves the outline through its own component token; disabled and read-only fields keep a visible 3:1 outline and dimmed ink; the placeholder, hover, invalid, read-only and disabled colours all come through seven new component tokens and the invalid outline uses the danger border role instead of the destructive-action fill; the large size takes the body-large role; the section collapses to one base block with a size-aware coarse-pointer height (80/100/120px on fine pointers, at least 110px on touch, density respected); the counter styles its at-the-limit state and the soft data-max limit no longer overwrites an author aria-invalid at init; states read as prose and cover loading, hover and the limit; variants carry their defaults; the API lists the native textarea attributes, the remaining-label hook and the resize default; aria and wcag gain aria-label, aria-busy, 1.4.11 and 2.5.8; Do's, Don'ts, usage hints and notes are expanded; two hints are linked with aria-describedby, floating-label placeholders leave the non-floating examples, two implementation-flavoured hints become practical ones and a Soft limit example is added; the keyboard table adds select-all and undo/redo; the four native contracts gain a textarea role mapping with an honest busy state."
+  },
+  {
+   "version": "1.83.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.83.0: component review fixes for time-picker (43), the findings left open after 1.67.9. The hover outline reads the input-hover role through its own token and no longer overrides the invalid state; the invalid cue is a real emphasis border with a forced-colors rule; the disabled outline uses the strong border role (3.96:1 light, 5.45:1 dark on the disabled fill), the read-only field and the listbox popup keep the field outline role instead of the faint default border; the read-only edge token is gone because it reused the field outline; the enhancer writes its own message paragraph linked by aria-describedby instead of overwriting an authored field error, shows the message on a picker outside a field, and removes it on teardown; it now observes data-atlas-value and data-atlas-name, watches an ancestor lang change, and clears a value that falls out of range when min or max changes, with the out-of-range message and a change event; the notes and hints document the message element, the observed attributes and the field-less picker."
   }
  ],
  "colorPalettes": {
@@ -37786,7 +37793,9 @@ window.ATLAS_DATA = {
   "atlas-textarea",
   "atlas-tilt",
   "atlas-time-list",
+  "atlas-time-msg",
   "atlas-time-picker",
+  "atlas-time-picker__error",
   "atlas-time-picker__input",
   "atlas-time-picker__list",
   "atlas-time-picker__option",

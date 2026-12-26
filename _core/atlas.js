@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.82.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.83.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -5140,6 +5140,9 @@ function init$u(root = document) {
 // The native variant (<input type="time"> inside .atlas-time-picker) needs no JavaScript.
 // Pattern: APG editable combobox with listbox popup (aria-activedescendant, DOM focus stays in the input). Typed entry always works.
 // Attributes: data-atlas-hour-cycle (12|24), -step (minutes, default 30), -min, -max (HH:MM), -value (HH:MM), -name, -locale.
+// data-atlas-value and data-atlas-name are observed: changing the attribute resets the value or the submitted name.
+// The error message is the component's own paragraph (.atlas-time-picker__error.atlas-field__error) placed after the
+// component; an authored .atlas-field__error is never overwritten, and a picker outside .atlas-field still shows it.
 
 const canPopover$1 = typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype;
 const CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><path d="M12 7v5l3 2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -5178,6 +5181,12 @@ function init$t(root = document) {
     input.setAttribute('aria-expanded', 'false');
     input.dir = 'ltr';
     if (!input.placeholder) input.placeholder = example();
+
+    const msgEl = document.createElement('p');
+    msgEl.className = 'atlas-time-picker__error atlas-field__error';
+    msgEl.id = uid('atlas-time-msg');
+    msgEl.hidden = true;
+    el.insertAdjacentElement('afterend', msgEl);
 
     const hidden = document.createElement('input');
     // type=text + hidden (not type=hidden) so the field styles in atlas.css floating labels, which match any input that is not :placeholder-shown, are not fooled.
@@ -5239,11 +5248,14 @@ function init$t(root = document) {
     };
     const nearest = (m) => { let best = -1; let d = Infinity; options.forEach((o, i) => { const x = Math.abs(o.m - m); if (x < d) { d = x; best = i; } }); return best; };
 
+    let scriptInvalid = false;
     const setError = (msg) => {
       input.setCustomValidity?.(msg);
-      if (msg) input.setAttribute('aria-invalid', 'true'); else if (input.getAttribute('aria-invalid') === 'true') input.removeAttribute('aria-invalid');
-      const err = el.closest('.atlas-field')?.querySelector('.atlas-field__error');
-      if (err) { err.textContent = msg; err.hidden = !msg; if (err.id) describe(input, err.id, !!msg); }
+      if (msg) { scriptInvalid = true; input.setAttribute('aria-invalid', 'true'); }
+      else if (scriptInvalid && input.getAttribute('aria-invalid') === 'true') { input.removeAttribute('aria-invalid'); scriptInvalid = false; }
+      msgEl.textContent = msg;
+      msgEl.hidden = !msg;
+      describe(input, msgEl.id, !!msg);
     };
     const write = () => { input.value = value === null ? '' : fmt(value); hidden.value = value === null ? '' : toVal(value); };
 
@@ -5345,8 +5357,27 @@ function init$t(root = document) {
     on(window, 'scroll', () => isOpen() && position(), true);
     const form = el.closest('form');
     if (form) on(form, 'reset', () => setTimeout(() => { value = toMin(initial); write(); setError(''); markSelected(); last = hidden.value; }));
-    const mo = new MutationObserver(() => { buildOptions(); markSelected(); if (value !== null) write(); input.placeholder = input.getAttribute('placeholder') || example(); });
-    mo.observe(el, { attributes: true, attributeFilter: ['data-atlas-hour-cycle', 'data-atlas-step', 'data-atlas-min', 'data-atlas-max', 'data-atlas-locale', 'lang'] });
+    const refresh = () => { buildOptions(); markSelected(); if (value !== null) write(); input.placeholder = input.getAttribute('placeholder') || example(); };
+    const mo = new MutationObserver((records) => {
+      const changed = new Set(records.map((r) => r.attributeName));
+      if (changed.has('data-atlas-name')) hidden.name = a('name') || name;
+      const rebuild = ['data-atlas-hour-cycle', 'data-atlas-step', 'data-atlas-min', 'data-atlas-max', 'data-atlas-locale', 'lang'].some((k) => changed.has(k));
+      if (rebuild) refresh();
+      if (changed.has('data-atlas-min') || changed.has('data-atlas-max')) {
+        if (value !== null && !inRange(value)) {
+          value = null; write();
+          setError(label$2(el, 'out-of-range', 'Choose a time between {min} and {max}', { min: fmt(lo()), max: fmt(hi()) }));
+          change('range');
+        } else setError('');
+      }
+      if (changed.has('data-atlas-value')) {
+        value = toMin(a('value'));
+        write(); markSelected(); setError(''); change('attribute');
+      }
+    });
+    mo.observe(el, { attributes: true, attributeFilter: ['data-atlas-hour-cycle', 'data-atlas-step', 'data-atlas-min', 'data-atlas-max', 'data-atlas-locale', 'lang', 'data-atlas-value', 'data-atlas-name'] });
+    const moLang = new MutationObserver(refresh);
+    moLang.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     const syncDisabled = () => { toggle.disabled = input.disabled || input.readOnly; hidden.disabled = input.disabled; };
     const mo2 = new MutationObserver(syncDisabled);
     mo2.observe(input, { attributes: true, attributeFilter: ['disabled', 'readonly'] });
@@ -5381,9 +5412,9 @@ function init$t(root = document) {
     };
     return () => {
       off.forEach((f) => f());
-      mo.disconnect(); mo2.disconnect();
+      mo.disconnect(); mo2.disconnect(); moLang.disconnect();
       hide('programmatic');
-      toggle.remove(); hidden.remove(); list.remove();
+      toggle.remove(); hidden.remove(); list.remove(); msgEl.remove();
       input.setCustomValidity?.('');
       for (const [k, v] of Object.entries(origAttrs)) { if (v === null) input.removeAttribute(k); else input.setAttribute(k, v); }
       if (!origClass) input.classList.remove('atlas-time-picker__input');
@@ -10808,7 +10839,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.82.0';
+const version = '1.83.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

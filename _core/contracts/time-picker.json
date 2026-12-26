@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "time-picker",
   "version": "1.0.0",
-  "atlas": "1.82.0",
+  "atlas": "1.83.0",
   "status": "stable",
   "description": "Time field in the text-field frame: native time input (default), or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max.",
   "root": {
@@ -263,7 +263,9 @@
       "The value is submitted as HH:MM (24 hour) whatever the display format.",
       "The native variant follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en.",
       "The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model.",
-      "The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor."
+      "The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor.",
+      "The enhancer writes its own message paragraph (.atlas-time-picker__error with the .atlas-field__error styling) directly after the component and links it with aria-describedby; an authored .atlas-field__error is never overwritten, and a picker outside .atlas-field still shows the message.",
+      "A picker with no .atlas-field wrapper keeps its message under the control; only the field-level hint and counter belong to .atlas-field."
     ]
   },
   "events": [
@@ -292,7 +294,6 @@
     "--atlas-component-time-picker-control-border-disabled",
     "--atlas-component-time-picker-control-text-disabled",
     "--atlas-component-time-picker-control-bg-readonly",
-    "--atlas-component-time-picker-control-border-readonly",
     "--atlas-component-time-picker-toggle-text",
     "--atlas-component-time-picker-toggle-bg-hover",
     "--atlas-component-time-picker-popup-bg",
@@ -307,7 +308,9 @@
       "data-label-position works through .atlas-field; floating needs placeholder=\" \" on the listbox input",
       "The listbox enhancer fills the placeholder with the expected format when none is set; input type=time ignores placeholder",
       "Name the input with a <label for> or aria-label/aria-labelledby; the four messages can be translated with data-atlas-label-choose-time, -times, -invalid and -out-of-range",
-      "atlasTimePicker.value takes HH:MM; an empty string clears it, and a malformed or out-of-range time clears the value and shows the matching error"
+      "atlasTimePicker.value takes HH:MM; an empty string clears it, and a malformed or out-of-range time clears the value and shows the matching error",
+      "data-atlas-value and data-atlas-name are observed: changing either resets the value or the submitted name; changing data-atlas-min or -max re-checks the value and clears it with the out-of-range message",
+      "The error text is the component's own paragraph after the wrapper, linked by aria-describedby; leave the authored .atlas-field__error for your own field message"
     ],
     "whenToUse": "Picking a time of day with a known step, such as appointments.",
     "whenNotToUse": "Durations or free-form timestamps; a date and time together (pair with date-picker)."

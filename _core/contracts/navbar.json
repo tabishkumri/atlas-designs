@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "navbar",
   "version": "1.0.0",
-  "atlas": "1.82.0",
+  "atlas": "1.83.0",
   "status": "stable",
   "description": "Site header with links, per-item disclosure submenus, a megamenu panel and a mobile drawer with nested groups. Disclosure navigation, never ARIA menu roles.",
   "root": {

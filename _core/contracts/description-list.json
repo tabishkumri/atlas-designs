@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "description-list",
   "version": "1.0.0",
-  "atlas": "1.82.0",
+  "atlas": "1.83.0",
   "status": "stable",
   "description": "Term and description pairs. Side by side when the container is wide, stacked when narrow.",
   "root": {

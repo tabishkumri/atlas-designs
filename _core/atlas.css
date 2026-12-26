@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.82.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.83.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1557,14 +1557,13 @@
     --atlas-component-time-picker-root-text: var(--atlas-color-text-primary);
     --atlas-component-time-picker-root-border: var(--atlas-color-border-input);
     --atlas-component-time-picker-control-placeholder-text: var(--atlas-color-text-placeholder);
-    --atlas-component-time-picker-control-border-hover: var(--atlas-color-border-strong);
+    --atlas-component-time-picker-control-border-hover: var(--atlas-color-border-input-hover);
     --atlas-component-time-picker-control-border-focus: var(--atlas-color-border-focus);
     --atlas-component-time-picker-control-border-invalid: var(--atlas-color-border-danger);
     --atlas-component-time-picker-control-bg-disabled: var(--atlas-color-bg-disabled);
-    --atlas-component-time-picker-control-border-disabled: var(--atlas-color-border-subtle);
+    --atlas-component-time-picker-control-border-disabled: var(--atlas-color-border-strong);
     --atlas-component-time-picker-control-text-disabled: var(--atlas-color-text-disabled);
     --atlas-component-time-picker-control-bg-readonly: var(--atlas-color-bg-surface-sunken);
-    --atlas-component-time-picker-control-border-readonly: var(--atlas-color-border-default);
     --atlas-component-time-picker-toggle-text: var(--atlas-color-action-ghost-text);
     --atlas-component-time-picker-toggle-bg-hover: var(--atlas-color-action-ghost-bg-hover);
     --atlas-component-time-picker-popup-bg: var(--atlas-color-bg-surface-raised);
@@ -9631,11 +9630,13 @@
   }
   .atlas-time-picker[data-size="sm"] { --_h: var(--atlas-size-control-sm); }
   .atlas-time-picker[data-size="lg"] { --_h: var(--atlas-size-control-lg); }
-  .atlas-time-picker:hover:not(:has(:disabled, [readonly])) { border-color: var(--atlas-component-time-picker-control-border-hover); }
+  /* Hover reads its own token so it differs from rest; it never overrides the invalid state. */
+  .atlas-time-picker:hover:not(:has(:disabled, [readonly], [aria-invalid="true"], :user-invalid)) { border-color: var(--atlas-component-time-picker-control-border-hover); }
   .atlas-time-picker:has(.atlas-time-picker__input:focus-visible) { outline: var(--atlas-border-emphasis) solid var(--atlas-component-time-picker-control-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
-  .atlas-time-picker:has(.atlas-time-picker__input:is([aria-invalid="true"], :user-invalid):not(:disabled, [readonly])) { border-color: var(--atlas-component-time-picker-control-border-invalid); box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-component-time-picker-control-border-invalid); }
+  .atlas-time-picker:has(.atlas-time-picker__input:is([aria-invalid="true"], :user-invalid):not(:disabled, [readonly])) { border-color: var(--atlas-component-time-picker-control-border-invalid); border-width: var(--atlas-border-emphasis); }
   .atlas-time-picker:has(.atlas-time-picker__input:disabled) { background: var(--atlas-component-time-picker-control-bg-disabled); border-color: var(--atlas-component-time-picker-control-border-disabled); }
-  .atlas-time-picker:has(.atlas-time-picker__input[readonly]) { background: var(--atlas-component-time-picker-control-bg-readonly); border-color: var(--atlas-component-time-picker-control-border-readonly); }
+  /* Read-only keeps the field outline (border.input clears 3:1 on the sunken fill). */
+  .atlas-time-picker:has(.atlas-time-picker__input[readonly]) { background: var(--atlas-component-time-picker-control-bg-readonly); border-color: var(--atlas-component-time-picker-root-border); }
 
   .atlas-time-picker__input { flex: 1 1 4rem; box-sizing: border-box; min-inline-size: 0; min-block-size: calc(var(--_h, 2.5rem) - var(--atlas-density-space-px4) - var(--atlas-border-default) * 2); margin: 0; padding: 0; border: var(--atlas-border-none); outline: var(--atlas-border-emphasis) solid transparent; /* the wrapper draws the ring */
     outline-offset: 0; background: transparent; color: inherit; font-family: var(--atlas-typography-body-base-family); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); font-variant-numeric: tabular-nums; text-align: start; }
@@ -9673,7 +9674,7 @@
   @media (pointer: coarse) { .atlas-time-picker { min-block-size: max(var(--_h), var(--atlas-size-tap-target)); } .atlas-time-picker__toggle { inline-size: var(--atlas-size-tap-target); block-size: var(--atlas-size-tap-target); } }
 
   /* Listbox popup */
-  .atlas-time-picker__list { position: fixed; inset: auto; inset-inline-start: var(--_x, 0); inset-block-start: var(--_y, 0); box-sizing: border-box; inline-size: max-content; min-inline-size: var(--_w, 8rem); max-block-size: min(var(--_max-block, 100dvh), 16rem); margin: 0; padding: var(--atlas-density-space-px4); overflow: auto; overscroll-behavior: contain; list-style: none; border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-time-picker-popup-bg); color: var(--atlas-component-time-picker-root-text); box-shadow: var(--atlas-elevation-3); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
+  .atlas-time-picker__list { position: fixed; inset: auto; inset-inline-start: var(--_x, 0); inset-block-start: var(--_y, 0); box-sizing: border-box; inline-size: max-content; min-inline-size: var(--_w, 8rem); max-block-size: min(var(--_max-block, 100dvh), 16rem); margin: 0; padding: var(--atlas-density-space-px4); overflow: auto; overscroll-behavior: contain; list-style: none; border: var(--atlas-border-default) solid var(--atlas-component-time-picker-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-time-picker-popup-bg); color: var(--atlas-component-time-picker-root-text); box-shadow: var(--atlas-elevation-3); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
   .atlas-time-picker__list[hidden] { display: none; }
   .atlas-time-picker__option {
     display: flex;
@@ -13188,6 +13189,7 @@
     /* Text field: the invalid border is a colour cue that forced colors flattens; a system inset outline keeps it visible. */
     .atlas-text-field:is([aria-invalid="true"], :user-invalid) { forced-color-adjust: none; border-color: Highlight; }
     .atlas-textarea:is([aria-invalid="true"], :user-invalid) { forced-color-adjust: none; border-color: Highlight; }
+    .atlas-time-picker:has(.atlas-time-picker__input:is([aria-invalid="true"], :user-invalid)) { border-color: Highlight; }
     /* Tag input: the invalid cue is a colour outline, which forced colors flattens; a system outline keeps it visible. */
     .atlas-tag-input:has(> .atlas-tag-input__input[aria-invalid="true"]:not(:disabled, [readonly])) { outline: var(--atlas-border-emphasis) solid CanvasText; }
     .atlas-tag-input__chip { forced-color-adjust: none; border-color: CanvasText; }

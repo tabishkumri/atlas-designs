@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "data-grid",
- "atlas": "1.82.0",
+ "atlas": "1.83.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-data-grid__select-cell",

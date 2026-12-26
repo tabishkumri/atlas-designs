@@ -1,6 +1,6 @@
-# Atlas Design 1.82.0, full documentation
+# Atlas Design 1.83.0, full documentation
 
-# Atlas Design 1.82.0: Overview
+# Atlas Design 1.83.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 514 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 513 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 514 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 513 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.82.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.83.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.82.0: Components
+# Atlas Design 1.83.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1379,12 +1379,12 @@ Time field in the text-field frame: native time input (default), or a listbox va
 - **Variants:** `data-variant` native (default) / listbox; `data-size` sm / md (default) / lg
 - **States:** open (`the input has aria-expanded="true" and the listbox popup is shown under the field`), invalid (`[aria-invalid="true"] on the input, or native :user-invalid, draws the danger outline and inner ring on an editable field; pair it with an error message linked by aria-describedby`), disabled (`:disabled on the input dims the fill, outline, text and toggle; the value cannot be changed`), read only (`[readonly] on the input shows the sunken fill and blocks the list while the typed value stays readable`), active option (`[data-active] on an option draws the hover fill and the strong outline; the enhancer keeps it on the option named by aria-activedescendant`), selected option (`[aria-selected="true"] on an option fills it with the selected background and draws a check mark at the inline end`)
 - **Keyboard:** ArrowDown, ArrowUp: Open the list, then move the highlight; PageDown, PageUp: Move the highlight by six options; Enter: Choose the highlighted option, or commit the typed time; Escape: Close the list, or restore the last value; Tab: Close the list and commit the typed time; Ctrl/Cmd+A: Select all in the input; Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z: Undo and redo typing
-- **Accessibility:** Native time input; APG editable combobox with listbox popup; roles combobox, listbox, option; min target 24px (44px on coarse pointers). Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood; on a phone the numeric keypad enters digits, so pick a 12-hour time from the list. DOM focus stays in the input; the highlighted option is exposed with aria-activedescendant. The value is submitted as HH:MM (24 hour) whatever the display format. The native variant follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en. The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model. The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor.
+- **Accessibility:** Native time input; APG editable combobox with listbox popup; roles combobox, listbox, option; min target 24px (44px on coarse pointers). Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood; on a phone the numeric keypad enters digits, so pick a 12-hour time from the list. DOM focus stays in the input; the highlighted option is exposed with aria-activedescendant. The value is submitted as HH:MM (24 hour) whatever the display format. The native variant follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en. The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model. The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor. The enhancer writes its own message paragraph (.atlas-time-picker__error with the .atlas-field__error styling) directly after the component and links it with aria-describedby; an authored .atlas-field__error is never overwritten, and a picker outside .atlas-field still shows the message. A picker with no .atlas-field wrapper keeps its message under the control; only the field-level hint and counter belong to .atlas-field.
 - **Events:** `atlas:change`, `atlas:open`, `atlas:close`
 - **API:** attributes `data-atlas-time-picker`, `data-atlas-hour-cycle`, `data-atlas-step`, `data-atlas-min`, `data-atlas-max`, `data-atlas-value`, `data-atlas-name`, `data-atlas-locale`, `data-atlas-label-choose-time`, `data-atlas-label-times`, `data-atlas-label-invalid`, `data-atlas-label-out-of-range`, `type`, `name`, `value`, `placeholder`, `min`, `max`, `step`, `disabled`, `readonly`, `required`, `autocomplete`, `inputmode`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`; properties `atlasTimePicker.value`
 - **Do:** Use the native variant when the browser's own picker is enough; Give the input a label and a name; Show the expected format through the listbox placeholder; the enhancer fills one when none is set
 - **Don't:** Offer a step finer than people can plan with; Make the list the only way to enter a time; Rely on placeholder on a native input type=time, which browsers ignore
-- **Notes:** Native: put input type=time inside .atlas-time-picker, no JS. Listbox: add data-variant="listbox" data-atlas-time-picker. Submitted value is HH:MM 24 hour. data-label-position works through .atlas-field; floating needs placeholder=" " on the listbox input. The listbox enhancer fills the placeholder with the expected format when none is set; input type=time ignores placeholder. Name the input with a <label for> or aria-label/aria-labelledby; the four messages can be translated with data-atlas-label-choose-time, -times, -invalid and -out-of-range. atlasTimePicker.value takes HH:MM; an empty string clears it, and a malformed or out-of-range time clears the value and shows the matching error.
+- **Notes:** Native: put input type=time inside .atlas-time-picker, no JS. Listbox: add data-variant="listbox" data-atlas-time-picker. Submitted value is HH:MM 24 hour. data-label-position works through .atlas-field; floating needs placeholder=" " on the listbox input. The listbox enhancer fills the placeholder with the expected format when none is set; input type=time ignores placeholder. Name the input with a <label for> or aria-label/aria-labelledby; the four messages can be translated with data-atlas-label-choose-time, -times, -invalid and -out-of-range. atlasTimePicker.value takes HH:MM; an empty string clears it, and a malformed or out-of-range time clears the value and shows the matching error. data-atlas-value and data-atlas-name are observed: changing either resets the value or the submitted name; changing data-atlas-min or -max re-checks the value and clears it with the out-of-range message. The error text is the component's own paragraph after the wrapper, linked by aria-describedby; leave the authored .atlas-field__error for your own field message.
 - **Related:** date-picker, text-field, field, combobox
 
 Canonical (native):
@@ -4084,7 +4084,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.82.0: Tokens
+# Atlas Design 1.83.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5572,7 +5572,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 514 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 513 tokens across 116 components.
 
 ### button
 
@@ -6085,14 +6085,13 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-time-picker-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Time picker text and icon ink. |
 | `--atlas-component-time-picker-root-border` | `--atlas-color-border-input` | `#70757b` | Time picker outline colour. |
 | `--atlas-component-time-picker-control-placeholder-text` | `--atlas-color-text-placeholder` | `#565b61` | Placeholder text in the empty input. |
-| `--atlas-component-time-picker-control-border-hover` | `--atlas-color-border-strong` | `#70757b` | Outline on hover and the outline of the active option. |
+| `--atlas-component-time-picker-control-border-hover` | `--atlas-color-border-input-hover` | `#565b61` | Picker outline on hover; one step darker than the resting outline in light and lighter in dark. |
 | `--atlas-component-time-picker-control-border-focus` | `--atlas-color-border-focus` | `#05588c` | Focus ring around the control. |
 | `--atlas-component-time-picker-control-border-invalid` | `--atlas-color-border-danger` | `#d5322f` | Invalid outline and its inner ring. |
 | `--atlas-component-time-picker-control-bg-disabled` | `--atlas-color-bg-disabled` | `#ebedef` | Disabled field fill. |
-| `--atlas-component-time-picker-control-border-disabled` | `--atlas-color-border-subtle` | `#ebedef` | Disabled field outline. |
+| `--atlas-component-time-picker-control-border-disabled` | `--atlas-color-border-strong` | `#70757b` | Picker outline when disabled; kept visible (3.96:1 light, 5.45:1 dark) against the disabled fill. |
 | `--atlas-component-time-picker-control-text-disabled` | `--atlas-color-text-disabled` | `#41464a` | Disabled input text and toggle ink. |
 | `--atlas-component-time-picker-control-bg-readonly` | `--atlas-color-bg-surface-sunken` | `#ebedef` | Read-only field fill. |
-| `--atlas-component-time-picker-control-border-readonly` | `--atlas-color-border-default` | `#dbdee1` | Read-only field outline. |
 | `--atlas-component-time-picker-toggle-text` | `--atlas-color-action-ghost-text` | `#00446e` | Toggle button icon ink. |
 | `--atlas-component-time-picker-toggle-bg-hover` | `--atlas-color-action-ghost-bg-hover` | `#f0f8ff` | Toggle button fill on hover. |
 | `--atlas-component-time-picker-popup-bg` | `--atlas-color-bg-surface-raised` | `#ffffff` | Listbox popup fill. |
@@ -6851,7 +6850,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.82.0: Accessibility
+# Atlas Design 1.83.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7170,7 +7169,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.82.0: Governance
+# Atlas Design 1.83.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7178,7 +7177,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.82.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.83.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7246,7 +7245,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.82.0: Platforms
+# Atlas Design 1.83.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7254,7 +7253,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.82.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.83.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

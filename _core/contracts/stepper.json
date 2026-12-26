@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "stepper",
   "version": "1.0.0",
-  "atlas": "1.82.0",
+  "atlas": "1.83.0",
   "status": "stable",
   "description": "Wizard progress as an ordered list. State uses marker shape and text, not colour alone. Horizontal or vertical. The wizard variant makes each step a button that switches its panel (aria-current=\"step\", aria-controls, panels with hidden); it is a stepper, not tabs (never role=\"tablist\").",
   "root": {

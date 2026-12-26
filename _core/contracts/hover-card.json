@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "hover-card",
   "version": "1.0.0",
-  "atlas": "1.82.0",
+  "atlas": "1.83.0",
   "status": "stable",
   "description": "Rich preview popover on hover and keyboard focus with delays. Dismiss with Escape, hoverable, never traps focus. The trigger link is the alternative.",
   "root": {

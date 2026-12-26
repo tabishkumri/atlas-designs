@@ -12321,8 +12321,8 @@
     },
     "border-hover": {
      "$type": "color",
-     "$value": "{color.border.strong}",
-     "$description": "Outline on hover and the outline of the active option.",
+     "$value": "{color.border.input-hover}",
+     "$description": "Picker outline on hover; one step darker than the resting outline in light and lighter in dark.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-time-picker-control-border-hover"
@@ -12361,8 +12361,8 @@
     },
     "border-disabled": {
      "$type": "color",
-     "$value": "{color.border.subtle}",
-     "$description": "Disabled field outline.",
+     "$value": "{color.border.strong}",
+     "$description": "Picker outline when disabled; kept visible (3.96:1 light, 5.45:1 dark) against the disabled fill.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-time-picker-control-border-disabled"
@@ -12386,16 +12386,6 @@
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-time-picker-control-bg-readonly"
-      }
-     }
-    },
-    "border-readonly": {
-     "$type": "color",
-     "$value": "{color.border.default}",
-     "$description": "Read-only field outline.",
-     "$extensions": {
-      "atlas": {
-       "cssVar": "--atlas-component-time-picker-control-border-readonly"
       }
      }
     }

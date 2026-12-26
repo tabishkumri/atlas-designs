@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "skeleton",
- "atlas": "1.82.0",
+ "atlas": "1.83.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-skeleton",

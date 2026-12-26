@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "time-picker",
- "atlas": "1.82.0",
+ "atlas": "1.83.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-time-picker",
@@ -294,7 +294,9 @@
    "The value is submitted as HH:MM (24 hour) whatever the display format.",
    "The native variant follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en.",
    "The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model.",
-   "The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor."
+   "The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor.",
+   "The enhancer writes its own message paragraph (.atlas-time-picker__error with the .atlas-field__error styling) directly after the component and links it with aria-describedby; an authored .atlas-field__error is never overwritten, and a picker outside .atlas-field still shows the message.",
+   "A picker with no .atlas-field wrapper keeps its message under the control; only the field-level hint and counter belong to .atlas-field."
   ]
  },
  "tokens": [
@@ -320,8 +322,8 @@
   },
   {
    "ref": "--atlas-component-time-picker-control-border-hover",
-   "semantic": "color.border.strong",
-   "token": "colorBorderStrong"
+   "semantic": "color.border.input-hover",
+   "token": "colorBorderInputHover"
   },
   {
    "ref": "--atlas-component-time-picker-control-border-focus",
@@ -340,8 +342,8 @@
   },
   {
    "ref": "--atlas-component-time-picker-control-border-disabled",
-   "semantic": "color.border.subtle",
-   "token": "colorBorderSubtle"
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
   },
   {
    "ref": "--atlas-component-time-picker-control-text-disabled",
@@ -352,11 +354,6 @@
    "ref": "--atlas-component-time-picker-control-bg-readonly",
    "semantic": "color.bg.surface-sunken",
    "token": "colorBgSurfaceSunken"
-  },
-  {
-   "ref": "--atlas-component-time-picker-control-border-readonly",
-   "semantic": "color.border.default",
-   "token": "colorBorderDefault"
   },
   {
    "ref": "--atlas-component-time-picker-toggle-text",
