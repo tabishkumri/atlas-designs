@@ -6154,7 +6154,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-1",
    "l": "semantic",
    "t": "shadow",
-   "d": "Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility. Used by tabs.",
+   "d": "Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility.",
    "m": {
     "theme:light": [
      "",
@@ -28067,22 +28067,33 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "selected",
-     "how": "[aria-selected=true]"
-    },
-    {
-     "name": "disabled",
-     "how": "[aria-disabled=true]"
+     "how": "aria-selected=\"true\" on the tab: strong ink and the underline indicator, or the pill fill, or the segmented thumb"
     },
     {
      "name": "hover",
-     "how": ".atlas-tabs__tab:hover"
+     "how": "a tab takes the hover fill and strong ink; a selected pill darkens its fill"
+    },
+    {
+     "name": "disabled",
+     "how": "aria-disabled=\"true\" on the tab: disabled ink, not-allowed cursor, no hover fill"
+    },
+    {
+     "name": "focus",
+     "how": "focus-visible on the tab draws the shared ring inset so it reads inside the overflow list"
+    },
+    {
+     "name": "appearance and size",
+     "how": "data-appearance underline (default), pills or segmented; data-size sm, md or lg sets the control height and the label at body-small, body-base or body-large"
+    },
+    {
+     "name": "orientation",
+     "how": "aria-orientation=\"vertical\" on the list stacks the tabs and moves the indicator and divider to the inline end"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-text-primary",
     "--atlas-component-tabs-list-border",
     "--atlas-component-tabs-pill-bg-hover",
     "--atlas-component-tabs-pill-text",
@@ -28090,6 +28101,7 @@ window.ATLAS_DATA = {
     "--atlas-component-tabs-segmented-thumb-bg",
     "--atlas-component-tabs-tab-hover-bg",
     "--atlas-component-tabs-tab-indicator",
+    "--atlas-component-tabs-tab-shadow",
     "--atlas-component-tabs-tab-text",
     "--atlas-component-tabs-tab-text-disabled",
     "--atlas-component-tabs-tab-text-strong",
@@ -28097,7 +28109,6 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px16",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
-    "--atlas-elevation-1",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-control",
@@ -28108,9 +28119,12 @@ window.ATLAS_DATA = {
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h5-size",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "APG Tabs",
@@ -28131,7 +28145,8 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.4.3",
      "2.4.7",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -36640,7 +36655,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 733,
+   "componentTokens": 734,
    "contracts": 116
   }
  },
@@ -37357,6 +37372,11 @@ window.ATLAS_DATA = {
    "version": "1.117.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.117.0: component review fixes for stepper (78 of 116). Six new component tokens cover the connector and marker outline, the brand accent, the inverse current digit, the focus ring, disabled ink and current label ink (muted ink, link ink and surface read the existing link tokens); the marker leading moves from display-large to body-small; states read as prose and cover current, complete, upcoming, wizard, disabled, focus and the vertical and narrow layouts; the WCAG list gains 1.4.3 and 2.4.7."
+  },
+  {
+   "version": "1.118.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.118.0: component review fixes for tabs (79 of 116). The segmented selected tab lift moves to its own shadow component token and its ink reads the existing strong tab ink token; the three sizes move from heading roles to body-small, body-base and body-large with their leadings; states read as prose and cover selected, hover, disabled, focus, appearance and size and orientation; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tabs",
   "version": "1.0.0",
-  "atlas": "1.117.0",
+  "atlas": "1.118.0",
   "status": "stable",
   "description": "Tabs (APG): roving focus, automatic or manual activation, arrow keys, vertical orientation, one panel at a time. data-appearance on the root picks underline (default), pills or segmented; data-size picks sm, md or lg.",
   "root": {
@@ -87,13 +87,22 @@
   },
   "states": {
     "selected": {
-      "selector": "[aria-selected=true]"
-    },
-    "disabled": {
-      "selector": "[aria-disabled=true]"
+      "selector": "aria-selected=\"true\" on the tab: strong ink and the underline indicator, or the pill fill, or the segmented thumb"
     },
     "hover": {
-      "selector": ".atlas-tabs__tab:hover"
+      "selector": "a tab takes the hover fill and strong ink; a selected pill darkens its fill"
+    },
+    "disabled": {
+      "selector": "aria-disabled=\"true\" on the tab: disabled ink, not-allowed cursor, no hover fill"
+    },
+    "focus": {
+      "selector": "focus-visible on the tab draws the shared ring inset so it reads inside the overflow list"
+    },
+    "appearance and size": {
+      "selector": "data-appearance underline (default), pills or segmented; data-size sm, md or lg sets the control height and the label at body-small, body-base or body-large"
+    },
+    "orientation": {
+      "selector": "aria-orientation=\"vertical\" on the list stacks the tabs and moves the indicator and divider to the inline end"
     }
   },
   "a11y": {
@@ -135,7 +144,8 @@
       "2.1.1",
       "2.4.3",
       "2.4.7",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -161,6 +171,7 @@
     "--atlas-component-tabs-tab-text-strong",
     "--atlas-component-tabs-tab-text-disabled",
     "--atlas-component-tabs-tab-indicator",
+    "--atlas-component-tabs-tab-shadow",
     "--atlas-component-tabs-pill-text",
     "--atlas-component-tabs-pill-bg-hover",
     "--atlas-component-tabs-segmented-bg",

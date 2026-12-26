@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "tabs",
- "atlas": "1.117.0",
+ "atlas": "1.118.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-tabs",
@@ -90,13 +90,22 @@
  },
  "states": {
   "selected": {
-   "selector": "[aria-selected=true]"
-  },
-  "disabled": {
-   "selector": "[aria-disabled=true]"
+   "selector": "aria-selected=\"true\" on the tab: strong ink and the underline indicator, or the pill fill, or the segmented thumb"
   },
   "hover": {
-   "selector": ".atlas-tabs__tab:hover"
+   "selector": "a tab takes the hover fill and strong ink; a selected pill darkens its fill"
+  },
+  "disabled": {
+   "selector": "aria-disabled=\"true\" on the tab: disabled ink, not-allowed cursor, no hover fill"
+  },
+  "focus": {
+   "selector": "focus-visible on the tab draws the shared ring inset so it reads inside the overflow list"
+  },
+  "appearance and size": {
+   "selector": "data-appearance underline (default), pills or segmented; data-size sm, md or lg sets the control height and the label at body-small, body-base or body-large"
+  },
+  "orientation": {
+   "selector": "aria-orientation=\"vertical\" on the list stacks the tabs and moves the indicator and divider to the inline end"
   }
  },
  "slots": {
@@ -168,7 +177,8 @@
    "2.1.1",
    "2.4.3",
    "2.4.7",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
@@ -207,6 +217,11 @@
    "ref": "--atlas-component-tabs-tab-indicator",
    "semantic": "color.action.primary.bg",
    "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-tabs-tab-shadow",
+   "semantic": "elevation.1",
+   "resolvedIn": "atlas-tokens.resolved.json"
   },
   {
    "ref": "--atlas-component-tabs-pill-text",

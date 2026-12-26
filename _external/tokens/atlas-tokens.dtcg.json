@@ -10270,6 +10270,16 @@
        "cssVar": "--atlas-component-tabs-tab-indicator"
       }
      }
+    },
+    "shadow": {
+     "$type": "shadow",
+     "$value": "{elevation.1}",
+     "$description": "Selected segmented tab lift.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tabs-tab-shadow"
+      }
+     }
     }
    },
    "pill-text": {

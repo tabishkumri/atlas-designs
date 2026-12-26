@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.117.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.118.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1377,6 +1377,7 @@
     --atlas-component-tabs-tab-text-strong: var(--atlas-color-text-primary);
     --atlas-component-tabs-tab-text-disabled: var(--atlas-color-text-disabled);
     --atlas-component-tabs-tab-indicator: var(--atlas-color-action-primary-bg);
+    --atlas-component-tabs-tab-shadow: var(--atlas-elevation-1);
     --atlas-component-tabs-pill-text: var(--atlas-color-action-primary-text);
     --atlas-component-tabs-pill-bg-hover: var(--atlas-color-action-primary-bg-hover);
     --atlas-component-tabs-segmented-bg: var(--atlas-color-bg-surface-sunken);
@@ -7574,12 +7575,12 @@
   .atlas-tabs[data-appearance="segmented"] .atlas-tabs__list[aria-orientation="vertical"] .atlas-tabs__tab { border-radius: var(--atlas-radius-inner); }
   .atlas-tabs[data-appearance="segmented"] .atlas-tabs__tab[aria-selected="true"] {
     background: var(--atlas-component-tabs-segmented-thumb-bg);
-    color: var(--atlas-color-text-primary);
-    box-shadow: var(--atlas-elevation-1);
+    color: var(--atlas-component-tabs-tab-text-strong);
+    box-shadow: var(--atlas-component-tabs-tab-shadow);
   }
-  .atlas-tabs[data-size="sm"] .atlas-tabs__tab { min-block-size: var(--atlas-size-control-sm); font-size: var(--atlas-typography-body-small-size); }
-  .atlas-tabs[data-size="md"] .atlas-tabs__tab { min-block-size: var(--atlas-size-control-md); font-size: var(--atlas-typography-heading-h6-size); }
-  .atlas-tabs[data-size="lg"] .atlas-tabs__tab { min-block-size: var(--atlas-size-control-lg); font-size: var(--atlas-typography-heading-h5-size); }
+  .atlas-tabs[data-size="sm"] .atlas-tabs__tab { min-block-size: var(--atlas-size-control-sm); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-tabs[data-size="md"] .atlas-tabs__tab { min-block-size: var(--atlas-size-control-md); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
+  .atlas-tabs[data-size="lg"] .atlas-tabs__tab { min-block-size: var(--atlas-size-control-lg); font-size: var(--atlas-typography-body-large-size); line-height: var(--atlas-typography-body-large-leading); }
 }
 
 /* ==========================================================================
