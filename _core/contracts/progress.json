@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "progress",
   "version": "1.0.0",
-  "atlas": "1.88.0",
+  "atlas": "1.89.0",
   "status": "stable",
   "description": "Progress bar: native <progress> when determinate, role=progressbar div when indeterminate. Text label and value included.",
   "root": {

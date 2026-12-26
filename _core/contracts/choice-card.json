@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "choice-card",
   "version": "1.0.0",
-  "atlas": "1.88.0",
+  "atlas": "1.89.0",
   "status": "stable",
   "description": "Selectable cards in a group, built on native radio inputs in a fieldset. One choice, badge, title and description; the selected state comes from :checked and the keyboard is the native radio arrow keys.",
   "root": {

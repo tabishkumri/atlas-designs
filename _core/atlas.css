@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.88.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.89.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1643,6 +1643,18 @@
     --atlas-component-bottom-navigation-bottom-nav-bg: var(--atlas-color-bg-surface);
     --atlas-component-bottom-navigation-bottom-nav-text: var(--atlas-color-text-secondary);
     --atlas-component-bottom-navigation-badge-bg: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-bottom-navigation-text-active: var(--atlas-color-text-primary);
+    --atlas-component-bottom-navigation-border: var(--atlas-color-border-default);
+    --atlas-component-bottom-navigation-indicator: var(--atlas-color-action-primary-bg);
+    --atlas-component-bottom-navigation-nav-bg: var(--atlas-color-bg-nav);
+    --atlas-component-bottom-navigation-nav-text: var(--atlas-color-text-on-nav-muted);
+    --atlas-component-bottom-navigation-nav-text-active: var(--atlas-color-text-on-nav);
+    --atlas-component-bottom-navigation-nav-focus-ring: var(--atlas-color-border-focus-on-nav);
+    --atlas-component-bottom-navigation-hover-bg: var(--atlas-color-bg-hover);
+    --atlas-component-bottom-navigation-selected-bg: var(--atlas-color-bg-selected);
+    --atlas-component-bottom-navigation-badge-text: var(--atlas-color-status-danger-solid-text);
+    --atlas-component-bottom-navigation-badge-info-bg: var(--atlas-color-status-info-solid-bg);
+    --atlas-component-bottom-navigation-badge-info-text: var(--atlas-color-status-info-solid-text);
     --atlas-component-bottom-sheet-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-bottom-sheet-root-text: var(--atlas-color-text-primary);
     --atlas-component-bottom-sheet-root-border: var(--atlas-color-border-default);
@@ -9930,17 +9942,17 @@
 /* Atlas bottom-navigation. A <nav> of 3 to 5 top-level destinations for small screens. Items are links (or buttons for in-page views).
    Active destination = aria-current. Labels are always visible. Pin it with data-position="fixed". */
 @layer atlas.components {
-  .atlas-bottom-nav { --_h: var(--atlas-density-space-px64); --_bg: var(--atlas-component-bottom-navigation-bottom-nav-bg); --_fg: var(--atlas-component-bottom-navigation-bottom-nav-text); --_fg-active: var(--atlas-color-text-primary); --_bd: var(--atlas-color-border-default); --_bar: var(--atlas-color-action-primary-bg); --_inset: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); box-sizing: border-box; inline-size: 100%; padding-block: 0 env(safe-area-inset-bottom, 0px); padding-inline: var(--_inset); border-block-start: var(--atlas-border-default) solid var(--_bd); background: var(--_bg); color: var(--_fg); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-bottom-nav { --_h: var(--atlas-density-space-px64); --_bg: var(--atlas-component-bottom-navigation-bottom-nav-bg); --_fg: var(--atlas-component-bottom-navigation-bottom-nav-text); --_fg-active: var(--atlas-component-bottom-navigation-text-active); --_bd: var(--atlas-component-bottom-navigation-border); --_bar: var(--atlas-component-bottom-navigation-indicator); --_inset: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); box-sizing: border-box; inline-size: 100%; padding-block: 0 env(safe-area-inset-bottom, 0px); padding-inline: var(--_inset); border-block-start: var(--atlas-border-default) solid var(--_bd); background: var(--_bg); color: var(--_fg); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
 
   /* Nav surface variant: nav colours (text.on-nav on bg.nav). */
   .atlas-bottom-nav[data-variant="nav"] {
-    --_bg: var(--atlas-color-bg-nav);
-    --_fg: var(--atlas-color-text-on-nav-muted);
-    --_fg-active: var(--atlas-color-text-on-nav);
-    --_bd: var(--atlas-color-bg-nav);
-    --_bar: var(--atlas-color-text-on-nav);
+    --_bg: var(--atlas-component-bottom-navigation-nav-bg);
+    --_fg: var(--atlas-component-bottom-navigation-nav-text);
+    --_fg-active: var(--atlas-component-bottom-navigation-nav-text-active);
+    --_bd: var(--atlas-component-bottom-navigation-nav-bg);
+    --_bar: var(--atlas-component-bottom-navigation-nav-text-active);
   }
-  .atlas-bottom-nav[data-variant="nav"] :focus-visible { outline-color: var(--atlas-color-border-focus-on-nav); }
+  .atlas-bottom-nav[data-variant="nav"] :focus-visible { outline-color: var(--atlas-component-bottom-navigation-nav-focus-ring); }
 
   /* Pinned to the viewport, or to a positioned ancestor with data-contain (device frames, previews). */
   .atlas-bottom-nav[data-position="fixed"] {
@@ -9990,7 +10002,7 @@
     cursor: pointer;
   }
   .atlas-bottom-nav__item:hover { color: var(--_fg-active); }
-  .atlas-bottom-nav:not([data-variant="nav"]) .atlas-bottom-nav__item:hover { background: var(--atlas-color-bg-hover); }
+  .atlas-bottom-nav:not([data-variant="nav"]) .atlas-bottom-nav__item:hover { background: var(--atlas-component-bottom-navigation-hover-bg); }
   .atlas-bottom-nav[data-variant="nav"] .atlas-bottom-nav__item:hover .atlas-bottom-nav__label { text-decoration: underline; }
   /* The ring is drawn inside the item: the bar is edge to edge and would clip an outer ring. */
   .atlas-bottom-nav__item:focus-visible { outline-offset: calc(var(--atlas-border-emphasis) * -1); }
@@ -10041,7 +10053,7 @@
     border-end-end-radius: var(--atlas-radius-pill);
     background: var(--_bar);
   }
-  .atlas-bottom-nav:not([data-variant="nav"]) .atlas-bottom-nav__item[aria-current] .atlas-bottom-nav__icon { background: var(--atlas-color-bg-selected); }
+  .atlas-bottom-nav:not([data-variant="nav"]) .atlas-bottom-nav__item[aria-current] .atlas-bottom-nav__icon { background: var(--atlas-component-bottom-navigation-selected-bg); }
 
   /* Badge: solid danger (tested pair) with a surface-coloured ring so it separates from the icon. Count text is real text. */
   .atlas-bottom-nav__badge {
@@ -10058,13 +10070,13 @@
     border: var(--atlas-border-emphasis) solid var(--_bg);
     border-radius: var(--atlas-radius-pill);
     background: var(--atlas-component-bottom-navigation-badge-bg);
-    color: var(--atlas-color-status-danger-solid-text);
+    color: var(--atlas-component-bottom-navigation-badge-text);
     font-size: var(--atlas-typography-body-small-size);
-    line-height: var(--atlas-typography-display-large-leading);
+    line-height: var(--atlas-typography-body-small-leading);
     font-variant-numeric: tabular-nums;
     pointer-events: none;
   }
-  .atlas-bottom-nav__badge[data-tone="info"] { background: var(--atlas-color-status-info-solid-bg); color: var(--atlas-color-status-info-solid-text); }
+  .atlas-bottom-nav__badge[data-tone="info"] { background: var(--atlas-component-bottom-navigation-badge-info-bg); color: var(--atlas-component-bottom-navigation-badge-info-text); }
   /* Dot: no number, only the visually hidden text carries the meaning. */
   .atlas-bottom-nav__badge[data-variant="dot"] { min-inline-size: var(--atlas-density-space-px12); inline-size: var(--atlas-density-space-px12); block-size: var(--atlas-density-space-px12); padding: 0; }
 

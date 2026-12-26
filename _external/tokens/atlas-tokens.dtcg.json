@@ -13243,6 +13243,126 @@
       }
      }
     }
+   },
+   "text-active": {
+    "$type": "color",
+    "$value": "{color.text.primary}",
+    "$description": "Bottom navigation text active colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-text-active"
+     }
+    }
+   },
+   "border": {
+    "$type": "color",
+    "$value": "{color.border.default}",
+    "$description": "Bottom navigation border colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-border"
+     }
+    }
+   },
+   "indicator": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Bottom navigation indicator colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-indicator"
+     }
+    }
+   },
+   "nav-bg": {
+    "$type": "color",
+    "$value": "{color.bg.nav}",
+    "$description": "Bottom navigation nav bg colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-nav-bg"
+     }
+    }
+   },
+   "nav-text": {
+    "$type": "color",
+    "$value": "{color.text.on-nav-muted}",
+    "$description": "Bottom navigation nav text colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-nav-text"
+     }
+    }
+   },
+   "nav-text-active": {
+    "$type": "color",
+    "$value": "{color.text.on-nav}",
+    "$description": "Bottom navigation nav text active colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-nav-text-active"
+     }
+    }
+   },
+   "nav-focus-ring": {
+    "$type": "color",
+    "$value": "{color.border.focus-on-nav}",
+    "$description": "Bottom navigation nav focus ring colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-nav-focus-ring"
+     }
+    }
+   },
+   "hover-bg": {
+    "$type": "color",
+    "$value": "{color.bg.hover}",
+    "$description": "Bottom navigation hover bg colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-hover-bg"
+     }
+    }
+   },
+   "selected-bg": {
+    "$type": "color",
+    "$value": "{color.bg.selected}",
+    "$description": "Bottom navigation selected bg colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-selected-bg"
+     }
+    }
+   },
+   "badge-text": {
+    "$type": "color",
+    "$value": "{color.status.danger.solid-text}",
+    "$description": "Bottom navigation badge text colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-badge-text"
+     }
+    }
+   },
+   "badge-info-bg": {
+    "$type": "color",
+    "$value": "{color.status.info.solid-bg}",
+    "$description": "Bottom navigation badge info bg colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-badge-info-bg"
+     }
+    }
+   },
+   "badge-info-text": {
+    "$type": "color",
+    "$value": "{color.status.info.solid-text}",
+    "$description": "Bottom navigation badge info text colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-navigation-badge-info-text"
+     }
+    }
    }
   },
   "bottom-sheet": {

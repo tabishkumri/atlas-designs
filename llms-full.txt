@@ -1,6 +1,6 @@
-# Atlas Design 1.88.0, full documentation
+# Atlas Design 1.89.0, full documentation
 
-# Atlas Design 1.88.0: Overview
+# Atlas Design 1.89.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 551 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 563 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 551 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 563 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.88.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.89.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.88.0: Components
+# Atlas Design 1.89.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1776,14 +1776,14 @@ Bottom navigation bar of 3 to 5 top-level destinations for small screens: active
 - **Type:** component. **CSS section:** `bottom-navigation`. **JS enhancer:** `bottom-navigation`. **Native base:** <nav> + links. **Status:** stable.
 - **Anatomy:** `.atlas-bottom-nav`, `.atlas-bottom-nav__list`, `.atlas-bottom-nav__item`, `.atlas-bottom-nav__icon`, `.atlas-bottom-nav__label`, `.atlas-bottom-nav__badge` (optional)
 - **Variants:** `data-variant` nav / dot; `data-position` fixed / end; `data-contain` (present); `data-hide-at` sm / md / lg
-- **States:** current (`[aria-current]`), hover (`:hover`), focus (`:focus-visible`), badge-dot (`.atlas-bottom-nav__badge[data-variant=dot]`)
+- **States:** current (`the item carries aria-current: the text darkens, a bar sits on its top edge and a pill shows behind the icon (shape and position too, not colour alone)`), hover (`the item text darkens; on the surface variant a hover fill appears and on the nav surface the label underlines`), focus (`:focus-visible draws the shared 2px focus ring inside the item; on the nav surface it takes the on-nav focus colour`), badge (`a badge sits at the icon corner with a surface-coloured ring; a dot badge carries only visually hidden text`)
 - **Keyboard:** Tab / Shift+Tab: Move between destinations; Enter: Follow the link (button items: Enter or Space)
-- **Accessibility:** Navigation landmark with links (not a tablist); min target item >= 64px tall, full width / destination count. Label the nav (aria-label): a page may have several navigation landmarks Labels are always visible; icons are decorative (aria-hidden) Active destination is aria-current="page" and is shown by a bar, a pill and darker text, not colour alone Badge text is real text. Add visually hidden words ("3 unread") so the count has a meaning; a dot badge needs hidden text viewport-fit=cover is needed for the safe-area inset to apply on notched phones
+- **Accessibility:** Navigation landmark with links (not a tablist); min target item >= 64px tall, full width / destination count. Label the nav (aria-label): a page may have several navigation landmarks Labels are always visible; icons are decorative (aria-hidden) Active destination is aria-current="page" and is shown by a bar, a pill and darker text, not colour alone Badge text is real text. Add visually hidden words ("3 unread") so the count has a meaning; a dot badge needs hidden text viewport-fit=cover is needed for the safe-area inset to apply on notched phones Items are links, not tabs: Tab visits every destination and arrow keys do not move between them data-atlas-select="off" disables the enhancer's selection hook when the app owns routing
 - **Events:** `atlas:select`
 - **API:** attributes `data-position="fixed"`, `data-contain`, `data-hide-at="sm\|md\|lg"`, `data-atlas-current="auto"`, `data-atlas-select="off"`, `data-atlas-value (item)`; cssHooks `--atlas-bottom-nav-offset (set on :root while a fixed bar is visible; fab reads it)`
-- **Do:** Use 3 to 5 top-level destinations of equal importance; Keep every label visible and short; Set aria-current="page" on the current destination
-- **Don't:** Use it for actions (use a FAB or toolbar); Put more than 5 items in it (use a sidenav or More page); Use a badge with no text alternative
-- **Notes:** <nav class="atlas-bottom-nav" aria-label="Primary"> with ul.atlas-bottom-nav__list. Item: a.atlas-bottom-nav__item > .__icon (svg) + .__label. Current: aria-current="page" on the item. Pin to the screen: data-position="fixed"; hide on desktop: data-hide-at="md". Choosing (Which navigation?): Main navigation on a phone, 3 to 5 places? → Bottom navigation (<nav class="atlas-bottom-nav">).
+- **Do:** Use 3 to 5 top-level destinations of equal importance; Keep every label visible and short; Set aria-current="page" on the current destination; Give the nav an aria-label and a badge a text alternative
+- **Don't:** Use it for actions (use a FAB or toolbar); Put more than 5 items in it (use a sidenav or More page); Use a badge with no text alternative; Use it as a tablist or for page-level tabs
+- **Notes:** <nav class="atlas-bottom-nav" aria-label="Primary"> with ul.atlas-bottom-nav__list. Item: a.atlas-bottom-nav__item > .__icon (svg, aria-hidden) + .__label. Current: aria-current="page" on the item. Pin to the screen: data-position="fixed" (data-contain inside a frame); hide on desktop: data-hide-at="md". Nav surface: data-variant="nav"; dot badge: data-variant="dot" on .__badge. Choosing (Which navigation?): Main navigation on a phone, 3 to 5 places? → Bottom navigation (<nav class="atlas-bottom-nav">).
 - **Related:** navbar, sidenav, tabs, fab
 
 Four destinations (contained preview):
@@ -4084,7 +4084,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.88.0: Tokens
+# Atlas Design 1.89.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5572,7 +5572,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 551 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 563 tokens across 116 components.
 
 ### button
 
@@ -6201,6 +6201,18 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-bottom-navigation-bottom-nav-bg` | `--atlas-color-bg-surface` | `#ffffff` | Bottom navigation bottom nav fill. |
 | `--atlas-component-bottom-navigation-bottom-nav-text` | `--atlas-color-text-secondary` | `#2d3135` | Bottom navigation bottom nav text and icon ink. |
 | `--atlas-component-bottom-navigation-badge-bg` | `--atlas-color-status-danger-solid-bg` | `#d5322f` | Bottom navigation badge fill. |
+| `--atlas-component-bottom-navigation-text-active` | `--atlas-color-text-primary` | `#1a1d20` | Bottom navigation text active colour. |
+| `--atlas-component-bottom-navigation-border` | `--atlas-color-border-default` | `#dbdee1` | Bottom navigation border colour. |
+| `--atlas-component-bottom-navigation-indicator` | `--atlas-color-action-primary-bg` | `#05588c` | Bottom navigation indicator colour. |
+| `--atlas-component-bottom-navigation-nav-bg` | `--atlas-color-bg-nav` | `#35274c` | Bottom navigation nav bg colour. |
+| `--atlas-component-bottom-navigation-nav-text` | `--atlas-color-text-on-nav-muted` | `#ebedef` | Bottom navigation nav text colour. |
+| `--atlas-component-bottom-navigation-nav-text-active` | `--atlas-color-text-on-nav` | `#ffffff` | Bottom navigation nav text active colour. |
+| `--atlas-component-bottom-navigation-nav-focus-ring` | `--atlas-color-border-focus-on-nav` | `#84c7ff` | Bottom navigation nav focus ring colour. |
+| `--atlas-component-bottom-navigation-hover-bg` | `--atlas-color-bg-hover` | `#ebedef` | Bottom navigation hover bg colour. |
+| `--atlas-component-bottom-navigation-selected-bg` | `--atlas-color-bg-selected` | `#dff0ff` | Bottom navigation selected bg colour. |
+| `--atlas-component-bottom-navigation-badge-text` | `--atlas-color-status-danger-solid-text` | `#ffffff` | Bottom navigation badge text colour. |
+| `--atlas-component-bottom-navigation-badge-info-bg` | `--atlas-color-status-info-solid-bg` | `#005759` | Bottom navigation badge info bg colour. |
+| `--atlas-component-bottom-navigation-badge-info-text` | `--atlas-color-status-info-solid-text` | `#ffffff` | Bottom navigation badge info text colour. |
 
 ### bottom-sheet
 
@@ -6888,7 +6900,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.88.0: Accessibility
+# Atlas Design 1.89.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7042,7 +7054,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
 | 1.4.1 | 30 components |
 | 1.4.2 | media |
-| 1.4.3 | 30 components |
+| 1.4.3 | 31 components |
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
@@ -7059,7 +7071,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 2.4.4 | bottom-navigation, link, pagination, notification-row |
 | 2.4.5 | toc |
 | 2.4.6 | page-header, prose, row-actions, hero |
-| 2.4.7 | 51 components |
+| 2.4.7 | 52 components |
 | 2.4.8 | breadcrumb, sidenav, toc |
 | 2.4.10 | prose |
 | 2.4.11 | 16 components |
@@ -7207,7 +7219,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.88.0: Governance
+# Atlas Design 1.89.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7215,7 +7227,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.88.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.89.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7283,7 +7295,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.88.0: Platforms
+# Atlas Design 1.89.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7291,7 +7303,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.88.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.89.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

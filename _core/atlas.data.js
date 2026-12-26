@@ -22524,19 +22524,19 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "current",
-     "how": "[aria-current]"
+     "how": "the item carries aria-current: the text darkens, a bar sits on its top edge and a pill shows behind the icon (shape and position too, not colour alone)"
     },
     {
      "name": "hover",
-     "how": ":hover"
+     "how": "the item text darkens; on the surface variant a hover fill appears and on the nav surface the label underlines"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible draws the shared 2px focus ring inside the item; on the nav surface it takes the on-nav focus colour"
     },
     {
-     "name": "badge-dot",
-     "how": ".atlas-bottom-nav__badge[data-variant=dot]"
+     "name": "badge",
+     "how": "a badge sits at the icon corner with a surface-coloured ring; a dot badge carries only visually hidden text"
     }
    ],
    "tokens": [
@@ -22545,21 +22545,21 @@ window.ATLAS_DATA = {
     "--atlas-border-heavy",
     "--atlas-border-none",
     "--atlas-bottom-nav-offset",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-nav",
-    "--atlas-color-bg-selected",
-    "--atlas-color-border-default",
-    "--atlas-color-border-focus-on-nav",
-    "--atlas-color-status-danger-solid-text",
-    "--atlas-color-status-info-solid-bg",
-    "--atlas-color-status-info-solid-text",
-    "--atlas-color-text-on-nav",
-    "--atlas-color-text-on-nav-muted",
-    "--atlas-color-text-primary",
     "--atlas-component-bottom-navigation-badge-bg",
+    "--atlas-component-bottom-navigation-badge-info-bg",
+    "--atlas-component-bottom-navigation-badge-info-text",
+    "--atlas-component-bottom-navigation-badge-text",
+    "--atlas-component-bottom-navigation-border",
     "--atlas-component-bottom-navigation-bottom-nav-bg",
     "--atlas-component-bottom-navigation-bottom-nav-text",
+    "--atlas-component-bottom-navigation-hover-bg",
+    "--atlas-component-bottom-navigation-indicator",
+    "--atlas-component-bottom-navigation-nav-bg",
+    "--atlas-component-bottom-navigation-nav-focus-ring",
+    "--atlas-component-bottom-navigation-nav-text",
+    "--atlas-component-bottom-navigation-nav-text-active",
+    "--atlas-component-bottom-navigation-selected-bg",
+    "--atlas-component-bottom-navigation-text-active",
     "--atlas-density-space-px12",
     "--atlas-density-space-px2",
     "--atlas-density-space-px28",
@@ -22574,8 +22574,7 @@ window.ATLAS_DATA = {
     "--atlas-size-tap-target",
     "--atlas-space-page-gutter",
     "--atlas-typography-body-small-leading",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-display-large-leading"
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Navigation landmark with links (not a tablist)",
@@ -22586,9 +22585,11 @@ window.ATLAS_DATA = {
     ],
     "wcag": [
      "1.3.1",
+     "1.4.3",
      "1.4.11",
      "2.4.1",
      "2.4.4",
+     "2.4.7",
      "2.4.11",
      "2.5.8",
      "4.1.2"
@@ -22599,7 +22600,9 @@ window.ATLAS_DATA = {
      "Labels are always visible; icons are decorative (aria-hidden)",
      "Active destination is aria-current=\"page\" and is shown by a bar, a pill and darker text, not colour alone",
      "Badge text is real text. Add visually hidden words (\"3 unread\") so the count has a meaning; a dot badge needs hidden text",
-     "viewport-fit=cover is needed for the safe-area inset to apply on notched phones"
+     "viewport-fit=cover is needed for the safe-area inset to apply on notched phones",
+     "Items are links, not tabs: Tab visits every destination and arrow keys do not move between them",
+     "data-atlas-select=\"off\" disables the enhancer's selection hook when the app owns routing"
     ]
    },
    "keyboard": [
@@ -22649,12 +22652,14 @@ window.ATLAS_DATA = {
     "do": [
      "Use 3 to 5 top-level destinations of equal importance",
      "Keep every label visible and short",
-     "Set aria-current=\"page\" on the current destination"
+     "Set aria-current=\"page\" on the current destination",
+     "Give the nav an aria-label and a badge a text alternative"
     ],
     "dont": [
      "Use it for actions (use a FAB or toolbar)",
      "Put more than 5 items in it (use a sidenav or More page)",
-     "Use a badge with no text alternative"
+     "Use a badge with no text alternative",
+     "Use it as a tablist or for page-level tabs"
     ]
    },
    "related": [
@@ -22666,9 +22671,10 @@ window.ATLAS_DATA = {
    "ai": {
     "usageHints": [
      "<nav class=\"atlas-bottom-nav\" aria-label=\"Primary\"> with ul.atlas-bottom-nav__list",
-     "Item: a.atlas-bottom-nav__item > .__icon (svg) + .__label",
+     "Item: a.atlas-bottom-nav__item > .__icon (svg, aria-hidden) + .__label",
      "Current: aria-current=\"page\" on the item",
-     "Pin to the screen: data-position=\"fixed\"; hide on desktop: data-hide-at=\"md\"",
+     "Pin to the screen: data-position=\"fixed\" (data-contain inside a frame); hide on desktop: data-hide-at=\"md\"",
+     "Nav surface: data-variant=\"nav\"; dot badge: data-variant=\"dot\" on .__badge",
      "Choosing (Which navigation?): Main navigation on a phone, 3 to 5 places? → Bottom navigation (<nav class=\"atlas-bottom-nav\">)."
     ],
     "whenToUse": "Primary navigation between 3 to 5 top-level views on phones and small tablets.",
@@ -36390,7 +36396,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 551,
+   "componentTokens": 563,
    "contracts": 116
   }
  },
@@ -36962,6 +36968,11 @@ window.ATLAS_DATA = {
    "version": "1.88.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.88.0: component review fixes for banner (49 of 116), first pass. The banner text moves from the heading-h6 role to body-base and the icon and dismiss margins read the body-base leading instead of the pull-quote leading; the six tone discs and their soft washes move to seventeen new component tokens (the neutral glyph reads the root fill token, since the build keeps one token per value) beside the three root tokens, and the spec token list follows the stylesheet; states read as prose and cover hidden, the dismiss hover and focus; the WCAG list gains 1.4.11 and 2.4.7; the keyboard table adds Tab; Do's, Don'ts, notes and usage hints are expanded."
+  },
+  {
+   "version": "1.89.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.89.0: component review fixes for bottom-navigation (50 of 116), first pass. Twelve new component tokens take the active ink, outline, indicator bar, the nav surface set (fill, muted ink, active ink and focus ring; the indicator reads the active ink token, since the build keeps one token per value), the hover fill, the selected pill and the badge ink for both the danger and the info tone, and the spec token list follows the stylesheet; the badge stops borrowing the display-large leading and reads the body-small leading; states read as prose and cover current, hover, focus and the badge; the WCAG list gains 1.4.3 and 2.4.7; the notes add the link-versus-tablist behaviour and data-atlas-select; Do's, Don'ts and usage hints are expanded."
   }
  ],
  "colorPalettes": {

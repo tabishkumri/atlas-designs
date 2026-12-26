@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "bottom-navigation",
   "version": "1.0.0",
-  "atlas": "1.88.0",
+  "atlas": "1.89.0",
   "status": "stable",
   "description": "Bottom navigation bar of 3 to 5 top-level destinations for small screens: active state, badges, safe-area inset, optional hide on large screens.",
   "root": {
@@ -104,16 +104,16 @@
   },
   "states": {
     "current": {
-      "selector": "[aria-current]"
+      "selector": "the item carries aria-current: the text darkens, a bar sits on its top edge and a pill shows behind the icon (shape and position too, not colour alone)"
     },
     "hover": {
-      "selector": ":hover"
+      "selector": "the item text darkens; on the surface variant a hover fill appears and on the nav surface the label underlines"
     },
     "focus": {
-      "selector": ":focus-visible"
+      "selector": ":focus-visible draws the shared 2px focus ring inside the item; on the nav surface it takes the on-nav focus colour"
     },
-    "badge-dot": {
-      "selector": ".atlas-bottom-nav__badge[data-variant=dot]"
+    "badge": {
+      "selector": "a badge sits at the icon corner with a surface-coloured ring; a dot badge carries only visually hidden text"
     }
   },
   "a11y": {
@@ -137,9 +137,11 @@
     ],
     "wcag": [
       "1.3.1",
+      "1.4.3",
       "1.4.11",
       "2.4.1",
       "2.4.4",
+      "2.4.7",
       "2.4.11",
       "2.5.8",
       "4.1.2"
@@ -150,7 +152,9 @@
       "Labels are always visible; icons are decorative (aria-hidden)",
       "Active destination is aria-current=\"page\" and is shown by a bar, a pill and darker text, not colour alone",
       "Badge text is real text. Add visually hidden words (\"3 unread\") so the count has a meaning; a dot badge needs hidden text",
-      "viewport-fit=cover is needed for the safe-area inset to apply on notched phones"
+      "viewport-fit=cover is needed for the safe-area inset to apply on notched phones",
+      "Items are links, not tabs: Tab visits every destination and arrow keys do not move between them",
+      "data-atlas-select=\"off\" disables the enhancer's selection hook when the app owns routing"
     ]
   },
   "events": [
@@ -162,14 +166,27 @@
   "tokens": [
     "--atlas-component-bottom-navigation-bottom-nav-bg",
     "--atlas-component-bottom-navigation-bottom-nav-text",
-    "--atlas-component-bottom-navigation-badge-bg"
+    "--atlas-component-bottom-navigation-badge-bg",
+    "--atlas-component-bottom-navigation-text-active",
+    "--atlas-component-bottom-navigation-border",
+    "--atlas-component-bottom-navigation-indicator",
+    "--atlas-component-bottom-navigation-nav-bg",
+    "--atlas-component-bottom-navigation-nav-text",
+    "--atlas-component-bottom-navigation-nav-text-active",
+    "--atlas-component-bottom-navigation-nav-focus-ring",
+    "--atlas-component-bottom-navigation-hover-bg",
+    "--atlas-component-bottom-navigation-selected-bg",
+    "--atlas-component-bottom-navigation-badge-text",
+    "--atlas-component-bottom-navigation-badge-info-bg",
+    "--atlas-component-bottom-navigation-badge-info-text"
   ],
   "ai": {
     "usageHints": [
       "<nav class=\"atlas-bottom-nav\" aria-label=\"Primary\"> with ul.atlas-bottom-nav__list",
-      "Item: a.atlas-bottom-nav__item > .__icon (svg) + .__label",
+      "Item: a.atlas-bottom-nav__item > .__icon (svg, aria-hidden) + .__label",
       "Current: aria-current=\"page\" on the item",
-      "Pin to the screen: data-position=\"fixed\"; hide on desktop: data-hide-at=\"md\"",
+      "Pin to the screen: data-position=\"fixed\" (data-contain inside a frame); hide on desktop: data-hide-at=\"md\"",
+      "Nav surface: data-variant=\"nav\"; dot badge: data-variant=\"dot\" on .__badge",
       "Choosing (Which navigation?): Main navigation on a phone, 3 to 5 places? → Bottom navigation (<nav class=\"atlas-bottom-nav\">)."
     ],
     "whenToUse": "Primary navigation between 3 to 5 top-level views on phones and small tablets.",

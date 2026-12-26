@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "sparkline",
- "atlas": "1.88.0",
+ "atlas": "1.89.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-sparkline",

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "kbd",
   "version": "1.0.0",
-  "atlas": "1.88.0",
+  "atlas": "1.89.0",
   "status": "stable",
   "description": "Inline key display on native <kbd>: single keys, combos, sizes and an optional platform-aware symbol mode with accessible spoken names.",
   "root": {

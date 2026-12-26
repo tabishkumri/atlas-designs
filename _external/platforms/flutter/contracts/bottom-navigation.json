@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "bottom-navigation",
- "atlas": "1.88.0",
+ "atlas": "1.89.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-bottom-nav",
@@ -84,16 +84,16 @@
  },
  "states": {
   "current": {
-   "selector": "[aria-current]"
+   "selector": "the item carries aria-current: the text darkens, a bar sits on its top edge and a pill shows behind the icon (shape and position too, not colour alone)"
   },
   "hover": {
-   "selector": ":hover"
+   "selector": "the item text darkens; on the surface variant a hover fill appears and on the nav surface the label underlines"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible draws the shared 2px focus ring inside the item; on the nav surface it takes the on-nav focus colour"
   },
-  "badge-dot": {
-   "selector": ".atlas-bottom-nav__badge[data-variant=dot]"
+  "badge": {
+   "selector": "a badge sits at the icon corner with a surface-coloured ring; a dot badge carries only visually hidden text"
   }
  },
  "slots": {
@@ -161,9 +161,11 @@
   ],
   "wcag": [
    "1.3.1",
+   "1.4.3",
    "1.4.11",
    "2.4.1",
    "2.4.4",
+   "2.4.7",
    "2.4.11",
    "2.5.8",
    "4.1.2"
@@ -174,7 +176,9 @@
    "Labels are always visible; icons are decorative (aria-hidden)",
    "Active destination is aria-current=\"page\" and is shown by a bar, a pill and darker text, not colour alone",
    "Badge text is real text. Add visually hidden words (\"3 unread\") so the count has a meaning; a dot badge needs hidden text",
-   "viewport-fit=cover is needed for the safe-area inset to apply on notched phones"
+   "viewport-fit=cover is needed for the safe-area inset to apply on notched phones",
+   "Items are links, not tabs: Tab visits every destination and arrow keys do not move between them",
+   "data-atlas-select=\"off\" disables the enhancer's selection hook when the app owns routing"
   ]
  },
  "tokens": [
@@ -192,6 +196,66 @@
    "ref": "--atlas-component-bottom-navigation-badge-bg",
    "semantic": "color.status.danger.solid-bg",
    "token": "colorStatusDangerSolidBg"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-text-active",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-indicator",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-nav-bg",
+   "semantic": "color.bg.nav",
+   "token": "colorBgNav"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-nav-text",
+   "semantic": "color.text.on-nav-muted",
+   "token": "colorTextOnNavMuted"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-nav-text-active",
+   "semantic": "color.text.on-nav",
+   "token": "colorTextOnNav"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-nav-focus-ring",
+   "semantic": "color.border.focus-on-nav",
+   "token": "colorBorderFocusOnNav"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-hover-bg",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-selected-bg",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-badge-text",
+   "semantic": "color.status.danger.solid-text",
+   "token": "colorStatusDangerSolidText"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-badge-info-bg",
+   "semantic": "color.status.info.solid-bg",
+   "token": "colorStatusInfoSolidBg"
+  },
+  {
+   "ref": "--atlas-component-bottom-navigation-badge-info-text",
+   "semantic": "color.status.info.solid-text",
+   "token": "colorStatusInfoSolidText"
   }
  ]
 }
