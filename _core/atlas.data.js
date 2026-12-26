@@ -24914,28 +24914,32 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "hover",
-     "how": ":hover"
+     "how": "the underline thickens to the emphasis width and the ink moves to the hover colour"
     },
     {
      "name": "visited",
-     "how": ":visited"
+     "how": ":visited on a link with data-visited shows the accent ink"
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=true]"
+     "how": "aria-disabled=\"true\" shows the disabled ink, a dotted underline and not-allowed cursor; the link is still focusable"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible draws the 2px focus ring in the focus colour"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-color-border-focus",
-    "--atlas-color-text-accent",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-inverse",
-    "--atlas-color-text-primary",
+    "--atlas-component-link-disabled-text",
+    "--atlas-component-link-inverse-text",
+    "--atlas-component-link-root-focus",
     "--atlas-component-link-root-text",
     "--atlas-component-link-root-text-hover",
     "--atlas-component-link-root-text-subtle",
+    "--atlas-component-link-subtle-text-hover",
+    "--atlas-component-link-visited-text",
     "--atlas-density-space-px2",
     "--atlas-focus-ring-offset",
     "--atlas-motion-duration-fast",
@@ -24957,13 +24961,16 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.4.4",
      "2.4.7",
-     "3.2.5"
+     "3.2.5",
+     "1.4.11",
+     "2.4.11"
     ],
     "minTarget": "exempt when inline in text",
     "notes": [
-     "Underline is never removed",
+     "Underline is never removed (1.4.1); hover only thickens it",
      "External links: icon plus sr-only \"(opens in a new tab)\"",
-     "An element that does an action is a button, not a link"
+     "An element that does an action is a button, not a link",
+     "A disabled link keeps its place in the tab order so the aria-disabled state reaches every user"
     ]
    },
    "keyboard": [
@@ -24992,7 +24999,8 @@ window.ATLAS_DATA = {
    "doDont": {
     "do": [
      "Use descriptive text (\"View statement\")",
-     "Warn about new tabs"
+     "Warn about new tabs with the icon and the hidden text",
+     "Keep data-visited for long lists of visited links"
     ],
     "dont": [
      "Use \"click here\"",
@@ -36502,7 +36510,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 615,
+   "componentTokens": 620,
    "contracts": 116
   }
  },
@@ -37124,6 +37132,11 @@ window.ATLAS_DATA = {
    "version": "1.98.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.98.0: component review fixes for lightbox (59 of 116), first pass. The spec a11y block was broken: it held a list of key names instead of values, so the contract shipped with role generic and no WCAG list; it is now a full a11y object (dialog role, aria-label and aria-labelledby, live region, eight criteria, notes) and the regenerated contract follows. The viewer text moves from the heading-h6 role to body-base; the backdrop and overlay fill, the on-nav muted and active ink, the focus ring, the thumbnail outline and its hover colour move to five new component tokens (the active on-nav ink reads the root text token, since the build keeps one token per value), and the spec token list follows the stylesheet; states read as prose and cover open, zoomed, loading, error, disabled and focus; Do's and Don'ts are expanded."
+  },
+  {
+   "version": "1.99.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.99.0: component review fixes for link (60 of 116), first pass. The focus ring, the subtle hover ink, the inverse ink, the visited ink and the disabled ink move to five new component tokens (the inverse text is one token read twice), and the spec token list follows the stylesheet; states read as prose and cover hover, visited, disabled and focus; the WCAG list gains 1.4.11 and 2.4.11; the notes, Do's and Don'ts are expanded."
   }
  ],
  "colorPalettes": {

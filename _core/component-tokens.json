@@ -4913,6 +4913,58 @@
       "cssVar": "--atlas-component-link-root-text-subtle"
      }
     }
+   },
+   "focus": {
+    "$type": "color",
+    "$value": "{color.border.focus}",
+    "$description": "Focus ring outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-link-root-focus"
+     }
+    }
+   }
+  },
+  "subtle": {
+   "text-hover": {
+    "$type": "color",
+    "$value": "{color.text.primary}",
+    "$description": "Subtle link ink on hover.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-link-subtle-text-hover"
+     }
+    }
+   }
+  },
+  "inverse-text": {
+   "$type": "color",
+   "$value": "{color.text.inverse}",
+   "$description": "Inverse link ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-link-inverse-text"
+    }
+   }
+  },
+  "visited-text": {
+   "$type": "color",
+   "$value": "{color.text.accent}",
+   "$description": "Visited link ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-link-visited-text"
+    }
+   }
+  },
+  "disabled-text": {
+   "$type": "color",
+   "$value": "{color.text.disabled}",
+   "$description": "Disabled link ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-link-disabled-text"
+    }
    }
   }
  },

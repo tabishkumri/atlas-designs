@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "link",
   "version": "1.0.0",
-  "atlas": "1.98.0",
+  "atlas": "1.99.0",
   "status": "stable",
   "description": "Text link with a retained underline, hover and visited options, subtle and inverse variants, external-link icon with hidden text.",
   "root": {
@@ -47,13 +47,16 @@
   },
   "states": {
     "hover": {
-      "selector": ":hover"
+      "selector": "the underline thickens to the emphasis width and the ink moves to the hover colour"
     },
     "visited": {
-      "selector": ":visited"
+      "selector": ":visited on a link with data-visited shows the accent ink"
     },
     "disabled": {
-      "selector": "[aria-disabled=true]"
+      "selector": "aria-disabled=\"true\" shows the disabled ink, a dotted underline and not-allowed cursor; the link is still focusable"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the 2px focus ring in the focus colour"
     }
   },
   "a11y": {
@@ -76,20 +79,28 @@
       "2.1.1",
       "2.4.4",
       "2.4.7",
-      "3.2.5"
+      "3.2.5",
+      "1.4.11",
+      "2.4.11"
     ],
     "minTarget": "exempt when inline in text",
     "notes": [
-      "Underline is never removed",
+      "Underline is never removed (1.4.1); hover only thickens it",
       "External links: icon plus sr-only \"(opens in a new tab)\"",
-      "An element that does an action is a button, not a link"
+      "An element that does an action is a button, not a link",
+      "A disabled link keeps its place in the tab order so the aria-disabled state reaches every user"
     ]
   },
   "events": [],
   "tokens": [
     "--atlas-component-link-root-text",
     "--atlas-component-link-root-text-hover",
-    "--atlas-component-link-root-text-subtle"
+    "--atlas-component-link-root-text-subtle",
+    "--atlas-component-link-root-focus",
+    "--atlas-component-link-subtle-text-hover",
+    "--atlas-component-link-inverse-text",
+    "--atlas-component-link-visited-text",
+    "--atlas-component-link-disabled-text"
   ],
   "ai": {
     "usageHints": [

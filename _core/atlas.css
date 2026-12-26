@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.98.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.99.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1734,6 +1734,11 @@
     --atlas-component-link-root-text: var(--atlas-color-text-link);
     --atlas-component-link-root-text-hover: var(--atlas-color-text-link-hover);
     --atlas-component-link-root-text-subtle: var(--atlas-color-text-secondary);
+    --atlas-component-link-root-focus: var(--atlas-color-border-focus);
+    --atlas-component-link-subtle-text-hover: var(--atlas-color-text-primary);
+    --atlas-component-link-inverse-text: var(--atlas-color-text-inverse);
+    --atlas-component-link-visited-text: var(--atlas-color-text-accent);
+    --atlas-component-link-disabled-text: var(--atlas-color-text-disabled);
     --atlas-component-menu-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-menu-root-text: var(--atlas-color-text-primary);
     --atlas-component-menu-root-border: var(--atlas-color-border-default);
@@ -8058,13 +8063,13 @@
   .atlas-link:hover { color: var(--atlas-component-link-root-text-hover); text-decoration-thickness: var(--atlas-border-emphasis); }
 
   .atlas-link[data-variant="subtle"] { color: var(--atlas-component-link-root-text-subtle); }
-  .atlas-link:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
-  .atlas-link[data-variant="subtle"]:hover { color: var(--atlas-color-text-primary); }
-  .atlas-link[data-variant="inverse"] { color: var(--atlas-color-text-inverse); }
-  .atlas-link[data-variant="inverse"]:hover { color: var(--atlas-color-text-inverse); }
-  .atlas-link[data-visited]:visited { color: var(--atlas-color-text-accent); }
+  .atlas-link:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-component-link-root-focus); outline-offset: var(--atlas-focus-ring-offset); }
+  .atlas-link[data-variant="subtle"]:hover { color: var(--atlas-component-link-subtle-text-hover); }
+  .atlas-link[data-variant="inverse"] { color: var(--atlas-component-link-inverse-text); }
+  .atlas-link[data-variant="inverse"]:hover { color: var(--atlas-component-link-inverse-text); }
+  .atlas-link[data-visited]:visited { color: var(--atlas-component-link-visited-text); }
 
-  .atlas-link[aria-disabled="true"] { color: var(--atlas-color-text-disabled); cursor: not-allowed; text-decoration-style: dotted; }
+  .atlas-link[aria-disabled="true"] { color: var(--atlas-component-link-disabled-text); cursor: not-allowed; text-decoration-style: dotted; }
 
   /* External link icon: an inline SVG with this class, followed by visually hidden text such as "(opens in a new tab)". */
   .atlas-link__icon {

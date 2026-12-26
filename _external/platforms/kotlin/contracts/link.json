@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "link",
- "atlas": "1.98.0",
+ "atlas": "1.99.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-link",
@@ -46,13 +46,16 @@
  },
  "states": {
   "hover": {
-   "selector": ":hover"
+   "selector": "the underline thickens to the emphasis width and the ink moves to the hover colour"
   },
   "visited": {
-   "selector": ":visited"
+   "selector": ":visited on a link with data-visited shows the accent ink"
   },
   "disabled": {
-   "selector": "[aria-disabled=true]"
+   "selector": "aria-disabled=\"true\" shows the disabled ink, a dotted underline and not-allowed cursor; the link is still focusable"
+  },
+  "focus": {
+   "selector": ":focus-visible draws the 2px focus ring in the focus colour"
   }
  },
  "slots": {
@@ -91,13 +94,16 @@
    "2.1.1",
    "2.4.4",
    "2.4.7",
-   "3.2.5"
+   "3.2.5",
+   "1.4.11",
+   "2.4.11"
   ],
   "minTarget": "exempt when inline in text",
   "notes": [
-   "Underline is never removed",
+   "Underline is never removed (1.4.1); hover only thickens it",
    "External links: icon plus sr-only \"(opens in a new tab)\"",
-   "An element that does an action is a button, not a link"
+   "An element that does an action is a button, not a link",
+   "A disabled link keeps its place in the tab order so the aria-disabled state reaches every user"
   ]
  },
  "tokens": [
@@ -115,6 +121,31 @@
    "ref": "--atlas-component-link-root-text-subtle",
    "semantic": "color.text.secondary",
    "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-link-root-focus",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-link-subtle-text-hover",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-link-inverse-text",
+   "semantic": "color.text.inverse",
+   "token": "colorTextInverse"
+  },
+  {
+   "ref": "--atlas-component-link-visited-text",
+   "semantic": "color.text.accent",
+   "token": "colorTextAccent"
+  },
+  {
+   "ref": "--atlas-component-link-disabled-text",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
   }
  ]
 }
