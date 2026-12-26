@@ -11,6 +11,8 @@ concluded success at 2026-12-25T02:50:37Z (the `visual` job is `continue-on-erro
 known Linux-vs-macOS fonts only); the two review commits before it, `cf3ed2d` (run 51711508266) and
 `6b41a05` (run 51711447127), also passed `ci`.
 
+Resolution: applied in Atlas Design 1.79.0 (commit `90845b6c`). All findings F1-F14 are fixed; the tone hover tokens stay color-mix expressions over the tone component tokens (the token validator accepts only calc, clamp and em expressions), so the hover colour is still overridable through the tone bg and thumb tokens.
+
 ## 39. switch (reviewed 25 Dec 2026)
 
 Source read at main `3aca5bd` (Atlas 1.67.8): spec in `_core/atlas.data.js`, contract
@@ -65,6 +67,7 @@ standard themes anyway, because `color.border.strong` equals `color.border.input
 light, both neutral.300 in dark) — the same systemic token equality already recorded under checkbox F3
 and radio-group F1.
 
+Status: fixed in 1.79.0 (90845b6c). Both hover rules exclude `:disabled`, `[aria-invalid="true"]`, `:user-invalid` (and the off hover `[aria-busy="true"]`), and the three tone checked and tone hover rules exclude disabled, invalid and user-invalid, so disabled, invalid and hover no longer override each other.
 ### F2 (medium, RTL): the checked thumb slides the wrong way in right-to-left layouts
 
 `inset-inline-start: 0` places the thumb at the inline start, which is the **right** edge in RTL, and
@@ -82,6 +85,7 @@ the translate:
 
 (the reduced-motion guard already covers this transition; re-prove checked and unchecked in an RTL page).
 
+Status: fixed in 1.79.0 (90845b6c). The input carries `--_dir: 1`, `:dir(rtl)` and `[dir="rtl"]` set it to -1, and the checked translate multiplies by `--_dir`, so the thumb crosses the track in right-to-left layouts.
 ### F3 (medium, hide-and-name bug): the state word joins the accessible name, and the state slot has no example
 
 `.atlas-switch__state` is in the anatomy, the CSS and the a11y notes ("Optional .atlas-switch__state shows
@@ -110,6 +114,7 @@ and the hint: "The state word is two spans inside .atlas-switch__state, [data-on
 shows the word that matches :checked, so it never drifts from the control." No example in the spec uses
 the state slot today.
 
+Status: fixed in 1.79.0 (90845b6c). The state anatomy entry and the new On/Off state word example mark the span aria-hidden, a note and usage hints explain the two [data-on] / [data-off] spans and the aria-hidden rule, and the state word is exercised by an example.
 ### F4 (medium, component tokens and semantic roles): hover, invalid and disabled colours bypass the component token layer, and invalid uses the button-fill role
 
 Section 23 draws the off-hover outline and thumb with `--atlas-color-border-strong`, the invalid outline
@@ -145,6 +150,7 @@ the core contract, docs and four native contracts carry them. Pick one hover dir
 the same pass: mixing a fixed light thumb ink into a dark track lightens it; the brand hover darkened the
 light-theme fill.
 
+Status: fixed in 1.79.0 (90845b6c). New component tokens: control.border-hover, control.invalid (color.border.danger), control.bg-disabled, control.border-disabled, control.thumb-disabled, root.text and state.text; the CSS reads them, the invalid role moves from the danger action fill to the danger border. The three tone hovers stay color-mix over the tone bg and thumb component tokens (the token validator accepts only calc, clamp and em expressions), so overriding those tokens restyles the hover too.
 ### F5 (low, semantic token roles): label text uses the heading role and the 24px floor uses an icon role
 
 - `.atlas-switch` sets `font-size: var(--atlas-typography-heading-h6-size)` and `line-height:
@@ -160,6 +166,7 @@ light-theme fill.
   `--atlas-typography-body-base-size`, `--atlas-typography-body-base-leading` and
   `--atlas-size-target-min`. (`--atlas-size-icon-lg` is not referenced anywhere else in section 23.)
 
+Status: fixed in 1.79.0 (90845b6c). The root uses body-base size and leading and the target-minimum floor; the spec token list swaps heading-h6 size and leading and icon-lg for body-base size and leading and target-min.
 ### F6 (medium, docs accuracy and behaviour): the loading state does not stop the switch from changing
 
 `aria-busy="true"` only dims the thumb (`opacity: var(--atlas-state-disabled)`) and sets `cursor:
@@ -178,6 +185,7 @@ and a usage hint "While aria-busy is set the thumb dims; pointer and Space chang
 for change and ignore it, or set disabled, until the save settles." (If pointer-events is not wanted,
 document the app-side duty in a11y.notes instead.)
 
+Status: fixed in 1.79.0 (90845b6c). The busy input sets pointer-events none, the root with a busy input gets cursor progress and pointer-events none, the off hover skips busy, and a usage hint says Space still toggles so the app should ignore change or set disabled until the save settles.
 ### F7 (low, accessibility metadata and notes): the aria list is one entry and the WCAG list misses focus and labelling
 
 - `a11y.aria` is `["aria-busy"]`; the invalid example itself uses `aria-invalid="true"` and
@@ -193,6 +201,7 @@ document the app-side duty in a11y.notes instead.)
   does nothing (unlike a button)". Rebuild so the docs, accessibility.md and the four native contracts
   print them.
 
+Status: fixed in 1.79.0 (90845b6c). aria is aria-busy, aria-describedby and aria-invalid; wcag adds 1.3.1, 2.4.7 and 3.3.1; notes add the state-word aria-hidden rule, the aria-invalid message pairing and the Space vs Enter behaviour.
 ### F8 (low, docs wording): the states list prints bare and bracketed selectors with no description
 
 Spec `states[].how` is `:checked`, `:disabled`, `[aria-busy="true"]`, `[aria-invalid="true"]`,
@@ -210,6 +219,7 @@ contract print `checked (:checked)`, `hover ([.atlas-switch:hover .atlas-switch_
 
 Rebuild so the contract, docs, accessibility.md and native contracts print the new states.
 
+Status: fixed in 1.79.0 (90845b6c). States are selector plus prose: checked, disabled, loading, invalid, hover and focus.
 ### F9 (low, examples): an active state that does not exist, a documentation paragraph in the copied markup, stray markup, and a missing state-word example
 
 - The sixth example is titled "Hover, active and focus", but section 23 defines only `:hover` and the
@@ -225,6 +235,7 @@ Rebuild so the contract, docs, accessibility.md and native contracts print the n
 - Add the "On/Off state word" example from F3, and use it in the docs preview so the state slot is
   exercised by the examples.
 
+Status: fixed in 1.79.0 (90845b6c). Hover and focus is retitled and its documentation hint is dropped; stray spaces are removed; Label at the start is no longer wrapped in atlas-stack; the On/Off state word example is added.
 ### F10 (low, docs: Do's, Don'ts and usage hints)
 
 `doDont` is one fragment each: do "Use for instant settings", don't "Use when a Save button is needed
@@ -241,6 +252,7 @@ Rebuild so the contract, docs, accessibility.md and native contracts print the n
   and give it two spans, [data-on] and [data-off]"; "aria-invalid turns the outline to the danger colour:
   add a .atlas-field__error message and link it with aria-describedby".
 
+Status: fixed in 1.79.0 (90845b6c). Do's cover labelling the setting, one label click target and instant settings; Don'ts cover the Save-button case and writing On/Off in the label; usage hints cover wrapping, root attributes, the state spans, aria-hidden and aria-invalid.
 ### F11 (low, component token docs): the six tone tokens all say "Switch checked track and thumb."
 
 `_core/component-tokens.json`: `switch.neutral-bg`, `neutral-thumb`, `success-bg`, `success-thumb`,
@@ -250,6 +262,7 @@ checked track fill (success tone).", "Switch thumb ink (success tone).", "Switch
 (danger tone).", "Switch thumb ink (danger tone)." (`control.thumb` "Switch thumb ink in the on state." is
 already accurate; describe the F4 additions in the same plain words.)
 
+Status: fixed in 1.79.0 (90845b6c). The six tone token descriptions now name their tone and whether they are the track fill or the thumb ink.
 ### F12 (low, native contracts): Open (systemic)
 
 The four generated native contracts mirror the core contract and their role rows are sound — Flutter
@@ -261,6 +274,7 @@ invalid or disabled visual states to native props (e.g. Flutter Switch's onChang
 disabled, Compose enabled = false). Open (systemic) until the build pass rebuilds them from the
 corrected spec.
 
+Status: fixed in 1.79.0 (90845b6c). The four native contracts are rebuilt from the corrected spec and carry the new aria and WCAG lists, the prose states and the 18 component tokens.
 ### F13 (medium, accessibility contrast): the invalid outline is invisible on a checked switch
 
 Once F1 restores the invalid outline on a checked default-tone switch, the outline is still the danger
@@ -286,6 +300,7 @@ the `aria-describedby` error message (F7) still names the problem. No current da
 reaches 3:1 against both checked fills (the light and dark fills point opposite ways), so a border
 colour swap cannot fix this alone.
 
+Status: fixed in 1.79.0 (90845b6c). The invalid state draws an outer ring (--atlas-border-emphasis solid, component invalid colour) with outline-offset from the focus offset token after the tone rules, so the cue sits on the surface at 4.85:1 light and 7.05:1 dark on a checked fill as well.
 ### F14 (low, CSS state consistency): the disabled state word stays at full strength
 
 `.atlas-switch:has(.atlas-switch__input:disabled) { color: var(--atlas-color-text-disabled); }` dims
@@ -301,6 +316,8 @@ and map it through the component `state.text-disabled` token from F4. The state 
 `--atlas-typography-body-small-size` and inherits the root 22px line height; set
 `--atlas-typography-body-small-leading` so it uses the full body-small role (add that token to the
 spec's `tokens` list).
+
+Status: fixed in 1.79.0 (90845b6c). The disabled state word inherits the disabled colour through `color: inherit` from the dimmed root, and the state span sets the body-small leading so it uses the full body-small role.
 
 ## Systemic notes from this pass
 
