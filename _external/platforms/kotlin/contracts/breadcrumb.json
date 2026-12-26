@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "breadcrumb",
- "atlas": "1.90.0",
+ "atlas": "1.91.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-breadcrumb",
@@ -38,7 +38,13 @@
  },
  "states": {
   "current": {
-   "selector": "[aria-current=page]"
+   "selector": "the last link carries aria-current=\"page\": it takes the primary ink, drops the underline and ignores pointer events"
+  },
+  "focus": {
+   "selector": ":focus-visible draws the shared 2px focus ring on a link"
+  },
+  "wrap": {
+   "selector": "the list wraps to a second line on narrow screens and the separator stays with its item"
   }
  },
  "slots": {
@@ -82,21 +88,30 @@
   "requiredAttrs": [],
   "keyboard": [
    {
+    "keys": "Tab / Shift+Tab",
+    "action": "Move between the trail links"
+   },
+   {
     "keys": "Enter",
-    "action": "Follow link"
+    "action": "Follow the focused link"
    }
   ],
   "wcag": [
    "1.3.1",
    "1.4.1",
+   "1.4.3",
    "2.1.1",
+   "2.4.7",
    "2.4.8",
    "2.5.8"
   ],
   "minTarget": "24px",
   "notes": [
    "ol with role=list keeps list semantics in Safari",
-   "Separator is not read by screen readers"
+   "Separator is not read by screen readers: it is drawn in CSS beside each item, not typed in HTML",
+   "The nav has an aria-label so several navigation landmarks can be told apart",
+   "The last item is the current page and is marked aria-current=\"page\"",
+   "Links are at least 24px tall and 44px on coarse pointers"
   ]
  },
  "tokens": [

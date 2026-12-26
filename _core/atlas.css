@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.90.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.91.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -7567,7 +7567,7 @@
     block-size: var(--atlas-size-icon-2xs);
     margin-inline-end: var(--atlas-density-space-px4);
     border-inline-end: var(--atlas-border-default) solid var(--atlas-component-breadcrumb-item-border);
-    border-block-end: var(--atlas-border-default) solid var(--atlas-color-text-secondary);
+    border-block-end: var(--atlas-border-default) solid var(--atlas-component-breadcrumb-item-border);
     rotate: calc(-45deg + (1 - var(--_dir)) * 90deg);
   }
 

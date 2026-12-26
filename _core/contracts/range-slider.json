@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "range-slider",
   "version": "1.0.0",
-  "atlas": "1.90.0",
+  "atlas": "1.91.0",
   "status": "stable",
   "description": "One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimum gap, ticks, vertical, form values from native range inputs.",
   "root": {

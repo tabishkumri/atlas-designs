@@ -23012,12 +23012,19 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "current",
-     "how": "[aria-current=page]"
+     "how": "the last link carries aria-current=\"page\": it takes the primary ink, drops the underline and ignores pointer events"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible draws the shared 2px focus ring on a link"
+    },
+    {
+     "name": "wrap",
+     "how": "the list wraps to a second line on narrow screens and the separator stays with its item"
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-text-secondary",
     "--atlas-component-breadcrumb-item-border",
     "--atlas-component-breadcrumb-link-text",
     "--atlas-component-breadcrumb-link-text-primary",
@@ -23041,20 +23048,29 @@ window.ATLAS_DATA = {
     "wcag": [
      "1.3.1",
      "1.4.1",
+     "1.4.3",
      "2.1.1",
+     "2.4.7",
      "2.4.8",
      "2.5.8"
     ],
     "minTarget": "24px",
     "notes": [
      "ol with role=list keeps list semantics in Safari",
-     "Separator is not read by screen readers"
+     "Separator is not read by screen readers: it is drawn in CSS beside each item, not typed in HTML",
+     "The nav has an aria-label so several navigation landmarks can be told apart",
+     "The last item is the current page and is marked aria-current=\"page\"",
+     "Links are at least 24px tall and 44px on coarse pointers"
     ]
    },
    "keyboard": [
     {
+     "keys": "Tab / Shift+Tab",
+     "action": "Move between the trail links"
+    },
+    {
      "keys": "Enter",
-     "action": "Follow link"
+     "action": "Follow the focused link"
     }
    ],
    "events": [],
@@ -23079,11 +23095,15 @@ window.ATLAS_DATA = {
    "doDont": {
     "do": [
      "Mirror the real hierarchy",
-     "Mark the current page with aria-current"
+     "Mark the current page with aria-current=\"page\"",
+     "Keep labels short and let the list wrap on narrow screens",
+     "Name the nav with an aria-label"
     ],
     "dont": [
      "Use as primary navigation",
-     "Add separator characters in HTML"
+     "Add separator characters in HTML",
+     "Make the current page a link that goes nowhere (the item is not clickable)",
+     "Use it on a flat site with one level"
     ]
    },
    "related": [
@@ -23092,13 +23112,17 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "Separators come from CSS",
+     "Separators come from CSS; never put / or > in the markup",
+     "<nav class=\"atlas-breadcrumb\" aria-label=\"Breadcrumb\"> with ol.atlas-breadcrumb__list role=\"list\"",
+     "Each link is a.atlas-breadcrumb__link; the last one carries aria-current=\"page\"",
      "Choosing (Which navigation?): Do they need to see where they are in a deep hierarchy? → Breadcrumb (<nav class=\"atlas-breadcrumb\">)."
     ],
     "whenToUse": "Deep hierarchies.",
     "whenNotToUse": "Flat sites.",
     "commonMistakes": [
-     "Separator text nodes"
+     "Separator text nodes",
+     "Missing aria-current on the last item",
+     "No aria-label on the nav"
     ]
    }
   },
@@ -36985,6 +37009,11 @@ window.ATLAS_DATA = {
    "version": "1.90.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.90.0: component review fixes for bottom-sheet (51 of 116), first pass. The sheet text moves from the heading-h6 role to body-base and the title from the pull-quote role to heading-h5; the scrim, both elevations, the handle bar and its hover fill, the body ink, the footer divider and the close button ink and hover and pressed fills move to ten new component tokens, and the spec token list follows the stylesheet; states read as prose and cover open, modal, dragging and focus; the WCAG list gains 1.4.3 and 1.4.11; the notes add the scrollable-body tabindex and the snap handle reporting; Do's, Don'ts and usage hints are expanded."
+  },
+  {
+   "version": "1.91.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.91.0: component review fixes for breadcrumb (52 of 116), first pass. The separator's second stroke now reads the same item border component token as its first, so the raw secondary text role leaves the section and the spec token list; states read as prose and cover current, focus and wrap; the WCAG list gains 1.4.3 and 2.4.7; the notes cover the aria-label, the current page and the target height; the keyboard table adds Tab; Do's, Don'ts, usage hints and common mistakes are expanded."
   }
  ],
  "colorPalettes": {
