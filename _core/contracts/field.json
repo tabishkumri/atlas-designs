@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "field",
   "version": "1.0.0",
-  "atlas": "1.72.0",
+  "atlas": "1.73.0",
   "status": "stable",
   "description": "Wrapper that joins label, hint, control, error and counter and wires them with aria-describedby.",
   "root": {
@@ -48,6 +48,10 @@
       "attr": "data-error-message",
       "type": "string",
       "deprecated": true
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
     }
   },
   "slots": {

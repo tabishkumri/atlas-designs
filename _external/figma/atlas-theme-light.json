@@ -2831,7 +2831,7 @@
   "target-min": {
    "$type": "dimension",
    "$value": "{dimension/target/min}",
-   "$description": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, time-picker and transfer-list."
+   "$description": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, time-picker and transfer-list."
   }
  },
  "space": {

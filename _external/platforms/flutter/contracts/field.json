@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "field",
- "atlas": "1.72.0",
+ "atlas": "1.73.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-field",
@@ -18,7 +18,9 @@
    "native": "Semantics(label: ..., value: ...) on the native widget"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-describedby": "Semantics(hint: ...)"
+ },
  "variants": {
   "data-label-position": [
    "top",
@@ -59,6 +61,10 @@
   },
   "data-error-message": {
    "attr": "data-error-message",
+   "type": "string"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
    "type": "string"
   }
  },

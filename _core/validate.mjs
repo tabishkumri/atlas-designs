@@ -278,10 +278,11 @@ export function validateHtml(html, contracts, options = {}) {
       }
     })(rootEl);
     subtree.unshift(rootEl);
+    const skipSlots = (options.skipSlots && options.skipSlots[name]) || [];
     for (const [sname, slot] of Object.entries(contract.slots)) {
       const cls = slot.selector.slice(1);
       const found = subtree.filter(e => hasClass(e, cls));
-      const min = slot.required ? Math.max(1, slot.min ?? 1) : (slot.min ?? 0);
+      const min = slot.required && !skipSlots.includes(sname) ? Math.max(1, slot.min ?? 1) : (slot.min ?? 0);
       if (found.length < min) {
         err(rootEl, 'ATLAS_SLOT_MISSING', `${label}: required slot "${sname}" (${slot.selector}) is missing`, { component: name, part: sname, expected: slot.selector, got: '(missing)' });
       }

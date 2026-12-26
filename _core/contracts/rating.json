@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "rating",
   "version": "1.0.0",
-  "atlas": "1.72.0",
+  "atlas": "1.73.0",
   "status": "stable",
   "description": "Star rating as a native radio group: arrow keys, form value, optional half stars, clearing, read only and a static display form.",
   "root": {
@@ -30,16 +30,36 @@
       "attr": "data-readonly",
       "type": "boolean"
     },
+    "data-atlas-clearable": {
+      "attr": "data-atlas-clearable",
+      "type": "boolean"
+    },
+    "data-invalid": {
+      "attr": "data-invalid",
+      "type": "boolean"
+    },
     "data-atlas-rating": {
       "attr": "data-atlas-rating",
       "type": "boolean"
     },
-    "data-atlas-clearable": {
-      "attr": "data-atlas-clearable",
+    "data-half": {
+      "attr": "data-half",
       "type": "string"
     },
-    "data-invalid": {
-      "attr": "data-invalid",
+    "aria-readonly": {
+      "attr": "aria-readonly",
+      "type": "boolean"
+    },
+    "aria-invalid": {
+      "attr": "aria-invalid",
+      "type": "boolean"
+    },
+    "aria-disabled": {
+      "attr": "aria-disabled",
+      "type": "boolean"
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
       "type": "string"
     },
     "aria-label": {
@@ -65,14 +85,14 @@
     },
     "input": {
       "selector": ".atlas-rating__input",
-      "required": false,
+      "required": true,
       "el": [
         "input"
       ]
     },
     "label": {
       "selector": ".atlas-rating__label",
-      "required": false,
+      "required": true,
       "el": [
         "label"
       ]
@@ -101,16 +121,16 @@
   },
   "states": {
     "checked": {
-      "selector": "input:checked"
+      "selector": "input:checked: the chosen star and every star before it fill; with data-allow-half the half radio fills half a star"
     },
     "disabled": {
-      "selector": "fieldset:disabled"
+      "selector": "a disabled fieldset or aria-disabled=\"true\" on the root: the stars dim to a subtle outline and disabled ink and changes are blocked; aria-disabled keeps the radios focusable"
     },
     "read only": {
-      "selector": "[data-readonly]"
+      "selector": "data-readonly on the root: the radios stay in the form and stay focusable, pointer and key changes are blocked, and the enhancer sets aria-readonly=\"true\" on the group"
     },
     "invalid": {
-      "selector": "[data-invalid]"
+      "selector": "data-invalid: the empty outline and the fill both turn danger so the state shows at any value; pair it with visible error text linked by aria-describedby and aria-invalid on the radios"
     }
   },
   "a11y": {
@@ -154,18 +174,22 @@
       "3.3.2",
       "4.1.2"
     ],
-    "minTarget": "24px (half stars: 24px half cells; 44px coarse pointer, whole stars)",
+    "minTarget": "24px minimum; whole-star items are 44px on coarse pointers; half-star cells stay 24px",
     "notes": [
       "Each radio has a text name (1 star, 2 stars, 3.5 stars) in a visually hidden label; the stars are decorative.",
       "The static display form is role=img with a text alternative and carries a fractional value through --atlas-rating-value.",
       "Filled versus empty is shape and fill, not colour alone, and each empty star keeps a 3:1 outline.",
+      "data-invalid is colour only: pair it with a visible error message linked by aria-describedby and set aria-invalid on the group and the radios.",
+      "A div role=radiogroup must carry aria-labelledby or aria-label; the aria-label attribute belongs on the group (or the role=img root for the static display), never on the bare interactive root.",
+      "aria-disabled=\"true\" on the root looks and behaves disabled while keeping the radios focusable; a disabled fieldset does the same natively.",
+      "The static display has one item per star, each with its own glyph, and supports up to 10 stars; the interactive form takes any count.",
       "Read only keeps the radios in the form but blocks changes; use the static form for pure display."
     ]
   },
   "events": [
     {
       "name": "atlas:change",
-      "detail": "{value, source}"
+      "detail": "{value, source} — source is input, pointer, keyboard or api"
     }
   ],
   "tokens": [
@@ -176,9 +200,10 @@
   "ai": {
     "usageHints": [
       "Keep DOM order 1 to N; the fill logic uses :has()",
-      "Half stars: two radios per item, the first with data-half and value n-0.5",
-      "Static display: span role=img plus --atlas-rating-value",
-      "Label position start needs div role=radiogroup (a fieldset legend cannot be a grid cell)"
+      "Half stars: two radios per item, the first with data-half and value n-0.5; one glyph per item sits outside the labels",
+      "Click the selected star again (or press Delete/Backspace with data-atlas-clearable) to clear; the form then submits no value",
+      "Static display: span or div role=img with --atlas-rating-value, one item per star, up to 10 stars",
+      "Label position start needs div role=radiogroup with aria-label or aria-labelledby (a fieldset legend cannot be a grid cell)"
     ],
     "whenToUse": "Collecting or showing a 1 to 5 (or 1 to 10) quality score.",
     "whenNotToUse": "Precise numbers (number-field, slider) or yes/no (switch, radio-group)."
@@ -186,7 +211,7 @@
   "examples": [
     {
       "title": "Canonical",
-      "html": "<fieldset class=\"atlas-field\">\n  <legend class=\"atlas-field__label\">Quality</legend>\n  <div class=\"atlas-rating\" data-atlas-rating>\n    <span class=\"atlas-rating__item\">\n      <input class=\"atlas-rating__input\" type=\"radio\" name=\"q\" id=\"q-1\" value=\"1\">\n      <label class=\"atlas-rating__label\" for=\"q-1\">\n        <span class=\"atlas-rating__glyph\" aria-hidden=\"true\"><span class=\"atlas-rating__fill\"><span class=\"atlas-rating__solid\"></span></span></span>\n        <span class=\"atlas-visually-hidden\">1 star</span>\n      </label>\n    </span>\n    <!-- repeat for values 2 to 5 -->\n  </div>\n</fieldset>"
+      "html": "<fieldset class=\"atlas-field\">\n  <legend class=\"atlas-field__label\">Quality</legend>\n  <div class=\"atlas-rating\" data-atlas-rating>\n    <span class=\"atlas-rating__item\">\n      <input class=\"atlas-rating__input\" type=\"radio\" name=\"q\" id=\"q-1\" value=\"1\">\n      <label class=\"atlas-rating__label\" for=\"q-1\"><span class=\"atlas-visually-hidden\">1 star</span></label>\n      <span class=\"atlas-rating__glyph\" aria-hidden=\"true\"><span class=\"atlas-rating__fill\"><span class=\"atlas-rating__solid\"></span></span></span>\n    </span>\n    <span class=\"atlas-rating__item\">\n      <input class=\"atlas-rating__input\" type=\"radio\" name=\"q\" id=\"q-2\" value=\"2\">\n      <label class=\"atlas-rating__label\" for=\"q-2\"><span class=\"atlas-visually-hidden\">2 stars</span></label>\n      <span class=\"atlas-rating__glyph\" aria-hidden=\"true\"><span class=\"atlas-rating__fill\"><span class=\"atlas-rating__solid\"></span></span></span>\n    </span>\n    <span class=\"atlas-rating__item\">\n      <input class=\"atlas-rating__input\" type=\"radio\" name=\"q\" id=\"q-3\" value=\"3\">\n      <label class=\"atlas-rating__label\" for=\"q-3\"><span class=\"atlas-visually-hidden\">3 stars</span></label>\n      <span class=\"atlas-rating__glyph\" aria-hidden=\"true\"><span class=\"atlas-rating__fill\"><span class=\"atlas-rating__solid\"></span></span></span>\n    </span>\n    <span class=\"atlas-rating__item\">\n      <input class=\"atlas-rating__input\" type=\"radio\" name=\"q\" id=\"q-4\" value=\"4\">\n      <label class=\"atlas-rating__label\" for=\"q-4\"><span class=\"atlas-visually-hidden\">4 stars</span></label>\n      <span class=\"atlas-rating__glyph\" aria-hidden=\"true\"><span class=\"atlas-rating__fill\"><span class=\"atlas-rating__solid\"></span></span></span>\n    </span>\n    <span class=\"atlas-rating__item\">\n      <input class=\"atlas-rating__input\" type=\"radio\" name=\"q\" id=\"q-5\" value=\"5\">\n      <label class=\"atlas-rating__label\" for=\"q-5\"><span class=\"atlas-visually-hidden\">5 stars</span></label>\n      <span class=\"atlas-rating__glyph\" aria-hidden=\"true\"><span class=\"atlas-rating__fill\"><span class=\"atlas-rating__solid\"></span></span></span>\n    </span>\n  </div>\n</fieldset>"
     }
   ]
 }

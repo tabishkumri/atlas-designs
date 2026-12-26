@@ -1067,6 +1067,9 @@ const contractExampleDocs = [];
   }
 
   const drifts = [];
+  // Anatomy parts that belong only to the interactive form (a.form === 'interactive'): a display example does not carry them,
+  // and must not relax them to optional in the contract.
+  const interactiveSlots = {};
   for (const s of compSpecs) {
     const { sel, rootA } = specRoot(s);
     const ob = obs.get(sel) || { tags: new Set(), attrs: new Map() };
@@ -1181,6 +1184,7 @@ const contractExampleDocs = [];
       const selEls = parseEls(a.el);
       if (selEls.length) slot.el = selEls;
       if (a.max) slot.max = a.max;
+      if (a.form === 'interactive') (interactiveSlots[s.name] ||= []).push(a.part);
       slots[a.part] = slot;
     }
     if (sel.startsWith('.') && !Object.values(slots).some((x) => x.selector === sel)) slots.root = { selector: sel, el, required: true };
@@ -1266,14 +1270,17 @@ const contractExampleDocs = [];
   // Validate every spec example against the contracts. Relax slot requirements or slot/root element lists
   // only where real documented examples intentionally vary; then require zero errors on the final contracts.
   const cssClassSet = new Set([...classes, ...jsClasses]);
-  for (const sp of specs) for (const ex of sp.examples || []) contractExampleDocs.push({ where: `${sp.name} example "${ex.title}"`, html: String(ex.html || '') });
+  for (const sp of specs) for (const ex of sp.examples || []) contractExampleDocs.push({ where: `${sp.name} example "${ex.title}"`, html: String(ex.html || ''), component: sp.name, display: !!ex.display });
   for (let pass = 0; pass < 4; pass += 1) {
     let changed = 0;
     for (const doc of contractExampleDocs) {
       for (const e of validateHtml(doc.html, contracts, { cssClasses: cssClassSet, demoHandlers: true })) {
         const c = contracts[e.component];
         if (!c) continue;
-        if (e.code === 'ATLAS_SLOT_MISSING' && c.slots[e.part]?.required) { c.slots[e.part].required = false; changed += 1; }
+        if (e.code === 'ATLAS_SLOT_MISSING' && c.slots[e.part]?.required) {
+          if (doc.display && (interactiveSlots[c.name] || []).includes(e.part)) continue;
+          c.slots[e.part].required = false; changed += 1;
+        }
         else if (e.code === 'ATLAS_SLOT_EL' && e.part) {
           const m = e.message.match(/found <([^>]+)>/);
           if (m && c.slots[e.part] && !(c.slots[e.part].el || []).includes(m[1])) { (c.slots[e.part].el ||= []).push(m[1]); changed += 1; }
@@ -1327,7 +1334,8 @@ const contractExampleDocs = [];
   // Every example must pass its component contracts.
   let exErrors = 0;
   for (const doc of contractExampleDocs) {
-    for (const e of validateHtml(doc.html, contracts, { cssClasses: cssClassSet, demoHandlers: true })) {
+    const skipSlots = doc.display && (interactiveSlots[doc.component] || []).length ? { [doc.component]: interactiveSlots[doc.component] } : undefined;
+    for (const e of validateHtml(doc.html, contracts, { cssClasses: cssClassSet, demoHandlers: true, ...(skipSlots ? { skipSlots } : {}) })) {
       exErrors += 1;
       fail(`contract validation ${doc.where}:${e.line}: [${e.code}] ${e.message}`);
     }

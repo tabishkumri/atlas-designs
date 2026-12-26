@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "rating",
- "atlas": "1.72.0",
+ "atlas": "1.73.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-rating",
@@ -31,6 +31,10 @@
   }
  ],
  "aria": {
+  "aria-readonly": ".disabled(true) with helper text",
+  "aria-invalid": ".accessibilityValue(error text) with colorBorderDanger",
+  "aria-disabled": ".disabled(true) plus .accessibilityValue(\"Disabled\")",
+  "aria-describedby": ".accessibilityHint",
   "aria-label": ".accessibilityLabel"
  },
  "variants": {
@@ -58,16 +62,36 @@
    "attr": "data-readonly",
    "type": "boolean"
   },
+  "data-atlas-clearable": {
+   "attr": "data-atlas-clearable",
+   "type": "boolean"
+  },
+  "data-invalid": {
+   "attr": "data-invalid",
+   "type": "boolean"
+  },
   "data-atlas-rating": {
    "attr": "data-atlas-rating",
    "type": "boolean"
   },
-  "data-atlas-clearable": {
-   "attr": "data-atlas-clearable",
+  "data-half": {
+   "attr": "data-half",
    "type": "string"
   },
-  "data-invalid": {
-   "attr": "data-invalid",
+  "aria-readonly": {
+   "attr": "aria-readonly",
+   "type": "boolean"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
    "type": "string"
   },
   "aria-label": {
@@ -77,16 +101,16 @@
  },
  "states": {
   "checked": {
-   "selector": "input:checked"
+   "selector": "input:checked: the chosen star and every star before it fill; with data-allow-half the half radio fills half a star"
   },
   "disabled": {
-   "selector": "fieldset:disabled"
+   "selector": "a disabled fieldset or aria-disabled=\"true\" on the root: the stars dim to a subtle outline and disabled ink and changes are blocked; aria-disabled keeps the radios focusable"
   },
   "read only": {
-   "selector": "[data-readonly]"
+   "selector": "data-readonly on the root: the radios stay in the form and stay focusable, pointer and key changes are blocked, and the enhancer sets aria-readonly=\"true\" on the group"
   },
   "invalid": {
-   "selector": "[data-invalid]"
+   "selector": "data-invalid: the empty outline and the fill both turn danger so the state shows at any value; pair it with visible error text linked by aria-describedby and aria-invalid on the radios"
   }
  },
  "slots": {
@@ -107,14 +131,14 @@
   },
   "input": {
    "selector": ".atlas-rating__input",
-   "required": false,
+   "required": true,
    "el": [
     "input"
    ]
   },
   "label": {
    "selector": ".atlas-rating__label",
-   "required": false,
+   "required": true,
    "el": [
     "label"
    ]
@@ -182,11 +206,15 @@
    "3.3.2",
    "4.1.2"
   ],
-  "minTarget": "24px (half stars: 24px half cells; 44px coarse pointer, whole stars)",
+  "minTarget": "24px minimum; whole-star items are 44px on coarse pointers; half-star cells stay 24px",
   "notes": [
    "Each radio has a text name (1 star, 2 stars, 3.5 stars) in a visually hidden label; the stars are decorative.",
    "The static display form is role=img with a text alternative and carries a fractional value through --atlas-rating-value.",
    "Filled versus empty is shape and fill, not colour alone, and each empty star keeps a 3:1 outline.",
+   "data-invalid is colour only: pair it with a visible error message linked by aria-describedby and set aria-invalid on the group and the radios.",
+   "A div role=radiogroup must carry aria-labelledby or aria-label; the aria-label attribute belongs on the group (or the role=img root for the static display), never on the bare interactive root.",
+   "aria-disabled=\"true\" on the root looks and behaves disabled while keeping the radios focusable; a disabled fieldset does the same natively.",
+   "The static display has one item per star, each with its own glyph, and supports up to 10 stars; the interactive form takes any count.",
    "Read only keeps the radios in the form but blocks changes; use the static form for pure display."
   ]
  },

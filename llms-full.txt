@@ -1,6 +1,6 @@
-# Atlas Design 1.72.0, full documentation
+# Atlas Design 1.73.0, full documentation
 
-# Atlas Design 1.72.0: Overview
+# Atlas Design 1.73.0: Overview
 
 What Atlas is and how it is built.
 
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.72.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.73.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.72.0: Components
+# Atlas Design 1.73.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1065,15 +1065,15 @@ Star rating as a native radio group: arrow keys, form value, optional half stars
 - **Not for:** Precise numbers (number-field, slider) or yes/no (switch, radio-group).
 - **Type:** component. **CSS section:** `rating`. **JS enhancer:** `rating`. **Native base:** input type=radio in fieldset. **Status:** stable.
 - **Anatomy:** `fieldset.atlas-field`, `.atlas-rating`, `.atlas-rating__item`, `.atlas-rating__input`, `.atlas-rating__label`, `.atlas-rating__glyph`, `.atlas-rating__fill`, `.atlas-rating__solid`
-- **Variants:** `data-size` sm / md / lg; `data-allow-half` (present); `data-readonly` (present)
-- **States:** checked (`input:checked`), disabled (`fieldset:disabled`), read only (`[data-readonly]`), invalid (`[data-invalid]`)
+- **Variants:** `data-size` sm / md / lg; `data-allow-half` (present); `data-readonly` (present); `data-atlas-clearable` (present); `data-invalid` (present)
+- **States:** checked (`input:checked: the chosen star and every star before it fill; with data-allow-half the half radio fills half a star`), disabled (`a disabled fieldset or aria-disabled="true" on the root: the stars dim to a subtle outline and disabled ink and changes are blocked; aria-disabled keeps the radios focusable`), read only (`data-readonly on the root: the radios stay in the form and stay focusable, pointer and key changes are blocked, and the enhancer sets aria-readonly="true" on the group`), invalid (`data-invalid: the empty outline and the fill both turn danger so the state shows at any value; pair it with visible error text linked by aria-describedby and aria-invalid on the radios`)
 - **Keyboard:** Tab: Enter the group on the checked star (or the first); ArrowRight, ArrowDown: Next star (next half star with data-allow-half); ArrowLeft, ArrowUp: Previous star; Delete, Backspace: Clear (only with data-atlas-clearable)
-- **Accessibility:** Native radio group in a fieldset (APG radio group); roles radio, radiogroup, group, img; min target 24px (half stars: 24px half cells; 44px coarse pointer, whole stars). Each radio has a text name (1 star, 2 stars, 3.5 stars) in a visually hidden label; the stars are decorative. The static display form is role=img with a text alternative and carries a fractional value through --atlas-rating-value. Filled versus empty is shape and fill, not colour alone, and each empty star keeps a 3:1 outline. Read only keeps the radios in the form but blocks changes; use the static form for pure display.
+- **Accessibility:** Native radio group in a fieldset (APG radio group); roles radio, radiogroup, group, img; min target 24px minimum; whole-star items are 44px on coarse pointers; half-star cells stay 24px. Each radio has a text name (1 star, 2 stars, 3.5 stars) in a visually hidden label; the stars are decorative. The static display form is role=img with a text alternative and carries a fractional value through --atlas-rating-value. Filled versus empty is shape and fill, not colour alone, and each empty star keeps a 3:1 outline. data-invalid is colour only: pair it with a visible error message linked by aria-describedby and set aria-invalid on the group and the radios. A div role=radiogroup must carry aria-labelledby or aria-label; the aria-label attribute belongs on the group (or the role=img root for the static display), never on the bare interactive root. aria-disabled="true" on the root looks and behaves disabled while keeping the radios focusable; a disabled fieldset does the same natively. The static display has one item per star, each with its own glyph, and supports up to 10 stars; the interactive form takes any count. Read only keeps the radios in the form but blocks changes; use the static form for pure display.
 - **Events:** `atlas:change`
-- **API:** attributes `data-atlas-rating`, `data-atlas-clearable`, `data-allow-half`, `data-readonly`, `data-invalid`; properties `atlasRating.value`; cssHooks `--atlas-rating-value`
-- **Do:** Give the group a visible label (legend); Show the numeric value or count next to a display rating
-- **Don't:** Use a rating for a required yes or no answer; Show a fractional display rating with the interactive form
-- **Notes:** Keep DOM order 1 to N; the fill logic uses :has(). Half stars: two radios per item, the first with data-half and value n-0.5. Static display: span role=img plus --atlas-rating-value. Label position start needs div role=radiogroup (a fieldset legend cannot be a grid cell).
+- **API:** attributes `data-atlas-rating`, `data-size`, `data-atlas-clearable`, `data-allow-half`, `data-readonly`, `data-invalid`, `data-half`, `aria-readonly`, `aria-invalid`, `aria-disabled`, `aria-describedby`; properties `atlasRating.value`; cssHooks `--atlas-rating-value`
+- **Do:** Give the group a visible label (legend); Show the numeric value or count next to a display rating; Name every star in words inside its label (1 star, 2 stars …); Pair data-invalid with visible error text and aria-invalid
+- **Don't:** Use a rating for a required yes or no answer; Show a fractional display rating with the interactive form; Leave a star without its visually hidden text, so screen readers hear only the group
+- **Notes:** Keep DOM order 1 to N; the fill logic uses :has(). Half stars: two radios per item, the first with data-half and value n-0.5; one glyph per item sits outside the labels. Click the selected star again (or press Delete/Backspace with data-atlas-clearable) to clear; the form then submits no value. Static display: span or div role=img with --atlas-rating-value, one item per star, up to 10 stars. Label position start needs div role=radiogroup with aria-label or aria-labelledby (a fieldset legend cannot be a grid cell).
 - **Related:** radio-group, field, slider
 
 Canonical:
@@ -1084,12 +1084,29 @@ Canonical:
   <div class="atlas-rating" data-atlas-rating>
     <span class="atlas-rating__item">
       <input class="atlas-rating__input" type="radio" name="q" id="q-1" value="1">
-      <label class="atlas-rating__label" for="q-1">
-        <span class="atlas-rating__glyph" aria-hidden="true"><span class="atlas-rating__fill"><span class="atlas-rating__solid"></span></span></span>
-        <span class="atlas-visually-hidden">1 star</span>
-      </label>
+      <label class="atlas-rating__label" for="q-1"><span class="atlas-visually-hidden">1 star</span></label>
+      <span class="atlas-rating__glyph" aria-hidden="true"><span class="atlas-rating__fill"><span class="atlas-rating__solid"></span></span></span>
     </span>
-    <!-- repeat for values 2 to 5 -->
+    <span class="atlas-rating__item">
+      <input class="atlas-rating__input" type="radio" name="q" id="q-2" value="2">
+      <label class="atlas-rating__label" for="q-2"><span class="atlas-visually-hidden">2 stars</span></label>
+      <span class="atlas-rating__glyph" aria-hidden="true"><span class="atlas-rating__fill"><span class="atlas-rating__solid"></span></span></span>
+    </span>
+    <span class="atlas-rating__item">
+      <input class="atlas-rating__input" type="radio" name="q" id="q-3" value="3">
+      <label class="atlas-rating__label" for="q-3"><span class="atlas-visually-hidden">3 stars</span></label>
+      <span class="atlas-rating__glyph" aria-hidden="true"><span class="atlas-rating__fill"><span class="atlas-rating__solid"></span></span></span>
+    </span>
+    <span class="atlas-rating__item">
+      <input class="atlas-rating__input" type="radio" name="q" id="q-4" value="4">
+      <label class="atlas-rating__label" for="q-4"><span class="atlas-visually-hidden">4 stars</span></label>
+      <span class="atlas-rating__glyph" aria-hidden="true"><span class="atlas-rating__fill"><span class="atlas-rating__solid"></span></span></span>
+    </span>
+    <span class="atlas-rating__item">
+      <input class="atlas-rating__input" type="radio" name="q" id="q-5" value="5">
+      <label class="atlas-rating__label" for="q-5"><span class="atlas-visually-hidden">5 stars</span></label>
+      <span class="atlas-rating__glyph" aria-hidden="true"><span class="atlas-rating__fill"><span class="atlas-rating__solid"></span></span></span>
+    </span>
   </div>
 </fieldset>
 ```
@@ -4063,7 +4080,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.72.0: Tokens
+# Atlas Design 1.73.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5402,7 +5419,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-icon-xs` | `0.75rem` | `--atlas-dimension-icon-xs` | 12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input. |  |
 | `--atlas-size-icon-xl` | `2rem` | `--atlas-dimension-icon-xl` | 32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag. |  |
 | `--atlas-size-icon-2xl` | `2.5rem` | `--atlas-dimension-icon-2xl` | 40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton. |  |
-| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, time-picker and transfer-list. |  |
+| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, time-picker and transfer-list. |  |
 
 ### State roles
 
@@ -5969,8 +5986,8 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
-| `--atlas-component-rating-root-empty` | `--atlas-color-border-strong` | `#70757b` | Rating empty. |
-| `--atlas-component-rating-root-full` | `--atlas-color-action-primary-bg` | `#05588c` | Rating full. |
+| `--atlas-component-rating-root-empty` | `--atlas-color-border-strong` | `#70757b` | Empty star outline colour. |
+| `--atlas-component-rating-root-full` | `--atlas-color-action-primary-bg` | `#05588c` | Filled star colour. |
 | `--atlas-component-rating-item-outline` | `--atlas-color-border-focus` | `#05588c` | Rating item focus outline colour. |
 
 ### search-field
@@ -6794,7 +6811,7 @@ Total 683 tokens.
 
 ---
 
-# Atlas Design 1.72.0: Accessibility
+# Atlas Design 1.73.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7113,7 +7130,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.72.0: Governance
+# Atlas Design 1.73.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7121,7 +7138,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.72.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.73.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7189,7 +7206,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.72.0: Platforms
+# Atlas Design 1.73.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7197,7 +7214,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.72.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.73.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

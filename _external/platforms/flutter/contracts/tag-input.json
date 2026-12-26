@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "tag-input",
- "atlas": "1.72.0",
+ "atlas": "1.73.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-tag-input",

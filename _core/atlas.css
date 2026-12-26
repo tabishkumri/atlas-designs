@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.72.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.73.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -10370,7 +10370,7 @@
 @layer atlas.components {
   .atlas-rating {
     --_star: var(--atlas-size-icon-lg);
-    --_cell: max(var(--_star), var(--atlas-size-icon-lg));
+    --_cell: max(var(--_star), var(--atlas-size-target-min));
     --_empty: var(--atlas-component-rating-root-empty);
     --_full: var(--atlas-component-rating-root-full);
     display: inline-flex;
@@ -10382,7 +10382,7 @@
   .atlas-rating[data-size="sm"] { --_star: var(--atlas-size-icon-md); }
   .atlas-rating[data-size="lg"] { --_star: var(--atlas-size-icon-xl); }
   /* Half stars need a 24px wide half target (2.5.8), so the cell is two minimum targets wide. */
-  .atlas-rating[data-allow-half] { --_cell: max(var(--_star), calc(var(--atlas-size-icon-lg) * 2)); }
+  .atlas-rating[data-allow-half] { --_cell: max(var(--_star), calc(var(--atlas-size-target-min) * 2)); }
   @media (pointer: coarse) { .atlas-rating:not([data-allow-half]) { --_cell: max(var(--_star), var(--atlas-size-tap-target)); } }
 
   .atlas-rating__item {
@@ -10392,11 +10392,11 @@
     place-items: center;
     flex: none;
     inline-size: var(--_cell);
-    block-size: max(var(--_cell), var(--atlas-size-icon-lg));
-    min-block-size: max(var(--_star), var(--atlas-size-icon-lg));
+    block-size: max(var(--_cell), var(--atlas-size-target-min));
+    min-block-size: max(var(--_star), var(--atlas-size-target-min));
   }
   .atlas-rating:not([data-allow-half]) .atlas-rating__item { block-size: var(--_cell); }
-  .atlas-rating[data-allow-half] .atlas-rating__item { block-size: max(var(--_star), var(--atlas-size-icon-lg)); }
+  .atlas-rating[data-allow-half] .atlas-rating__item { block-size: max(var(--_star), var(--atlas-size-target-min)); }
 
   /* The radio is visually hidden but stays focusable and in the accessibility tree. */
   .atlas-rating__input {
@@ -10405,13 +10405,17 @@
     block-size: 1px;
     margin: -1px;
     padding: 0;
+    border: var(--atlas-border-none);
     overflow: hidden;
     clip-path: inset(50%);
+    white-space: nowrap;
     opacity: 0;
     appearance: none;
   }
+  /* The labels are the hit areas: the whole item, or each half of a half-star item. One glyph sits in the item grid, centred, outside the labels. */
   .atlas-rating__label { position: absolute; inset: 0; display: block; margin: 0; cursor: pointer; }
-  .atlas-rating__label[data-half] { z-index: var(--atlas-layer-base); inset-inline-end: 50%; }
+  .atlas-rating__label[data-half] { inset-inline-end: 50%; }
+  .atlas-rating__item:has(.atlas-rating__label[data-half]) .atlas-rating__label:not([data-half]) { inset-inline-start: 50%; }
 
   .atlas-rating__glyph { position: relative; display: block; inline-size: var(--_star); block-size: var(--_star); pointer-events: none; }
   .atlas-rating__glyph::before,
@@ -10434,36 +10438,37 @@
 
   /* Hover preview (pointer devices only). */
   @media (hover: hover) {
-    .atlas-rating:not([data-readonly], :disabled, [aria-disabled="true"]):has(.atlas-rating__label:hover) .atlas-rating__item { --_fill: 0; }
-    .atlas-rating:not([data-readonly]):has(.atlas-rating__label:hover) .atlas-rating__item:is(:has(.atlas-rating__label:hover), :has(~ .atlas-rating__item .atlas-rating__label:hover)) { --_fill: 1; }
-    .atlas-rating:not([data-readonly]):has(.atlas-rating__label:hover) .atlas-rating__item:has(.atlas-rating__label[data-half]:hover) { --_fill: 0.5; }
+    .atlas-rating:not([data-readonly], [aria-disabled="true"]):not(fieldset:disabled *):has(.atlas-rating__label:hover) .atlas-rating__item { --_fill: 0; }
+    .atlas-rating:not([data-readonly], [aria-disabled="true"]):not(fieldset:disabled *):has(.atlas-rating__label:hover) .atlas-rating__item:is(:has(.atlas-rating__label:hover), :has(~ .atlas-rating__item .atlas-rating__label:hover)) { --_fill: 1; }
+    .atlas-rating:not([data-readonly], [aria-disabled="true"]):not(fieldset:disabled *):has(.atlas-rating__label:hover) .atlas-rating__item:has(.atlas-rating__label[data-half]:hover) { --_fill: 0.5; }
   }
 
   .atlas-rating__item:has(.atlas-rating__input:focus-visible) .atlas-rating__glyph { outline: var(--atlas-border-emphasis) solid var(--atlas-component-rating-item-outline); outline-offset: var(--atlas-focus-ring-offset); border-radius: var(--atlas-radius-inner); }
-  /* Half variant: the ring sits on the half that is focused. */
-  .atlas-rating__item:has(.atlas-rating__input[data-half]:focus-visible) .atlas-rating__glyph { outline-offset: 0; }
+  /* Half variant: the focused half radio rings its own half label, so half and whole read differently around the same star. */
+  .atlas-rating__item:has(.atlas-rating__input[data-half]:focus-visible) .atlas-rating__glyph { outline: none; }
+  .atlas-rating__item:has(.atlas-rating__input[data-half]:focus-visible) .atlas-rating__label[data-half] { outline: var(--atlas-border-emphasis) solid var(--atlas-component-rating-item-outline); outline-offset: var(--atlas-focus-ring-offset); border-radius: var(--atlas-radius-inner); }
 
-  /* Read only (interactive group, value kept) and static display. */
+  /* Read only interactive group (value kept, changes blocked) and static display (role=img on a div or span). */
   .atlas-rating[data-readonly] .atlas-rating__label { cursor: default; }
-  .atlas-rating[data-readonly] { --_empty: var(--atlas-color-border-strong); }
-  span.atlas-rating[data-readonly] > .atlas-rating__item { --_fill: clamp(0, calc(var(--atlas-rating-value, 0) - var(--_i, 0)), 1); inline-size: var(--_star); min-block-size: var(--_star); block-size: var(--_star); }
-  span.atlas-rating[data-readonly] { gap: var(--atlas-density-space-px2); }
-  span.atlas-rating[data-readonly] > .atlas-rating__item:nth-child(1) { --_i: 0; }
-  span.atlas-rating[data-readonly] > .atlas-rating__item:nth-child(2) { --_i: 1; }
-  span.atlas-rating[data-readonly] > .atlas-rating__item:nth-child(3) { --_i: 2; }
-  span.atlas-rating[data-readonly] > .atlas-rating__item:nth-child(4) { --_i: 3; }
-  span.atlas-rating[data-readonly] > .atlas-rating__item:nth-child(5) { --_i: 4; }
-  span.atlas-rating[data-readonly] > .atlas-rating__item:nth-child(6) { --_i: 5; }
-  span.atlas-rating[data-readonly] > .atlas-rating__item:nth-child(7) { --_i: 6; }
-  span.atlas-rating[data-readonly] > .atlas-rating__item:nth-child(8) { --_i: 7; }
-  span.atlas-rating[data-readonly] > .atlas-rating__item:nth-child(9) { --_i: 8; }
-  span.atlas-rating[data-readonly] > .atlas-rating__item:nth-child(10) { --_i: 9; }
+  .atlas-rating[role="img"] > .atlas-rating__item { --_fill: clamp(0, calc(var(--atlas-rating-value, 0) - var(--_i, 0)), 1); inline-size: var(--_star); min-block-size: var(--_star); block-size: var(--_star); }
+  .atlas-rating[role="img"] { gap: var(--atlas-density-space-px2); }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(1) { --_i: 0; }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(2) { --_i: 1; }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(3) { --_i: 2; }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(4) { --_i: 3; }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(5) { --_i: 4; }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(6) { --_i: 5; }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(7) { --_i: 6; }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(8) { --_i: 7; }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(9) { --_i: 8; }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(10) { --_i: 9; }
+  .atlas-rating[role="img"] > .atlas-rating__item:nth-child(n + 11) { --_i: 10; }
 
   /* Disabled */
   fieldset:disabled .atlas-rating, .atlas-rating[aria-disabled="true"] { --_empty: var(--atlas-color-border-subtle); --_full: var(--atlas-color-text-disabled); }
   fieldset:disabled .atlas-rating .atlas-rating__label, .atlas-rating[aria-disabled="true"] .atlas-rating__label { cursor: not-allowed; }
-  /* Invalid: the group's border is the stars, so the outline colour carries the state next to the error text. */
-  .atlas-rating[data-invalid] { --_empty: var(--atlas-color-action-danger-bg); }
+  /* Invalid: both the empty outline and the fill turn danger so the state shows at any value; pair it with visible error text. */
+  .atlas-rating[data-invalid] { --_empty: var(--atlas-color-action-danger-bg); --_full: var(--atlas-color-action-danger-bg); }
 }
 
 /* ==========================================================================
@@ -13077,6 +13082,13 @@
     .atlas-range-slider__tick::before { forced-color-adjust: none; background: CanvasText; }
     .atlas-range-slider[data-disabled] .atlas-range-slider__fill,
     .atlas-range-slider[data-disabled] .atlas-range-slider__thumb { background: GrayText; }
+    /* Rating stars are mask backgrounds, which forced colors drops: repaint the outline and fill with system colours. */
+    .atlas-rating__glyph::before { forced-color-adjust: none; background: CanvasText; }
+    .atlas-rating__solid { forced-color-adjust: none; background: Highlight; }
+    fieldset:disabled .atlas-rating__glyph::before,
+    .atlas-rating[aria-disabled="true"] .atlas-rating__glyph::before,
+    fieldset:disabled .atlas-rating__solid,
+    .atlas-rating[aria-disabled="true"] .atlas-rating__solid { background: GrayText; }
     /* Selected table rows rely on an inset box-shadow in colour mode, which forced colors drops: a real border replaces it. */
     .atlas-table tbody tr[aria-selected="true"] > :first-child,
     atlas-data-grid tbody tr[aria-selected="true"] > :first-child {

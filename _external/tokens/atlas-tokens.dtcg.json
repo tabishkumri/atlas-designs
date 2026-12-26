@@ -11663,7 +11663,7 @@
     "empty": {
      "$type": "color",
      "$value": "{color.border.strong}",
-     "$description": "Rating empty.",
+     "$description": "Empty star outline colour.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-rating-root-empty"
@@ -11673,7 +11673,7 @@
     "full": {
      "$type": "color",
      "$value": "{color.action.primary.bg}",
-     "$description": "Rating full.",
+     "$description": "Filled star colour.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-rating-root-full"

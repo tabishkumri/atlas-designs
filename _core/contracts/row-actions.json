@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "row-actions",
   "version": "1.0.0",
-  "atlas": "1.72.0",
+  "atlas": "1.73.0",
   "status": "stable",
   "description": "The contextual actions of one table row behind one compact trigger, with the destructive item last.",
   "root": {

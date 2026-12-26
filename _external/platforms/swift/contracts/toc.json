@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "toc",
- "atlas": "1.72.0",
+ "atlas": "1.73.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-toc",
