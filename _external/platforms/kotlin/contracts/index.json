@@ -1,7 +1,7 @@
 {
  "$contract": "atlas.native-contract-index/1",
  "platform": "kotlin",
- "atlas": "1.85.0",
+ "atlas": "1.86.0",
  "count": 116,
  "tokens": "_external/platforms/kotlin/AtlasTokens.kt",
  "schema": "_external/platforms/kotlin/contracts/schema.json",

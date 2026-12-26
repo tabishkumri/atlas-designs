@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "alert",
   "version": "1.0.0",
-  "atlas": "1.85.0",
+  "atlas": "1.86.0",
   "status": "stable",
   "description": "Inline message with a tone, icon and text. Tone via data-tone (info, success, warning, danger, neutral, brand); appearance via data-appearance: surface (default, neutral surface with a tone edge bar), soft (tone wash), solid (tone fill) or outline (tone outline on the page). Static by default; add role only when it appears dynamically.",
   "root": {
@@ -92,7 +92,13 @@
   },
   "states": {
     "hidden": {
-      "selector": "[hidden]"
+      "selector": "the alert carries hidden: it takes no space and is not announced"
+    },
+    "dismiss hover": {
+      "selector": "the dismiss button takes the hover fill and shows its outline on hover"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the shared 2px focus ring on the dismiss button and the action links"
     }
   },
   "a11y": {
@@ -102,31 +108,38 @@
     ],
     "name": {
       "from": [
-        "text"
+        "text",
+        "aria-label"
       ]
     },
     "requiredAttrs": [],
     "keyboard": [
       {
         "keys": "Enter / Space",
-        "action": "Activate dismiss button"
+        "action": "Activate the dismiss button or an action link when focused"
+      },
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move between the action links and the dismiss button"
       }
     ],
     "wcag": [
       "1.4.1",
-      "1.4.11",
       "1.4.3",
+      "1.4.11",
       "2.1.1",
+      "2.4.7",
       "2.5.8",
       "4.1.3"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-      "Never role=alert on content present at page load",
-      "Dynamic success/info: role=status. Dynamic errors: role=alert",
-      "Icon plus text carries the tone, colour is secondary",
-      "Dismiss moves focus to the next focusable element",
-      "Exposed to machines: role=status or role=alert for messages inserted after load, and data-tone for the tone."
+      "Never role=alert on content present at page load.",
+      "Dynamic success/info: role=status. Dynamic errors: role=alert.",
+      "Icon plus text carries the tone, colour is secondary.",
+      "Dismiss moves focus to the next focusable element.",
+      "Exposed to machines: role=status or role=alert for messages inserted after load, and data-tone for the tone.",
+      "The dismiss button is named (aria-label or a visually hidden label) and is a real <button type=\"button\">."
     ]
   },
   "events": [
@@ -144,26 +157,36 @@
     "--atlas-component-alert-info-bg",
     "--atlas-component-alert-info-on",
     "--atlas-component-alert-info-text",
+    "--atlas-component-alert-info-border",
+    "--atlas-component-alert-info-soft-bg",
     "--atlas-component-alert-success-bg",
     "--atlas-component-alert-success-on",
     "--atlas-component-alert-success-text",
+    "--atlas-component-alert-success-soft-bg",
     "--atlas-component-alert-warning-bg",
     "--atlas-component-alert-warning-on",
     "--atlas-component-alert-warning-text",
+    "--atlas-component-alert-warning-soft-bg",
     "--atlas-component-alert-danger-bg",
     "--atlas-component-alert-danger-on",
     "--atlas-component-alert-danger-text",
+    "--atlas-component-alert-danger-soft-bg",
     "--atlas-component-alert-neutral-bg",
     "--atlas-component-alert-neutral-on",
     "--atlas-component-alert-neutral-text",
+    "--atlas-component-alert-neutral-soft-bg",
     "--atlas-component-alert-brand-bg",
     "--atlas-component-alert-brand-on",
-    "--atlas-component-alert-brand-text"
+    "--atlas-component-alert-brand-text",
+    "--atlas-component-alert-root-border",
+    "--atlas-component-alert-brand-soft-bg"
   ],
   "ai": {
     "usageHints": [
-      "Tone via data-tone only",
-      "Add role=alert only if inserted after load",
+      "Tone via data-tone only: info, success, warning, danger, neutral, brand",
+      "Appearance via data-appearance: surface (default), soft, solid or outline",
+      "Add role=status or role=alert only if the alert is inserted after load",
+      "The dismiss button needs data-atlas-dismiss and an aria-label",
       "Machine contract: data-tone names the tone and the title and text are real text; role=status or role=alert tells an agent whether the message interrupts.",
       "Choosing (How do I tell the user something?): Otherwise → Alert inside the page or section (<div class=\"atlas-alert\" data-tone=\"info\">)."
     ],

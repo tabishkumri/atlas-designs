@@ -547,6 +547,26 @@
       "cssVar": "--atlas-component-alert-info-text"
      }
     }
+   },
+   "border": {
+    "$type": "color",
+    "$value": "{color.status.info.border}",
+    "$description": "Info tone outline in place of the neutral outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-info-border"
+     }
+    }
+   },
+   "soft-bg": {
+    "$type": "color",
+    "$value": "{color.status.info.bg}",
+    "$description": "Info tone wash for the soft appearance.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-info-soft-bg"
+     }
+    }
    }
   },
   "success": {
@@ -577,6 +597,16 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-alert-success-text"
+     }
+    }
+   },
+   "soft-bg": {
+    "$type": "color",
+    "$value": "{color.status.success.bg}",
+    "$description": "Success tone wash for the soft appearance.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-success-soft-bg"
      }
     }
    }
@@ -611,6 +641,16 @@
       "cssVar": "--atlas-component-alert-warning-text"
      }
     }
+   },
+   "soft-bg": {
+    "$type": "color",
+    "$value": "{color.status.warning.bg}",
+    "$description": "Warning tone wash for the soft appearance.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-warning-soft-bg"
+     }
+    }
    }
   },
   "danger": {
@@ -641,6 +681,16 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-alert-danger-text"
+     }
+    }
+   },
+   "soft-bg": {
+    "$type": "color",
+    "$value": "{color.status.danger.bg}",
+    "$description": "Danger tone wash for the soft appearance.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-danger-soft-bg"
      }
     }
    }
@@ -675,6 +725,16 @@
       "cssVar": "--atlas-component-alert-neutral-text"
      }
     }
+   },
+   "soft-bg": {
+    "$type": "color",
+    "$value": "{color.bg.surface-sunken}",
+    "$description": "Neutral tone wash for the soft appearance.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-alert-neutral-soft-bg"
+     }
+    }
    }
   },
   "brand-bg": {
@@ -704,6 +764,26 @@
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-component-alert-brand-text"
+    }
+   }
+  },
+  "root-border": {
+   "$type": "color",
+   "$value": "{color.border.default}",
+   "$description": "Alert outline on the neutral surface.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-alert-root-border"
+    }
+   }
+  },
+  "brand-soft-bg": {
+   "$type": "color",
+   "$value": "{color.bg.brand-subtle}",
+   "$description": "Brand tone wash for the soft appearance.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-alert-brand-soft-bg"
     }
    }
   }

@@ -21847,40 +21847,49 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "hidden",
-     "how": "[hidden]"
+     "how": "the alert carries hidden: it takes no space and is not announced"
+    },
+    {
+     "name": "dismiss hover",
+     "how": "the dismiss button takes the hover fill and shows its outline on hover"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible draws the shared 2px focus ring on the dismiss button and the action links"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-heavy",
-    "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
-    "--atlas-color-bg-surface-sunken",
     "--atlas-color-border-default",
-    "--atlas-color-status-danger-bg",
-    "--atlas-color-status-info-bg",
-    "--atlas-color-status-info-border",
-    "--atlas-color-status-success-bg",
-    "--atlas-color-status-warning-bg",
     "--atlas-color-text-link",
     "--atlas-color-text-link-hover",
     "--atlas-component-alert-brand-bg",
     "--atlas-component-alert-brand-on",
+    "--atlas-component-alert-brand-soft-bg",
     "--atlas-component-alert-brand-text",
     "--atlas-component-alert-danger-bg",
     "--atlas-component-alert-danger-on",
+    "--atlas-component-alert-danger-soft-bg",
     "--atlas-component-alert-danger-text",
     "--atlas-component-alert-info-bg",
+    "--atlas-component-alert-info-border",
     "--atlas-component-alert-info-on",
+    "--atlas-component-alert-info-soft-bg",
     "--atlas-component-alert-info-text",
     "--atlas-component-alert-neutral-bg",
     "--atlas-component-alert-neutral-on",
+    "--atlas-component-alert-neutral-soft-bg",
     "--atlas-component-alert-neutral-text",
+    "--atlas-component-alert-root-border",
     "--atlas-component-alert-success-bg",
     "--atlas-component-alert-success-on",
+    "--atlas-component-alert-success-soft-bg",
     "--atlas-component-alert-success-text",
     "--atlas-component-alert-warning-bg",
     "--atlas-component-alert-warning-on",
+    "--atlas-component-alert-warning-soft-bg",
     "--atlas-component-alert-warning-text",
     "--atlas-density-gap-control",
     "--atlas-density-space-px12",
@@ -21893,12 +21902,11 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
     "--atlas-state-pressed",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
-    "--atlas-typography-heading-h5-weight",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-typography-quote-leading"
+    "--atlas-typography-heading-h5-weight"
    ],
    "a11y": {
     "pattern": "Status message",
@@ -21906,28 +21914,37 @@ window.ATLAS_DATA = {
      "status",
      "alert"
     ],
-    "aria": [],
+    "aria": [
+     "role",
+     "aria-label"
+    ],
     "wcag": [
      "1.4.1",
-     "1.4.11",
      "1.4.3",
+     "1.4.11",
      "2.1.1",
+     "2.4.7",
      "2.5.8",
      "4.1.3"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-     "Never role=alert on content present at page load",
-     "Dynamic success/info: role=status. Dynamic errors: role=alert",
-     "Icon plus text carries the tone, colour is secondary",
-     "Dismiss moves focus to the next focusable element",
-     "Exposed to machines: role=status or role=alert for messages inserted after load, and data-tone for the tone."
+     "Never role=alert on content present at page load.",
+     "Dynamic success/info: role=status. Dynamic errors: role=alert.",
+     "Icon plus text carries the tone, colour is secondary.",
+     "Dismiss moves focus to the next focusable element.",
+     "Exposed to machines: role=status or role=alert for messages inserted after load, and data-tone for the tone.",
+     "The dismiss button is named (aria-label or a visually hidden label) and is a real <button type=\"button\">."
     ]
    },
    "keyboard": [
     {
      "keys": "Enter / Space",
-     "action": "Activate dismiss button"
+     "action": "Activate the dismiss button or an action link when focused"
+    },
+    {
+     "keys": "Tab / Shift+Tab",
+     "action": "Move between the action links and the dismiss button"
     }
    ],
    "events": [
@@ -21964,11 +21981,15 @@ window.ATLAS_DATA = {
    "doDont": {
     "do": [
      "Pair the tone with an icon and a text title",
-     "Say what to do next"
+     "Say what to do next, in the action link or the text",
+     "Add role=status or role=alert only when the alert is inserted after load",
+     "Give the dismiss button an aria-label"
     ],
     "dont": [
-     "Use for transient confirmations (toast)",
-     "Stack more than two on a page"
+     "Use for transient confirmations (toast) or site-wide notices (banner)",
+     "Stack more than two on a page",
+     "Rely on the tone colour alone; the icon and title carry it",
+     "Put role=alert on a static alert that was in the page at load"
     ]
    },
    "related": [
@@ -21977,8 +21998,10 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "Tone via data-tone only",
-     "Add role=alert only if inserted after load",
+     "Tone via data-tone only: info, success, warning, danger, neutral, brand",
+     "Appearance via data-appearance: surface (default), soft, solid or outline",
+     "Add role=status or role=alert only if the alert is inserted after load",
+     "The dismiss button needs data-atlas-dismiss and an aria-label",
      "Machine contract: data-tone names the tone and the title and text are real text; role=status or role=alert tells an agent whether the message interrupts.",
      "Choosing (How do I tell the user something?): Otherwise → Alert inside the page or section (<div class=\"atlas-alert\" data-tone=\"info\">)."
     ],
@@ -36315,7 +36338,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 515,
+   "componentTokens": 523,
    "contracts": 116
   }
  },
@@ -36872,6 +36895,11 @@ window.ATLAS_DATA = {
    "version": "1.85.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.85.0: the first review pass for accordion (46 of 116), findings fixed in the same release: the summary hover fill and the panel text move to two new component tokens and the divider reuses the root outline token, because the build keeps one token per value, and the spec token list follows the stylesheet; the chevron becomes a clipped shape so it points down in right-to-left pages and forced colors instead of mirroring on logical borders, and it turns 180 degrees when open; states read as prose and cover closed and open, hover and focus; the WCAG list gains 1.4.3, 2.4.7 and 2.5.8, the target note names the 48px row, and the notes cover native announcements, headings in summaries, the exclusive group, the direction-neutral glyph and the arrow-key convenience; the keyboard table adds Tab and says the arrows wrap; Do's, Don'ts and usage hints are expanded; a new example puts headings and a rich panel inside summaries."
+  },
+  {
+   "version": "1.86.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.86.0: component review fixes for alert (47 of 116), first pass. The alert text moves from the heading-h6 role to body-base and the icon centring reads the body-base leading instead of the pull-quote leading, with the duplicated :has icon rule removed; the neutral outline, the info outline and all six soft-appearance washes move to eight new component tokens beside the tone tokens, and the spec token list follows the stylesheet; states read as prose and cover hidden, the dismiss hover and focus; the WCAG list gains 2.4.7 and the aria list names role and aria-label; the keyboard table adds Tab; Do's, Don'ts, notes and usage hints are expanded."
   }
  ],
  "colorPalettes": {

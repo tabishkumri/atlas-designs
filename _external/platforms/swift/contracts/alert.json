@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "alert",
- "atlas": "1.85.0",
+ "atlas": "1.86.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-alert",
@@ -68,7 +68,13 @@
  },
  "states": {
   "hidden": {
-   "selector": "[hidden]"
+   "selector": "the alert carries hidden: it takes no space and is not announced"
+  },
+  "dismiss hover": {
+   "selector": "the dismiss button takes the hover fill and shows its outline on hover"
+  },
+  "focus": {
+   "selector": ":focus-visible draws the shared 2px focus ring on the dismiss button and the action links"
   }
  },
  "slots": {
@@ -129,31 +135,38 @@
   ],
   "name": {
    "from": [
-    "text"
+    "text",
+    "aria-label"
    ]
   },
   "requiredAttrs": [],
   "keyboard": [
    {
     "keys": "Enter / Space",
-    "action": "Activate dismiss button"
+    "action": "Activate the dismiss button or an action link when focused"
+   },
+   {
+    "keys": "Tab / Shift+Tab",
+    "action": "Move between the action links and the dismiss button"
    }
   ],
   "wcag": [
    "1.4.1",
-   "1.4.11",
    "1.4.3",
+   "1.4.11",
    "2.1.1",
+   "2.4.7",
    "2.5.8",
    "4.1.3"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
-   "Never role=alert on content present at page load",
-   "Dynamic success/info: role=status. Dynamic errors: role=alert",
-   "Icon plus text carries the tone, colour is secondary",
-   "Dismiss moves focus to the next focusable element",
-   "Exposed to machines: role=status or role=alert for messages inserted after load, and data-tone for the tone."
+   "Never role=alert on content present at page load.",
+   "Dynamic success/info: role=status. Dynamic errors: role=alert.",
+   "Icon plus text carries the tone, colour is secondary.",
+   "Dismiss moves focus to the next focusable element.",
+   "Exposed to machines: role=status or role=alert for messages inserted after load, and data-tone for the tone.",
+   "The dismiss button is named (aria-label or a visually hidden label) and is a real <button type=\"button\">."
   ]
  },
  "tokens": [
@@ -173,6 +186,16 @@
    "token": "colorStatusInfoText"
   },
   {
+   "ref": "--atlas-component-alert-info-border",
+   "semantic": "color.status.info.border",
+   "token": "colorStatusInfoBorder"
+  },
+  {
+   "ref": "--atlas-component-alert-info-soft-bg",
+   "semantic": "color.status.info.bg",
+   "token": "colorStatusInfoBg"
+  },
+  {
    "ref": "--atlas-component-alert-success-bg",
    "semantic": "color.status.success.solid-bg",
    "token": "colorStatusSuccessSolidBg"
@@ -186,6 +209,11 @@
    "ref": "--atlas-component-alert-success-text",
    "semantic": "color.status.success.text",
    "token": "colorStatusSuccessText"
+  },
+  {
+   "ref": "--atlas-component-alert-success-soft-bg",
+   "semantic": "color.status.success.bg",
+   "token": "colorStatusSuccessBg"
   },
   {
    "ref": "--atlas-component-alert-warning-bg",
@@ -203,6 +231,11 @@
    "token": "colorStatusWarningText"
   },
   {
+   "ref": "--atlas-component-alert-warning-soft-bg",
+   "semantic": "color.status.warning.bg",
+   "token": "colorStatusWarningBg"
+  },
+  {
    "ref": "--atlas-component-alert-danger-bg",
    "semantic": "color.status.danger.solid-bg",
    "token": "colorStatusDangerSolidBg"
@@ -216,6 +249,11 @@
    "ref": "--atlas-component-alert-danger-text",
    "semantic": "color.status.danger.text",
    "token": "colorStatusDangerText"
+  },
+  {
+   "ref": "--atlas-component-alert-danger-soft-bg",
+   "semantic": "color.status.danger.bg",
+   "token": "colorStatusDangerBg"
   },
   {
    "ref": "--atlas-component-alert-neutral-bg",
@@ -233,6 +271,11 @@
    "token": "colorTextPrimary"
   },
   {
+   "ref": "--atlas-component-alert-neutral-soft-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
    "ref": "--atlas-component-alert-brand-bg",
    "semantic": "color.action.primary.bg",
    "token": "colorActionPrimaryBg"
@@ -246,6 +289,16 @@
    "ref": "--atlas-component-alert-brand-text",
    "semantic": "color.text.brand",
    "token": "colorTextBrand"
+  },
+  {
+   "ref": "--atlas-component-alert-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-alert-brand-soft-bg",
+   "semantic": "color.bg.brand-subtle",
+   "token": "colorBgBrandSubtle"
   }
  ]
 }

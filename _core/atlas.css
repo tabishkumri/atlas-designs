@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.85.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.86.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1337,21 +1337,29 @@
     --atlas-component-alert-info-bg: var(--atlas-color-status-info-solid-bg);
     --atlas-component-alert-info-on: var(--atlas-color-status-info-solid-text);
     --atlas-component-alert-info-text: var(--atlas-color-status-info-text);
+    --atlas-component-alert-info-border: var(--atlas-color-status-info-border);
+    --atlas-component-alert-info-soft-bg: var(--atlas-color-status-info-bg);
     --atlas-component-alert-success-bg: var(--atlas-color-status-success-solid-bg);
     --atlas-component-alert-success-on: var(--atlas-color-status-success-solid-text);
     --atlas-component-alert-success-text: var(--atlas-color-status-success-text);
+    --atlas-component-alert-success-soft-bg: var(--atlas-color-status-success-bg);
     --atlas-component-alert-warning-bg: var(--atlas-color-status-warning-solid-bg);
     --atlas-component-alert-warning-on: var(--atlas-color-status-warning-solid-text);
     --atlas-component-alert-warning-text: var(--atlas-color-status-warning-text);
+    --atlas-component-alert-warning-soft-bg: var(--atlas-color-status-warning-bg);
     --atlas-component-alert-danger-bg: var(--atlas-color-status-danger-solid-bg);
     --atlas-component-alert-danger-on: var(--atlas-color-status-danger-solid-text);
     --atlas-component-alert-danger-text: var(--atlas-color-status-danger-text);
+    --atlas-component-alert-danger-soft-bg: var(--atlas-color-status-danger-bg);
     --atlas-component-alert-neutral-bg: var(--atlas-color-text-secondary);
     --atlas-component-alert-neutral-on: var(--atlas-color-bg-surface);
     --atlas-component-alert-neutral-text: var(--atlas-color-text-primary);
+    --atlas-component-alert-neutral-soft-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-alert-brand-bg: var(--atlas-color-action-primary-bg);
     --atlas-component-alert-brand-on: var(--atlas-color-action-primary-text);
     --atlas-component-alert-brand-text: var(--atlas-color-text-brand);
+    --atlas-component-alert-root-border: var(--atlas-color-border-default);
+    --atlas-component-alert-brand-soft-bg: var(--atlas-color-bg-brand-subtle);
     --atlas-component-tabs-list-border: var(--atlas-color-border-default);
     --atlas-component-tabs-tab-text: var(--atlas-color-text-secondary);
     --atlas-component-tabs-tab-hover-bg: var(--atlas-color-bg-hover);
@@ -6957,15 +6965,15 @@
 @layer atlas.components {
   .atlas-alert { /* Same pattern as field errors and the error summary: a neutral surface, a tone coloured edge bar, a solid icon disc and
        tone coloured title text. The tone never rests on a tinted fill alone, and the icon plus text carry it (1.4.1). */
-    --_tone: var(--atlas-component-alert-info-bg); --_on: var(--atlas-component-alert-info-on); --_text: var(--atlas-component-alert-info-text); --_bg: var(--atlas-component-alert-neutral-on); --_fg: var(--atlas-component-alert-neutral-text); --_bd: var(--atlas-color-border-default); --_soft-bg: var(--atlas-color-status-info-bg); --_disc: var(--atlas-size-icon-lg); box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--atlas-density-space-px12); padding-block: var(--atlas-density-space-px12); padding-inline: var(--atlas-density-space-px16); border: var(--atlas-border-default) solid var(--_bd); border-inline-start: var(--atlas-border-heavy) solid var(--_tone); border-radius: var(--atlas-radius-control); background: var(--_bg); color: var(--_fg); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); overflow-wrap: anywhere; }
+    --_tone: var(--atlas-component-alert-info-bg); --_on: var(--atlas-component-alert-info-on); --_text: var(--atlas-component-alert-info-text); --_bg: var(--atlas-component-alert-neutral-on); --_fg: var(--atlas-component-alert-neutral-text); --_bd: var(--atlas-component-alert-root-border); --_soft-bg: var(--atlas-component-alert-info-soft-bg); --_disc: var(--atlas-size-icon-lg); box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--atlas-density-space-px12); padding-block: var(--atlas-density-space-px12); padding-inline: var(--atlas-density-space-px16); border: var(--atlas-border-default) solid var(--_bd); border-inline-start: var(--atlas-border-heavy) solid var(--_tone); border-radius: var(--atlas-radius-control); background: var(--_bg); color: var(--_fg); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); overflow-wrap: anywhere; }
   .atlas-alert[hidden] { display: none; }
 
-  .atlas-alert[data-tone="success"] { --_tone: var(--atlas-component-alert-success-bg); --_on: var(--atlas-component-alert-success-on); --_text: var(--atlas-component-alert-success-text); --_soft-bg: var(--atlas-color-status-success-bg); }
-  .atlas-alert[data-tone="warning"] { --_tone: var(--atlas-component-alert-warning-bg); --_on: var(--atlas-component-alert-warning-on); --_text: var(--atlas-component-alert-warning-text); --_soft-bg: var(--atlas-color-status-warning-bg); }
-  .atlas-alert[data-tone="danger"] { --_tone: var(--atlas-component-alert-danger-bg); --_on: var(--atlas-component-alert-danger-on); --_text: var(--atlas-component-alert-danger-text); --_soft-bg: var(--atlas-color-status-danger-bg); }
-  .atlas-alert[data-tone="neutral"] { --_tone: var(--atlas-component-alert-neutral-bg); --_on: var(--atlas-component-alert-neutral-on); --_text: var(--atlas-component-alert-neutral-text); --_soft-bg: var(--atlas-color-bg-surface-sunken); }
-  .atlas-alert[data-tone="brand"] { --_tone: var(--atlas-component-alert-brand-bg); --_on: var(--atlas-component-alert-brand-on); --_text: var(--atlas-component-alert-brand-text); --_soft-bg: var(--atlas-color-bg-brand-subtle); }
-  .atlas-alert[data-tone="info"] { --_bd: var(--atlas-color-status-info-border); }
+  .atlas-alert[data-tone="success"] { --_tone: var(--atlas-component-alert-success-bg); --_on: var(--atlas-component-alert-success-on); --_text: var(--atlas-component-alert-success-text); --_soft-bg: var(--atlas-component-alert-success-soft-bg); }
+  .atlas-alert[data-tone="warning"] { --_tone: var(--atlas-component-alert-warning-bg); --_on: var(--atlas-component-alert-warning-on); --_text: var(--atlas-component-alert-warning-text); --_soft-bg: var(--atlas-component-alert-warning-soft-bg); }
+  .atlas-alert[data-tone="danger"] { --_tone: var(--atlas-component-alert-danger-bg); --_on: var(--atlas-component-alert-danger-on); --_text: var(--atlas-component-alert-danger-text); --_soft-bg: var(--atlas-component-alert-danger-soft-bg); }
+  .atlas-alert[data-tone="neutral"] { --_tone: var(--atlas-component-alert-neutral-bg); --_on: var(--atlas-component-alert-neutral-on); --_text: var(--atlas-component-alert-neutral-text); --_soft-bg: var(--atlas-component-alert-neutral-soft-bg); }
+  .atlas-alert[data-tone="brand"] { --_tone: var(--atlas-component-alert-brand-bg); --_on: var(--atlas-component-alert-brand-on); --_text: var(--atlas-component-alert-brand-text); --_soft-bg: var(--atlas-component-alert-brand-soft-bg); }
+  .atlas-alert[data-tone="info"] { --_bd: var(--atlas-component-alert-info-border); }
 
   /* Solid disc with the glyph inside. It is centred on the first line of text. */
   .atlas-alert__icon {
@@ -6973,13 +6981,12 @@
     box-sizing: border-box;
     inline-size: var(--_disc);
     block-size: var(--_disc);
-    margin-block-start: calc((var(--atlas-typography-quote-leading) - var(--_disc)) / 2);
+    margin-block-start: calc((var(--atlas-typography-body-base-leading) - var(--_disc)) / 2);
     padding: var(--atlas-density-space-px4);
     border-radius: var(--atlas-radius-pill);
     background: var(--_tone);
     color: var(--_on);
   }
-  .atlas-alert:has(> .atlas-alert__body > .atlas-alert__title) > .atlas-alert__icon { margin-block-start: calc((var(--atlas-typography-quote-leading) - var(--_disc)) / 2); }
   .atlas-alert__body { flex: 1 1 auto; min-inline-size: 0; }
   .atlas-alert__title { margin: 0; font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); font-weight: var(--atlas-typography-heading-h5-weight); color: var(--_text); }
   .atlas-alert__text { margin: 0; text-wrap: pretty; }
@@ -7013,7 +7020,7 @@
   }
 
   /* 1.56.0: data-appearance: surface (default: neutral surface with a tone edge bar), soft (tone wash), solid (tone fill), outline (tone outline on the page surface). */
-  .atlas-alert[data-appearance="surface"] { --_bd: var(--atlas-color-border-default); }
+  .atlas-alert[data-appearance="surface"] { --_bd: var(--atlas-component-alert-root-border); }
   .atlas-alert[data-appearance="soft"] { --_bg: var(--_soft-bg); --_fg: var(--_text); }
   .atlas-alert[data-appearance="solid"] { --_bg: var(--_tone); --_fg: var(--_on); --_text: var(--_on); --_bd: var(--_tone); }
   .atlas-alert[data-appearance="solid"] > .atlas-alert__icon { background: transparent; padding: 0; }

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "utility-bar",
   "version": "1.0.0",
-  "atlas": "1.85.0",
+  "atlas": "1.86.0",
   "status": "stable",
   "description": "Slim top strip above the navbar for a phone or email and a short note, on the inverse surface.",
   "root": {
