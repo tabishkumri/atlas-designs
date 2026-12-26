@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.93.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.94.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1320,12 +1320,23 @@
     --atlas-component-dialog-surface-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-dialog-surface-border: var(--atlas-color-border-subtle);
     --atlas-component-dialog-surface-elevation: var(--atlas-elevation-5);
+    --atlas-component-dialog-surface-root-border: var(--atlas-color-border-default);
+    --atlas-component-dialog-surface-flat-border: var(--atlas-color-border-strong);
+    --atlas-component-dialog-surface-text: var(--atlas-color-text-primary);
     --atlas-component-dialog-overlay-bg: var(--atlas-color-bg-scrim);
     --atlas-component-dialog-body-padding: var(--atlas-density-space-px16);
+    --atlas-component-dialog-body-text: var(--atlas-color-text-secondary);
     --atlas-component-dialog-tone-info: var(--atlas-color-status-info-solid-bg);
     --atlas-component-dialog-tone-success: var(--atlas-color-status-success-solid-bg);
     --atlas-component-dialog-tone-warning: var(--atlas-color-status-warning-solid-bg);
     --atlas-component-dialog-tone-danger: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-dialog-close-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-dialog-close-bg-hover: var(--atlas-color-action-ghost-bg-hover);
+    --atlas-component-dialog-close-bg-active: var(--atlas-color-action-ghost-bg-active);
+    --atlas-component-dialog-tone-info-text: var(--atlas-color-status-info-text);
+    --atlas-component-dialog-tone-success-text: var(--atlas-color-status-success-text);
+    --atlas-component-dialog-tone-warning-text: var(--atlas-color-status-warning-text);
+    --atlas-component-dialog-tone-danger-text: var(--atlas-color-status-danger-text);
     --atlas-component-card-surface-bg: var(--atlas-color-bg-surface);
     --atlas-component-card-surface-border: var(--atlas-color-border-subtle);
     --atlas-component-card-surface-elevation: var(--atlas-elevation-2);
@@ -6283,7 +6294,7 @@
 /* Atlas dialog. Native <dialog> + showModal(): focus trap, inert page, Esc and top layer come from the browser.
    Header and footer sit outside the scrolling body, so focused controls are never hidden behind them (2.4.11). */
 @layer atlas.components {
-  .atlas-dialog { --_max-inline: var(--atlas-dialog-max-inline-size, 32rem); --_distance: var(--atlas-density-space-px16); box-sizing: border-box; inline-size: 100%; max-inline-size: min(var(--_max-inline), calc(100% - var(--atlas-density-space-px32))); max-block-size: calc(100dvh - var(--atlas-density-space-px32)); margin: auto; padding: 0; overflow: hidden; border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-dialog-surface-bg); color: var(--atlas-color-text-primary); box-shadow: var(--atlas-component-dialog-surface-elevation); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); overscroll-behavior: contain; }
+  .atlas-dialog { --_max-inline: var(--atlas-dialog-max-inline-size, 32rem); --_distance: var(--atlas-density-space-px16); box-sizing: border-box; inline-size: 100%; max-inline-size: min(var(--_max-inline), calc(100% - var(--atlas-density-space-px32))); max-block-size: calc(100dvh - var(--atlas-density-space-px32)); margin: auto; padding: 0; overflow: hidden; border: var(--atlas-border-default) solid var(--atlas-component-dialog-surface-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-dialog-surface-bg); color: var(--atlas-component-dialog-surface-text); box-shadow: var(--atlas-component-dialog-surface-elevation); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); overscroll-behavior: contain; }
 
   .atlas-dialog[data-size="sm"] { --_max-inline: var(--atlas-dialog-max-inline-size, 24rem); }
   .atlas-dialog[data-size="lg"] { --_max-inline: var(--atlas-dialog-max-inline-size, var(--atlas-container-md)); }
@@ -6310,7 +6321,7 @@
     padding-inline: var(--atlas-density-space-px20);
   }
 
-  .atlas-dialog__title { flex: 1 1 auto; min-inline-size: 0; margin: 0; font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-quote-tracking); font-weight: var(--atlas-typography-quote-weight); color: var(--atlas-color-text-primary); overflow-wrap: anywhere; }
+  .atlas-dialog__title { flex: 1 1 auto; min-inline-size: 0; margin: 0; font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); letter-spacing: var(--atlas-typography-heading-h5-tracking); font-weight: var(--atlas-typography-heading-h5-weight); color: var(--atlas-component-dialog-surface-text); overflow-wrap: anywhere; }
 
   .atlas-dialog__body {
     flex: 1 1 auto;
@@ -6319,7 +6330,7 @@
     padding-inline: var(--atlas-density-space-px20);
     overflow: auto;
     overscroll-behavior: contain;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-dialog-body-text);
   }
 
   .atlas-dialog__footer {
@@ -6347,13 +6358,13 @@
     border: var(--atlas-border-default) solid transparent;
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-action-ghost-text);
+    color: var(--atlas-component-dialog-close-text);
     cursor: pointer;
     transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard);
   }
 
-  .atlas-dialog__close:hover { background: var(--atlas-color-action-ghost-bg-hover); }
-  .atlas-dialog__close:active { background: var(--atlas-color-action-ghost-bg-active); }
+  .atlas-dialog__close:hover { background: var(--atlas-component-dialog-close-bg-hover); }
+  .atlas-dialog__close:active { background: var(--atlas-component-dialog-close-bg-active); }
   .atlas-dialog__close svg { inline-size: var(--atlas-size-icon-md); block-size: var(--atlas-size-icon-md); }
 
   @media (pointer: coarse) {
@@ -6407,16 +6418,16 @@
 
   /* 1.56.0: data-appearance (elevated default, flat) and data-tone for a confirmation accent on the top edge and title. */
   .atlas-dialog[data-appearance="elevated"] { box-shadow: var(--atlas-component-dialog-surface-elevation); }
-  .atlas-dialog[data-appearance="flat"] { box-shadow: none; border-color: var(--atlas-color-border-strong); }
+  .atlas-dialog[data-appearance="flat"] { box-shadow: none; border-color: var(--atlas-component-dialog-surface-flat-border); }
   .atlas-dialog[data-tone] { border-block-start: var(--atlas-border-heavy) solid var(--_tone); }
   .atlas-dialog[data-tone="info"] { --_tone: var(--atlas-component-dialog-tone-info); }
   .atlas-dialog[data-tone="success"] { --_tone: var(--atlas-component-dialog-tone-success); }
   .atlas-dialog[data-tone="warning"] { --_tone: var(--atlas-component-dialog-tone-warning); }
   .atlas-dialog[data-tone="danger"] { --_tone: var(--atlas-component-dialog-tone-danger); }
-  .atlas-dialog[data-tone="info"] .atlas-dialog__title { color: var(--atlas-color-status-info-text); }
-  .atlas-dialog[data-tone="success"] .atlas-dialog__title { color: var(--atlas-color-status-success-text); }
-  .atlas-dialog[data-tone="warning"] .atlas-dialog__title { color: var(--atlas-color-status-warning-text); }
-  .atlas-dialog[data-tone="danger"] .atlas-dialog__title { color: var(--atlas-color-status-danger-text); }
+  .atlas-dialog[data-tone="info"] .atlas-dialog__title { color: var(--atlas-component-dialog-tone-info-text); }
+  .atlas-dialog[data-tone="success"] .atlas-dialog__title { color: var(--atlas-component-dialog-tone-success-text); }
+  .atlas-dialog[data-tone="warning"] .atlas-dialog__title { color: var(--atlas-component-dialog-tone-warning-text); }
+  .atlas-dialog[data-tone="danger"] .atlas-dialog__title { color: var(--atlas-component-dialog-tone-danger-text); }
 }
 
 /* ==========================================================================

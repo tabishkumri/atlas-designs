@@ -1,6 +1,6 @@
-# Atlas Design 1.93.0, full documentation
+# Atlas Design 1.94.0, full documentation
 
-# Atlas Design 1.93.0: Overview
+# Atlas Design 1.94.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 588 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 599 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 588 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 599 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.93.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.94.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.93.0: Components
+# Atlas Design 1.94.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1957,7 +1957,7 @@ Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to 
 - **Type:** component. **CSS section:** `dialog`. **JS enhancer:** `dialog`. **Native base:** dialog + showModal() (APG Dialog Modal). **Status:** stable.
 - **Anatomy:** `.atlas-dialog`, `.atlas-dialog__header` (optional), `.atlas-dialog__title`, `.atlas-dialog__close` (optional), `.atlas-dialog__body`, `.atlas-dialog__footer` (optional)
 - **Variants:** `data-size` sm / md / lg; `data-tone` info / success / warning / danger; `data-appearance` elevated / flat
-- **States:** open (`[open]`), modal (`:modal`), focus (`:focus-visible`)
+- **States:** open (`the dialog carries open: it shows as a column with a scrolling body between the header and footer`), modal (`:modal makes the page inert and paints the scrim; the page scroll locks while any modal dialog is open`), focus (`:focus-visible draws the shared 2px focus ring on the focusable controls; focus cycles inside the dialog`), flat (`data-appearance="flat" drops the elevation and takes the stronger outline`)
 - **Keyboard:** Tab / Shift+Tab: Cycle inside dialog (page is inert); Escape: Close; focus returns to opener
 - **Accessibility:** APG Dialog (Modal); roles dialog; min target 24px (44px on coarse pointers). showModal() makes the rest of the page inert: that is the focus trap Header and footer are outside the scrolling body so sticky parts never hide focus Esc closes unless atlas:beforeclose is cancelled Light dismiss is opt-in: closedby="any" (not for dialogs holding entered data, 3.3.4) Footer <form method=dialog> submits are routed through requestClose, so atlas:beforeclose can veto them
 - **Events:** `atlas:open`, `atlas:beforeclose`, `atlas:close`
@@ -4084,7 +4084,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.93.0: Tokens
+# Atlas Design 1.94.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5572,7 +5572,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 588 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 599 tokens across 116 components.
 
 ### button
 
@@ -5623,12 +5623,23 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-dialog-surface-bg` | `--atlas-color-bg-surface-raised` | `#ffffff` | Dialog panel fill. |
 | `--atlas-component-dialog-surface-border` | `--atlas-color-border-subtle` | `#ebedef` | Dialog divider outline (header and footer rules). |
 | `--atlas-component-dialog-surface-elevation` | `--atlas-elevation-5` | `0px 24px 48px -12px #1b1e224d` | Dialog panel shadow. |
+| `--atlas-component-dialog-surface-root-border` | `--atlas-color-border-default` | `#dbdee1` | Dialog outline. |
+| `--atlas-component-dialog-surface-flat-border` | `--atlas-color-border-strong` | `#70757b` | Dialog outline in the flat appearance. |
+| `--atlas-component-dialog-surface-text` | `--atlas-color-text-primary` | `#1a1d20` | Dialog text and title ink. |
 | `--atlas-component-dialog-overlay-bg` | `--atlas-color-bg-scrim` | `#1b1e228c` | Backdrop behind the modal dialog. |
 | `--atlas-component-dialog-body-padding` | `--atlas-density-space-px16` | `1rem * 1` | Dialog body spacing; follows density. |
+| `--atlas-component-dialog-body-text` | `--atlas-color-text-secondary` | `#2d3135` | Dialog body ink. |
 | `--atlas-component-dialog-tone-info` | `--atlas-color-status-info-solid-bg` | `#005759` | Dialog top accent for the info tone. |
 | `--atlas-component-dialog-tone-success` | `--atlas-color-status-success-solid-bg` | `#08743a` | Dialog top accent for the success tone. |
 | `--atlas-component-dialog-tone-warning` | `--atlas-color-status-warning-solid-bg` | `#934c00` | Dialog top accent for the warning tone. |
 | `--atlas-component-dialog-tone-danger` | `--atlas-color-status-danger-solid-bg` | `#d5322f` | Dialog top accent for the danger tone. |
+| `--atlas-component-dialog-close-text` | `--atlas-color-action-ghost-text` | `#00446e` | Close button glyph. |
+| `--atlas-component-dialog-close-bg-hover` | `--atlas-color-action-ghost-bg-hover` | `#f0f8ff` | Close button hover fill. |
+| `--atlas-component-dialog-close-bg-active` | `--atlas-color-action-ghost-bg-active` | `#dff0ff` | Close button pressed fill. |
+| `--atlas-component-dialog-tone-info-text` | `--atlas-color-status-info-text` | `#005759` | Info tone title ink. |
+| `--atlas-component-dialog-tone-success-text` | `--atlas-color-status-success-text` | `#06582b` | Success tone title ink. |
+| `--atlas-component-dialog-tone-warning-text` | `--atlas-color-status-warning-text` | `#4f2800` | Warning tone title ink. |
+| `--atlas-component-dialog-tone-danger-text` | `--atlas-color-status-danger-text` | `#8a0e11` | Danger tone title ink. |
 
 ### card
 
@@ -6925,7 +6936,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.93.0: Accessibility
+# Atlas Design 1.94.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7079,11 +7090,11 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
 | 1.4.1 | 30 components |
 | 1.4.2 | media |
-| 1.4.3 | 35 components |
+| 1.4.3 | 36 components |
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
-| 1.4.11 | 63 components |
+| 1.4.11 | 64 components |
 | 1.4.12 | textarea, layout |
 | 1.4.13 | command-palette, context-menu, hover-card, menu, menubar, popover, toggletip, tooltip |
 | 2.1.1 | 80 components |
@@ -7096,7 +7107,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 2.4.4 | bottom-navigation, link, pagination, notification-row |
 | 2.4.5 | toc |
 | 2.4.6 | page-header, prose, row-actions, hero |
-| 2.4.7 | 54 components |
+| 2.4.7 | 55 components |
 | 2.4.8 | breadcrumb, sidenav, toc |
 | 2.4.10 | prose |
 | 2.4.11 | 16 components |
@@ -7244,7 +7255,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.93.0: Governance
+# Atlas Design 1.94.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7252,7 +7263,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.93.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.94.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7320,7 +7331,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.93.0: Platforms
+# Atlas Design 1.94.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7328,7 +7339,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.93.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.94.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

@@ -23803,40 +23803,44 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": "[open]"
+     "how": "the dialog carries open: it shows as a column with a scrolling body between the header and footer"
     },
     {
      "name": "modal",
-     "how": ":modal"
+     "how": ":modal makes the page inert and paints the scrim; the page scroll locks while any modal dialog is open"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible draws the shared 2px focus ring on the focusable controls; focus cycles inside the dialog"
+    },
+    {
+     "name": "flat",
+     "how": "data-appearance=\"flat\" drops the elevation and takes the stronger outline"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-heavy",
-    "--atlas-color-action-ghost-bg-active",
-    "--atlas-color-action-ghost-bg-hover",
-    "--atlas-color-action-ghost-text",
-    "--atlas-color-border-default",
-    "--atlas-color-border-strong",
-    "--atlas-color-status-danger-text",
-    "--atlas-color-status-info-text",
-    "--atlas-color-status-success-text",
-    "--atlas-color-status-warning-text",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
     "--atlas-component-dialog-body-padding",
+    "--atlas-component-dialog-body-text",
+    "--atlas-component-dialog-close-bg-active",
+    "--atlas-component-dialog-close-bg-hover",
+    "--atlas-component-dialog-close-text",
     "--atlas-component-dialog-overlay-bg",
     "--atlas-component-dialog-surface-bg",
     "--atlas-component-dialog-surface-border",
     "--atlas-component-dialog-surface-elevation",
+    "--atlas-component-dialog-surface-flat-border",
+    "--atlas-component-dialog-surface-root-border",
+    "--atlas-component-dialog-surface-text",
     "--atlas-component-dialog-tone-danger",
+    "--atlas-component-dialog-tone-danger-text",
     "--atlas-component-dialog-tone-info",
+    "--atlas-component-dialog-tone-info-text",
     "--atlas-component-dialog-tone-success",
+    "--atlas-component-dialog-tone-success-text",
     "--atlas-component-dialog-tone-warning",
+    "--atlas-component-dialog-tone-warning-text",
     "--atlas-container-md",
     "--atlas-density-gap-control",
     "--atlas-density-space-px12",
@@ -23856,12 +23860,12 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-typography-quote-leading",
-    "--atlas-typography-quote-size",
-    "--atlas-typography-quote-tracking",
-    "--atlas-typography-quote-weight"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-tracking",
+    "--atlas-typography-heading-h5-weight"
    ],
    "a11y": {
     "pattern": "APG Dialog (Modal)",
@@ -23879,7 +23883,10 @@ window.ATLAS_DATA = {
      "2.4.3",
      "2.5.8",
      "3.3.4",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3",
+     "1.4.11",
+     "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -36441,7 +36448,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 588,
+   "componentTokens": 599,
    "contracts": 116
   }
  },
@@ -37038,6 +37045,11 @@ window.ATLAS_DATA = {
    "version": "1.93.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.93.0: component review fixes for context-menu (54 of 116), first pass. The region outline and its open colour move to two new component tokens (the menu surface itself stays on the menu component tokens), and the spec token list follows the stylesheet; states read as prose and cover open, checked, disabled and focus; the WCAG list gains 1.4.3 and 1.4.11."
+  },
+  {
+   "version": "1.94.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.94.0: component review fixes for dialog (55 of 116), first pass. The dialog text moves from the heading-h6 role to body-base and the title from the pull-quote role to heading-h5; the outline, the flat outline, the text ink, the body ink, the close button ink and its hover and pressed fills, and the four tone title inks move to eleven new component tokens, and the spec token list follows the stylesheet; states read as prose and cover open, modal, focus and the flat appearance; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7."
   }
  ],
  "colorPalettes": {

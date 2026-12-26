@@ -9668,6 +9668,36 @@
        "cssVar": "--atlas-component-dialog-surface-elevation"
       }
      }
+    },
+    "root-border": {
+     "$type": "color",
+     "$value": "{color.border.default}",
+     "$description": "Dialog outline.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-dialog-surface-root-border"
+      }
+     }
+    },
+    "flat-border": {
+     "$type": "color",
+     "$value": "{color.border.strong}",
+     "$description": "Dialog outline in the flat appearance.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-dialog-surface-flat-border"
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.text.primary}",
+     "$description": "Dialog text and title ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-dialog-surface-text"
+      }
+     }
     }
    },
    "overlay": {
@@ -9690,6 +9720,16 @@
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-dialog-body-padding"
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.text.secondary}",
+     "$description": "Dialog body ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-dialog-body-text"
       }
      }
     }
@@ -9731,6 +9771,78 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-dialog-tone-danger"
+     }
+    }
+   },
+   "close": {
+    "text": {
+     "$type": "color",
+     "$value": "{color.action.ghost.text}",
+     "$description": "Close button glyph.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-dialog-close-text"
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.action.ghost.bg-hover}",
+     "$description": "Close button hover fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-dialog-close-bg-hover"
+      }
+     }
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.action.ghost.bg-active}",
+     "$description": "Close button pressed fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-dialog-close-bg-active"
+      }
+     }
+    }
+   },
+   "tone-info-text": {
+    "$type": "color",
+    "$value": "{color.status.info.text}",
+    "$description": "Info tone title ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-dialog-tone-info-text"
+     }
+    }
+   },
+   "tone-success-text": {
+    "$type": "color",
+    "$value": "{color.status.success.text}",
+    "$description": "Success tone title ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-dialog-tone-success-text"
+     }
+    }
+   },
+   "tone-warning-text": {
+    "$type": "color",
+    "$value": "{color.status.warning.text}",
+    "$description": "Warning tone title ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-dialog-tone-warning-text"
+     }
+    }
+   },
+   "tone-danger-text": {
+    "$type": "color",
+    "$value": "{color.status.danger.text}",
+    "$description": "Danger tone title ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-dialog-tone-danger-text"
      }
     }
    }

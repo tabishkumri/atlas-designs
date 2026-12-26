@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "dialog",
- "atlas": "1.93.0",
+ "atlas": "1.94.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-dialog",
@@ -89,13 +89,16 @@
  },
  "states": {
   "open": {
-   "selector": "[open]"
+   "selector": "the dialog carries open: it shows as a column with a scrolling body between the header and footer"
   },
   "modal": {
-   "selector": ":modal"
+   "selector": ":modal makes the page inert and paints the scrim; the page scroll locks while any modal dialog is open"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible draws the shared 2px focus ring on the focusable controls; focus cycles inside the dialog"
+  },
+  "flat": {
+   "selector": "data-appearance=\"flat\" drops the elevation and takes the stronger outline"
   }
  },
  "slots": {
@@ -170,7 +173,10 @@
    "2.4.3",
    "2.5.8",
    "3.3.4",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3",
+   "1.4.11",
+   "2.4.7"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
@@ -198,6 +204,21 @@
    "resolvedIn": "atlas-tokens.resolved.json"
   },
   {
+   "ref": "--atlas-component-dialog-surface-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-dialog-surface-flat-border",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-dialog-surface-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
    "ref": "--atlas-component-dialog-overlay-bg",
    "semantic": "color.bg.scrim",
    "token": "colorBgScrim"
@@ -210,6 +231,11 @@
     "compact": "densitySpacePx16Compact",
     "spacious": "densitySpacePx16Spacious"
    }
+  },
+  {
+   "ref": "--atlas-component-dialog-body-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
   },
   {
    "ref": "--atlas-component-dialog-tone-info",
@@ -230,6 +256,41 @@
    "ref": "--atlas-component-dialog-tone-danger",
    "semantic": "color.status.danger.solid-bg",
    "token": "colorStatusDangerSolidBg"
+  },
+  {
+   "ref": "--atlas-component-dialog-close-text",
+   "semantic": "color.action.ghost.text",
+   "token": "colorActionGhostText"
+  },
+  {
+   "ref": "--atlas-component-dialog-close-bg-hover",
+   "semantic": "color.action.ghost.bg-hover",
+   "token": "colorActionGhostBgHover"
+  },
+  {
+   "ref": "--atlas-component-dialog-close-bg-active",
+   "semantic": "color.action.ghost.bg-active",
+   "token": "colorActionGhostBgActive"
+  },
+  {
+   "ref": "--atlas-component-dialog-tone-info-text",
+   "semantic": "color.status.info.text",
+   "token": "colorStatusInfoText"
+  },
+  {
+   "ref": "--atlas-component-dialog-tone-success-text",
+   "semantic": "color.status.success.text",
+   "token": "colorStatusSuccessText"
+  },
+  {
+   "ref": "--atlas-component-dialog-tone-warning-text",
+   "semantic": "color.status.warning.text",
+   "token": "colorStatusWarningText"
+  },
+  {
+   "ref": "--atlas-component-dialog-tone-danger-text",
+   "semantic": "color.status.danger.text",
+   "token": "colorStatusDangerText"
   }
  ]
 }

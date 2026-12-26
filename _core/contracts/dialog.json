@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "dialog",
   "version": "1.0.0",
-  "atlas": "1.93.0",
+  "atlas": "1.94.0",
   "status": "stable",
   "description": "Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener. data-tone adds a confirmation accent on the top edge and title; data-appearance picks elevated (default) or flat.",
   "root": {
@@ -108,13 +108,16 @@
   },
   "states": {
     "open": {
-      "selector": "[open]"
+      "selector": "the dialog carries open: it shows as a column with a scrolling body between the header and footer"
     },
     "modal": {
-      "selector": ":modal"
+      "selector": ":modal makes the page inert and paints the scrim; the page scroll locks while any modal dialog is open"
     },
     "focus": {
-      "selector": ":focus-visible"
+      "selector": ":focus-visible draws the shared 2px focus ring on the focusable controls; focus cycles inside the dialog"
+    },
+    "flat": {
+      "selector": "data-appearance=\"flat\" drops the elevation and takes the stronger outline"
     }
   },
   "a11y": {
@@ -149,7 +152,10 @@
       "2.4.3",
       "2.5.8",
       "3.3.4",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3",
+      "1.4.11",
+      "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -179,12 +185,23 @@
     "--atlas-component-dialog-surface-bg",
     "--atlas-component-dialog-surface-border",
     "--atlas-component-dialog-surface-elevation",
+    "--atlas-component-dialog-surface-root-border",
+    "--atlas-component-dialog-surface-flat-border",
+    "--atlas-component-dialog-surface-text",
     "--atlas-component-dialog-overlay-bg",
     "--atlas-component-dialog-body-padding",
+    "--atlas-component-dialog-body-text",
     "--atlas-component-dialog-tone-info",
     "--atlas-component-dialog-tone-success",
     "--atlas-component-dialog-tone-warning",
-    "--atlas-component-dialog-tone-danger"
+    "--atlas-component-dialog-tone-danger",
+    "--atlas-component-dialog-close-text",
+    "--atlas-component-dialog-close-bg-hover",
+    "--atlas-component-dialog-close-bg-active",
+    "--atlas-component-dialog-tone-info-text",
+    "--atlas-component-dialog-tone-success-text",
+    "--atlas-component-dialog-tone-warning-text",
+    "--atlas-component-dialog-tone-danger-text"
   ],
   "ai": {
     "usageHints": [
