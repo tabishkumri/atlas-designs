@@ -1,6 +1,8 @@
 # Atlas Design: component review notes (31)
 
-Entry for radio-group (31 of 116), reviewed 25 Dec 2026 at Atlas 1.67.8, main `2263af9`. Its findings are all open: the review ran while the MacBook is off for the macOS reinstall (last seen 24 Dec 2026 21:21 UTC), and the code fixes need `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts and the docs, which the GitHub API route cannot do. The automation state carries cursor 31; next: range-slider (32 of 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. The previous pass's commit `2263af9` (review 30) is verified: its `ci` job green (run 51688052150, job 159779397271, completed 23:47:10Z), its `visual` job (159779397695) failed on the Linux baseline comparison as before (snapshot baselines are informational on Linux); the superseded duplicate `15dace2` also passed `ci` (run 51687868176). Two passes ran for this component within minutes while the hourly run and a check-back overlapped: commits `742cb59` and `b6547b2` (typo fix) added an earlier review-31, and commit `d98ca2ac` superseded it; this consolidated file merges both passes into one entry and replaces both.
+Entry for radio-group (31 of 116), reviewed 25 Dec 2026 at Atlas 1.67.8, main `2263af9`. At review, its findings were all open: the review ran while the MacBook is off for the macOS reinstall (last seen 24 Dec 2026 21:21 UTC), and the code fixes need `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts and the docs, which the GitHub API route cannot do. The automation state carries cursor 31; next: range-slider (32 of 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. The previous pass's commit `2263af9` (review 30) is verified: its `ci` job green (run 51688052150, job 159779397271, completed 23:47:10Z), its `visual` job (159779397695) failed on the Linux baseline comparison as before (snapshot baselines are informational on Linux); the superseded duplicate `15dace2` also passed `ci` (run 51687868176). Two passes ran for this component within minutes while the hourly run and a check-back overlapped: commits `742cb59` and `b6547b2` (typo fix) added an earlier review-31, and commit `d98ca2ac` superseded it; this consolidated file merges both passes into one entry and replaces both.
+
+Resolution: applied in Atlas Design 1.71.0 (commit `11861ddf`, tag `v1.71.0`, CI run 51895318706). Findings still open are marked open below; the native-contract finding (F12) stays open (systemic).
 
 ## 31. radio-group (reviewed 25 Dec 2026)
 
@@ -24,6 +26,8 @@ The example "Hover, active and focus" says "Hovering an option darkens its ring"
 
 Rename the example "Hover and focus" and drop the darkening sentence from its hint (see F7; the hover state line in F5 carries the explanation until `color.border.strong` differs from `color.border.input`; that token equality is systemic and already recorded under checkbox F3).
 
+Status: fixed in 1.71.0 (11861ddf). The hover rule applies only to `:not(:checked, :disabled, [aria-invalid="true"], :user-invalid)`.
+
 ### F2 (medium, semantic token roles): label and centring use heading and quote roles, the 24px floor uses an icon role, and the ring offset is a physical shorthand
 
 Same defects recorded for checkbox F5 (review 12 noted radio-group and switch sit on the same pattern and should be fixed in one pass); the physical-margin hygiene item is the same line as checkbox.
@@ -33,6 +37,8 @@ Same defects recorded for checkbox F5 (review 12 noted radio-group and switch si
 - While touching that rule, replace the physical shorthand with logical properties: `margin-block: calc((var(--atlas-typography-body-base-leading) - var(--atlas-size-icon-sm)) / 2) 0; margin-inline: 0;` (nothing breaks in RTL today because the inline zeroes are symmetric; this is hygiene).
 - `.atlas-radio-group__item { min-block-size: var(--atlas-size-icon-lg); }` holds the 24px pointer floor with an icon role. `--atlas-size-target-min` is the same 1.5rem (the fix recorded for show-more F2, footer F2, calendar F11, checkbox F5); use it. `--atlas-size-icon-sm` stays for the 16px ring; `--atlas-size-tap-target` stays for the coarse-pointer rule.
 - Update the spec's `tokens` list: drop `--atlas-typography-heading-h6-size`, `--atlas-typography-heading-h6-leading` and `--atlas-typography-quote-leading`; add `--atlas-typography-body-base-size`, `--atlas-typography-body-base-leading` and `--atlas-size-target-min`.
+
+Status: fixed in 1.71.0 (11861ddf). Label and centring use the body-base typography, the margins are logical, and the 24px floor uses `--atlas-size-target-min`.
 
 ### F3 (medium, component tokens and semantic roles): the ring states bypass the border roles and the component token layer
 
@@ -52,6 +58,8 @@ Fix in `_core/component-tokens.json`, under `radio-group.input`:
 
 Use them in section 22 (border, hover border, checked border and dot, invalid border, disabled fill/ring/dot), replace the direct semantic variables in the spec's `tokens` list with these (keep `--atlas-color-text-primary` for the label and any token still used directly), and rebuild so the core contract, the docs and the four native contracts carry the expanded token list.
 
+Status: fixed in 1.71.0 (11861ddf). The ring states move to eight component tokens (bg, border, border-hover, border-checked, border-invalid, bg-disabled, border-disabled, dot-disabled), the invalid ring is on border-danger, and `input-text` is gone.
+
 ### F4 (medium, accessibility metadata and notes): the WCAG list misses 1.4.1 and 2.4.7, the aria metadata is absent, and the group's naming and error wiring are undocumented
 
 `a11y` is `pattern`, `roles`, `wcag`, `minTarget`, one note. Compared with checkbox and text-field/textarea/select:
@@ -66,6 +74,8 @@ Use them in section 22 (border, hover border, checked border and dot, invalid bo
 
 Rebuild so the docs and the four native contracts print the corrected WCAG list and notes.
 
+Status: fixed in 1.71.0 (11861ddf). The aria metadata adds aria-describedby and aria-invalid, the WCAG list adds 1.4.1 and 2.4.7, and five notes cover naming, shared name and error wiring.
+
 ### F5 (low, docs wording): the states list prints bare selectors and omits hover, focus and :user-invalid
 
 The spec's `states` are `checked (:checked)`, `invalid ([aria-invalid="true"])`, `disabled (:disabled)`, so the docs, accessibility.md and the contract print `checked (:checked)` and so on, with no description of what each state looks or does (the show-more F4, count F6, passkey F11 pattern). The invalid selector is also narrower than the CSS (`:is([aria-invalid="true"], :user-invalid)`) and than checkbox's own state, and the hover ring and focus ring that the CSS and the example rely on are not listed. Rewrite as prose, matching the shipped show-more wording:
@@ -78,6 +88,8 @@ The spec's `states` are `checked (:checked)`, `invalid ([aria-invalid="true"])`,
 
 Rebuild so the contract, docs and accessibility.md print the new states.
 
+Status: fixed in 1.71.0 (11861ddf). The states are written in words, including hover, focus and `:user-invalid`.
+
 ### F6 (low, docs keyboard): the keyboard list omits Tab into and out of the group
 
 `keyboard` lists only "Arrow keys: Move and select (native)" and "Space: Select focused". The group's entry and exit is missing: native radio groups are one tab stop (the checked radio, or the first when none is checked), and Tab moves in and out. Choice-card's row in the accessibility docs already lists "Tab: Enter the group on the checked card and leave the group". Add the Tab row, for example:
@@ -85,6 +97,8 @@ Rebuild so the contract, docs and accessibility.md print the new states.
 ```json
 { "keys": "Tab / Shift+Tab", "action": "Move into the group to the checked radio (or the first when none is checked), and out again" }
 ```
+
+Status: fixed in 1.71.0 (11861ddf). A Tab keyboard row covers entering and leaving the group.
 
 ### F7 (low, examples): the Vertical example duplicates the canonical, documentation copy sits inside the copied markup, the hover example names an active style that does not exist, and the invalid group marks one radio required
 
@@ -95,6 +109,8 @@ Rebuild so the contract, docs and accessibility.md print the new states.
 - In "States" the invalid group marks only the first radio `required` while every radio carries `aria-invalid="true"`. Native validation applies `required` to the whole group, but a reader copying the markup cannot tell; set `required` on every radio in the group (or none in a pure state demo).
 - Nothing shows a group hint; add a short "With hint" example using `<p class="atlas-field__hint" id="…">` and `aria-describedby` on the fieldset, since F4 recommends that wiring.
 
+Status: fixed in 1.71.0 (11861ddf). The examples were rewritten: a hint example, the wrapper divs removed, `required` on every radio, and the hover example carries no documentation hint.
+
 ### F8 (low, docs Do's and Don'ts and usage hints): the Do's and Don'ts are two fragments and the notes leave out defaults and error wiring
 
 `doDont` is `do: ["Preselect a safe default when one exists"]`, `dont: ["Use for more than 7 options (select)"]`. Expand in the house style used by checkbox:
@@ -103,21 +119,31 @@ Rebuild so the contract, docs and accessibility.md print the new states.
 - dont: "Use for more than 7 options (select)"; "Use for an instant on/off setting (switch)"; "Give the radios in one group different name values: a group submits one value"
 - `ai.usageHints` add: "Every radio in a group shares one name; only the checked radio's value is submitted"; "required on a radio makes the whole group required"; "Without a checked radio nothing is submitted for the group"; "Without data-orientation the group is a column; data-orientation=\"horizontal\" lays the items in a wrapping row"; "Attach an error line with aria-describedby on the fieldset pointing at the .atlas-field__error paragraph."
 
+Status: fixed in 1.71.0 (11861ddf). The Do's, Don'ts and hints were expanded.
+
 ### F9 (low, component token docs): descriptions carry the icon-ink boilerplate and `input-text` names the wrong thing
 
 In `_core/component-tokens.json`, `radio-group.input.bg` reads "Radio group input fill.", `radio-group.input.text` reads "Radio group input text and icon ink." and `radio-group.legend.text` reads "Radio group legend text and icon ink.". There is no icon in this component, and `input-text` colours the checked dot (`color` → `background: currentColor` on `::before`), not text (the same boilerplate recorded for datetime F6, count F8, footer F6, coachmark F8, masked-input F9, number-field F9, password-field F17, pin-input F16, passkey-button F12). Fix the descriptions: "Radio circle fill when unchecked.", "Radio dot colour.", "Radio group legend text." (and describe the new tokens from F3 in the same plain words).
+
+Status: fixed in 1.71.0 (11861ddf). The descriptions were rewritten (Radio circle fill when unchecked, Radio ring colour, Radio group legend text, and the rest of the eight tokens).
 
 ### F10 (low, semantic token roles): the dot inset uses a density layout token inside a fixed-size control
 
 `.atlas-radio-group__input::before { inset: var(--atlas-density-space-px2); }` is scaled by `--atlas-density-scale`, so compact or comfortable density changes the dot size inside a 16px circle whose size does not change (the ring's border width stays 2px). The 2px inset equals the ring width: use `var(--atlas-border-emphasis)` (2px, already in the token list; the dot stays 8px at the default) or a dedicated size token, and drop `--atlas-density-space-px2` from the spec's token list.
 
+Status: fixed in 1.71.0 (11861ddf). The dot inset uses `--atlas-border-emphasis`.
+
 ### F11 (low, accessibility, cross-component): a required radio group produces one error-summary row per radio
 
 Not counted in radio-group's own CSS but found while checking how it is used in forms: error-summary (`_core/src/019-error-summary.js`) walks `form.elements` and adds an item for every invalid control, so a required radio group with none checked produces one row per radio — same group label, same native message, each linking to one input — instead of one row for the group. Fix in the error-summary validate loop: collapse radios that share a `name` into one item that links to the first radio (or the fieldset). Flagged for the build pass alongside the error-summary fixes.
 
+Status: fixed in 1.71.0 (11861ddf). Error summary collapses radios sharing a name into one row named by the fieldset legend, linking to the first radio.
+
 ### F12 (low, native contracts): Open (systemic)
 
 The four generated native contracts repeat the web a11y wording and stand behind where the web uses ARIA: their `tokens` list carries only the three current component tokens (ten after F3), `a11y.wcag` and `notes` repeat F4, `states` selectors will follow F5, `a11y.name.from` is the generic `["text"]` without saying the group name comes from the legend and each radio's from its label, `aria` maps only `aria-describedby` (F4 adds no new props because `aria-invalid` sits on the input slot), and `role` lists `radio` then `group` with the group mappings for Swift, Kotlin and React Native describing "the native widget" though the web group role sits on the fieldset root. Open (systemic) until the build pass rebuilds them from the corrected spec.
+
+Status: open (systemic). The four native contracts still copy the web a11y wording.
 
 ## Systemic notes from this pass
 
