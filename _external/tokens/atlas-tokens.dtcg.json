@@ -16019,6 +16019,206 @@
       "cssVar": "--atlas-component-toast-neutral-soft-bg"
      }
     }
+   },
+   "border": {
+    "$type": "color",
+    "$value": "{color.border.default}",
+    "$description": "Toast outline and hover outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-border"
+     }
+    }
+   },
+   "shadow": {
+    "$type": "shadow",
+    "$value": "{elevation.4}",
+    "$description": "Toast lift above the page.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-shadow"
+     }
+    }
+   },
+   "info-bg": {
+    "$type": "color",
+    "$value": "{color.status.info.solid-bg}",
+    "$description": "Info tone edge bar and icon disc.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-info-bg"
+     }
+    }
+   },
+   "info-on": {
+    "$type": "color",
+    "$value": "{color.status.info.solid-text}",
+    "$description": "Info icon disc ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-info-on"
+     }
+    }
+   },
+   "info-soft-bg": {
+    "$type": "color",
+    "$value": "{color.status.info.bg}",
+    "$description": "Info soft appearance wash.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-info-soft-bg"
+     }
+    }
+   },
+   "success-bg": {
+    "$type": "color",
+    "$value": "{color.status.success.solid-bg}",
+    "$description": "Tone edge bar and icon disc.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-success-bg"
+     }
+    }
+   },
+   "success-on": {
+    "$type": "color",
+    "$value": "{color.status.success.solid-text}",
+    "$description": "Tone icon disc ink and solid appearance ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-success-on"
+     }
+    }
+   },
+   "success-text": {
+    "$type": "color",
+    "$value": "{color.status.success.text}",
+    "$description": "Tone title ink and soft appearance ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-success-text"
+     }
+    }
+   },
+   "success-soft-bg": {
+    "$type": "color",
+    "$value": "{color.status.success.bg}",
+    "$description": "Tone soft appearance wash.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-success-soft-bg"
+     }
+    }
+   },
+   "warning-bg": {
+    "$type": "color",
+    "$value": "{color.status.warning.solid-bg}",
+    "$description": "Tone edge bar and icon disc.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-warning-bg"
+     }
+    }
+   },
+   "warning-on": {
+    "$type": "color",
+    "$value": "{color.status.warning.solid-text}",
+    "$description": "Tone icon disc ink and solid appearance ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-warning-on"
+     }
+    }
+   },
+   "warning-text": {
+    "$type": "color",
+    "$value": "{color.status.warning.text}",
+    "$description": "Tone title ink and soft appearance ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-warning-text"
+     }
+    }
+   },
+   "warning-soft-bg": {
+    "$type": "color",
+    "$value": "{color.status.warning.bg}",
+    "$description": "Tone soft appearance wash.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-warning-soft-bg"
+     }
+    }
+   },
+   "danger-bg": {
+    "$type": "color",
+    "$value": "{color.status.danger.solid-bg}",
+    "$description": "Tone edge bar and icon disc.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-danger-bg"
+     }
+    }
+   },
+   "danger-on": {
+    "$type": "color",
+    "$value": "{color.status.danger.solid-text}",
+    "$description": "Tone icon disc ink and solid appearance ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-danger-on"
+     }
+    }
+   },
+   "danger-text": {
+    "$type": "color",
+    "$value": "{color.status.danger.text}",
+    "$description": "Tone title ink and soft appearance ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-danger-text"
+     }
+    }
+   },
+   "danger-soft-bg": {
+    "$type": "color",
+    "$value": "{color.status.danger.bg}",
+    "$description": "Tone soft appearance wash.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-danger-soft-bg"
+     }
+    }
+   },
+   "brand-soft-bg": {
+    "$type": "color",
+    "$value": "{color.bg.brand-subtle}",
+    "$description": "Brand soft appearance wash.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-brand-soft-bg"
+     }
+    }
+   },
+   "link": {
+    "$type": "color",
+    "$value": "{color.text.link}",
+    "$description": "Action link ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-link"
+     }
+    }
+   },
+   "hover-bg": {
+    "$type": "color",
+    "$value": "{color.bg.hover}",
+    "$description": "Action and dismiss hover fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toast-hover-bg"
+     }
+    }
    }
   },
   "toc": {

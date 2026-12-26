@@ -6202,7 +6202,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-4",
    "l": "semantic",
    "t": "shadow",
-   "d": "Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by fab, toast and tour.",
+   "d": "Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by fab and tour.",
    "m": {
     "theme:light": [
      "",
@@ -28319,48 +28319,64 @@ window.ATLAS_DATA = {
    },
    "states": [
     {
+     "name": "tone and appearance",
+     "how": "data-tone info (default), success, warning, danger, neutral or brand paints the edge bar, icon disc and title; data-appearance surface (default) keeps the raised surface, soft paints the tone wash and solid fills with the tone"
+    },
+    {
      "name": "closing",
-     "how": "[data-state=closing]"
+     "how": "data-state=\"closing\" fades the toast out and slides it toward the inline end; under reduced motion only the fade runs"
+    },
+    {
+     "name": "pause",
+     "how": "hover or focus inside pauses the timer, and a toast never dismisses in under 6 seconds"
+    },
+    {
+     "name": "action and dismiss",
+     "how": "the action is an underlined link in the toast ink and the dismiss is an icon button; both take a hover fill and grow to 44px on coarse pointers"
+    },
+    {
+     "name": "focus and routing",
+     "how": "the region is a manual popover in the top layer and reserves scroll padding so a focused element is not hidden behind it"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-heavy",
     "--atlas-border-none",
-    "--atlas-color-bg-brand-subtle",
-    "--atlas-color-bg-hover",
-    "--atlas-color-border-default",
-    "--atlas-color-status-danger-bg",
-    "--atlas-color-status-danger-solid-bg",
-    "--atlas-color-status-danger-solid-text",
-    "--atlas-color-status-danger-text",
-    "--atlas-color-status-info-bg",
-    "--atlas-color-status-info-solid-bg",
-    "--atlas-color-status-info-solid-text",
-    "--atlas-color-status-success-bg",
-    "--atlas-color-status-success-solid-bg",
-    "--atlas-color-status-success-solid-text",
-    "--atlas-color-status-success-text",
-    "--atlas-color-status-warning-bg",
-    "--atlas-color-status-warning-solid-bg",
-    "--atlas-color-status-warning-solid-text",
-    "--atlas-color-status-warning-text",
-    "--atlas-color-text-link",
+    "--atlas-component-toast-border",
     "--atlas-component-toast-brand-bg",
     "--atlas-component-toast-brand-on",
+    "--atlas-component-toast-brand-soft-bg",
     "--atlas-component-toast-brand-text",
+    "--atlas-component-toast-danger-bg",
+    "--atlas-component-toast-danger-on",
+    "--atlas-component-toast-danger-soft-bg",
+    "--atlas-component-toast-danger-text",
+    "--atlas-component-toast-hover-bg",
+    "--atlas-component-toast-info-bg",
+    "--atlas-component-toast-info-on",
+    "--atlas-component-toast-info-soft-bg",
+    "--atlas-component-toast-link",
     "--atlas-component-toast-neutral-bg",
     "--atlas-component-toast-neutral-on",
     "--atlas-component-toast-neutral-soft-bg",
     "--atlas-component-toast-root-bg",
     "--atlas-component-toast-root-text",
     "--atlas-component-toast-root-text-primary",
+    "--atlas-component-toast-shadow",
+    "--atlas-component-toast-success-bg",
+    "--atlas-component-toast-success-on",
+    "--atlas-component-toast-success-soft-bg",
+    "--atlas-component-toast-success-text",
+    "--atlas-component-toast-warning-bg",
+    "--atlas-component-toast-warning-on",
+    "--atlas-component-toast-warning-soft-bg",
+    "--atlas-component-toast-warning-text",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
     "--atlas-density-space-px32",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
-    "--atlas-elevation-4",
     "--atlas-motion-duration-base",
     "--atlas-motion-easing-decelerate",
     "--atlas-motion-easing-standard",
@@ -28375,10 +28391,10 @@ window.ATLAS_DATA = {
     "--atlas-state-pressed",
     "--atlas-toast-block-size",
     "--atlas-toast-max-inline-size",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
     "--atlas-typography-quote-leading"
    ],
    "a11y": {
@@ -28396,7 +28412,9 @@ window.ATLAS_DATA = {
      "2.2.1",
      "2.4.11",
      "2.5.8",
-     "4.1.3"
+     "4.1.3",
+     "1.4.3",
+     "1.4.11"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -36655,7 +36673,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 734,
+   "componentTokens": 754,
    "contracts": 116
   }
  },
@@ -37377,6 +37395,11 @@ window.ATLAS_DATA = {
    "version": "1.118.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.118.0: component review fixes for tabs (79 of 116). The segmented selected tab lift moves to its own shadow component token and its ink reads the existing strong tab ink token; the three sizes move from heading roles to body-small, body-base and body-large with their leadings; states read as prose and cover selected, hover, disabled, focus, appearance and size and orientation; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "1.119.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.119.0: component review fixes for toast (80 of 116). Twenty new component tokens cover the toast lift, outline, the four tone bars, icon inks and soft washes, the brand soft wash, the action link ink and the hover fill, and the toast text moves from the heading-h6 role to body-base; states read as prose and cover tone and appearance, closing, pause, action and dismiss and focus and routing; the WCAG list gains 1.4.3 and 1.4.11."
   }
  ],
  "colorPalettes": {

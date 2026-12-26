@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.118.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.119.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1904,6 +1904,26 @@
     --atlas-component-toast-neutral-bg: var(--atlas-color-text-secondary);
     --atlas-component-toast-neutral-on: var(--atlas-color-bg-surface);
     --atlas-component-toast-neutral-soft-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-toast-border: var(--atlas-color-border-default);
+    --atlas-component-toast-shadow: var(--atlas-elevation-4);
+    --atlas-component-toast-info-bg: var(--atlas-color-status-info-solid-bg);
+    --atlas-component-toast-info-on: var(--atlas-color-status-info-solid-text);
+    --atlas-component-toast-info-soft-bg: var(--atlas-color-status-info-bg);
+    --atlas-component-toast-success-bg: var(--atlas-color-status-success-solid-bg);
+    --atlas-component-toast-success-on: var(--atlas-color-status-success-solid-text);
+    --atlas-component-toast-success-text: var(--atlas-color-status-success-text);
+    --atlas-component-toast-success-soft-bg: var(--atlas-color-status-success-bg);
+    --atlas-component-toast-warning-bg: var(--atlas-color-status-warning-solid-bg);
+    --atlas-component-toast-warning-on: var(--atlas-color-status-warning-solid-text);
+    --atlas-component-toast-warning-text: var(--atlas-color-status-warning-text);
+    --atlas-component-toast-warning-soft-bg: var(--atlas-color-status-warning-bg);
+    --atlas-component-toast-danger-bg: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-toast-danger-on: var(--atlas-color-status-danger-solid-text);
+    --atlas-component-toast-danger-text: var(--atlas-color-status-danger-text);
+    --atlas-component-toast-danger-soft-bg: var(--atlas-color-status-danger-bg);
+    --atlas-component-toast-brand-soft-bg: var(--atlas-color-bg-brand-subtle);
+    --atlas-component-toast-link: var(--atlas-color-text-link);
+    --atlas-component-toast-hover-bg: var(--atlas-color-bg-hover);
     --atlas-component-toc-root-text: var(--atlas-color-text-secondary);
     --atlas-component-toc-list-border: var(--atlas-color-border-default);
     --atlas-component-toc-title-text: var(--atlas-color-text-primary);
@@ -7090,13 +7110,13 @@
   }
 
   .atlas-toast { /* Neutral raised surface, tone edge bar, solid icon disc and tone coloured title: the same pattern as alert and field errors. */
-    --_tone: var(--atlas-color-status-info-solid-bg); --_on: var(--atlas-color-status-info-solid-text); --_text: var(--atlas-component-toast-root-text); --_bg: var(--atlas-component-toast-root-bg); --_fg: var(--atlas-component-toast-root-text-primary); --_bd: var(--atlas-color-border-default); --_soft-bg: var(--atlas-color-status-info-bg); --_disc: var(--atlas-size-icon-lg); box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--atlas-density-space-px12); padding-block: var(--atlas-density-space-px12); padding-inline: var(--atlas-density-space-px16); border: var(--atlas-border-default) solid var(--_bd); border-inline-start: var(--atlas-border-heavy) solid var(--_tone); border-radius: var(--atlas-radius-control); background: var(--_bg); color: var(--_fg); box-shadow: var(--atlas-elevation-4); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); pointer-events: auto; overflow-wrap: anywhere; }
+    --_tone: var(--atlas-component-toast-info-bg); --_on: var(--atlas-component-toast-info-on); --_text: var(--atlas-component-toast-root-text); --_bg: var(--atlas-component-toast-root-bg); --_fg: var(--atlas-component-toast-root-text-primary); --_bd: var(--atlas-component-toast-border); --_soft-bg: var(--atlas-component-toast-info-soft-bg); --_disc: var(--atlas-size-icon-lg); box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--atlas-density-space-px12); padding-block: var(--atlas-density-space-px12); padding-inline: var(--atlas-density-space-px16); border: var(--atlas-border-default) solid var(--_bd); border-inline-start: var(--atlas-border-heavy) solid var(--_tone); border-radius: var(--atlas-radius-control); background: var(--_bg); color: var(--_fg); box-shadow: var(--atlas-component-toast-shadow); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); pointer-events: auto; overflow-wrap: anywhere; }
 
-  .atlas-toast[data-tone="success"] { --_tone: var(--atlas-color-status-success-solid-bg); --_on: var(--atlas-color-status-success-solid-text); --_text: var(--atlas-color-status-success-text); --_soft-bg: var(--atlas-color-status-success-bg); }
-  .atlas-toast[data-tone="warning"] { --_tone: var(--atlas-color-status-warning-solid-bg); --_on: var(--atlas-color-status-warning-solid-text); --_text: var(--atlas-color-status-warning-text); --_soft-bg: var(--atlas-color-status-warning-bg); }
-  .atlas-toast[data-tone="danger"] { --_tone: var(--atlas-color-status-danger-solid-bg); --_on: var(--atlas-color-status-danger-solid-text); --_text: var(--atlas-color-status-danger-text); --_soft-bg: var(--atlas-color-status-danger-bg); }
+  .atlas-toast[data-tone="success"] { --_tone: var(--atlas-component-toast-success-bg); --_on: var(--atlas-component-toast-success-on); --_text: var(--atlas-component-toast-success-text); --_soft-bg: var(--atlas-component-toast-success-soft-bg); }
+  .atlas-toast[data-tone="warning"] { --_tone: var(--atlas-component-toast-warning-bg); --_on: var(--atlas-component-toast-warning-on); --_text: var(--atlas-component-toast-warning-text); --_soft-bg: var(--atlas-component-toast-warning-soft-bg); }
+  .atlas-toast[data-tone="danger"] { --_tone: var(--atlas-component-toast-danger-bg); --_on: var(--atlas-component-toast-danger-on); --_text: var(--atlas-component-toast-danger-text); --_soft-bg: var(--atlas-component-toast-danger-soft-bg); }
   .atlas-toast[data-tone="neutral"] { --_tone: var(--atlas-component-toast-neutral-bg); --_on: var(--atlas-component-toast-neutral-on); --_text: var(--atlas-component-toast-root-text-primary); --_soft-bg: var(--atlas-component-toast-neutral-soft-bg); }
-  .atlas-toast[data-tone="brand"] { --_tone: var(--atlas-component-toast-brand-bg); --_on: var(--atlas-component-toast-brand-on); --_text: var(--atlas-component-toast-brand-text); --_soft-bg: var(--atlas-color-bg-brand-subtle); }
+  .atlas-toast[data-tone="brand"] { --_tone: var(--atlas-component-toast-brand-bg); --_on: var(--atlas-component-toast-brand-on); --_text: var(--atlas-component-toast-brand-text); --_soft-bg: var(--atlas-component-toast-brand-soft-bg); }
 
   .atlas-toast__icon {
     flex: none;
@@ -7133,11 +7153,11 @@
     font: inherit;
     cursor: pointer;
   }
-  .atlas-toast__action { padding-inline: var(--atlas-density-space-px8); color: var(--atlas-color-text-link); text-decoration: underline; text-underline-offset: 0.2em; }
+  .atlas-toast__action { padding-inline: var(--atlas-density-space-px8); color: var(--atlas-component-toast-link); text-decoration: underline; text-underline-offset: 0.2em; }
   .atlas-toast__dismiss { margin-block: calc((var(--atlas-typography-quote-leading) - var(--atlas-size-icon-lg)) / 2); margin-inline: 0 calc(var(--atlas-density-space-px8) * -1); }
   .atlas-toast__dismiss svg { inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); }
   .atlas-toast__action:hover,
-  .atlas-toast__dismiss:hover { background: var(--atlas-color-bg-hover); border-color: var(--atlas-color-border-default); }
+  .atlas-toast__dismiss:hover { background: var(--atlas-component-toast-hover-bg); border-color: var(--atlas-component-toast-border); }
 
   @media (pointer: coarse) {
     .atlas-toast__action, .atlas-toast__dismiss { min-block-size: var(--atlas-size-tap-target); min-inline-size: var(--atlas-size-tap-target); }
@@ -7158,7 +7178,7 @@
 
 
   /* 1.56.0: data-appearance: surface (default: raised surface with a tone edge bar), soft (tone wash), solid (tone fill). */
-  .atlas-toast[data-appearance="surface"] { --_bd: var(--atlas-color-border-default); }
+  .atlas-toast[data-appearance="surface"] { --_bd: var(--atlas-component-toast-border); }
   .atlas-toast[data-appearance="soft"] { --_bg: var(--_soft-bg); --_fg: var(--_text); }
   .atlas-toast[data-appearance="solid"] { --_bg: var(--_tone); --_fg: var(--_on); --_text: var(--_on); --_bd: var(--_tone); }
   .atlas-toast[data-appearance="solid"] > .atlas-toast__icon { background: transparent; padding: 0; }
