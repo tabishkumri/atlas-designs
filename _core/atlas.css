@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.43: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.44: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2083,6 +2083,8 @@
     --atlas-component-sparkline-root-text: var(--atlas-color-text-primary);
     --atlas-component-sparkline-root-color: var(--atlas-color-dataviz-1);
     --atlas-component-sparkline-caption-text: var(--atlas-color-text-secondary);
+    --atlas-component-sparkline-baseline: var(--atlas-color-border-strong);
+    --atlas-component-sparkline-table-border: var(--atlas-color-border-subtle);
     --atlas-component-split-pane-root-line: var(--atlas-color-border-strong);
     --atlas-component-split-pane-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-split-pane-separator-bg: var(--atlas-color-bg-hover);
@@ -11482,15 +11484,15 @@
   .atlas-sparkline__line { fill: none; stroke: var(--_color); stroke-width: var(--atlas-border-emphasis); stroke-linejoin: round; stroke-linecap: round; }
   .atlas-sparkline__area { fill: var(--_color); fill-opacity: 0.2; stroke: none; }
   .atlas-sparkline__bar { fill: var(--_color); stroke: none; }
-  .atlas-sparkline__baseline { fill: none; stroke: var(--atlas-color-border-strong); stroke-width: var(--atlas-border-default); }
+  .atlas-sparkline__baseline { fill: none; stroke: var(--atlas-component-sparkline-baseline); stroke-width: var(--atlas-border-default); }
   /* End marker: a zero length round-capped stroke, so it stays a circle however the plot is stretched. */
   .atlas-sparkline__end { fill: none; stroke: var(--_color); stroke-width: var(--atlas-density-space-px8); stroke-linecap: round; }
 
   .atlas-sparkline__caption { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-component-sparkline-caption-text); }
 
-  .atlas-sparkline__table { border-collapse: collapse; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-color-text-primary); }
-  .atlas-sparkline__table caption { padding-block-end: var(--atlas-density-space-px4); text-align: start; color: var(--atlas-color-text-secondary); }
-  .atlas-sparkline__table :is(th, td) { padding-block: var(--atlas-density-space-px4); padding-inline: var(--atlas-density-space-px8); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); text-align: start; font-weight: inherit; }
+  .atlas-sparkline__table { border-collapse: collapse; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-component-sparkline-root-text); }
+  .atlas-sparkline__table caption { padding-block-end: var(--atlas-density-space-px4); text-align: start; color: var(--atlas-component-sparkline-caption-text); }
+  .atlas-sparkline__table :is(th, td) { padding-block: var(--atlas-density-space-px4); padding-inline: var(--atlas-density-space-px8); border-block-end: var(--atlas-border-default) solid var(--atlas-component-sparkline-table-border); text-align: start; font-weight: inherit; }
   .atlas-sparkline__table td { font-variant-numeric: tabular-nums; }
   /* With JavaScript the chart is the visual and the table is read by assistive technology only, unless it is asked for. */
   .atlas-sparkline[data-atlas-ready]:not([data-table="visible"]) .atlas-sparkline__table {

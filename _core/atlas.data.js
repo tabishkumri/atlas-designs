@@ -33668,15 +33668,19 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "table visible",
-     "how": "[data-table=\"visible\"]"
+     "how": "data-table=\"visible\" keeps the data table on screen; once the chart is drawn and the table is not asked for, the table stays in the accessibility tree only"
     },
     {
      "name": "no data",
-     "how": "data-atlas-values is empty"
+     "how": "an empty data-atlas-values draws nothing and leaves the text summary"
     },
     {
      "name": "enhanced",
-     "how": "[data-atlas-ready]"
+     "how": "data-atlas-ready marks that JS drew the SVG"
+    },
+    {
+     "name": "series",
+     "how": "data-series 1 to 11 picks a dataviz colour; the end marker, the baseline or direct labels carry the meaning too"
     }
    ],
    "a11y": {
@@ -33693,7 +33697,8 @@ window.ATLAS_DATA = {
      "1.3.1",
      "1.4.1",
      "1.4.11",
-     "1.4.10"
+     "1.4.10",
+     "1.4.3"
     ],
     "minTarget": "n/a, not interactive",
     "notes": [
@@ -33779,8 +33784,6 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
     "--atlas-color-dataviz-1",
     "--atlas-color-dataviz-10",
     "--atlas-color-dataviz-11",
@@ -33792,11 +33795,11 @@ window.ATLAS_DATA = {
     "--atlas-color-dataviz-7",
     "--atlas-color-dataviz-8",
     "--atlas-color-dataviz-9",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-sparkline-baseline",
     "--atlas-component-sparkline-caption-text",
     "--atlas-component-sparkline-root-color",
     "--atlas-component-sparkline-root-text",
+    "--atlas-component-sparkline-table-border",
     "--atlas-density-space-px128",
     "--atlas-density-space-px32",
     "--atlas-density-space-px4",
@@ -36960,7 +36963,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 849,
+   "componentTokens": 851,
    "contracts": 116
   }
  },
@@ -37807,6 +37810,11 @@ window.ATLAS_DATA = {
    "version": "2.43",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.43: component review fixes for quote (104 of 116). Two new component tokens cover the card variant fill and outline (the cite reads the caption ink token); the pull variant moves from a body-small size on a stat leading to the heading-h2 size, leading and tracking; states read as prose and cover static, pull and card; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.44",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.44: component review fixes for sparkline (105 of 116). Two new component tokens cover the bar baseline and the data table divider (the table reads the sparkline ink and caption tokens; the dataviz series colours stay on their chart roles); states read as prose and cover table visible, no data, enhanced and series; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

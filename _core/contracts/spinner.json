@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "spinner",
   "version": "1.0.0",
-  "atlas": "2.43",
+  "atlas": "2.44",
   "status": "stable",
   "description": "Loading indicator with visually hidden text. Stops to a still ring under reduced motion.",
   "root": {

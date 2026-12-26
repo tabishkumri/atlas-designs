@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "sparkline",
   "version": "1.0.0",
-  "atlas": "2.43",
+  "atlas": "2.44",
   "status": "stable",
   "description": "Tiny inline chart of one series as line, bar or area SVG with a text summary, an optional data table and dataviz series colours.",
   "root": {
@@ -154,13 +154,16 @@
   },
   "states": {
     "table visible": {
-      "selector": "[data-table=\"visible\"]"
+      "selector": "data-table=\"visible\" keeps the data table on screen; once the chart is drawn and the table is not asked for, the table stays in the accessibility tree only"
     },
     "no data": {
-      "selector": "data-atlas-values is empty"
+      "selector": "an empty data-atlas-values draws nothing and leaves the text summary"
     },
     "enhanced": {
-      "selector": "[data-atlas-ready]"
+      "selector": "data-atlas-ready marks that JS drew the SVG"
+    },
+    "series": {
+      "selector": "data-series 1 to 11 picks a dataviz colour; the end marker, the baseline or direct labels carry the meaning too"
     }
   },
   "a11y": {
@@ -186,7 +189,8 @@
       "1.3.1",
       "1.4.1",
       "1.4.11",
-      "1.4.10"
+      "1.4.10",
+      "1.4.3"
     ],
     "minTarget": "n/a, not interactive",
     "notes": [
@@ -200,7 +204,9 @@
   "tokens": [
     "--atlas-component-sparkline-root-text",
     "--atlas-component-sparkline-root-color",
-    "--atlas-component-sparkline-caption-text"
+    "--atlas-component-sparkline-caption-text",
+    "--atlas-component-sparkline-baseline",
+    "--atlas-component-sparkline-table-border"
   ],
   "ai": {
     "usageHints": [

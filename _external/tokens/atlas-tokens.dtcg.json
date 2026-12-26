@@ -17941,6 +17941,26 @@
       }
      }
     }
+   },
+   "baseline": {
+    "$type": "color",
+    "$value": "{color.border.strong}",
+    "$description": "Bar baseline stroke.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-sparkline-baseline"
+     }
+    }
+   },
+   "table-border": {
+    "$type": "color",
+    "$value": "{color.border.subtle}",
+    "$description": "Data table cell divider.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-sparkline-table-border"
+     }
+    }
    }
   },
   "split-pane": {

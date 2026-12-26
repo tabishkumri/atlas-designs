@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "sparkline",
- "atlas": "2.43",
+ "atlas": "2.44",
  "status": "stable",
  "root": {
   "selector": ".atlas-sparkline",
@@ -128,13 +128,16 @@
  },
  "states": {
   "table visible": {
-   "selector": "[data-table=\"visible\"]"
+   "selector": "data-table=\"visible\" keeps the data table on screen; once the chart is drawn and the table is not asked for, the table stays in the accessibility tree only"
   },
   "no data": {
-   "selector": "data-atlas-values is empty"
+   "selector": "an empty data-atlas-values draws nothing and leaves the text summary"
   },
   "enhanced": {
-   "selector": "[data-atlas-ready]"
+   "selector": "data-atlas-ready marks that JS drew the SVG"
+  },
+  "series": {
+   "selector": "data-series 1 to 11 picks a dataviz colour; the end marker, the baseline or direct labels carry the meaning too"
   }
  },
  "slots": {
@@ -225,7 +228,8 @@
    "1.3.1",
    "1.4.1",
    "1.4.11",
-   "1.4.10"
+   "1.4.10",
+   "1.4.3"
   ],
   "minTarget": "n/a, not interactive",
   "notes": [
@@ -250,6 +254,16 @@
    "ref": "--atlas-component-sparkline-caption-text",
    "semantic": "color.text.secondary",
    "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-sparkline-baseline",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-sparkline-table-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
   }
  ]
 }
