@@ -11,6 +11,8 @@ verified this run: workflow run 51709043567, job `ci` concluded success at 2026-
 restored `component-review-37.md` to the fuller `4d76ede` text and appended the four parallel-pass
 addenda (commit `6b41a05`).
 
+Resolution: applied in Atlas Design 1.78.0 (commit `332a0cad`). All findings F1-F13 are fixed; the four native contracts map split-button to an action button plus a menu toggle.
+
 ## 38. split-button (reviewed 25 Dec 2026)
 
 Source read at main `2d57785` (Atlas 1.67.8): spec in `_core/atlas.data.js`, contract
@@ -75,6 +77,7 @@ order after the zeroing rule:
 (keep `border-radius: 0` on `.atlas-split-button > .atlas-button`; equal specificity then lets the later
 longhands win). Re-prove visually on primary, secondary and danger in both directions.
 
+Status: fixed in 1.78.0 (332a0cad). The outer corner radii sit on `.atlas-split-button > .atlas-split-button__action` and `__toggle` rules at equal specificity to the zeroed shorthand and later in the section, so the outer corners round on every look and direction.
 ### F2 (medium, accessibility): the toggle stays 32px/40px wide on coarse pointers, below the claimed 44px
 
 `.atlas-split-button__toggle { min-inline-size: max(var(--_h), var(--atlas-size-icon-lg)); }` resolves to
@@ -93,6 +96,7 @@ and add `--atlas-size-tap-target` to the spec's `tokens` list. The action's widt
 sm label can also fall under 44px); if the 44px promise covers both halves, give the action the same
 coarse rule.
 
+Status: fixed in 1.78.0 (332a0cad). A coarse-pointer block raises both the toggle and the action to max(--_h, --atlas-size-tap-target); the spec token list adds --atlas-size-tap-target.
 ### F3 (medium, JS wiring and docs accuracy): the toggle must carry `aria-controls` or the menu never gets enhanced
 
 The split-button enhancer finds the menu through `aria-controls` or a `[role="menu"]` child and sets
@@ -109,6 +113,7 @@ usage hint in the same words; (b) in `init$q`, after resolving `menu`, if `toggl
 and `menu` exists, set `menu.id ||= <generated id>` and set `aria-controls` (and `popovertarget` if
 absent) on the toggle, so markup that omits the pair still wires when the overlays group re-inits.
 
+Status: fixed in 1.78.0 (332a0cad). The anatomy toggle el names aria-controls=<menu id>; an a11y note and a usage hint say the pair must match; the enhancer finds the menu, assigns an id if missing and sets aria-controls and popovertarget on the toggle when absent.
 ### F4 (medium, JS behaviour): remember mode leaves a stale `data-atlas-value` and wipes the action's content
 
 In `init$q`:
@@ -131,6 +136,7 @@ action falls back to its new text; replace only the text node (keep a child `svg
 say in the description and usage hints that remember updates the primary action for the current page
 only (it is not persisted across loads).
 
+Status: fixed in 1.78.0 (332a0cad). Remember mode removes a stale data-atlas-value when the item has none, updates a .atlas-button__label or the text node beside an icon so the svg survives, and the description and usage hints say it updates the primary action for the current page only.
 ### F5 (medium, examples): the "Secondary" example ships an empty toggle and an empty menu
 
 The second example in `examples` is:
@@ -158,6 +164,7 @@ toggle and a dead menu. Fix the example in `_core/atlas.data.js`:
 </div>
 ```
 
+Status: fixed in 1.78.0 (332a0cad). The Secondary example gains the chevron svg in its toggle and two menu items with data-atlas-value csv and pdf.
 ### F6 (low, examples and docs): danger, sizes and `data-atlas-remember` have no example
 
 Only Canonical (primary, md) and the broken Secondary exist. There is no example for `data-variant="danger"`
@@ -168,6 +175,7 @@ mentions and its behaviour (label swap, `atlas:change`, current-page-only) is no
 with `data-atlas-value="save"`, menu items with `data-atlas-value`), matching the menu's own example
 style. Rebuild so the docs and the index preview show them.
 
+Status: fixed in 1.78.0 (332a0cad). New examples: Danger, small (data-variant=danger data-size=sm) and Remember the last choice (data-atlas-remember with data-atlas-value items and the current-page hint).
 ### F7 (low, API and contract prop placement): `data-atlas-value` and `data-atlas-align` are listed as root attributes
 
 `api.attributes` is `["data-atlas-split-button", "data-atlas-remember", "data-atlas-value",
@@ -181,6 +189,7 @@ the root. Fix the API strings: `"data-atlas-value (on the action; defaults to it
 the menu API; add a usage hint "Put data-variant and data-size on the root; data-atlas-value on the
 action; data-atlas-align on the menu". Rebuild the contracts.
 
+Status: fixed in 1.78.0 (332a0cad). api strings place data-atlas-value on the action and data-atlas-align on the menu with start | center | end and the JS default; a usage hint repeats the placement.
 ### F8 (low, contract slots): the required `menu` anatomy part is absent from the contract slots
 
 `anatomy` lists `menu` (`.atlas-menu`, `required: true`) but the contract's `slots` hold only `root`,
@@ -190,6 +199,7 @@ line lists `.atlas-menu`, so spec and contract disagree about a required part. F
 menu part `required: false` with a usage hint "requires the Atlas menu component as the third child" (the
 ownership rule then reads true), or teach the slot builder to carry cross-component parts; then rebuild.
 
+Status: fixed in 1.78.0 (332a0cad). The menu anatomy part is optional and the usage hint says the Atlas menu is required as the third child with role=menu, an id and popover.
 ### F9 (low, accessibility metadata): wcag, aria and keyboard lists are thin
 
 `a11y.wcag` is `["1.3.1", "2.1.1", "2.4.7", "2.5.8", "4.1.2"]`; it omits 1.4.3 (text and icon contrast on
@@ -204,6 +214,7 @@ the open menu closes it and continues from the toggle. Fix: `wcag` to `["1.3.1",
 "Move from the action to the toggle; in the open menu, closes it and moves on from the toggle" }` and a
 note "Full menu keys (Home, End, typeahead, submenu arrows) come from the menu component". Rebuild.
 
+Status: fixed in 1.78.0 (332a0cad). WCAG adds 1.4.3 and 1.4.11, aria adds aria-labelledby and aria-disabled, keyboard adds the Tab row, and a note points at the menu component for the full menu keys.
 ### F10 (low, events docs): `atlas:select` is the menu's bubbling event, not a split-button emission
 
 `events` lists `atlas:select` with detail `{value, item} (from the menu)`. The split-button enhancer never
@@ -216,6 +227,7 @@ detail "{value, label} (remember mode only; current page)"; `atlas:select` detai
 source} - the menu's event bubbling from the menu" and note that `atlas:open`/`atlas:close` bubble the
 same way. Rebuild the contract and native contracts.
 
+Status: fixed in 1.78.0 (332a0cad). Events read: atlas:action {value} (action's data-atlas-value, else its text); atlas:change {value, label} (remember mode only; current page); atlas:select {value, item, checked, source} with the note that atlas:open and atlas:close bubble the same way.
 ### F11 (low, component-token docs and contrast): root-border paints an invisible disabled divider
 
 `_core/component-tokens.json`: `split-button.root.border` says "Split button outline colour." and maps to
@@ -231,6 +243,7 @@ colour when a half is disabled." and "Split button divider colour in the seconda
 disabled separator should be visible, map root.border to a token that differs from bg.disabled, e.g.
 border.default at 1.15:1/1.39:1, or drop the override).
 
+Status: fixed in 1.78.0 (332a0cad). Token descriptions now say "Split button divider colour when a half is disabled." and "Split button divider colour in the secondary variant."
 ### F12 (low, semantic token role): the 24px floor uses an icon-size token and no 44px token is declared
 
 `.atlas-split-button__toggle { min-inline-size: max(var(--_h), var(--atlas-size-icon-lg)); }` holds its
@@ -240,6 +253,7 @@ border.default at 1.15:1/1.39:1, or drop the override).
 spec's `tokens` list, and with F2 add `--atlas-size-tap-target`. Then rebuild so the contract and docs
 carry the list.
 
+Status: fixed in 1.78.0 (332a0cad). The toggle floor reads --atlas-size-target-min; the spec token list drops --atlas-size-icon-lg and adds --atlas-size-target-min and --atlas-size-tap-target.
 ### F13 (low, docs: Do/Don't and usage hints)
 
 `doDont` is two lines each and the four usage hints stop short of the wiring. Fix: extend the Do to "Name
@@ -249,6 +263,8 @@ toggle needs aria-haspopup=\"menu\" and aria-controls=<menu id>; the menu is a .
 an id and popover"; "Put type=\"button\" on both buttons unless the action submits a form"; "data-atlas-value
 on the action sets the atlas:action value (defaults to its text)"; "data-atlas-align on the menu is
 start | center | end (JS defaults to end)".
+
+Status: fixed in 1.78.0 (332a0cad). Do adds the aria-controls point on the toggle name; Don't adds the remember limits; the usage hints cover the toggle wiring, type=button, data-atlas-value on the action and data-atlas-align on the menu.
 
 ## Systemic notes from this pass
 
