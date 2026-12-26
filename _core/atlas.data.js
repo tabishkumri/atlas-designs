@@ -29129,7 +29129,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": ":popover-open"
+     "how": "the bubble opens as a popover on hover and keyboard focus and carries the description through aria-describedby"
+    },
+    {
+     "name": "placed",
+     "how": "the enhancer positions the bubble and sets data-placed once it is on screen; until then an open popover stays hidden so it never flashes at the wrong spot"
+    },
+    {
+     "name": "anchor positioning",
+     "how": "where position-area is supported the bubble sits on the anchor with flip-block and flip-inline fallbacks"
+    },
+    {
+     "name": "motion",
+     "how": "when motion is allowed the bubble fades in; under reduced motion it appears at once"
+    },
+    {
+     "name": "fallback",
+     "how": "without popover support the bubble shows only while data-state=\"open\""
     }
    ],
    "tokens": [
@@ -29159,7 +29175,9 @@ window.ATLAS_DATA = {
      "1.3.1",
      "1.4.13",
      "2.1.1",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3",
+     "2.4.7"
     ],
     "minTarget": "n/a, not a target: the trigger keeps its own 24px (44px coarse)",
     "notes": [
@@ -37443,6 +37461,11 @@ window.ATLAS_DATA = {
    "version": "1.122.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.122.0: component review fixes for toolbar (83 of 116). Seven new component tokens cover the sticky lift, the button ink, hover, active, toggled and disabled states and the toggled outline (the separator line and the toggled ink read the existing root border and root text tokens); the description no longer carries the truncated dash-aware phrase and now says right-to-left aware; states read as prose and cover pressed, disabled, hover and pressed, sticky and orientation; the WCAG list gains 1.4.3 and 1.4.11."
+  },
+  {
+   "version": "1.123.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.123.0: component review fixes for tooltip (84 of 116). The stylesheet already reads only its two surface tokens, so only the spec changes: states read as prose and cover open, placed, anchor positioning, motion and the popover fallback; the WCAG list gains 1.4.3 and 2.4.7."
   }
  ],
  "colorPalettes": {
