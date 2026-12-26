@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tag",
   "version": "1.0.0",
-  "atlas": "2.47",
+  "atlas": "2.48",
   "status": "stable",
   "description": "Chip for a keyword or filter. Tone via data-tone; appearance via data-appearance (soft default, solid, outline, ghost); sizes sm, md, lg. Removable tags carry a labelled remove button.",
   "root": {
@@ -92,13 +92,13 @@
   },
   "states": {
     "pressed": {
-      "selector": "[aria-pressed=true] on a toggle tag"
+      "selector": "aria-pressed=\"true\" on a toggle tag fills it and takes the focus edge with the thicker outline"
     },
     "selected": {
-      "selector": "[aria-selected=true] on a selectable tag"
+      "selector": "aria-selected=\"true\" on a selectable tag fills it and takes the focus edge with the thicker outline"
     },
     "hover": {
-      "selector": ":hover on .atlas-tag__remove"
+      "selector": "the remove button fills on hover and again while pressed; its hit area grows to 44px on coarse pointers without changing the visible size"
     }
   },
   "a11y": {
@@ -121,7 +121,8 @@
       "2.1.1",
       "2.5.3",
       "2.5.8",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -149,7 +150,35 @@
     "--atlas-component-tag-solid-bg",
     "--atlas-component-tag-solid-text",
     "--atlas-component-tag-brand-solid-bg",
-    "--atlas-component-tag-brand-solid-text"
+    "--atlas-component-tag-brand-solid-text",
+    "--atlas-component-tag-brand-bg",
+    "--atlas-component-tag-info-bg",
+    "--atlas-component-tag-info-text",
+    "--atlas-component-tag-info-solid-bg",
+    "--atlas-component-tag-info-solid-text",
+    "--atlas-component-tag-success-bg",
+    "--atlas-component-tag-success-text",
+    "--atlas-component-tag-success-solid-bg",
+    "--atlas-component-tag-success-solid-text",
+    "--atlas-component-tag-warning-bg",
+    "--atlas-component-tag-warning-text",
+    "--atlas-component-tag-warning-solid-bg",
+    "--atlas-component-tag-warning-solid-text",
+    "--atlas-component-tag-danger-bg",
+    "--atlas-component-tag-danger-text",
+    "--atlas-component-tag-danger-solid-bg",
+    "--atlas-component-tag-danger-solid-text",
+    "--atlas-component-tag-info-icon",
+    "--atlas-component-tag-success-icon",
+    "--atlas-component-tag-warning-icon",
+    "--atlas-component-tag-danger-border",
+    "--atlas-component-tag-brand-text",
+    "--atlas-component-tag-brand-border",
+    "--atlas-component-tag-outline-bg",
+    "--atlas-component-tag-selected-bg",
+    "--atlas-component-tag-selected-border",
+    "--atlas-component-tag-remove-bg-hover",
+    "--atlas-component-tag-remove-bg-active"
   ],
   "ai": {
     "usageHints": [

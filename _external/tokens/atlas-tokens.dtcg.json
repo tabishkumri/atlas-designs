@@ -18301,6 +18301,286 @@
       "cssVar": "--atlas-component-tag-brand-solid-text"
      }
     }
+   },
+   "brand-bg": {
+    "$type": "color",
+    "$value": "{color.bg.brand-subtle}",
+    "$description": "Brand tone wash fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-brand-bg"
+     }
+    }
+   },
+   "info-bg": {
+    "$type": "color",
+    "$value": "{color.status.info.bg}",
+    "$description": "Soft tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-info-bg"
+     }
+    }
+   },
+   "info-text": {
+    "$type": "color",
+    "$value": "{color.status.info.text}",
+    "$description": "Tone label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-info-text"
+     }
+    }
+   },
+   "info-solid-bg": {
+    "$type": "color",
+    "$value": "{color.status.info.solid-bg}",
+    "$description": "Solid tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-info-solid-bg"
+     }
+    }
+   },
+   "info-solid-text": {
+    "$type": "color",
+    "$value": "{color.status.info.solid-text}",
+    "$description": "Solid tone label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-info-solid-text"
+     }
+    }
+   },
+   "success-bg": {
+    "$type": "color",
+    "$value": "{color.status.success.bg}",
+    "$description": "Soft tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-success-bg"
+     }
+    }
+   },
+   "success-text": {
+    "$type": "color",
+    "$value": "{color.status.success.text}",
+    "$description": "Tone label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-success-text"
+     }
+    }
+   },
+   "success-solid-bg": {
+    "$type": "color",
+    "$value": "{color.status.success.solid-bg}",
+    "$description": "Solid tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-success-solid-bg"
+     }
+    }
+   },
+   "success-solid-text": {
+    "$type": "color",
+    "$value": "{color.status.success.solid-text}",
+    "$description": "Solid tone label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-success-solid-text"
+     }
+    }
+   },
+   "warning-bg": {
+    "$type": "color",
+    "$value": "{color.status.warning.bg}",
+    "$description": "Soft tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-warning-bg"
+     }
+    }
+   },
+   "warning-text": {
+    "$type": "color",
+    "$value": "{color.status.warning.text}",
+    "$description": "Tone label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-warning-text"
+     }
+    }
+   },
+   "warning-solid-bg": {
+    "$type": "color",
+    "$value": "{color.status.warning.solid-bg}",
+    "$description": "Solid tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-warning-solid-bg"
+     }
+    }
+   },
+   "warning-solid-text": {
+    "$type": "color",
+    "$value": "{color.status.warning.solid-text}",
+    "$description": "Solid tone label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-warning-solid-text"
+     }
+    }
+   },
+   "danger-bg": {
+    "$type": "color",
+    "$value": "{color.status.danger.bg}",
+    "$description": "Soft tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-danger-bg"
+     }
+    }
+   },
+   "danger-text": {
+    "$type": "color",
+    "$value": "{color.status.danger.text}",
+    "$description": "Tone label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-danger-text"
+     }
+    }
+   },
+   "danger-solid-bg": {
+    "$type": "color",
+    "$value": "{color.status.danger.solid-bg}",
+    "$description": "Solid tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-danger-solid-bg"
+     }
+    }
+   },
+   "danger-solid-text": {
+    "$type": "color",
+    "$value": "{color.status.danger.solid-text}",
+    "$description": "Solid tone label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-danger-solid-text"
+     }
+    }
+   },
+   "info-icon": {
+    "$type": "color",
+    "$value": "{color.status.info.icon}",
+    "$description": "Outline tone edge.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-info-icon"
+     }
+    }
+   },
+   "success-icon": {
+    "$type": "color",
+    "$value": "{color.status.success.icon}",
+    "$description": "Outline tone edge.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-success-icon"
+     }
+    }
+   },
+   "warning-icon": {
+    "$type": "color",
+    "$value": "{color.status.warning.icon}",
+    "$description": "Outline tone edge.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-warning-icon"
+     }
+    }
+   },
+   "danger-border": {
+    "$type": "color",
+    "$value": "{color.border.danger}",
+    "$description": "Danger outline edge.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-danger-border"
+     }
+    }
+   },
+   "brand-text": {
+    "$type": "color",
+    "$value": "{color.text.brand}",
+    "$description": "Brand label ink in outline and ghost.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-brand-text"
+     }
+    }
+   },
+   "brand-border": {
+    "$type": "color",
+    "$value": "{color.border.brand}",
+    "$description": "Brand outline edge.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-brand-border"
+     }
+    }
+   },
+   "outline-bg": {
+    "$type": "color",
+    "$value": "{color.bg.surface}",
+    "$description": "Outline appearance fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-outline-bg"
+     }
+    }
+   },
+   "selected-bg": {
+    "$type": "color",
+    "$value": "{color.bg.selected}",
+    "$description": "Selected and pressed fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-selected-bg"
+     }
+    }
+   },
+   "selected-border": {
+    "$type": "color",
+    "$value": "{color.border.focus}",
+    "$description": "Selected and pressed edge.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-selected-border"
+     }
+    }
+   },
+   "remove-bg-hover": {
+    "$type": "color",
+    "$value": "{color.bg.hover}",
+    "$description": "Remove button fill on hover.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-remove-bg-hover"
+     }
+    }
+   },
+   "remove-bg-active": {
+    "$type": "color",
+    "$value": "{color.bg.active}",
+    "$description": "Remove button fill while pressed.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tag-remove-bg-active"
+     }
+    }
    }
   },
   "timeline": {

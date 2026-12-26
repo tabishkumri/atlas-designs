@@ -34526,15 +34526,15 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "pressed",
-     "how": "[aria-pressed=true] on a toggle tag"
+     "how": "aria-pressed=\"true\" on a toggle tag fills it and takes the focus edge with the thicker outline"
     },
     {
      "name": "selected",
-     "how": "[aria-selected=true] on a selectable tag"
+     "how": "aria-selected=\"true\" on a selectable tag fills it and takes the focus edge with the thicker outline"
     },
     {
      "name": "hover",
-     "how": ":hover on .atlas-tag__remove"
+     "how": "the remove button fills on hover and again while pressed; its hit area grows to 44px on coarse pointers without changing the visible size"
     }
    ],
    "events": [
@@ -34583,43 +34583,41 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-color-bg-active",
-    "--atlas-color-bg-brand-subtle",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-bg-surface",
-    "--atlas-color-border-brand",
-    "--atlas-color-border-danger",
-    "--atlas-color-border-focus",
-    "--atlas-color-border-strong",
-    "--atlas-color-status-danger-bg",
-    "--atlas-color-status-danger-solid-bg",
-    "--atlas-color-status-danger-solid-text",
-    "--atlas-color-status-danger-text",
-    "--atlas-color-status-info-bg",
-    "--atlas-color-status-info-icon",
-    "--atlas-color-status-info-solid-bg",
-    "--atlas-color-status-info-solid-text",
-    "--atlas-color-status-info-text",
-    "--atlas-color-status-success-bg",
-    "--atlas-color-status-success-icon",
-    "--atlas-color-status-success-solid-bg",
-    "--atlas-color-status-success-solid-text",
-    "--atlas-color-status-success-text",
-    "--atlas-color-status-warning-bg",
-    "--atlas-color-status-warning-icon",
-    "--atlas-color-status-warning-solid-bg",
-    "--atlas-color-status-warning-solid-text",
-    "--atlas-color-status-warning-text",
-    "--atlas-color-text-brand",
-    "--atlas-color-text-primary",
+    "--atlas-component-tag-brand-bg",
+    "--atlas-component-tag-brand-border",
     "--atlas-component-tag-brand-solid-bg",
     "--atlas-component-tag-brand-solid-text",
+    "--atlas-component-tag-brand-text",
+    "--atlas-component-tag-danger-bg",
+    "--atlas-component-tag-danger-border",
+    "--atlas-component-tag-danger-solid-bg",
+    "--atlas-component-tag-danger-solid-text",
+    "--atlas-component-tag-danger-text",
+    "--atlas-component-tag-info-bg",
+    "--atlas-component-tag-info-icon",
+    "--atlas-component-tag-info-solid-bg",
+    "--atlas-component-tag-info-solid-text",
+    "--atlas-component-tag-info-text",
+    "--atlas-component-tag-outline-bg",
+    "--atlas-component-tag-remove-bg-active",
+    "--atlas-component-tag-remove-bg-hover",
     "--atlas-component-tag-root-bg",
     "--atlas-component-tag-root-border",
     "--atlas-component-tag-root-text",
+    "--atlas-component-tag-selected-bg",
+    "--atlas-component-tag-selected-border",
     "--atlas-component-tag-solid-bg",
     "--atlas-component-tag-solid-text",
+    "--atlas-component-tag-success-bg",
+    "--atlas-component-tag-success-icon",
+    "--atlas-component-tag-success-solid-bg",
+    "--atlas-component-tag-success-solid-text",
+    "--atlas-component-tag-success-text",
+    "--atlas-component-tag-warning-bg",
+    "--atlas-component-tag-warning-icon",
+    "--atlas-component-tag-warning-solid-bg",
+    "--atlas-component-tag-warning-solid-text",
+    "--atlas-component-tag-warning-text",
     "--atlas-density-space-px10",
     "--atlas-density-space-px12",
     "--atlas-density-space-px2",
@@ -34631,12 +34629,12 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-xl",
     "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-body-small-tracking",
-    "--atlas-typography-body-small-weight",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-body-small-weight"
    ],
    "a11y": {
     "pattern": "Static chip, removable chip",
@@ -34653,7 +34651,8 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.5.3",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -36972,7 +36971,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 866,
+   "componentTokens": 894,
    "contracts": 116
   }
  },
@@ -37839,6 +37838,11 @@ window.ATLAS_DATA = {
    "version": "2.47",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.47: component review fixes for table (108 of 116). Eight new component tokens cover the scroll edge cover, the header and footer rule and its shadow, the emphasised column, the frame rule, the hover and selected fills, the accent and the hover link ink (striped rows and the sticky corner read the table fill token); states read as prose and cover sort, hover, selected, busy and focus; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.48",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.48: component review fixes for tag (109 of 116). Twenty-eight new component tokens cover the brand wash, the four soft tone pairs, the four solid tone pairs, the three outline tone edges and the danger edge, the brand ink and edge, the outline fill, the selected fill and edge and the remove button hover and pressed fills; the lg size moves to body-base with its leading; states read as prose and cover pressed, selected and hover; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

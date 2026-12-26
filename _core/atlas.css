@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.47: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.48: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2117,6 +2117,34 @@
     --atlas-component-tag-solid-text: var(--atlas-color-text-inverse);
     --atlas-component-tag-brand-solid-bg: var(--atlas-color-action-primary-bg);
     --atlas-component-tag-brand-solid-text: var(--atlas-color-action-primary-text);
+    --atlas-component-tag-brand-bg: var(--atlas-color-bg-brand-subtle);
+    --atlas-component-tag-info-bg: var(--atlas-color-status-info-bg);
+    --atlas-component-tag-info-text: var(--atlas-color-status-info-text);
+    --atlas-component-tag-info-solid-bg: var(--atlas-color-status-info-solid-bg);
+    --atlas-component-tag-info-solid-text: var(--atlas-color-status-info-solid-text);
+    --atlas-component-tag-success-bg: var(--atlas-color-status-success-bg);
+    --atlas-component-tag-success-text: var(--atlas-color-status-success-text);
+    --atlas-component-tag-success-solid-bg: var(--atlas-color-status-success-solid-bg);
+    --atlas-component-tag-success-solid-text: var(--atlas-color-status-success-solid-text);
+    --atlas-component-tag-warning-bg: var(--atlas-color-status-warning-bg);
+    --atlas-component-tag-warning-text: var(--atlas-color-status-warning-text);
+    --atlas-component-tag-warning-solid-bg: var(--atlas-color-status-warning-solid-bg);
+    --atlas-component-tag-warning-solid-text: var(--atlas-color-status-warning-solid-text);
+    --atlas-component-tag-danger-bg: var(--atlas-color-status-danger-bg);
+    --atlas-component-tag-danger-text: var(--atlas-color-status-danger-text);
+    --atlas-component-tag-danger-solid-bg: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-tag-danger-solid-text: var(--atlas-color-status-danger-solid-text);
+    --atlas-component-tag-info-icon: var(--atlas-color-status-info-icon);
+    --atlas-component-tag-success-icon: var(--atlas-color-status-success-icon);
+    --atlas-component-tag-warning-icon: var(--atlas-color-status-warning-icon);
+    --atlas-component-tag-danger-border: var(--atlas-color-border-danger);
+    --atlas-component-tag-brand-text: var(--atlas-color-text-brand);
+    --atlas-component-tag-brand-border: var(--atlas-color-border-brand);
+    --atlas-component-tag-outline-bg: var(--atlas-color-bg-surface);
+    --atlas-component-tag-selected-bg: var(--atlas-color-bg-selected);
+    --atlas-component-tag-selected-border: var(--atlas-color-border-focus);
+    --atlas-component-tag-remove-bg-hover: var(--atlas-color-bg-hover);
+    --atlas-component-tag-remove-bg-active: var(--atlas-color-bg-active);
     --atlas-component-timeline-marker-bg: var(--atlas-color-bg-surface);
     --atlas-component-timeline-time-text: var(--atlas-color-text-secondary);
     --atlas-component-timeline-title-text: var(--atlas-color-text-primary);
@@ -8675,12 +8703,12 @@
   }
   .atlas-tag { --_bg: var(--atlas-component-tag-root-bg); --_fg: var(--atlas-component-tag-root-text); --_bd: var(--atlas-component-tag-root-border); display: inline-flex; align-items: center; gap: var(--atlas-density-space-px4); min-block-size: var(--atlas-size-icon-lg); padding-inline-start: var(--atlas-density-space-px10); padding-inline-end: var(--atlas-density-space-px10); border: var(--atlas-border-default) solid var(--_bd); border-radius: var(--atlas-radius-pill); background: var(--_bg); color: var(--_fg); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-body-small-tracking); font-weight: var(--atlas-typography-body-small-weight); max-inline-size: 100%; }
   .atlas-tag:has(.atlas-tag__remove) { padding-inline-end: var(--atlas-density-space-px2); }
-  .atlas-tag[data-tone="brand"] { --_bg: var(--atlas-color-bg-brand-subtle); }
-  .atlas-tag[data-tone="info"] { --_bg: var(--atlas-color-status-info-bg); --_fg: var(--atlas-color-status-info-text); --_bd: var(--atlas-color-status-info-text); }
-  .atlas-tag[data-tone="success"] { --_bg: var(--atlas-color-status-success-bg); --_fg: var(--atlas-color-status-success-text); --_bd: var(--atlas-color-status-success-text); }
-  .atlas-tag[data-tone="warning"] { --_bg: var(--atlas-color-status-warning-bg); --_fg: var(--atlas-color-status-warning-text); --_bd: var(--atlas-color-status-warning-text); }
-  .atlas-tag[data-tone="danger"] { --_bg: var(--atlas-color-status-danger-bg); --_fg: var(--atlas-color-status-danger-text); --_bd: var(--atlas-color-status-danger-text); }
-  .atlas-tag[aria-selected="true"], .atlas-tag[aria-pressed="true"] { --_bg: var(--atlas-color-bg-selected); --_bd: var(--atlas-color-border-focus); border-width: var(--atlas-border-emphasis); }
+  .atlas-tag[data-tone="brand"] { --_bg: var(--atlas-component-tag-brand-bg); }
+  .atlas-tag[data-tone="info"] { --_bg: var(--atlas-component-tag-info-bg); --_fg: var(--atlas-component-tag-info-text); --_bd: var(--atlas-component-tag-info-text); }
+  .atlas-tag[data-tone="success"] { --_bg: var(--atlas-component-tag-success-bg); --_fg: var(--atlas-component-tag-success-text); --_bd: var(--atlas-component-tag-success-text); }
+  .atlas-tag[data-tone="warning"] { --_bg: var(--atlas-component-tag-warning-bg); --_fg: var(--atlas-component-tag-warning-text); --_bd: var(--atlas-component-tag-warning-text); }
+  .atlas-tag[data-tone="danger"] { --_bg: var(--atlas-component-tag-danger-bg); --_fg: var(--atlas-component-tag-danger-text); --_bd: var(--atlas-component-tag-danger-text); }
+  .atlas-tag[aria-selected="true"], .atlas-tag[aria-pressed="true"] { --_bg: var(--atlas-component-tag-selected-bg); --_bd: var(--atlas-component-tag-selected-border); border-width: var(--atlas-border-emphasis); }
 
   .atlas-tag__label { overflow-wrap: anywhere; min-inline-size: 0; }
 
@@ -8698,8 +8726,8 @@
     cursor: pointer;
     position: relative;
   }
-  .atlas-tag__remove:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); }
-  .atlas-tag__remove:active { background: var(--atlas-color-bg-active); }
+  .atlas-tag__remove:hover { background: var(--atlas-component-tag-remove-bg-hover); color: var(--atlas-component-tag-root-text); }
+  .atlas-tag__remove:active { background: var(--atlas-component-tag-remove-bg-active); }
   .atlas-tag__remove svg { inline-size: var(--atlas-size-icon-xs); block-size: var(--atlas-size-icon-xs); stroke: currentColor; fill: none; }
   /* Hit-area expansion on coarse pointers without changing the visual size */
   @media (pointer: coarse) {
@@ -8712,28 +8740,28 @@
   .atlas-tag[data-appearance="soft"]:not([data-tone]) { --_bg: var(--atlas-component-tag-root-bg); --_fg: var(--atlas-component-tag-root-text); --_bd: var(--atlas-component-tag-root-border); }
   .atlas-tag[data-appearance="solid"] { --_bg: var(--atlas-component-tag-solid-bg); --_fg: var(--atlas-component-tag-solid-text); --_bd: var(--atlas-component-tag-solid-bg); }
   .atlas-tag[data-appearance="solid"][data-tone="brand"] { --_bg: var(--atlas-component-tag-brand-solid-bg); --_fg: var(--atlas-component-tag-brand-solid-text); --_bd: var(--atlas-component-tag-brand-solid-bg); }
-  .atlas-tag[data-appearance="solid"][data-tone="info"] { --_bg: var(--atlas-color-status-info-solid-bg); --_fg: var(--atlas-color-status-info-solid-text); --_bd: var(--atlas-color-status-info-solid-bg); }
-  .atlas-tag[data-appearance="solid"][data-tone="success"] { --_bg: var(--atlas-color-status-success-solid-bg); --_fg: var(--atlas-color-status-success-solid-text); --_bd: var(--atlas-color-status-success-solid-bg); }
-  .atlas-tag[data-appearance="solid"][data-tone="warning"] { --_bg: var(--atlas-color-status-warning-solid-bg); --_fg: var(--atlas-color-status-warning-solid-text); --_bd: var(--atlas-color-status-warning-solid-bg); }
-  .atlas-tag[data-appearance="solid"][data-tone="danger"] { --_bg: var(--atlas-color-status-danger-solid-bg); --_fg: var(--atlas-color-status-danger-solid-text); --_bd: var(--atlas-color-status-danger-solid-bg); }
-  .atlas-tag[data-appearance="outline"] { --_bg: var(--atlas-color-bg-surface); --_fg: var(--atlas-color-text-primary); --_bd: var(--atlas-color-border-strong); }
-  .atlas-tag[data-appearance="outline"][data-tone="brand"] { --_fg: var(--atlas-color-text-brand); --_bd: var(--atlas-color-border-brand); }
-  .atlas-tag[data-appearance="outline"][data-tone="info"] { --_fg: var(--atlas-color-status-info-text); --_bd: var(--atlas-color-status-info-icon); }
-  .atlas-tag[data-appearance="outline"][data-tone="success"] { --_fg: var(--atlas-color-status-success-text); --_bd: var(--atlas-color-status-success-icon); }
-  .atlas-tag[data-appearance="outline"][data-tone="warning"] { --_fg: var(--atlas-color-status-warning-text); --_bd: var(--atlas-color-status-warning-icon); }
-  .atlas-tag[data-appearance="outline"][data-tone="danger"] { --_fg: var(--atlas-color-status-danger-text); --_bd: var(--atlas-color-border-danger); }
+  .atlas-tag[data-appearance="solid"][data-tone="info"] { --_bg: var(--atlas-component-tag-info-solid-bg); --_fg: var(--atlas-component-tag-info-solid-text); --_bd: var(--atlas-component-tag-info-solid-bg); }
+  .atlas-tag[data-appearance="solid"][data-tone="success"] { --_bg: var(--atlas-component-tag-success-solid-bg); --_fg: var(--atlas-component-tag-success-solid-text); --_bd: var(--atlas-component-tag-success-solid-bg); }
+  .atlas-tag[data-appearance="solid"][data-tone="warning"] { --_bg: var(--atlas-component-tag-warning-solid-bg); --_fg: var(--atlas-component-tag-warning-solid-text); --_bd: var(--atlas-component-tag-warning-solid-bg); }
+  .atlas-tag[data-appearance="solid"][data-tone="danger"] { --_bg: var(--atlas-component-tag-danger-solid-bg); --_fg: var(--atlas-component-tag-danger-solid-text); --_bd: var(--atlas-component-tag-danger-solid-bg); }
+  .atlas-tag[data-appearance="outline"] { --_bg: var(--atlas-component-tag-outline-bg); --_fg: var(--atlas-component-tag-root-text); --_bd: var(--atlas-component-tag-root-border); }
+  .atlas-tag[data-appearance="outline"][data-tone="brand"] { --_fg: var(--atlas-component-tag-brand-text); --_bd: var(--atlas-component-tag-brand-border); }
+  .atlas-tag[data-appearance="outline"][data-tone="info"] { --_fg: var(--atlas-component-tag-info-text); --_bd: var(--atlas-component-tag-info-icon); }
+  .atlas-tag[data-appearance="outline"][data-tone="success"] { --_fg: var(--atlas-component-tag-success-text); --_bd: var(--atlas-component-tag-success-icon); }
+  .atlas-tag[data-appearance="outline"][data-tone="warning"] { --_fg: var(--atlas-component-tag-warning-text); --_bd: var(--atlas-component-tag-warning-icon); }
+  .atlas-tag[data-appearance="outline"][data-tone="danger"] { --_fg: var(--atlas-component-tag-danger-text); --_bd: var(--atlas-component-tag-danger-border); }
   .atlas-tag[data-appearance="ghost"] { --_bg: transparent; --_bd: transparent; }
-  .atlas-tag[data-appearance="ghost"][data-tone="brand"] { --_fg: var(--atlas-color-text-brand); }
-  .atlas-tag[data-appearance="ghost"][data-tone="info"] { --_fg: var(--atlas-color-status-info-text); }
-  .atlas-tag[data-appearance="ghost"][data-tone="success"] { --_fg: var(--atlas-color-status-success-text); }
-  .atlas-tag[data-appearance="ghost"][data-tone="warning"] { --_fg: var(--atlas-color-status-warning-text); }
-  .atlas-tag[data-appearance="ghost"][data-tone="danger"] { --_fg: var(--atlas-color-status-danger-text); }
+  .atlas-tag[data-appearance="ghost"][data-tone="brand"] { --_fg: var(--atlas-component-tag-brand-text); }
+  .atlas-tag[data-appearance="ghost"][data-tone="info"] { --_fg: var(--atlas-component-tag-info-text); }
+  .atlas-tag[data-appearance="ghost"][data-tone="success"] { --_fg: var(--atlas-component-tag-success-text); }
+  .atlas-tag[data-appearance="ghost"][data-tone="warning"] { --_fg: var(--atlas-component-tag-warning-text); }
+  .atlas-tag[data-appearance="ghost"][data-tone="danger"] { --_fg: var(--atlas-component-tag-danger-text); }
   .atlas-tag[data-size="sm"] { min-block-size: var(--atlas-size-icon-md); padding-inline: var(--atlas-density-space-px8); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-tag[data-size="sm"]:has(.atlas-tag__remove) { padding-inline-end: var(--atlas-density-space-px2); }
   .atlas-tag[data-size="md"] { min-block-size: var(--atlas-size-icon-lg); padding-inline: var(--atlas-density-space-px10); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
-  .atlas-tag[data-size="lg"] { min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--atlas-density-space-px12); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
+  .atlas-tag[data-size="lg"] { min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--atlas-density-space-px12); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
   .atlas-tag[data-appearance][aria-selected="true"],
-  .atlas-tag[data-appearance][aria-pressed="true"] { --_bg: var(--atlas-color-bg-selected); --_fg: var(--atlas-color-text-primary); --_bd: var(--atlas-color-border-focus); border-width: var(--atlas-border-emphasis); }
+  .atlas-tag[data-appearance][aria-pressed="true"] { --_bg: var(--atlas-component-tag-selected-bg); --_fg: var(--atlas-component-tag-root-text); --_bd: var(--atlas-component-tag-selected-border); border-width: var(--atlas-border-emphasis); }
 }
 
 /* ==========================================================================

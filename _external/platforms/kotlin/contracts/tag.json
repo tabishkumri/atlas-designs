@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "tag",
- "atlas": "2.47",
+ "atlas": "2.48",
  "status": "stable",
  "root": {
   "selector": ".atlas-tag",
@@ -101,13 +101,13 @@
  },
  "states": {
   "pressed": {
-   "selector": "[aria-pressed=true] on a toggle tag"
+   "selector": "aria-pressed=\"true\" on a toggle tag fills it and takes the focus edge with the thicker outline"
   },
   "selected": {
-   "selector": "[aria-selected=true] on a selectable tag"
+   "selector": "aria-selected=\"true\" on a selectable tag fills it and takes the focus edge with the thicker outline"
   },
   "hover": {
-   "selector": ":hover on .atlas-tag__remove"
+   "selector": "the remove button fills on hover and again while pressed; its hit area grows to 44px on coarse pointers without changing the visible size"
   }
  },
  "slots": {
@@ -148,7 +148,8 @@
    "2.1.1",
    "2.5.3",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
@@ -193,6 +194,146 @@
    "ref": "--atlas-component-tag-brand-solid-text",
    "semantic": "color.action.primary.text",
    "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-tag-brand-bg",
+   "semantic": "color.bg.brand-subtle",
+   "token": "colorBgBrandSubtle"
+  },
+  {
+   "ref": "--atlas-component-tag-info-bg",
+   "semantic": "color.status.info.bg",
+   "token": "colorStatusInfoBg"
+  },
+  {
+   "ref": "--atlas-component-tag-info-text",
+   "semantic": "color.status.info.text",
+   "token": "colorStatusInfoText"
+  },
+  {
+   "ref": "--atlas-component-tag-info-solid-bg",
+   "semantic": "color.status.info.solid-bg",
+   "token": "colorStatusInfoSolidBg"
+  },
+  {
+   "ref": "--atlas-component-tag-info-solid-text",
+   "semantic": "color.status.info.solid-text",
+   "token": "colorStatusInfoSolidText"
+  },
+  {
+   "ref": "--atlas-component-tag-success-bg",
+   "semantic": "color.status.success.bg",
+   "token": "colorStatusSuccessBg"
+  },
+  {
+   "ref": "--atlas-component-tag-success-text",
+   "semantic": "color.status.success.text",
+   "token": "colorStatusSuccessText"
+  },
+  {
+   "ref": "--atlas-component-tag-success-solid-bg",
+   "semantic": "color.status.success.solid-bg",
+   "token": "colorStatusSuccessSolidBg"
+  },
+  {
+   "ref": "--atlas-component-tag-success-solid-text",
+   "semantic": "color.status.success.solid-text",
+   "token": "colorStatusSuccessSolidText"
+  },
+  {
+   "ref": "--atlas-component-tag-warning-bg",
+   "semantic": "color.status.warning.bg",
+   "token": "colorStatusWarningBg"
+  },
+  {
+   "ref": "--atlas-component-tag-warning-text",
+   "semantic": "color.status.warning.text",
+   "token": "colorStatusWarningText"
+  },
+  {
+   "ref": "--atlas-component-tag-warning-solid-bg",
+   "semantic": "color.status.warning.solid-bg",
+   "token": "colorStatusWarningSolidBg"
+  },
+  {
+   "ref": "--atlas-component-tag-warning-solid-text",
+   "semantic": "color.status.warning.solid-text",
+   "token": "colorStatusWarningSolidText"
+  },
+  {
+   "ref": "--atlas-component-tag-danger-bg",
+   "semantic": "color.status.danger.bg",
+   "token": "colorStatusDangerBg"
+  },
+  {
+   "ref": "--atlas-component-tag-danger-text",
+   "semantic": "color.status.danger.text",
+   "token": "colorStatusDangerText"
+  },
+  {
+   "ref": "--atlas-component-tag-danger-solid-bg",
+   "semantic": "color.status.danger.solid-bg",
+   "token": "colorStatusDangerSolidBg"
+  },
+  {
+   "ref": "--atlas-component-tag-danger-solid-text",
+   "semantic": "color.status.danger.solid-text",
+   "token": "colorStatusDangerSolidText"
+  },
+  {
+   "ref": "--atlas-component-tag-info-icon",
+   "semantic": "color.status.info.icon",
+   "token": "colorStatusInfoIcon"
+  },
+  {
+   "ref": "--atlas-component-tag-success-icon",
+   "semantic": "color.status.success.icon",
+   "token": "colorStatusSuccessIcon"
+  },
+  {
+   "ref": "--atlas-component-tag-warning-icon",
+   "semantic": "color.status.warning.icon",
+   "token": "colorStatusWarningIcon"
+  },
+  {
+   "ref": "--atlas-component-tag-danger-border",
+   "semantic": "color.border.danger",
+   "token": "colorBorderDanger"
+  },
+  {
+   "ref": "--atlas-component-tag-brand-text",
+   "semantic": "color.text.brand",
+   "token": "colorTextBrand"
+  },
+  {
+   "ref": "--atlas-component-tag-brand-border",
+   "semantic": "color.border.brand",
+   "token": "colorBorderBrand"
+  },
+  {
+   "ref": "--atlas-component-tag-outline-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-tag-selected-bg",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-tag-selected-border",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-tag-remove-bg-hover",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-tag-remove-bg-active",
+   "semantic": "color.bg.active",
+   "token": "colorBgActive"
   }
  ]
 }
