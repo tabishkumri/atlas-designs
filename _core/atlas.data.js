@@ -25623,15 +25623,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "optimum",
-     "how": "value in the optimum region"
+     "how": "the value sits in the optimum region: the fill uses the success icon token, the status word the success text token and a circle marker"
     },
     {
      "name": "suboptimum",
-     "how": "value one region away"
+     "how": "the value is one region away: the warning pair and a triangle marker"
     },
     {
      "name": "poor",
-     "how": "value two regions away"
+     "how": "the value is two regions away: the danger pair and a diamond marker"
+    },
+    {
+     "name": "fixed tone",
+     "how": "data-tone neutral, good, warning or danger overrides the browser judgement with one fixed fill and status ink; neutral hides the marker"
+    },
+    {
+     "name": "series",
+     "how": "data-series 1 to 11 paints the fill with that dataviz colour on the surface track and keeps the status word neutral"
     }
    ],
    "a11y": {
@@ -25730,30 +25738,29 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-none",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-surface",
-    "--atlas-color-border-input",
-    "--atlas-color-dataviz-1",
-    "--atlas-color-dataviz-10",
-    "--atlas-color-dataviz-11",
-    "--atlas-color-dataviz-2",
-    "--atlas-color-dataviz-3",
-    "--atlas-color-dataviz-4",
-    "--atlas-color-dataviz-5",
-    "--atlas-color-dataviz-6",
-    "--atlas-color-dataviz-7",
-    "--atlas-color-dataviz-8",
-    "--atlas-color-dataviz-9",
-    "--atlas-color-status-danger-icon",
-    "--atlas-color-status-danger-text",
-    "--atlas-color-status-success-text",
-    "--atlas-color-status-warning-icon",
-    "--atlas-color-status-warning-text",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-meter-bar-border",
+    "--atlas-component-meter-label-text",
+    "--atlas-component-meter-root-bad",
     "--atlas-component-meter-root-good",
     "--atlas-component-meter-root-text",
     "--atlas-component-meter-root-track",
+    "--atlas-component-meter-root-warn",
+    "--atlas-component-meter-series-1",
+    "--atlas-component-meter-series-10",
+    "--atlas-component-meter-series-11",
+    "--atlas-component-meter-series-2",
+    "--atlas-component-meter-series-3",
+    "--atlas-component-meter-series-4",
+    "--atlas-component-meter-series-5",
+    "--atlas-component-meter-series-6",
+    "--atlas-component-meter-series-7",
+    "--atlas-component-meter-series-8",
+    "--atlas-component-meter-series-9",
+    "--atlas-component-meter-series-track",
+    "--atlas-component-meter-status-optimum-text",
+    "--atlas-component-meter-status-poor-text",
+    "--atlas-component-meter-status-suboptimum-text",
+    "--atlas-component-meter-tone-neutral-fill",
     "--atlas-density-space-px12",
     "--atlas-density-space-px4",
     "--atlas-density-space-px6",
@@ -36531,7 +36538,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 631,
+   "componentTokens": 651,
    "contracts": 116
   }
  },
@@ -37168,6 +37175,11 @@ window.ATLAS_DATA = {
    "version": "1.101.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.101.0: component review fixes for menubar (62 of 116), first pass. The bar text moves from the heading-h6 role to body-base and the small size takes the body-small leading; the trigger hover and open fills, the open underline and the disabled ink move to four new component tokens (the trigger ink and the separator read the root text and root border tokens), and the spec token list follows the stylesheet; states read as prose and cover hover, open, disabled and focus; the WCAG list gains 1.4.3 and 1.4.11."
+  },
+  {
+   "version": "1.102.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.102.0: component review fixes for meter (63 of 116), first pass. Every colour the meter read from semantic roles now comes from its own component tokens: the warning and poor fills, the label ink, the three status inks, the bar outline, the series track, the neutral tone fill and the eleven series fills (twenty new tokens; the header and neutral status ink reads the root text token), and the spec token list follows the stylesheet; states read as prose and cover optimum, suboptimum, poor, fixed tone and series."
   }
  ],
  "colorPalettes": {

@@ -1,6 +1,6 @@
-# Atlas Design 1.101.0, full documentation
+# Atlas Design 1.102.0, full documentation
 
-# Atlas Design 1.101.0: Overview
+# Atlas Design 1.102.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 631 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 651 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 631 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 651 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.101.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.102.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.101.0: Components
+# Atlas Design 1.102.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -2243,7 +2243,7 @@ Scalar measurement in a known range on native meter, with low, high and optimum 
 - **Type:** component. **CSS section:** `meter`. **JS enhancer:** `meter`. **Native base:** <meter>. **Status:** stable.
 - **Anatomy:** `.atlas-meter`, `.atlas-meter__header`, `.atlas-meter__label`, `.atlas-meter__value`, `.atlas-meter__bar`, `.atlas-meter__status` (optional)
 - **Variants:** `data-size` sm / md / lg; `data-tone` neutral / good / warning / danger; `data-series` 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11; `data-status` optimum / suboptimum / poor
-- **States:** optimum (`value in the optimum region`), suboptimum (`value one region away`), poor (`value two regions away`)
+- **States:** optimum (`the value sits in the optimum region: the fill uses the success icon token, the status word the success text token and a circle marker`), suboptimum (`the value is one region away: the warning pair and a triangle marker`), poor (`the value is two regions away: the danger pair and a diamond marker`), fixed tone (`data-tone neutral, good, warning or danger overrides the browser judgement with one fixed fill and status ink; neutral hides the marker`), series (`data-series 1 to 11 paints the fill with that dataviz colour on the surface track and keeps the status word neutral`)
 - **Keyboard:** Tab: Passes over the meter: it is not interactive
 - **Accessibility:** Native meter (role meter) with visible label, value text and status word; roles meter; min target n/a, not interactive. The label is a real <label for>; the value and a status word (Good, Fair, Critical) are text, so state is never colour alone. A shape marker (circle, triangle, diamond) repeats the status for non-colour cues. Fills use status icon tokens (3:1 against the track and page). With data-atlas-announce the enhancer announces status changes politely. The div form needs role=meter, a name and aria-valuenow. Exposed to machines: the meter value through the native element or aria-valuenow.
 - **Events:** `atlas:change`
@@ -4085,7 +4085,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.101.0: Tokens
+# Atlas Design 1.102.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5573,7 +5573,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 631 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 651 tokens across 116 components.
 
 ### button
 
@@ -6378,6 +6378,26 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-meter-root-text` | `--atlas-color-text-secondary` | `#2d3135` | Meter text and icon ink. |
 | `--atlas-component-meter-root-track` | `--atlas-color-bg-surface-sunken` | `#ebedef` | Meter track. |
 | `--atlas-component-meter-root-good` | `--atlas-color-status-success-icon` | `#08743a` | Meter good. |
+| `--atlas-component-meter-root-warn` | `--atlas-color-status-warning-icon` | `#703900` | Warning fill. |
+| `--atlas-component-meter-root-bad` | `--atlas-color-status-danger-icon` | `#b31319` | Poor fill. |
+| `--atlas-component-meter-label-text` | `--atlas-color-text-primary` | `#1a1d20` | Label ink. |
+| `--atlas-component-meter-status-optimum-text` | `--atlas-color-status-success-text` | `#06582b` | Optimum status ink. |
+| `--atlas-component-meter-status-suboptimum-text` | `--atlas-color-status-warning-text` | `#4f2800` | Suboptimum status ink. |
+| `--atlas-component-meter-status-poor-text` | `--atlas-color-status-danger-text` | `#8a0e11` | Poor status ink. |
+| `--atlas-component-meter-bar-border` | `--atlas-color-border-input` | `#70757b` | Bar outline. |
+| `--atlas-component-meter-series-track` | `--atlas-color-bg-surface` | `#ffffff` | Bar track in a series. |
+| `--atlas-component-meter-tone-neutral-fill` | `--atlas-color-action-primary-bg` | `#05588c` | Neutral tone fill. |
+| `--atlas-component-meter-series-1` | `--atlas-color-dataviz-1` | `#752870` | Series 1 fill. |
+| `--atlas-component-meter-series-2` | `--atlas-color-dataviz-2` | `#c27600` | Series 2 fill. |
+| `--atlas-component-meter-series-3` | `--atlas-color-dataviz-3` | `#5f80f5` | Series 3 fill. |
+| `--atlas-component-meter-series-4` | `--atlas-color-dataviz-4` | `#924200` | Series 4 fill. |
+| `--atlas-component-meter-series-5` | `--atlas-color-dataviz-5` | `#cd509f` | Series 5 fill. |
+| `--atlas-component-meter-series-6` | `--atlas-color-dataviz-6` | `#611300` | Series 6 fill. |
+| `--atlas-component-meter-series-7` | `--atlas-color-dataviz-7` | `#752870` | Series 7 fill. |
+| `--atlas-component-meter-series-8` | `--atlas-color-dataviz-8` | `#c27600` | Series 8 fill. |
+| `--atlas-component-meter-series-9` | `--atlas-color-dataviz-9` | `#5f80f5` | Series 9 fill. |
+| `--atlas-component-meter-series-10` | `--atlas-color-dataviz-10` | `#924200` | Series 10 fill. |
+| `--atlas-component-meter-series-11` | `--atlas-color-dataviz-11` | `#cd509f` | Series 11 fill. |
 
 ### navbar
 
@@ -6969,7 +6989,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.101.0: Accessibility
+# Atlas Design 1.102.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7288,7 +7308,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.101.0: Governance
+# Atlas Design 1.102.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7296,7 +7316,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.101.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.102.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7364,7 +7384,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.101.0: Platforms
+# Atlas Design 1.102.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7372,7 +7392,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.101.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.102.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

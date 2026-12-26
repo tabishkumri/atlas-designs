@@ -5181,6 +5181,212 @@
       "cssVar": "--atlas-component-meter-root-good"
      }
     }
+   },
+   "warn": {
+    "$type": "color",
+    "$value": "{color.status.warning.icon}",
+    "$description": "Warning fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-meter-root-warn"
+     }
+    }
+   },
+   "bad": {
+    "$type": "color",
+    "$value": "{color.status.danger.icon}",
+    "$description": "Poor fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-meter-root-bad"
+     }
+    }
+   }
+  },
+  "label": {
+   "text": {
+    "$type": "color",
+    "$value": "{color.text.primary}",
+    "$description": "Label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-meter-label-text"
+     }
+    }
+   }
+  },
+  "status": {
+   "optimum-text": {
+    "$type": "color",
+    "$value": "{color.status.success.text}",
+    "$description": "Optimum status ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-meter-status-optimum-text"
+     }
+    }
+   },
+   "suboptimum-text": {
+    "$type": "color",
+    "$value": "{color.status.warning.text}",
+    "$description": "Suboptimum status ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-meter-status-suboptimum-text"
+     }
+    }
+   },
+   "poor-text": {
+    "$type": "color",
+    "$value": "{color.status.danger.text}",
+    "$description": "Poor status ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-meter-status-poor-text"
+     }
+    }
+   }
+  },
+  "bar": {
+   "border": {
+    "$type": "color",
+    "$value": "{color.border.input}",
+    "$description": "Bar outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-meter-bar-border"
+     }
+    }
+   }
+  },
+  "series-track": {
+   "$type": "color",
+   "$value": "{color.bg.surface}",
+   "$description": "Bar track in a series.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-track"
+    }
+   }
+  },
+  "tone-neutral-fill": {
+   "$type": "color",
+   "$value": "{color.action.primary.bg}",
+   "$description": "Neutral tone fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-tone-neutral-fill"
+    }
+   }
+  },
+  "series-1": {
+   "$type": "color",
+   "$value": "{color.dataviz.1}",
+   "$description": "Series 1 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-1"
+    }
+   }
+  },
+  "series-2": {
+   "$type": "color",
+   "$value": "{color.dataviz.2}",
+   "$description": "Series 2 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-2"
+    }
+   }
+  },
+  "series-3": {
+   "$type": "color",
+   "$value": "{color.dataviz.3}",
+   "$description": "Series 3 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-3"
+    }
+   }
+  },
+  "series-4": {
+   "$type": "color",
+   "$value": "{color.dataviz.4}",
+   "$description": "Series 4 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-4"
+    }
+   }
+  },
+  "series-5": {
+   "$type": "color",
+   "$value": "{color.dataviz.5}",
+   "$description": "Series 5 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-5"
+    }
+   }
+  },
+  "series-6": {
+   "$type": "color",
+   "$value": "{color.dataviz.6}",
+   "$description": "Series 6 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-6"
+    }
+   }
+  },
+  "series-7": {
+   "$type": "color",
+   "$value": "{color.dataviz.7}",
+   "$description": "Series 7 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-7"
+    }
+   }
+  },
+  "series-8": {
+   "$type": "color",
+   "$value": "{color.dataviz.8}",
+   "$description": "Series 8 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-8"
+    }
+   }
+  },
+  "series-9": {
+   "$type": "color",
+   "$value": "{color.dataviz.9}",
+   "$description": "Series 9 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-9"
+    }
+   }
+  },
+  "series-10": {
+   "$type": "color",
+   "$value": "{color.dataviz.10}",
+   "$description": "Series 10 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-10"
+    }
+   }
+  },
+  "series-11": {
+   "$type": "color",
+   "$value": "{color.dataviz.11}",
+   "$description": "Series 11 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-meter-series-11"
+    }
    }
   }
  },

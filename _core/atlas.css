@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.101.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.102.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1759,6 +1759,26 @@
     --atlas-component-meter-root-text: var(--atlas-color-text-secondary);
     --atlas-component-meter-root-track: var(--atlas-color-bg-surface-sunken);
     --atlas-component-meter-root-good: var(--atlas-color-status-success-icon);
+    --atlas-component-meter-root-warn: var(--atlas-color-status-warning-icon);
+    --atlas-component-meter-root-bad: var(--atlas-color-status-danger-icon);
+    --atlas-component-meter-label-text: var(--atlas-color-text-primary);
+    --atlas-component-meter-status-optimum-text: var(--atlas-color-status-success-text);
+    --atlas-component-meter-status-suboptimum-text: var(--atlas-color-status-warning-text);
+    --atlas-component-meter-status-poor-text: var(--atlas-color-status-danger-text);
+    --atlas-component-meter-bar-border: var(--atlas-color-border-input);
+    --atlas-component-meter-series-track: var(--atlas-color-bg-surface);
+    --atlas-component-meter-tone-neutral-fill: var(--atlas-color-action-primary-bg);
+    --atlas-component-meter-series-1: var(--atlas-color-dataviz-1);
+    --atlas-component-meter-series-2: var(--atlas-color-dataviz-2);
+    --atlas-component-meter-series-3: var(--atlas-color-dataviz-3);
+    --atlas-component-meter-series-4: var(--atlas-color-dataviz-4);
+    --atlas-component-meter-series-5: var(--atlas-color-dataviz-5);
+    --atlas-component-meter-series-6: var(--atlas-color-dataviz-6);
+    --atlas-component-meter-series-7: var(--atlas-color-dataviz-7);
+    --atlas-component-meter-series-8: var(--atlas-color-dataviz-8);
+    --atlas-component-meter-series-9: var(--atlas-color-dataviz-9);
+    --atlas-component-meter-series-10: var(--atlas-color-dataviz-10);
+    --atlas-component-meter-series-11: var(--atlas-color-dataviz-11);
     --atlas-component-navbar-root-bg: var(--atlas-color-bg-nav);
     --atlas-component-navbar-root-text: var(--atlas-color-text-on-nav);
     --atlas-component-navbar-submenu-bg: var(--atlas-color-bg-surface-raised);
@@ -10858,8 +10878,8 @@
   .atlas-meter {
     --_track: var(--atlas-component-meter-root-track);
     --_good: var(--atlas-component-meter-root-good);
-    --_warn: var(--atlas-color-status-warning-icon);
-    --_bad: var(--atlas-color-status-danger-icon);
+    --_warn: var(--atlas-component-meter-root-warn));
+    --_bad: var(--atlas-component-meter-root-bad));
     --_fill: var(--_good);
     --_text: var(--atlas-component-meter-root-text);
     --_height: var(--atlas-density-space-px8);
@@ -10870,8 +10890,8 @@
   .atlas-meter[data-size="sm"] { --_height: var(--atlas-density-space-px6); }
   .atlas-meter[data-size="lg"] { --_height: var(--atlas-density-space-px12); }
 
-  .atlas-meter__header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--atlas-density-space-px12); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-color-text-secondary); }
-  .atlas-meter__label { color: var(--atlas-color-text-primary); }
+  .atlas-meter__header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--atlas-density-space-px12); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-component-meter-root-text)); }
+  .atlas-meter__label { color: var(--atlas-component-meter-label-text)); }
   .atlas-meter__value { font-variant-numeric: tabular-nums; }
   .atlas-meter__status { display: inline-flex; align-items: center; gap: var(--atlas-density-space-px4); justify-self: start; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--_text); }
   /* A shape marker next to the status word: check, triangle, cross-like diamond. Redundant with the word, so it is decoration. */
@@ -10879,10 +10899,10 @@
   .atlas-meter[data-status="optimum"] .atlas-meter__status::before { border-radius: var(--atlas-radius-pill); }
   .atlas-meter[data-status="suboptimum"] .atlas-meter__status::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
   .atlas-meter[data-status="poor"] .atlas-meter__status::before { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-  .atlas-meter[data-status="optimum"] { --_text: var(--atlas-color-status-success-text); }
-  .atlas-meter[data-status="suboptimum"] { --_text: var(--atlas-color-status-warning-text); }
-  .atlas-meter[data-status="poor"] { --_text: var(--atlas-color-status-danger-text); }
-  .atlas-meter[data-tone="neutral"] { --_text: var(--atlas-color-text-secondary); }
+  .atlas-meter[data-status="optimum"] { --_text: var(--atlas-component-meter-status-optimum-text)); }
+  .atlas-meter[data-status="suboptimum"] { --_text: var(--atlas-component-meter-status-suboptimum-text)); }
+  .atlas-meter[data-status="poor"] { --_text: var(--atlas-component-meter-status-poor-text)); }
+  .atlas-meter[data-tone="neutral"] { --_text: var(--atlas-component-meter-root-text)); }
   .atlas-meter[data-tone="neutral"] .atlas-meter__status::before { display: none; }
 
   /* Bar (native meter). */
@@ -10893,7 +10913,7 @@
     inline-size: 100%;
     block-size: var(--_height);
     margin: 0;
-    border: var(--atlas-border-default) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-default) solid var(--atlas-component-meter-bar-border));
     border-radius: var(--atlas-radius-pill);
     background: var(--_track);
     overflow: hidden;
@@ -10906,20 +10926,20 @@
   meter.atlas-meter__bar:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--_warn); }
   meter.atlas-meter__bar:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--_bad); }
   /* Fixed tone: a non-judging meter (e.g. quota used) ignores low/high/optimum. */
-  .atlas-meter[data-tone="neutral"] { --_good: var(--atlas-color-action-primary-bg); --_warn: var(--atlas-color-action-primary-bg); --_bad: var(--atlas-color-action-primary-bg); }
+  .atlas-meter[data-tone="neutral"] { --_good: var(--atlas-component-meter-tone-neutral-fill)); --_warn: var(--atlas-component-meter-tone-neutral-fill)); --_bad: var(--atlas-component-meter-tone-neutral-fill)); }
   .atlas-meter[data-tone="good"] { --_warn: var(--_good); --_bad: var(--_good); }
-  .atlas-meter[data-tone="warning"] { --_good: var(--atlas-color-status-warning-icon); --_bad: var(--atlas-color-status-warning-icon); }
-  .atlas-meter[data-tone="danger"] { --_good: var(--atlas-color-status-danger-icon); --_warn: var(--atlas-color-status-danger-icon); }
-  .atlas-meter[data-tone="good"] { --_text: var(--atlas-color-status-success-text); }
-  .atlas-meter[data-tone="warning"] { --_text: var(--atlas-color-status-warning-text); }
-  .atlas-meter[data-tone="danger"] { --_text: var(--atlas-color-status-danger-text); }
+  .atlas-meter[data-tone="warning"] { --_good: var(--atlas-component-meter-root-warn)); --_bad: var(--atlas-component-meter-root-warn)); }
+  .atlas-meter[data-tone="danger"] { --_good: var(--atlas-component-meter-root-bad)); --_warn: var(--atlas-component-meter-root-bad)); }
+  .atlas-meter[data-tone="good"] { --_text: var(--atlas-component-meter-status-optimum-text)); }
+  .atlas-meter[data-tone="warning"] { --_text: var(--atlas-component-meter-status-suboptimum-text)); }
+  .atlas-meter[data-tone="danger"] { --_text: var(--atlas-component-meter-status-poor-text)); }
 
   /* Div form (role=meter): same track, fill from --atlas-meter-ratio (0 to 1). */
   div.atlas-meter__bar {
     position: relative;
     box-sizing: border-box;
     block-size: var(--_height);
-    border: var(--atlas-border-default) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-default) solid var(--atlas-component-meter-bar-border));
     border-radius: var(--atlas-radius-pill);
     background: var(--_track);
     overflow: hidden;
@@ -10939,18 +10959,18 @@
   .atlas-meter[data-tone="neutral"] div.atlas-meter__bar::before { background: var(--_good); }
 
   /* Series colour for charts: data-series="1".."11" paints the fill with that dataviz colour; the status word stays neutral. */
-  .atlas-meter[data-series="1"] { --_series: var(--atlas-color-dataviz-1); }
-  .atlas-meter[data-series="2"] { --_series: var(--atlas-color-dataviz-2); }
-  .atlas-meter[data-series="3"] { --_series: var(--atlas-color-dataviz-3); }
-  .atlas-meter[data-series="4"] { --_series: var(--atlas-color-dataviz-4); }
-  .atlas-meter[data-series="5"] { --_series: var(--atlas-color-dataviz-5); }
-  .atlas-meter[data-series="6"] { --_series: var(--atlas-color-dataviz-6); }
-  .atlas-meter[data-series="7"] { --_series: var(--atlas-color-dataviz-7); }
-  .atlas-meter[data-series="8"] { --_series: var(--atlas-color-dataviz-8); }
-  .atlas-meter[data-series="9"] { --_series: var(--atlas-color-dataviz-9); }
-  .atlas-meter[data-series="10"] { --_series: var(--atlas-color-dataviz-10); }
-  .atlas-meter[data-series="11"] { --_series: var(--atlas-color-dataviz-11); }
-  .atlas-meter[data-series] { --_track: var(--atlas-color-bg-surface); --_good: var(--_series); --_warn: var(--_series); --_bad: var(--_series); --_text: var(--atlas-color-text-secondary); }
+  .atlas-meter[data-series="1"] { --_series: var(--atlas-component-meter-series-1); }
+  .atlas-meter[data-series="2"] { --_series: var(--atlas-component-meter-series-2); }
+  .atlas-meter[data-series="3"] { --_series: var(--atlas-component-meter-series-3); }
+  .atlas-meter[data-series="4"] { --_series: var(--atlas-component-meter-series-4); }
+  .atlas-meter[data-series="5"] { --_series: var(--atlas-component-meter-series-5); }
+  .atlas-meter[data-series="6"] { --_series: var(--atlas-component-meter-series-6); }
+  .atlas-meter[data-series="7"] { --_series: var(--atlas-component-meter-series-7); }
+  .atlas-meter[data-series="8"] { --_series: var(--atlas-component-meter-series-8); }
+  .atlas-meter[data-series="9"] { --_series: var(--atlas-component-meter-series-9); }
+  .atlas-meter[data-series="10"] { --_series: var(--atlas-component-meter-series-10); }
+  .atlas-meter[data-series="11"] { --_series: var(--atlas-component-meter-series-11); }
+  .atlas-meter[data-series] { --_track: var(--atlas-component-meter-series-track)); --_good: var(--_series); --_warn: var(--_series); --_bad: var(--_series); --_text: var(--atlas-component-meter-root-text)); }
   .atlas-meter[data-series] .atlas-meter__status::before { display: none; }
 
 }

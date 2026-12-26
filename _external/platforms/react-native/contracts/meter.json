@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "meter",
- "atlas": "1.101.0",
+ "atlas": "1.102.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-meter",
@@ -110,13 +110,19 @@
  },
  "states": {
   "optimum": {
-   "selector": "value in the optimum region"
+   "selector": "the value sits in the optimum region: the fill uses the success icon token, the status word the success text token and a circle marker"
   },
   "suboptimum": {
-   "selector": "value one region away"
+   "selector": "the value is one region away: the warning pair and a triangle marker"
   },
   "poor": {
-   "selector": "value two regions away"
+   "selector": "the value is two regions away: the danger pair and a diamond marker"
+  },
+  "fixed tone": {
+   "selector": "data-tone neutral, good, warning or danger overrides the browser judgement with one fixed fill and status ink; neutral hides the marker"
+  },
+  "series": {
+   "selector": "data-series 1 to 11 paints the fill with that dataviz colour on the surface track and keeps the status word neutral"
   }
  },
  "slots": {
@@ -212,6 +218,106 @@
    "ref": "--atlas-component-meter-root-good",
    "semantic": "color.status.success.icon",
    "token": "colorStatusSuccessIcon"
+  },
+  {
+   "ref": "--atlas-component-meter-root-warn",
+   "semantic": "color.status.warning.icon",
+   "token": "colorStatusWarningIcon"
+  },
+  {
+   "ref": "--atlas-component-meter-root-bad",
+   "semantic": "color.status.danger.icon",
+   "token": "colorStatusDangerIcon"
+  },
+  {
+   "ref": "--atlas-component-meter-label-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-meter-status-optimum-text",
+   "semantic": "color.status.success.text",
+   "token": "colorStatusSuccessText"
+  },
+  {
+   "ref": "--atlas-component-meter-status-suboptimum-text",
+   "semantic": "color.status.warning.text",
+   "token": "colorStatusWarningText"
+  },
+  {
+   "ref": "--atlas-component-meter-status-poor-text",
+   "semantic": "color.status.danger.text",
+   "token": "colorStatusDangerText"
+  },
+  {
+   "ref": "--atlas-component-meter-bar-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-meter-series-track",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-meter-tone-neutral-fill",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-meter-series-1",
+   "semantic": "color.dataviz.1",
+   "token": "colorDataviz1"
+  },
+  {
+   "ref": "--atlas-component-meter-series-2",
+   "semantic": "color.dataviz.2",
+   "token": "colorDataviz2"
+  },
+  {
+   "ref": "--atlas-component-meter-series-3",
+   "semantic": "color.dataviz.3",
+   "token": "colorDataviz3"
+  },
+  {
+   "ref": "--atlas-component-meter-series-4",
+   "semantic": "color.dataviz.4",
+   "token": "colorDataviz4"
+  },
+  {
+   "ref": "--atlas-component-meter-series-5",
+   "semantic": "color.dataviz.5",
+   "token": "colorDataviz5"
+  },
+  {
+   "ref": "--atlas-component-meter-series-6",
+   "semantic": "color.dataviz.6",
+   "token": "colorDataviz6"
+  },
+  {
+   "ref": "--atlas-component-meter-series-7",
+   "semantic": "color.dataviz.7",
+   "token": "colorDataviz7"
+  },
+  {
+   "ref": "--atlas-component-meter-series-8",
+   "semantic": "color.dataviz.8",
+   "token": "colorDataviz8"
+  },
+  {
+   "ref": "--atlas-component-meter-series-9",
+   "semantic": "color.dataviz.9",
+   "token": "colorDataviz9"
+  },
+  {
+   "ref": "--atlas-component-meter-series-10",
+   "semantic": "color.dataviz.10",
+   "token": "colorDataviz10"
+  },
+  {
+   "ref": "--atlas-component-meter-series-11",
+   "semantic": "color.dataviz.11",
+   "token": "colorDataviz11"
   }
  ]
 }
