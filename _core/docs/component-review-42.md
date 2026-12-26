@@ -7,6 +7,8 @@ MacBook is off for the macOS reinstall (the Mac is not connected), and every fix
 which the GitHub API route cannot do. The automation state carries cursor 42; next: time-picker (43 of 116).
 `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it.
 
+Resolution: applied in Atlas Design 1.82.0 (commit `57cfa08d`). All findings F1-F18 are fixed. The pass also collapsed the section into one base block, so the dead coarse rule and the duplicated declarations are gone.
+
 CI verified this run: `92cdd61` (text-field review 41 docs commit) green — workflow run 51725177662, job `ci`
 concluded success at 2026-12-25T04:38:37Z; the `visual` job is `continue-on-error: true` and failed on its
 known Linux-vs-macOS fonts only (it does not fail the workflow). `12c014d` was verified green in the
@@ -49,6 +51,7 @@ fill. Same as text-field F2 and tag-input F1. Fix: scope the invalid rule to edi
 .atlas-textarea:is([aria-invalid="true"], :user-invalid):not(:disabled, [readonly]) { … }
 ```
 
+Status: fixed in 1.82.0 (57cfa08d). The invalid rule carries `:not(:disabled, [readonly])`, so a disabled or read-only textarea keeps its own border, fill and width.
 ### F2 (medium, CSS cascade): hovering an invalid textarea removes the danger border
 
 `.atlas-textarea:hover:not(:disabled, [readonly])` (4669) has specificity (0,3,0) against the invalid rule's
@@ -58,6 +61,7 @@ exclude the invalid state from the hover rule, e.g.
 `.atlas-textarea:hover:not(:disabled, [readonly], [aria-invalid="true"], :user-invalid)` (and pair with F3
 so hover still changes something when the state is valid).
 
+Status: fixed in 1.82.0 (57cfa08d). The hover rule excludes `[aria-invalid="true"]` and `:user-invalid`, so an invalid textarea keeps its danger outline under the pointer.
 ### F3 (medium, visual affordance): hover changes nothing
 
 The hover rule (4669) sets `border-strong`, which equals `border-input` in both themes (#70757b light,
@@ -66,6 +70,7 @@ before and after). Same finding as text-field F4 and the tag-input systemic note
 that differs from rest (a semantic hover role or a deliberate `border.strong` change — one decision for the
 field family), and route it through a component token (`control.border-hover`, F5).
 
+Status: fixed in 1.82.0 (57cfa08d). Hover reads the new `control.border-hover` token (`color.border.input-hover`), so the hovered outline differs from rest.
 ### F4 (medium, accessibility contrast): disabled and read-only boundaries are invisible or under 3:1
 
 Measured against their own fills (1.4.11 asks 3:1 for UI boundaries):
@@ -81,6 +86,7 @@ Measured candidates: `border.strong` on `bg.disabled` is 3.96:1 light / 5.45:1 d
 `bg.input-readonly` 3.96:1 light / 7.49:1 dark. Same as text-field F3, tag-input F3 and switch F4; one
 decision on the disabled/read-only pair serves the field family.
 
+Status: fixed in 1.82.0 (57cfa08d). Disabled takes `control.border-disabled` (`color.border.strong`, 3.96:1 light and 5.45:1 dark on the disabled fill), read-only reuses the field outline (3.96:1 light and 7.49:1 dark on the read-only fill), and disabled text and placeholder read `control.text-disabled`.
 ### F5 (medium, component token layer): only three tokens exist, so every state bypasses the component layer
 
 `_core/component-tokens.json` holds only `root.bg`, `root.text` and `root.border`. The placeholder (4668),
@@ -100,6 +106,7 @@ radio-group F3. Add under `textarea` in `_core/component-tokens.json`, mirror in
 - `control.bg-disabled` → `{color.bg.disabled}`, `control.border-disabled` → the F4 role,
   `control.text-disabled` → the F4 role
 
+Status: fixed in 1.82.0 (57cfa08d). textarea now carries `control.placeholder-text`, `control.border-hover`, `control.border-invalid`, `control.bg-readonly`, `control.bg-disabled`, `control.border-disabled` and `control.text-disabled` beside the three root tokens, and the CSS draws every state from them; the spec token list, core contract and four native contracts follow.
 ### F6 (medium, token role): the invalid outline borrows the destructive-action fill role
 
 The invalid rule (4671-4672) uses `--atlas-color-action-danger-bg` — a destructive-button fill role — for a
@@ -109,6 +116,7 @@ separate: a brand or high-contrast override that retunes action fills would move
 Fix: use `color.border.danger` through the `control.border-invalid` component token (F5), and drop
 `--atlas-color-action-danger-bg` from the spec `tokens` list.
 
+Status: fixed in 1.82.0 (57cfa08d). The invalid outline reads `control.border-invalid` (`color.border.danger`), the destructive-action fill role is gone from the section and from the spec token list.
 ### F7 (medium, typography): lg uses the heading-h5 role on textarea text
 
 `.atlas-textarea[data-size="lg"]` (4667) copies `--atlas-typography-heading-h5-size` and `-leading`
@@ -118,6 +126,7 @@ checkbox F5). Fix: use the body-large role for lg (`--atlas-typography-body-larg
 `-leading`, the same 16/24, weight 400), keep body-base 14/22 for md and body-small 12/18 for sm; drop the
 heading-h5 tokens from the spec `tokens` and add the body-large ones.
 
+Status: fixed in 1.82.0 (57cfa08d). lg reads `body-large` size and leading; the heading-h5 tokens leave the spec token list.
 ### F8 (medium, CSS: dead rules and the coarse-pointer target): two blocks, one dead coarse rule, sizes flattened on touch
 
 Section 15 opens `.atlas-textarea` three times inside the same layer:
@@ -135,6 +144,7 @@ Fix: one base block; on coarse pointers scale the size-aware height, for example
 `max(calc(var(--_h) * 2.5), calc(var(--atlas-size-tap-target) * 2.5))`), and delete the dead declarations.
 Re-prove 80 / 100 / 120px on fine pointers and each size's ≥ 110px height on coarse pointers.
 
+Status: fixed in 1.82.0 (57cfa08d). One base block sets `min-block-size: calc(var(--_h) * 2.5)` and the block padding, the dead coarse rule and the duplicated declarations are deleted, and the coarse rule reads `max(calc(var(--_h) * 2.5), calc(var(--atlas-size-tap-target) * 2.5))` so each size keeps its step and never drops below 110px on touch.
 ### F9 (medium, JS enhancer): the data-max soft limit overwrites an author's aria-invalid on init
 
 `if (soft) ta.setAttribute('aria-invalid', n > max ? 'true' : 'false')` runs inside `render()`, which is
@@ -146,6 +156,7 @@ with `aria-invalid="false"` (and when over, the aria-invalid cue appears with no
 `aria-invalid` untouched at init (only act from the first input), set it only when the over state changes,
 and document that data-max soft-limit toggling leaves the error message to the author.
 
+Status: fixed in 1.82.0 (57cfa08d). The enhancer tracks its own over state: an author's aria-invalid survives init, the attribute changes only when the script's own over state changes, and the header comment and a usage hint say the error message stays the author's.
 ### F10 (low, JS enhancer and docs): one written state has no style and data-max has no example
 
 `render()` writes `counter.dataset.state` as `ok`, `limit` or `over`, but the counter rule in section 12
@@ -154,6 +165,7 @@ contract's API and read by the enhancer, yet no example uses it and nothing expl
 limit vs the hard `maxlength`). Fix: style `limit` (or stop writing it), and add a "Soft limit" example
 using `data-max` with a hint such as "Up to 280 characters; you can keep typing past the limit."
 
+Status: fixed in 1.82.0 (57cfa08d). The counter's at-the-limit state is styled (secondary ink, danger ink past the limit), and a new Soft limit example uses `data-max` with a hint that the limit is soft.
 ### F11 (low, docs: states): raw selectors, and two styled states are missing from the list
 
 `states[].how` prints raw selectors (`[aria-invalid="true"], :user-invalid`, `:disabled`, `[readonly]`,
@@ -173,6 +185,7 @@ Loading example uses the field-control spinner. Rewrite as prose and add the two
 - hover: `.atlas-textarea:hover:not(:disabled, [readonly])` strengthens the outline on an enabled,
   editable field (once F3 makes the change visible)
 
+Status: fixed in 1.82.0 (57cfa08d). The seven states are prose and say what each one does (invalid limited to editable fields, disabled, read only, loading, focus, hover, at the limit).
 ### F12 (low, API documentation): the API is native textarea attributes, and the docs never say so
 
 `api.attributes` holds only `maxlength`, `data-max` and `data-resize`, so the contract's 8 props miss
@@ -185,6 +198,7 @@ not in the `data-resize` enum (none / auto only). Fix: add `api.attributes` with
 (booleans detected by the build), document the remaining-string hook and the default resize, and rebuild so
 the core and native contracts carry the props.
 
+Status: fixed in 1.82.0 (57cfa08d). `api.attributes` lists data-size, data-resize, data-max, the remaining-label hook and the native textarea attributes, so the contract and the four native contracts carry them; a usage hint documents the remaining-string hook and the resize default.
 ### F13 (low, contract a11y typing): name.from is ["text"], aria-label and aria-busy are missing, no labelRequired
 
 The generated contract says `a11y.name: { from: ["text"] }`. For a native textarea the text content is its
@@ -196,12 +210,14 @@ contract carries no label-required flag. Fix: derive `name.from` for form contro
 `['label', 'aria-label', 'aria-labelledby']`, set `labelRequired` for every labelled control, add
 `aria-label` and `aria-busy` to `a11y.aria`, rebuild.
 
+Status: fixed in 1.82.0 (57cfa08d). The build already derives `name.from` from label, aria-label and aria-labelledby for field-rooted specs and sets labelRequired; `a11y.aria` now lists aria-label, aria-labelledby and aria-busy as well.
 ### F14 (low, variants defaults): data-size and data-resize carry no defaults
 
 `variants` lists `sm, md, lg` and `none, auto` without `(default)` markers; the CSS defaults are md
 (`--_h: var(--atlas-size-control-md)`, 4664) and vertical resize (4687). The contract carries no defaults.
 Fix: write `md (default)` and `vertical (default)`, and rebuild.
 
+Status: fixed in 1.82.0 (57cfa08d). Variants read `md (default)` and `vertical (default)`, and the contracts carry both defaults.
 ### F15 (low, docs: Do's, Don'ts, usage hints, a11y metadata)
 
 `doDont` is one item each ("Use min-block-size, text can grow" reads like an internal note; "Announce the
@@ -232,6 +248,7 @@ the house style (as text-field F13):
   tall (the 2.5× control height)"
 - add `aria-busy` and `aria-label` to `a11y.aria`; add `1.4.11` and `2.5.8` to `a11y.wcag`
 
+Status: fixed in 1.82.0 (57cfa08d). Do's cover the visible label, the hard and soft limits with the counter placement, auto-grow and the linked hint and error; Don'ts cover placeholder-only labels, the wrong control, the needless control wrapper and colour-only invalid; the usage hints add size, resize, the soft limit, the remaining hook and loading; a11y gains five notes, aria-label and aria-busy, and wcag gains 1.4.11 and 2.5.8.
 ### F16 (low, examples): two hints are unlinked, three examples carry a floating-label leftover, and two hints read like build notes
 
 - "Basic with counter" and "Auto-grow" give the hint an id (`a1-hint`, `a2-hint`) that the textarea never
@@ -245,6 +262,7 @@ the house style (as text-field F13):
   instead of helping them fill the field; rewrite as practical hints such as "Up to 120 characters." and
   "Type as much as you need; the box grows."
 
+Status: fixed in 1.82.0 (57cfa08d). The counter and auto-grow hints are linked with aria-describedby, the single-space placeholders leave the three non-floating examples, and the two implementation-flavoured hints read as practical help.
 ### F17 (low, keyboard docs): editing shortcuts are missing
 
 The `keyboard` list covers Tab, Enter and the arrow/Home/End keys only. Add "Ctrl/Cmd+A: Select all" and
@@ -252,6 +270,7 @@ The `keyboard` list covers Tab, Enter and the arrow/Home/End keys only. Add "Ctr
 tab character is inserted) — the same gap as text-field F14, worsened here because a textarea invites
 long typing.
 
+Status: fixed in 1.82.0 (57cfa08d). The keyboard table adds Ctrl/Cmd+A and Ctrl/Cmd+Z with Shift, and the Tab row says it never inserts a tab character.
 ### F18 (low, native contracts): they inherit the thin token list, raw states and missing props, and map busy to "Loading"
 
 All four native contracts mirror the 3 tokens, the 4 raw-selector states and the 8 props; after F5, F11,
@@ -261,6 +280,8 @@ value: "Loading")`), kotlin (`stateDescription = "Loading"`) and swift (`.access
 a busy textarea can be validating or saving, not necessarily Loading (React Native's
 `accessibilityState={{ busy: true }}` is correct); and the native a11y block has no `labelRequired`
 (F13).
+
+Status: fixed in 1.82.0 (57cfa08d). A textarea entry in `COMPONENT_ROLE_MAP` maps the multi-line native field, exposes busy as a state instead of a fixed Loading label and states that a label is required; the four native contracts are rebuilt.
 
 ## Systemic notes from this pass
 
