@@ -8196,6 +8196,26 @@
      }
     }
    }
+  },
+  "border": {
+   "$type": "color",
+   "$value": "{color.border.strong}",
+   "$description": "Bordered variant outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-empty-state-border"
+    }
+   }
+  },
+  "bg": {
+   "$type": "color",
+   "$value": "{color.bg.surface}",
+   "$description": "Bordered variant fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-empty-state-bg"
+    }
+   }
   }
  },
  "figure": {

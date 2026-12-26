@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.35: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.36: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2044,6 +2044,8 @@
     --atlas-component-empty-state-root-text: var(--atlas-color-text-secondary);
     --atlas-component-empty-state-icon-text: var(--atlas-color-text-tertiary);
     --atlas-component-empty-state-title-text: var(--atlas-color-text-primary);
+    --atlas-component-empty-state-border: var(--atlas-color-border-strong);
+    --atlas-component-empty-state-bg: var(--atlas-color-bg-surface);
     --atlas-component-figure-media-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-figure-media-border: var(--atlas-color-border-default);
     --atlas-component-figure-caption-text: var(--atlas-color-text-secondary);
@@ -9281,12 +9283,12 @@
     text-align: center;
     color: var(--atlas-component-empty-state-root-text);
   }
-  .atlas-empty-state[data-variant="bordered"] { border: var(--atlas-border-default) dashed var(--atlas-color-border-strong); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); }
+  .atlas-empty-state[data-variant="bordered"] { border: var(--atlas-border-default) dashed var(--atlas-component-empty-state-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-empty-state-bg); }
   .atlas-empty-state[data-size="sm"] { --_pad: var(--atlas-density-space-px16); }
   .atlas-empty-state[data-size="lg"] { --_pad: var(--atlas-density-space-px64); }
   .atlas-empty-state__icon { color: var(--atlas-component-empty-state-icon-text); inline-size: var(--atlas-size-icon-2xl); block-size: var(--atlas-size-icon-2xl); fill: none; stroke: currentColor; }
   .atlas-empty-state__illustration { max-inline-size: min(100%, var(--atlas-container-sm)); block-size: auto; }
-  .atlas-empty-state__title { color: var(--atlas-component-empty-state-title-text); font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-quote-tracking); }
+  .atlas-empty-state__title { color: var(--atlas-component-empty-state-title-text); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); letter-spacing: var(--atlas-typography-heading-h5-tracking); }
   .atlas-empty-state__description { max-inline-size: var(--atlas-container-prose); text-wrap: balance; }
   .atlas-empty-state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--atlas-density-gap-control); margin-block-start: var(--atlas-density-space-px8); }
   .atlas-empty-state__actions > a { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); }

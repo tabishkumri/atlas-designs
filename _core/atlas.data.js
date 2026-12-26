@@ -31905,8 +31905,8 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-bg-surface",
-    "--atlas-color-border-strong",
+    "--atlas-component-empty-state-bg",
+    "--atlas-component-empty-state-border",
     "--atlas-component-empty-state-icon-text",
     "--atlas-component-empty-state-root-text",
     "--atlas-component-empty-state-title-text",
@@ -31921,9 +31921,9 @@ window.ATLAS_DATA = {
     "--atlas-radius-surface",
     "--atlas-size-icon-2xl",
     "--atlas-size-icon-lg",
-    "--atlas-typography-quote-leading",
-    "--atlas-typography-quote-size",
-    "--atlas-typography-quote-tracking"
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-tracking"
    ],
    "a11y": {
     "pattern": "Labelled section",
@@ -31933,7 +31933,8 @@ window.ATLAS_DATA = {
     ],
     "wcag": [
      "1.1.1",
-     "1.3.1"
+     "1.3.1",
+     "1.4.3"
     ],
     "notes": [
      "Illustration is decorative (alt=\"\" / aria-hidden)",
@@ -31977,6 +31978,14 @@ window.ATLAS_DATA = {
     {
      "name": "none",
      "how": "static: the container never changes; the action inside keeps its own hover and focus"
+    },
+    {
+     "name": "variant",
+     "how": "data-variant bordered draws a dashed outline and surface fill around the block"
+    },
+    {
+     "name": "size",
+     "how": "data-size sm, md (default) or lg sets the inner padding"
     }
    ],
    "sizes": [
@@ -36841,7 +36850,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 834,
+   "componentTokens": 836,
    "contracts": 116
   }
  },
@@ -37648,6 +37657,11 @@ window.ATLAS_DATA = {
    "version": "2.35",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.35: component review fixes for divider (96 of 116). One new component token covers the strong divider rule; states read as prose and cover static, strength, inset, labelled and vertical; the WCAG list gains 1.4.3 and 1.4.11."
+  },
+  {
+   "version": "2.36",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.36: component review fixes for empty-state (97 of 116). Two new component tokens cover the bordered variant outline and fill; the title moves from the quote role to heading-h5 size, leading and tracking; states read as prose and cover static, variant and size; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {
