@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "popover",
- "atlas": "1.114.0",
+ "atlas": "1.115.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-popover",

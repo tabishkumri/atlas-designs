@@ -15776,6 +15776,16 @@
        "cssVar": "--atlas-component-skip-link-root-border"
       }
      }
+    },
+    "shadow": {
+     "$type": "shadow",
+     "$value": "{elevation.3}",
+     "$description": "Skip link lift above the header.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-skip-link-root-shadow"
+      }
+     }
     }
    }
   },

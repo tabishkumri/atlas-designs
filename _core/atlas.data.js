@@ -6186,7 +6186,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-3",
    "l": "semantic",
    "t": "shadow",
-   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, select, skip-link, tag-input, time-picker and toggletip.",
+   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, select, tag-input, time-picker and toggletip.",
    "m": {
     "theme:light": [
      "",
@@ -27543,17 +27543,21 @@ window.ATLAS_DATA = {
    },
    "states": [
     {
+     "name": "rest",
+     "how": "off screen above the viewport (translate 0 -200%), still focusable"
+    },
+    {
      "name": "focus",
-     "how": ":focus"
+     "how": ":focus or :focus-visible brings it to the top start corner above a sticky header"
     }
    ],
    "tokens": [
     "--atlas-border-emphasis",
     "--atlas-component-skip-link-root-bg",
     "--atlas-component-skip-link-root-border",
+    "--atlas-component-skip-link-root-shadow",
     "--atlas-component-skip-link-root-text",
     "--atlas-density-space-px16",
-    "--atlas-elevation-3",
     "--atlas-layer-popover",
     "--atlas-layout-sticky-offset",
     "--atlas-radius-control",
@@ -27571,7 +27575,8 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.4.1",
      "2.4.11",
-     "2.4.7"
+     "2.4.7",
+     "1.4.3"
     ],
     "minTarget": "44px",
     "notes": [
@@ -36611,7 +36616,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 726,
+   "componentTokens": 727,
    "contracts": 116
   }
  },
@@ -37313,6 +37318,11 @@ window.ATLAS_DATA = {
    "version": "1.114.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.114.0: component review fixes for skeleton (75 of 116), first pass. The shimmer gradient stops now read the skeleton block fill token instead of the bare palette role, so no new token was needed and the spec token list follows the stylesheet; the states list gains the shimmer state and its reduced-motion fallback."
+  },
+  {
+   "version": "1.115.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.115.0: component review fixes for skip-link (76 of 116). The skip link lift moves to its own shadow component token, and the spec token list follows the stylesheet; states read as prose with rest and focus; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

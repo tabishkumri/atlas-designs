@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "skip-link",
   "version": "1.0.0",
-  "atlas": "1.114.0",
+  "atlas": "1.115.0",
   "status": "stable",
   "description": "First element on the page; hidden until focused, then jumps past repeated navigation to the main content.",
   "root": {
@@ -22,8 +22,11 @@
     }
   },
   "states": {
+    "rest": {
+      "selector": "off screen above the viewport (translate 0 -200%), still focusable"
+    },
     "focus": {
-      "selector": ":focus"
+      "selector": ":focus or :focus-visible brings it to the top start corner above a sticky header"
     }
   },
   "a11y": {
@@ -44,7 +47,8 @@
       "2.1.1",
       "2.4.1",
       "2.4.11",
-      "2.4.7"
+      "2.4.7",
+      "1.4.3"
     ],
     "minTarget": "44px",
     "notes": [
@@ -56,7 +60,8 @@
   "tokens": [
     "--atlas-component-skip-link-root-bg",
     "--atlas-component-skip-link-root-text",
-    "--atlas-component-skip-link-root-border"
+    "--atlas-component-skip-link-root-border",
+    "--atlas-component-skip-link-root-shadow"
   ],
   "ai": {
     "usageHints": [

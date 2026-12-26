@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.114.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.115.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1881,6 +1881,7 @@
     --atlas-component-skip-link-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-skip-link-root-text: var(--atlas-color-text-link);
     --atlas-component-skip-link-root-border: var(--atlas-color-border-focus);
+    --atlas-component-skip-link-root-shadow: var(--atlas-elevation-3);
     --atlas-component-spinner-root-border: var(--atlas-color-border-subtle);
     --atlas-component-spinner-root-color: var(--atlas-color-action-primary-bg);
     --atlas-component-spinner-root-duration: var(--atlas-motion-duration-ambient);
@@ -8207,7 +8208,7 @@
     border-radius: var(--atlas-radius-control);
     background: var(--atlas-component-skip-link-root-bg);
     color: var(--atlas-component-skip-link-root-text);
-    box-shadow: var(--atlas-elevation-3);
+    box-shadow: var(--atlas-component-skip-link-root-shadow);
     text-decoration: underline;
     translate: 0 -200%;
   }

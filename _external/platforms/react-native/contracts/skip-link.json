@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "skip-link",
- "atlas": "1.114.0",
+ "atlas": "1.115.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-skip-link",
@@ -21,8 +21,11 @@
  "variants": {},
  "props": {},
  "states": {
+  "rest": {
+   "selector": "off screen above the viewport (translate 0 -200%), still focusable"
+  },
   "focus": {
-   "selector": ":focus"
+   "selector": ":focus or :focus-visible brings it to the top start corner above a sticky header"
   }
  },
  "slots": {
@@ -52,7 +55,8 @@
    "2.1.1",
    "2.4.1",
    "2.4.11",
-   "2.4.7"
+   "2.4.7",
+   "1.4.3"
   ],
   "minTarget": "44px",
   "notes": [
@@ -75,6 +79,11 @@
    "ref": "--atlas-component-skip-link-root-border",
    "semantic": "color.border.focus",
    "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-skip-link-root-shadow",
+   "semantic": "elevation.3",
+   "resolvedIn": "atlas-tokens.resolved.json"
   }
  ]
 }
