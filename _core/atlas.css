@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.50: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.51: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -12993,7 +12993,7 @@
   }
   .atlas-export-menu__format { flex: none; box-sizing: border-box; min-inline-size: var(--atlas-density-space-px40); padding-block-start: var(--atlas-density-space-px2); color: var(--atlas-component-export-menu-format-text); font-family: var(--atlas-typography-overline-family); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
   .atlas-export-menu__text { display: grid; gap: var(--atlas-density-space-px2); min-inline-size: 0; }
-  .atlas-export-menu__description { color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); overflow-wrap: anywhere; }
+  .atlas-export-menu__description { color: var(--atlas-component-export-menu-format-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); overflow-wrap: anywhere; }
 }
 
 /* ==========================================================================

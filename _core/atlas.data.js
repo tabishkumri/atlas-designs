@@ -35470,15 +35470,15 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": ":popover-open on .atlas-export-menu__menu"
+     "how": "the popover menu opens from the trigger, showing each format with the line on what it is for and what happens after choosing it"
     },
     {
      "name": "item disabled",
-     "how": "[aria-disabled=\"true\"] on .atlas-menu__item"
+     "how": "aria-disabled=\"true\" on an item dims it and keeps it out of the keyboard order; the reason sits in the description"
     },
     {
      "name": "hover",
-     "how": ".atlas-menu__item:hover"
+     "how": "the hovered menu item fills with the menu hover fill and its text darkens"
     }
    ],
    "api": {
@@ -35526,7 +35526,6 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-color-text-secondary",
     "--atlas-component-export-menu-format-text",
     "--atlas-component-export-menu-item-gap",
     "--atlas-component-export-menu-trigger-gap",
@@ -37864,6 +37863,11 @@ window.ATLAS_DATA = {
    "version": "2.50",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.50: component review fixes for notification-row (111 of 116). Nineteen new component tokens cover the list count and row body text, the unread fill, edge and dot, the hover fill, the focus ring, the default icon disc and ink, the four icon tone pairs, the title link ink and its hover and the timestamp; states read as prose and cover unread, hover, focus and tone; the WCAG list gains 2.4.7; the unread dot paints a system Highlight fill in forced colors; data-unread leaves the ARIA list, the variant names the icon it goes on and the example copy is cleaned up."
+  },
+  {
+   "version": "2.51",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.51: component review fixes for export-menu (112 of 116). The description ink reads the format text token, the last direct role read in the section; states read as prose and cover open, item disabled and hover. No component token was added; the CSS audit line count is corrected to the built 13,618 lines."
   }
  ],
  "colorPalettes": {

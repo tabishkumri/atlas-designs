@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "segmented-control",
- "atlas": "2.50",
+ "atlas": "2.51",
  "status": "stable",
  "root": {
   "selector": ".atlas-segmented",

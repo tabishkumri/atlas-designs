@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "export-menu",
- "atlas": "2.50",
+ "atlas": "2.51",
  "status": "stable",
  "root": {
   "selector": ".atlas-export-menu",
@@ -64,13 +64,13 @@
  },
  "states": {
   "open": {
-   "selector": ":popover-open on .atlas-export-menu__menu"
+   "selector": "the popover menu opens from the trigger, showing each format with the line on what it is for and what happens after choosing it"
   },
   "item disabled": {
-   "selector": "[aria-disabled=\"true\"] on .atlas-menu__item"
+   "selector": "aria-disabled=\"true\" on an item dims it and keeps it out of the keyboard order; the reason sits in the description"
   },
   "hover": {
-   "selector": ".atlas-menu__item:hover"
+   "selector": "the hovered menu item fills with the menu hover fill and its text darkens"
   }
  },
  "slots": {
