@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "table",
   "version": "1.0.0",
-  "atlas": "2.46",
+  "atlas": "2.47",
   "status": "stable",
   "description": "Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll. data-variant picks bordered or plain; data-size picks sm, md or lg.",
   "root": {
@@ -106,22 +106,19 @@
   },
   "states": {
     "sort": {
-      "selector": "th[aria-sort=\"ascending\"|\"descending\"]: that direction's caret goes to full opacity and the other fades"
+      "selector": "aria-sort ascending or descending on a header brings that caret to full opacity, fades the other and darkens the label"
     },
     "hover": {
-      "selector": "[data-hover] tbody tr:hover fills the row"
+      "selector": "with data-hover a hovered row fills with the hover fill and links on it switch to their hover ink"
     },
     "selected": {
-      "selector": "tbody tr[aria-selected=\"true\"] fills the row and marks its first cell"
+      "selector": "aria-selected=\"true\" on a row fills it and marks its first cell with the brand bar"
     },
     "busy": {
-      "selector": "[aria-busy=\"true\"] tbody drops to 0.6 opacity while it loads"
+      "selector": "aria-busy=\"true\" on the table dims the body while it loads"
     },
     "focus": {
-      "selector": ".atlas-table-wrap:focus-visible draws the ring on the scroll region"
-    },
-    "sort button hover": {
-      "selector": ".atlas-table__sort:hover fills with bg-hover and darkens the label"
+      "selector": "the wrap region takes the focus ring drawn inside so the scroller does not clip it"
     }
   },
   "a11y": {
@@ -148,7 +145,8 @@
       "2.1.1",
       "2.4.11",
       "2.5.8",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3"
     ],
     "minTarget": "24px sort button",
     "notes": [
@@ -171,7 +169,15 @@
     "--atlas-component-table-root-bg",
     "--atlas-component-table-root-text",
     "--atlas-component-table-root-text-secondary",
-    "--atlas-component-table-bordered-border"
+    "--atlas-component-table-bordered-border",
+    "--atlas-component-table-scroll-bg",
+    "--atlas-component-table-emphasis-bg",
+    "--atlas-component-table-border",
+    "--atlas-component-table-border-strong",
+    "--atlas-component-table-hover-bg",
+    "--atlas-component-table-selected-bg",
+    "--atlas-component-table-accent",
+    "--atlas-component-table-link-hover"
   ],
   "ai": {
     "usageHints": [

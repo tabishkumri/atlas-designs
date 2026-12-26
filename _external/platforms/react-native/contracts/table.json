@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "table",
- "atlas": "2.46",
+ "atlas": "2.47",
  "status": "stable",
  "root": {
   "selector": ".atlas-table",
@@ -112,22 +112,19 @@
  },
  "states": {
   "sort": {
-   "selector": "th[aria-sort=\"ascending\"|\"descending\"]: that direction's caret goes to full opacity and the other fades"
+   "selector": "aria-sort ascending or descending on a header brings that caret to full opacity, fades the other and darkens the label"
   },
   "hover": {
-   "selector": "[data-hover] tbody tr:hover fills the row"
+   "selector": "with data-hover a hovered row fills with the hover fill and links on it switch to their hover ink"
   },
   "selected": {
-   "selector": "tbody tr[aria-selected=\"true\"] fills the row and marks its first cell"
+   "selector": "aria-selected=\"true\" on a row fills it and marks its first cell with the brand bar"
   },
   "busy": {
-   "selector": "[aria-busy=\"true\"] tbody drops to 0.6 opacity while it loads"
+   "selector": "aria-busy=\"true\" on the table dims the body while it loads"
   },
   "focus": {
-   "selector": ".atlas-table-wrap:focus-visible draws the ring on the scroll region"
-  },
-  "sort button hover": {
-   "selector": ".atlas-table__sort:hover fills with bg-hover and darkens the label"
+   "selector": "the wrap region takes the focus ring drawn inside so the scroller does not clip it"
   }
  },
  "slots": {
@@ -176,7 +173,8 @@
    "2.1.1",
    "2.4.11",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3"
   ],
   "minTarget": "24px sort button",
   "notes": [
@@ -209,6 +207,46 @@
    "ref": "--atlas-component-table-bordered-border",
    "semantic": "color.border.subtle",
    "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-table-scroll-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-table-emphasis-bg",
+   "semantic": "color.bg.brand-muted",
+   "token": "colorBgBrandMuted"
+  },
+  {
+   "ref": "--atlas-component-table-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-table-border-strong",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-table-hover-bg",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-table-selected-bg",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-table-accent",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-table-link-hover",
+   "semantic": "color.text.link-hover",
+   "token": "colorTextLinkHover"
   }
  ]
 }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.46: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.47: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2102,6 +2102,14 @@
     --atlas-component-table-root-text: var(--atlas-color-text-primary);
     --atlas-component-table-root-text-secondary: var(--atlas-color-text-secondary);
     --atlas-component-table-bordered-border: var(--atlas-color-border-subtle);
+    --atlas-component-table-scroll-bg: var(--atlas-color-bg-surface);
+    --atlas-component-table-emphasis-bg: var(--atlas-color-bg-brand-muted);
+    --atlas-component-table-border: var(--atlas-color-border-default);
+    --atlas-component-table-border-strong: var(--atlas-color-border-strong);
+    --atlas-component-table-hover-bg: var(--atlas-color-bg-hover);
+    --atlas-component-table-selected-bg: var(--atlas-color-bg-selected);
+    --atlas-component-table-accent: var(--atlas-color-action-primary-bg);
+    --atlas-component-table-link-hover: var(--atlas-color-text-link-hover);
     --atlas-component-tag-root-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-tag-root-text: var(--atlas-color-text-primary);
     --atlas-component-tag-root-border: var(--atlas-color-border-strong);
@@ -8896,8 +8904,8 @@
      an edge shadow shows only on the side that still has content (a "local" cover hides it at the end of the scroll).
      The two sides are symmetric, so the same layers work in both directions. Scrollbars alone are not enough: overlay scrollbars hide. */
   :is(.atlas-table-wrap, atlas-data-grid, .atlas-code-block__pre, .atlas-chart-frame__plot) {
-    --_scroll-bg: var(--atlas-color-bg-surface);
-    --_scroll-shadow: var(--atlas-color-border-strong);
+    --_scroll-bg: var(--atlas-component-table-scroll-bg);
+    --_scroll-shadow: var(--atlas-component-table-border-strong);
     background:
       linear-gradient(to right, var(--_scroll-bg) 30%, transparent) 0 0 / var(--atlas-density-space-px64) 100% no-repeat local,
       linear-gradient(to left, var(--_scroll-bg) 30%, transparent) 100% 0 / var(--atlas-density-space-px64) 100% no-repeat local,
@@ -8905,7 +8913,7 @@
       linear-gradient(to left, color-mix(in oklab, var(--_scroll-shadow) calc(var(--atlas-state-focus) * 100%), transparent), transparent) 100% 0 / var(--atlas-density-space-px12) 100% no-repeat scroll,
       var(--_scroll-bg);
   }
-  .atlas-code-block__pre { --_scroll-bg: var(--atlas-color-bg-surface-sunken); }
+  .atlas-code-block__pre { --_scroll-bg: var(--atlas-component-table-root-bg); }
 
   .atlas-table-wrap {
     --_sticky-top: 0px;
@@ -8913,7 +8921,7 @@
     container-name: atlas-table;
     max-inline-size: 100%;
     overflow: auto;
-    border: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-default) solid var(--atlas-component-table-border);
     border-radius: var(--atlas-radius-control);
     /* 2.4.11: keyboard focus inside the scroller is never hidden under the sticky header */
     scroll-padding-block-start: calc(var(--atlas-density-row-height) + var(--_sticky-top));
@@ -8923,28 +8931,28 @@
   .atlas-table col[data-width="sm"] { inline-size: 8rem; }
   .atlas-table col[data-width="md"] { inline-size: 12rem; }
   .atlas-table col[data-width="lg"] { inline-size: 16rem; }
-  .atlas-table col[data-emphasis] { background: var(--atlas-color-bg-brand-muted); }
+  .atlas-table col[data-emphasis] { background: var(--atlas-component-table-emphasis-bg); }
   .atlas-table-wrap[data-height] { max-block-size: var(--atlas-table-max-block-size, 24rem); }
   /* The scroll region is focusable only so keyboard users can scroll it; keep the ring inside the clipped box. */
   .atlas-table-wrap:focus-visible { outline-offset: calc(var(--atlas-border-emphasis) * -1); }
 
   .atlas-table { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-body-small-tracking); color: var(--atlas-component-table-root-text); font-variant-numeric: tabular-nums; }
-  .atlas-table__caption, .atlas-table > caption { caption-side: block-start; padding: var(--atlas-density-space-px12) var(--atlas-density-control-padding-x); text-align: start; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); }
+  .atlas-table__caption, .atlas-table > caption { caption-side: block-start; padding: var(--atlas-density-space-px12) var(--atlas-density-control-padding-x); text-align: start; color: var(--atlas-component-table-root-text-secondary); font-size: var(--atlas-typography-body-small-size); }
   .atlas-table :is(th, td) {
     block-size: var(--atlas-density-row-height);
     padding-block: var(--atlas-density-space-px8);
     padding-inline: var(--atlas-density-control-padding-x);
     text-align: start;
     vertical-align: middle;
-    border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle);
+    border-block-end: var(--atlas-border-default) solid var(--atlas-component-table-bordered-border);
     font-weight: var(--atlas-typography-body-small-weight);
     /* break-word, not anywhere: the column keeps its longest word as its minimum, so narrow screens scroll the table instead of crushing it to one letter per line. */
     overflow-wrap: break-word;
   }
-  .atlas-table thead th { background: var(--atlas-component-table-root-bg); color: var(--atlas-component-table-root-text-secondary); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-strong); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; white-space: nowrap; }
-  .atlas-table tbody th[scope="row"] { color: var(--atlas-color-text-primary); }
+  .atlas-table thead th { background: var(--atlas-component-table-root-bg); color: var(--atlas-component-table-root-text-secondary); border-block-end: var(--atlas-border-default) solid var(--atlas-component-table-border-strong); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; white-space: nowrap; }
+  .atlas-table tbody th[scope="row"] { color: var(--atlas-component-table-root-text); }
   .atlas-table tbody tr:last-child :is(th, td) { border-block-end: 0; }
-  .atlas-table tfoot :is(th, td) { background: var(--atlas-color-bg-surface-sunken); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-strong); border-block-end: 0; }
+  .atlas-table tfoot :is(th, td) { background: var(--atlas-component-table-root-bg); border-block-start: var(--atlas-border-default) solid var(--atlas-component-table-border-strong); border-block-end: 0; }
 
   /* A date is one value: it never wraps into three lines. */
   .atlas-table :is(th, td) time { white-space: nowrap; }
@@ -8952,10 +8960,10 @@
   .atlas-table :is(th, td)[data-align="center"] { text-align: center; }
   .atlas-table :is(th, td)[data-nowrap] { white-space: nowrap; overflow-wrap: normal; }
 
-  .atlas-table[data-striped] tbody tr:nth-child(even) { background: var(--atlas-color-bg-surface-sunken); }
-  .atlas-table[data-hover] tbody tr:hover { background: var(--atlas-color-bg-hover); }
-  .atlas-table tbody tr[aria-selected="true"] { background: var(--atlas-color-bg-selected); }
-  .atlas-table tbody tr[aria-selected="true"] > :first-child { box-shadow: inset var(--atlas-border-heavy) 0 0 var(--atlas-color-action-primary-bg); }
+  .atlas-table[data-striped] tbody tr:nth-child(even) { background: var(--atlas-component-table-root-bg); }
+  .atlas-table[data-hover] tbody tr:hover { background: var(--atlas-component-table-hover-bg); }
+  .atlas-table tbody tr[aria-selected="true"] { background: var(--atlas-component-table-selected-bg); }
+  .atlas-table tbody tr[aria-selected="true"] > :first-child { box-shadow: inset var(--atlas-border-heavy) 0 0 var(--atlas-component-table-accent); }
 
   /* Density from tokens only; this opt-in shrinks cell padding further for dense data. */
   .atlas-table[data-size="sm"] :is(th, td) { block-size: var(--atlas-size-control-sm); padding-block: var(--atlas-density-space-px4); }
@@ -8969,10 +8977,10 @@
   .atlas-table[data-sticky-first] :is(th, td):first-child {
     position: sticky;
     inset-inline-start: 0;
-    background: var(--atlas-color-bg-surface);
-    border-inline-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle);
+    background: var(--atlas-component-table-scroll-bg);
+    border-inline-end: var(--atlas-border-default) solid var(--atlas-component-table-bordered-border);
   }
-  .atlas-table[data-sticky-first] thead th:first-child { background: var(--atlas-color-bg-surface-sunken); z-index: calc(var(--atlas-layer-base) + 1); } /* the corner stays above the headers scrolling under it */
+  .atlas-table[data-sticky-first] thead th:first-child { background: var(--atlas-component-table-root-bg); z-index: calc(var(--atlas-layer-base) + 1); } /* the corner stays above the headers scrolling under it */
 
   /* Sortable header: the button fills the header cell so the whole cell is the target. */
   .atlas-table__sort {
@@ -8995,17 +9003,17 @@
   /* Numeric columns: the arrow goes first so the label's end edge lines up with the digits below it. */
   .atlas-table th[data-align="end"] .atlas-table__sort { flex-direction: row-reverse; }
   .atlas-table th[data-align="center"] .atlas-table__sort { margin-inline: 0; }
-  .atlas-table__sort:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); }
+  .atlas-table__sort:hover { background: var(--atlas-component-table-hover-bg); color: var(--atlas-component-table-root-text); }
   .atlas-table__sort-icon { flex: none; inline-size: calc(var(--atlas-size-icon-2xs) * 1.5); block-size: calc(var(--atlas-size-icon-2xs) * 1.5); fill: currentColor; }
   .atlas-table__sort-icon path { opacity: 0.4; }
   th[aria-sort="ascending"] .atlas-table__sort-icon [data-dir="up"],
   th[aria-sort="descending"] .atlas-table__sort-icon [data-dir="down"] { opacity: 1; }
   th[aria-sort="ascending"] .atlas-table__sort-icon [data-dir="down"],
   th[aria-sort="descending"] .atlas-table__sort-icon [data-dir="up"] { opacity: 0; }
-  th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--atlas-color-text-primary); }
+  th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--atlas-component-table-root-text); }
 
   /* Empty/loading row */
-  .atlas-table__empty { text-align: center; color: var(--atlas-color-text-secondary); padding-block: var(--atlas-density-space-px32); }
+  .atlas-table__empty { text-align: center; color: var(--atlas-component-table-root-text-secondary); padding-block: var(--atlas-density-space-px32); }
   .atlas-table[aria-busy="true"] tbody { opacity: 0.8; }
 
   /* Optional stacked layout for narrow containers. Requires explicit ARIA roles on table parts
@@ -9013,21 +9021,21 @@
   @container atlas-table (inline-size < 36rem) {
     .atlas-table[data-responsive="stack"], .atlas-table[data-responsive="stack"] :is(tbody, tr, th, td) { display: block; }
     .atlas-table[data-responsive="stack"] thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-    .atlas-table[data-responsive="stack"] tr { border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-default); padding-block: var(--atlas-density-space-px8); }
+    .atlas-table[data-responsive="stack"] tr { border-block-end: var(--atlas-border-default) solid var(--atlas-component-table-border); padding-block: var(--atlas-density-space-px8); }
     .atlas-table[data-responsive="stack"] :is(th, td) { block-size: auto; border: var(--atlas-border-none); display: flex; justify-content: space-between; gap: var(--atlas-density-space-px16); text-align: end; }
-    .atlas-table[data-responsive="stack"] td::before { content: attr(data-label); text-align: start; color: var(--atlas-color-text-secondary); }
+    .atlas-table[data-responsive="stack"] td::before { content: attr(data-label); text-align: start; color: var(--atlas-component-table-root-text-secondary); }
     /* A caption is a table box: once the table is display:block it would shrink to its narrowest column. */
     .atlas-table[data-responsive="stack"] > caption { display: block; inline-size: 100%; box-sizing: border-box; }
   }
 
   /* text.link on bg.hover fails 4.5:1 in light: use the hover link colour on hover and selected rows. */
-  .atlas-table[data-hover] tbody tr:hover :where(a), .atlas-table tbody tr[aria-selected="true"] :where(a) { color: var(--atlas-color-text-link-hover); }
+  .atlas-table[data-hover] tbody tr:hover :where(a), .atlas-table tbody tr[aria-selected="true"] :where(a) { color: var(--atlas-component-table-link-hover); }
 
   /* 1.56.0: data-variant (bordered, plain) and data-size md and lg alongside sm. */
   .atlas-table[data-variant="bordered"] :is(th, td) { border-inline-end: var(--atlas-border-default) solid var(--atlas-component-table-bordered-border); }
   .atlas-table[data-variant="bordered"] :is(th, td):last-child { border-inline-end: var(--atlas-border-none); }
   .atlas-table[data-variant="plain"] :is(th, td) { border-block-end: var(--atlas-border-none); }
-  .atlas-table[data-variant="plain"] thead th { border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-default); }
+  .atlas-table[data-variant="plain"] thead th { border-block-end: var(--atlas-border-default) solid var(--atlas-component-table-border); }
   .atlas-table[data-size="md"] :is(th, td) { block-size: var(--atlas-density-row-height); }
   .atlas-table[data-size="lg"] :is(th, td) { block-size: var(--atlas-size-control-lg); padding-block: var(--atlas-density-space-px12); }
 }

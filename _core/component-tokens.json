@@ -8840,6 +8840,86 @@
      "cssVar": "--atlas-component-table-bordered-border"
     }
    }
+  },
+  "scroll-bg": {
+   "$type": "color",
+   "$value": "{color.bg.surface}",
+   "$description": "Scroll edge cover.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-table-scroll-bg"
+    }
+   }
+  },
+  "emphasis-bg": {
+   "$type": "color",
+   "$value": "{color.bg.brand-muted}",
+   "$description": "Emphasised column fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-table-emphasis-bg"
+    }
+   }
+  },
+  "border": {
+   "$type": "color",
+   "$value": "{color.border.default}",
+   "$description": "Frame and plain header rule.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-table-border"
+    }
+   }
+  },
+  "border-strong": {
+   "$type": "color",
+   "$value": "{color.border.strong}",
+   "$description": "Header and footer rule and scroll shadow.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-table-border-strong"
+    }
+   }
+  },
+  "hover-bg": {
+   "$type": "color",
+   "$value": "{color.bg.hover}",
+   "$description": "Row and sort button fill on hover.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-table-hover-bg"
+    }
+   }
+  },
+  "selected-bg": {
+   "$type": "color",
+   "$value": "{color.bg.selected}",
+   "$description": "Selected row fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-table-selected-bg"
+    }
+   }
+  },
+  "accent": {
+   "$type": "color",
+   "$value": "{color.action.primary.bg}",
+   "$description": "Selected row start bar.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-table-accent"
+    }
+   }
+  },
+  "link-hover": {
+   "$type": "color",
+   "$value": "{color.text.link-hover}",
+   "$description": "Link ink on a hovered or selected row.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-table-link-hover"
+    }
+   }
   }
  },
  "tag": {

@@ -34321,22 +34321,18 @@ window.ATLAS_DATA = {
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
     "--atlas-border-none",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-brand-muted",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-bg-surface",
-    "--atlas-color-bg-surface-sunken",
-    "--atlas-color-border-default",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-link-hover",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-table-accent",
+    "--atlas-component-table-border",
+    "--atlas-component-table-border-strong",
     "--atlas-component-table-bordered-border",
+    "--atlas-component-table-emphasis-bg",
+    "--atlas-component-table-hover-bg",
+    "--atlas-component-table-link-hover",
     "--atlas-component-table-root-bg",
     "--atlas-component-table-root-text",
     "--atlas-component-table-root-text-secondary",
+    "--atlas-component-table-scroll-bg",
+    "--atlas-component-table-selected-bg",
     "--atlas-density-control-padding-x",
     "--atlas-density-row-height",
     "--atlas-density-space-px12",
@@ -34379,7 +34375,8 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.4.11",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "minTarget": "24px sort button",
     "notes": [
@@ -34447,27 +34444,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "sort",
-     "how": "th[aria-sort=\"ascending\"|\"descending\"]: that direction's caret goes to full opacity and the other fades"
+     "how": "aria-sort ascending or descending on a header brings that caret to full opacity, fades the other and darkens the label"
     },
     {
      "name": "hover",
-     "how": "[data-hover] tbody tr:hover fills the row"
+     "how": "with data-hover a hovered row fills with the hover fill and links on it switch to their hover ink"
     },
     {
      "name": "selected",
-     "how": "tbody tr[aria-selected=\"true\"] fills the row and marks its first cell"
+     "how": "aria-selected=\"true\" on a row fills it and marks its first cell with the brand bar"
     },
     {
      "name": "busy",
-     "how": "[aria-busy=\"true\"] tbody drops to 0.6 opacity while it loads"
+     "how": "aria-busy=\"true\" on the table dims the body while it loads"
     },
     {
      "name": "focus",
-     "how": ".atlas-table-wrap:focus-visible draws the ring on the scroll region"
-    },
-    {
-     "name": "sort button hover",
-     "how": ".atlas-table__sort:hover fills with bg-hover and darkens the label"
+     "how": "the wrap region takes the focus ring drawn inside so the scroller does not clip it"
     }
    ],
    "sizes": [
@@ -36979,7 +36972,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 858,
+   "componentTokens": 866,
    "contracts": 116
   }
  },
@@ -37841,6 +37834,11 @@ window.ATLAS_DATA = {
    "version": "2.46",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.46: component review fixes for stat (107 of 116). Four new component tokens cover the value ink and the success, danger and warning delta icons (the unit and delta read the label ink token); the unit moves from heading-h6 to body-base with its leading; states read as prose and cover static, variant, tone and trend."
+  },
+  {
+   "version": "2.47",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.47: component review fixes for table (108 of 116). Eight new component tokens cover the scroll edge cover, the header and footer rule and its shadow, the emphasised column, the frame rule, the hover and selected fills, the accent and the hover link ink (striped rows and the sticky corner read the table fill token); states read as prose and cover sort, hover, selected, busy and focus; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {
