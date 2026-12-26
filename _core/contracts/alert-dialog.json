@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "alert-dialog",
   "version": "1.0.0",
-  "atlas": "1.69.0",
+  "atlas": "1.70.0",
   "status": "stable",
   "description": "Modal alertdialog for confirmations. Focus starts on the least destructive action; description is required.",
   "root": {

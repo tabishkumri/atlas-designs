@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "textarea",
   "version": "1.0.0",
-  "atlas": "1.69.0",
+  "atlas": "1.70.0",
   "status": "stable",
   "description": "Multi-line text input with optional auto-grow and a threshold-announced counter.",
   "root": {
@@ -52,6 +52,10 @@
     "aria-label": {
       "attr": "aria-label",
       "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
     }
   },
   "slots": {
@@ -88,10 +92,13 @@
     "role": "textbox",
     "name": {
       "from": [
-        "text"
+        "label",
+        "aria-label",
+        "aria-labelledby"
       ]
     },
     "requiredAttrs": [],
+    "labelRequired": true,
     "keyboard": [
       {
         "keys": "Tab / Shift+Tab",

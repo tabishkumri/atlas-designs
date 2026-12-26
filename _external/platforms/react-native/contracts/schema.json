@@ -207,6 +207,15 @@
       "type": "string"
      }
     },
+    "labelRequired": {
+     "type": "boolean"
+    },
+    "recommendedAttrs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
     "keyboard": {
      "type": "array",
      "items": {

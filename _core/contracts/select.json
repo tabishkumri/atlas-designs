@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "select",
   "version": "1.0.0",
-  "atlas": "1.69.0",
+  "atlas": "1.70.0",
   "status": "stable",
   "description": "Native select with a CSS chevron. data-appearance picks outline (default), filled or flush. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used.",
   "root": {
@@ -45,6 +45,10 @@
     "aria-label": {
       "attr": "aria-label",
       "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
     }
   },
   "slots": {
@@ -84,10 +88,13 @@
     ],
     "name": {
       "from": [
-        "text"
+        "label",
+        "aria-label",
+        "aria-labelledby"
       ]
     },
     "requiredAttrs": [],
+    "labelRequired": true,
     "keyboard": [
       {
         "keys": "Tab / Shift+Tab",

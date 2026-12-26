@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.69.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.70.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -657,6 +657,8 @@ function init$16(root = document) {
     if (!toggle.hasAttribute('aria-label') && !toggle.textContent.trim()) toggle.setAttribute('aria-label', label$2(host, 'show-password', 'Show password'));
     toggle.setAttribute('aria-pressed', String(input.type === 'text'));
     toggle.type = 'button';
+    // A toggle the script created (or an authored one) follows a disabled input.
+    if (input.disabled) toggle.disabled = true;
 
     const set = (visible) => {
       const start = input.selectionStart, end = input.selectionEnd;
@@ -786,7 +788,6 @@ function init$13(root = document) {
       b.type = 'button';
       b.className = 'atlas-number-field__step';
       b.setAttribute('data-atlas-step', kind);
-      b.setAttribute('aria-label', kind === 'down' ? 'Decrease' : 'Increase');
       b.innerHTML = svg;
       return b;
     };
@@ -1238,8 +1239,13 @@ function init$$(root = document) {
 function init$_(root = document) {
   return enhance('pin-input', root, '.atlas-pin-input', (host) => {
     const split = hasHook$1(host, 'split');
-    const length = Number(hook$1(host, 'length') || 6);
-    const pattern = new RegExp(hook$1(host, 'pattern') || '[0-9]', 'g');
+    const wanted = Number(hook$1(host, 'length') || 6);
+    const length = [4, 5, 6, 8].includes(wanted) ? wanted : 6;
+    // A malformed pattern falls back to digits instead of throwing and stopping every later form component.
+    let pattern;
+    try { pattern = new RegExp(hook$1(host, 'pattern') || '[0-9]', 'g'); }
+    catch (_) { pattern = new RegExp('[0-9]', 'g'); }
+    const digitsOnly = pattern.source === '[0-9]';
     const clean = (s) => (s.match(pattern) || []).join('');
     const hiddenName = hook$1(host, 'name');
     let hidden = null;
@@ -1250,7 +1256,9 @@ function init$_(root = document) {
     }
     const done = (value) => {
       if (hidden) hidden.value = value;
-      emit(host, 'change', { value, complete: value.length === length });
+      const complete = length > 0 && value.length === length;
+      if (complete) host.setAttribute('data-atlas-complete', ''); else host.removeAttribute('data-atlas-complete');
+      emit(host, 'change', { value, complete });
     };
 
     if (!split) {
@@ -1258,7 +1266,7 @@ function init$_(root = document) {
       if (!input) return;
       input.maxLength = length;
       if (!input.hasAttribute('autocomplete')) input.setAttribute('autocomplete', 'one-time-code');
-      if (!input.hasAttribute('inputmode')) input.setAttribute('inputmode', 'numeric');
+      if (!input.hasAttribute('inputmode') && digitsOnly) input.setAttribute('inputmode', 'numeric');
       const onInput = () => {
         const v = clean(input.value).slice(0, length);
         if (v !== input.value) input.value = v;
@@ -1272,13 +1280,14 @@ function init$_(root = document) {
     const digits = [...host.querySelectorAll('.atlas-pin-input__digit')];
     digits.forEach((d, i) => {
       d.maxLength = 1;
-      if (!d.hasAttribute('inputmode')) d.setAttribute('inputmode', 'numeric');
+      if (!d.hasAttribute('inputmode') && digitsOnly) d.setAttribute('inputmode', 'numeric');
       d.setAttribute('autocomplete', i === 0 ? 'one-time-code' : 'off');
       if (!d.hasAttribute('aria-label')) d.setAttribute('aria-label', label$2(host, 'digit', 'Digit {n} of {total}', { n: i + 1, total: length }));
     });
     const value = () => digits.map((d) => d.value).join('');
     const fill = (start, text) => {
       const chars = clean(text);
+      for (let k = start; k < digits.length; k += 1) digits[k].value = '';
       chars.split('').slice(0, digits.length - start).forEach((c, k) => { digits[start + k].value = c; });
       const last = Math.min(start + chars.length, digits.length - 1);
       if (chars.length) digits[last].focus();
@@ -1306,7 +1315,7 @@ function init$_(root = document) {
       const i = digits.indexOf(e.target);
       if (i < 0) return;
       e.preventDefault();
-      fill(0, (e.clipboardData || window.clipboardData).getData('text'));
+      fill(i, (e.clipboardData || window.clipboardData).getData('text'));
     };
     const onFocus = (e) => { if (digits.includes(e.target)) e.target.select(); };
     host.addEventListener('input', onInput);
@@ -10634,7 +10643,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.69.0';
+const version = '1.70.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

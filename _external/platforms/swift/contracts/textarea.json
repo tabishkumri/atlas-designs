@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "textarea",
- "atlas": "1.69.0",
+ "atlas": "1.70.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-textarea",
@@ -21,7 +21,8 @@
   "aria-busy": ".accessibilityValue(\"Loading\")",
   "aria-describedby": ".accessibilityHint",
   "aria-invalid": ".accessibilityValue(error text) with colorBorderDanger",
-  "aria-label": ".accessibilityLabel"
+  "aria-label": ".accessibilityLabel",
+  "aria-labelledby": ".accessibilityLabel(Text(...))"
  },
  "variants": {
   "data-size": [
@@ -75,6 +76,10 @@
   "aria-label": {
    "attr": "aria-label",
    "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
   }
  },
  "states": {
@@ -111,10 +116,13 @@
   "role": "textbox",
   "name": {
    "from": [
-    "text"
+    "label",
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
+  "labelRequired": true,
   "keyboard": [
    {
     "keys": "Tab / Shift+Tab",

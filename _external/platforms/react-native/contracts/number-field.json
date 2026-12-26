@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "number-field",
- "atlas": "1.69.0",
+ "atlas": "1.70.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-number-field",
@@ -17,7 +17,12 @@
    "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-label": "accessibilityLabel",
+  "aria-describedby": "accessibilityHint",
+  "aria-invalid": "aria-invalid plus error text",
+  "aria-labelledby": "aria-labelledby"
+ },
  "variants": {
   "data-size": [
    "sm",
@@ -43,6 +48,10 @@
    "attr": "data-atlas-big-step",
    "type": "string"
   },
+  "data-atlas-step": {
+   "attr": "data-atlas-step",
+   "type": "string"
+  },
   "min": {
    "attr": "min",
    "type": "string"
@@ -55,6 +64,46 @@
    "attr": "step",
    "type": "string"
   },
+  "value": {
+   "attr": "value",
+   "type": "string"
+  },
+  "placeholder": {
+   "attr": "placeholder",
+   "type": "string"
+  },
+  "type": {
+   "attr": "type",
+   "type": "string"
+  },
+  "inputmode": {
+   "attr": "inputmode",
+   "type": "string"
+  },
+  "autocomplete": {
+   "attr": "autocomplete",
+   "type": "string"
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
+  },
+  "readonly": {
+   "attr": "readonly",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
   "data-steppers": {
    "attr": "data-steppers",
    "type": "string"
@@ -62,17 +111,31 @@
   "data-big-step": {
    "attr": "data-big-step",
    "type": "string"
+  },
+  "data-step": {
+   "attr": "data-step",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
   }
  },
  "states": {
   "invalid": {
-   "selector": "[aria-invalid=\"true\"], :user-invalid"
+   "selector": "aria-invalid=\"true\" or :user-invalid on the input: the wrapper takes the danger border and an inset ring (the text-field invalid look); pair it with an error line linked by aria-describedby"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": "disabled on the input: the disabled fill and text, cursor not-allowed, and the step buttons disabled"
+  },
+  "read only": {
+   "selector": "readonly on the input: the read-only fill, the value stays visible and focusable, and the step buttons do not step"
   },
   "at-limit": {
-   "selector": "stepper :disabled"
+   "selector": ".atlas-number-field__step:disabled: the step button at the min or max is disabled"
+  },
+  "focus": {
+   "selector": ":focus-visible on the input draws the 2px focus ring on the wrapper (inherited from text-field)"
   }
  },
  "slots": {
@@ -109,10 +172,13 @@
   "role": "spinbutton",
   "name": {
    "from": [
-    "text"
+    "label",
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
+  "labelRequired": true,
   "keyboard": [
    {
     "keys": "ArrowUp, ArrowDown",
@@ -125,7 +191,9 @@
   ],
   "wcag": [
    "1.3.5",
+   "1.4.11",
    "2.1.1",
+   "2.4.7",
    "2.5.8",
    "3.3.2",
    "4.1.2"

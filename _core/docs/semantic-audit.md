@@ -1,13 +1,15 @@
 <!-- Source file, not generated: node _core/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Semantic token audit
 
-Audit of all 379 semantic tokens (369 in `_core/semantics.json` plus 10 feedback cue tokens in `_core/feedback.json`) for Atlas Design 1.69.0 (26 December 2026). Every token was checked one by one for resolved value in every mode, primitive references, component use in `_core/atlas.css` and `_core/atlas.js`, duplicate value/purpose, purpose, name, definition and inheritance into components.
+Audit of all 379 semantic tokens (369 in `_core/semantics.json` plus 10 feedback cue tokens in `_core/feedback.json`) for Atlas Design 1.70.0 (26 December 2026). Every token was checked one by one for resolved value in every mode, primitive references, component use in `_core/atlas.css` and `_core/atlas.js`, duplicate value/purpose, purpose, name, definition and inheritance into components.
 
 **Counts:** 379 audited = **356 stable** + **0 experimental** + **23 deprecated**. Stable tokens are inherited by at least one component or foundation section, or are a semantic role consumed by another token, a density expression or the contrast matrix; deprecated tokens are old names kept as working aliases to their replacement. No token carries the experimental status any more.
 
-**Verification status:** verified for 1.69.0 — the header, every count and the token statuses match `_core/semantics.json` and `_core/feedback.json` as built, and the build fails if this header, the counts or this line drift from the release.
+**Verification status:** verified for 1.70.0 — the header, every count and the token statuses match `_core/semantics.json` and `_core/feedback.json` as built, and the build fails if this header, the counts or this line drift from the release.
 
 **Status vocabulary:** **stable** (no `$extensions.atlas.status`), **experimental** (`$extensions.atlas.status: "experimental"`), **deprecated** (`$extensions.atlas.status: "deprecated"`; still shipped and checked, description names the replacement, and the token names its removal release 2.0.0 in `$extensions.atlas.removalVersion` and carries `"$deprecated": true`). Every colour role is backed by a primitive palette; the semantic layer holds aliases, never raw literals. The build rejects any other status value and fails on any stable semantic token with no consumer other than the declared feedback cues.
+
+**What changed in 1.70.0:** no semantic token changed. The 1.70.0 release applies the component review fixes for masked-input, number-field, password-field and pin-input (the CSS now uses the border-danger and target-minimum semantic roles in place of the action-danger fill and icon-size roles) and the systemic contract fixes. Tokens, components and contracts otherwise stay as they were in 1.69.0.
 
 **What changed in 1.69.0:** no semantic token changed. The 1.69.0 release merges the Motion gallery into the Foundations page: its header link and separate route are gone, #motion-gallery opens the section. Tokens, components and contracts stay as they were in 1.68.0.
 

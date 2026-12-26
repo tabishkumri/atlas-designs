@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "table",
   "version": "1.0.0",
-  "atlas": "1.69.0",
+  "atlas": "1.70.0",
   "status": "stable",
   "description": "Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll. data-variant picks bordered or plain; data-size picks sm, md or lg.",
   "root": {

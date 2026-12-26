@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "toolbar",
   "version": "1.0.0",
-  "atlas": "1.69.0",
+  "atlas": "1.70.0",
   "status": "stable",
   "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, -aware, horizontal or vertical.",
   "root": {

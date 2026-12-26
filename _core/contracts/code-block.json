@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "code-block",
   "version": "1.0.0",
-  "atlas": "1.69.0",
+  "atlas": "1.70.0",
   "status": "stable",
   "description": "Preformatted code with a language label and a copy button. The syntax example exercises every syntax role and a highlighted line; inline code uses color.code.inline-bg, all switching with light, dark and high contrast.",
   "root": {

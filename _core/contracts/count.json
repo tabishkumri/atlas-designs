@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "count",
   "version": "1.0.0",
-  "atlas": "1.69.0",
+  "atlas": "1.70.0",
   "status": "stable",
   "description": "A number in a pill: on its own, or pinned to the corner of a control to show how many items are waiting.",
   "root": {

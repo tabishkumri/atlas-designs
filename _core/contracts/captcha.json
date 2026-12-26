@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "captcha",
   "version": "1.0.0",
-  "atlas": "1.69.0",
+  "atlas": "1.70.0",
   "status": "stable",
   "description": "The slot for a provider's challenge: a labelled box, the challenge, a refresh control and a status line that states the outcome in words.",
   "root": {

@@ -225,7 +225,7 @@ function nativeContract(platform, c, version, aliasOf, errors) {
     props: compactProps(c.props),
     states: compactStates(c.states),
     slots: compactSlots(c.slots),
-    a11y: { role: a11y.role, name: a11y.name, requiredAttrs: a11y.requiredAttrs || [], keyboard: a11y.keyboard || [], wcag: a11y.wcag || [], minTarget: a11y.minTarget || '', notes: a11y.notes || [] },
+    a11y: { role: a11y.role, name: a11y.name, requiredAttrs: a11y.requiredAttrs || [], ...(a11y.labelRequired ? { labelRequired: true } : {}), ...(a11y.recommendedAttrs?.length ? { recommendedAttrs: a11y.recommendedAttrs } : {}), keyboard: a11y.keyboard || [], wcag: a11y.wcag || [], minTarget: a11y.minTarget || '', notes: a11y.notes || [] },
     tokens: (c.tokens || []).map((ref) => tokenRef(ref, aliasOf, errors)),
   };
 }
@@ -254,7 +254,7 @@ function nativeSchema(platform) {
       props: { type: 'object', additionalProperties: obj({ attr: { type: 'string' }, type: { enum: ['enum', 'boolean', 'string', 'number'] }, values: strArr, default: { type: ['string', 'number', 'boolean'] }, required: { type: 'boolean' } }, ['attr', 'type']) },
       states: { type: 'object', additionalProperties: obj({ selector: { type: 'string' }, when: { type: 'object' }, requires: { type: 'object' }, description: { type: 'string' } }, ['selector']) },
       slots: { type: 'object', additionalProperties: obj({ selector: { type: 'string' }, required: { type: 'boolean' }, el: strArr }, ['selector', 'required']) },
-      a11y: obj({ role: { type: ['string', 'array'] }, name: { type: 'object' }, requiredAttrs: strArr, keyboard: { type: 'array', items: { type: 'object' } }, wcag: strArr, minTarget: { type: 'string' }, notes: strArr }, ['role', 'keyboard', 'wcag']),
+      a11y: obj({ role: { type: ['string', 'array'] }, name: { type: 'object' }, requiredAttrs: strArr, labelRequired: { type: 'boolean' }, recommendedAttrs: strArr, keyboard: { type: 'array', items: { type: 'object' } }, wcag: strArr, minTarget: { type: 'string' }, notes: strArr }, ['role', 'keyboard', 'wcag']),
       tokens: { type: 'array', items: obj({ ref: { type: 'string' }, semantic: { type: 'string' }, token: { oneOf: [{ type: 'string' }, obj({ comfortable: { type: 'string' }, compact: { type: 'string' }, spacious: { type: 'string' } }, ['comfortable', 'compact', 'spacious'])] }, resolvedIn: { type: 'string' } }, ['ref', 'semantic']) },
     },
   };

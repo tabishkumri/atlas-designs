@@ -1,13 +1,15 @@
 <!-- Source file, not generated: node _core/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Primitive token audit
 
-Audit of all 304 primitive tokens in `_core/primitives.json` for Atlas Design 1.69.0 (26 December 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into the semantic layer.
+Audit of all 304 primitive tokens in `_core/primitives.json` for Atlas Design 1.70.0 (26 December 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into the semantic layer.
 
 **Counts:** 304 audited = **254 stable** + **0 experimental** + **50 deprecated**. Stable tokens are inherited by the semantic layer, the high-contrast overrides or a kept alias, or are kept as a defined scale step with a clear purpose; experimental tokens are labelled in the docs and held for review before promotion; deprecated tokens are old names kept as working aliases to their replacement for the governance deprecation window.
 
-**Verification status:** verified for 1.69.0 — the header, every count and the token statuses match `_core/primitives.json` as built, and the build fails if this header, the counts or this line drift from the release.
+**Verification status:** verified for 1.70.0 — the header, every count and the token statuses match `_core/primitives.json` as built, and the build fails if this header, the counts or this line drift from the release.
 
 **Status vocabulary:** every token carries one of three statuses. **stable** (no `$extensions.atlas.status`), **experimental** (`$extensions.atlas.status: "experimental"`, usable but may change before promotion), **deprecated** (`$extensions.atlas.status: "deprecated"`, still shipped and checked but no longer recommended; its description names the replacement, and every deprecated token names its removal release 2.0.0 in `$extensions.atlas.removalVersion` and carries `"$deprecated": true`). The build rejects any other value and rejects a deprecated token without a removal release.
+
+**What changed in 1.70.0:** no primitive token changed. The 1.70.0 release applies the component review fixes for masked-input, number-field, password-field and pin-input and the systemic contract fixes: label-based accessible names for field-rooted components, native attributes in the four contracts, corrected WCAG, state and keyboard lists, and the review's CSS, JS and token-description fixes. Tokens, components and contracts otherwise stay as they were in 1.69.0.
 
 **What changed in 1.69.0:** no primitive token changed. The 1.69.0 release merges the Motion gallery into the Foundations page: its header link and separate route are gone, #motion-gallery opens the section, and the twelve live motion examples validate with the Foundations examples. Tokens, components and contracts stay as they were in 1.68.0.
 

@@ -1,6 +1,6 @@
-# Atlas Design 1.69.0, full documentation
+# Atlas Design 1.70.0, full documentation
 
-# Atlas Design 1.69.0: Overview
+# Atlas Design 1.70.0: Overview
 
 What Atlas is and how it is built.
 
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.69.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.70.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.69.0: Components
+# Atlas Design 1.70.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -555,7 +555,7 @@ Date field with typed entry and a calendar dialog. Range, min/max, locale and ca
 - **Anatomy:** `atlas-date-picker`, `.atlas-date-picker__control`, `.atlas-date-picker__input`, `.atlas-date-picker__toggle` (optional), `.atlas-date-picker__popup` (optional), `.atlas-date-picker__grid` (optional), `.atlas-date-picker__day` (optional)
 - **Variants:** `range` (present); `calendar` gregory / ...; `data-size` sm / md / lg
 - **States:** open (`toggle[aria-expanded="true"]`), invalid (`aria-invalid="true"`), disabled (`[disabled]`)
-- **Keyboard:** Arrow keys: Day or week (flip in ); Home, End: Start, end of week; PageUp, PageDown: Month; Shift+PageUp/Down: Year; Enter, Space: Select; Escape: Close, focus the button; Alt+ArrowDown: Open from input
+- **Keyboard:** Arrow keys: Day or week (flip in RTL); Home, End: Start, end of week; PageUp, PageDown: Month; Shift+PageUp/Down: Year; Enter, Space: Select; Escape: Close, focus the button; Alt+ArrowDown: Open from input
 - **Accessibility:** APG Date Picker Dialog + Grid; roles dialog, grid, gridcell; min target 40px day cells (44px coarse). Typed entry always works. Server markup is input type=date. Security regression: all popup DOM is built with createElement/textContent/setAttribute; data-atlas-label-* values are text only (an escaped <img onerror> label must stay inert). Popup is clamped to the viewport, scrolls, and its day cells shrink to fit 320px. Range: give the element role=group + aria-labelledby; each input gets its own name (group label, Start date / End date).
 - **Events:** `atlas:open`, `atlas:close`, `atlas:select`, `atlas:change`
 - **API:** attributes `name`, `value`, `min`, `max`, `range`, `calendar`, `locale`, `first-day`, `format-hint`, `data-numerals`, `disabled`; properties `value`, `valueAsDate`, `open`
@@ -854,14 +854,14 @@ Text field that formats input against a pattern (phone, date, card, ID) with car
 - **Type:** component. **CSS section:** `masked-input`. **JS enhancer:** `masked-input`. **Native base:** input type=text. **Status:** stable.
 - **Anatomy:** `.atlas-masked-input`
 - **Variants:** `data-variant` mono; `data-atlas-transform` upper / lower; `data-atlas-submit` raw; `data-size` sm / md / lg
-- **States:** invalid (`[aria-invalid="true"]`), read only (`[readonly]`), disabled (`:disabled`)
+- **States:** invalid (`aria-invalid="true": the danger border and inset ring from text-field; pair it with an error message linked by aria-describedby`), read only (`readonly: the read-only fill from text-field; the value stays visible and focusable`), disabled (`:disabled: the disabled fill and text with a not-allowed cursor; the value cannot be edited or submitted`)
 - **Keyboard:** Printable characters: Insert if they fit the next slot; matching literals are swallowed; Backspace, Delete: Delete the neighbouring slot character and re-flow, caret stays beside its neighbours; Ctrl+Backspace, Ctrl+Delete: Delete to the start or end of the value; Ctrl+A then type: Replace the whole value
-- **Accessibility:** Native text input; format announced through aria-describedby; roles textbox; min target 24px (control height follows density; 44px on coarse pointers). The format is always available as text: author a hint and reference it with aria-describedby, or the component adds a visually hidden one. Rejected keystrokes are announced politely (Only digits are accepted here). An incomplete value sets a custom validity message, shows an error on blur and blocks submission. Value keeps left to right order on  pages.
+- **Accessibility:** Native text input; format announced through aria-describedby; roles textbox; min target 24px (control height follows density; 44px on coarse pointers). The format is always available as text: author a hint and reference it with aria-describedby, or the component adds a visually hidden one. Rejected keystrokes are announced politely (Only digits are accepted here). An incomplete value sets a custom validity message, shows an error on blur and blocks submission. Value keeps left to right order on RTL pages. Set autocomplete where it fits (tel, cc-number, postal-code): the enhancer otherwise sets autocomplete="off".
 - **Events:** `atlas:change`, `atlas:complete`
-- **API:** attributes `data-atlas-mask`, `data-atlas-transform`, `data-atlas-submit`; properties `atlasMaskedInput.raw`, `atlasMaskedInput.value`, `atlasMaskedInput.complete`
-- **Do:** Describe the format in a visible hint and link it with aria-describedby; Use data-atlas-submit="raw" when the server wants digits only
+- **API:** attributes `data-atlas-mask`, `data-atlas-transform`, `data-atlas-submit`, `name`, `value`, `placeholder`, `required`, `readonly`, `disabled`, `inputmode`, `autocomplete`, `aria-label`, `aria-describedby`, `aria-invalid`, `data-atlas-label-hint`, `data-atlas-label-incomplete`, `data-atlas-label-rejected`, `data-atlas-label-kind-digits`, `data-atlas-label-kind-letters`, `data-atlas-label-kind-any`; properties `atlasMaskedInput.raw`, `atlasMaskedInput.value`, `atlasMaskedInput.complete`, `atlasMaskedInput.mask`
+- **Do:** Describe the format in a visible hint and link it with aria-describedby; Use data-atlas-submit="raw" when the server wants only the typed characters, without punctuation; Set autocomplete where it fits (tel, cc-number, postal-code): the enhancer otherwise sets autocomplete="off"
 - **Don't:** Use a mask when the format varies by country (phone numbers worldwide); Put the format only in the placeholder
-- **Notes:** Add the class pair atlas-text-field atlas-masked-input to a type=text input. Pattern: # digit, A letter, * letter or digit, \ escapes, anything else is a literal. Literals appear lazily so Backspace never needs to skip them. Pasted text is re-parsed against the pattern; punctuation in it is ignored. The value includes literals; data-atlas-submit="raw" sends only the typed characters. Pair with a visible hint; without one a hidden hint is generated.
+- **Notes:** Add the class pair atlas-text-field atlas-masked-input to a type=text input. Pattern: # digit, A letter, * letter or digit, \ escapes, anything else is a literal. Literals appear lazily so Backspace never needs to skip them. Pasted text is re-parsed against the pattern; punctuation in it is ignored. The value includes literals; data-atlas-submit="raw" sends only the typed characters. Pair with a visible hint; without one a hidden hint is generated. Without an authored placeholder the enhancer writes one from the mask ((###) ###-#### becomes (___) ___-____). The enhancer sets inputmode="numeric" for digit-only masks, spellcheck="false", autocapitalize="off" and autocomplete="off" unless the author sets them. Generated strings (a hidden hint "Enter {count} {kinds}.", an error line "Enter all {count} {kinds}." and a polite rejection "Only {kinds} are accepted here.") are replaceable with data-atlas-label-hint, data-atlas-label-incomplete, data-atlas-label-rejected and data-atlas-label-kind-digits|letters|any on the input or an ancestor. data-atlas-submit="raw" moves name onto a hidden input that posts the raw typed characters. atlas:change source is keyboard, paste, input or api (init and reset emit nothing).
 - **Related:** text-field, field, pin-input
 
 Canonical:
@@ -870,7 +870,7 @@ Canonical:
 <div class="atlas-field">
   <label class="atlas-field__label" for="phone">Phone</label>
   <input class="atlas-text-field atlas-masked-input" id="phone" type="text"
-         data-atlas-mask="(###) ###-####" name="phone" aria-describedby="phone-h">
+         data-atlas-mask="(###) ###-####" name="phone" autocomplete="tel" aria-describedby="phone-h">
   <p class="atlas-field__hint" id="phone-h">Format: (555) 123-4567. Digits only.</p>
 </div>
 ```
@@ -884,20 +884,23 @@ Numeric input with optional pointer-only steppers, Page Up/Down big step and tab
 - **Type:** component. **CSS section:** `number-field`. **JS enhancer:** `number-field`. **Native base:** input[type=number]. **Status:** stable.
 - **Anatomy:** `.atlas-number-field`, `.atlas-number-field__input`, `.atlas-number-field__step` (optional), `.atlas-number-field__unit` (optional)
 - **Variants:** `data-size` sm / md / lg; `data-atlas-steppers` (present)
-- **States:** invalid (`[aria-invalid="true"], :user-invalid`), disabled (`:disabled`), at-limit (`stepper :disabled`)
+- **States:** invalid (`aria-invalid="true" or :user-invalid on the input: the wrapper takes the danger border and an inset ring (the text-field invalid look); pair it with an error line linked by aria-describedby`), disabled (`disabled on the input: the disabled fill and text, cursor not-allowed, and the step buttons disabled`), read only (`readonly on the input: the read-only fill, the value stays visible and focusable, and the step buttons do not step`), at-limit (`.atlas-number-field__step:disabled: the step button at the min or max is disabled`), focus (`:focus-visible on the input draws the 2px focus ring on the wrapper (inherited from text-field)`)
 - **Keyboard:** ArrowUp, ArrowDown: Step; PageUp, PageDown: Big step (data-atlas-big-step, default 10x)
 - **Accessibility:** Native number input; roles spinbutton; min target 24px (the step buttons are never below min-target and the control keeps its height; 44px on coarse pointers). Steppers have tabindex=-1 and aria-hidden; keyboard users use Arrow and Page keys on the input.
-- **API:** attributes `data-atlas-steppers`, `data-atlas-big-step`, `min`, `max`, `step`, `data-steppers (deprecated, use data-atlas-steppers)`, `data-big-step (deprecated, use data-atlas-big-step)`
+- **API:** attributes `data-atlas-steppers`, `data-atlas-big-step`, `data-atlas-step`, `min`, `max`, `step`, `value`, `placeholder`, `type`, `inputmode`, `autocomplete`, `disabled`, `readonly`, `aria-label`, `aria-describedby`, `aria-invalid`, `data-steppers (deprecated, use data-atlas-steppers)`, `data-big-step (deprecated, use data-atlas-big-step)`, `data-step (deprecated, use data-atlas-step)`
 - **Do:** Set min, max and step
 - **Don't:** Use for IDs or phone numbers (text + inputmode)
-- **Notes:** data-atlas-steppers adds buttons. Use inputmode="decimal" for text variant. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form.
+- **Notes:** data-atlas-steppers adds buttons. Use inputmode="decimal" for text variant. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form. Author steppers as <button type="button" class="atlas-number-field__step" data-atlas-step="down|up" tabindex="-1" aria-hidden="true">; with data-atlas-steppers the script inserts any missing step button before and after the input.
 - **Related:** slider, text-field
 
 Canonical:
 
 ```html
-<div class="atlas-number-field" data-atlas-steppers>
-  <input class="atlas-number-field__input" id="qty" name="qty" type="number" min="0" max="99" value="1" aria-label="Quantity">
+<div class="atlas-field">
+  <label class="atlas-field__label" for="qty">Quantity</label>
+  <div class="atlas-number-field" data-atlas-steppers>
+    <input class="atlas-number-field__input" id="qty" name="qty" type="number" min="0" max="10" value="1">
+  </div>
 </div>
 ```
 
@@ -908,25 +911,27 @@ Password input with a show/hide toggle. Paste and password managers always work.
 - **Use for:** Sign-in and sign-up.
 - **Not for:** Short one-time codes (pin-input).
 - **Type:** component. **CSS section:** `password-field`. **JS enhancer:** `password-field`. **Native base:** input[type=password] + button[aria-pressed]. **Status:** stable.
-- **Anatomy:** `.atlas-password-field`, `.atlas-password-field__input`, `.atlas-password-field__toggle`
+- **Anatomy:** `.atlas-password-field`, `.atlas-password-field__input`, `.atlas-password-field__toggle` (optional)
 - **Variants:** `data-size` sm / md / lg
-- **States:** visible (`toggle[aria-pressed="true"]`), invalid (`[aria-invalid="true"]`), disabled (`:disabled`)
+- **States:** visible (`.atlas-password-field__toggle[aria-pressed="true"]: the slashed eye shows; the script switches the input to type="text"`), invalid (`aria-invalid="true" or :user-invalid on the input: the danger border and inset ring; pair it with an error line linked by aria-describedby`), disabled (`disabled on the input: the disabled fill and text with a not-allowed cursor; disable the toggle with it`), read only (`readonly on the input: the read-only fill; the value stays visible and the toggle can reveal it`), loading (`aria-busy="true" on .atlas-field__control: the progress cursor while the field waits`), focus (`:focus-visible on the input or the toggle draws the 2px focus ring`)
 - **Keyboard:** Enter, Space: Toggle visibility (on the button)
-- **Accessibility:** Native input with toggle button; min target 24px. Toggle label is static "Show password"; aria-pressed is the state. Visible password reverts to hidden on submit.
+- **Accessibility:** Native input with toggle button; min target 24px. Toggle label is static "Show password"; aria-pressed is the state. Visible password reverts to hidden on submit. Autocomplete is required for 3.3.8: current-password for sign-in, new-password for sign-up.
 - **Events:** `atlas:toggle`
-- **Do:** Use current-password or new-password
-- **Don't:** Block paste; Change the toggle label with state
-- **Notes:** autocomplete is required for 3.3.8. Toggle needs aria-label and aria-pressed. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form.
+- **API:** attributes `type`, `name`, `value`, `placeholder`, `autocomplete`, `required`, `readonly`, `disabled`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-pressed`, `data-atlas-label-show-password`
+- **Do:** Use current-password or new-password; Include the toggle button (type="button", aria-label="Show password", aria-pressed) — the script adds it when omitted
+- **Don't:** Block paste; Change the toggle label with state; Put aria-pressed on the input (it belongs on the button)
+- **Notes:** autocomplete is required for 3.3.8. Toggle needs aria-label and aria-pressed. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form. The toggle button must be type="button" with aria-label="Show password" and aria-pressed; the script adds it when the markup omits it. data-atlas-label-show-password="..." on the field or an ancestor replaces the generated English label.
 - **Related:** text-field, pin-input
 
 Canonical:
 
 ```html
-<div class="atlas-password-field">
-  <input class="atlas-password-field__input" id="pw" name="password" type="password" autocomplete="current-password" aria-label="Password">
-  <button type="button" class="atlas-password-field__toggle" aria-label="Show password" aria-pressed="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="show"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg>
-  </button>
+<div class="atlas-field">
+  <label class="atlas-field__label" for="pw">Password</label>
+  <div class="atlas-password-field">
+    <input class="atlas-password-field__input" id="pw" name="password" type="password" autocomplete="current-password">
+    <button type="button" class="atlas-password-field__toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="show"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="hide"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/><path d="M3 3l18 18" stroke-width="2"/></svg></button>
+  </div>
 </div>
 ```
 
@@ -937,23 +942,27 @@ One-time code and PIN input. One real input behind a cell frame, or split digits
 - **Use for:** OTP and verification codes.
 - **Not for:** Passwords.
 - **Type:** component. **CSS section:** `pin-input`. **JS enhancer:** `pin-input`. **Native base:** input[autocomplete=one-time-code]. **Status:** stable.
-- **Anatomy:** `.atlas-pin-input`, `.atlas-pin-input__input`, `.atlas-pin-input__frame` (optional), `.atlas-pin-input__cell` (optional), `.atlas-pin-input__digit` (optional)
-- **Variants:** `data-atlas-length` 4 / 6 (default) 6 / 5 / 8; `data-atlas-split` (present); `data-atlas-expired` (present); `data-atlas-complete` (present)
-- **States:** invalid (`[aria-invalid="true"]`), disabled (`:disabled`), busy (`[aria-busy="true"]`), expired (`.atlas-pin-input[data-atlas-expired]`), complete (`.atlas-pin-input[data-atlas-complete]`)
-- **Keyboard:** ArrowLeft, ArrowRight: Move between digits (split); Backspace: Clear and go back (split)
-- **Accessibility:** Native input(s); min target 44px. Paste is always allowed. Four digits for a card PIN, six for a one-time code: the length is the only difference, so one component carries both. Expiry is a state and a sentence, never a silent dead field: mark the box data-atlas-expired, disable it, and put the reason and the resend beside it in that order. A resend is an ordinary button under the field, never a link that reloads the page, and its own copy says how long a code lasts.
+- **Anatomy:** `.atlas-pin-input`, `.atlas-pin-input__input` (optional), `.atlas-pin-input__frame` (optional), `.atlas-pin-input__cell` (optional), `.atlas-pin-input__digit` (optional)
+- **Variants:** `data-atlas-length` 4 / 5 / 6 (default) / 8; `data-atlas-split` (present); `data-atlas-expired` (present); `data-atlas-complete` (present)
+- **States:** invalid (`aria-invalid="true" on the input or a digit: the danger border at heavy width; pair it with an error line linked by aria-describedby`), disabled (`disabled on the input or the digits: the disabled fill, subtle border and not-allowed cursor`), busy (`aria-busy="true" on .atlas-pin-input__input (single mode): the progress cursor; extend the rule to split digits or say it is single-mode only`), expired (`.atlas-pin-input[data-atlas-expired]: the disabled cell or digit fill and disabled text; disable the input too and put the reason and resend beside it`), complete (`.atlas-pin-input[data-atlas-complete]: the success border`), focus (`:focus-visible on the input or a digit draws the 2px focus ring`)
+- **Keyboard:** ArrowLeft, ArrowRight: Move between digits (split); Backspace: Clear and go back (split); Type: Enters the digit and moves to the next box (split); single mode edits natively; Paste: Fills the boxes (split) or pastes natively (single); Tab, Shift+Tab: Moves between the digits (split); Backspace (on an empty box): Clears the previous digit (split)
+- **Accessibility:** Native input(s); split mode groups the digit inputs under role="group" with one name; roles group; min target 24px floor (48px cells, 40px at compact density; 44px on coarse pointers). Paste is always allowed. Four digits for a card PIN, six for a one-time code: the length is the only difference, so one component carries both. Expiry is a state and a sentence, never a silent dead field: mark the box data-atlas-expired, disable it, and put the reason and the resend beside it in that order. A resend is an ordinary button under the field, never a link that reloads the page, and its own copy says how long a code lasts. Autocomplete is required for 3.3.8: one-time-code for a one-time code, off for a card PIN. Split mode: root role="group" with aria-label or aria-labelledby; each digit is labelled "Digit n of total" by the script, replaceable with data-atlas-label-digit. data-atlas-pattern is a regular expression for allowed characters, default [0-9]. data-atlas-name adds a hidden input that carries the combined value in split mode; in single mode give the input its own name instead. data-atlas-label-digit="Digit {n} of {total}" on the root or an ancestor replaces the generated English digit labels.
 - **Events:** `atlas:change`
-- **API:** attributes `data-atlas-length`, `data-atlas-split`, `data-atlas-pattern`, `data-atlas-name`, `data-atlas-expired`, `data-atlas-complete`, `data-length (deprecated, use data-atlas-length)`, `data-split (deprecated, use data-atlas-split)`, `data-pattern (deprecated, use data-atlas-pattern)`, `data-name (deprecated, use data-atlas-name)`
-- **Do:** Use autocomplete="one-time-code"
-- **Don't:** Block paste; Auto-submit without a way to correct
+- **API:** attributes `data-atlas-length`, `data-atlas-split`, `data-atlas-pattern`, `data-atlas-name`, `data-atlas-expired`, `data-atlas-complete`, `data-length (deprecated, use data-atlas-length)`, `data-split (deprecated, use data-atlas-split)`, `data-pattern (deprecated, use data-atlas-pattern)`, `data-name (deprecated, use data-atlas-name)`, `id`, `name`, `maxlength`, `value`, `disabled`, `readonly`, `inputmode`, `autocomplete`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-busy`, `role`, `data-atlas-label-digit`
+- **Do:** Use autocomplete="one-time-code"; Use one real input with a decorative frame by default; add data-atlas-split only when separate boxes are required
+- **Don't:** Block paste; Auto-submit without a way to correct; Leave the split group unnamed or its digits unlabelled
+- **Notes:** One required part: .atlas-pin-input__input in single mode, or N .atlas-pin-input__digit inputs with data-atlas-split. data-atlas-name on the root adds the hidden input that submits the value in split mode; in single mode give the input its own name instead. data-atlas-label-digit="Digit {n} of {total}" on the root or an ancestor replaces the generated English digit labels.
 - **Related:** password-field, field
 
 Canonical:
 
 ```html
-<div class="atlas-pin-input" data-atlas-length="6">
-  <span class="atlas-pin-input__frame" aria-hidden="true"><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span></span>
-  <input class="atlas-pin-input__input" id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Code, 6 digits">
+<div class="atlas-field">
+  <label class="atlas-field__label" for="otp">Verification code</label>
+  <div class="atlas-pin-input" data-atlas-length="6">
+    <span class="atlas-pin-input__frame" aria-hidden="true"><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span></span>
+    <input class="atlas-pin-input__input" id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+  </div>
 </div>
 ```
 
@@ -4054,7 +4063,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.69.0: Tokens
+# Atlas Design 1.70.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5383,7 +5392,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-control-lg` | `3rem` | `--atlas-dimension-control-lg` | Height role for large and touch-first controls; its own control dimension value with compact and spacious steps. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 | `--atlas-size-icon-sm` | `1rem` | `--atlas-dimension-icon-sm` | 16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
 | `--atlas-size-icon-md` | `1.25rem` | `--atlas-dimension-icon-md` | 20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar. |  |
-| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
+| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
 | `--atlas-size-avatar-sm` | `1.5rem` | `--atlas-dimension-avatar-sm` | Small avatar size role (24px). Used by avatar. |  |
 | `--atlas-size-avatar-md` | `2rem` | `--atlas-dimension-avatar-md` | Default avatar size role (32px). Used by avatar. |  |
 | `--atlas-size-avatar-lg` | `2.5rem` | `--atlas-dimension-avatar-lg` | Large avatar size role (40px). Used by avatar. |  |
@@ -5393,7 +5402,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-icon-xs` | `0.75rem` | `--atlas-dimension-icon-xs` | 12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input. |  |
 | `--atlas-size-icon-xl` | `2rem` | `--atlas-dimension-icon-xl` | 32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag. |  |
 | `--atlas-size-icon-2xl` | `2.5rem` | `--atlas-dimension-icon-2xl` | 40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton. |  |
-| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, time-picker and transfer-list. |  |
+| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, time-picker and transfer-list. |  |
 
 ### State roles
 
@@ -5907,23 +5916,23 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 |---|---|---|---|
 | `--atlas-component-number-field-root-bg` | `--atlas-color-bg-surface` | `#ffffff` | Number field fill. |
 | `--atlas-component-number-field-root-border` | `--atlas-color-border-input` | `#70757b` | Number field outline colour. |
-| `--atlas-component-number-field-input-text` | `--atlas-color-text-primary` | `#1a1d20` | Number field input text and icon ink. |
+| `--atlas-component-number-field-input-text` | `--atlas-color-text-primary` | `#1a1d20` | Number field input text. |
 
 ### password-field
 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
 | `--atlas-component-password-field-input-bg` | `--atlas-color-bg-surface` | `#ffffff` | Password field input fill. |
-| `--atlas-component-password-field-input-text` | `--atlas-color-text-primary` | `#1a1d20` | Password field input text and icon ink. |
-| `--atlas-component-password-field-toggle-text` | `--atlas-color-action-ghost-text` | `#00446e` | Password field toggle text and icon ink. |
+| `--atlas-component-password-field-input-text` | `--atlas-color-text-primary` | `#1a1d20` | Password field input text. |
+| `--atlas-component-password-field-toggle-text` | `--atlas-color-action-ghost-text` | `#00446e` | Password field toggle icon ink. |
 
 ### pin-input
 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
-| `--atlas-component-pin-input-cell-bg` | `--atlas-color-bg-surface` | `#ffffff` | Pin input cell fill. |
-| `--atlas-component-pin-input-cell-border` | `--atlas-color-border-input` | `#70757b` | Pin input cell outline colour. |
-| `--atlas-component-pin-input-input-text` | `--atlas-color-text-primary` | `#1a1d20` | Pin input input text and icon ink. |
+| `--atlas-component-pin-input-cell-bg` | `--atlas-color-bg-surface` | `#ffffff` | PIN input cell fill. |
+| `--atlas-component-pin-input-cell-border` | `--atlas-color-border-input` | `#70757b` | PIN input cell outline colour. |
+| `--atlas-component-pin-input-input-text` | `--atlas-color-text-primary` | `#1a1d20` | PIN input text. |
 
 ### passkey-button
 
@@ -6594,7 +6603,7 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
-| `--atlas-component-masked-input-control-text` | `--atlas-color-text-primary` | `#1a1d20` | Masked input control text and icon ink. |
+| `--atlas-component-masked-input-control-text` | `--atlas-color-text-primary` | `#1a1d20` | Masked input control text. |
 
 ## Contrast coverage matrix and modes
 
@@ -6778,7 +6787,7 @@ Total 683 tokens.
 
 ---
 
-# Atlas Design 1.69.0: Accessibility
+# Atlas Design 1.70.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -6936,10 +6945,10 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
-| 1.4.11 | 50 components |
+| 1.4.11 | 54 components |
 | 1.4.12 | textarea, layout |
 | 1.4.13 | command-palette, context-menu, hover-card, menu, menubar, popover, toggletip, tooltip |
-| 2.1.1 | 78 components |
+| 2.1.1 | 79 components |
 | 2.1.2 | alert-dialog, bottom-sheet, context-menu, dialog, drawer, tour |
 | 2.2.1 | toast, tour |
 | 2.2.2 | progress-circle, skeleton, spinner, carousel, media |
@@ -6949,14 +6958,14 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 2.4.4 | bottom-navigation, link, pagination, notification-row |
 | 2.4.5 | toc |
 | 2.4.6 | accordion, page-header, prose, row-actions, hero |
-| 2.4.7 | 37 components |
+| 2.4.7 | 41 components |
 | 2.4.8 | breadcrumb, sidenav, toc |
 | 2.4.10 | prose |
 | 2.4.11 | 16 components |
 | 2.5.1 | context-menu, carousel |
 | 2.5.3 | button, copy-button, icon-button, inline-edit, switch, toggle-button, tag, row-actions |
 | 2.5.7 | color-picker, date-picker, date-range, file-upload, range-slider, slider, bottom-sheet, drawer, carousel, data-grid, split-pane |
-| 2.5.8 | 70 components |
+| 2.5.8 | 73 components |
 | 3.1.4 | text |
 | 3.2.1 | context-menu |
 | 3.2.2 | filter-bar, select, command-palette |
@@ -6991,7 +7000,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [color-picker](index.html#c/color-picker) | ArrowLeft, ArrowRight (area): Saturation -1 or +1 (Shift: 10); ArrowUp, ArrowDown (area): Brightness +1 or -1 (Shift: 10); PageUp, PageDown (area): Brightness +10 or -10; Home, End (area): Saturation 0 or 100; Arrow keys (hue, opacity): Value -1 or +1 (Shift: 10); PageUp, PageDown, Home, End (hue, opacity): Value +10, -10, minimum, maximum; Enter, Escape (hex): Apply the typed value, or revert it |
 | [combobox](index.html#c/combobox) | ArrowDown: Open, move to next; ArrowUp: Open on last, move to previous; Alt+ArrowDown: Open without moving; Enter: Select active option; Escape: Close; again clears; Tab: Accept active option, move on; Backspace: Remove last chip when empty (multiple); Type letters: Type-ahead (select-only) |
 | [copy-button](index.html#c/copy-button) | Enter, Space: Copy and show the confirmation; focus stays on the button |
-| [date-picker](index.html#c/date-picker) | Arrow keys: Day or week (flip in ); Home, End: Start, end of week; PageUp, PageDown: Month; Shift+PageUp/Down: Year; Enter, Space: Select; Escape: Close, focus the button; Alt+ArrowDown: Open from input |
+| [date-picker](index.html#c/date-picker) | Arrow keys: Day or week (flip in RTL); Home, End: Start, end of week; PageUp, PageDown: Month; Shift+PageUp/Down: Year; Enter, Space: Select; Escape: Close, focus the button; Alt+ArrowDown: Open from input |
 | [date-range](index.html#c/date-range) | Arrow keys: Move by day or week; the preview follows; Home, End: Start, end of the week; PageUp, PageDown: Previous, next month (Shift: year); Enter, Space: Choose the start, then the end; Escape: Cancel a pending range |
 | [error-summary](index.html#c/error-summary) | Enter: Follow link, focus the field; Tab: Move between the error links |
 | [fab](index.html#c/fab) | Enter / Space: Activate; Escape: Dismiss the tooltip (focus stays); Tab: Focus. The tooltip shows on keyboard focus |
@@ -7004,7 +7013,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [masked-input](index.html#c/masked-input) | Printable characters: Insert if they fit the next slot; matching literals are swallowed; Backspace, Delete: Delete the neighbouring slot character and re-flow, caret stays beside its neighbours; Ctrl+Backspace, Ctrl+Delete: Delete to the start or end of the value; Ctrl+A then type: Replace the whole value |
 | [number-field](index.html#c/number-field) | ArrowUp, ArrowDown: Step; PageUp, PageDown: Big step (data-atlas-big-step, default 10x) |
 | [password-field](index.html#c/password-field) | Enter, Space: Toggle visibility (on the button) |
-| [pin-input](index.html#c/pin-input) | ArrowLeft, ArrowRight: Move between digits (split); Backspace: Clear and go back (split) |
+| [pin-input](index.html#c/pin-input) | ArrowLeft, ArrowRight: Move between digits (split); Backspace: Clear and go back (split); Type: Enters the digit and moves to the next box (split); single mode edits natively; Paste: Fills the boxes (split) or pastes natively (single); Tab, Shift+Tab: Moves between the digits (split); Backspace (on an empty box): Clears the previous digit (split) |
 | [passkey-button](index.html#c/passkey-button) | Enter, Space: Start the passkey ceremony; Tab: Reach the button; it is one stop |
 | [radio-group](index.html#c/radio-group) | Arrow keys: Move and select (native); Space: Select focused |
 | [range-slider](index.html#c/range-slider) | ArrowRight, ArrowUp: Increase by one step; ArrowLeft, ArrowDown: Decrease by one step; PageUp, PageDown: Increase or decrease by the large step (default a tenth of the range); Home, End: Minimum and maximum (for a thumb, its own limit); Tab: Each thumb is one tab stop |
@@ -7097,7 +7106,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.69.0: Governance
+# Atlas Design 1.70.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7105,7 +7114,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.69.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.70.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7173,7 +7182,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.69.0: Platforms
+# Atlas Design 1.70.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7181,7 +7190,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.69.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.70.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

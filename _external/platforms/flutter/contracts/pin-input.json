@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "pin-input",
- "atlas": "1.69.0",
+ "atlas": "1.70.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-pin-input",
@@ -13,22 +13,23 @@
  },
  "role": [
   {
-   "source": "Native input(s)",
+   "source": "group",
    "native": "Semantics(label: ..., value: ...) on the native widget"
   }
  ],
  "aria": {
-  "aria-describedby": "Semantics(hint: ...)",
   "aria-label": "Semantics(label: ...)",
-  "aria-labelledby": "Semantics(label: ...) from the label widget"
+  "aria-labelledby": "Semantics(label: ...) from the label widget",
+  "aria-describedby": "Semantics(hint: ...)",
+  "aria-invalid": "InputDecoration errorText plus Semantics(value: ...)",
+  "aria-busy": "Semantics(liveRegion: true, value: \"Loading\")"
  },
  "variants": {
   "data-atlas-length": [
    "4",
-   "6 (default) 6",
    "5",
-   "8",
-   "6"
+   "6",
+   "8"
   ]
  },
  "props": {
@@ -37,10 +38,9 @@
    "type": "enum",
    "values": [
     "4",
-    "6 (default) 6",
     "5",
-    "8",
-    "6"
+    "6",
+    "8"
    ],
    "default": "6"
   },
@@ -80,8 +80,36 @@
    "attr": "data-name",
    "type": "string"
   },
-  "aria-describedby": {
-   "attr": "aria-describedby",
+  "id": {
+   "attr": "id",
+   "type": "string"
+  },
+  "name": {
+   "attr": "name",
+   "type": "string"
+  },
+  "maxlength": {
+   "attr": "maxlength",
+   "type": "string"
+  },
+  "value": {
+   "attr": "value",
+   "type": "string"
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
+  },
+  "readonly": {
+   "attr": "readonly",
+   "type": "boolean"
+  },
+  "inputmode": {
+   "attr": "inputmode",
+   "type": "string"
+  },
+  "autocomplete": {
+   "attr": "autocomplete",
    "type": "string"
   },
   "aria-label": {
@@ -91,23 +119,46 @@
   "aria-labelledby": {
    "attr": "aria-labelledby",
    "type": "string"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  },
+  "role": {
+   "attr": "role",
+   "type": "string"
+  },
+  "data-atlas-label-digit": {
+   "attr": "data-atlas-label-digit",
+   "type": "string"
   }
  },
  "states": {
   "invalid": {
-   "selector": "[aria-invalid=\"true\"]"
+   "selector": "aria-invalid=\"true\" on the input or a digit: the danger border at heavy width; pair it with an error line linked by aria-describedby"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": "disabled on the input or the digits: the disabled fill, subtle border and not-allowed cursor"
   },
   "busy": {
-   "selector": "[aria-busy=\"true\"]"
+   "selector": "aria-busy=\"true\" on .atlas-pin-input__input (single mode): the progress cursor; extend the rule to split digits or say it is single-mode only"
   },
   "expired": {
-   "selector": ".atlas-pin-input[data-atlas-expired]"
+   "selector": ".atlas-pin-input[data-atlas-expired]: the disabled cell or digit fill and disabled text; disable the input too and put the reason and resend beside it"
   },
   "complete": {
-   "selector": ".atlas-pin-input[data-atlas-complete]"
+   "selector": ".atlas-pin-input[data-atlas-complete]: the success border"
+  },
+  "focus": {
+   "selector": ":focus-visible on the input or a digit draws the 2px focus ring"
   }
  },
  "slots": {
@@ -148,14 +199,19 @@
   }
  },
  "a11y": {
-  "role": "Native input(s)",
+  "role": "group",
   "name": {
    "from": [
-    "text",
-    "aria-label"
+    "label",
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
+  "labelRequired": true,
+  "recommendedAttrs": [
+   "autocomplete"
+  ],
   "keyboard": [
    {
     "keys": "ArrowLeft, ArrowRight",
@@ -164,21 +220,45 @@
    {
     "keys": "Backspace",
     "action": "Clear and go back (split)"
+   },
+   {
+    "keys": "Type",
+    "action": "Enters the digit and moves to the next box (split); single mode edits natively"
+   },
+   {
+    "keys": "Paste",
+    "action": "Fills the boxes (split) or pastes natively (single)"
+   },
+   {
+    "keys": "Tab, Shift+Tab",
+    "action": "Moves between the digits (split)"
+   },
+   {
+    "keys": "Backspace (on an empty box)",
+    "action": "Clears the previous digit (split)"
    }
   ],
   "wcag": [
    "1.3.5",
+   "1.4.11",
    "2.1.1",
+   "2.4.7",
+   "2.5.8",
    "3.3.7",
    "3.3.8",
    "4.1.2"
   ],
-  "minTarget": "44px",
+  "minTarget": "24px floor (48px cells, 40px at compact density; 44px on coarse pointers)",
   "notes": [
    "Paste is always allowed.",
    "Four digits for a card PIN, six for a one-time code: the length is the only difference, so one component carries both.",
    "Expiry is a state and a sentence, never a silent dead field: mark the box data-atlas-expired, disable it, and put the reason and the resend beside it in that order.",
-   "A resend is an ordinary button under the field, never a link that reloads the page, and its own copy says how long a code lasts."
+   "A resend is an ordinary button under the field, never a link that reloads the page, and its own copy says how long a code lasts.",
+   "Autocomplete is required for 3.3.8: one-time-code for a one-time code, off for a card PIN.",
+   "Split mode: root role=\"group\" with aria-label or aria-labelledby; each digit is labelled \"Digit n of total\" by the script, replaceable with data-atlas-label-digit.",
+   "data-atlas-pattern is a regular expression for allowed characters, default [0-9].",
+   "data-atlas-name adds a hidden input that carries the combined value in split mode; in single mode give the input its own name instead.",
+   "data-atlas-label-digit=\"Digit {n} of {total}\" on the root or an ancestor replaces the generated English digit labels."
   ]
  },
  "tokens": [

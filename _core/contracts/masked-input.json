@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "masked-input",
   "version": "1.0.0",
-  "atlas": "1.69.0",
+  "atlas": "1.70.0",
   "status": "stable",
   "description": "Text field that formats input against a pattern (phone, date, card, ID) with caret-safe editing, paste handling and a screen reader hint.",
   "root": {
@@ -47,12 +47,76 @@
       "attr": "data-atlas-mask",
       "type": "string"
     },
-    "aria-describedby": {
-      "attr": "aria-describedby",
+    "name": {
+      "attr": "name",
+      "type": "string"
+    },
+    "value": {
+      "attr": "value",
+      "type": "string"
+    },
+    "placeholder": {
+      "attr": "placeholder",
+      "type": "string"
+    },
+    "required": {
+      "attr": "required",
+      "type": "boolean"
+    },
+    "readonly": {
+      "attr": "readonly",
+      "type": "boolean"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "type": "boolean"
+    },
+    "inputmode": {
+      "attr": "inputmode",
+      "type": "string"
+    },
+    "autocomplete": {
+      "attr": "autocomplete",
       "type": "string"
     },
     "aria-label": {
       "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    },
+    "aria-invalid": {
+      "attr": "aria-invalid",
+      "type": "boolean"
+    },
+    "data-atlas-label-hint": {
+      "attr": "data-atlas-label-hint",
+      "type": "string"
+    },
+    "data-atlas-label-incomplete": {
+      "attr": "data-atlas-label-incomplete",
+      "type": "string"
+    },
+    "data-atlas-label-rejected": {
+      "attr": "data-atlas-label-rejected",
+      "type": "string"
+    },
+    "data-atlas-label-kind-digits": {
+      "attr": "data-atlas-label-kind-digits",
+      "type": "string"
+    },
+    "data-atlas-label-kind-letters": {
+      "attr": "data-atlas-label-kind-letters",
+      "type": "string"
+    },
+    "data-atlas-label-kind-any": {
+      "attr": "data-atlas-label-kind-any",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
       "type": "string"
     }
   },
@@ -67,23 +131,29 @@
   },
   "states": {
     "invalid": {
-      "selector": "[aria-invalid=\"true\"]"
+      "selector": "aria-invalid=\"true\": the danger border and inset ring from text-field; pair it with an error message linked by aria-describedby"
     },
     "read only": {
-      "selector": "[readonly]"
+      "selector": "readonly: the read-only fill from text-field; the value stays visible and focusable"
     },
     "disabled": {
-      "selector": ":disabled"
+      "selector": ":disabled: the disabled fill and text with a not-allowed cursor; the value cannot be edited or submitted"
     }
   },
   "a11y": {
     "role": "textbox",
     "name": {
       "from": [
-        "text"
+        "label",
+        "aria-label",
+        "aria-labelledby"
       ]
     },
     "requiredAttrs": [],
+    "labelRequired": true,
+    "recommendedAttrs": [
+      "autocomplete"
+    ],
     "keyboard": [
       {
         "keys": "Printable characters",
@@ -105,6 +175,10 @@
     "wcag": [
       "1.3.1",
       "1.3.5",
+      "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
       "3.3.1",
       "3.3.2",
       "4.1.2"
@@ -114,7 +188,8 @@
       "The format is always available as text: author a hint and reference it with aria-describedby, or the component adds a visually hidden one.",
       "Rejected keystrokes are announced politely (Only digits are accepted here).",
       "An incomplete value sets a custom validity message, shows an error on blur and blocks submission.",
-      "Value keeps left to right order on  pages."
+      "Value keeps left to right order on RTL pages.",
+      "Set autocomplete where it fits (tel, cc-number, postal-code): the enhancer otherwise sets autocomplete=\"off\"."
     ]
   },
   "events": [
@@ -137,7 +212,12 @@
       "Literals appear lazily so Backspace never needs to skip them",
       "Pasted text is re-parsed against the pattern; punctuation in it is ignored",
       "The value includes literals; data-atlas-submit=\"raw\" sends only the typed characters",
-      "Pair with a visible hint; without one a hidden hint is generated"
+      "Pair with a visible hint; without one a hidden hint is generated",
+      "Without an authored placeholder the enhancer writes one from the mask ((###) ###-#### becomes (___) ___-____)",
+      "The enhancer sets inputmode=\"numeric\" for digit-only masks, spellcheck=\"false\", autocapitalize=\"off\" and autocomplete=\"off\" unless the author sets them",
+      "Generated strings (a hidden hint \"Enter {count} {kinds}.\", an error line \"Enter all {count} {kinds}.\" and a polite rejection \"Only {kinds} are accepted here.\") are replaceable with data-atlas-label-hint, data-atlas-label-incomplete, data-atlas-label-rejected and data-atlas-label-kind-digits|letters|any on the input or an ancestor",
+      "data-atlas-submit=\"raw\" moves name onto a hidden input that posts the raw typed characters",
+      "atlas:change source is keyboard, paste, input or api (init and reset emit nothing)"
     ],
     "whenToUse": "Fixed-format identifiers: phone, date, card, tax ID, postal code.",
     "whenNotToUse": "Free text or numbers that need locale formatting (number-field)."
@@ -145,7 +225,7 @@
   "examples": [
     {
       "title": "Canonical",
-      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"phone\">Phone</label>\n  <input class=\"atlas-text-field atlas-masked-input\" id=\"phone\" type=\"text\"\n         data-atlas-mask=\"(###) ###-####\" name=\"phone\" aria-describedby=\"phone-h\">\n  <p class=\"atlas-field__hint\" id=\"phone-h\">Format: (555) 123-4567. Digits only.</p>\n</div>"
+      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"phone\">Phone</label>\n  <input class=\"atlas-text-field atlas-masked-input\" id=\"phone\" type=\"text\"\n         data-atlas-mask=\"(###) ###-####\" name=\"phone\" autocomplete=\"tel\" aria-describedby=\"phone-h\">\n  <p class=\"atlas-field__hint\" id=\"phone-h\">Format: (555) 123-4567. Digits only.</p>\n</div>"
     }
   ]
 }

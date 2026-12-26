@@ -8388,7 +8388,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8508,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, time-picker and transfer-list.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -13872,7 +13872,7 @@ window.ATLAS_DATA = {
    "keyboard": [
     {
      "keys": "Arrow keys",
-     "action": "Day or week (flip in )"
+     "action": "Day or week (flip in RTL)"
     },
     {
      "keys": "Home, End",
@@ -16430,15 +16430,15 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "invalid",
-     "how": "[aria-invalid=\"true\"]"
+     "how": "aria-invalid=\"true\": the danger border and inset ring from text-field; pair it with an error message linked by aria-describedby"
     },
     {
      "name": "read only",
-     "how": "[readonly]"
+     "how": "readonly: the read-only fill from text-field; the value stays visible and focusable"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": ":disabled: the disabled fill and text with a not-allowed cursor; the value cannot be edited or submitted"
     }
    ],
    "a11y": {
@@ -16447,12 +16447,17 @@ window.ATLAS_DATA = {
      "textbox"
     ],
     "aria": [
+     "aria-label",
      "aria-describedby",
      "aria-invalid"
     ],
     "wcag": [
      "1.3.1",
      "1.3.5",
+     "1.4.11",
+     "2.1.1",
+     "2.4.7",
+     "2.5.8",
      "3.3.1",
      "3.3.2",
      "4.1.2"
@@ -16462,7 +16467,13 @@ window.ATLAS_DATA = {
      "The format is always available as text: author a hint and reference it with aria-describedby, or the component adds a visually hidden one.",
      "Rejected keystrokes are announced politely (Only digits are accepted here).",
      "An incomplete value sets a custom validity message, shows an error on blur and blocks submission.",
-     "Value keeps left to right order on  pages."
+     "Value keeps left to right order on RTL pages.",
+     "Set autocomplete where it fits (tel, cc-number, postal-code): the enhancer otherwise sets autocomplete=\"off\"."
+    ],
+    "nameFrom": [
+     "label",
+     "aria-label",
+     "aria-labelledby"
     ]
    },
    "keyboard": [
@@ -16497,12 +16508,30 @@ window.ATLAS_DATA = {
     "attributes": [
      "data-atlas-mask",
      "data-atlas-transform",
-     "data-atlas-submit"
+     "data-atlas-submit",
+     "name",
+     "value",
+     "placeholder",
+     "required",
+     "readonly",
+     "disabled",
+     "inputmode",
+     "autocomplete",
+     "aria-label",
+     "aria-describedby",
+     "aria-invalid",
+     "data-atlas-label-hint",
+     "data-atlas-label-incomplete",
+     "data-atlas-label-rejected",
+     "data-atlas-label-kind-digits",
+     "data-atlas-label-kind-letters",
+     "data-atlas-label-kind-any"
     ],
     "properties": [
      "atlasMaskedInput.raw",
      "atlasMaskedInput.value",
-     "atlasMaskedInput.complete"
+     "atlasMaskedInput.complete",
+     "atlasMaskedInput.mask"
     ],
     "methods": [],
     "cssHooks": []
@@ -16510,17 +16539,18 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Canonical",
-     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"phone\">Phone</label>\n  <input class=\"atlas-text-field atlas-masked-input\" id=\"phone\" type=\"text\"\n         data-atlas-mask=\"(###) ###-####\" name=\"phone\" aria-describedby=\"phone-h\">\n  <p class=\"atlas-field__hint\" id=\"phone-h\">Format: (555) 123-4567. Digits only.</p>\n</div>"
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"phone\">Phone</label>\n  <input class=\"atlas-text-field atlas-masked-input\" id=\"phone\" type=\"text\"\n         data-atlas-mask=\"(###) ###-####\" name=\"phone\" autocomplete=\"tel\" aria-describedby=\"phone-h\">\n  <p class=\"atlas-field__hint\" id=\"phone-h\">Format: (555) 123-4567. Digits only.</p>\n</div>"
     },
     {
      "title": "Upper case letters and digits",
-     "html": "<input class=\"atlas-text-field atlas-masked-input\" type=\"text\" data-variant=\"mono\"\n       data-atlas-mask=\"AA## **** ****\" data-atlas-transform=\"upper\" aria-label=\"Account code\">"
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"code\">Account code</label>\n  <input class=\"atlas-text-field atlas-masked-input\" id=\"code\" type=\"text\" data-variant=\"mono\"\n         data-atlas-mask=\"AA## **** ****\" data-atlas-transform=\"upper\" autocomplete=\"off\" aria-describedby=\"code-h\">\n  <p class=\"atlas-field__hint\" id=\"code-h\">Two letters, two digits, then eight letters or digits.</p>\n</div>"
     }
    ],
    "doDont": {
     "do": [
      "Describe the format in a visible hint and link it with aria-describedby",
-     "Use data-atlas-submit=\"raw\" when the server wants digits only"
+     "Use data-atlas-submit=\"raw\" when the server wants only the typed characters, without punctuation",
+     "Set autocomplete where it fits (tel, cc-number, postal-code): the enhancer otherwise sets autocomplete=\"off\""
     ],
     "dont": [
      "Use a mask when the format varies by country (phone numbers worldwide)",
@@ -16539,7 +16569,12 @@ window.ATLAS_DATA = {
      "Literals appear lazily so Backspace never needs to skip them",
      "Pasted text is re-parsed against the pattern; punctuation in it is ignored",
      "The value includes literals; data-atlas-submit=\"raw\" sends only the typed characters",
-     "Pair with a visible hint; without one a hidden hint is generated"
+     "Pair with a visible hint; without one a hidden hint is generated",
+     "Without an authored placeholder the enhancer writes one from the mask ((###) ###-#### becomes (___) ___-____)",
+     "The enhancer sets inputmode=\"numeric\" for digit-only masks, spellcheck=\"false\", autocapitalize=\"off\" and autocomplete=\"off\" unless the author sets them",
+     "Generated strings (a hidden hint \"Enter {count} {kinds}.\", an error line \"Enter all {count} {kinds}.\" and a polite rejection \"Only {kinds} are accepted here.\") are replaceable with data-atlas-label-hint, data-atlas-label-incomplete, data-atlas-label-rejected and data-atlas-label-kind-digits|letters|any on the input or an ancestor",
+     "data-atlas-submit=\"raw\" moves name onto a hidden input that posts the raw typed characters",
+     "atlas:change source is keyboard, paste, input or api (init and reset emit nothing)"
     ],
     "whenToUse": "Fixed-format identifiers: phone, date, card, tax ID, postal code.",
     "whenNotToUse": "Free text or numbers that need locale formatting (number-field)."
@@ -16604,15 +16639,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "invalid",
-     "how": "[aria-invalid=\"true\"], :user-invalid"
+     "how": "aria-invalid=\"true\" or :user-invalid on the input: the wrapper takes the danger border and an inset ring (the text-field invalid look); pair it with an error line linked by aria-describedby"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": "disabled on the input: the disabled fill and text, cursor not-allowed, and the step buttons disabled"
+    },
+    {
+     "name": "read only",
+     "how": "readonly on the input: the read-only fill, the value stays visible and focusable, and the step buttons do not step"
     },
     {
      "name": "at-limit",
-     "how": "stepper :disabled"
+     "how": ".atlas-number-field__step:disabled: the step button at the min or max is disabled"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible on the input draws the 2px focus ring on the wrapper (inherited from text-field)"
     }
    ],
    "tokens": [
@@ -16661,11 +16704,16 @@ window.ATLAS_DATA = {
      "spinbutton"
     ],
     "aria": [
-     "aria-hidden"
+     "aria-hidden",
+     "aria-label",
+     "aria-describedby",
+     "aria-invalid"
     ],
     "wcag": [
      "1.3.5",
+     "1.4.11",
      "2.1.1",
+     "2.4.7",
      "2.5.8",
      "3.3.2",
      "4.1.2"
@@ -16673,7 +16721,12 @@ window.ATLAS_DATA = {
     "notes": [
      "Steppers have tabindex=-1 and aria-hidden; keyboard users use Arrow and Page keys on the input."
     ],
-    "minTarget": "24px (the step buttons are never below min-target and the control keeps its height; 44px on coarse pointers)"
+    "minTarget": "24px (the step buttons are never below min-target and the control keeps its height; 44px on coarse pointers)",
+    "nameFrom": [
+     "label",
+     "aria-label",
+     "aria-labelledby"
+    ]
    },
    "keyboard": [
     {
@@ -16690,21 +16743,33 @@ window.ATLAS_DATA = {
     "attributes": [
      "data-atlas-steppers",
      "data-atlas-big-step",
+     "data-atlas-step",
      "min",
      "max",
      "step",
+     "value",
+     "placeholder",
+     "type",
+     "inputmode",
+     "autocomplete",
+     "disabled",
+     "readonly",
+     "aria-label",
+     "aria-describedby",
+     "aria-invalid",
      "data-steppers (deprecated, use data-atlas-steppers)",
-     "data-big-step (deprecated, use data-atlas-big-step)"
+     "data-big-step (deprecated, use data-atlas-big-step)",
+     "data-step (deprecated, use data-atlas-step)"
     ]
    },
    "examples": [
     {
      "title": "Canonical",
-     "html": "<div class=\"atlas-number-field\" data-atlas-steppers>\n  <input class=\"atlas-number-field__input\" id=\"qty\" name=\"qty\" type=\"number\" min=\"0\" max=\"99\" value=\"1\" aria-label=\"Quantity\">\n</div>"
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"qty\">Quantity</label>\n  <div class=\"atlas-number-field\" data-atlas-steppers>\n    <input class=\"atlas-number-field__input\" id=\"qty\" name=\"qty\" type=\"number\" min=\"0\" max=\"10\" value=\"1\">\n  </div>\n</div>"
     },
     {
      "title": "With steppers",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"n1\">Quantity</label>\n    <p class=\"atlas-field__hint\" id=\"n1-hint\">Arrow keys step 1; Page keys step 10.</p>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"n1\" type=\"number\" name=\"qty\" min=\"0\" max=\"10\" value=\"1\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"n1\">Quantity</label>\n    <p class=\"atlas-field__hint\" id=\"n1-hint\">Arrow keys step 1; Page keys step 10.</p>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"n1\" type=\"number\" name=\"qty\" min=\"0\" max=\"10\" value=\"1\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n</div>"
     },
     {
      "title": "Without steppers, with unit",
@@ -16712,27 +16777,27 @@ window.ATLAS_DATA = {
     },
     {
      "title": "States",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"n3\">Invalid</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"n3\" type=\"number\" min=\"1\" max=\"5\" value=\"9\" aria-invalid=\"true\" aria-describedby=\"n3-err\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n    <p class=\"atlas-field__error\" id=\"n3-err\">Enter a number from 1 to 5.</p></div>\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"n4\">Disabled</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"n4\" type=\"number\" value=\"3\" disabled><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"n5\">Read only</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"n5\" type=\"number\" value=\"3\" readonly><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"n3\">Invalid</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"n3\" type=\"number\" min=\"1\" max=\"5\" value=\"9\" aria-invalid=\"true\" aria-describedby=\"n3-err\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n    <p class=\"atlas-field__error\" id=\"n3-err\">Enter a number from 1 to 5.</p></div>\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"n4\">Disabled</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"n4\" type=\"number\" value=\"3\" disabled><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"n5\">Read only</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"n5\" type=\"number\" value=\"3\" readonly><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n</div>"
     },
     {
      "title": "Sizes",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"ns-sm\">Quantity (sm)</label>\n    <div class=\"atlas-number-field\" data-size=\"sm\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"ns-sm\" name=\"ns-sm\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"ns-md\">Quantity (md)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"ns-md\" name=\"ns-md\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"ns-lg\">Quantity (lg)</label>\n    <div class=\"atlas-number-field\" data-size=\"lg\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"ns-lg\" name=\"ns-lg\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"ns-sm\">Quantity (sm)</label>\n    <div class=\"atlas-number-field\" data-size=\"sm\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"ns-sm\" name=\"ns-sm\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"ns-md\">Quantity (md)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"ns-md\" name=\"ns-md\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"ns-lg\">Quantity (lg)</label>\n    <div class=\"atlas-number-field\" data-size=\"lg\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"ns-lg\" name=\"ns-lg\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n</div>"
     },
     {
      "title": "Read only, loading and at the limit",
-     "html": "<p class=\"atlas-field__hint\">The step button at a limit is disabled; a read-only value has no steppers to press.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nr1\">Read only</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nr1\" name=\"nr1\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"4\" readonly><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nr2\">At the maximum</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nr2\" name=\"nr2\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"10\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" disabled aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n</div>\n<div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nr3\">Loading</label>\n  <div class=\"atlas-field__control\" aria-busy=\"true\">\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nr3\" name=\"nr3\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"4\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">The step button at a limit is disabled; a read-only value has no steppers to press.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nr1\">Read only</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nr1\" name=\"nr1\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"4\" readonly><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nr2\">At the maximum</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nr2\" name=\"nr2\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"10\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" disabled><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n</div>\n<div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nr3\">Loading</label>\n  <div class=\"atlas-field__control\" aria-busy=\"true\">\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nr3\" name=\"nr3\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"4\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n</div>"
     },
     {
      "title": "Label above (default)",
-     "html": "<p class=\"atlas-field__hint\">data-label-position=\"top\" is the default. Set it on one field, or on a form to apply to every field inside.</p>\n<div class=\"atlas-form\" data-label-position=\"top\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nft1\">Quantity</label>\n    <p class=\"atlas-field__hint\" id=\"nft1-hint\">From 0 to 10.</p>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nft1\" name=\"nft1\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\" aria-describedby=\"nft1-hint\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nft2\">Quantity (empty)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nft2\" name=\"nft2\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nft3\">Quantity (invalid)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nft3\" name=\"nft3\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"9\" aria-describedby=\"nft3-err\" aria-invalid=\"true\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n    <p class=\"atlas-field__error\" id=\"nft3-err\">Enter a number from 1 to 5.</p></div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">data-label-position=\"top\" is the default. Set it on one field, or on a form to apply to every field inside.</p>\n<div class=\"atlas-form\" data-label-position=\"top\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nft1\">Quantity</label>\n    <p class=\"atlas-field__hint\" id=\"nft1-hint\">From 0 to 10.</p>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nft1\" name=\"nft1\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\" aria-describedby=\"nft1-hint\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nft2\">Quantity (empty)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nft2\" name=\"nft2\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nft3\">Quantity (invalid)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nft3\" name=\"nft3\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"9\" aria-describedby=\"nft3-err\" aria-invalid=\"true\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n    <p class=\"atlas-field__error\" id=\"nft3-err\">Enter a number from 1 to 5.</p></div>\n</div>"
     },
     {
      "title": "Label at the start",
-     "html": "<p class=\"atlas-field__hint\">The label sits beside the control; hint and error line up under the control. It stacks above the control below 40rem.</p>\n<div class=\"atlas-form\" data-label-position=\"start\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nfs1\">Quantity</label>\n    <p class=\"atlas-field__hint\" id=\"nfs1-hint\">From 0 to 10.</p>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nfs1\" name=\"nfs1\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\" aria-describedby=\"nfs1-hint\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nfs2\">Quantity (empty)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nfs2\" name=\"nfs2\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nfs3\">Quantity (invalid)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nfs3\" name=\"nfs3\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"9\" aria-describedby=\"nfs3-err\" aria-invalid=\"true\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n    <p class=\"atlas-field__error\" id=\"nfs3-err\">Enter a number from 1 to 5.</p></div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">The label sits beside the control; hint and error line up under the control. It stacks above the control below 40rem.</p>\n<div class=\"atlas-form\" data-label-position=\"start\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nfs1\">Quantity</label>\n    <p class=\"atlas-field__hint\" id=\"nfs1-hint\">From 0 to 10.</p>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nfs1\" name=\"nfs1\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\" aria-describedby=\"nfs1-hint\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nfs2\">Quantity (empty)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nfs2\" name=\"nfs2\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nfs3\">Quantity (invalid)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nfs3\" name=\"nfs3\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"9\" aria-describedby=\"nfs3-err\" aria-invalid=\"true\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n    <p class=\"atlas-field__error\" id=\"nfs3-err\">Enter a number from 1 to 5.</p></div>\n</div>"
     },
     {
      "title": "Floating label",
-     "html": "<p class=\"atlas-field__hint\">The label sits inside the control and moves onto the border on focus or when there is a value. Inputs, textareas, number, password, search and combobox need placeholder=\" \" so the CSS can tell empty from filled.</p>\n<div class=\"atlas-form\" data-label-position=\"floating\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nff1\">Quantity</label>\n    <p class=\"atlas-field__hint\" id=\"nff1-hint\">From 0 to 10.</p>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nff1\" name=\"nff1\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\" aria-describedby=\"nff1-hint\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nff2\">Quantity (empty)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nff2\" name=\"nff2\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nff3\">Quantity (invalid)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Decrease\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nff3\" name=\"nff3\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"9\" aria-describedby=\"nff3-err\" aria-invalid=\"true\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Increase\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n    <p class=\"atlas-field__error\" id=\"nff3-err\">Enter a number from 1 to 5.</p></div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">The label sits inside the control and moves onto the border on focus or when there is a value. Inputs, textareas, number, password, search and combobox need placeholder=\" \" so the CSS can tell empty from filled.</p>\n<div class=\"atlas-form\" data-label-position=\"floating\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nff1\">Quantity</label>\n    <p class=\"atlas-field__hint\" id=\"nff1-hint\">From 0 to 10.</p>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nff1\" name=\"nff1\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"3\" aria-describedby=\"nff1-hint\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nff2\">Quantity (empty)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nff2\" name=\"nff2\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"nff3\">Quantity (invalid)</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"nff3\" name=\"nff3\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \" value=\"9\" aria-describedby=\"nff3-err\" aria-invalid=\"true\"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n    <p class=\"atlas-field__error\" id=\"nff3-err\">Enter a number from 1 to 5.</p></div>\n</div>"
     }
    ],
    "doDont": {
@@ -16751,7 +16816,8 @@ window.ATLAS_DATA = {
     "usageHints": [
      "data-atlas-steppers adds buttons",
      "Use inputmode=\"decimal\" for text variant",
-     "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form"
+     "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form",
+     "Author steppers as <button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down|up\" tabindex=\"-1\" aria-hidden=\"true\">; with data-atlas-steppers the script inserts any missing step button before and after the input"
     ],
     "whenToUse": "Quantities and amounts.",
     "whenNotToUse": "Codes, account numbers."
@@ -16784,7 +16850,7 @@ window.ATLAS_DATA = {
     {
      "part": "toggle",
      "selector": ".atlas-password-field__toggle",
-     "required": true,
+     "required": false,
      "el": "button"
     }
    ],
@@ -16803,28 +16869,39 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "visible",
-     "how": "toggle[aria-pressed=\"true\"]"
+     "how": ".atlas-password-field__toggle[aria-pressed=\"true\"]: the slashed eye shows; the script switches the input to type=\"text\""
     },
     {
      "name": "invalid",
-     "how": "[aria-invalid=\"true\"]"
+     "how": "aria-invalid=\"true\" or :user-invalid on the input: the danger border and inset ring; pair it with an error line linked by aria-describedby"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": "disabled on the input: the disabled fill and text with a not-allowed cursor; disable the toggle with it"
+    },
+    {
+     "name": "read only",
+     "how": "readonly on the input: the read-only fill; the value stays visible and the toggle can reveal it"
+    },
+    {
+     "name": "loading",
+     "how": "aria-busy=\"true\" on .atlas-field__control: the progress cursor while the field waits"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible on the input or the toggle draws the 2px focus ring"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-none",
-    "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-input-readonly",
+    "--atlas-color-border-danger",
     "--atlas-color-border-default",
     "--atlas-color-border-input",
-    "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
     "--atlas-color-text-disabled",
     "--atlas-color-text-placeholder",
@@ -16839,9 +16916,9 @@ window.ATLAS_DATA = {
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
-    "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-space-inline-tight",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
@@ -16855,20 +16932,32 @@ window.ATLAS_DATA = {
    "a11y": {
     "pattern": "Native input with toggle button",
     "aria": [
-     "aria-pressed"
+     "aria-pressed",
+     "aria-label",
+     "aria-describedby",
+     "aria-invalid"
     ],
     "wcag": [
      "1.3.5",
+     "1.4.11",
      "2.1.1",
+     "2.4.7",
+     "2.5.8",
      "3.3.8",
      "4.1.2"
     ],
     "minTarget": "24px",
     "notes": [
      "Toggle label is static \"Show password\"; aria-pressed is the state.",
-     "Visible password reverts to hidden on submit."
+     "Visible password reverts to hidden on submit.",
+     "Autocomplete is required for 3.3.8: current-password for sign-in, new-password for sign-up."
     ],
-    "roles": []
+    "roles": [],
+    "nameFrom": [
+     "label",
+     "aria-label",
+     "aria-labelledby"
+    ]
    },
    "keyboard": [
     {
@@ -16885,7 +16974,7 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Canonical",
-     "html": "<div class=\"atlas-password-field\">\n  <input class=\"atlas-password-field__input\" id=\"pw\" name=\"password\" type=\"password\" autocomplete=\"current-password\" aria-label=\"Password\">\n  <button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg>\n  </button>\n</div>"
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"pw\">Password</label>\n  <div class=\"atlas-password-field\">\n    <input class=\"atlas-password-field__input\" id=\"pw\" name=\"password\" type=\"password\" autocomplete=\"current-password\">\n    <button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button>\n  </div>\n</div>"
     },
     {
      "title": "Current password",
@@ -16897,7 +16986,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Disabled",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"p3\">Password</label>\n    <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"p3\" type=\"password\" value=\"secret\" disabled><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\" disabled><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"show\"><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg></button></div>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"p3\">Password</label>\n    <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"p3\" type=\"password\" value=\"secret\" disabled><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\" disabled><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  </div>\n</div>"
     },
     {
      "title": "Sizes",
@@ -16905,7 +16994,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Visible, read only and loading",
-     "html": "<p class=\"atlas-field__hint\">aria-pressed=\"true\" shows the slashed eye and reveals the text.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"pwv1\">Visible</label>\n    <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"pwv1\" type=\"text\" value=\"correct horse\"><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Hide password\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"pwv2\">Read only</label>\n    <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"pwv2\" name=\"pwv2\" type=\"password\" autocomplete=\"current-password\" placeholder=\" \" value=\"secret\" readonly><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"pwv3\">Loading</label>\n    <div class=\"atlas-field__control\" aria-busy=\"true\">\n      <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"pwv3\" name=\"pwv3\" type=\"password\" autocomplete=\"current-password\" placeholder=\" \" value=\"secret\"><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n    </div>\n  </div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">aria-pressed=\"true\" shows the slashed eye and reveals the text.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"pwv1\">Visible</label>\n    <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"pwv1\" type=\"text\" value=\"correct horse\"><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"pwv2\">Read only</label>\n    <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"pwv2\" name=\"pwv2\" type=\"password\" autocomplete=\"current-password\" placeholder=\" \" value=\"secret\" readonly><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"pwv3\">Loading</label>\n    <div class=\"atlas-field__control\" aria-busy=\"true\">\n      <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"pwv3\" name=\"pwv3\" type=\"password\" autocomplete=\"current-password\" placeholder=\" \" value=\"secret\"><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n    </div>\n  </div>\n</div>"
     },
     {
      "title": "Label above (default)",
@@ -16922,11 +17011,13 @@ window.ATLAS_DATA = {
    ],
    "doDont": {
     "do": [
-     "Use current-password or new-password"
+     "Use current-password or new-password",
+     "Include the toggle button (type=\"button\", aria-label=\"Show password\", aria-pressed) — the script adds it when omitted"
     ],
     "dont": [
      "Block paste",
-     "Change the toggle label with state"
+     "Change the toggle label with state",
+     "Put aria-pressed on the input (it belongs on the button)"
     ]
    },
    "related": [
@@ -16937,10 +17028,33 @@ window.ATLAS_DATA = {
     "usageHints": [
      "autocomplete is required for 3.3.8",
      "Toggle needs aria-label and aria-pressed",
-     "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form"
+     "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form",
+     "The toggle button must be type=\"button\" with aria-label=\"Show password\" and aria-pressed; the script adds it when the markup omits it",
+     "data-atlas-label-show-password=\"...\" on the field or an ancestor replaces the generated English label"
     ],
     "whenToUse": "Sign-in and sign-up.",
     "whenNotToUse": "Short one-time codes (pin-input)."
+   },
+   "api": {
+    "attributes": [
+     "type",
+     "name",
+     "value",
+     "placeholder",
+     "autocomplete",
+     "required",
+     "readonly",
+     "disabled",
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-pressed",
+     "data-atlas-label-show-password"
+    ],
+    "properties": [],
+    "methods": [],
+    "cssHooks": []
    }
   },
   {
@@ -16964,7 +17078,7 @@ window.ATLAS_DATA = {
     {
      "part": "input",
      "selector": ".atlas-pin-input__input",
-     "required": true,
+     "required": false,
      "el": "input"
     },
     {
@@ -16989,8 +17103,8 @@ window.ATLAS_DATA = {
    "variants": {
     "data-atlas-length": [
      "4",
-     "6 (default) 6",
      "5",
+     "6 (default)",
      "8"
     ],
     "data-atlas-split": [
@@ -17006,39 +17120,40 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "invalid",
-     "how": "[aria-invalid=\"true\"]"
+     "how": "aria-invalid=\"true\" on the input or a digit: the danger border at heavy width; pair it with an error line linked by aria-describedby"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": "disabled on the input or the digits: the disabled fill, subtle border and not-allowed cursor"
     },
     {
      "name": "busy",
-     "how": "[aria-busy=\"true\"]"
+     "how": "aria-busy=\"true\" on .atlas-pin-input__input (single mode): the progress cursor; extend the rule to split digits or say it is single-mode only"
     },
     {
      "name": "expired",
-     "how": ".atlas-pin-input[data-atlas-expired]"
+     "how": ".atlas-pin-input[data-atlas-expired]: the disabled cell or digit fill and disabled text; disable the input too and put the reason and resend beside it"
     },
     {
      "name": "complete",
-     "how": ".atlas-pin-input[data-atlas-complete]"
+     "how": ".atlas-pin-input[data-atlas-complete]: the success border"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible on the input or a digit draws the 2px focus ring"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-heavy",
     "--atlas-border-none",
-    "--atlas-color-action-danger-bg",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-disabled",
-    "--atlas-color-bg-surface",
-    "--atlas-color-border-input",
-    "--atlas-color-border-strong",
+    "--atlas-color-border-danger",
+    "--atlas-color-border-focus",
     "--atlas-color-border-subtle",
     "--atlas-color-status-success-border",
     "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
     "--atlas-component-pin-input-cell-bg",
     "--atlas-component-pin-input-cell-border",
     "--atlas-component-pin-input-input-text",
@@ -17055,25 +17170,44 @@ window.ATLAS_DATA = {
     "--atlas-typography-quote-size"
    ],
    "a11y": {
-    "pattern": "Native input(s)",
+    "pattern": "Native input(s); split mode groups the digit inputs under role=\"group\" with one name",
     "aria": [
-     "aria-label"
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-busy"
     ],
     "wcag": [
      "1.3.5",
+     "1.4.11",
      "2.1.1",
+     "2.4.7",
+     "2.5.8",
      "3.3.7",
      "3.3.8",
      "4.1.2"
     ],
-    "minTarget": "44px",
+    "minTarget": "24px floor (48px cells, 40px at compact density; 44px on coarse pointers)",
     "notes": [
      "Paste is always allowed.",
      "Four digits for a card PIN, six for a one-time code: the length is the only difference, so one component carries both.",
      "Expiry is a state and a sentence, never a silent dead field: mark the box data-atlas-expired, disable it, and put the reason and the resend beside it in that order.",
-     "A resend is an ordinary button under the field, never a link that reloads the page, and its own copy says how long a code lasts."
+     "A resend is an ordinary button under the field, never a link that reloads the page, and its own copy says how long a code lasts.",
+     "Autocomplete is required for 3.3.8: one-time-code for a one-time code, off for a card PIN.",
+     "Split mode: root role=\"group\" with aria-label or aria-labelledby; each digit is labelled \"Digit n of total\" by the script, replaceable with data-atlas-label-digit.",
+     "data-atlas-pattern is a regular expression for allowed characters, default [0-9].",
+     "data-atlas-name adds a hidden input that carries the combined value in split mode; in single mode give the input its own name instead.",
+     "data-atlas-label-digit=\"Digit {n} of {total}\" on the root or an ancestor replaces the generated English digit labels."
     ],
-    "roles": []
+    "roles": [
+     "group"
+    ],
+    "nameFrom": [
+     "label",
+     "aria-label",
+     "aria-labelledby"
+    ]
    },
    "keyboard": [
     {
@@ -17083,6 +17217,22 @@ window.ATLAS_DATA = {
     {
      "keys": "Backspace",
      "action": "Clear and go back (split)"
+    },
+    {
+     "keys": "Type",
+     "action": "Enters the digit and moves to the next box (split); single mode edits natively"
+    },
+    {
+     "keys": "Paste",
+     "action": "Fills the boxes (split) or pastes natively (single)"
+    },
+    {
+     "keys": "Tab, Shift+Tab",
+     "action": "Moves between the digits (split)"
+    },
+    {
+     "keys": "Backspace (on an empty box)",
+     "action": "Clears the previous digit (split)"
     }
    ],
    "events": [
@@ -17102,17 +17252,32 @@ window.ATLAS_DATA = {
      "data-length (deprecated, use data-atlas-length)",
      "data-split (deprecated, use data-atlas-split)",
      "data-pattern (deprecated, use data-atlas-pattern)",
-     "data-name (deprecated, use data-atlas-name)"
+     "data-name (deprecated, use data-atlas-name)",
+     "id",
+     "name",
+     "maxlength",
+     "value",
+     "disabled",
+     "readonly",
+     "inputmode",
+     "autocomplete",
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-busy",
+     "role",
+     "data-atlas-label-digit"
     ]
    },
    "examples": [
     {
      "title": "Canonical",
-     "html": "<div class=\"atlas-pin-input\" data-atlas-length=\"6\">\n  <span class=\"atlas-pin-input__frame\" aria-hidden=\"true\"><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span></span>\n  <input class=\"atlas-pin-input__input\" id=\"otp\" name=\"otp\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-label=\"Code, 6 digits\">\n</div>"
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"otp\">Verification code</label>\n  <div class=\"atlas-pin-input\" data-atlas-length=\"6\">\n    <span class=\"atlas-pin-input__frame\" aria-hidden=\"true\"><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span></span>\n    <input class=\"atlas-pin-input__input\" id=\"otp\" name=\"otp\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\">\n  </div>\n</div>"
     },
     {
      "title": "Single input, 6 digits",
-     "html": "<p class=\"atlas-field__hint\">Paste works. In  pages this falls back to one plain box.</p>\n<div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"o1\">Verification code</label>\n  <p class=\"atlas-field__hint\" id=\"o1-hint\">Enter the 6-digit code we sent.</p>\n  <div class=\"atlas-pin-input\" data-atlas-length=\"6\" data-atlas-name=\"otp\"><span class=\"atlas-pin-input__frame\" aria-hidden=\"true\"><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span></span><input class=\"atlas-pin-input__input\" id=\"o1\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-describedby=\"o1-hint\"></div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">Paste works. In RTL pages this falls back to one plain box.</p>\n<div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"o1\">Verification code</label>\n  <p class=\"atlas-field__hint\" id=\"o1-hint\">Enter the 6-digit code we sent.</p>\n  <div class=\"atlas-pin-input\" data-atlas-length=\"6\" data-atlas-name=\"otp\"><span class=\"atlas-pin-input__frame\" aria-hidden=\"true\"><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span></span><input class=\"atlas-pin-input__input\" id=\"o1\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-describedby=\"o1-hint\"></div>\n</div>"
     },
     {
      "title": "Invalid and disabled",
@@ -17145,11 +17310,13 @@ window.ATLAS_DATA = {
    ],
    "doDont": {
     "do": [
-     "Use autocomplete=\"one-time-code\""
+     "Use autocomplete=\"one-time-code\"",
+     "Use one real input with a decorative frame by default; add data-atlas-split only when separate boxes are required"
     ],
     "dont": [
      "Block paste",
-     "Auto-submit without a way to correct"
+     "Auto-submit without a way to correct",
+     "Leave the split group unnamed or its digits unlabelled"
     ]
    },
    "related": [
@@ -17157,7 +17324,11 @@ window.ATLAS_DATA = {
     "field"
    ],
    "ai": {
-    "usageHints": [],
+    "usageHints": [
+     "One required part: .atlas-pin-input__input in single mode, or N .atlas-pin-input__digit inputs with data-atlas-split",
+     "data-atlas-name on the root adds the hidden input that submits the value in split mode; in single mode give the input its own name instead",
+     "data-atlas-label-digit=\"Digit {n} of {total}\" on the root or an ancestor replaces the generated English digit labels"
+    ],
     "whenToUse": "OTP and verification codes.",
     "whenNotToUse": "Passwords."
    }
@@ -36016,6 +36187,11 @@ window.ATLAS_DATA = {
    "version": "1.69.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.69.0: the Motion gallery is part of the Foundations page. Its header link and separate route are gone; the twelve live motion examples sit under a Motion gallery section of Foundations, reached by #motion-gallery (deep links still open it and scroll to the section) and listed as a card on the Foundations index. Foundations is now a function page that still validates its examples for classes, tokens, placeholders, resize, machine checks and docs. No component, token or contract changes."
+  },
+  {
+   "version": "1.70.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.70.0: component review fixes for masked-input, number-field, password-field and pin-input, plus systemic contract fixes. Field-rooted components get label-based accessible names and labelRequired (input, textarea, select roots; plus the four reviewed fields), the native platform contracts now carry labelRequired and recommendedAttrs, and api.attributes lists the native attributes the four components use, so their contracts and docs include them. The four components' WCAG, state, keyboard, Do/Don't and token descriptions are corrected, the RTL wording lost from three strings is restored, and the CSS fixes land: password-field invalid border uses the border-danger role, the 24px target uses the target-minimum role, the coarse-pointer input padding clears the 44px toggle, the dead hover rule is gone and a script-created toggle follows a disabled input; pin-input accepts only the styled lengths, falls back on a bad pattern, sets data-atlas-complete from the script, fills split boxes from the pasted box and clears trailing boxes, uses the component tokens on split digits, tracks focus on the cell frame with the focus border and uses border-danger; number-field hover skips a disabled field and the generated step buttons carry no dead aria-label."
   }
  ],
  "colorPalettes": {

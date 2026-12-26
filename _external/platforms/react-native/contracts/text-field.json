@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "text-field",
- "atlas": "1.69.0",
+ "atlas": "1.70.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-text-field",
@@ -137,6 +137,10 @@
    ]
   },
   "requiredAttrs": [],
+  "labelRequired": true,
+  "recommendedAttrs": [
+   "autocomplete"
+  ],
   "keyboard": [
    {
     "keys": "Tab / Shift+Tab",

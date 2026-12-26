@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "time-picker",
- "atlas": "1.69.0",
+ "atlas": "1.70.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-time-picker",
@@ -246,6 +246,7 @@
    ]
   },
   "requiredAttrs": [],
+  "labelRequired": true,
   "keyboard": [
    {
     "keys": "ArrowDown, ArrowUp",

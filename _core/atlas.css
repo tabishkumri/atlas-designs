@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.69.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.70.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -4630,13 +4630,12 @@
   .atlas-password-field[data-size="sm"] .atlas-password-field__input { padding-block: var(--atlas-density-space-px2); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-password-field[data-size="lg"] .atlas-password-field__input { font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
 
-  .atlas-password-field__input { box-sizing: border-box; flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; min-block-size: var(--_h); margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline-start: var(--atlas-density-control-padding-x); padding-inline-end: calc(max(var(--_h), var(--atlas-size-icon-lg)) + var(--atlas-density-space-px8)); border: var(--atlas-border-default) solid var(--atlas-color-border-input); border-radius: var(--atlas-radius-control); background: var(--atlas-component-password-field-input-bg); color: var(--atlas-component-password-field-input-text); font-family: var(--atlas-typography-heading-h6-family); font-size: var(--atlas-typography-heading-h6-size); font-weight: var(--atlas-typography-heading-h6-weight); line-height: var(--atlas-typography-heading-h6-leading); direction: ltr; text-align: start; }
+  .atlas-password-field__input { box-sizing: border-box; flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; min-block-size: var(--_h); margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline-start: var(--atlas-density-control-padding-x); padding-inline-end: calc(max(var(--_h), var(--atlas-size-target-min)) + var(--atlas-density-space-px8)); border: var(--atlas-border-default) solid var(--atlas-color-border-input); border-radius: var(--atlas-radius-control); background: var(--atlas-component-password-field-input-bg); color: var(--atlas-component-password-field-input-text); font-family: var(--atlas-typography-heading-h6-family); font-size: var(--atlas-typography-heading-h6-size); font-weight: var(--atlas-typography-heading-h6-weight); line-height: var(--atlas-typography-heading-h6-leading); direction: ltr; text-align: start; }
 
   .atlas-password-field__input::placeholder { color: var(--atlas-color-text-placeholder); opacity: 1; }
-  .atlas-password-field__input:hover:not(:disabled, [readonly]) { border-color: var(--atlas-color-border-strong); }
   .atlas-password-field__input:is([aria-invalid="true"], :user-invalid) {
-    border-color: var(--atlas-color-action-danger-bg);
-    box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-action-danger-bg);
+    border-color: var(--atlas-color-border-danger);
+    box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-border-danger);
   }
   .atlas-password-field__input[readonly] { background: var(--atlas-color-bg-input-readonly); border-color: var(--atlas-color-border-default); }
   .atlas-password-field__input:disabled {
@@ -4651,12 +4650,12 @@
     position: absolute;
     inset-block: 0;
     /* Offset so the eye glyph stays at least the control padding token from the border, even at compact density. */
-    inset-inline-end: max(calc(var(--atlas-space-inline-tight) * 0), calc(var(--atlas-density-control-padding-x) - (max(var(--_h), var(--atlas-size-icon-lg)) - var(--atlas-size-icon-sm)) / 2));
+    inset-inline-end: max(calc(var(--atlas-space-inline-tight) * 0), calc(var(--atlas-density-control-padding-x) - (var(--atlas-size-target-min) - var(--atlas-size-icon-sm)) / 2));
     display: inline-flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    inline-size: max(var(--_h), var(--atlas-size-icon-lg));
+    inline-size: var(--atlas-size-target-min);
     margin: 0;
     padding: 0;
     border: var(--atlas-border-none);
@@ -4683,7 +4682,7 @@
   .atlas-password-field__toggle[aria-pressed="true"] [data-icon="hide"] { display: inline; }
 
   @media (pointer: coarse) {
-    .atlas-password-field__input { min-block-size: max(var(--_h), var(--atlas-size-tap-target)); }
+    .atlas-password-field__input { min-block-size: max(var(--_h), var(--atlas-size-tap-target)); padding-inline-end: calc(max(var(--_h), var(--atlas-size-tap-target)) + var(--atlas-density-space-px8)); }
     .atlas-password-field__toggle { inline-size: var(--atlas-size-tap-target); }
   }
 }
@@ -4843,7 +4842,7 @@
   .atlas-number-field[data-size="lg"] { --_h: var(--atlas-size-control-lg); }
   .atlas-number-field[data-size="sm"] .atlas-number-field__input { padding-block: var(--atlas-density-space-px2); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-number-field[data-size="lg"] .atlas-number-field__input { font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
-  .atlas-number-field:hover:not([data-disabled]) { border-color: var(--atlas-color-border-strong); }
+  .atlas-number-field:hover:not(:has(:disabled)) { border-color: var(--atlas-color-border-strong); }
   .atlas-number-field:has(:is([aria-invalid="true"], :user-invalid)) {
     border-color: var(--atlas-color-action-danger-bg);
     box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-action-danger-bg);
@@ -6007,8 +6006,8 @@
     border-radius: var(--atlas-radius-control);
     background: var(--atlas-component-pin-input-cell-bg);
   }
-  .atlas-pin-input:focus-within .atlas-pin-input__cell { border-color: var(--atlas-color-border-strong); }
-  .atlas-pin-input:has(.atlas-pin-input__input[aria-invalid="true"]) .atlas-pin-input__cell { border-color: var(--atlas-color-action-danger-bg); border-width: var(--atlas-border-heavy); }
+  .atlas-pin-input:focus-within .atlas-pin-input__cell { border-color: var(--atlas-color-border-focus); }
+  .atlas-pin-input:has(.atlas-pin-input__input[aria-invalid="true"]) .atlas-pin-input__cell { border-color: var(--atlas-color-border-danger); border-width: var(--atlas-border-heavy); }
   .atlas-pin-input:has(.atlas-pin-input__input:disabled) .atlas-pin-input__cell { border-color: var(--atlas-color-border-subtle); background: var(--atlas-color-bg-disabled); }
 
   /* Split mode: N separate inputs. */
@@ -6020,16 +6019,15 @@
     min-block-size: var(--_h);
     margin: 0;
     padding: 0;
-    border: var(--atlas-border-default) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-default) solid var(--atlas-component-pin-input-cell-border);
     border-radius: var(--atlas-radius-control);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-pin-input-cell-bg);
+    color: var(--atlas-component-pin-input-input-text);
     font-family: var(--atlas-typography-code-base-family);
     font-size: var(--atlas-typography-quote-size);
     text-align: center;
   }
-  .atlas-pin-input__digit:hover:not(:disabled) { border-color: var(--atlas-color-border-strong); }
-  .atlas-pin-input__digit[aria-invalid="true"] { border-color: var(--atlas-color-action-danger-bg); border-width: var(--atlas-border-heavy); }
+  .atlas-pin-input__digit[aria-invalid="true"] { border-color: var(--atlas-color-border-danger); border-width: var(--atlas-border-heavy); }
   .atlas-pin-input__digit:disabled { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); color: var(--atlas-color-text-disabled); cursor: not-allowed; }
 
   /* Expired: the code cannot be used any more, so the boxes drop to the disabled surface and the
@@ -6039,7 +6037,8 @@
   .atlas-pin-input[data-atlas-expired] .atlas-pin-input__input { color: var(--atlas-color-text-disabled); }
 
   /* Done: a code that has been accepted. The frame turns to the success border, never colour alone. */
-  .atlas-pin-input[data-atlas-complete] .atlas-pin-input__cell { border-color: var(--atlas-color-status-success-border); }
+  .atlas-pin-input[data-atlas-complete] .atlas-pin-input__cell,
+  .atlas-pin-input[data-atlas-complete] .atlas-pin-input__digit { border-color: var(--atlas-color-status-success-border); }
 
   @media (pointer: coarse) { .atlas-pin-input { --_h: max(var(--atlas-size-control-lg), var(--atlas-size-tap-target)); } }
   @media (max-width: 39.9375rem) /* atlas-bp: sm */ { .atlas-pin-input { --_cell: var(--atlas-density-space-px40); --_gap: var(--atlas-density-space-px4); } }

@@ -1196,14 +1196,17 @@ const contractExampleDocs = [];
       states[st.name] = obj;
     }
 
-    const nameFrom = Array.isArray(s.a11y?.nameFrom) ? s.a11y.nameFrom : rootRoleGroup ? ['aria-label', 'aria-labelledby'] : s.name === 'text-field' ? ['label', 'aria-label', 'aria-labelledby'] : s.name === 'dialog' ? ['aria-labelledby', 'aria-label'] : (s.name === 'button' || (s.a11y?.aria || []).includes('aria-label')) ? ['text', 'aria-label'] : ['text'];
+    // A native input, textarea or select is named by its label, aria-label or aria-labelledby (never its text content);
+    // any field-rooted spec that sets no explicit nameFrom takes those three, and needs a label (labelRequired).
+    const fieldRooted = el.some((t) => ['input', 'textarea', 'select'].includes(t));
+    const nameFrom = Array.isArray(s.a11y?.nameFrom) ? s.a11y.nameFrom : rootRoleGroup ? ['aria-label', 'aria-labelledby'] : s.name === 'dialog' ? ['aria-labelledby', 'aria-label'] : fieldRooted ? ['label', 'aria-label', 'aria-labelledby'] : (s.name === 'button' || (s.a11y?.aria || []).includes('aria-label')) ? ['text', 'aria-label'] : ['text'];
     if (nameFrom.includes('aria-labelledby') && !props['aria-labelledby']) props['aria-labelledby'] = { attr: 'aria-labelledby', type: 'string' };
     const a11y = {
       role: s.a11y?.roles?.length ? (s.a11y.roles.length === 1 ? s.a11y.roles[0] : s.a11y.roles) : (s.a11y?.pattern || 'generic'),
       name: { from: nameFrom },
       requiredAttrs: [],
     };
-    if (s.name === 'text-field') a11y.labelRequired = true;
+    if (nameFrom.includes('label')) a11y.labelRequired = true;
     if (s.name === 'dialog') a11y.requiredAnyOf = [['aria-labelledby', 'aria-label']];
     if (s.a11y?.notes?.some((n) => /autocomplete/i.test(n))) a11y.recommendedAttrs = ['autocomplete'];
     a11y.keyboard = (s.keyboard || []).map((k) => ({ keys: k.keys, action: k.action }));

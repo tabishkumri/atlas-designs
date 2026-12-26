@@ -18,6 +18,8 @@ function init$16(root = document) {
     if (!toggle.hasAttribute('aria-label') && !toggle.textContent.trim()) toggle.setAttribute('aria-label', label$2(host, 'show-password', 'Show password'));
     toggle.setAttribute('aria-pressed', String(input.type === 'text'));
     toggle.type = 'button';
+    // A toggle the script created (or an authored one) follows a disabled input.
+    if (input.disabled) toggle.disabled = true;
 
     const set = (visible) => {
       const start = input.selectionStart, end = input.selectionEnd;

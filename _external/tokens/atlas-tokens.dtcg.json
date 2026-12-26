@@ -11401,7 +11401,7 @@
     "text": {
      "$type": "color",
      "$value": "{color.text.primary}",
-     "$description": "Number field input text and icon ink.",
+     "$description": "Number field input text.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-number-field-input-text"
@@ -11425,7 +11425,7 @@
     "text": {
      "$type": "color",
      "$value": "{color.text.primary}",
-     "$description": "Password field input text and icon ink.",
+     "$description": "Password field input text.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-password-field-input-text"
@@ -11437,7 +11437,7 @@
     "text": {
      "$type": "color",
      "$value": "{color.action.ghost.text}",
-     "$description": "Password field toggle text and icon ink.",
+     "$description": "Password field toggle icon ink.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-password-field-toggle-text"
@@ -11451,7 +11451,7 @@
     "bg": {
      "$type": "color",
      "$value": "{color.bg.surface}",
-     "$description": "Pin input cell fill.",
+     "$description": "PIN input cell fill.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-pin-input-cell-bg"
@@ -11461,7 +11461,7 @@
     "border": {
      "$type": "color",
      "$value": "{color.border.input}",
-     "$description": "Pin input cell outline colour.",
+     "$description": "PIN input cell outline colour.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-pin-input-cell-border"
@@ -11473,7 +11473,7 @@
     "text": {
      "$type": "color",
      "$value": "{color.text.primary}",
-     "$description": "Pin input input text and icon ink.",
+     "$description": "PIN input text.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-pin-input-input-text"
@@ -14671,7 +14671,7 @@
     "text": {
      "$type": "color",
      "$value": "{color.text.primary}",
-     "$description": "Masked input control text and icon ink.",
+     "$description": "Masked input control text.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-masked-input-control-text"

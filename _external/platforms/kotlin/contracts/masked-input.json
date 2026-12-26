@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "masked-input",
- "atlas": "1.69.0",
+ "atlas": "1.70.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-masked-input",
@@ -18,8 +18,10 @@
   }
  ],
  "aria": {
+  "aria-label": "Modifier.semantics { contentDescription = ... }",
   "aria-describedby": "Modifier.semantics { stateDescription = ... }",
-  "aria-label": "Modifier.semantics { contentDescription = ... }"
+  "aria-invalid": "Modifier.semantics { error(...) }",
+  "aria-labelledby": "contentDescription from the label node"
  },
  "variants": {
   "data-variant": [
@@ -74,24 +76,88 @@
    "attr": "data-atlas-mask",
    "type": "string"
   },
-  "aria-describedby": {
-   "attr": "aria-describedby",
+  "name": {
+   "attr": "name",
+   "type": "string"
+  },
+  "value": {
+   "attr": "value",
+   "type": "string"
+  },
+  "placeholder": {
+   "attr": "placeholder",
+   "type": "string"
+  },
+  "required": {
+   "attr": "required",
+   "type": "boolean"
+  },
+  "readonly": {
+   "attr": "readonly",
+   "type": "boolean"
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
+  },
+  "inputmode": {
+   "attr": "inputmode",
+   "type": "string"
+  },
+  "autocomplete": {
+   "attr": "autocomplete",
    "type": "string"
   },
   "aria-label": {
    "attr": "aria-label",
    "type": "string"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
+  "data-atlas-label-hint": {
+   "attr": "data-atlas-label-hint",
+   "type": "string"
+  },
+  "data-atlas-label-incomplete": {
+   "attr": "data-atlas-label-incomplete",
+   "type": "string"
+  },
+  "data-atlas-label-rejected": {
+   "attr": "data-atlas-label-rejected",
+   "type": "string"
+  },
+  "data-atlas-label-kind-digits": {
+   "attr": "data-atlas-label-kind-digits",
+   "type": "string"
+  },
+  "data-atlas-label-kind-letters": {
+   "attr": "data-atlas-label-kind-letters",
+   "type": "string"
+  },
+  "data-atlas-label-kind-any": {
+   "attr": "data-atlas-label-kind-any",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
   }
  },
  "states": {
   "invalid": {
-   "selector": "[aria-invalid=\"true\"]"
+   "selector": "aria-invalid=\"true\": the danger border and inset ring from text-field; pair it with an error message linked by aria-describedby"
   },
   "read only": {
-   "selector": "[readonly]"
+   "selector": "readonly: the read-only fill from text-field; the value stays visible and focusable"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": ":disabled: the disabled fill and text with a not-allowed cursor; the value cannot be edited or submitted"
   }
  },
  "slots": {
@@ -107,10 +173,16 @@
   "role": "textbox",
   "name": {
    "from": [
-    "text"
+    "label",
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
+  "labelRequired": true,
+  "recommendedAttrs": [
+   "autocomplete"
+  ],
   "keyboard": [
    {
     "keys": "Printable characters",
@@ -132,6 +204,10 @@
   "wcag": [
    "1.3.1",
    "1.3.5",
+   "1.4.11",
+   "2.1.1",
+   "2.4.7",
+   "2.5.8",
    "3.3.1",
    "3.3.2",
    "4.1.2"
@@ -141,7 +217,8 @@
    "The format is always available as text: author a hint and reference it with aria-describedby, or the component adds a visually hidden one.",
    "Rejected keystrokes are announced politely (Only digits are accepted here).",
    "An incomplete value sets a custom validity message, shows an error on blur and blocks submission.",
-   "Value keeps left to right order on  pages."
+   "Value keeps left to right order on RTL pages.",
+   "Set autocomplete where it fits (tel, cc-number, postal-code): the enhancer otherwise sets autocomplete=\"off\"."
   ]
  },
  "tokens": [

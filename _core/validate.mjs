@@ -327,11 +327,20 @@ export function validateHtml(html, contracts, options = {}) {
       }
     }
     if (a11y.labelRequired) {
-      const id = attrVal(rootEl, 'id');
-      const labelled = has(rootEl, 'aria-label') || has(rootEl, 'aria-labelledby') ||
-        (id && labels.has(id)) ||
-        (function ancestorLabel(e) { while (e) { if (e.tag === 'label') return true; e = e.parent; } return false; })(rootEl.parent);
-      if (!labelled) err(rootEl, 'ATLAS_A11Y_LABEL', `${label}: needs a <label for>, aria-label or aria-labelledby`, { component: name, expected: 'label|aria-label|aria-labelledby', got: '(missing)' });
+      const labelled = (el) => {
+        const id = attrVal(el, 'id');
+        return has(el, 'aria-label') || has(el, 'aria-labelledby') ||
+          (id && labels.has(id)) ||
+          (function ancestorLabel(e) { while (e) { if (e.tag === 'label') return true; e = e.parent; } return false; })(el.parent);
+      };
+      // A wrapper-rooted field (root div, input inside) is named through its input, textarea or select;
+      // a field-rooted component is named through its root.
+      const FIELDS = ['input', 'textarea', 'select'];
+      const fields = subtree.filter((e) => FIELDS.includes(e.tag));
+      const rootIsField = FIELDS.includes(rootEl.tag);
+      const target = rootIsField ? rootEl : (fields[0] || rootEl);
+      const ok = rootIsField ? labelled(rootEl) : fields.length ? fields.some(labelled) : labelled(rootEl);
+      if (!ok) err(target, 'ATLAS_A11Y_LABEL', `${label}: needs a <label for>, aria-label or aria-labelledby`, { component: name, expected: 'label|aria-label|aria-labelledby', got: '(missing)' });
     }
   }
 
