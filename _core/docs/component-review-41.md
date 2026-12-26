@@ -7,6 +7,8 @@ MacBook is off for the macOS reinstall (the Mac is not connected), and every fix
 which the GitHub API route cannot do. The automation state carries cursor 41; next: textarea (42 of 116).
 `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it.
 
+Resolution: applied in Atlas Design 1.81.0 (commit `408c01d1`). F1-F7 and F9-F17 are fixed. F8 (the attribute-observation leak) stays open: it needs the builder to stop recording a nested root's attributes into another root's contract, and that change makes the contract validator reject a nested root's own props at the outer element, so it is a shared builder-and-validator change with field F10. The four leaked props therefore remain in the text-field contract and the four native contracts; they leave the moment the builder pass lands.
+
 CI for `12c014d` verified this run: workflow run 51722478264, job `ci` concluded success at
 2026-12-25T04:19:05Z; the `visual` job is `continue-on-error: true` and failed on its known Linux-vs-macOS
 fonts only (it does not fail the workflow).
@@ -51,6 +53,7 @@ Fix: delete the redundant rule (the base `.atlas-text-field` rule is the outline
 component tokens), or move it before the state rules and re-add state rules for all three appearances.
 Deleting is cleanest; then re-prove invalid, disabled and read-only in outline, filled and flush.
 
+Status: fixed in 1.81.0 (408c01d1). The redundant `[data-appearance="outline"]` rule is deleted: the base `.atlas-text-field` rule is the outline look through the component tokens, so disabled, read-only and invalid now win in every appearance.
 ### F2 (medium, CSS state cascade): disabled and read-only fields keep the invalid inset ring
 
 `.atlas-text-field:is([aria-invalid="true"], :user-invalid)` (4540) sets `border-color` and
@@ -67,6 +70,7 @@ F1):
 
 and keep the invalid cue off disabled and read-only fields in the filled and flush rules too.
 
+Status: fixed in 1.81.0 (408c01d1). The invalid rules (base, filled and flush) carry `:not(:disabled, [readonly])`, so a disabled or read-only field keeps its own border, fill and emphasis width.
 ### F3 (medium, accessibility contrast): disabled and read-only boundaries are invisible or under 3:1
 
 Measured against their own fills (1.4.11 asks 3:1 for UI boundaries):
@@ -85,6 +89,7 @@ Measured candidates: `border.strong` on `bg.disabled` is 3.96:1 light / 5.45:1 d
 `bg.input-readonly` 3.96:1 light / 7.49:1 dark; a dedicated `color.border.disabled` semantic role would
 also serve switch and tag-input. Re-check all three appearances in both themes programmatically.
 
+Status: fixed in 1.81.0 (408c01d1). Disabled and read-only fields take `control.border-disabled` (`color.border.strong`, 3.96:1 light and 5.45:1 dark on the disabled fill) and the read-only outline reads `control.border` (border.input, 3.96:1 light and 7.49:1 dark on the read-only fill); disabled text and placeholder read `control.text-disabled`. Re-measured in both themes across outline, filled and flush.
 ### F4 (medium, visual affordance): hover changes nothing
 
 Base hover (4539), filled hover (4561) and flush hover (4572) set `border-strong`, which equals
@@ -94,6 +99,7 @@ border" is not true. Fix: give hover a role that differs from rest — a semanti
 change to `border.strong`, the equality recorded in tag-input's systemic notes — or remove the hover rule
 and the hint. Wire the chosen role through a component token (`control.border-hover`, F5).
 
+Status: fixed in 1.81.0 (408c01d1). Hover reads the new `control.border-hover` token (`color.border.input-hover`), so the hovered outline differs from rest; the hint in the renamed Hover and focus example states the real behaviour.
 ### F5 (medium, component token layer): only six tokens exist, so states and appearances bypass the component layer
 
 `_core/component-tokens.json` holds `control.{bg, bg-disabled, border, border-invalid}`, `placeholder.text`
@@ -116,6 +122,7 @@ under `text-field` in `_core/component-tokens.json` and mirror into generated CS
 Use them in section 13, update the spec `tokens` list, rebuild, and confirm the four native contracts
 carry the new list.
 
+Status: fixed in 1.81.0 (408c01d1). text-field now carries `control.text`, `control.text-disabled`, `control.border-disabled` and `control.border-hover` beside the existing six, and the CSS draws the text, hover, disabled and read-only colours from them; the filled and flush rules read `control.border` instead of the raw role. The spec token list, core contract and four native contracts follow.
 ### F6 (medium, typography): lg uses the heading-h5 role on field text
 
 `[data-size="lg"]` (4537) copies `--atlas-typography-heading-h5-size` and `-leading` (16px/24px) while the
@@ -126,6 +133,7 @@ body-large role for lg (`--atlas-typography-body-large-size` / `-leading`, the s
 spec `tokens` and add the body-large tokens. Re-prove heights: 32 / 40 / 48 at rest, 44 / 44 / 48 on
 coarse pointers.
 
+Status: fixed in 1.81.0 (408c01d1). lg reads `body-large` size and leading, md stays `body-base` and sm `body-small`; the heading-h5 tokens leave the spec token list. Heights stay 32/40/48 at rest and 44/44/48 on coarse pointers.
 ### F7 (medium, forced colors): the invalid cue disappears in Windows High Contrast
 
 Section 125 has no text-field rule. Under `forced-colors: active` the invalid border colour is forced to
@@ -135,6 +143,7 @@ system colours, for example an inset `Highlight` outline on the `:is([aria-inval
 state that coexists with the shared focus ring and with flush's bottom border. Same gap as tag-input F2
 and switch F1.
 
+Status: fixed in 1.81.0 (408c01d1). The forced-colors block gains a text-field rule that paints the invalid outline Highlight so High Contrast keeps the cue.
 ### F8 (medium, contract props / systemic): four attributes leak in from other components' examples
 
 `_core/contracts/text-field.json` and all four native contracts list `data-atlas-mask`,
@@ -148,6 +157,7 @@ record attributes for a root class only from the examples of the spec that owns 
 attributes another root class on the same element declares), and seed text-field's own API through
 `api.attributes` (F12). Rebuild; the four stray props drop out of the core and four native contracts.
 
+Status: open. The build fix was written and reverted the same pass: recording example attributes only for the root a spec owns removes the four leaked props, but the contract validator then rejects the nested root's own data attributes on the outer element (copy-button inside a button), so the build fails. The builder and the validator need to change together; this stays with field F10 as one shared fix.
 ### F9 (low, contract typing): data-size and data-appearance carry no defaults
 
 `variants` lists `sm, md, lg` and `outline, filled, flush` without the `(default)` marker the build turns
@@ -155,6 +165,7 @@ into `default`, although the description says outline is the default and md is t
 generated core contract and the native contracts carry no defaults. Fix: write `md (default)` and
 `outline (default)` in `variants` and rebuild.
 
+Status: fixed in 1.81.0 (408c01d1). Variants read `md (default)` and `outline (default)`, and the core and native contracts carry `default: md` and `default: outline`.
 ### F10 (low, docs: states): raw selectors and no description of what each state does
 
 `states[].how` is `[aria-invalid="true"], :user-invalid`, `:disabled`, `[readonly]`, `[aria-busy="true"]`,
@@ -174,6 +185,7 @@ F8). Rewrite as prose and say what the CSS does:
 - hover: `.atlas-text-field:hover:not(:disabled, [readonly])` strengthens the outline on an enabled,
   editable field (once F4 makes the change visible)
 
+Status: fixed in 1.81.0 (408c01d1). The six states are prose that says what each one does (invalid limited to editable fields, disabled, read only, loading with the spinner, focus ring, hover outline).
 ### F11 (low, examples): the hover example claims a state that does not exist, and appearances are never tested in states
 
 "Hover, active and focus" has no active state anywhere in section 13, and its hint "Hover darkens the
@@ -182,6 +194,7 @@ behaviour. The Appearance example shows the three looks at rest only; add exampl
 flush with invalid, disabled and read-only so F1-F3 are exercised on the page (the States example covers
 the default outline look only).
 
+Status: fixed in 1.81.0 (408c01d1). The example is now Hover and focus with a hint matching the visible change, and a new example puts filled and flush through invalid, disabled and read-only.
 ### F12 (low, API documentation): the API is native input attributes and the docs never say so
 
 There is no `api` block, so the contract props hold only observed `data-*`/`aria-*` attributes; the native
@@ -195,6 +208,7 @@ and output use `type=number`. Fix: add
 boolean natives detected by the build), add a docs API line, and note the shared use in the description or
 a hint. Rebuild so the core and native contracts carry the typed props.
 
+Status: fixed in 1.81.0 (408c01d1). `api.attributes` lists the two data attributes with their defaults and the native input attributes with the type enum (text, email, tel, url, month, week, date, time, datetime-local, number, password, search, which are all the types the skin is used with), the form and aria attributes beside them; the contract props are typed, the usage hints note the shared date, time and number use, and the a11y notes say a label is required.
 ### F13 (low, docs: Do's, Don'ts, usage hints and accessibility metadata)
 
 `doDont` is two items each, `ai.usageHints` four lines, `a11y.notes` one line ("Always set autocomplete."),
@@ -223,6 +237,7 @@ contract props use `aria-busy`. Expand in the house style:
   and 40px)"
 - add `aria-busy` to `a11y.aria`.
 
+Status: fixed in 1.81.0 (408c01d1). Do's cover the visible label, autocomplete and inputmode, dir auto, the linked error and the native types; Don'ts cover placeholder-only labels, blocked paste, colour-only invalid and the wrong controls; the usage hints add data-size, data-appearance, loading and direction; a11y gains aria-busy and seven notes.
 ### F14 (low, keyboard docs): the shortcut is not Mac-aware and month/week is not covered
 
 "Ctrl+A, then type" ignores macOS, where select-all is Cmd+A (the repo writes Ctrl/Cmd elsewhere, for
@@ -231,6 +246,7 @@ month and week inputs: in a native month/week control the arrow keys move betwee
 value, and on phones the OS picker takes over. Fix the row to Ctrl/Cmd+A and add a month/week row (or
 note native segment editing in `a11y.notes`, as datetime did).
 
+Status: fixed in 1.81.0 (408c01d1). The row reads Ctrl/Cmd+A, and a note covers native month and week segment editing and the OS picker on phones.
 ### F15 (low, CSS comment accuracy): the email/url/tel comment misdescribes the alignment
 
 `.atlas-text-field:is([type="email"], [type="url"], [type="tel"], [dir="ltr"]) { direction: ltr; }`
@@ -240,6 +256,7 @@ directions (inline-start in LTR, inline-end in RTL), so the phrase is wrong for 
 "Email, URL and tel values stay left-to-right (start at the left) on RTL pages; other types follow the page
 direction", and note that `[dir="ltr"]` makes the rule a no-op on any explicit-ltr field.
 
+Status: fixed in 1.81.0 (408c01d1). The comment now says the values stay left to right and start at the left edge on RTL pages, and that `[dir="ltr"]` makes the rule a no-op on an explicit-ltr field.
 ### F16 (low, invalid cue): a 1px inset shadow built from a border-width role
 
 The invalid thickening is `box-shadow: inset 0 0 0 var(--atlas-border-default)
@@ -250,6 +267,7 @@ three appearances — a real `border-width: var(--atlas-border-emphasis)` (borde
 control heights) or an inset outline/shadow with its own component token (`invalid-ring`) — and use the
 component token for its colour.
 
+Status: fixed in 1.81.0 (408c01d1). One mechanism for all three appearances: the invalid cue is `border-width: var(--atlas-border-emphasis)` with the component token for its colour, border-box sizing keeps the heights and the inset shadow is gone.
 ### F17 (low, native contracts): they inherit the leaks, raw states and thin token list, and drop labelRequired
 
 All four native contracts mirror the 11 props (4 leaked), the 6 raw-selector states and the 6 tokens; after
@@ -263,6 +281,8 @@ points:
 - the core contract sets `a11y.labelRequired: true`, but the native `a11y` block (and its schema) carries
   only role, name, requiredAttrs, keyboard, wcag, minTarget and notes, so the native consumer never sees
   that a label is required; carry it in notes or add the field to the native a11y block and schema.
+
+Status: fixed in 1.81.0 (408c01d1) for the parts the contracts can carry. A text-field entry in `COMPONENT_ROLE_MAP` maps the native field, exposes busy as a state rather than a fixed Loading label and states that a label is required; the a11y note carries labelRequired for the native consumer. The four native contracts are rebuilt.
 
 ## Systemic notes from this pass
 
