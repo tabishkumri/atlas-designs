@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "popover",
- "atlas": "1.105.0",
+ "atlas": "1.106.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-popover",
@@ -76,10 +76,16 @@
  },
  "states": {
   "open": {
-   "selector": ":popover-open"
+   "selector": "the panel is :popover-open in the top layer with the raised surface and its elevation"
   },
   "placed": {
-   "selector": "[data-placed]"
+   "selector": "data-placed is set once the positioner has anchored the panel; until then it stays hidden"
+  },
+  "anchor": {
+   "selector": "with data-atlas-positioning=\"anchor\" and a --_anchor name the panel uses CSS anchor positioning with flip fallbacks"
+  },
+  "motion": {
+   "selector": "the panel fades in and out; reduced motion skips the transition"
   }
  },
  "slots": {
@@ -132,7 +138,10 @@
    "2.1.1",
    "2.4.11",
    "2.4.3",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3",
+   "1.4.11",
+   "2.4.7"
   ],
   "minTarget": "24px",
   "notes": [
@@ -156,6 +165,16 @@
    "ref": "--atlas-component-popover-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-popover-root-shadow",
+   "semantic": "elevation.3",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-popover-body-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
   }
  ]
 }

@@ -6186,7 +6186,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-3",
    "l": "semantic",
    "t": "shadow",
-   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, popover, select, skip-link, tag-input, time-picker and toggletip.",
+   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, select, skip-link, tag-input, time-picker and toggletip.",
    "m": {
     "theme:light": [
      "",
@@ -26638,29 +26638,38 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": ":popover-open"
+     "how": "the panel is :popover-open in the top layer with the raised surface and its elevation"
     },
     {
      "name": "placed",
-     "how": "[data-placed]"
+     "how": "data-placed is set once the positioner has anchored the panel; until then it stays hidden"
+    },
+    {
+     "name": "anchor",
+     "how": "with data-atlas-positioning=\"anchor\" and a --_anchor name the panel uses CSS anchor positioning with flip fallbacks"
+    },
+    {
+     "name": "motion",
+     "how": "the panel fades in and out; reduced motion skips the transition"
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-popover-body-text",
     "--atlas-component-popover-root-bg",
     "--atlas-component-popover-root-border",
+    "--atlas-component-popover-root-shadow",
     "--atlas-component-popover-root-text",
     "--atlas-density-space-px16",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
-    "--atlas-elevation-3",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-popover-max-inline-size",
     "--atlas-popover-padding",
     "--atlas-radius-surface",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
     "--atlas-typography-heading-h6-tracking",
@@ -26677,7 +26686,10 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.4.11",
      "2.4.3",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3",
+     "1.4.11",
+     "2.4.7"
     ],
     "minTarget": "24px",
     "notes": [
@@ -36557,7 +36569,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 679,
+   "componentTokens": 681,
    "contracts": 116
   }
  },
@@ -37214,6 +37226,11 @@ window.ATLAS_DATA = {
    "version": "1.105.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.105.0: component review fixes for password-field (66 of 116), first pass. The input text moves from the heading-h6 role to body-base and the large size from heading-h5 to body-large; the outline, placeholder ink, invalid outline, read-only fill and outline, disabled fill and outline, disabled ink and the toggle hover and active fills move to ten new component tokens (the disabled ink is one token read by the input and the toggle), and the spec token list follows the stylesheet; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "1.106.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.106.0: component review fixes for popover (67 of 116), first pass. The panel text moves from the heading-h6 role to body-base; the elevation and the body ink move to two new component tokens (the title ink reads the root text token), and the spec token list follows the stylesheet; states read as prose and cover open, placed, the anchor enhancement and motion; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7."
   }
  ],
  "colorPalettes": {

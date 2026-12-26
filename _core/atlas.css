@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.105.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.106.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1819,6 +1819,8 @@
     --atlas-component-popover-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-popover-root-text: var(--atlas-color-text-primary);
     --atlas-component-popover-root-border: var(--atlas-color-border-default);
+    --atlas-component-popover-root-shadow: var(--atlas-elevation-3);
+    --atlas-component-popover-body-text: var(--atlas-color-text-secondary);
     --atlas-component-progress-root-fill: var(--atlas-color-action-primary-bg);
     --atlas-component-progress-root-track: var(--atlas-color-bg-surface-sunken);
     --atlas-component-progress-header-text: var(--atlas-color-text-secondary);
@@ -6740,7 +6742,7 @@
 /* Atlas popover. Native popover="auto" (Esc, light dismiss, top layer). Positioned by a tiny JS positioner that writes
    --_x / --_y / --_max-block; CSS anchor positioning is an opt-in enhancement (data-positioning="anchor"). */
 @layer atlas.components {
-  .atlas-popover { --_pad: var(--atlas-popover-padding, var(--atlas-density-space-px16)); box-sizing: border-box; position: fixed; inset-block: var(--_y, 0) auto; inset-inline: var(--_x, 0) auto; margin: 0; padding: var(--_pad); inline-size: max-content; min-inline-size: var(--_min-inline, 0); max-inline-size: min(var(--atlas-popover-max-inline-size, 22rem), calc(100vw - var(--atlas-density-space-px16))); max-block-size: var(--_max-block, 100dvh); overflow: auto; overscroll-behavior: contain; border: var(--atlas-border-default) solid var(--atlas-component-popover-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-popover-root-bg); color: var(--atlas-component-popover-root-text); box-shadow: var(--atlas-elevation-3); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); overflow-wrap: anywhere; }
+  .atlas-popover { --_pad: var(--atlas-popover-padding, var(--atlas-density-space-px16)); box-sizing: border-box; position: fixed; inset-block: var(--_y, 0) auto; inset-inline: var(--_x, 0) auto; margin: 0; padding: var(--_pad); inline-size: max-content; min-inline-size: var(--_min-inline, 0); max-inline-size: min(var(--atlas-popover-max-inline-size, 22rem), calc(100vw - var(--atlas-density-space-px16))); max-block-size: var(--_max-block, 100dvh); overflow: auto; overscroll-behavior: contain; border: var(--atlas-border-default) solid var(--atlas-component-popover-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-popover-root-bg); color: var(--atlas-component-popover-root-text); box-shadow: var(--atlas-component-popover-root-shadow); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); overflow-wrap: anywhere; }
 
   /* No flash at the wrong place: stay invisible until JS has measured and placed it. */
   .atlas-popover[data-atlas-ready]:popover-open:not([data-placed]) { visibility: hidden; }
@@ -6759,9 +6761,9 @@
     [style*="--_anchor"]:not([popover]) { anchor-name: var(--_anchor); }
   }
 
-  .atlas-popover__title { margin: 0 0 var(--atlas-density-space-px8); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); font-weight: var(--atlas-typography-heading-h6-weight); color: var(--atlas-color-text-primary); }
+  .atlas-popover__title { margin: 0 0 var(--atlas-density-space-px8); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); font-weight: var(--atlas-typography-heading-h6-weight); color: var(--atlas-component-popover-root-text); }
 
-  .atlas-popover__body { color: var(--atlas-color-text-secondary); }
+  .atlas-popover__body { color: var(--atlas-component-popover-body-text); }
 
   @media (prefers-reduced-motion: no-preference) {
     .atlas-popover {

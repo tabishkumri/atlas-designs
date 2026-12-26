@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "popover",
   "version": "1.0.0",
-  "atlas": "1.105.0",
+  "atlas": "1.106.0",
   "status": "stable",
   "description": "Anchored panel on native popover: Esc and light dismiss for free, JS positioner with flip and .",
   "root": {
@@ -76,10 +76,16 @@
   },
   "states": {
     "open": {
-      "selector": ":popover-open"
+      "selector": "the panel is :popover-open in the top layer with the raised surface and its elevation"
     },
     "placed": {
-      "selector": "[data-placed]"
+      "selector": "data-placed is set once the positioner has anchored the panel; until then it stays hidden"
+    },
+    "anchor": {
+      "selector": "with data-atlas-positioning=\"anchor\" and a --_anchor name the panel uses CSS anchor positioning with flip fallbacks"
+    },
+    "motion": {
+      "selector": "the panel fades in and out; reduced motion skips the transition"
     }
   },
   "a11y": {
@@ -109,7 +115,10 @@
       "2.1.1",
       "2.4.11",
       "2.4.3",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3",
+      "1.4.11",
+      "2.4.7"
     ],
     "minTarget": "24px",
     "notes": [
@@ -131,7 +140,9 @@
   "tokens": [
     "--atlas-component-popover-root-bg",
     "--atlas-component-popover-root-text",
-    "--atlas-component-popover-root-border"
+    "--atlas-component-popover-root-border",
+    "--atlas-component-popover-root-shadow",
+    "--atlas-component-popover-body-text"
   ],
   "ai": {
     "usageHints": [
