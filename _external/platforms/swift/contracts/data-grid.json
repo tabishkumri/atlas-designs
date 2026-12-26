@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "data-grid",
- "atlas": "2.39",
+ "atlas": "2.40",
  "status": "stable",
  "root": {
   "selector": ".atlas-data-grid__select-cell",

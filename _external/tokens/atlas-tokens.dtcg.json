@@ -17757,6 +17757,16 @@
       }
      }
     }
+   },
+   "frame-border": {
+    "$type": "color",
+    "$value": "{color.border.default}",
+    "$description": "Media frame outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-media-frame-border"
+     }
+    }
    }
   },
   "page-header": {

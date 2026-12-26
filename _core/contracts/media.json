@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "media",
   "version": "1.0.0",
-  "atlas": "2.39",
+  "atlas": "2.40",
   "status": "stable",
   "description": "Video, audio and embedded content in a consistent frame, with captions, transcripts and a fallback for every format.",
   "root": {
@@ -63,7 +63,16 @@
   },
   "states": {
     "none": {
-      "selector": "static: the frame has no state of its own; the player inside keeps the browser’s"
+      "selector": "static: the frame has no state of its own; the player inside keeps the browser controls"
+    },
+    "ratio": {
+      "selector": "data-ratio 4-3, 1-1, 9-16 or a4 sets the frame shape; unset is 16 by 9"
+    },
+    "audio": {
+      "selector": "an audio element inside the figure takes the full width without the ratio frame"
+    },
+    "transcript": {
+      "selector": "the transcript is a native details element; open shows the text under the summary at the prose measure"
     }
   },
   "a11y": {
@@ -95,7 +104,8 @@
       "1.4.2",
       "2.1.1",
       "2.2.2",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3"
     ],
     "minTarget": "n/a, no Atlas control: the player uses the browser’s own controls",
     "notes": [
@@ -109,7 +119,8 @@
   "tokens": [
     "--atlas-component-media-frame-bg",
     "--atlas-component-media-caption-text",
-    "--atlas-component-media-transcript-text"
+    "--atlas-component-media-transcript-text",
+    "--atlas-component-media-frame-border"
   ],
   "ai": {
     "usageHints": [

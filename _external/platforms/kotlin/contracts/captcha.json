@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "captcha",
- "atlas": "2.39",
+ "atlas": "2.40",
  "status": "stable",
  "root": {
   "selector": ".atlas-captcha",

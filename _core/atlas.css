@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.39: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.40: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2067,6 +2067,7 @@
     --atlas-component-media-frame-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-media-caption-text: var(--atlas-color-text-secondary);
     --atlas-component-media-transcript-text: var(--atlas-color-text-link);
+    --atlas-component-media-frame-border: var(--atlas-color-border-default);
     --atlas-component-page-header-root-border: var(--atlas-color-border-subtle);
     --atlas-component-page-header-breadcrumb-text: var(--atlas-color-text-secondary);
     --atlas-component-page-header-eyebrow-text: var(--atlas-color-text-brand);
@@ -9734,7 +9735,7 @@
     overflow: hidden;
     aspect-ratio: var(--atlas-media-ratio, 16 / 9);
     border-radius: var(--atlas-radius-control);
-    border: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-default) solid var(--atlas-component-media-frame-border);
     background: var(--atlas-component-media-frame-bg);
   }
   .atlas-media__frame > :is(video, iframe, object, embed, img, canvas) {
@@ -9752,13 +9753,13 @@
   .atlas-media__caption { color: var(--atlas-component-media-caption-text); font-size: var(--atlas-typography-label-medium-size); line-height: var(--atlas-typography-label-medium-leading); letter-spacing: var(--atlas-typography-label-medium-tracking); }
   .atlas-media__fallback {
     padding: var(--atlas-density-space-px16);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-media-caption-text);
   }
-  .atlas-media__transcript > summary { cursor: pointer; color: var(--atlas-component-media-transcript-text); font-size: var(--atlas-typography-body-small-size); min-block-size: var(--atlas-size-icon-lg); display: inline-flex; align-items: center; }
+  .atlas-media__transcript > summary { cursor: pointer; color: var(--atlas-component-media-transcript-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); min-block-size: var(--atlas-size-icon-lg); display: inline-flex; align-items: center; }
   .atlas-media__transcript > :not(summary) {
     margin-block-start: var(--atlas-density-space-px8);
     max-inline-size: var(--atlas-container-prose);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-media-caption-text);
   }
 }
 

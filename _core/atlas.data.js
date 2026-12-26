@@ -32938,7 +32938,19 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "none",
-     "how": "static: the frame has no state of its own; the player inside keeps the browser’s"
+     "how": "static: the frame has no state of its own; the player inside keeps the browser controls"
+    },
+    {
+     "name": "ratio",
+     "how": "data-ratio 4-3, 1-1, 9-16 or a4 sets the frame shape; unset is 16 by 9"
+    },
+    {
+     "name": "audio",
+     "how": "an audio element inside the figure takes the full width without the ratio frame"
+    },
+    {
+     "name": "transcript",
+     "how": "the transcript is a native details element; open shows the text under the summary at the prose measure"
     }
    ],
    "doDont": {
@@ -32980,10 +32992,9 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-none",
-    "--atlas-color-border-default",
-    "--atlas-color-text-secondary",
     "--atlas-component-media-caption-text",
     "--atlas-component-media-frame-bg",
+    "--atlas-component-media-frame-border",
     "--atlas-component-media-transcript-text",
     "--atlas-container-prose",
     "--atlas-density-space-px16",
@@ -32991,6 +33002,7 @@ window.ATLAS_DATA = {
     "--atlas-media-ratio",
     "--atlas-radius-control",
     "--atlas-size-icon-lg",
+    "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
@@ -33011,7 +33023,8 @@ window.ATLAS_DATA = {
      "1.4.2",
      "2.1.1",
      "2.2.2",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "notes": [
      "Native controls are keyboard and screen-reader accessible",
@@ -36916,7 +36929,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 845,
+   "componentTokens": 846,
    "contracts": 116
   }
  },
@@ -37743,6 +37756,11 @@ window.ATLAS_DATA = {
    "version": "2.39",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.39: component review fixes for list (100 of 116). Five new component tokens cover the bordered outline, row dividers, hover fill, current row fill and start bar; title and trailing value read existing list tokens; meta takes the body-small tracking; the 24px link floor uses the target-min token; the current row bar mirrors in right-to-left pages; states read as prose; the WCAG list gains 1.4.3 and 2.4.7, the name comes from aria-label or aria-labelledby with those props in the contract, the keyboard map adds Enter and Space, and Do/Don't, hints and one example name are corrected."
+  },
+  {
+   "version": "2.40",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.40: component review fixes for media (101 of 116). One new component token covers the frame outline (the fallback and transcript body read the caption ink token); the transcript summary takes the body-small leading; states read as prose and cover static, ratio, audio and transcript; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {
