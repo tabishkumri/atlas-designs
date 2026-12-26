@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "toolbar",
- "atlas": "1.121.0",
+ "atlas": "1.122.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-toolbar",
@@ -51,13 +51,19 @@
  },
  "states": {
   "pressed": {
-   "selector": "[aria-pressed=true]"
+   "selector": "aria-pressed=\"true\" on a toolbar button: selected fill, primary ink and a brand outline"
   },
   "disabled": {
-   "selector": "[aria-disabled=true]"
+   "selector": "aria-disabled=\"true\" on a button: disabled ink, no fill, not-allowed cursor"
+  },
+  "hover and pressed": {
+   "selector": "the button takes the ghost hover fill and the ghost active fill while pressed"
   },
   "sticky at the block end": {
-   "selector": ".atlas-toolbar[data-sticky] stays in view at the end of its scroll container, with the sticky elevation, and keeps its place in the source order"
+   "selector": "data-sticky keeps the toolbar in view at the end of its scroll container with the sticky lift, and keeps its place in the source order"
+  },
+  "orientation": {
+   "selector": "aria-orientation=\"vertical\" stacks the groups and turns the separators into horizontal rules"
   }
  },
  "slots": {
@@ -126,7 +132,9 @@
    "2.4.3",
    "2.5.8",
    "4.1.2",
-   "2.4.11"
+   "2.4.11",
+   "1.4.3",
+   "1.4.11"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
@@ -151,6 +159,41 @@
    "ref": "--atlas-component-toolbar-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-toolbar-shadow",
+   "semantic": "elevation.2",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-toolbar-button-text",
+   "semantic": "color.action.ghost.text",
+   "token": "colorActionGhostText"
+  },
+  {
+   "ref": "--atlas-component-toolbar-button-bg-hover",
+   "semantic": "color.action.ghost.bg-hover",
+   "token": "colorActionGhostBgHover"
+  },
+  {
+   "ref": "--atlas-component-toolbar-button-bg-active",
+   "semantic": "color.action.ghost.bg-active",
+   "token": "colorActionGhostBgActive"
+  },
+  {
+   "ref": "--atlas-component-toolbar-button-bg-pressed",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-toolbar-button-border-pressed",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-toolbar-button-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
   }
  ]
 }

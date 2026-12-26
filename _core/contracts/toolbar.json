@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "toolbar",
   "version": "1.0.0",
-  "atlas": "1.121.0",
+  "atlas": "1.122.0",
   "status": "stable",
-  "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, -aware, horizontal or vertical.",
+  "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, right-to-left aware, horizontal or vertical.",
   "root": {
     "selector": ".atlas-toolbar",
     "el": [
@@ -67,13 +67,19 @@
   },
   "states": {
     "pressed": {
-      "selector": "[aria-pressed=true]"
+      "selector": "aria-pressed=\"true\" on a toolbar button: selected fill, primary ink and a brand outline"
     },
     "disabled": {
-      "selector": "[aria-disabled=true]"
+      "selector": "aria-disabled=\"true\" on a button: disabled ink, no fill, not-allowed cursor"
+    },
+    "hover and pressed": {
+      "selector": "the button takes the ghost hover fill and the ghost active fill while pressed"
     },
     "sticky at the block end": {
-      "selector": ".atlas-toolbar[data-sticky] stays in view at the end of its scroll container, with the sticky elevation, and keeps its place in the source order"
+      "selector": "data-sticky keeps the toolbar in view at the end of its scroll container with the sticky lift, and keeps its place in the source order"
+    },
+    "orientation": {
+      "selector": "aria-orientation=\"vertical\" stacks the groups and turns the separators into horizontal rules"
     }
   },
   "a11y": {
@@ -111,7 +117,9 @@
       "2.4.3",
       "2.5.8",
       "4.1.2",
-      "2.4.11"
+      "2.4.11",
+      "1.4.3",
+      "1.4.11"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -125,7 +133,14 @@
   "tokens": [
     "--atlas-component-toolbar-root-bg",
     "--atlas-component-toolbar-root-text",
-    "--atlas-component-toolbar-root-border"
+    "--atlas-component-toolbar-root-border",
+    "--atlas-component-toolbar-shadow",
+    "--atlas-component-toolbar-button-text",
+    "--atlas-component-toolbar-button-bg-hover",
+    "--atlas-component-toolbar-button-bg-active",
+    "--atlas-component-toolbar-button-bg-pressed",
+    "--atlas-component-toolbar-button-border-pressed",
+    "--atlas-component-toolbar-button-text-disabled"
   ],
   "ai": {
     "usageHints": [

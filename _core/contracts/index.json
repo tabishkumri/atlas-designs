@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "1.121.0",
+  "atlas": "1.122.0",
   "count": 116,
   "contracts": [
     {
@@ -1035,7 +1035,7 @@
         ]
       },
       "file": "_core/contracts/toolbar.json",
-      "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, -aware, horizontal or vertical."
+      "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, right-to-left aware, horizontal or vertical."
     },
     {
       "name": "tooltip",

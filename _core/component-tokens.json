@@ -7100,6 +7100,78 @@
      }
     }
    }
+  },
+  "shadow": {
+   "$type": "shadow",
+   "$value": "{elevation.2}",
+   "$description": "Sticky toolbar lift.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-toolbar-shadow"
+    }
+   }
+  },
+  "button": {
+   "text": {
+    "$type": "color",
+    "$value": "{color.action.ghost.text}",
+    "$description": "Toolbar button ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toolbar-button-text"
+     }
+    }
+   },
+   "bg-hover": {
+    "$type": "color",
+    "$value": "{color.action.ghost.bg-hover}",
+    "$description": "Toolbar button hover fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toolbar-button-bg-hover"
+     }
+    }
+   },
+   "bg-active": {
+    "$type": "color",
+    "$value": "{color.action.ghost.bg-active}",
+    "$description": "Toolbar button pressed fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toolbar-button-bg-active"
+     }
+    }
+   },
+   "bg-pressed": {
+    "$type": "color",
+    "$value": "{color.bg.selected}",
+    "$description": "Toggled button fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toolbar-button-bg-pressed"
+     }
+    }
+   },
+   "border-pressed": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Toggled button outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toolbar-button-border-pressed"
+     }
+    }
+   },
+   "text-disabled": {
+    "$type": "color",
+    "$value": "{color.text.disabled}",
+    "$description": "Disabled button ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toolbar-button-text-disabled"
+     }
+    }
+   }
   }
  },
  "tour": {

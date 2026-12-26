@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.121.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.122.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1941,6 +1941,13 @@
     --atlas-component-toolbar-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-toolbar-root-text: var(--atlas-color-text-primary);
     --atlas-component-toolbar-root-border: var(--atlas-color-border-default);
+    --atlas-component-toolbar-shadow: var(--atlas-elevation-2);
+    --atlas-component-toolbar-button-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-toolbar-button-bg-hover: var(--atlas-color-action-ghost-bg-hover);
+    --atlas-component-toolbar-button-bg-active: var(--atlas-color-action-ghost-bg-active);
+    --atlas-component-toolbar-button-bg-pressed: var(--atlas-color-bg-selected);
+    --atlas-component-toolbar-button-border-pressed: var(--atlas-color-action-primary-bg);
+    --atlas-component-toolbar-button-text-disabled: var(--atlas-color-text-disabled);
     --atlas-component-tour-card-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-tour-card-text: var(--atlas-color-text-primary);
     --atlas-component-tour-body-text: var(--atlas-color-text-secondary);
@@ -8397,7 +8404,7 @@
     position: sticky;
     inset-block-end: var(--atlas-density-space-px8);
     z-index: var(--atlas-layer-dropdown);
-    box-shadow: var(--atlas-elevation-2);
+    box-shadow: var(--atlas-component-toolbar-shadow);
   }
   menu.atlas-toolbar { margin: 0; list-style: none; }
   .atlas-toolbar > li { display: contents; }
@@ -8410,7 +8417,7 @@
     inline-size: 0;
     margin-inline: var(--atlas-density-space-px4);
     border: var(--atlas-border-none);
-    border-inline-start: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border-inline-start: var(--atlas-border-default) solid var(--atlas-component-toolbar-root-border);
   }
   .atlas-toolbar[aria-orientation="vertical"] .atlas-toolbar__separator {
     inline-size: auto;
@@ -8418,7 +8425,7 @@
     margin-inline: 0;
     margin-block: var(--atlas-density-space-px4);
     border-inline-start: 0;
-    border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border-block-start: var(--atlas-border-default) solid var(--atlas-component-toolbar-root-border);
   }
 
   /* Plain toolbar buttons. Atlas buttons placed inside a toolbar keep their own styling. */
@@ -8436,14 +8443,14 @@
     border: var(--atlas-border-default) solid transparent;
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-action-ghost-text);
+    color: var(--atlas-component-toolbar-button-text);
     font: inherit;
     cursor: pointer;
   }
-  .atlas-toolbar__button:hover { background: var(--atlas-color-action-ghost-bg-hover); }
-  .atlas-toolbar__button:active { background: var(--atlas-color-action-ghost-bg-active); }
-  .atlas-toolbar__button[aria-pressed="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); border-color: var(--atlas-color-action-primary-bg); }
-  .atlas-toolbar__button[aria-disabled="true"] { color: var(--atlas-color-text-disabled); cursor: not-allowed; background: transparent; }
+  .atlas-toolbar__button:hover { background: var(--atlas-component-toolbar-button-bg-hover); }
+  .atlas-toolbar__button:active { background: var(--atlas-component-toolbar-button-bg-active); }
+  .atlas-toolbar__button[aria-pressed="true"] { background: var(--atlas-component-toolbar-button-bg-pressed); color: var(--atlas-component-toolbar-root-text); border-color: var(--atlas-component-toolbar-button-border-pressed); }
+  .atlas-toolbar__button[aria-disabled="true"] { color: var(--atlas-component-toolbar-button-text-disabled); cursor: not-allowed; background: transparent; }
   .atlas-toolbar__button svg { inline-size: var(--atlas-size-icon-md); block-size: var(--atlas-size-icon-md); }
 
   @media (pointer: coarse) {

@@ -6170,7 +6170,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-2",
    "l": "semantic",
    "t": "shadow",
-   "d": "Sticky headers and toolbars lifted over scrolling content. Used by fab and toolbar.",
+   "d": "Sticky headers and toolbars lifted over scrolling content. Used by fab.",
    "m": {
     "theme:light": [
      "",
@@ -28916,7 +28916,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "toolbar",
    "jsEnhancer": "toolbar",
-   "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, -aware, horizontal or vertical.",
+   "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, right-to-left aware, horizontal or vertical.",
    "native": "APG Toolbar; native menu (a list of commands) or div",
    "js": "progressive",
    "anatomy": [
@@ -28957,34 +28957,40 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "pressed",
-     "how": "[aria-pressed=true]"
+     "how": "aria-pressed=\"true\" on a toolbar button: selected fill, primary ink and a brand outline"
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=true]"
+     "how": "aria-disabled=\"true\" on a button: disabled ink, no fill, not-allowed cursor"
+    },
+    {
+     "name": "hover and pressed",
+     "how": "the button takes the ghost hover fill and the ghost active fill while pressed"
     },
     {
      "name": "sticky at the block end",
-     "how": ".atlas-toolbar[data-sticky] stays in view at the end of its scroll container, with the sticky elevation, and keeps its place in the source order"
+     "how": "data-sticky keeps the toolbar in view at the end of its scroll container with the sticky lift, and keeps its place in the source order"
+    },
+    {
+     "name": "orientation",
+     "how": "aria-orientation=\"vertical\" stacks the groups and turns the separators into horizontal rules"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-none",
-    "--atlas-color-action-ghost-bg-active",
-    "--atlas-color-action-ghost-bg-hover",
-    "--atlas-color-action-ghost-text",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-selected",
-    "--atlas-color-border-default",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
+    "--atlas-component-toolbar-button-bg-active",
+    "--atlas-component-toolbar-button-bg-hover",
+    "--atlas-component-toolbar-button-bg-pressed",
+    "--atlas-component-toolbar-button-border-pressed",
+    "--atlas-component-toolbar-button-text",
+    "--atlas-component-toolbar-button-text-disabled",
     "--atlas-component-toolbar-root-bg",
     "--atlas-component-toolbar-root-border",
     "--atlas-component-toolbar-root-text",
+    "--atlas-component-toolbar-shadow",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
-    "--atlas-elevation-2",
     "--atlas-layer-dropdown",
     "--atlas-radius-control",
     "--atlas-radius-surface",
@@ -29009,7 +29015,9 @@ window.ATLAS_DATA = {
      "2.4.3",
      "2.5.8",
      "4.1.2",
-     "2.4.11"
+     "2.4.11",
+     "1.4.3",
+     "1.4.11"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -36693,7 +36701,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 762,
+   "componentTokens": 769,
    "contracts": 116
   }
  },
@@ -37430,6 +37438,11 @@ window.ATLAS_DATA = {
    "version": "1.121.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.121.0: component review fixes for toggletip (82 of 116). Four new component tokens cover the trigger hover and active fills, the content outline and the content lift; states read as prose and cover open, hover and pressed, placed, motion and the popover fallback; the WCAG list gains 1.4.3 and 2.4.7."
+  },
+  {
+   "version": "1.122.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.122.0: component review fixes for toolbar (83 of 116). Seven new component tokens cover the sticky lift, the button ink, hover, active, toggled and disabled states and the toggled outline (the separator line and the toggled ink read the existing root border and root text tokens); the description no longer carries the truncated dash-aware phrase and now says right-to-left aware; states read as prose and cover pressed, disabled, hover and pressed, sticky and orientation; the WCAG list gains 1.4.3 and 1.4.11."
   }
  ],
  "colorPalettes": {
