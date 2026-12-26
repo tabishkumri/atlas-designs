@@ -1,6 +1,8 @@
 # Atlas Design: component review notes (34)
 
-Entry for search-field (34 of 116), reviewed 25 Dec 2026 at Atlas 1.67.8, main `d8ca820` (1.67.8). Its findings are all open: the review ran while the MacBook is off for the macOS reinstall (last seen 24 Dec 2026 21:21 UTC), and every code fix needs `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts and the docs, which the GitHub API route cannot do. The automation state carries cursor 34; next: segmented-control (35 of 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. The previous pass's commit `d8ca820` (review 33, rating) is verified: its `ci` job succeeded (run 51696130263, completed 00:49:48Z).
+Entry for search-field (34 of 116), reviewed 25 Dec 2026 at Atlas 1.67.8, main `d8ca820` (1.67.8). At review, its findings were all open: the review ran while the MacBook is off for the macOS reinstall (last seen 24 Dec 2026 21:21 UTC), and every code fix needs `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts and the docs, which the GitHub API route cannot do. The automation state carries cursor 34; next: segmented-control (35 of 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. The previous pass's commit `d8ca820` (review 33, rating) is verified: its `ci` job succeeded (run 51696130263, completed 00:49:48Z).
+
+Resolution: applied in Atlas Design 1.74.0 (commit `0026f45b`, tag `v1.74.0`). Findings F1-F13 are fixed; F14 is applied by regenerating the four native contracts, with the systemic native-role note left open below.
 
 ## 34. search-field (reviewed 25 Dec 2026)
 
@@ -32,6 +34,8 @@ const doClear = (source) => {
 
 and in section 16 make the clear rules skip a disabled button: `.atlas-search-field__clear:hover:not(:disabled) { ... }`, `.atlas-search-field__clear:active:not(:disabled) { ... }`, and `.atlas-search-field__clear:disabled { cursor: not-allowed; }`. No-JS authors get the same guard in CSS: `.atlas-search-field__input:disabled ~ .atlas-search-field__clear { pointer-events: none; opacity: var(--atlas-state-disabled); }` (add `--atlas-state-disabled` to the spec `tokens` list if used).
 
+Status: fixed in 1.74.0 (0026f45b). `locked()` blocks Escape and the clear button for read-only and disabled inputs, `sync` sets `clear.disabled` from the input, and section 16 skips hover and active on a disabled clear, gives it a not-allowed cursor and makes a disabled input's clear inert in pure CSS.
+
 ### F2 (medium, CSS and layout): typed text runs under the clear button at `lg` and on coarse pointers
 
 The input reserves a fixed `padding-inline-end: calc(var(--atlas-size-icon-lg) + var(--atlas-density-space-px8))` = 32px whatever the size, while the clear button grows with the height: at `md` it is `max(40 - 8, 24)` = 32px inset 4px (ends 36px from the inline end, a 4px gap), but at `lg` it is `max(48 - 8, 24)` = 40px inset 4px (spans 44px, overlapping the text area by 12px), and on coarse pointers it is 44px at `inset-inline-end: 0` (spanning 44px, overlapping by 12px). Long text sits behind the button at `lg` and on touch. Fix: drive both from one local size.
@@ -46,6 +50,8 @@ The input reserves a fixed `padding-inline-end: calc(var(--atlas-size-icon-lg) +
 ```
 
 The tokens this uses are already in the spec list; no visual change at `md` comfortable density.
+
+Status: fixed in 1.74.0 (0026f45b). One `--_clear` custom property drives the clear button size and the input's inline-end padding, and becomes the 44px tap target on coarse pointers.
 
 ### F3 (medium, JS lifecycle): teardown leaves the generated clear button and its label behind, and the button state goes stale
 
@@ -72,6 +78,8 @@ return () => {
 };
 ```
 
+Status: fixed in 1.74.0 (0026f45b). The enhancer records whether it created the button or named it and reverses both on teardown, re-syncs on `change` and `search` as well as `input`, and keeps the clear button in step with the disabled state.
+
 ### F4 (medium, semantics and tokens): the input uses the heading-h6 role for typed text
 
 `.atlas-search-field__input` sets `font-family: heading-h6-family; font-size: heading-h6-size; font-weight: heading-h6-weight; line-height: heading-h6-leading`, which is Inter 14px / weight 600 / 22px with no letter-spacing: headings-role, semibold. The `sm` and `lg` rules override only size and leading, so the placeholder and every typed character stay semibold at all three sizes. text-field and textarea use `body-base` (14px, weight 400, 22px, tracking), so the same form shows regular text in a text field and bold text in a search field. heading-h6 is also a heading role and a `font-weight` the Atlas rules forbid for styling.
@@ -88,9 +96,13 @@ letter-spacing: var(--atlas-typography-body-base-tracking);
 
 Keep the `sm` override on body-small size and leading (weight 400 is inherited) and the `lg` override on heading-h5 size and leading, exactly as text-field does. In the spec `tokens` list replace `--atlas-typography-heading-h6-family`, `-leading`, `-size`, `-weight` with `--atlas-typography-body-base-family`, `-size`, `-weight`, `-leading`, `-tracking`. (Systemic: see the note below; select and number-field share the heading-h6 style.)
 
+Status: fixed in 1.74.0 (0026f45b). The input uses body-base family, size, weight, leading and tracking; the spec token list swaps the four heading-h6 tokens for the five body-base tokens.
+
 ### F5 (medium, accessibility): the loading state is visual only and the notes never say how to announce it
 
 While loading, `[aria-busy="true"]::before` draws a spinner by fading the glass (`opacity: 0`) and adding a CSS pseudo-element; a pseudo-element with no text is not read. `aria-busy="true"` sits on the form and nothing else tells a screen reader that results are loading, nor where the results will appear. The a11y metadata lists `aria-busy` but the single note says nothing about it. Fix (docs and metadata; the CSS spinner is right): add to `a11y.notes`: "While loading, set aria-busy=\"true\" on the form and state the loading in a polite status region (or Atlas.announce) next to the results; the spinner is decorative"; and state the same in the `loading` state wording (F6).
+
+Status: fixed in 1.74.0 (0026f45b). The a11y notes and the loading state now say to set aria-busy on the form and announce the loading in a polite status region; the spinner stays decorative.
 
 ### F6 (medium, docs accuracy): the states list is incomplete and prints prose where a selector belongs
 
@@ -104,11 +116,15 @@ Section 16 styles `[aria-invalid="true"], :user-invalid` (danger outline), `[rea
 - `hover`: `:hover` — the outline darkens (not on disabled or read-only)
 - `focus`: `:focus-visible` — the global 2px focus ring
 
+Status: fixed in 1.74.0 (0026f45b). The states are rewritten as selector plus prose: loading, invalid, disabled, read only, empty, hover and focus.
+
 ### F7 (medium, accessibility metadata): the landmark's accessible name cannot come from text, and aria-labelledby is missing
 
 `a11y.name.from` is `["text", "aria-label"]` and `a11y.aria` is `["aria-busy", "aria-label"]`. The root is `form[role=search]` (a landmark; `<search>` is the same landmark), and a landmark takes its name only from author attributes (`aria-label`, `aria-labelledby`), never from its content; only the `searchbox` input inside it takes its name from a `<label>` or `aria-label`. As printed, the contract tells a generator that the landmark can be named from text, and `aria-labelledby` is missing from both the aria list and the contract props (the same class recorded on rating F5 and radio-group F4). The WCAG list `1.3.5, 2.1.1, 2.5.8, 3.3.2, 4.1.2` also omits `1.4.11` (input border, icon and focus contrast, which text-field and select claim) and `2.4.7` (the clear button's focus ring).
 
 Fix: `a11y.name.from: ["aria-label", "aria-labelledby"]`; `a11y.aria` add `aria-labelledby`, `aria-describedby`, `aria-invalid`; `a11y.wcag` add `1.4.11`, `2.4.7`. Replace the note with two: "Name the search landmark with aria-label (or aria-labelledby) on the form, or use a <search> element; name the input with a <label> or aria-label" and "The clear button needs its own name: Clear search, or data-atlas-label-clear". These print in the docs Accessibility line and flow to the contracts on rebuild.
+
+Status: fixed in 1.74.0 (0026f45b). `a11y.nameFrom` is `['aria-label', 'aria-labelledby']`, `a11y.aria` adds aria-labelledby, aria-describedby and aria-invalid, WCAG adds 1.4.11 and 2.4.7, and the notes are split as asked.
 
 ### F8 (medium, contract and API surface): the input's attributes and the clear-label hook are missing from the contract
 
@@ -116,11 +132,15 @@ The contract's props hold only `data-size`, `aria-busy` and `aria-label`. Everyt
 
 Fix: the builder pass for plain HTML attributes (shared); then document `data-atlas-label-clear` in the spec notes ("The script names a generated or unnamed clear button Clear search; set data-atlas-label-clear on the form or an ancestor to translate it") and add the translated example from F9. Rebuild.
 
+Status: fixed in 1.74.0 (0026f45b). `api.attributes` lists data-size, action, method, name, value, placeholder, autocomplete, enterkeyhint, disabled, readonly, aria-label, aria-labelledby, aria-describedby, aria-invalid, aria-busy and data-atlas-label-clear, so the core and four native contracts carry them; data-atlas-label-clear is documented in the notes and shown in the Translated clear label example.
+
 ### F9 (low, docs and examples): one misleading example hint, and two behaviours have no example
 
 - The "Basic" example's first line is `<p class="atlas-field__hint">Type to show the clear button; Escape clears.</p>` directly inside the example, outside any `.atlas-field` and not tied to the input by `aria-describedby`: on the live page it floats above the field as loose text and screen readers never associate it. Either attach it (`id` + `aria-describedby` on the input) or drop it and put the sentence in the notes.
 - No example shows `data-atlas-label-clear` (e.g. a "Translated clear label" example: the Basic markup with `data-atlas-label-clear="Clear search text"` on the form).
 - No example shows a disabled field with a value (the "Loading and disabled" disabled example is empty, so the clear button is hidden and the F1 fixed path is never demonstrated); give the disabled input a `value` so the disabled state shows with content and no clear.
+
+Status: fixed in 1.74.0 (0026f45b). Basic drops the loose hint paragraph; a Translated clear label example sets data-atlas-label-clear on the form with no clear button; the disabled field in Loading and disabled carries value="invoices".
 
 ### F10 (low, semantic tokens and CSS details)
 
@@ -129,9 +149,13 @@ Fix: the builder pass for plain HTML attributes (shared); then document `data-at
 - The disabled placeholder keeps `--atlas-color-text-placeholder`; text-field also dims `:disabled::placeholder` to `--atlas-color-text-disabled`.
 - The input has no `transition` on border-color/outline-color, while text-field does; add the same two transitions (`--atlas-motion-duration-fast`, `--atlas-motion-easing-standard`).
 
+Status: fixed in 1.74.0 (0026f45b). search-field.input.border-invalid maps to {color.border.danger} and paints both the border and the inset ring, the hover rule skips readonly, the disabled placeholder dims to text.disabled, and the input transitions border and outline colour with the motion duration and easing tokens.
+
 ### F11 (low, component-token docs): the input-text token claims to colour icons
 
 In `_core/component-tokens.json`, `search-field.input.text.$description` reads "Search field input text and icon ink." The token colours typed text only: the glass icon uses `--atlas-color-text-secondary` and the clear button uses `search-field.clear.text`. Change to "Search field typed text." (`search-field.input.bg` "Search field input fill." and `search-field.clear.text` "Search field clear button icon ink." are fine).
+
+Status: fixed in 1.74.0 (0026f45b). search-field.input.text reads "Search field typed text."
 
 ### F12 (low, docs wording): description and Do/Don't
 
@@ -140,9 +164,13 @@ In `_core/component-tokens.json`, `search-field.input.text.$description` reads "
 - Add a Don't: "Put the clear button before the input: the :placeholder-shown rule only hides a following sibling".
 - Notes add: Escape clears only while the caret is in the input (not from the clear button); the clear button is added by the script if missing and named Clear search unless it already has a name (`data-atlas-label-clear` translates it); read-only and disabled fields ignore Escape and the clear button; clearing dispatches native `input` and `change` on the input and emits `atlas:change` with `{ value: "", source }`, `source` being `escape` or `button`.
 
+Status: fixed in 1.74.0 (0026f45b). The description says magnifying-glass icon; the Do's say where the clear button goes and why; the Don't is added; the notes cover Escape scope, the generated clear name and data-atlas-label-clear, locked fields and the atlas:change sources.
+
 ### F13 (low, keyboard and events docs)
 
 The keyboard table lists only Enter (Submit) and Escape (Clear the text). Add: `Tab`: moves from the input to the clear button while it is shown (and on to the next control); `Enter / Space`: on the clear button, clears. Scope Escape to the input, as in F12. The event detail is documented as `{value, source}` but the two source values (`escape`, `button`) are never listed; list them in the notes.
+
+Status: fixed in 1.74.0 (0026f45b). Keyboard adds Tab and Enter / Space on the clear button and scopes Escape to the input; the event detail lists the escape and button sources.
 
 ### F14 (low, native contracts)
 
@@ -157,3 +185,5 @@ The four platform contracts map the roles and tokens correctly (Flutter `TextFie
 - Native contracts still carry web-only notes (F14, fab F8); rebuild the four after the spec notes change.
 
 Proof: not run this pass in a browser or a build (the MacBook is off for the macOS reinstall, last seen 24 Dec 2026 21:21 UTC, and every fix above needs `node _core/build.mjs`). The docs commit that adds this file is the only new check run; the findings stay open until they are applied, built, proved and their CI is green. Previous commit `d8ca820` verified this run: `ci` job success (run 51696130263, completed 00:49:48Z).
+
+Status: fixed in 1.74.0 (0026f45b). The four native contracts were regenerated from the new props and split notes; the systemic native-role note stays open below.
