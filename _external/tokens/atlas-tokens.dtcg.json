@@ -9933,6 +9933,106 @@
       "cssVar": "--atlas-component-card-accent-border"
      }
     }
+   },
+   "border": {
+    "$type": "color",
+    "$value": "{color.border.default}",
+    "$description": "Card outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-card-border"
+     }
+    }
+   },
+   "text": {
+    "$type": "color",
+    "$value": "{color.text.primary}",
+    "$description": "Card and title ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-card-text"
+     }
+    }
+   },
+   "raised-bg": {
+    "$type": "color",
+    "$value": "{color.bg.surface-raised}",
+    "$description": "Raised card fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-card-raised-bg"
+     }
+    }
+   },
+   "filled-bg": {
+    "$type": "color",
+    "$value": "{color.bg.surface-sunken}",
+    "$description": "Filled card and media fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-card-filled-bg"
+     }
+    }
+   },
+   "text-secondary": {
+    "$type": "color",
+    "$value": "{color.text.secondary}",
+    "$description": "Subtitle, meta and body ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-card-text-secondary"
+     }
+    }
+   },
+   "focus-ring": {
+    "$type": "color",
+    "$value": "{color.border.focus}",
+    "$description": "Interactive card focus ring.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-card-focus-ring"
+     }
+    }
+   },
+   "inverse-border": {
+    "$type": "color",
+    "$value": "{color.border.inverse}",
+    "$description": "Inverse card outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-card-inverse-border"
+     }
+    }
+   },
+   "inverse-text-secondary": {
+    "$type": "color",
+    "$value": "{color.text.inverse-secondary}",
+    "$description": "Inverse subtitle, meta and body ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-card-inverse-text-secondary"
+     }
+    }
+   },
+   "inverse-hover-bg": {
+    "$type": "color",
+    "$value": "{color.bg.inverse-subtle}",
+    "$description": "Inverse interactive card fill on hover.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-card-inverse-hover-bg"
+     }
+    }
+   },
+   "focus-ring-inverse": {
+    "$type": "color",
+    "$value": "{color.border.focus-on-inverse}",
+    "$description": "Interactive card focus ring on the inverse variant.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-card-focus-ring-inverse"
+     }
+    }
    }
   },
   "alert": {

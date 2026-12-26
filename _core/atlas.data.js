@@ -30405,24 +30405,24 @@ window.ATLAS_DATA = {
     "--atlas-border-emphasis",
     "--atlas-border-none",
     "--atlas-card-media-ratio",
-    "--atlas-color-bg-inverse-subtle",
-    "--atlas-color-bg-surface-raised",
-    "--atlas-color-bg-surface-sunken",
-    "--atlas-color-border-default",
-    "--atlas-color-border-focus",
-    "--atlas-color-border-focus-on-inverse",
-    "--atlas-color-border-inverse",
-    "--atlas-color-text-inverse-secondary",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
     "--atlas-component-card-accent-bg",
     "--atlas-component-card-accent-border",
+    "--atlas-component-card-border",
+    "--atlas-component-card-filled-bg",
+    "--atlas-component-card-focus-ring",
+    "--atlas-component-card-focus-ring-inverse",
     "--atlas-component-card-hover-bg",
     "--atlas-component-card-inverse-bg",
+    "--atlas-component-card-inverse-border",
+    "--atlas-component-card-inverse-hover-bg",
     "--atlas-component-card-inverse-text",
+    "--atlas-component-card-inverse-text-secondary",
+    "--atlas-component-card-raised-bg",
     "--atlas-component-card-surface-bg",
     "--atlas-component-card-surface-border",
     "--atlas-component-card-surface-elevation",
+    "--atlas-component-card-text",
+    "--atlas-component-card-text-secondary",
     "--atlas-density-gap-control",
     "--atlas-density-space-0",
     "--atlas-density-space-px16",
@@ -30453,7 +30453,8 @@ window.ATLAS_DATA = {
     "wcag": [
      "1.4.11",
      "2.4.7",
-     "2.5.8"
+     "2.5.8",
+     "1.4.3"
     ],
     "notes": [
      "Only the title link stretches (single tab stop)",
@@ -30513,16 +30514,24 @@ window.ATLAS_DATA = {
    ],
    "states": [
     {
-     "name": "hover",
-     "how": ".atlas-card[data-interactive]:hover fills the card with bg-hover (bg-inverse-subtle on the inverse variant)"
+     "name": "variants",
+     "how": "data-variant outlined (default), raised (surface-raised fill and lift), filled (sunken fill, no outline), inverse (dark surface with inverse ink), accent (brand wash and border) or ghost (no fill or shadow)"
     },
     {
-     "name": "focus-visible",
-     "how": ".atlas-card[data-interactive]:has(... :focus-visible): the ring is drawn on the card, the control keeps a transparent outline"
+     "name": "padding and orientation",
+     "how": "data-pad 0, 2, 6 or 8 sets the inner space; data-orientation horizontal puts the media beside the content and stacks it below the sm breakpoint"
     },
     {
      "name": "interactive",
-     "how": ".atlas-card[data-interactive] stretches the one target over the whole surface"
+     "how": "data-interactive stretches the title link, or a lone action-row control, over the whole surface; the card stays an article and the real control keeps focus, its name and its own ring drawn on the card"
+    },
+    {
+     "name": "hover",
+     "how": "an interactive card fills with the hover fill and lifts 2px when motion is allowed; on the inverse variant the hover fill and ring switch to their inverse pairs"
+    },
+    {
+     "name": "focus-visible",
+     "how": "focus on the stretched control draws the focus ring on the card; the control itself keeps a transparent outline"
     }
    ]
   },
@@ -36771,7 +36780,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 793,
+   "componentTokens": 803,
    "contracts": 116
   }
  },
@@ -37543,6 +37552,11 @@ window.ATLAS_DATA = {
    "version": "2.28",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.28: component review fixes for badge (89 of 116). Thirteen new component tokens cover the brand wash, the four solid tone fills and inks, the solid neutral and brand pair, the outline fill and the ghost brand ink; states read as prose and cover variant, tone, size and wrapping."
+  },
+  {
+   "version": "2.29",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.29: component review fixes for card (90 of 116). Ten new component tokens cover the outline, text, raised and filled fills, secondary ink, focus ring, inverse outline, inverse secondary ink, inverse hover fill and inverse focus ring; states read as prose and cover variants, padding and orientation, interactive, hover and focus; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

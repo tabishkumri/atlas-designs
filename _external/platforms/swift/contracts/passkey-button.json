@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "passkey-button",
- "atlas": "2.28",
+ "atlas": "2.29",
  "status": "stable",
  "root": {
   "selector": "atlas-passkey-button",

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "card",
- "atlas": "2.28",
+ "atlas": "2.29",
  "status": "stable",
  "root": {
   "selector": ".atlas-card",
@@ -79,14 +79,20 @@
   }
  },
  "states": {
-  "hover": {
-   "selector": ".atlas-card[data-interactive]:hover fills the card with bg-hover (bg-inverse-subtle on the inverse variant)"
+  "variants": {
+   "selector": "data-variant outlined (default), raised (surface-raised fill and lift), filled (sunken fill, no outline), inverse (dark surface with inverse ink), accent (brand wash and border) or ghost (no fill or shadow)"
   },
-  "focus-visible": {
-   "selector": ".atlas-card[data-interactive]:has(... :focus-visible): the ring is drawn on the card, the control keeps a transparent outline"
+  "padding and orientation": {
+   "selector": "data-pad 0, 2, 6 or 8 sets the inner space; data-orientation horizontal puts the media beside the content and stacks it below the sm breakpoint"
   },
   "interactive": {
-   "selector": ".atlas-card[data-interactive] stretches the one target over the whole surface"
+   "selector": "data-interactive stretches the title link, or a lone action-row control, over the whole surface; the card stays an article and the real control keeps focus, its name and its own ring drawn on the card"
+  },
+  "hover": {
+   "selector": "an interactive card fills with the hover fill and lifts 2px when motion is allowed; on the inverse variant the hover fill and ring switch to their inverse pairs"
+  },
+  "focus-visible": {
+   "selector": "focus on the stretched control draws the focus ring on the card; the control itself keeps a transparent outline"
   }
  },
  "slots": {
@@ -151,7 +157,8 @@
   "wcag": [
    "1.4.11",
    "2.4.7",
-   "2.5.8"
+   "2.5.8",
+   "1.4.3"
   ],
   "minTarget": "24px: the title link's hit area is the whole card; controls in __actions keep their own",
   "notes": [
@@ -201,6 +208,56 @@
    "ref": "--atlas-component-card-accent-border",
    "semantic": "color.border.brand",
    "token": "colorBorderBrand"
+  },
+  {
+   "ref": "--atlas-component-card-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-card-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-card-raised-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-card-filled-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-card-text-secondary",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-card-focus-ring",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-card-inverse-border",
+   "semantic": "color.border.inverse",
+   "token": "colorBorderInverse"
+  },
+  {
+   "ref": "--atlas-component-card-inverse-text-secondary",
+   "semantic": "color.text.inverse-secondary",
+   "token": "colorTextInverseSecondary"
+  },
+  {
+   "ref": "--atlas-component-card-inverse-hover-bg",
+   "semantic": "color.bg.inverse-subtle",
+   "token": "colorBgInverseSubtle"
+  },
+  {
+   "ref": "--atlas-component-card-focus-ring-inverse",
+   "semantic": "color.border.focus-on-inverse",
+   "token": "colorBorderFocusOnInverse"
   }
  ]
 }

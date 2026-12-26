@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.28: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.29: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1345,6 +1345,16 @@
     --atlas-component-card-inverse-text: var(--atlas-color-text-inverse);
     --atlas-component-card-accent-bg: var(--atlas-color-bg-brand-muted);
     --atlas-component-card-accent-border: var(--atlas-color-border-brand);
+    --atlas-component-card-border: var(--atlas-color-border-default);
+    --atlas-component-card-text: var(--atlas-color-text-primary);
+    --atlas-component-card-raised-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-card-filled-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-card-text-secondary: var(--atlas-color-text-secondary);
+    --atlas-component-card-focus-ring: var(--atlas-color-border-focus);
+    --atlas-component-card-inverse-border: var(--atlas-color-border-inverse);
+    --atlas-component-card-inverse-text-secondary: var(--atlas-color-text-inverse-secondary);
+    --atlas-component-card-inverse-hover-bg: var(--atlas-color-bg-inverse-subtle);
+    --atlas-component-card-focus-ring-inverse: var(--atlas-color-border-focus-on-inverse);
     --atlas-component-alert-info-bg: var(--atlas-color-status-info-solid-bg);
     --atlas-component-alert-info-on: var(--atlas-color-status-info-solid-text);
     --atlas-component-alert-info-text: var(--atlas-color-status-info-text);
@@ -8728,7 +8738,7 @@
 @layer atlas.components {
   .atlas-card {
     --_bg: var(--atlas-component-card-surface-bg);
-    --_bd: var(--atlas-color-border-default);
+    --_bd: var(--atlas-component-card-border);
     --_pad: var(--atlas-density-space-px16);
     position: relative;
     display: flex;
@@ -8738,24 +8748,24 @@
     border: var(--atlas-border-default) solid var(--_bd);
     border-radius: var(--atlas-radius-surface);
     background: var(--_bg);
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-card-text);
     transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard),
       border-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard),
       outline-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard),
       translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-decelerate);
   }
-  .atlas-card[data-variant="raised"] { --_bg: var(--atlas-color-bg-surface-raised); --_bd: var(--atlas-component-card-surface-border); box-shadow: var(--atlas-component-card-surface-elevation); }
-  .atlas-card[data-variant="filled"] { --_bg: var(--atlas-color-bg-surface-sunken); --_bd: transparent; }
+  .atlas-card[data-variant="raised"] { --_bg: var(--atlas-component-card-raised-bg); --_bd: var(--atlas-component-card-surface-border); box-shadow: var(--atlas-component-card-surface-elevation); }
+  .atlas-card[data-variant="filled"] { --_bg: var(--atlas-component-card-filled-bg); --_bd: transparent; }
   .atlas-card[data-pad="0"] { --_pad: var(--atlas-density-space-0); }
   .atlas-card[data-pad="6"] { --_pad: var(--atlas-density-space-px24); }
 
-  .atlas-card__media { flex: none; overflow: hidden; aspect-ratio: var(--atlas-card-media-ratio, 16 / 9); background: var(--atlas-color-bg-surface-sunken); }
+  .atlas-card__media { flex: none; overflow: hidden; aspect-ratio: var(--atlas-card-media-ratio, 16 / 9); background: var(--atlas-component-card-filled-bg); }
   .atlas-card__media > :is(img, svg, video) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
   .atlas-card__header { display: flex; flex-direction: column; gap: var(--atlas-density-space-px4); padding: var(--_pad) var(--_pad) 0; }
-  .atlas-card__title { font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); letter-spacing: var(--atlas-typography-heading-h5-tracking); color: var(--atlas-color-text-primary); }
-  .atlas-card__subtitle { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-color-text-secondary); }
-  .atlas-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px8); margin: 0; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
-  .atlas-card__body { flex: 1 1 auto; padding: var(--_pad); color: var(--atlas-color-text-secondary); }
+  .atlas-card__title { font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); letter-spacing: var(--atlas-typography-heading-h5-tracking); color: var(--atlas-component-card-text); }
+  .atlas-card__subtitle { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-component-card-text-secondary); }
+  .atlas-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px8); margin: 0; color: var(--atlas-component-card-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-card__body { flex: 1 1 auto; padding: var(--_pad); color: var(--atlas-component-card-text-secondary); }
   .atlas-card__footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-gap-control); padding: 0 var(--_pad) var(--_pad); }
   /* Anything interactive that must stay separately clickable sits above the stretched link. */
   .atlas-card__actions { position: relative; display: flex; flex-wrap: wrap; gap: var(--atlas-density-gap-control); }
@@ -8783,7 +8793,7 @@
     .atlas-card[data-interactive]:active { translate: 0 0; }
   }
   .atlas-card[data-interactive]:has(:is(.atlas-card__title, .atlas-card__actions) :focus-visible) {
-    outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus);
+    outline: var(--atlas-border-emphasis) solid var(--atlas-component-card-focus-ring);
     outline-offset: var(--atlas-focus-ring-offset);
   }
   .atlas-card[data-interactive] :is(.atlas-card__title, .atlas-card__actions) :focus-visible { outline-color: transparent; }
@@ -8791,17 +8801,17 @@
   /* Inverse card: emphasis on a dark surface in a light page (and the reverse in dark theme). */
   .atlas-card[data-variant="inverse"] {
     --_bg: var(--atlas-component-card-inverse-bg);
-    --_bd: var(--atlas-color-border-inverse);
+    --_bd: var(--atlas-component-card-inverse-border);
     color: var(--atlas-component-card-inverse-text);
   }
   .atlas-card[data-variant="inverse"] .atlas-card__title,
   .atlas-card[data-variant="inverse"] .atlas-card__title :is(a, button) { color: var(--atlas-component-card-inverse-text); }
   .atlas-card[data-variant="inverse"] .atlas-card__subtitle,
   .atlas-card[data-variant="inverse"] .atlas-card__meta,
-  .atlas-card[data-variant="inverse"] .atlas-card__body { color: var(--atlas-color-text-inverse-secondary); }
-  .atlas-card[data-variant="inverse"][data-interactive]:hover { background: var(--atlas-color-bg-inverse-subtle); }
+  .atlas-card[data-variant="inverse"] .atlas-card__body { color: var(--atlas-component-card-inverse-text-secondary); }
+  .atlas-card[data-variant="inverse"][data-interactive]:hover { background: var(--atlas-component-card-inverse-hover-bg); }
   .atlas-card[data-variant="inverse"][data-interactive]:has(:is(.atlas-card__title, .atlas-card__actions) :focus-visible) {
-    outline-color: var(--atlas-color-border-focus-on-inverse);
+    outline-color: var(--atlas-component-card-focus-ring-inverse);
   }
 
   .atlas-card[data-orientation="horizontal"] { flex-direction: row; }
@@ -8816,7 +8826,7 @@
 
   /* 1.56.0: accent and ghost variants, compact and roomy padding. */
   .atlas-card[data-variant="accent"] { --_bg: var(--atlas-component-card-accent-bg); --_bd: var(--atlas-component-card-accent-border); }
-  .atlas-card[data-variant="ghost"] { --_bg: transparent; --_bd: var(--atlas-color-border-default); box-shadow: none; }
+  .atlas-card[data-variant="ghost"] { --_bg: transparent; --_bd: var(--atlas-component-card-border); box-shadow: none; }
   .atlas-card[data-pad="2"] { --_pad: var(--atlas-density-space-px8); }
   .atlas-card[data-pad="8"] { --_pad: var(--atlas-density-space-px32); }
 }
