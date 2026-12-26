@@ -10,6 +10,8 @@ known Linux-vs-macOS fonts only. The tag v1.67.10 is pushed. The GitHub Release 
 yes (queued under the tabishkumri account; the v1.67.9 release action still waits too). The automation state
 carries cursor 44; next: transfer-list (45 of 116).
 
+Resolution: the one open finding (F10, the disabled boundary and dark disabled ink) and the large-size heading role are applied in Atlas Design 1.84.0 (commit `4746b0ce`); the findings fixed in 1.67.10 stay as recorded.
+
 ## 44. toggle-button (reviewed 25 Dec 2026)
 
 Source read at main `7e1a223e` (Atlas 1.67.9): spec in `_core/atlas.data.js`, contract
@@ -154,8 +156,7 @@ disabled fill against the canvas is 1.09:1 light / 2.06:1 dark; disabled text is
 dark (`color.text.disabled` neutral.400 on neutral.700). Same field-family finding as time-picker F4,
 textarea F4, text-field F3, tag-input F3 and switch F4.
 
-Status: open. Recorded candidates: `border.strong` on `bg.disabled` is 3.96:1 light / 5.45:1 dark (3.96:1 /
-7.49:1 against the sunken surface) and a readable dark disabled text role is needed.
+Status: fixed in 1.84.0 (4746b0ce). The disabled outline token now aliases `color.border.strong` (3.96:1 light, 5.45:1 dark on the disabled fill, up from 1.00:1 in both themes) and the disabled ink aliases `color.text.placeholder`, which clears 4.5:1 in both themes (5.84:1 light, 5.45:1 dark) instead of 3.24:1 in dark. `color.text.disabled` stays the recorded disabled role for the components whose reviews kept it; the states prose now names the visible outline and the readable ink.
 
 ### F11 (low, native contracts): they mirrored the 3-token list, old props, selector states and text-only name source
 
