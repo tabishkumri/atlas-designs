@@ -16320,6 +16320,26 @@
        "cssVar": "--atlas-component-toggletip-content-text"
       }
      }
+    },
+    "border": {
+     "$type": "color",
+     "$value": "{color.border.default}",
+     "$description": "Content outline.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggletip-content-border"
+      }
+     }
+    },
+    "shadow": {
+     "$type": "shadow",
+     "$value": "{elevation.3}",
+     "$description": "Content lift above the page.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggletip-content-shadow"
+      }
+     }
     }
    },
    "trigger": {
@@ -16330,6 +16350,26 @@
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-toggletip-trigger-text"
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.action.ghost.bg-hover}",
+     "$description": "Trigger fill on hover.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggletip-trigger-bg-hover"
+      }
+     }
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.action.ghost.bg-active}",
+     "$description": "Trigger fill when open or pressed.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-toggletip-trigger-bg-active"
       }
      }
     }

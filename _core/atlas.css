@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.120.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.121.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1933,7 +1933,11 @@
     --atlas-component-toc-link-current-bg: var(--atlas-color-bg-selected);
     --atlas-component-toggletip-content-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-toggletip-content-text: var(--atlas-color-text-primary);
+    --atlas-component-toggletip-content-border: var(--atlas-color-border-default);
+    --atlas-component-toggletip-content-shadow: var(--atlas-elevation-3);
     --atlas-component-toggletip-trigger-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-toggletip-trigger-bg-hover: var(--atlas-color-action-ghost-bg-hover);
+    --atlas-component-toggletip-trigger-bg-active: var(--atlas-color-action-ghost-bg-active);
     --atlas-component-toolbar-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-toolbar-root-text: var(--atlas-color-text-primary);
     --atlas-component-toolbar-root-border: var(--atlas-color-border-default);
@@ -6929,16 +6933,16 @@
     transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard);
   }
 
-  .atlas-toggletip__trigger:hover { background: var(--atlas-color-action-ghost-bg-hover); }
+  .atlas-toggletip__trigger:hover { background: var(--atlas-component-toggletip-trigger-bg-hover); }
   .atlas-toggletip__trigger[aria-expanded="true"],
-  .atlas-toggletip__trigger:active { background: var(--atlas-color-action-ghost-bg-active); }
+  .atlas-toggletip__trigger:active { background: var(--atlas-component-toggletip-trigger-bg-active); }
   .atlas-toggletip__trigger svg { inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); }
 
   @media (pointer: coarse) {
     .atlas-toggletip__trigger { min-inline-size: var(--atlas-size-tap-target); min-block-size: var(--atlas-size-tap-target); }
   }
 
-  .atlas-toggletip__content { box-sizing: border-box; position: fixed; inset-block: var(--_y, 0) auto; inset-inline: var(--_x, 0) auto; margin: 0; padding: var(--atlas-density-space-px8) var(--atlas-density-space-px12); inline-size: max-content; max-inline-size: min(var(--atlas-toggletip-max-inline-size, 18rem), calc(100vw - var(--atlas-density-space-px16))); max-block-size: var(--_max-block, 100dvh); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-control); background: var(--atlas-component-toggletip-content-bg); color: var(--atlas-component-toggletip-content-text); box-shadow: var(--atlas-elevation-3); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); overflow-wrap: anywhere; overflow: auto; }
+  .atlas-toggletip__content { box-sizing: border-box; position: fixed; inset-block: var(--_y, 0) auto; inset-inline: var(--_x, 0) auto; margin: 0; padding: var(--atlas-density-space-px8) var(--atlas-density-space-px12); inline-size: max-content; max-inline-size: min(var(--atlas-toggletip-max-inline-size, 18rem), calc(100vw - var(--atlas-density-space-px16))); max-block-size: var(--_max-block, 100dvh); border: var(--atlas-border-default) solid var(--atlas-component-toggletip-content-border); border-radius: var(--atlas-radius-control); background: var(--atlas-component-toggletip-content-bg); color: var(--atlas-component-toggletip-content-text); box-shadow: var(--atlas-component-toggletip-content-shadow); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); overflow-wrap: anywhere; overflow: auto; }
 
   .atlas-toggletip__content[data-atlas-ready]:popover-open:not([data-placed]) { visibility: hidden; }
 

@@ -6186,7 +6186,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-3",
    "l": "semantic",
    "t": "shadow",
-   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, select, tag-input, time-picker and toggletip.",
+   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, select, tag-input and time-picker.",
    "m": {
     "theme:light": [
      "",
@@ -28778,21 +28778,37 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": "[aria-expanded=true]"
+     "how": "aria-expanded=\"true\" on the trigger: the content opens in the top layer as a popover, the trigger takes the active fill and the status message is announced"
+    },
+    {
+     "name": "hover and pressed",
+     "how": "the trigger takes the ghost hover fill on hover and the ghost active fill while pressed"
+    },
+    {
+     "name": "placed",
+     "how": "the enhancer positions the content and sets data-placed once it is on screen; until then an open popover stays hidden to avoid a flash at the wrong spot"
+    },
+    {
+     "name": "motion",
+     "how": "when motion is allowed the content fades in; under reduced motion it appears at once"
+    },
+    {
+     "name": "fallback",
+     "how": "without popover support the content shows only while data-state=\"open\""
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-action-ghost-bg-active",
-    "--atlas-color-action-ghost-bg-hover",
-    "--atlas-color-border-default",
     "--atlas-component-toggletip-content-bg",
+    "--atlas-component-toggletip-content-border",
+    "--atlas-component-toggletip-content-shadow",
     "--atlas-component-toggletip-content-text",
+    "--atlas-component-toggletip-trigger-bg-active",
+    "--atlas-component-toggletip-trigger-bg-hover",
     "--atlas-component-toggletip-trigger-text",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
     "--atlas-density-space-px8",
-    "--atlas-elevation-3",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-control",
@@ -28817,7 +28833,9 @@ window.ATLAS_DATA = {
      "1.4.13",
      "2.1.1",
      "2.5.8",
-     "4.1.3"
+     "4.1.3",
+     "1.4.3",
+     "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -36675,7 +36693,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 758,
+   "componentTokens": 762,
    "contracts": 116
   }
  },
@@ -37407,6 +37425,11 @@ window.ATLAS_DATA = {
    "version": "1.120.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.120.0: component review fixes for toc (81 of 116). Four new component tokens cover the boxed fill, the hover fill, the current bar and the current fill (the link ink, current ink and outlines read existing toc tokens); the large size moves from the heading-h6 role to body-base; states read as prose and cover current, hover, focus, collapsed and variants; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "1.121.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.121.0: component review fixes for toggletip (82 of 116). Four new component tokens cover the trigger hover and active fills, the content outline and the content lift; states read as prose and cover open, hover and pressed, placed, motion and the popover fallback; the WCAG list gains 1.4.3 and 2.4.7."
   }
  ],
  "colorPalettes": {
