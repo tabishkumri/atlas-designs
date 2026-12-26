@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "dialog",
- "atlas": "1.107.0",
+ "atlas": "1.108.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-dialog",

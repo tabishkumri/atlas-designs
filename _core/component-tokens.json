@@ -5939,6 +5939,156 @@
       "cssVar": "--atlas-component-progress-circle-root-track"
      }
     }
+   },
+   "fill-success": {
+    "$type": "color",
+    "$value": "{color.status.success.icon}",
+    "$description": "Success tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-progress-circle-root-fill-success"
+     }
+    }
+   },
+   "fill-warning": {
+    "$type": "color",
+    "$value": "{color.status.warning.icon}",
+    "$description": "Warning tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-progress-circle-root-fill-warning"
+     }
+    }
+   },
+   "fill-danger": {
+    "$type": "color",
+    "$value": "{color.status.danger.icon}",
+    "$description": "Danger tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-progress-circle-root-fill-danger"
+     }
+    }
+   },
+   "fill-info": {
+    "$type": "color",
+    "$value": "{color.status.info.icon}",
+    "$description": "Info tone fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-progress-circle-root-fill-info"
+     }
+    }
+   }
+  },
+  "series-1": {
+   "$type": "color",
+   "$value": "{color.dataviz.1}",
+   "$description": "Series 1 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-1"
+    }
+   }
+  },
+  "series-2": {
+   "$type": "color",
+   "$value": "{color.dataviz.2}",
+   "$description": "Series 2 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-2"
+    }
+   }
+  },
+  "series-3": {
+   "$type": "color",
+   "$value": "{color.dataviz.3}",
+   "$description": "Series 3 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-3"
+    }
+   }
+  },
+  "series-4": {
+   "$type": "color",
+   "$value": "{color.dataviz.4}",
+   "$description": "Series 4 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-4"
+    }
+   }
+  },
+  "series-5": {
+   "$type": "color",
+   "$value": "{color.dataviz.5}",
+   "$description": "Series 5 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-5"
+    }
+   }
+  },
+  "series-6": {
+   "$type": "color",
+   "$value": "{color.dataviz.6}",
+   "$description": "Series 6 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-6"
+    }
+   }
+  },
+  "series-7": {
+   "$type": "color",
+   "$value": "{color.dataviz.7}",
+   "$description": "Series 7 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-7"
+    }
+   }
+  },
+  "series-8": {
+   "$type": "color",
+   "$value": "{color.dataviz.8}",
+   "$description": "Series 8 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-8"
+    }
+   }
+  },
+  "series-9": {
+   "$type": "color",
+   "$value": "{color.dataviz.9}",
+   "$description": "Series 9 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-9"
+    }
+   }
+  },
+  "series-10": {
+   "$type": "color",
+   "$value": "{color.dataviz.10}",
+   "$description": "Series 10 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-10"
+    }
+   }
+  },
+  "series-11": {
+   "$type": "color",
+   "$value": "{color.dataviz.11}",
+   "$description": "Series 11 fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-progress-circle-series-11"
+    }
    }
   }
  },

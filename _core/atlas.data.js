@@ -27030,11 +27030,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "determinate",
-     "how": "aria-valuenow and --atlas-progress-value"
+     "how": "aria-valuenow and --atlas-progress-value fill the arc; the value in the centre is text"
     },
     {
      "name": "indeterminate",
-     "how": "no aria-valuenow"
+     "how": "no aria-valuenow: the arc becomes a quarter ring and spins; under reduced motion it stays a static quarter arc and the label carries the state"
+    },
+    {
+     "name": "zero",
+     "how": "at aria-valuenow=\"0\" the round cap switches to butt so no stray dot paints"
+    },
+    {
+     "name": "tones and series",
+     "how": "data-tone success, warning, danger or info paints the arc with that status icon colour; data-series 1 to 11 paints it with that dataviz colour"
+    },
+    {
+     "name": "small",
+     "how": "at data-size=\"sm\" without a value the label stays for assistive tech only"
     }
    ],
    "a11y": {
@@ -27054,7 +27066,9 @@ window.ATLAS_DATA = {
      "2.2.2",
      "2.3.3",
      "4.1.2",
-     "4.1.3"
+     "4.1.3",
+     "1.4.1",
+     "1.4.3"
     ],
     "notes": [
      "The element has a name (aria-label) and aria-valuenow; the centre label repeats the value as text.",
@@ -27133,24 +27147,24 @@ window.ATLAS_DATA = {
     "whenNotToUse": "Wide layouts where a bar reads better (progress) or a plain loading state (spinner)."
    },
    "tokens": [
-    "--atlas-color-dataviz-1",
-    "--atlas-color-dataviz-10",
-    "--atlas-color-dataviz-11",
-    "--atlas-color-dataviz-2",
-    "--atlas-color-dataviz-3",
-    "--atlas-color-dataviz-4",
-    "--atlas-color-dataviz-5",
-    "--atlas-color-dataviz-6",
-    "--atlas-color-dataviz-7",
-    "--atlas-color-dataviz-8",
-    "--atlas-color-dataviz-9",
-    "--atlas-color-status-danger-icon",
-    "--atlas-color-status-info-icon",
-    "--atlas-color-status-success-icon",
-    "--atlas-color-status-warning-icon",
     "--atlas-component-progress-circle-root-fill",
+    "--atlas-component-progress-circle-root-fill-danger",
+    "--atlas-component-progress-circle-root-fill-info",
+    "--atlas-component-progress-circle-root-fill-success",
+    "--atlas-component-progress-circle-root-fill-warning",
     "--atlas-component-progress-circle-root-text",
     "--atlas-component-progress-circle-root-track",
+    "--atlas-component-progress-circle-series-1",
+    "--atlas-component-progress-circle-series-10",
+    "--atlas-component-progress-circle-series-11",
+    "--atlas-component-progress-circle-series-2",
+    "--atlas-component-progress-circle-series-3",
+    "--atlas-component-progress-circle-series-4",
+    "--atlas-component-progress-circle-series-5",
+    "--atlas-component-progress-circle-series-6",
+    "--atlas-component-progress-circle-series-7",
+    "--atlas-component-progress-circle-series-8",
+    "--atlas-component-progress-circle-series-9",
     "--atlas-density-space-px48",
     "--atlas-density-space-px64",
     "--atlas-density-space-px96",
@@ -27159,9 +27173,10 @@ window.ATLAS_DATA = {
     "--atlas-motion-easing-linear",
     "--atlas-motion-easing-standard",
     "--atlas-progress-value",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-display-large-leading",
-    "--atlas-typography-quote-size"
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ]
   },
   {
@@ -36578,7 +36593,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 684,
+   "componentTokens": 699,
    "contracts": 116
   }
  },
@@ -37245,6 +37260,11 @@ window.ATLAS_DATA = {
    "version": "1.107.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.107.0: component review fixes for progress (68 of 116), first pass. The bar outline and the success and danger tone fills move to three new component tokens (the label ink reads the existing header text token), and the spec token list follows the stylesheet; states read as prose and cover determinate, indeterminate and the two tones; the WCAG list gains 1.3.1 and 1.4.3."
+  },
+  {
+   "version": "1.108.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.108.0: component review fixes for progress-circle (69 of 116), first pass. The label leading moves from the display-large role to body-small and the large size from the quote role to body-large; the four tone fills and the eleven series fills move to fifteen new component tokens, and the spec token list follows the stylesheet; states read as prose and cover determinate, indeterminate, zero, tones and series and the small size; the WCAG list gains 1.4.1 and 1.4.3."
   }
  ],
  "colorPalettes": {
