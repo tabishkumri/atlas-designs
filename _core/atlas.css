@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.119.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.120.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1927,6 +1927,10 @@
     --atlas-component-toc-root-text: var(--atlas-color-text-secondary);
     --atlas-component-toc-list-border: var(--atlas-color-border-default);
     --atlas-component-toc-title-text: var(--atlas-color-text-primary);
+    --atlas-component-toc-boxed-bg: var(--atlas-color-bg-surface);
+    --atlas-component-toc-link-hover-bg: var(--atlas-color-bg-hover);
+    --atlas-component-toc-link-indicator: var(--atlas-color-action-primary-bg);
+    --atlas-component-toc-link-current-bg: var(--atlas-color-bg-selected);
     --atlas-component-toggletip-content-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-toggletip-content-text: var(--atlas-color-text-primary);
     --atlas-component-toggletip-trigger-text: var(--atlas-color-action-ghost-text);
@@ -10844,7 +10848,7 @@
 @layer atlas.components {
   .atlas-toc { --_dir: 1; box-sizing: border-box; inline-size: 100%; max-inline-size: var(--atlas-toc-max-inline-size, 18rem); color: var(--atlas-component-toc-root-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
 
-  .atlas-toc[data-size="lg"] { font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
+  .atlas-toc[data-size="lg"] { font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
 
   /* Sticky: pinned below the top edge, scrolls inside itself when taller than the viewport. */
   .atlas-toc[data-variant="sticky"] {
@@ -10859,9 +10863,9 @@
   /* Boxed: a framed card for use inside page content. */
   .atlas-toc[data-variant="boxed"] {
     padding: var(--atlas-density-space-px12);
-    border: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-default) solid var(--atlas-component-toc-list-border);
     border-radius: var(--atlas-radius-surface);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-toc-boxed-bg);
   }
 
   .atlas-toc__title,
@@ -10883,17 +10887,17 @@
     padding-inline: var(--atlas-density-space-px12) var(--atlas-density-space-px8);
     border-inline-start: var(--atlas-border-heavy) solid transparent;
     border-radius: 0 var(--atlas-radius-control) var(--atlas-radius-control) 0;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-toc-root-text);
     text-decoration: none;
     overflow-wrap: anywhere;
   }
 
-  .atlas-toc__link:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); text-decoration: none; }
+  .atlas-toc__link:hover { background: var(--atlas-component-toc-link-hover-bg); color: var(--atlas-component-toc-title-text); text-decoration: none; }
   /* Current section: bar, darker text and a fill, so the mark is not colour alone. */
   .atlas-toc__link[aria-current="location"] {
-    border-inline-start-color: var(--atlas-color-action-primary-bg);
-    background: var(--atlas-color-bg-selected);
-    color: var(--atlas-color-text-primary);
+    border-inline-start-color: var(--atlas-component-toc-link-indicator);
+    background: var(--atlas-component-toc-link-current-bg);
+    color: var(--atlas-component-toc-title-text);
   }
   .atlas-toc__link:focus-visible { outline-offset: calc(var(--atlas-border-emphasis) * -1); }
 
@@ -10906,7 +10910,7 @@
     min-block-size: var(--atlas-size-icon-lg);
     margin: 0;
     padding-inline: var(--atlas-density-space-px8);
-    border: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-default) solid var(--atlas-component-toc-list-border);
     border-radius: var(--atlas-radius-control);
     cursor: pointer;
     list-style: none;
@@ -10925,7 +10929,7 @@
   }
   .atlas-toc__details[open] > .atlas-toc__summary { margin-block-end: var(--atlas-density-space-px8); }
   .atlas-toc__details[open] > .atlas-toc__summary::after { rotate: -135deg; translate: 0 var(--atlas-offset-optical); }
-  .atlas-toc__summary:hover { background: var(--atlas-color-bg-hover); }
+  .atlas-toc__summary:hover { background: var(--atlas-component-toc-link-hover-bg); }
 
   @media (min-width: 64rem) /* atlas-bp: lg */ {
     .atlas-toc__summary { display: none; }

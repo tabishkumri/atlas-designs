@@ -28564,32 +28564,33 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "current",
-     "how": "[aria-current=location]"
+     "how": "aria-current=\"location\" from the scrollspy: a brand bar over the rail, a selected fill and primary ink"
     },
     {
      "name": "hover",
-     "how": ":hover"
+     "how": "a link or the summary takes the hover fill; a link also takes primary ink"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": "focus-visible draws the shared focus ring inset on the link"
     },
     {
      "name": "collapsed",
-     "how": ".atlas-toc__details:not([open])"
+     "how": "below 64rem the list sits inside a native details; closed, only the summary shows, and the summary chevron flips when open"
+    },
+    {
+     "name": "variants",
+     "how": "data-variant sticky pins the list below the top edge and scrolls inside itself; boxed frames it in a card"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-bg-surface",
-    "--atlas-color-border-default",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-toc-boxed-bg",
+    "--atlas-component-toc-link-current-bg",
+    "--atlas-component-toc-link-hover-bg",
+    "--atlas-component-toc-link-indicator",
     "--atlas-component-toc-list-border",
     "--atlas-component-toc-root-text",
     "--atlas-component-toc-title-text",
@@ -28607,11 +28608,11 @@ window.ATLAS_DATA = {
     "--atlas-space-stack-default",
     "--atlas-toc-max-inline-size",
     "--atlas-toc-offset",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-body-small-weight",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
     "--atlas-typography-overline-leading",
     "--atlas-typography-overline-size",
     "--atlas-typography-overline-tracking"
@@ -28635,7 +28636,8 @@ window.ATLAS_DATA = {
      "2.4.7",
      "2.4.8",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "minTarget": "link height >= 24px",
     "notes": [
@@ -36673,7 +36675,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 754,
+   "componentTokens": 758,
    "contracts": 116
   }
  },
@@ -37400,6 +37402,11 @@ window.ATLAS_DATA = {
    "version": "1.119.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.119.0: component review fixes for toast (80 of 116). Twenty new component tokens cover the toast lift, outline, the four tone bars, icon inks and soft washes, the brand soft wash, the action link ink and the hover fill, and the toast text moves from the heading-h6 role to body-base; states read as prose and cover tone and appearance, closing, pause, action and dismiss and focus and routing; the WCAG list gains 1.4.3 and 1.4.11."
+  },
+  {
+   "version": "1.120.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.120.0: component review fixes for toc (81 of 116). Four new component tokens cover the boxed fill, the hover fill, the current bar and the current fill (the link ink, current ink and outlines read existing toc tokens); the large size moves from the heading-h6 role to body-base; states read as prose and cover current, hover, focus, collapsed and variants; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

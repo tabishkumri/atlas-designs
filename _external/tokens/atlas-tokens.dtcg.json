@@ -16257,6 +16257,46 @@
       }
      }
     }
+   },
+   "boxed-bg": {
+    "$type": "color",
+    "$value": "{color.bg.surface}",
+    "$description": "Boxed toc card fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toc-boxed-bg"
+     }
+    }
+   },
+   "link-hover-bg": {
+    "$type": "color",
+    "$value": "{color.bg.hover}",
+    "$description": "Link and summary fill on hover.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toc-link-hover-bg"
+     }
+    }
+   },
+   "link-indicator": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Current link bar.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toc-link-indicator"
+     }
+    }
+   },
+   "link-current-bg": {
+    "$type": "color",
+    "$value": "{color.bg.selected}",
+    "$description": "Current link fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-toc-link-current-bg"
+     }
+    }
    }
   },
   "toggletip": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "toc",
- "atlas": "1.119.0",
+ "atlas": "1.120.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-toc",
@@ -69,16 +69,19 @@
  },
  "states": {
   "current": {
-   "selector": "[aria-current=location]"
+   "selector": "aria-current=\"location\" from the scrollspy: a brand bar over the rail, a selected fill and primary ink"
   },
   "hover": {
-   "selector": ":hover"
+   "selector": "a link or the summary takes the hover fill; a link also takes primary ink"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": "focus-visible draws the shared focus ring inset on the link"
   },
   "collapsed": {
-   "selector": ".atlas-toc__details:not([open])"
+   "selector": "below 64rem the list sits inside a native details; closed, only the summary shows, and the summary chevron flips when open"
+  },
+  "variants": {
+   "selector": "data-variant sticky pins the list below the top edge and scrolls inside itself; boxed frames it in a card"
   }
  },
  "slots": {
@@ -157,7 +160,8 @@
    "2.4.7",
    "2.4.8",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3"
   ],
   "minTarget": "link height >= 24px",
   "notes": [
@@ -183,6 +187,26 @@
    "ref": "--atlas-component-toc-title-text",
    "semantic": "color.text.primary",
    "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-toc-boxed-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-toc-link-hover-bg",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-toc-link-indicator",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-toc-link-current-bg",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
   }
  ]
 }
