@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.24: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.25: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1961,6 +1961,8 @@
     --atlas-component-tree-view-tree-text: var(--atlas-color-text-primary);
     --atlas-component-tree-view-icon-text: var(--atlas-color-text-secondary);
     --atlas-component-tree-view-row-bg: var(--atlas-color-bg-hover);
+    --atlas-component-tree-view-row-bg-selected: var(--atlas-color-bg-selected);
+    --atlas-component-tree-view-focus-ring: var(--atlas-color-border-focus);
     --atlas-component-avatar-root-bg: var(--atlas-color-bg-brand-subtle);
     --atlas-component-avatar-root-text: var(--atlas-color-text-primary);
     --atlas-component-avatar-root-border: var(--atlas-color-border-strong);
@@ -8475,7 +8477,7 @@
   .atlas-tree,
   .atlas-tree [role="group"] { margin: 0; padding: 0; list-style: none; }
 
-  .atlas-tree { --_dir: 1; color: var(--atlas-component-tree-view-tree-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
+  .atlas-tree { --_dir: 1; color: var(--atlas-component-tree-view-tree-text); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
 
   .atlas-tree__row {
     display: flex;
@@ -8490,11 +8492,11 @@
   }
 
   .atlas-tree__row:hover { background: var(--atlas-component-tree-view-row-bg); }
-  .atlas-tree [role="treeitem"][aria-selected="true"] > .atlas-tree__row { background: var(--atlas-color-bg-selected); }
+  .atlas-tree [role="treeitem"][aria-selected="true"] > .atlas-tree__row { background: var(--atlas-component-tree-view-row-bg-selected); }
 
   .atlas-tree [role="treeitem"]:focus-visible { outline: var(--atlas-border-emphasis) solid transparent; }
   .atlas-tree [role="treeitem"]:focus-visible > .atlas-tree__row {
-    outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus);
+    outline: var(--atlas-border-emphasis) solid var(--atlas-component-tree-view-focus-ring);
     outline-offset: calc(var(--atlas-border-emphasis) * -1);
   }
 

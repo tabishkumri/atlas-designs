@@ -29565,7 +29565,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "tree-view",
    "jsEnhancer": "tree-view",
-   "description": "Hierarchical tree (APG): roving focus, expand/collapse with -aware arrows, typeahead, single selection.",
+   "description": "Hierarchical tree (APG): roving focus, expand/collapse with right-to-left aware arrows, typeahead, single selection.",
    "native": "APG Tree View",
    "js": "progressive",
    "anatomy": [
@@ -29620,19 +29620,31 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "expanded",
-     "how": "[aria-expanded=true]"
+     "how": "aria-expanded=\"true\" on the item turns the chevron down and shows the nested group; false hides it and turns the chevron back"
     },
     {
      "name": "selected",
-     "how": "[aria-selected=true]"
+     "how": "aria-selected=\"true\" on the item paints the row with the selected fill"
+    },
+    {
+     "name": "hover",
+     "how": "a row takes the hover fill"
+    },
+    {
+     "name": "focus",
+     "how": "the focused item shows the ring on its row, inset so the tree can scroll; the item itself keeps a transparent outline"
+    },
+    {
+     "name": "leaf",
+     "how": "an item without aria-expanded hides the chevron glyph but keeps its inline footprint so labels align"
     }
    ],
    "tokens": [
     "--atlas-border-emphasis",
-    "--atlas-color-bg-selected",
-    "--atlas-color-border-focus",
+    "--atlas-component-tree-view-focus-ring",
     "--atlas-component-tree-view-icon-text",
     "--atlas-component-tree-view-row-bg",
+    "--atlas-component-tree-view-row-bg-selected",
     "--atlas-component-tree-view-tree-text",
     "--atlas-density-space-px20",
     "--atlas-density-space-px4",
@@ -29645,8 +29657,8 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size"
    ],
    "a11y": {
     "pattern": "APG Tree View",
@@ -29665,7 +29677,8 @@ window.ATLAS_DATA = {
      "2.4.3",
      "2.4.7",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "minTarget": "row height of at least 24px (44px on coarse pointers)",
     "notes": [
@@ -36727,7 +36740,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 776,
+   "componentTokens": 778,
    "contracts": 116
   }
  },
@@ -37479,6 +37492,11 @@ window.ATLAS_DATA = {
    "version": "2.24",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.24: component review fixes for tour (85 of 116). Seven new component tokens cover the scrim, spotlight outline, card outline and lift, brand accent, dot outline and footer divider (the title and count read the existing card and body ink tokens); the card text moves from the heading-h6 role to body-base; states read as prose and cover the current step, completed step, centred card, spotlight, placed and motion, and focus; the WCAG list gains 1.4.3 and 1.4.11. From this release the version follows the owner scheme: 2.24 for 1.124."
+  },
+  {
+   "version": "2.25",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.25: component review fixes for tree-view (86 of 116). Two new component tokens cover the selected row fill and the row focus ring; the tree text moves from the heading-h6 role to body-base; the description now says right-to-left aware arrows instead of the clipped dash-aware phrase; states read as prose and cover expanded, selected, hover, focus and the leaf marker; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "2.24",
+  "atlas": "2.25",
   "count": 116,
   "contracts": [
     {
@@ -1074,7 +1074,7 @@
         ]
       },
       "file": "_core/contracts/tree-view.json",
-      "description": "Hierarchical tree (APG): roving focus, expand/collapse with -aware arrows, typeahead, single selection."
+      "description": "Hierarchical tree (APG): roving focus, expand/collapse with right-to-left aware arrows, typeahead, single selection."
     },
     {
       "name": "avatar",

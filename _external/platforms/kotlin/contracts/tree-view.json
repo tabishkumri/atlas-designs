@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "tree-view",
- "atlas": "2.24",
+ "atlas": "2.25",
  "status": "stable",
  "root": {
   "selector": ".atlas-tree",
@@ -52,10 +52,19 @@
  },
  "states": {
   "expanded": {
-   "selector": "[aria-expanded=true]"
+   "selector": "aria-expanded=\"true\" on the item turns the chevron down and shows the nested group; false hides it and turns the chevron back"
   },
   "selected": {
-   "selector": "[aria-selected=true]"
+   "selector": "aria-selected=\"true\" on the item paints the row with the selected fill"
+  },
+  "hover": {
+   "selector": "a row takes the hover fill"
+  },
+  "focus": {
+   "selector": "the focused item shows the ring on its row, inset so the tree can scroll; the item itself keeps a transparent outline"
+  },
+  "leaf": {
+   "selector": "an item without aria-expanded hides the chevron glyph but keeps its inline footprint so labels align"
   }
  },
  "slots": {
@@ -147,7 +156,8 @@
    "2.4.3",
    "2.4.7",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3"
   ],
   "minTarget": "row height of at least 24px (44px on coarse pointers)",
   "notes": [
@@ -171,6 +181,16 @@
    "ref": "--atlas-component-tree-view-row-bg",
    "semantic": "color.bg.hover",
    "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-tree-view-row-bg-selected",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-tree-view-focus-ring",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
   }
  ]
 }

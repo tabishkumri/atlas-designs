@@ -16622,6 +16622,26 @@
        "cssVar": "--atlas-component-tree-view-row-bg"
       }
      }
+    },
+    "bg-selected": {
+     "$type": "color",
+     "$value": "{color.bg.selected}",
+     "$description": "Selected row fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tree-view-row-bg-selected"
+      }
+     }
+    }
+   },
+   "focus-ring": {
+    "$type": "color",
+    "$value": "{color.border.focus}",
+    "$description": "Focus ring on the row.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-tree-view-focus-ring"
+     }
     }
    }
   },
