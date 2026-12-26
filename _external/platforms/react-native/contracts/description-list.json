@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "description-list",
- "atlas": "2.33",
+ "atlas": "2.34",
  "status": "stable",
  "root": {
   "selector": ".atlas-description-list",
@@ -39,6 +39,15 @@
  "states": {
   "none": {
    "selector": "static: terms and descriptions only; the layout switches on the container width, not on interaction"
+  },
+  "wide": {
+   "selector": "in a container at least 30rem wide the term and description sit side by side with a stable 12rem term column, unless data-layout=\"stacked\" keeps them stacked"
+  },
+  "narrow": {
+   "selector": "inside a narrower container each group stacks term over description"
+  },
+  "divided": {
+   "selector": "data-divided draws a rule under every group except the last spacing"
   }
  },
  "slots": {
@@ -78,7 +87,8 @@
    }
   ],
   "wcag": [
-   "1.3.1"
+   "1.3.1",
+   "1.4.3"
   ],
   "minTarget": "exempt when inline in text: a link inside a description is text; the list adds no target",
   "notes": [

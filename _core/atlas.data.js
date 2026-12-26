@@ -31638,7 +31638,8 @@ window.ATLAS_DATA = {
     "roles": [],
     "aria": [],
     "wcag": [
-     "1.3.1"
+     "1.3.1",
+     "1.4.3"
     ],
     "notes": [
      "Groups are <div> wrappers inside <dl>",
@@ -31683,6 +31684,18 @@ window.ATLAS_DATA = {
     {
      "name": "none",
      "how": "static: terms and descriptions only; the layout switches on the container width, not on interaction"
+    },
+    {
+     "name": "wide",
+     "how": "in a container at least 30rem wide the term and description sit side by side with a stable 12rem term column, unless data-layout=\"stacked\" keeps them stacked"
+    },
+    {
+     "name": "narrow",
+     "how": "inside a narrower container each group stacks term over description"
+    },
+    {
+     "name": "divided",
+     "how": "data-divided draws a rule under every group except the last spacing"
     }
    ]
   },
@@ -37607,6 +37620,11 @@ window.ATLAS_DATA = {
    "version": "2.33",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.33: component review fixes for data-grid (94 of 116). Fourteen new component tokens cover the frame, cell and header rules, grid and header ink, hover and selected fills, accent, editor outline, link hover ink and the resize button states; the resize button drops its display-large leading; states read as prose and cover ready, sorted, selected row, editing, read-only, focus and column resize; the WCAG list gains 1.4.3 and 2.4.7."
+  },
+  {
+   "version": "2.34",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.34: component review fixes for description-list (95 of 116). The section already read only its three component tokens and roles for type, so no CSS change; states read as prose and cover static, wide, narrow and divided, and the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

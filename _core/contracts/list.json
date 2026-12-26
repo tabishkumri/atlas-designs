@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "list",
   "version": "1.0.0",
-  "atlas": "2.33",
+  "atlas": "2.34",
   "status": "stable",
   "description": "Plain, divided or bordered list. Interactive rows are links or buttons that fill the row.",
   "root": {

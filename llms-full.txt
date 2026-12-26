@@ -1,6 +1,6 @@
-# Atlas Design 2.33, full documentation
+# Atlas Design 2.34, full documentation
 
-# Atlas Design 2.33: Overview
+# Atlas Design 2.34: Overview
 
 What Atlas is and how it is built.
 
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '2.33'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '2.34'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 2.33: Components
+# Atlas Design 2.34: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -3416,7 +3416,7 @@ Term and description pairs. Side by side when the container is wide, stacked whe
 - **Type:** component. **CSS section:** `description-list`. **JS enhancer:** none (CSS-only or native). **Native base:** dl. **Status:** stable.
 - **Anatomy:** `.atlas-description-list`, `.atlas-description-list__group`, `.atlas-description-list__term`, `.atlas-description-list__desc`
 - **Variants:** `data-layout` stacked; `data-divided` present
-- **States:** none (`static: terms and descriptions only; the layout switches on the container width, not on interaction`)
+- **States:** none (`static: terms and descriptions only; the layout switches on the container width, not on interaction`), wide (`in a container at least 30rem wide the term and description sit side by side with a stable 12rem term column, unless data-layout="stacked" keeps them stacked`), narrow (`inside a narrower container each group stacks term over description`), divided (`data-divided draws a rule under every group except the last spacing`)
 - **Keyboard:** Tab: Links in the descriptions, one stop each; the list itself is not focusable; Enter: Follow the link
 - **Accessibility:** Description list; min target exempt when inline in text: a link inside a description is text; the list adds no target. Groups are <div> wrappers inside <dl> Mark LTR values (Account, phone) with dir=ltr Exposed to machines: term and definition pairs from dt and dd, and <time datetime> for dates.
 - **Do:** Wrap each dt/dd in a div group
@@ -4085,7 +4085,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 2.33: Tokens
+# Atlas Design 2.34: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -7171,7 +7171,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 2.33: Accessibility
+# Atlas Design 2.34: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7325,7 +7325,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
 | 1.4.1 | 31 components |
 | 1.4.2 | media |
-| 1.4.3 | 69 components |
+| 1.4.3 | 70 components |
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
@@ -7490,7 +7490,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 2.33: Governance
+# Atlas Design 2.34: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7498,7 +7498,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.33 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.34 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7566,7 +7566,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 2.33: Platforms
+# Atlas Design 2.34: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7574,7 +7574,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 2.33, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 2.34, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 
