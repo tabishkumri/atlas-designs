@@ -7936,6 +7936,146 @@
      }
     }
    }
+  },
+  "border": {
+   "$type": "color",
+   "$value": "{color.border.default}",
+   "$description": "Grid frame outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-border"
+    }
+   }
+  },
+  "border-subtle": {
+   "$type": "color",
+   "$value": "{color.border.subtle}",
+   "$description": "Cell divider.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-border-subtle"
+    }
+   }
+  },
+  "border-strong": {
+   "$type": "color",
+   "$value": "{color.border.strong}",
+   "$description": "Header rule and resize grip.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-border-strong"
+    }
+   }
+  },
+  "text": {
+   "$type": "color",
+   "$value": "{color.text.primary}",
+   "$description": "Grid text and active header ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-text"
+    }
+   }
+  },
+  "text-secondary": {
+   "$type": "color",
+   "$value": "{color.text.secondary}",
+   "$description": "Header cell ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-text-secondary"
+    }
+   }
+  },
+  "hover-bg": {
+   "$type": "color",
+   "$value": "{color.bg.hover}",
+   "$description": "Row and sortable header fill on hover.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-hover-bg"
+    }
+   }
+  },
+  "selected-bg": {
+   "$type": "color",
+   "$value": "{color.bg.selected}",
+   "$description": "Selected row fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-selected-bg"
+    }
+   }
+  },
+  "accent": {
+   "$type": "color",
+   "$value": "{color.action.primary.bg}",
+   "$description": "Selected row bar, active resizer and checkbox accent.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-accent"
+    }
+   }
+  },
+  "editor-border": {
+   "$type": "color",
+   "$value": "{color.border.input}",
+   "$description": "Inline editor outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-editor-border"
+    }
+   }
+  },
+  "link-hover": {
+   "$type": "color",
+   "$value": "{color.text.link-hover}",
+   "$description": "Link ink on a hovered or selected row.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-link-hover"
+    }
+   }
+  },
+  "button-border": {
+   "$type": "color",
+   "$value": "{color.action.secondary.border}",
+   "$description": "Resize button outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-button-border"
+    }
+   }
+  },
+  "button-bg": {
+   "$type": "color",
+   "$value": "{color.action.secondary.bg}",
+   "$description": "Resize button fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-button-bg"
+    }
+   }
+  },
+  "button-text": {
+   "$type": "color",
+   "$value": "{color.action.secondary.text}",
+   "$description": "Resize button ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-button-text"
+    }
+   }
+  },
+  "button-bg-hover": {
+   "$type": "color",
+   "$value": "{color.action.secondary.bg-hover}",
+   "$description": "Resize button fill on hover.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-data-grid-button-bg-hover"
+    }
+   }
   }
  },
  "description-list": {

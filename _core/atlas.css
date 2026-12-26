@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.32: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.33: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2020,6 +2020,20 @@
     --atlas-component-data-grid-root-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-data-grid-editor-bg: var(--atlas-color-bg-surface);
     --atlas-component-data-grid-resize-buttons-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-data-grid-border: var(--atlas-color-border-default);
+    --atlas-component-data-grid-border-subtle: var(--atlas-color-border-subtle);
+    --atlas-component-data-grid-border-strong: var(--atlas-color-border-strong);
+    --atlas-component-data-grid-text: var(--atlas-color-text-primary);
+    --atlas-component-data-grid-text-secondary: var(--atlas-color-text-secondary);
+    --atlas-component-data-grid-hover-bg: var(--atlas-color-bg-hover);
+    --atlas-component-data-grid-selected-bg: var(--atlas-color-bg-selected);
+    --atlas-component-data-grid-accent: var(--atlas-color-action-primary-bg);
+    --atlas-component-data-grid-editor-border: var(--atlas-color-border-input);
+    --atlas-component-data-grid-link-hover: var(--atlas-color-text-link-hover);
+    --atlas-component-data-grid-button-border: var(--atlas-color-action-secondary-border);
+    --atlas-component-data-grid-button-bg: var(--atlas-color-action-secondary-bg);
+    --atlas-component-data-grid-button-text: var(--atlas-color-action-secondary-text);
+    --atlas-component-data-grid-button-bg-hover: var(--atlas-color-action-secondary-bg-hover);
     --atlas-component-description-list-term-text: var(--atlas-color-text-secondary);
     --atlas-component-description-list-desc-text: var(--atlas-color-text-primary);
     --atlas-component-description-list-group-border: var(--atlas-color-border-subtle);
@@ -9006,14 +9020,14 @@
     container-name: atlas-data-grid;
     max-inline-size: 100%;
     overflow: auto;
-    border: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-default) solid var(--atlas-component-data-grid-border);
     border-radius: var(--atlas-radius-control);
     scroll-padding-block-start: var(--atlas-density-row-height);
     scroll-padding-inline-start: var(--atlas-density-space-px64);
   }
   atlas-data-grid[data-height] { max-block-size: var(--atlas-data-grid-max-block-size, 28rem); }
 
-  atlas-data-grid > table { inline-size: max(100%, var(--_total-w, 0rem)); border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-body-small-tracking); font-variant-numeric: tabular-nums; color: var(--atlas-color-text-primary); }
+  atlas-data-grid > table { inline-size: max(100%, var(--_total-w, 0rem)); border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-body-small-tracking); font-variant-numeric: tabular-nums; color: var(--atlas-component-data-grid-text); }
   /* After the first manual resize every column has an explicit width and the table takes their sum (it may be narrower or wider than the box). */
   atlas-data-grid[data-sized] > table { inline-size: var(--_total-w); }
   atlas-data-grid col { inline-size: var(--_w, auto); min-inline-size: var(--atlas-data-grid-min-col, 5rem); }
@@ -9027,25 +9041,25 @@
     vertical-align: middle;
     overflow: hidden;
     text-overflow: ellipsis;
-    border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle);
-    border-inline-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle);
+    border-block-end: var(--atlas-border-default) solid var(--atlas-component-data-grid-border-subtle);
+    border-inline-end: var(--atlas-border-default) solid var(--atlas-component-data-grid-border-subtle);
     font-weight: var(--atlas-typography-body-small-weight);
   }
   atlas-data-grid :is(th, td):last-child { border-inline-end: 0; }
-  atlas-data-grid thead th { position: sticky; inset-block-start: 0; z-index: var(--atlas-layer-base); background: var(--atlas-component-data-grid-root-bg); color: var(--atlas-color-text-secondary); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-strong); font-size: var(--atlas-typography-overline-size); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; white-space: nowrap; }
+  atlas-data-grid thead th { position: sticky; inset-block-start: 0; z-index: var(--atlas-layer-base); background: var(--atlas-component-data-grid-root-bg); color: var(--atlas-component-data-grid-text-secondary); border-block-end: var(--atlas-border-default) solid var(--atlas-component-data-grid-border-strong); font-size: var(--atlas-typography-overline-size); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; white-space: nowrap; }
   atlas-data-grid :is(th, td)[data-align="end"] { text-align: end; }
   atlas-data-grid :is(th, td)[data-align="center"] { text-align: center; }
-  atlas-data-grid tbody th[scope="row"] { color: var(--atlas-color-text-primary); }
+  atlas-data-grid tbody th[scope="row"] { color: var(--atlas-component-data-grid-text); }
 
   /* Roving focus: the ring sits inside the cell because the grid clips overflow (convention 9). */
   atlas-data-grid :is(th, td):focus-visible { outline-offset: calc(var(--atlas-border-emphasis) * -1); z-index: var(--atlas-layer-base); }
-  atlas-data-grid tbody tr:hover { background: var(--atlas-color-bg-hover); }
-  atlas-data-grid tbody tr[aria-selected="true"] { background: var(--atlas-color-bg-selected); }
-  atlas-data-grid tbody tr[aria-selected="true"] > :first-child { box-shadow: inset var(--atlas-border-heavy) 0 0 var(--atlas-color-action-primary-bg); }
+  atlas-data-grid tbody tr:hover { background: var(--atlas-component-data-grid-hover-bg); }
+  atlas-data-grid tbody tr[aria-selected="true"] { background: var(--atlas-component-data-grid-selected-bg); }
+  atlas-data-grid tbody tr[aria-selected="true"] > :first-child { box-shadow: inset var(--atlas-border-heavy) 0 0 var(--atlas-component-data-grid-accent); }
 
   /* Sortable header cell: Enter/Space on the focused cell sorts; no nested button (single tab stop). */
   atlas-data-grid th[data-atlas-sortable] { cursor: pointer; padding-inline-end: calc(var(--atlas-density-control-padding-x) + var(--atlas-size-icon-sm)); }
-  atlas-data-grid th[data-atlas-sortable]:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); }
+  atlas-data-grid th[data-atlas-sortable]:hover { background: var(--atlas-component-data-grid-hover-bg); color: var(--atlas-component-data-grid-text); }
   atlas-data-grid th[data-atlas-sortable]::after {
     content: "";
     position: absolute;
@@ -9067,7 +9081,7 @@
   atlas-data-grid th[data-atlas-sortable][data-atlas-resizable][data-align="end"]::after { inset-inline: var(--atlas-space-inline-default) auto; }
   atlas-data-grid th[aria-sort="ascending"]::after { opacity: 1; clip-path: polygon(50% 20%, 90% 70%, 10% 70%); }
   atlas-data-grid th[aria-sort="descending"]::after { opacity: 1; clip-path: polygon(10% 30%, 90% 30%, 50% 80%); }
-  atlas-data-grid th[aria-sort="ascending"], atlas-data-grid th[aria-sort="descending"] { color: var(--atlas-color-text-primary); }
+  atlas-data-grid th[aria-sort="ascending"], atlas-data-grid th[aria-sort="descending"] { color: var(--atlas-component-data-grid-text); }
 
   /* Column resize handle (pointer; keyboard = Ctrl+Shift+Left/Right on the focused header). Hit area >= 24px wide. */
   .atlas-data-grid__resizer {
@@ -9086,12 +9100,12 @@
     inset-block: var(--atlas-space-stack-tight);
     inset-inline-start: 50%;
     inline-size: var(--atlas-border-emphasis);
-    background: var(--atlas-color-border-strong);
+    background: var(--atlas-component-data-grid-border-strong);
     border-radius: var(--atlas-radius-pill);
   }
   /* Grips appear on hover or focus (equal weight for every column), not as dark bars at rest. */
   atlas-data-grid th:is(:hover, :focus-visible, :focus-within) .atlas-data-grid__resizer::before { opacity: 1; }
-  .atlas-data-grid__resizer:hover::before, atlas-data-grid[data-resizing] .atlas-data-grid__resizer[data-active]::before { background: var(--atlas-color-action-primary-bg); }
+  .atlas-data-grid__resizer:hover::before, atlas-data-grid[data-resizing] .atlas-data-grid__resizer[data-active]::before { background: var(--atlas-component-data-grid-accent); }
   atlas-data-grid[data-resizing] { cursor: col-resize; user-select: none; }
 
   /* Inline cell editor */
@@ -9099,17 +9113,17 @@
     inline-size: 100%;
     min-block-size: var(--atlas-size-icon-lg);
     padding-inline: var(--atlas-density-space-px8);
-    border: var(--atlas-border-default) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-default) solid var(--atlas-component-data-grid-editor-border);
     border-radius: var(--atlas-radius-inner);
     background: var(--atlas-component-data-grid-editor-bg);
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-data-grid-text);
     font: inherit;
   }
   atlas-data-grid td[data-atlas-editable] { cursor: text; }
   atlas-data-grid td[data-atlas-editing] { overflow: visible; padding-block: var(--atlas-density-space-px4); }
 
   atlas-data-grid .atlas-data-grid__select-cell { inline-size: var(--atlas-size-tap-target); text-align: center; }
-  atlas-data-grid input[type="checkbox"] { inline-size: var(--atlas-size-icon-lg); block-size: var(--atlas-size-icon-lg); margin: 0; accent-color: var(--atlas-color-action-primary-bg); }
+  atlas-data-grid input[type="checkbox"] { inline-size: var(--atlas-size-icon-lg); block-size: var(--atlas-size-icon-lg); margin: 0; accent-color: var(--atlas-component-data-grid-accent); }
 
   @media (pointer: coarse) {
     .atlas-data-grid__resizer { inline-size: var(--atlas-size-tap-target); }
@@ -9124,10 +9138,10 @@
      They are focus-targets only for pointer and touch (tabindex -1): keyboard users have + / - / 0 and Ctrl+Shift+Arrow. */
   .atlas-data-grid__resize-buttons { position: absolute; inset-block: 0; inset-inline-end: var(--atlas-size-icon-lg); display: none; align-items: center; gap: var(--atlas-density-space-px2); padding-inline: var(--atlas-density-space-px4); background: var(--atlas-component-data-grid-resize-buttons-bg); z-index: var(--atlas-layer-base); }
   atlas-data-grid th:is(:hover, :focus-visible, :focus-within) .atlas-data-grid__resize-buttons { display: inline-flex; }
-  .atlas-data-grid__resize-btn { inline-size: var(--atlas-size-icon-lg); block-size: var(--atlas-size-icon-lg); padding: 0; display: inline-grid; place-items: center; border: var(--atlas-border-default) solid var(--atlas-color-action-secondary-border); border-radius: var(--atlas-radius-inner); background: var(--atlas-color-action-secondary-bg); color: var(--atlas-color-action-secondary-text); font: inherit; line-height: var(--atlas-typography-display-large-leading); cursor: pointer; }
-  .atlas-data-grid__resize-btn:hover { background: var(--atlas-color-action-secondary-bg-hover); }
+  .atlas-data-grid__resize-btn { inline-size: var(--atlas-size-icon-lg); block-size: var(--atlas-size-icon-lg); padding: 0; display: inline-grid; place-items: center; border: var(--atlas-border-default) solid var(--atlas-component-data-grid-button-border); border-radius: var(--atlas-radius-inner); background: var(--atlas-component-data-grid-button-bg); color: var(--atlas-component-data-grid-button-text); font: inherit; cursor: pointer; }
+  .atlas-data-grid__resize-btn:hover { background: var(--atlas-component-data-grid-button-bg-hover); }
   @media (pointer: coarse) { .atlas-data-grid__resize-btn { inline-size: var(--atlas-size-tap-target); block-size: var(--atlas-size-tap-target); } }
-  atlas-data-grid tbody tr:hover :where(a), atlas-data-grid tbody tr[aria-selected="true"] :where(a) { color: var(--atlas-color-text-link-hover); }
+  atlas-data-grid tbody tr:hover :where(a), atlas-data-grid tbody tr[aria-selected="true"] :where(a) { color: var(--atlas-component-data-grid-link-hover); }
 }
 
 /* ==========================================================================

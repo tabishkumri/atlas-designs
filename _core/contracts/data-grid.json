@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "data-grid",
   "version": "1.0.0",
-  "atlas": "2.32",
+  "atlas": "2.33",
   "status": "stable",
   "description": "Interactive grid: roving focus, sort, selection, inline edit and keyboard-accessible column resize.",
   "root": {
@@ -94,22 +94,25 @@
   },
   "states": {
     "ready": {
-      "selector": "[data-atlas-ready] once the element has upgraded the table"
+      "selector": "JS upgrades the table on data-atlas-ready; without JS it stays a plain scrollable table"
     },
     "sorted": {
-      "selector": "[aria-sort=ascending|descending] on one header"
+      "selector": "aria-sort ascending or descending on one header shows the arrow and lifts the ink"
     },
     "selected row": {
-      "selector": "[aria-selected=true] on tr (selectable=\"single\" or \"multiple\")"
+      "selector": "aria-selected=\"true\" on a row paints the selected fill and a start bar; links on hovered or selected rows switch to their hover ink"
     },
     "editing": {
-      "selector": "an editor sits in the focused cell (Enter or F2)"
+      "selector": "Enter or F2 puts an editor in the focused cell; editable cells show a text cursor"
     },
     "read-only": {
-      "selector": "[aria-readonly=true] on the table, or on each cell that cannot be edited"
+      "selector": "aria-readonly=\"true\" on the table or on a cell that cannot be edited"
     },
     "focus": {
-      "selector": "roving focus on one cell; :focus-visible draws the ring"
+      "selector": "roving focus on one cell; the ring is drawn inside because the grid clips overflow"
+    },
+    "column resize": {
+      "selector": "the resizer shows its grip on hover or focus; pointer drag or the Narrower and Wider buttons resize, keyboard uses Ctrl+Shift+Left/Right, +, - and 0, and the resizer grows to 44px on coarse pointers"
     }
   },
   "a11y": {
@@ -173,7 +176,9 @@
       "2.4.3",
       "2.5.7",
       "2.5.8",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3",
+      "2.4.7"
     ],
     "minTarget": "24px resize handle",
     "notes": [
@@ -210,7 +215,21 @@
   "tokens": [
     "--atlas-component-data-grid-root-bg",
     "--atlas-component-data-grid-editor-bg",
-    "--atlas-component-data-grid-resize-buttons-bg"
+    "--atlas-component-data-grid-resize-buttons-bg",
+    "--atlas-component-data-grid-border",
+    "--atlas-component-data-grid-border-subtle",
+    "--atlas-component-data-grid-border-strong",
+    "--atlas-component-data-grid-text",
+    "--atlas-component-data-grid-text-secondary",
+    "--atlas-component-data-grid-hover-bg",
+    "--atlas-component-data-grid-selected-bg",
+    "--atlas-component-data-grid-accent",
+    "--atlas-component-data-grid-editor-border",
+    "--atlas-component-data-grid-link-hover",
+    "--atlas-component-data-grid-button-border",
+    "--atlas-component-data-grid-button-bg",
+    "--atlas-component-data-grid-button-text",
+    "--atlas-component-data-grid-button-bg-hover"
   ],
   "ai": {
     "usageHints": [

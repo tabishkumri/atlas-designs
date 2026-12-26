@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "data-grid",
- "atlas": "2.32",
+ "atlas": "2.33",
  "status": "stable",
  "root": {
   "selector": ".atlas-data-grid__select-cell",
@@ -92,22 +92,25 @@
  },
  "states": {
   "ready": {
-   "selector": "[data-atlas-ready] once the element has upgraded the table"
+   "selector": "JS upgrades the table on data-atlas-ready; without JS it stays a plain scrollable table"
   },
   "sorted": {
-   "selector": "[aria-sort=ascending|descending] on one header"
+   "selector": "aria-sort ascending or descending on one header shows the arrow and lifts the ink"
   },
   "selected row": {
-   "selector": "[aria-selected=true] on tr (selectable=\"single\" or \"multiple\")"
+   "selector": "aria-selected=\"true\" on a row paints the selected fill and a start bar; links on hovered or selected rows switch to their hover ink"
   },
   "editing": {
-   "selector": "an editor sits in the focused cell (Enter or F2)"
+   "selector": "Enter or F2 puts an editor in the focused cell; editable cells show a text cursor"
   },
   "read-only": {
-   "selector": "[aria-readonly=true] on the table, or on each cell that cannot be edited"
+   "selector": "aria-readonly=\"true\" on the table or on a cell that cannot be edited"
   },
   "focus": {
-   "selector": "roving focus on one cell; :focus-visible draws the ring"
+   "selector": "roving focus on one cell; the ring is drawn inside because the grid clips overflow"
+  },
+  "column resize": {
+   "selector": "the resizer shows its grip on hover or focus; pointer drag or the Narrower and Wider buttons resize, keyboard uses Ctrl+Shift+Left/Right, +, - and 0, and the resizer grows to 44px on coarse pointers"
   }
  },
  "slots": {
@@ -193,7 +196,9 @@
    "2.4.3",
    "2.5.7",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3",
+   "2.4.7"
   ],
   "minTarget": "24px resize handle",
   "notes": [
@@ -219,6 +224,76 @@
    "ref": "--atlas-component-data-grid-resize-buttons-bg",
    "semantic": "color.bg.surface-raised",
    "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-data-grid-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-data-grid-border-subtle",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-data-grid-border-strong",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-data-grid-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-data-grid-text-secondary",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-data-grid-hover-bg",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-data-grid-selected-bg",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-data-grid-accent",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-data-grid-editor-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-data-grid-link-hover",
+   "semantic": "color.text.link-hover",
+   "token": "colorTextLinkHover"
+  },
+  {
+   "ref": "--atlas-component-data-grid-button-border",
+   "semantic": "color.action.secondary.border",
+   "token": "colorActionSecondaryBorder"
+  },
+  {
+   "ref": "--atlas-component-data-grid-button-bg",
+   "semantic": "color.action.secondary.bg",
+   "token": "colorActionSecondaryBg"
+  },
+  {
+   "ref": "--atlas-component-data-grid-button-text",
+   "semantic": "color.action.secondary.text",
+   "token": "colorActionSecondaryText"
+  },
+  {
+   "ref": "--atlas-component-data-grid-button-bg-hover",
+   "semantic": "color.action.secondary.bg-hover",
+   "token": "colorActionSecondaryBgHover"
   }
  ]
 }

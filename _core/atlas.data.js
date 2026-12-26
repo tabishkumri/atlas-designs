@@ -31303,27 +31303,31 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "ready",
-     "how": "[data-atlas-ready] once the element has upgraded the table"
+     "how": "JS upgrades the table on data-atlas-ready; without JS it stays a plain scrollable table"
     },
     {
      "name": "sorted",
-     "how": "[aria-sort=ascending|descending] on one header"
+     "how": "aria-sort ascending or descending on one header shows the arrow and lifts the ink"
     },
     {
      "name": "selected row",
-     "how": "[aria-selected=true] on tr (selectable=\"single\" or \"multiple\")"
+     "how": "aria-selected=\"true\" on a row paints the selected fill and a start bar; links on hovered or selected rows switch to their hover ink"
     },
     {
      "name": "editing",
-     "how": "an editor sits in the focused cell (Enter or F2)"
+     "how": "Enter or F2 puts an editor in the focused cell; editable cells show a text cursor"
     },
     {
      "name": "read-only",
-     "how": "[aria-readonly=true] on the table, or on each cell that cannot be edited"
+     "how": "aria-readonly=\"true\" on the table or on a cell that cannot be edited"
     },
     {
      "name": "focus",
-     "how": "roving focus on one cell; :focus-visible draws the ring"
+     "how": "roving focus on one cell; the ring is drawn inside because the grid clips overflow"
+    },
+    {
+     "name": "column resize",
+     "how": "the resizer shows its grip on hover or focus; pointer drag or the Narrower and Wider buttons resize, keyboard uses Ctrl+Shift+Left/Right, +, - and 0, and the resizer grows to 44px on coarse pointers"
     }
    ],
    "events": [
@@ -31411,23 +31415,23 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-action-secondary-bg",
-    "--atlas-color-action-secondary-bg-hover",
-    "--atlas-color-action-secondary-border",
-    "--atlas-color-action-secondary-text",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-border-default",
-    "--atlas-color-border-input",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-link-hover",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-data-grid-accent",
+    "--atlas-component-data-grid-border",
+    "--atlas-component-data-grid-border-strong",
+    "--atlas-component-data-grid-border-subtle",
+    "--atlas-component-data-grid-button-bg",
+    "--atlas-component-data-grid-button-bg-hover",
+    "--atlas-component-data-grid-button-border",
+    "--atlas-component-data-grid-button-text",
     "--atlas-component-data-grid-editor-bg",
+    "--atlas-component-data-grid-editor-border",
+    "--atlas-component-data-grid-hover-bg",
+    "--atlas-component-data-grid-link-hover",
     "--atlas-component-data-grid-resize-buttons-bg",
     "--atlas-component-data-grid-root-bg",
+    "--atlas-component-data-grid-selected-bg",
+    "--atlas-component-data-grid-text",
+    "--atlas-component-data-grid-text-secondary",
     "--atlas-data-grid-max-block-size",
     "--atlas-data-grid-min-col",
     "--atlas-density-control-padding-x",
@@ -31451,7 +31455,6 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-small-size",
     "--atlas-typography-body-small-tracking",
     "--atlas-typography-body-small-weight",
-    "--atlas-typography-display-large-leading",
     "--atlas-typography-overline-size",
     "--atlas-typography-overline-tracking"
    ],
@@ -31479,7 +31482,9 @@ window.ATLAS_DATA = {
      "2.4.3",
      "2.5.7",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3",
+     "2.4.7"
     ],
     "dragAlternative": "Resize without dragging: visible Narrower/Wider buttons on a hovered or focused header (pointer, touch); keyboard Ctrl+Shift+Left/Right or + / - / 0 on the focused header; double-click the grip resets",
     "minTarget": "24px resize handle",
@@ -36805,7 +36810,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 819,
+   "componentTokens": 833,
    "contracts": 116
   }
  },
@@ -37597,6 +37602,11 @@ window.ATLAS_DATA = {
    "version": "2.32",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.32: component review fixes for code-block (93 of 116). Seven new component tokens cover the header divider, header and status ink, and the copy button outline, fill, ink, hover and pressed fills; states read as prose and cover ready, copied, copy failed, focus and wrap; the WCAG list gains 1.4.3 and 2.4.7."
+  },
+  {
+   "version": "2.33",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.33: component review fixes for data-grid (94 of 116). Fourteen new component tokens cover the frame, cell and header rules, grid and header ink, hover and selected fills, accent, editor outline, link hover ink and the resize button states; the resize button drops its display-large leading; states read as prose and cover ready, sorted, selected row, editing, read-only, focus and column resize; the WCAG list gains 1.4.3 and 2.4.7."
   }
  ],
  "colorPalettes": {
