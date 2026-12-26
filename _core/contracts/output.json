@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "output",
   "version": "1.0.0",
-  "atlas": "1.84.0",
+  "atlas": "1.85.0",
   "status": "stable",
   "description": "A calculated or result value in the native <output> element, with an optional label and unit. Changes announce themselves, because <output> carries the status role.",
   "root": {

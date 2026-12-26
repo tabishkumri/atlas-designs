@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "accordion",
- "atlas": "1.84.0",
+ "atlas": "1.85.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-accordion",
@@ -30,8 +30,17 @@
   }
  },
  "states": {
+  "closed": {
+   "selector": "the item has no open attribute: its panel is hidden and the chevron points down"
+  },
   "open": {
-   "selector": "details[open]"
+   "selector": "the item carries open: its panel shows and the chevron turns to point up"
+  },
+  "hover": {
+   "selector": "the summary row takes the hover fill on an enabled item"
+  },
+  "focus": {
+   "selector": ":focus-visible draws the shared 2px focus ring inside the border, since the root clips its overflow"
   }
  },
  "slots": {
@@ -83,28 +92,36 @@
   "keyboard": [
    {
     "keys": "Enter / Space",
-    "action": "Toggle section"
+    "action": "Toggle the section (native summary behaviour)"
    },
    {
     "keys": "ArrowDown / ArrowUp",
-    "action": "Next / previous header"
+    "action": "Move focus to the next or previous summary, wrapping at the ends"
    },
    {
     "keys": "Home / End",
-    "action": "First / last header"
+    "action": "Move focus to the first or last summary"
+   },
+   {
+    "keys": "Tab / Shift+Tab",
+    "action": "Move focus to the next or previous summary or control"
    }
   ],
   "wcag": [
+   "1.4.3",
    "1.4.11",
    "2.1.1",
-   "2.4.6",
+   "2.4.7",
+   "2.5.8",
    "4.1.2"
   ],
-  "minTarget": "summary height >= 44px at lg density",
+  "minTarget": "summary row is at least 48px tall (the large control height), above the 24px minimum and the 44px tap target",
   "notes": [
-   "Native details/summary exposes expanded state: no ARIA needed",
-   "A heading element is allowed inside summary for document outline",
-   "Same name attribute on every details makes the group exclusive"
+   "Native details/summary exposes the expanded state: no ARIA is needed and screen readers announce the summary as a button with expanded or collapsed.",
+   "A heading element (h2 to h6) may wrap the summary or sit in it for the document outline; the title span takes the summary typography.",
+   "The same name attribute on every details makes the group exclusive; browsers close the others without any script.",
+   "The chevron is a clipped shape, so it keeps pointing down in right-to-left pages and in forced colors; the open state also changes the panel, so the chevron is never the only cue.",
+   "Arrow keys, Home and End move between summaries as a convenience; Tab visits every summary natively."
   ]
  },
  "tokens": [
@@ -122,6 +139,16 @@
    "ref": "--atlas-component-accordion-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-accordion-summary-bg-hover",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-accordion-panel-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
   }
  ]
 }

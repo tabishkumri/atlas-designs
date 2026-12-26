@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.84.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.85.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1596,6 +1596,8 @@
     --atlas-component-accordion-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-accordion-root-text: var(--atlas-color-text-primary);
     --atlas-component-accordion-root-border: var(--atlas-color-border-default);
+    --atlas-component-accordion-summary-bg-hover: var(--atlas-color-bg-hover);
+    --atlas-component-accordion-panel-text: var(--atlas-color-text-secondary);
     --atlas-component-alert-dialog-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-alert-dialog-root-text: var(--atlas-color-text-primary);
     --atlas-component-alert-dialog-root-border: var(--atlas-color-border-default);
@@ -7379,33 +7381,33 @@
     overflow: clip;
   }
 
-  .atlas-accordion__item + .atlas-accordion__item { border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-default); }
+  .atlas-accordion__item + .atlas-accordion__item { border-block-start: var(--atlas-border-default) solid var(--atlas-component-accordion-root-border); }
 
   .atlas-accordion__summary { display: flex; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-px12); min-block-size: var(--atlas-size-control-lg); padding-block: var(--atlas-density-space-px8); padding-inline: var(--atlas-density-space-px16); list-style: none; cursor: pointer; font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); font-weight: var(--atlas-typography-heading-h5-weight); }
 
   .atlas-accordion__summary::-webkit-details-marker { display: none; }
-  .atlas-accordion__summary:hover { background: var(--atlas-color-bg-hover); }
+  .atlas-accordion__summary:hover { background: var(--atlas-component-accordion-summary-bg-hover); }
   /* Clipped by the container's overflow, so the ring sits inside. */
   .atlas-accordion__summary:focus-visible { outline-offset: calc(var(--atlas-border-emphasis) * -1); }
   .atlas-accordion__title { flex: 1 1 auto; min-inline-size: 0; margin: 0; font: inherit; overflow-wrap: anywhere; }
 
+  /* The chevron is a clipped shape (same approach as the button and checkbox glyphs), so it points down in both directions
+     and needs no transform origin or optical offset. */
   .atlas-accordion__summary::after {
     content: "";
     flex: none;
     inline-size: var(--atlas-size-icon-2xs);
     block-size: var(--atlas-size-icon-2xs);
-    margin-block-end: calc(var(--atlas-offset-optical) * -1);
-    border-inline-end: var(--atlas-border-emphasis) solid currentColor;
-    border-block-end: var(--atlas-border-emphasis) solid currentColor;
-    rotate: 45deg;
-    transition: rotate var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard);
+    background: currentColor;
+    clip-path: polygon(16% 32%, 50% 66%, 84% 32%, 84% 22%, 50% 56%, 16% 22%);
+    transition: rotate var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard);
   }
-  .atlas-accordion__item[open] > .atlas-accordion__summary::after { rotate: 225deg; margin-block-end: 0; margin-block-start: calc(var(--atlas-offset-optical) * -1); }
+  .atlas-accordion__item[open] > .atlas-accordion__summary::after { rotate: 180deg; }
 
   .atlas-accordion__panel {
     padding-block: var(--atlas-density-space-px4) var(--atlas-density-space-px16);
     padding-inline: var(--atlas-density-space-px16);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-accordion-panel-text);
   }
 
   /* Height animation where ::details-content and interpolate-size exist (Chromium). Elsewhere it just opens. */

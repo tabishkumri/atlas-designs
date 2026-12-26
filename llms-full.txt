@@ -1,6 +1,6 @@
-# Atlas Design 1.84.0, full documentation
+# Atlas Design 1.85.0, full documentation
 
-# Atlas Design 1.84.0: Overview
+# Atlas Design 1.85.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 513 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 515 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 513 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 515 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.84.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.85.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.84.0: Components
+# Atlas Design 1.85.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1645,14 +1645,14 @@ Stack of expandable sections on native <details>. Exclusive groups with the name
 - **Type:** component. **CSS section:** `accordion`. **JS enhancer:** `accordion`. **Native base:** details[name] / APG Accordion. **Status:** stable.
 - **Anatomy:** `.atlas-accordion`, `.atlas-accordion__item`, `.atlas-accordion__summary`, `.atlas-accordion__title` (optional), `.atlas-accordion__panel`
 - **Variants:** `name` (string) the same value on every details makes the group exclusive
-- **States:** open (`details[open]`)
-- **Keyboard:** Enter / Space: Toggle section; ArrowDown / ArrowUp: Next / previous header; Home / End: First / last header
-- **Accessibility:** APG Accordion on native details; min target summary height >= 44px at lg density. Native details/summary exposes expanded state: no ARIA needed A heading element is allowed inside summary for document outline Same name attribute on every details makes the group exclusive
+- **States:** closed (`the item has no open attribute: its panel is hidden and the chevron points down`), open (`the item carries open: its panel shows and the chevron turns to point up`), hover (`the summary row takes the hover fill on an enabled item`), focus (`:focus-visible draws the shared 2px focus ring inside the border, since the root clips its overflow`)
+- **Keyboard:** Enter / Space: Toggle the section (native summary behaviour); ArrowDown / ArrowUp: Move focus to the next or previous summary, wrapping at the ends; Home / End: Move focus to the first or last summary; Tab / Shift+Tab: Move focus to the next or previous summary or control
+- **Accessibility:** APG Accordion on native details; min target summary row is at least 48px tall (the large control height), above the 24px minimum and the 44px tap target. Native details/summary exposes the expanded state: no ARIA is needed and screen readers announce the summary as a button with expanded or collapsed. A heading element (h2 to h6) may wrap the summary or sit in it for the document outline; the title span takes the summary typography. The same name attribute on every details makes the group exclusive; browsers close the others without any script. The chevron is a clipped shape, so it keeps pointing down in right-to-left pages and in forced colors; the open state also changes the panel, so the chevron is never the only cue. Arrow keys, Home and End move between summaries as a convenience; Tab visits every summary natively.
 - **Events:** `atlas:toggle`
 - **API:** attributes `name (on details)`, `open`
-- **Do:** Use the name attribute for one-open-at-a-time; Keep titles scannable
-- **Don't:** Hide required form fields inside closed sections; Nest accordions
-- **Notes:** Use <details>, not custom divs.
+- **Do:** Use the name attribute on every details in the group for one-open-at-a-time; Keep titles short and scannable, and put a heading around the summary when the sections should appear in the document outline; Start with the first section open when the content is long and the page should still show something; Put the content the user came for (answers, details, settings) inside the panels
+- **Don't:** Hide required form fields inside a closed section: the user cannot see the error; Nest accordions inside accordions; split the content instead; Put links or buttons inside the summary; they cannot be reached reliably; Rely on the chevron alone: the open panel is the state
+- **Notes:** Use <details> and <summary> directly; the name attribute on every details makes the group exclusive. Put .atlas-accordion__title on the summary text (a span, or a heading element when the outline needs it). One accordion per page section; do not nest accordions. The enhancer adds ArrowUp, ArrowDown, Home and End between summaries and fires atlas:toggle with {open, source}. The chevron turns 180 degrees when open; the open state is also the visible panel.
 - **Related:** disclosure, tabs
 
 Basic:
@@ -4084,7 +4084,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.84.0: Tokens
+# Atlas Design 1.85.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5180,7 +5180,7 @@ Reduced motion on this device:
 | Token | Full | Reduced | Use | Status |
 |---|---|---|---|---|
 | `--atlas-motion-duration-instant` | `0ms` (duration.0) | `0.01ms` (duration.reduced) | Instant (0ms) state change. |  |
-| `--atlas-motion-duration-fast` | `100ms` (duration.100) | `0.01ms` (duration.reduced) | Fast (100ms) hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, search-field, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view. |  |
+| `--atlas-motion-duration-fast` | `100ms` (duration.100) | `0.01ms` (duration.reduced) | Fast (100ms) hover, focus and colour transitions on controls. Used by base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, search-field, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view. |  |
 | `--atlas-motion-duration-base` | `200ms` (duration.200) | `0.01ms` (duration.reduced) | Base (200ms) transitions: opening dialogs and drawers, rise and scale entrances, and state changes that need a visible beat. Retires the old 300ms step. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, meter, output, progress, progress-circle, toast and tour. |  |
 | `--atlas-motion-duration-slow` | `400ms` (duration.400) | `0.01ms` (duration.reduced) | Slow (400ms) transitions: scroll-driven reveals, ripples and large surfaces. Retires the old 500ms step. |  |
 | `--atlas-motion-duration-ambient` | `1200ms` (duration.1200) | `0.01ms` (duration.reduced) | Ambient (1200ms) looping or ambient motion. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field and skeleton. |  |
@@ -5572,7 +5572,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 513 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 515 tokens across 116 components.
 
 ### button
 
@@ -6139,6 +6139,8 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-accordion-root-bg` | `--atlas-color-bg-surface` | `#ffffff` | Accordion fill. |
 | `--atlas-component-accordion-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Accordion text and icon ink. |
 | `--atlas-component-accordion-root-border` | `--atlas-color-border-default` | `#dbdee1` | Accordion outline colour. |
+| `--atlas-component-accordion-summary-bg-hover` | `--atlas-color-bg-hover` | `#ebedef` | Summary row fill on hover. |
+| `--atlas-component-accordion-panel-text` | `--atlas-color-text-secondary` | `#2d3135` | Panel body text. |
 
 ### alert-dialog
 
@@ -6850,7 +6852,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.84.0: Accessibility
+# Atlas Design 1.85.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7004,7 +7006,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
 | 1.4.1 | 30 components |
 | 1.4.2 | media |
-| 1.4.3 | 28 components |
+| 1.4.3 | 29 components |
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
@@ -7020,15 +7022,15 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 2.4.3 | 23 components |
 | 2.4.4 | bottom-navigation, link, pagination, notification-row |
 | 2.4.5 | toc |
-| 2.4.6 | accordion, page-header, prose, row-actions, hero |
-| 2.4.7 | 47 components |
+| 2.4.6 | page-header, prose, row-actions, hero |
+| 2.4.7 | 48 components |
 | 2.4.8 | breadcrumb, sidenav, toc |
 | 2.4.10 | prose |
 | 2.4.11 | 16 components |
 | 2.5.1 | context-menu, carousel |
 | 2.5.3 | button, copy-button, icon-button, inline-edit, passkey-button, switch, toggle-button, tag, row-actions |
 | 2.5.7 | color-picker, date-picker, date-range, file-upload, range-slider, slider, bottom-sheet, drawer, carousel, data-grid, split-pane |
-| 2.5.8 | 76 components |
+| 2.5.8 | 77 components |
 | 3.1.4 | text |
 | 3.2.1 | context-menu |
 | 3.2.2 | filter-bar, select, command-palette |
@@ -7093,7 +7095,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [time-picker](index.html#c/time-picker) | ArrowDown, ArrowUp: Open the list, then move the highlight; PageDown, PageUp: Move the highlight by six options; Enter: Choose the highlighted option, or commit the typed time; Escape: Close the list, or restore the last value; Tab: Close the list and commit the typed time; Ctrl/Cmd+A: Select all in the input; Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z: Undo and redo typing |
 | [toggle-button](index.html#c/toggle-button) | Enter, Space: Toggle |
 | [transfer-list](index.html#c/transfer-list) | ArrowDown, ArrowUp, Home, End, PageUp, PageDown: Move focus within the list; Space: Toggle the focused option; Shift+ArrowDown, Shift+ArrowUp, Shift+Space: Extend the selection as a range; Ctrl+A: Select all enabled options (again to clear); Enter: Move the selected options (or the focused one) to the other list; Alt+ArrowRight, Alt+ArrowLeft, Alt+ArrowDown, Alt+ArrowUp: Move the selected options (or the focused one) to the other list in that direction (right and left side by side, down and up when stacked; reversed in right-to-left pages); Escape: Clear the selection; Characters: Jump to the next option starting with them |
-| [accordion](index.html#c/accordion) | Enter / Space: Toggle section; ArrowDown / ArrowUp: Next / previous header; Home / End: First / last header |
+| [accordion](index.html#c/accordion) | Enter / Space: Toggle the section (native summary behaviour); ArrowDown / ArrowUp: Move focus to the next or previous summary, wrapping at the ends; Home / End: Move focus to the first or last summary; Tab / Shift+Tab: Move focus to the next or previous summary or control |
 | [alert](index.html#c/alert) | Enter / Space: Activate dismiss button |
 | [alert-dialog](index.html#c/alert-dialog) | Tab / Shift+Tab: Cycle inside dialog; Escape: Cancel (unless data-atlas-escape="block") |
 | [banner](index.html#c/banner) | Enter / Space: Activate dismiss |
@@ -7169,7 +7171,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.84.0: Governance
+# Atlas Design 1.85.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7177,7 +7179,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.84.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.85.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7245,7 +7247,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.84.0: Platforms
+# Atlas Design 1.85.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7253,7 +7255,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.84.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.85.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

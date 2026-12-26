@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "rating",
   "version": "1.0.0",
-  "atlas": "1.84.0",
+  "atlas": "1.85.0",
   "status": "stable",
   "description": "Star rating as a native radio group: arrow keys, form value, optional half stars, clearing, read only and a static display form.",
   "root": {

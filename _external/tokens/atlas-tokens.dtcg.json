@@ -12737,6 +12737,30 @@
       }
      }
     }
+   },
+   "summary": {
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.bg.hover}",
+     "$description": "Summary row fill on hover.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-accordion-summary-bg-hover"
+      }
+     }
+    }
+   },
+   "panel": {
+    "text": {
+     "$type": "color",
+     "$value": "{color.text.secondary}",
+     "$description": "Panel body text.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-accordion-panel-text"
+      }
+     }
+    }
    }
   },
   "alert-dialog": {

@@ -6804,7 +6804,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-motion-duration-fast",
    "l": "semantic",
    "t": "duration",
-   "d": "Fast (100ms) hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, search-field, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view.",
+   "d": "Fast (100ms) hover, focus and colour transitions on controls. Used by base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, search-field, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view.",
    "m": {
     "motion:full": [
      "",
@@ -21638,27 +21638,36 @@ window.ATLAS_DATA = {
    },
    "states": [
     {
+     "name": "closed",
+     "how": "the item has no open attribute: its panel is hidden and the chevron points down"
+    },
+    {
      "name": "open",
-     "how": "details[open]"
+     "how": "the item carries open: its panel shows and the chevron turns to point up"
+    },
+    {
+     "name": "hover",
+     "how": "the summary row takes the hover fill on an enabled item"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible draws the shared 2px focus ring inside the border, since the root clips its overflow"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-color-bg-hover",
-    "--atlas-color-border-default",
-    "--atlas-color-text-secondary",
+    "--atlas-component-accordion-panel-text",
     "--atlas-component-accordion-root-bg",
     "--atlas-component-accordion-root-border",
     "--atlas-component-accordion-root-text",
+    "--atlas-component-accordion-summary-bg-hover",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-motion-duration-base",
-    "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
-    "--atlas-offset-optical",
     "--atlas-radius-surface",
     "--atlas-size-control-lg",
     "--atlas-size-icon-2xs",
@@ -21671,30 +21680,38 @@ window.ATLAS_DATA = {
     "roles": [],
     "aria": [],
     "wcag": [
+     "1.4.3",
      "1.4.11",
      "2.1.1",
-     "2.4.6",
+     "2.4.7",
+     "2.5.8",
      "4.1.2"
     ],
-    "minTarget": "summary height >= 44px at lg density",
+    "minTarget": "summary row is at least 48px tall (the large control height), above the 24px minimum and the 44px tap target",
     "notes": [
-     "Native details/summary exposes expanded state: no ARIA needed",
-     "A heading element is allowed inside summary for document outline",
-     "Same name attribute on every details makes the group exclusive"
+     "Native details/summary exposes the expanded state: no ARIA is needed and screen readers announce the summary as a button with expanded or collapsed.",
+     "A heading element (h2 to h6) may wrap the summary or sit in it for the document outline; the title span takes the summary typography.",
+     "The same name attribute on every details makes the group exclusive; browsers close the others without any script.",
+     "The chevron is a clipped shape, so it keeps pointing down in right-to-left pages and in forced colors; the open state also changes the panel, so the chevron is never the only cue.",
+     "Arrow keys, Home and End move between summaries as a convenience; Tab visits every summary natively."
     ]
    },
    "keyboard": [
     {
      "keys": "Enter / Space",
-     "action": "Toggle section"
+     "action": "Toggle the section (native summary behaviour)"
     },
     {
      "keys": "ArrowDown / ArrowUp",
-     "action": "Next / previous header"
+     "action": "Move focus to the next or previous summary, wrapping at the ends"
     },
     {
      "keys": "Home / End",
-     "action": "First / last header"
+     "action": "Move focus to the first or last summary"
+    },
+    {
+     "keys": "Tab / Shift+Tab",
+     "action": "Move focus to the next or previous summary or control"
     }
    ],
    "events": [
@@ -21717,16 +21734,24 @@ window.ATLAS_DATA = {
     {
      "title": "Exclusive group: opening one closes the others",
      "html": "<p class=\"atlas-field__hint\">All three details share name=\"atlas-billing\", so opening one closes the other.</p>\n<div class=\"atlas-accordion\">\n  <details class=\"atlas-accordion__item\" name=\"atlas-billing\" open>\n    <summary class=\"atlas-accordion__summary\"><span class=\"atlas-accordion__title\">Payment methods</span></summary>\n    <div class=\"atlas-accordion__panel\"><p>Cards and transfers are listed under Billing. Add one before the next invoice.</p></div>\n  </details>\n  <details class=\"atlas-accordion__item\" name=\"atlas-billing\">\n    <summary class=\"atlas-accordion__summary\"><span class=\"atlas-accordion__title\">Invoices</span></summary>\n    <div class=\"atlas-accordion__panel\"><p>Every invoice is kept for seven years and can be downloaded as a PDF.</p></div>\n  </details>\n  <details class=\"atlas-accordion__item\" name=\"atlas-billing\">\n    <summary class=\"atlas-accordion__summary\"><span class=\"atlas-accordion__title\">Refunds</span></summary>\n    <div class=\"atlas-accordion__panel\"><p>Refunds return to the original payment method within five working days.</p></div>\n  </details>\n</div>"
+    },
+    {
+     "title": "With headings and a rich panel",
+     "html": "<div class=\"atlas-accordion\">\n  <details class=\"atlas-accordion__item\">\n    <summary class=\"atlas-accordion__summary\"><h3 class=\"atlas-accordion__title\">Delivery</h3></summary>\n    <div class=\"atlas-accordion__panel\">\n      <p>Orders leave the warehouse within one working day.</p>\n      <ul>\n        <li>Standard: 3 to 5 days</li>\n        <li>Express: next working day</li>\n      </ul>\n    </div>\n  </details>\n  <details class=\"atlas-accordion__item\">\n    <summary class=\"atlas-accordion__summary\"><h3 class=\"atlas-accordion__title\">Returns</h3></summary>\n    <div class=\"atlas-accordion__panel\"><p>Send anything back within 30 days in its original packaging.</p></div>\n  </details>\n</div>"
     }
    ],
    "doDont": {
     "do": [
-     "Use the name attribute for one-open-at-a-time",
-     "Keep titles scannable"
+     "Use the name attribute on every details in the group for one-open-at-a-time",
+     "Keep titles short and scannable, and put a heading around the summary when the sections should appear in the document outline",
+     "Start with the first section open when the content is long and the page should still show something",
+     "Put the content the user came for (answers, details, settings) inside the panels"
     ],
     "dont": [
-     "Hide required form fields inside closed sections",
-     "Nest accordions"
+     "Hide required form fields inside a closed section: the user cannot see the error",
+     "Nest accordions inside accordions; split the content instead",
+     "Put links or buttons inside the summary; they cannot be reached reliably",
+     "Rely on the chevron alone: the open panel is the state"
     ]
    },
    "related": [
@@ -21735,7 +21760,11 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "Use <details>, not custom divs"
+     "Use <details> and <summary> directly; the name attribute on every details makes the group exclusive",
+     "Put .atlas-accordion__title on the summary text (a span, or a heading element when the outline needs it)",
+     "One accordion per page section; do not nest accordions",
+     "The enhancer adds ArrowUp, ArrowDown, Home and End between summaries and fires atlas:toggle with {open, source}",
+     "The chevron turns 180 degrees when open; the open state is also the visible panel"
     ],
     "whenToUse": "Long related content, FAQs.",
     "whenNotToUse": "A single show/hide (disclosure).",
@@ -36286,7 +36315,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 513,
+   "componentTokens": 515,
    "contracts": 116
   }
  },
@@ -36838,6 +36867,11 @@ window.ATLAS_DATA = {
    "version": "1.84.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.84.0: component review fixes for toggle-button (44), the finding left open after 1.67.10. The disabled outline moves to the strong border role (3.96:1 light, 5.45:1 dark on the disabled fill, up from 1.00:1) and the disabled ink to the muted placeholder colour, which still clears 4.5:1 in both themes instead of 3.24:1 in dark; the large size takes the body-large role instead of a heading role; the disabled state text describes the visible outline and the readable ink; the spec token list follows the stylesheet (the heading-h5 tokens leave it and the body-large ones join it)."
+  },
+  {
+   "version": "1.85.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.85.0: the first review pass for accordion (46 of 116), findings fixed in the same release: the summary hover fill and the panel text move to two new component tokens and the divider reuses the root outline token, because the build keeps one token per value, and the spec token list follows the stylesheet; the chevron becomes a clipped shape so it points down in right-to-left pages and forced colors instead of mirroring on logical borders, and it turns 180 degrees when open; states read as prose and cover closed and open, hover and focus; the WCAG list gains 1.4.3, 2.4.7 and 2.5.8, the target note names the 48px row, and the notes cover native announcements, headings in summaries, the exclusive group, the direction-neutral glyph and the arrow-key convenience; the keyboard table adds Tab and says the arrows wrap; Do's, Don'ts and usage hints are expanded; a new example puts headings and a rich panel inside summaries."
   }
  ],
  "colorPalettes": {
