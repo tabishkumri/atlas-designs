@@ -14718,6 +14718,26 @@
        "cssVar": "--atlas-component-navbar-root-text"
       }
      }
+    },
+    "muted-text": {
+     "$type": "color",
+     "$value": "{color.text.on-nav-muted}",
+     "$description": "Muted link and drawer label ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-root-muted-text"
+      }
+     }
+    },
+    "focus": {
+     "$type": "color",
+     "$value": "{color.border.focus-on-nav}",
+     "$description": "Focus ring on the nav surface.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-root-focus"
+      }
+     }
     }
    },
    "submenu": {
@@ -14728,6 +14748,142 @@
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-navbar-submenu-bg"
+      }
+     }
+    }
+   },
+   "panel": {
+    "border": {
+     "$type": "color",
+     "$value": "{color.border.default}",
+     "$description": "Submenu and megamenu outline.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-panel-border"
+      }
+     }
+    },
+    "shadow": {
+     "$type": "shadow",
+     "$value": "{elevation.3}",
+     "$description": "Panel elevation.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-panel-shadow"
+      }
+     }
+    },
+    "focus": {
+     "$type": "color",
+     "$value": "{color.border.focus}",
+     "$description": "Focus ring inside a panel.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-panel-focus"
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.text.primary}",
+     "$description": "Panel text and title ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-panel-text"
+      }
+     }
+    },
+    "muted": {
+     "$type": "color",
+     "$value": "{color.text.secondary}",
+     "$description": "Panel heading and description ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-panel-muted"
+      }
+     }
+    },
+    "link": {
+     "$type": "color",
+     "$value": "{color.text.link}",
+     "$description": "Panel link ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-panel-link"
+      }
+     }
+    },
+    "link-hover": {
+     "$type": "color",
+     "$value": "{color.text.link-hover}",
+     "$description": "Panel link hover ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-panel-link-hover"
+      }
+     }
+    },
+    "brand": {
+     "$type": "color",
+     "$value": "{color.text.brand}",
+     "$description": "See-all link ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-panel-brand"
+      }
+     }
+    },
+    "divider": {
+     "$type": "color",
+     "$value": "{color.border.subtle}",
+     "$description": "Panel divider.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-panel-divider"
+      }
+     }
+    }
+   },
+   "item": {
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.bg.hover}",
+     "$description": "Submenu link hover fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-item-bg-hover"
+      }
+     }
+    },
+    "bg-selected": {
+     "$type": "color",
+     "$value": "{color.bg.selected}",
+     "$description": "Submenu current link fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-item-bg-selected"
+      }
+     }
+    }
+   },
+   "nav-item": {
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.bg.nav-hover}",
+     "$description": "Drawer item hover fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-nav-item-bg-hover"
+      }
+     }
+    },
+    "bg-selected": {
+     "$type": "color",
+     "$value": "{color.bg.nav-selected}",
+     "$description": "Drawer item current fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navbar-nav-item-bg-selected"
       }
      }
     }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.102.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.103.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1781,7 +1781,22 @@
     --atlas-component-meter-series-11: var(--atlas-color-dataviz-11);
     --atlas-component-navbar-root-bg: var(--atlas-color-bg-nav);
     --atlas-component-navbar-root-text: var(--atlas-color-text-on-nav);
+    --atlas-component-navbar-root-muted-text: var(--atlas-color-text-on-nav-muted);
+    --atlas-component-navbar-root-focus: var(--atlas-color-border-focus-on-nav);
     --atlas-component-navbar-submenu-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-navbar-panel-border: var(--atlas-color-border-default);
+    --atlas-component-navbar-panel-shadow: var(--atlas-elevation-3);
+    --atlas-component-navbar-panel-focus: var(--atlas-color-border-focus);
+    --atlas-component-navbar-panel-text: var(--atlas-color-text-primary);
+    --atlas-component-navbar-panel-muted: var(--atlas-color-text-secondary);
+    --atlas-component-navbar-panel-link: var(--atlas-color-text-link);
+    --atlas-component-navbar-panel-link-hover: var(--atlas-color-text-link-hover);
+    --atlas-component-navbar-panel-brand: var(--atlas-color-text-brand);
+    --atlas-component-navbar-panel-divider: var(--atlas-color-border-subtle);
+    --atlas-component-navbar-item-bg-hover: var(--atlas-color-bg-hover);
+    --atlas-component-navbar-item-bg-selected: var(--atlas-color-bg-selected);
+    --atlas-component-navbar-nav-item-bg-hover: var(--atlas-color-bg-nav-hover);
+    --atlas-component-navbar-nav-item-bg-selected: var(--atlas-color-bg-nav-selected);
     --atlas-component-navigation-rail-nav-rail-bg: var(--atlas-color-bg-surface);
     --atlas-component-navigation-rail-nav-rail-text: var(--atlas-color-text-secondary);
     --atlas-component-navigation-rail-badge-bg: var(--atlas-color-status-danger-solid-bg);
@@ -7740,7 +7755,7 @@
 @layer atlas.components {
   :root:has(.atlas-navbar[data-sticky]) { scroll-padding-block-start: var(--atlas-layout-sticky-offset, 0); }
 
-  .atlas-navbar { --_dir: 1; box-sizing: border-box; background: var(--atlas-component-navbar-root-bg); color: var(--atlas-component-navbar-root-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
+  .atlas-navbar { --_dir: 1; box-sizing: border-box; background: var(--atlas-component-navbar-root-bg); color: var(--atlas-component-navbar-root-text); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
 
   /* Sticky stays above positioned page content through the shared z-index scale. */
   .atlas-navbar[data-sticky] { position: sticky; inset-block-start: 0; z-index: var(--atlas-layer-dropdown); }
@@ -7756,17 +7771,17 @@
     padding-inline: var(--atlas-density-space-px16);
   }
 
-  .atlas-navbar :focus-visible { outline-color: var(--atlas-color-border-focus-on-nav); }
+  .atlas-navbar :focus-visible { outline-color: var(--atlas-component-navbar-root-focus); }
 
   .atlas-navbar__brand {
     display: inline-flex;
     align-items: center;
     gap: var(--atlas-density-space-px8);
     min-block-size: var(--atlas-size-icon-lg);
-    color: var(--atlas-color-text-on-nav);
+    color: var(--atlas-component-navbar-root-text);
     text-decoration: none;
   }
-  .atlas-navbar__brand:hover { color: var(--atlas-color-text-on-nav); text-decoration: underline; }
+  .atlas-navbar__brand:hover { color: var(--atlas-component-navbar-root-text); text-decoration: underline; }
 
   .atlas-navbar__nav { flex: 1 1 auto; min-inline-size: 0; }
   .atlas-navbar__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4); margin: 0; padding: 0; list-style: none; }
@@ -7789,14 +7804,14 @@
     border-end-start-radius: 0;
     border-end-end-radius: 0;
     background: transparent;
-    color: var(--atlas-color-text-on-nav-muted);
+    color: var(--atlas-component-navbar-root-muted-text);
     font: inherit;
     text-decoration: none;
     cursor: pointer;
   }
-  .atlas-navbar__link:hover { color: var(--atlas-color-text-on-nav); text-decoration: underline; text-underline-offset: 0.25em; }
+  .atlas-navbar__link:hover { color: var(--atlas-component-navbar-root-text); text-decoration: underline; text-underline-offset: 0.25em; }
   .atlas-navbar__link[aria-current="page"],
-  .atlas-navbar__link[aria-expanded="true"] { color: var(--atlas-color-text-on-nav); border-block-end-color: currentColor; }
+  .atlas-navbar__link[aria-expanded="true"] { color: var(--atlas-component-navbar-root-text); border-block-end-color: currentColor; }
 
   .atlas-navbar__link[aria-expanded]::after {
     content: "";
@@ -7817,21 +7832,21 @@
     margin: var(--atlas-density-space-px4) 0 0;
     padding: var(--atlas-density-space-px4);
     list-style: none;
-    border: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-default) solid var(--atlas-component-navbar-panel-border);
     border-radius: var(--atlas-radius-surface);
     background: var(--atlas-component-navbar-submenu-bg);
-    color: var(--atlas-color-text-primary);
-    box-shadow: var(--atlas-elevation-3);
+    color: var(--atlas-component-navbar-panel-text);
+    box-shadow: var(--atlas-component-navbar-panel-shadow);
   }
-  .atlas-navbar__submenu :focus-visible { outline-color: var(--atlas-color-border-focus); }
+  .atlas-navbar__submenu :focus-visible { outline-color: var(--atlas-component-navbar-panel-focus); }
   .atlas-navbar__submenu .atlas-navbar__link {
     display: flex;
     inline-size: 100%;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-navbar-panel-text);
     border-block-end-color: transparent;
   }
-  .atlas-navbar__submenu .atlas-navbar__link:hover { background: var(--atlas-color-bg-hover); }
-  .atlas-navbar__submenu .atlas-navbar__link[aria-current="page"] { background: var(--atlas-color-bg-selected); }
+  .atlas-navbar__submenu .atlas-navbar__link:hover { background: var(--atlas-component-navbar-item-bg-hover); }
+  .atlas-navbar__submenu .atlas-navbar__link[aria-current="page"] { background: var(--atlas-component-navbar-item-bg-selected); }
 
   .atlas-navbar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-gap-control); margin-inline-start: auto; }
 
@@ -7849,20 +7864,20 @@
     min-inline-size: var(--atlas-container-sm);
     margin-block-start: var(--atlas-density-space-px4);
     padding: var(--atlas-density-space-px20);
-    border: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-default) solid var(--atlas-component-navbar-panel-border);
     border-radius: var(--atlas-radius-surface);
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
-    box-shadow: var(--atlas-elevation-3);
+    background: var(--atlas-component-navbar-submenu-bg);
+    color: var(--atlas-component-navbar-panel-text);
+    box-shadow: var(--atlas-component-navbar-panel-shadow);
     text-align: start;
   }
-  .atlas-navbar__megamenu :focus-visible { outline-color: var(--atlas-color-border-focus); }
+  .atlas-navbar__megamenu :focus-visible { outline-color: var(--atlas-component-navbar-panel-focus); }
   .atlas-navbar__megamenu-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--atlas-container-md) / 3), 100%), 1fr));
     gap: var(--atlas-density-space-px16) var(--atlas-density-space-px24);
   }
-  .atlas-navbar__megamenu-heading { margin: 0 0 var(--atlas-density-space-px8); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
+  .atlas-navbar__megamenu-heading { margin: 0 0 var(--atlas-density-space-px8); color: var(--atlas-component-navbar-panel-muted); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
   .atlas-navbar__megamenu-list {
     display: grid;
     gap: var(--atlas-density-space-px8);
@@ -7871,9 +7886,9 @@
     list-style: none;
   }
   .atlas-navbar__megamenu-item { display: grid; gap: var(--atlas-density-space-px2); }
-  .atlas-navbar__megamenu-title { color: var(--atlas-color-text-primary); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); text-decoration: none; overflow-wrap: anywhere; }
-  .atlas-navbar__megamenu-title:hover { color: var(--atlas-color-text-link); text-decoration: underline; }
-  .atlas-navbar__megamenu-desc { margin: 0; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-navbar__megamenu-title { color: var(--atlas-component-navbar-panel-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); text-decoration: none; overflow-wrap: anywhere; }
+  .atlas-navbar__megamenu-title:hover { color: var(--atlas-component-navbar-panel-link); text-decoration: underline; }
+  .atlas-navbar__megamenu-desc { margin: 0; color: var(--atlas-component-navbar-panel-muted); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-navbar__megamenu-footer {
     display: flex;
     flex-wrap: wrap;
@@ -7881,10 +7896,10 @@
     justify-content: space-between;
     gap: var(--atlas-density-space-px8) var(--atlas-density-space-px16);
     padding-block-start: var(--atlas-density-space-px16);
-    border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle);
+    border-block-start: var(--atlas-border-default) solid var(--atlas-component-navbar-panel-divider);
   }
-  .atlas-navbar__megamenu-all { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); color: var(--atlas-color-text-brand); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); text-decoration: none; }
-  .atlas-navbar__megamenu-all:hover { color: var(--atlas-color-text-link-hover); text-decoration: underline; }
+  .atlas-navbar__megamenu-all { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); color: var(--atlas-component-navbar-panel-brand); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); text-decoration: none; }
+  .atlas-navbar__megamenu-all:hover { color: var(--atlas-component-navbar-panel-link-hover); text-decoration: underline; }
 
   /* Mobile drawer: the narrow-screen navigation panel with disclosure groups inside it. */
   .atlas-navbar__drawer { display: none; }
@@ -7910,16 +7925,16 @@
     border: var(--atlas-border-none);
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-text-on-nav);
+    color: var(--atlas-component-navbar-root-text);
     font: inherit;
     text-align: start;
     text-decoration: none;
     cursor: pointer;
   }
   .atlas-navbar__drawer-link:hover,
-  .atlas-navbar__drawer-trigger:hover { background: var(--atlas-color-bg-nav-hover); }
+  .atlas-navbar__drawer-trigger:hover { background: var(--atlas-component-navbar-nav-item-bg-hover); }
   .atlas-navbar__drawer-link[aria-current="page"],
-  .atlas-navbar__drawer-trigger[aria-expanded="true"] { background: var(--atlas-color-bg-nav-selected); }
+  .atlas-navbar__drawer-trigger[aria-expanded="true"] { background: var(--atlas-component-navbar-nav-item-bg-selected); }
   .atlas-navbar__drawer-trigger::after {
     content: "";
     flex: none;
@@ -7941,7 +7956,7 @@
     padding-inline-start: var(--atlas-density-space-px16);
     list-style: none;
   }
-  .atlas-navbar__drawer-sublabel { margin: 0; padding-block: var(--atlas-density-space-px8) var(--atlas-density-space-px4); padding-inline: var(--atlas-density-space-px8); color: var(--atlas-color-text-on-nav-muted); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
+  .atlas-navbar__drawer-sublabel { margin: 0; padding-block: var(--atlas-density-space-px8) var(--atlas-density-space-px4); padding-inline: var(--atlas-density-space-px8); color: var(--atlas-component-navbar-root-muted-text); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
   .atlas-navbar__drawer-sublink {
     display: flex;
     align-items: center;
@@ -7949,11 +7964,11 @@
     padding-block: var(--atlas-density-space-px4);
     padding-inline: var(--atlas-density-space-px8);
     border-radius: var(--atlas-radius-control);
-    color: var(--atlas-color-text-on-nav-muted);
+    color: var(--atlas-component-navbar-root-muted-text);
     text-decoration: none;
   }
-  .atlas-navbar__drawer-sublink:hover { background: var(--atlas-color-bg-nav-hover); color: var(--atlas-color-text-on-nav); }
-  .atlas-navbar__drawer-sublink[aria-current="page"] { background: var(--atlas-color-bg-nav-selected); color: var(--atlas-color-text-on-nav); }
+  .atlas-navbar__drawer-sublink:hover { background: var(--atlas-component-navbar-nav-item-bg-hover); color: var(--atlas-component-navbar-root-text); }
+  .atlas-navbar__drawer-sublink[aria-current="page"] { background: var(--atlas-component-navbar-nav-item-bg-selected); color: var(--atlas-component-navbar-root-text); }
 
   .atlas-navbar__toggle {
     appearance: none;
@@ -7963,10 +7978,10 @@
     min-block-size: var(--atlas-size-tap-target);
     margin-inline-start: auto;
     padding: 0;
-    border: var(--atlas-border-default) solid var(--atlas-color-text-on-nav-muted);
+    border: var(--atlas-border-default) solid var(--atlas-component-navbar-root-muted-text);
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-text-on-nav);
+    color: var(--atlas-component-navbar-root-text);
     cursor: pointer;
   }
   .atlas-navbar__toggle svg { inline-size: var(--atlas-size-icon-md); block-size: var(--atlas-size-icon-md); }

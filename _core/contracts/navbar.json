@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "navbar",
   "version": "1.0.0",
-  "atlas": "1.102.0",
+  "atlas": "1.103.0",
   "status": "stable",
   "description": "Site header with links, per-item disclosure submenus, a megamenu panel and a mobile drawer with nested groups. Disclosure navigation, never ARIA menu roles.",
   "root": {
@@ -190,19 +190,22 @@
   },
   "states": {
     "current": {
-      "selector": "[aria-current=page]"
+      "selector": "aria-current=\"page\" takes the on-nav ink and the bottom underline; inside a submenu or drawer it also takes the selected fill"
     },
     "expanded": {
-      "selector": "[aria-expanded=true]"
+      "selector": "aria-expanded=\"true\" on a disclosure button marks it open the same way and shows its submenu, megamenu or drawer group"
+    },
+    "hover": {
+      "selector": "links brighten to the on-nav ink and underline; submenu items take the hover fill"
     },
     "megamenu open": {
-      "selector": ".atlas-navbar__megamenu:not([hidden])"
+      "selector": "the megamenu panel shows on the raised surface with elevation and its heading and description inks"
     },
     "drawer open": {
-      "selector": "[aria-expanded=true] shows .atlas-navbar__drawer:not([hidden])"
+      "selector": "the drawer shows when its toggle is expanded; drawer items take the nav hover and nav selected fills"
     },
-    "drawer group open": {
-      "selector": ".atlas-navbar__drawer-trigger[aria-expanded=true] shows .atlas-navbar__drawer-sub:not([hidden])"
+    "focus": {
+      "selector": ":focus-visible draws the 2px ring in the on-nav focus colour on the bar and the panel focus colour inside a panel"
     }
   },
   "a11y": {
@@ -242,7 +245,10 @@
       "2.4.3",
       "2.5.8",
       "3.2.3",
-      "3.2.6"
+      "3.2.6",
+      "1.4.3",
+      "1.4.11",
+      "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers below 48rem)",
     "notes": [
@@ -264,7 +270,22 @@
   "tokens": [
     "--atlas-component-navbar-root-bg",
     "--atlas-component-navbar-root-text",
-    "--atlas-component-navbar-submenu-bg"
+    "--atlas-component-navbar-root-muted-text",
+    "--atlas-component-navbar-root-focus",
+    "--atlas-component-navbar-submenu-bg",
+    "--atlas-component-navbar-panel-border",
+    "--atlas-component-navbar-panel-shadow",
+    "--atlas-component-navbar-panel-focus",
+    "--atlas-component-navbar-panel-text",
+    "--atlas-component-navbar-panel-muted",
+    "--atlas-component-navbar-panel-link",
+    "--atlas-component-navbar-panel-link-hover",
+    "--atlas-component-navbar-panel-brand",
+    "--atlas-component-navbar-panel-divider",
+    "--atlas-component-navbar-item-bg-hover",
+    "--atlas-component-navbar-item-bg-selected",
+    "--atlas-component-navbar-nav-item-bg-hover",
+    "--atlas-component-navbar-nav-item-bg-selected"
   ],
   "ai": {
     "usageHints": [

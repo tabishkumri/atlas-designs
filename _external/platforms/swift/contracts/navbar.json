@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "navbar",
- "atlas": "1.102.0",
+ "atlas": "1.103.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-navbar",
@@ -31,19 +31,22 @@
  },
  "states": {
   "current": {
-   "selector": "[aria-current=page]"
+   "selector": "aria-current=\"page\" takes the on-nav ink and the bottom underline; inside a submenu or drawer it also takes the selected fill"
   },
   "expanded": {
-   "selector": "[aria-expanded=true]"
+   "selector": "aria-expanded=\"true\" on a disclosure button marks it open the same way and shows its submenu, megamenu or drawer group"
+  },
+  "hover": {
+   "selector": "links brighten to the on-nav ink and underline; submenu items take the hover fill"
   },
   "megamenu open": {
-   "selector": ".atlas-navbar__megamenu:not([hidden])"
+   "selector": "the megamenu panel shows on the raised surface with elevation and its heading and description inks"
   },
   "drawer open": {
-   "selector": "[aria-expanded=true] shows .atlas-navbar__drawer:not([hidden])"
+   "selector": "the drawer shows when its toggle is expanded; drawer items take the nav hover and nav selected fills"
   },
-  "drawer group open": {
-   "selector": ".atlas-navbar__drawer-trigger[aria-expanded=true] shows .atlas-navbar__drawer-sub:not([hidden])"
+  "focus": {
+   "selector": ":focus-visible draws the 2px ring in the on-nav focus colour on the bar and the panel focus colour inside a panel"
   }
  },
  "slots": {
@@ -254,7 +257,10 @@
    "2.4.3",
    "2.5.8",
    "3.2.3",
-   "3.2.6"
+   "3.2.6",
+   "1.4.3",
+   "1.4.11",
+   "2.4.7"
   ],
   "minTarget": "24px (44px on coarse pointers below 48rem)",
   "notes": [
@@ -279,9 +285,84 @@
    "token": "colorTextOnNav"
   },
   {
+   "ref": "--atlas-component-navbar-root-muted-text",
+   "semantic": "color.text.on-nav-muted",
+   "token": "colorTextOnNavMuted"
+  },
+  {
+   "ref": "--atlas-component-navbar-root-focus",
+   "semantic": "color.border.focus-on-nav",
+   "token": "colorBorderFocusOnNav"
+  },
+  {
    "ref": "--atlas-component-navbar-submenu-bg",
    "semantic": "color.bg.surface-raised",
    "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-navbar-panel-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-navbar-panel-shadow",
+   "semantic": "elevation.3",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-navbar-panel-focus",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-navbar-panel-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-navbar-panel-muted",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-navbar-panel-link",
+   "semantic": "color.text.link",
+   "token": "colorTextLink"
+  },
+  {
+   "ref": "--atlas-component-navbar-panel-link-hover",
+   "semantic": "color.text.link-hover",
+   "token": "colorTextLinkHover"
+  },
+  {
+   "ref": "--atlas-component-navbar-panel-brand",
+   "semantic": "color.text.brand",
+   "token": "colorTextBrand"
+  },
+  {
+   "ref": "--atlas-component-navbar-panel-divider",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-navbar-item-bg-hover",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-navbar-item-bg-selected",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-navbar-nav-item-bg-hover",
+   "semantic": "color.bg.nav-hover",
+   "token": "colorBgNavHover"
+  },
+  {
+   "ref": "--atlas-component-navbar-nav-item-bg-selected",
+   "semantic": "color.bg.nav-selected",
+   "token": "colorBgNavSelected"
   }
  ]
 }

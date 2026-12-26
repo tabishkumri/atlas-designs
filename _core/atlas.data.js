@@ -6186,7 +6186,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-3",
    "l": "semantic",
    "t": "shadow",
-   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, navbar, popover, select, skip-link, tag-input, time-picker and toggletip.",
+   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, popover, select, skip-link, tag-input, time-picker and toggletip.",
    "m": {
     "theme:light": [
      "",
@@ -25938,46 +25938,49 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "current",
-     "how": "[aria-current=page]"
+     "how": "aria-current=\"page\" takes the on-nav ink and the bottom underline; inside a submenu or drawer it also takes the selected fill"
     },
     {
      "name": "expanded",
-     "how": "[aria-expanded=true]"
+     "how": "aria-expanded=\"true\" on a disclosure button marks it open the same way and shows its submenu, megamenu or drawer group"
+    },
+    {
+     "name": "hover",
+     "how": "links brighten to the on-nav ink and underline; submenu items take the hover fill"
     },
     {
      "name": "megamenu open",
-     "how": ".atlas-navbar__megamenu:not([hidden])"
+     "how": "the megamenu panel shows on the raised surface with elevation and its heading and description inks"
     },
     {
      "name": "drawer open",
-     "how": "[aria-expanded=true] shows .atlas-navbar__drawer:not([hidden])"
+     "how": "the drawer shows when its toggle is expanded; drawer items take the nav hover and nav selected fills"
     },
     {
-     "name": "drawer group open",
-     "how": ".atlas-navbar__drawer-trigger[aria-expanded=true] shows .atlas-navbar__drawer-sub:not([hidden])"
+     "name": "focus",
+     "how": ":focus-visible draws the 2px ring in the on-nav focus colour on the bar and the panel focus colour inside a panel"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-nav-hover",
-    "--atlas-color-bg-nav-selected",
-    "--atlas-color-bg-selected",
-    "--atlas-color-bg-surface-raised",
-    "--atlas-color-border-default",
-    "--atlas-color-border-focus",
-    "--atlas-color-border-focus-on-nav",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-brand",
-    "--atlas-color-text-link",
-    "--atlas-color-text-link-hover",
-    "--atlas-color-text-on-nav",
-    "--atlas-color-text-on-nav-muted",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-navbar-item-bg-hover",
+    "--atlas-component-navbar-item-bg-selected",
+    "--atlas-component-navbar-nav-item-bg-hover",
+    "--atlas-component-navbar-nav-item-bg-selected",
+    "--atlas-component-navbar-panel-border",
+    "--atlas-component-navbar-panel-brand",
+    "--atlas-component-navbar-panel-divider",
+    "--atlas-component-navbar-panel-focus",
+    "--atlas-component-navbar-panel-link",
+    "--atlas-component-navbar-panel-link-hover",
+    "--atlas-component-navbar-panel-muted",
+    "--atlas-component-navbar-panel-shadow",
+    "--atlas-component-navbar-panel-text",
     "--atlas-component-navbar-root-bg",
+    "--atlas-component-navbar-root-focus",
+    "--atlas-component-navbar-root-muted-text",
     "--atlas-component-navbar-root-text",
     "--atlas-component-navbar-submenu-bg",
     "--atlas-container-lg",
@@ -25994,7 +25997,6 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px4",
     "--atlas-density-space-px6",
     "--atlas-density-space-px8",
-    "--atlas-elevation-3",
     "--atlas-layer-dropdown",
     "--atlas-layer-sticky",
     "--atlas-layout-sticky-offset",
@@ -26009,6 +26011,8 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h6-leading",
@@ -26036,7 +26040,10 @@ window.ATLAS_DATA = {
      "2.4.3",
      "2.5.8",
      "3.2.3",
-     "3.2.6"
+     "3.2.6",
+     "1.4.3",
+     "1.4.11",
+     "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers below 48rem)",
     "notes": [
@@ -36538,7 +36545,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 651,
+   "componentTokens": 666,
    "contracts": 116
   }
  },
@@ -37180,6 +37187,11 @@ window.ATLAS_DATA = {
    "version": "1.102.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.102.0: component review fixes for meter (63 of 116), first pass. Every colour the meter read from semantic roles now comes from its own component tokens: the warning and poor fills, the label ink, the three status inks, the bar outline, the series track, the neutral tone fill and the eleven series fills (twenty new tokens; the header and neutral status ink reads the root text token), and the spec token list follows the stylesheet; states read as prose and cover optimum, suboptimum, poor, fixed tone and series."
+  },
+  {
+   "version": "1.103.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.103.0: component review fixes for navbar (64 of 116), first pass. The navbar text moves from the heading-h6 role to body-base; the muted link ink, the nav focus ring, the submenu and megamenu outline, elevation, panel focus ring, panel text, muted ink, link and link-hover inks, the see-all brand ink, the panel divider, the submenu item hover and selected fills and the drawer item hover and selected fills move to fifteen new component tokens (the on-nav ink reads the root text token and the raised surface the existing submenu token), and the spec token list follows the stylesheet; states read as prose and cover current, expanded, hover, megamenu open, drawer open and focus; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7."
   }
  ],
  "colorPalettes": {
