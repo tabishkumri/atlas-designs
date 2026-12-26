@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.68.0">
+<meta name="atlas-version" content="1.69.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "1.68.0",
+  "version": "1.69.0",
   "url": "https://atlas-designs.netlify.app/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.netlify.app/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.68.0"
+  "version": "1.69.0"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -567,7 +567,6 @@
       <a class="ds-nav-link" href="#overview">Overview</a>
       <a class="ds-nav-link" href="#foundations">Foundations</a>
       <a class="ds-nav-link" href="#components">Components</a>
-      <a class="ds-nav-link" href="#motion-gallery">Motion gallery</a>
       <a class="ds-nav-link" href="#accessibility">Accessibility</a>
     </nav>
     <form class="ds-search" role="search" aria-label="Search Atlas Design" onsubmit="return false">
@@ -717,6 +716,7 @@
     const hits = [];
     for (const [id, l] of GUIDE) if (has(id) || has(l)) hits.push({ href: '#' + id, label: l, kind: 'Page' });
     for (const [id, l] of FOUND) if (has(id) || has(l)) hits.push({ href: '#' + id, label: l, kind: 'Foundation' });
+    if (G.motionGallery && (has('motion-gallery') || has(G.motionGallery.title))) hits.push({ href: '#motion-gallery', label: G.motionGallery.title, kind: 'Foundation' });
     for (const s of S) if (has(s.name) || has(s.description)) hits.push({ href: '#c/' + s.name, label: title(s.name), kind: 'Component' });
     const capped = hits.slice(0, 40);
     searchHits = capped;
@@ -750,7 +750,7 @@
   });
   const markNav = (href) => {
     const cur = href || currentHref;
-    const top = cur === '#overview' || cur === '#foundations' || cur === '#components' || cur === '#motion-gallery' || cur === '#accessibility'
+    const top = cur === '#overview' || cur === '#foundations' || cur === '#components' || cur === '#accessibility'
       ? cur
       : FOUND.some(([id]) => '#' + id === cur) ? '#foundations'
       : cur.startsWith('#c/') ? '#components'
@@ -868,8 +868,14 @@
   };
   const classTable = (rows) => table(['Class', 'Attributes', 'What it does'], rows.map((u) => `<tr><td><code>${esc(u.classes)}</code></td><td>${esc(u.attributes)}</td><td>${esc(u.what)}</td></tr>`));
   const classBlock = (id, label = 'Classes') => { const rows = (G.foundationClasses || {})[id]; return rows && rows.length ? `<h2 class="atlas-type-h4">${label}</h2>` + classTable(rows) + (id === 'layout' && G.foundationNote ? `<p class="atlas-type-body-sm atlas-color-secondary">${md(G.foundationNote)}</p>` : '') : ''; };
-  P.foundations = () => `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">Index</p><h1>Foundations</h1><p class="ds-lead">${md(INDEX_PAGES[0].lead)}</p></header>` +
-    `<div class="ds-links">${G.pages.foundations.map((p) => `<a href="#${p.id}"><div class="ds-card"><h2 class="atlas-type-h6">${esc(p.title)}</h2><p class="atlas-type-body-sm atlas-color-secondary">${md(p.lead)}</p></div></a>`).join('')}</div>`;
+  P.foundations = () => {
+    const mg = G.motionGallery || {};
+    const first = (t) => { const str = String(t || ''); const k = str.indexOf('. '); return k > 0 ? str.slice(0, k + 1) : str; };
+    const card = mg.examples && mg.examples.length ? `<a href="#motion-gallery"><div class="ds-card"><h2 class="atlas-type-h6">${esc(mg.title)}</h2><p class="atlas-type-body-sm atlas-color-secondary">${md(first(mg.lead))}</p></div></a>` : '';
+    const section = mg.examples && mg.examples.length ? `<h2 class="atlas-type-h3" id="motion-gallery" tabindex="-1">${esc(mg.title)}</h2><p class="ds-lead">${md(mg.lead)}</p>${exHtml(mg.examples)}` : '';
+    return `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">Index</p><h1>Foundations</h1><p class="ds-lead">${md(INDEX_PAGES[0].lead)}</p></header>` +
+      `<div class="ds-links">${G.pages.foundations.map((p) => `<a href="#${p.id}"><div class="ds-card"><h2 class="atlas-type-h6">${esc(p.title)}</h2><p class="atlas-type-body-sm atlas-color-secondary">${md(p.lead)}</p></div></a>`).join('')}${card}</div>` + section;
+  };
   P.components = () => `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">Index</p><h1>Components</h1><p class="ds-lead">${md(INDEX_PAGES[1].lead)}</p></header>` +
     D.groups.map(([g, label]) => {
       const list = S.filter((sx) => sx.group === g && sx.type === 'component');
@@ -931,8 +937,6 @@
     <div class="ds-cols">${T.filter((t) => t.t === 'shadow').map((t) => `<div><div class="ds-elev" style="box-shadow:var(${t.v})"></div><p class="atlas-type-caption">${tok(t.v)}</p></div>`).join('')}</div><h2 class="atlas-type-h4">Values</h2>` +
     modeTable(T.filter((t) => t.t === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark'], { foundation: true }) + classBlock('elevation');
   P.layers = () => `${head('layers')}` + simple(pick(/^--atlas-z-/), { foundation: true });
-  P['motion-gallery'] = () => `${head('motion-gallery')}` +
-    `<p class="atlas-type-body-sm atlas-color-secondary">Durations, easing tokens and the class table live on the <a class="atlas-link" href="#motion">Motion</a> foundation page.</p>`;
   P.motion = () => `${head('motion')}` +
     modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'], { foundation: true }) + `<h2 class="atlas-type-h4">Easing primitives</h2>` + simple(pick(/^--atlas-easing-/), { foundation: true }) + classBlock('motion');
   P.feedback = () => `${head('feedback')}` + `<h2 class="atlas-type-h4">Haptic patterns</h2>` + simple(T.filter((t) => /^--atlas-haptic-/.test(t.v)), { foundation: true }) + `<h2 class="atlas-type-h4">Audio cues (opt-in)</h2>` + simple(T.filter((t) => /^--atlas-audio-/.test(t.v)), { foundation: true });
@@ -1030,6 +1034,8 @@
     $main.querySelectorAll('[data-copyex]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copyex].html.trim(), b)));
   };
   const afterPage = (id) => {
+    const mg = G.motionGallery || {};
+    if (id === 'foundations' && mg.examples && mg.examples.length) { fillEx(mg.examples); return; }
     const pg = PAGES.find((x) => x.id === id);
     if (!pg || !pg.examples || !pg.examples.length) { if (window.Atlas && Atlas.init) Atlas.init($main); return; }
     // Only a foundation page follows its examples with its own token (or class) table.
@@ -1059,7 +1065,7 @@
     const near = (qy, name) => { const n = String(name || '').toLowerCase().replace(/-/g, ' '); return n !== qy && (n.includes(qy) || qy.includes(n) || lev(qy, n) <= Math.min(2, Math.max(1, Math.floor(n.length / 4)))); };
     const out = [];
     for (const s of S) if (near(q, s.name)) out.push([`#c/${s.name}`, title(s.name)]);
-    for (const [id, t] of [...GUIDE, ...FOUND]) if (near(q, id) || near(q, t)) out.push([`#${id}`, t]);
+    for (const [id, t] of [...GUIDE, ...FOUND, ...(G.motionGallery ? [['motion-gallery', G.motionGallery.title]] : [])]) if (near(q, id) || near(q, t)) out.push([`#${id}`, t]);
     return out.slice(0, 4);
   };
   function buildToc() {
@@ -1083,8 +1089,9 @@
     let h = decodeURIComponent(location.hash.slice(1)) || 'overview';
     if (h === 'start') { h = 'overview'; try { history.replaceState(null, '', '#overview'); } catch (e) {} }
     if (h === 'ds-main') h = 'overview';
-    let comp = null, shown = 'overview', navHref = '#overview', pageTitle = 'Overview';
+    let comp = null, shown = 'overview', navHref = '#overview', pageTitle = 'Overview', scrollId = null;
     if (h.startsWith('c/')) { comp = h.slice(2); $main.innerHTML = P.component(comp); shown = comp; navHref = '#c/' + comp; pageTitle = title(comp); }
+    else if (h === 'motion-gallery') { $main.innerHTML = P.foundations(); shown = 'foundations'; navHref = '#foundations'; pageTitle = 'Foundations'; scrollId = 'motion-gallery'; }
     else if (!P[h] && S.some((x) => x.name === h)) { comp = h; $main.innerHTML = P.component(comp); shown = comp; navHref = '#c/' + comp; pageTitle = title(comp); } // a bare component name still works
     else if (!P[h]) {
       // A guessed or stale link used to land on Overview with no word about it, which reads as success.
@@ -1138,6 +1145,7 @@
     currentHref = navHref;
     markNav(navHref);
     document.title = pageTitle + ' · Atlas Design';
+    if (scrollId) { const sec = document.getElementById(scrollId); if (sec) { sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true }); sec.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }
   }
 
   $main.addEventListener('click', (e) => {
@@ -1153,7 +1161,7 @@
       if (target) { if (!target.hasAttribute('tabindex') && !target.matches('a, button, input, select, textarea')) target.setAttribute('tabindex', '-1'); target.focus(); }
     }
   });
-  window.addEventListener('hashchange', () => { closeSearch(); route(); $main.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', () => { closeSearch(); route(); if (decodeURIComponent(location.hash.slice(1)) === 'motion-gallery') return; $main.focus({ preventScroll: true }); window.scrollTo(0, 0); });
   const skipLink = document.querySelector('.atlas-skip-link');
   if (skipLink) skipLink.addEventListener('click', (e) => { e.preventDefault(); $main.focus(); $main.scrollIntoView({ block: 'start' }); });
   document.addEventListener('keydown', (e) => {

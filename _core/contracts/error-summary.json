@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "error-summary",
   "version": "1.0.0",
-  "atlas": "1.68.0",
+  "atlas": "1.69.0",
   "status": "stable",
   "description": "Region at the top of a form that lists every error as a link to its field.",
   "root": {

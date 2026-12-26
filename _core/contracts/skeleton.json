@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "skeleton",
   "version": "1.0.0",
-  "atlas": "1.68.0",
+  "atlas": "1.69.0",
   "status": "stable",
   "description": "Placeholder blocks that hold layout while content loads. Container is aria-busy; blocks are hidden from AT; no shimmer under reduced motion.",
   "root": {

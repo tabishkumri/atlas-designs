@@ -912,7 +912,11 @@ for (const s of specs) {
 if (specs.some((s) => s.type === 'template')) fail('_core/atlas.data.js: template specs are removed; type must be component or foundation.');
 if (scaffolded.size) warn(`Inline styles that size or place a preview (not part of the component) in examples of: ${[...scaffolded].join(', ')}.`);
 const G = D.guides || {};
+const MG = G.motionGallery || {};
+if (!MG.title || !MG.lead || !(MG.examples || []).length) fail('_core/atlas.data.js guides.motionGallery: needs title, lead and examples (the Motion gallery is a section of the Foundations page).');
+if (((G.pages || {}).guides || []).some((p) => p.id === 'motion-gallery')) fail('_core/atlas.data.js guides.pages: motion-gallery is a section of the Foundations page now; it is not a guide page of its own.');
 for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) if (!pg.id || !pg.title || !pg.lead) fail(`_core/atlas.data.js guides.pages: every page needs id, title and lead (${pg.id || '?'}).`);
+const PAGE_EX = [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || []), { id: 'motion-gallery', title: MG.title, lead: MG.lead, examples: MG.examples }];
 {
   const exported = [...js.matchAll(/^exports\.(\w+) = /gm)].map((m) => m[1]);
   const documented = (G.api || []).map((a) => a.name);
@@ -952,7 +956,7 @@ for (const g of (G.html && G.html.groups) || []) for (const r of g.rows || []) f
 }
 const classCheck = (where, html) => { for (const m of String(html).matchAll(/class="([^"]*)"/g)) for (const k of m[1].split(/\s+/)) if (/^atlas-/.test(k) && !classes.has(k) && !jsClasses.has(k)) fail(`_core/atlas.data.js guides ${where}: class ${k} is not defined in _core/atlas.css.`); };
 for (const tree of G.decisions || []) for (const step of tree.steps || []) classCheck(`decision "${tree.id}"`, step.code);
-for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) for (const e of pg.examples || []) classCheck(`page "${pg.id}" example "${e.title}"`, e.html);
+for (const pg of PAGE_EX) for (const e of pg.examples || []) classCheck(`page "${pg.id}" example "${e.title}"`, e.html);
 for (const pair of G.codeDoDont || []) if (pair.lang === 'html') classCheck(`do and don't "${pair.title}"`, pair.do);
 {
   const definedVars = new Set([...css.matchAll(/(--atlas-[\w-]+)\s*:/g), ...customCss.matchAll(/(--atlas-[\w-]+)\s*:/g)].map((m) => m[1]));
@@ -964,7 +968,7 @@ for (const pair of G.codeDoDont || []) if (pair.lang === 'html') classCheck(`do 
     }
   };
   for (const sp of specs) for (const ex of sp.examples || []) checkVars(`spec "${sp.name}" example "${ex.title}"`, ex.html);
-  for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) for (const e of pg.examples || []) checkVars(`page "${pg.id}" example "${e.title}"`, e.html);
+  for (const pg of PAGE_EX) for (const e of pg.examples || []) checkVars(`page "${pg.id}" example "${e.title}"`, e.html);
   for (const pair of G.codeDoDont || []) { checkVars(`do and don't "${pair.title}" (do)`, pair.do); checkVars(`do and don't "${pair.title}" (don't)`, pair.dont); }
   for (const tree of G.decisions || []) for (const step of tree.steps || []) checkVars(`decision "${tree.id}"`, step.code);
   warnings.push(`atlas variables checked in examples: ${varsChecked}`);
@@ -1709,7 +1713,7 @@ const breakpointConsumers = new Set();
     }
   };
   for (const sp of specs) for (const ex of sp.examples || []) checkDl(`${sp.name} example "${ex.title}"`, ex.html);
-  for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) {
+  for (const pg of PAGE_EX) {
     for (const e of pg.examples || []) checkDl(`_core/atlas.data.js page "${pg.id}" example "${e.title}"`, e.html);
   }
   for (const pair of G.codeDoDont || []) { checkDl(`_core/atlas.data.js do and don't "${pair.title}" (do)`, pair.do); checkDl(`_core/atlas.data.js do and don't "${pair.title}" (don't)`, pair.dont); }
@@ -1724,7 +1728,7 @@ const breakpointConsumers = new Set();
       if (m) hits.push(`${where}: ${m[0]}`);
     };
     for (const sp of specs) for (const ex of sp.examples || []) checkPlaceholders(`${sp.name} example "${ex.title}"`, ex.html);
-    for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) for (const e of pg.examples || []) checkPlaceholders(`page "${pg.id}" example "${e.title}"`, e.html);
+    for (const pg of PAGE_EX) for (const e of pg.examples || []) checkPlaceholders(`page "${pg.id}" example "${e.title}"`, e.html);
     if (hits.length) fail(`bracketed placeholder left in an example: ${hits.join('; ')}.`);
   }
   {
@@ -1761,7 +1765,7 @@ const breakpointConsumers = new Set();
       if (/addEventListener\(\s*['"]resize/.test(text) && !/isConnected|removeEventListener/.test(text)) seenResize.push(where);
     };
     for (const sp of specs) for (const ex of sp.examples || []) checkResize(`spec ${sp.name} / ${ex.title}`, ex.html);
-    for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) for (const e of pg.examples || []) checkResize(`page ${pg.id} / ${e.title}`, e.html);
+    for (const pg of PAGE_EX) for (const e of pg.examples || []) checkResize(`page ${pg.id} / ${e.title}`, e.html);
     if (seenResize.length) fail(`examples add a resize listener without removing it when the preview leaves the DOM: ${seenResize.join(', ')}.`);
   }
   // A spec's `since` has to name a release that exists, and every spec has to carry a second example:
@@ -1882,7 +1886,7 @@ const consumerReport = { internal: 0, external: [], publicApi: [], experimental:
   for (const id of breakpointConsumers) { const t = byPath.get(id); if (t) refs.add(t.cssVar); }
   const internal = new Set(tokens.filter((t) => !t.status && refs.has(t.cssVar)).map((t) => t.cssVar));
   consumerReport.internal = internal.size;
-  const exampleText = JSON.stringify(D.specs) + JSON.stringify((D.guides && D.guides.pages) || {});
+  const exampleText = JSON.stringify(D.specs) + JSON.stringify((D.guides && D.guides.pages) || {}) + JSON.stringify((D.guides && D.guides.motionGallery) || {});
   for (const [id, why] of Object.entries(PUBLIC_API)) {
     const t = byPath.get(id);
     if (!t) { fail(`public API: ${id} (${why}) is not a token.`); continue; }
@@ -1909,7 +1913,7 @@ const consumerReport = { internal: 0, external: [], publicApi: [], experimental:
     const exClasses = new Set();
     const collectClasses = (html) => { for (const m of String(html).matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (c) exClasses.add(c); };
     for (const sp of D.specs || []) for (const ex of sp.examples || []) collectClasses(ex.html);
-    for (const pg of [...(((D.guides.pages || {}).guides) || []), ...(((D.guides.pages || {}).foundations) || [])]) for (const ex of pg.examples || []) collectClasses(ex.html);
+    for (const pg of PAGE_EX) for (const ex of pg.examples || []) collectClasses(ex.html);
     const rules = [...outsideTokens.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1], body: m[2] }));
     const missing = [];
     let dv = 0, syn = 0;
@@ -2206,7 +2210,8 @@ function checkMachineContract(out) {
     if (!/getElementById\('ds-route-ld'\)/.test(html)) fail('index.html: the dynamic BreadcrumbList script (ds-route-ld) is missing.');
     if (!/<footer\b/.test(html)) fail('index.html: the footer landmark is missing.');
     if (!/data-font="abeezee"/.test(html)) fail('index.html: the default docs chrome font (data-font="abeezee") is missing.');
-    for (const id of ['overview', 'foundations', 'components', 'motion-gallery', 'accessibility']) if (!html.includes(`class="ds-nav-link" href="#${id}"`)) fail(`index.html: the header link #${id} is missing.`);
+    for (const id of ['overview', 'foundations', 'components', 'accessibility']) if (!html.includes(`class="ds-nav-link" href="#${id}"`)) fail(`index.html: the header link #${id} is missing.`);
+    if (html.includes('class="ds-nav-link" href="#motion-gallery"')) fail('index.html: #motion-gallery is a section of the Foundations page now; it has no header link.');
     if (!/name="description"/.test(html)) fail('index.html: the meta description is missing.');
     let timesChecked = 0;
     const checkMachine = (where, text) => {
@@ -2218,13 +2223,13 @@ function checkMachineContract(out) {
       for (const m of String(text).matchAll(/<span[^>]*class="atlas-badge"[^>]*>\s*<\/span>/g)) fail(`${where}: an empty badge carries status by colour only.`);
     };
     for (const sp of specs) for (const ex of sp.examples || []) checkMachine(`spec ${sp.name} / ${ex.title}`, ex.html);
-    for (const pg of [...G.pages.guides, ...G.pages.foundations]) for (const ex of pg.examples || []) checkMachine(`page ${pg.id} / ${ex.title}`, ex.html);
+    for (const pg of PAGE_EX) for (const ex of pg.examples || []) checkMachine(`page ${pg.id} / ${ex.title}`, ex.html);
     for (const f of ['llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml']) if (!Object.prototype.hasOwnProperty.call(out, f)) fail(`the build does not generate ${f}.`);
     if (out['robots.txt'] && !out['robots.txt'].includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) fail('robots.txt: the Sitemap line is missing.');
     for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot']) if (out['robots.txt'] && !out['robots.txt'].includes(`User-agent: ${bot}\nAllow: /`)) fail(`robots.txt: ${bot} is not allowed.`);
     if (out['sitemap.xml']) {
       const locs = [...out['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-      const expectedCount = 1 + G.pages.guides.length - 1 + G.pages.foundations.length + specs.length + 2;
+      const expectedCount = 1 + G.pages.guides.length - 1 + G.pages.foundations.length + specs.length + 2 + ((MG.examples || []).length ? 1 : 0);
       if (locs.length !== expectedCount) fail(`sitemap.xml lists ${locs.length} routes, expected ${expectedCount}.`);
       for (const s of specs) if (!locs.includes(`${SITE_URL}/#c/${s.name}`)) fail(`sitemap.xml is missing #c/${s.name}.`);
       for (const id of ['foundations', 'components']) if (!locs.includes(`${SITE_URL}/#${id}`)) fail(`sitemap.xml is missing #${id}.`);
@@ -2363,7 +2368,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 
 See every component live in [index.html](${L.index}) (double-click it).
 
-The docs browser has a header blended into the page canvas: no sticky bar, no separate surface colour, no border or shadow band. The brand, five visible links (Overview, Foundations, Components, Motion gallery, Accessibility, with the current section marked), an inline search whose results list works from the keyboard (\`/\` focuses it, arrow keys move, Enter opens the first match, Escape closes) and the theme, density, brand and Font pickers sit up front; at narrow widths the same links wrap in place. New Foundations and Components index pages list every foundation and every component by group. The Font picker switches the docs chrome's body and UI family between ABeeZee (default on this site) and Inter through \`data-font\` on \`<html>\`; the exported token default stays Inter for product code.`;
+The docs browser has a header blended into the page canvas: no sticky bar, no separate surface colour, no border or shadow band. The brand, four visible links (Overview, Foundations, Components, Accessibility, with the current section marked), an inline search whose results list works from the keyboard (\`/\` focuses it, arrow keys move, Enter opens the first match, Escape closes) and the theme, density, brand and Font pickers sit up front; at narrow widths the same links wrap in place. New Foundations and Components index pages list every foundation and every component by group. The Font picker switches the docs chrome's body and UI family between ABeeZee (default on this site) and Inter through \`data-font\` on \`<html>\`; the exported token default stays Inter for product code.`;
 
 
 
@@ -2881,7 +2886,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Foundations](${SITE}/#foundations): the foundations with their markup and notes.`,
       `- [Components](${SITE}/#components): every component with its markup, anatomy and notes, and the headless primitives.`,
       `- [Accessibility](${SITE}/#accessibility): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
-      `- [Motion gallery](${SITE}/#motion-gallery): the motion utilities in use.`,
+      `- [Motion gallery](${SITE}/#motion-gallery): the motion utilities in use, a section of the Foundations page.`,
       '',
       '## Files',
       `- [Stylesheet](${SITE}/_core/atlas.css)`,
@@ -2927,7 +2932,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '',
     ].join('\n');
     const route = (u) => `  <url><loc>${xml(u)}</loc><lastmod>${latest.date}</lastmod></url>`;
-    const urls = [SITE + '/', ...['foundations', 'components'].map((id) => `${SITE}/#${id}`), ...G.pages.guides.filter((p) => p.id !== 'overview').map((p) => `${SITE}/#${p.id}`), ...G.pages.foundations.map((p) => `${SITE}/#${p.id}`), ...specs.map((s) => `${SITE}/#c/${s.name}`)];
+    const urls = [SITE + '/', ...['foundations', 'components'].map((id) => `${SITE}/#${id}`), ...G.pages.guides.filter((p) => p.id !== 'overview').map((p) => `${SITE}/#${p.id}`), ...G.pages.foundations.map((p) => `${SITE}/#${p.id}`), ...((MG.examples || []).length ? [`${SITE}/#motion-gallery`] : []), ...specs.map((s) => `${SITE}/#c/${s.name}`)];
     out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(route).join('\n')}\n</urlset>\n`;
   }
 

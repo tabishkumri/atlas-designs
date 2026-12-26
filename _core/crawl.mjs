@@ -42,7 +42,7 @@ const WIDTHS = [
 const data = fs.readFileSync(path.join(root, '_core/atlas.data.js'), 'utf8');
 const D = JSON.parse(data.slice(data.indexOf('window.ATLAS_DATA = ') + 19, data.lastIndexOf(';')));
 const specNames = new Set(D.specs.map((s) => s.name));
-const pageIds = [...((D.guides && D.guides.pages && D.guides.pages.guides) || []), ...((D.guides && D.guides.pages && D.guides.pages.foundations) || [])].map((p) => p.id);
+const pageIds = [...((D.guides && D.guides.pages && D.guides.pages.guides) || []), ...((D.guides && D.guides.pages && D.guides.pages.foundations) || []), ...((D.guides && D.guides.motionGallery && (D.guides.motionGallery.examples || []).length) ? [{ id: 'motion-gallery' }] : [])].map((p) => p.id);
 const localRoutes = [...new Set(['overview', ...pageIds.filter((id) => id !== 'overview'), ...D.specs.map((s) => 'c/' + s.name)])];
 
 const issues = [];

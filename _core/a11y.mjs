@@ -28,9 +28,9 @@ const only = arg('--route', null);
 const verbose = process.argv.includes('--verbose');
 
 const specNames = new Set(D.specs.map((s) => s.name));
-const pageNames = [...((D.guides && D.guides.pages && D.guides.pages.guides) || []), ...((D.guides && D.guides.pages && D.guides.pages.foundations) || [])].map((p) => p.id).filter((id) => id !== 'overview');
+const pageNames = [...((D.guides && D.guides.pages && D.guides.pages.guides) || []), ...((D.guides && D.guides.pages && D.guides.pages.foundations) || []), ...((D.guides && D.guides.motionGallery && (D.guides.motionGallery.examples || []).length) ? [{ id: 'motion-gallery' }] : [])].map((p) => p.id).filter((id) => id !== 'overview');
 const routes = ['overview', 'foundations', 'components', ...pageNames.filter((id) => !specNames.has(id)).map((id) => 'page:' + id), ...D.specs.map((s) => s.name)];
-const hashFor = (r) => (r === 'overview' || r === 'foundations' || r === 'components' ? `#${r}` : r.startsWith('page:') ? `#${r.slice(5)}` : `#c/${r}`);
+const hashFor = (r) => (r === 'overview' || r === 'foundations' || r === 'components' ? `#${r}` : r === 'page:motion-gallery' ? '#motion-gallery' : r.startsWith('page:') ? `#${r.slice(5)}` : `#c/${r}`);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',

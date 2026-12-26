@@ -24,7 +24,8 @@ const data = fs.readFileSync(path.join(root, '_core/atlas.data.js'), 'utf8');
 const D = JSON.parse(data.slice(data.indexOf('window.ATLAS_DATA = ') + 19, data.lastIndexOf(';')));
 const specNames = new Set(D.specs.map((s) => s.name));
 const pageRoutes = [...((D.guides && D.guides.pages && D.guides.pages.guides) || []), ...((D.guides && D.guides.pages && D.guides.pages.foundations) || [])].map((p) => p.id).filter((id) => id !== 'overview' && !specNames.has(id));
-const routes = [...D.specs.map((s) => s.name), ...pageRoutes, 'foundations', 'components'];
+const motionGallery = (D.guides && D.guides.motionGallery && (D.guides.motionGallery.examples || []).length) ? ['motion-gallery'] : [];
+const routes = [...D.specs.map((s) => s.name), ...pageRoutes, 'foundations', 'components', ...motionGallery];
 const hashFor = (r) => (specNames.has(r) ? `#c/${r}` : `#${r}`);
 
 const browserName = (() => {
@@ -229,8 +230,8 @@ const header = await page.evaluate(() => {
     sidebar: !!document.querySelector('.ds-side, .ds-shell'),
   };
 });
-const wantLinks = ['Overview', 'Foundations', 'Components', 'Motion gallery', 'Accessibility'];
-if (JSON.stringify(header.links) !== JSON.stringify(wantLinks) || header.cur !== 'Overview' || !['static', 'relative'].includes(header.position) || header.bg !== 'rgba(0, 0, 0, 0)' || header.border !== '0px' || header.shadow !== 'none' || header.visible !== 5 || header.sidebar) {
+const wantLinks = ['Overview', 'Foundations', 'Components', 'Accessibility'];
+if (JSON.stringify(header.links) !== JSON.stringify(wantLinks) || header.cur !== 'Overview' || !['static', 'relative'].includes(header.position) || header.bg !== 'rgba(0, 0, 0, 0)' || header.border !== '0px' || header.shadow !== 'none' || header.visible !== 4 || header.sidebar) {
   failures += 1;
   console.log('FAIL header: ' + JSON.stringify(header));
 }
@@ -268,7 +269,7 @@ const narrow = await page.evaluate(() => {
   const links = [...h.querySelectorAll('.ds-nav-link')];
   return { count: links.length, visible: links.filter((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height >= 24; }).length, search: document.getElementById('ds-filter').getBoundingClientRect().width, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
 });
-if (narrow.count !== 5 || narrow.visible !== 5 || narrow.search < 100 || narrow.overflow > 0) { failures += 1; console.log('FAIL header-narrow: ' + JSON.stringify(narrow)); }
+if (narrow.count !== 4 || narrow.visible !== 4 || narrow.search < 100 || narrow.overflow > 0) { failures += 1; console.log('FAIL header-narrow: ' + JSON.stringify(narrow)); }
 await page.setViewportSize({ width: 1280, height: 900 });
 
 await browser.close();
