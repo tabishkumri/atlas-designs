@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "stat",
- "atlas": "2.40",
+ "atlas": "2.41",
  "status": "stable",
  "root": {
   "selector": ".atlas-stat",

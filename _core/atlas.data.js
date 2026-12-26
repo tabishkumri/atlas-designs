@@ -33150,11 +33150,10 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
     "--atlas-component-page-header-breadcrumb-text",
     "--atlas-component-page-header-eyebrow-text",
     "--atlas-component-page-header-root-border",
+    "--atlas-component-page-header-title-text",
     "--atlas-container-prose",
     "--atlas-density-gap-control",
     "--atlas-density-gap-section",
@@ -33162,6 +33161,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-size-icon-lg",
+    "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-display-large-family",
     "--atlas-typography-display-large-leading",
@@ -33185,7 +33185,8 @@ window.ATLAS_DATA = {
     ],
     "wcag": [
      "1.3.1",
-     "2.4.6"
+     "2.4.6",
+     "1.4.3"
     ],
     "notes": [
      "Exactly one h1 per page",
@@ -33230,6 +33231,18 @@ window.ATLAS_DATA = {
     {
      "name": "none",
      "how": "static: the header never changes; the actions inside keep their own states"
+    },
+    {
+     "name": "size",
+     "how": "data-size display gives the marketing layout: a display-large title, larger padding and a heading-h5 description"
+    },
+    {
+     "name": "borderless",
+     "how": "data-borderless drops the bottom rule and its padding"
+    },
+    {
+     "name": "action placement",
+     "how": "from a 40rem container the actions move to a second column, aligned to the end and level with the title; below that they stack under the description"
     }
    ],
    "sizes": [
@@ -36929,7 +36942,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 846,
+   "componentTokens": 847,
    "contracts": 116
   }
  },
@@ -37761,6 +37774,11 @@ window.ATLAS_DATA = {
    "version": "2.40",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.40: component review fixes for media (101 of 116). One new component token covers the frame outline (the fallback and transcript body read the caption ink token); the transcript summary takes the body-small leading; states read as prose and cover static, ratio, audio and transcript; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.41",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.41: component review fixes for page-header (102 of 116). One new component token covers the page title ink (the description reads the breadcrumb ink token); the breadcrumb takes the body-small leading; states read as prose and cover static, size, borderless and action placement; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

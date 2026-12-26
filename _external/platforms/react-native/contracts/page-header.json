@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "page-header",
- "atlas": "2.40",
+ "atlas": "2.41",
  "status": "stable",
  "root": {
   "selector": ".atlas-page-header",
@@ -39,6 +39,15 @@
  "states": {
   "none": {
    "selector": "static: the header never changes; the actions inside keep their own states"
+  },
+  "size": {
+   "selector": "data-size display gives the marketing layout: a display-large title, larger padding and a heading-h5 description"
+  },
+  "borderless": {
+   "selector": "data-borderless drops the bottom rule and its padding"
+  },
+  "action placement": {
+   "selector": "from a 40rem container the actions move to a second column, aligned to the end and level with the title; below that they stack under the description"
   }
  },
  "slots": {
@@ -91,7 +100,8 @@
   ],
   "wcag": [
    "1.3.1",
-   "2.4.6"
+   "2.4.6",
+   "1.4.3"
   ],
   "minTarget": "24px on the action links (min-block-size); buttons keep their own 24px (44px coarse)",
   "notes": [
@@ -115,6 +125,11 @@
    "ref": "--atlas-component-page-header-eyebrow-text",
    "semantic": "color.text.brand",
    "token": "colorTextBrand"
+  },
+  {
+   "ref": "--atlas-component-page-header-title-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
   }
  ]
 }

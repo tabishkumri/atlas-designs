@@ -8498,6 +8498,16 @@
      }
     }
    }
+  },
+  "title-text": {
+   "$type": "color",
+   "$value": "{color.text.primary}",
+   "$description": "Page title ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-page-header-title-text"
+    }
+   }
   }
  },
  "prose": {

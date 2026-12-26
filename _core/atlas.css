@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.40: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.41: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2071,6 +2071,7 @@
     --atlas-component-page-header-root-border: var(--atlas-color-border-subtle);
     --atlas-component-page-header-breadcrumb-text: var(--atlas-color-text-secondary);
     --atlas-component-page-header-eyebrow-text: var(--atlas-color-text-brand);
+    --atlas-component-page-header-title-text: var(--atlas-color-text-primary);
     --atlas-component-prose-root-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-prose-root-text: var(--atlas-color-text-secondary);
     --atlas-component-prose-root-border: var(--atlas-color-border-subtle);
@@ -9649,12 +9650,12 @@
   }
   .atlas-page-header[data-borderless] { border-block-end: 0; padding-block-end: 0; }
   .atlas-page-header[data-size="display"] { padding-block: var(--atlas-density-gap-section); }
-  .atlas-page-header__breadcrumb { grid-column: 1 / -1; color: var(--atlas-component-page-header-breadcrumb-text); font-size: var(--atlas-typography-body-small-size); }
+  .atlas-page-header__breadcrumb { grid-column: 1 / -1; color: var(--atlas-component-page-header-breadcrumb-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-page-header__eyebrow { grid-column: 1 / -1; margin: 0; color: var(--atlas-component-page-header-eyebrow-text); font-family: var(--atlas-typography-overline-family); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
-  .atlas-page-header__title { grid-column: 1; font-size: var(--atlas-typography-heading-h2-size); line-height: var(--atlas-typography-heading-h2-leading); letter-spacing: var(--atlas-typography-heading-h2-tracking); color: var(--atlas-color-text-primary); text-wrap: balance; overflow-wrap: break-word; }
+  .atlas-page-header__title { grid-column: 1; font-size: var(--atlas-typography-heading-h2-size); line-height: var(--atlas-typography-heading-h2-leading); letter-spacing: var(--atlas-typography-heading-h2-tracking); color: var(--atlas-component-page-header-title-text); text-wrap: balance; overflow-wrap: break-word; }
   .atlas-page-header[data-size="display"] .atlas-page-header__title { font-family: var(--atlas-typography-display-large-family); font-size: var(--atlas-typography-display-large-size); line-height: var(--atlas-typography-display-large-leading); letter-spacing: var(--atlas-typography-display-large-tracking); }
   .atlas-page-header[data-size="display"] .atlas-page-header__description { font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
-  .atlas-page-header__description { grid-column: 1; max-inline-size: var(--atlas-container-prose); color: var(--atlas-color-text-secondary); }
+  .atlas-page-header__description { grid-column: 1; max-inline-size: var(--atlas-container-prose); color: var(--atlas-component-page-header-breadcrumb-text); }
   .atlas-page-header__actions { grid-column: 1; display: flex; flex-wrap: wrap; gap: var(--atlas-density-gap-control); margin-block-start: var(--atlas-density-space-px8); }
   .atlas-page-header__actions > a { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); }
   @container atlas-page-header (inline-size >= 40rem) {
