@@ -27634,7 +27634,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "spinner",
    "jsEnhancer": null,
-   "description": "Loading indicator with visually hidden text. Becomes a static pulse under reduced motion.",
+   "description": "Loading indicator with visually hidden text. Stops to a still ring under reduced motion.",
    "native": "span role=status",
    "js": "none",
    "anatomy": [
@@ -27655,7 +27655,15 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "none",
-     "how": "static: animated by CSS only; no hover, focus or disabled state"
+     "how": "static: no hover, focus or pressed state"
+    },
+    {
+     "name": "spinning",
+     "how": "a 2px ring with one primary-colour arc rotates at the ambient duration and linear easing"
+    },
+    {
+     "name": "reduced motion",
+     "how": "the rotation stops and the still partial ring with its hidden text says loading"
     }
    ],
    "tokens": [
@@ -27680,7 +27688,8 @@ window.ATLAS_DATA = {
     "wcag": [
      "1.4.11",
      "2.2.2",
-     "4.1.3"
+     "4.1.3",
+     "4.1.2"
     ],
     "minTarget": "n/a, not interactive",
     "notes": [
@@ -37323,6 +37332,11 @@ window.ATLAS_DATA = {
    "version": "1.115.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.115.0: component review fixes for skip-link (76 of 116). The skip link lift moves to its own shadow component token, and the spec token list follows the stylesheet; states read as prose with rest and focus; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "1.116.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.116.0: component review fixes for spinner (77 of 116). The description no longer promises a pulse under reduced motion (the ring simply stops) and the states read as prose covering the resting spinner, the spinning ring and the reduced-motion stop; the WCAG list gains 4.1.2 for the status role."
   }
  ],
  "colorPalettes": {

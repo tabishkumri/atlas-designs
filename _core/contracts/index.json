@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "1.115.0",
+  "atlas": "1.116.0",
   "count": 116,
   "contracts": [
     {
@@ -956,7 +956,7 @@
         ]
       },
       "file": "_core/contracts/spinner.json",
-      "description": "Loading indicator with visually hidden text. Becomes a static pulse under reduced motion."
+      "description": "Loading indicator with visually hidden text. Stops to a still ring under reduced motion."
     },
     {
       "name": "stepper",
