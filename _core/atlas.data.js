@@ -26465,22 +26465,29 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "current",
-     "how": "[aria-current=page]"
+     "how": "aria-current=\"page\" fills the link with the selected colour, outlines it in the primary colour and keeps the link ink"
+    },
+    {
+     "name": "hover",
+     "how": ":hover fills the link with the hover token and keeps the link ink"
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=true]"
+     "how": "aria-disabled=\"true\" shows the disabled ink and a not-allowed cursor; the control stays focusable"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible draws the shared 2px focus ring"
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-selected",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
     "--atlas-component-pagination-ellipsis-text",
     "--atlas-component-pagination-link-bg",
+    "--atlas-component-pagination-link-bg-selected",
+    "--atlas-component-pagination-link-border-selected",
     "--atlas-component-pagination-link-text",
+    "--atlas-component-pagination-link-text-disabled",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-radius-control",
@@ -26488,7 +26495,8 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size"
    ],
    "a11y": {
     "pattern": "Navigation landmark",
@@ -26505,7 +26513,10 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.4.4",
      "2.5.8",
-     "4.1.3"
+     "4.1.3",
+     "1.4.3",
+     "1.4.11",
+     "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -36545,7 +36556,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 666,
+   "componentTokens": 669,
    "contracts": 116
   }
  },
@@ -37192,6 +37203,11 @@ window.ATLAS_DATA = {
    "version": "1.103.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.103.0: component review fixes for navbar (64 of 116), first pass. The navbar text moves from the heading-h6 role to body-base; the muted link ink, the nav focus ring, the submenu and megamenu outline, elevation, panel focus ring, panel text, muted ink, link and link-hover inks, the see-all brand ink, the panel divider, the submenu item hover and selected fills and the drawer item hover and selected fills move to fifteen new component tokens (the on-nav ink reads the root text token and the raised surface the existing submenu token), and the spec token list follows the stylesheet; states read as prose and cover current, expanded, hover, megamenu open, drawer open and focus; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7."
+  },
+  {
+   "version": "1.104.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.104.0: component review fixes for pagination (65 of 116), first pass. The pager text moves from the heading-h6 size to the body-base size and leading; the current page fill and outline and the disabled link ink move to three new component tokens (the hover and current ink reads the existing link text token), and the spec token list follows the stylesheet; states read as prose and cover current, hover, disabled and focus; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7."
   }
  ],
  "colorPalettes": {

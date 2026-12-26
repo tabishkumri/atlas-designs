@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "pagination",
- "atlas": "1.103.0",
+ "atlas": "1.104.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-pagination",
@@ -49,10 +49,16 @@
  },
  "states": {
   "current": {
-   "selector": "[aria-current=page]"
+   "selector": "aria-current=\"page\" fills the link with the selected colour, outlines it in the primary colour and keeps the link ink"
+  },
+  "hover": {
+   "selector": ":hover fills the link with the hover token and keeps the link ink"
   },
   "disabled": {
-   "selector": "[aria-disabled=true]"
+   "selector": "aria-disabled=\"true\" shows the disabled ink and a not-allowed cursor; the control stays focusable"
+  },
+  "focus": {
+   "selector": ":focus-visible draws the shared 2px focus ring"
   }
  },
  "slots": {
@@ -106,7 +112,10 @@
    "2.1.1",
    "2.4.4",
    "2.5.8",
-   "4.1.3"
+   "4.1.3",
+   "1.4.3",
+   "1.4.11",
+   "2.4.7"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
@@ -125,6 +134,21 @@
    "ref": "--atlas-component-pagination-link-bg",
    "semantic": "color.bg.hover",
    "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-pagination-link-bg-selected",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-pagination-link-border-selected",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-pagination-link-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
   },
   {
    "ref": "--atlas-component-pagination-ellipsis-text",

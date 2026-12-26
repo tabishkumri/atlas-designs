@@ -5639,6 +5639,36 @@
       "cssVar": "--atlas-component-pagination-link-bg"
      }
     }
+   },
+   "bg-selected": {
+    "$type": "color",
+    "$value": "{color.bg.selected}",
+    "$description": "Current page fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-pagination-link-bg-selected"
+     }
+    }
+   },
+   "border-selected": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Current page outline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-pagination-link-border-selected"
+     }
+    }
+   },
+   "text-disabled": {
+    "$type": "color",
+    "$value": "{color.text.disabled}",
+    "$description": "Disabled link ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-pagination-link-text-disabled"
+     }
+    }
    }
   },
   "ellipsis": {
