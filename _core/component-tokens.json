@@ -2451,7 +2451,7 @@
    "bg": {
     "$type": "color",
     "$value": "{color.bg.surface}",
-    "$description": "Segmented control segmented fill.",
+    "$description": "Segmented control track fill.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-segmented-control-segmented-bg"
@@ -2461,10 +2461,20 @@
    "border": {
     "$type": "color",
     "$value": "{color.border.input}",
-    "$description": "Segmented control segmented outline colour.",
+    "$description": "Segmented control track outline.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-segmented-control-segmented-border"
+     }
+    }
+   },
+   "border-invalid": {
+    "$type": "color",
+    "$value": "{color.border.danger}",
+    "$description": "Segmented control track outline when invalid.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-segmented-control-segmented-border-invalid"
      }
     }
    }
@@ -2473,7 +2483,7 @@
    "text": {
     "$type": "color",
     "$value": "{color.text.primary}",
-    "$description": "Segmented control label text and icon ink.",
+    "$description": "Segmented control segment and legend label text.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-segmented-control-label-text"

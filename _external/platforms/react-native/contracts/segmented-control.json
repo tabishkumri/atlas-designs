@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "segmented-control",
- "atlas": "1.74.0",
+ "atlas": "1.75.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-segmented",
@@ -14,15 +14,18 @@
  "role": [
   {
    "source": "radio",
-   "native": "accessibilityRole=\"radio\" plus accessibilityState checked"
+   "native": "segmented control built from Pressable buttons with accessibilityRole=\"radio\" and accessibilityState checked, or a segmented-control library component"
   },
   {
    "source": "group",
-   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+   "native": "segmented control built from Pressable buttons with accessibilityRole=\"radio\" and accessibilityState checked, or a segmented-control library component"
   }
  ],
  "aria": {
-  "aria-describedby": "accessibilityHint"
+  "aria-invalid": "aria-invalid plus error text",
+  "aria-describedby": "accessibilityHint",
+  "aria-label": "accessibilityLabel",
+  "aria-labelledby": "aria-labelledby"
  },
  "variants": {
   "data-size": [
@@ -45,20 +48,58 @@
    "attr": "data-block",
    "type": "boolean"
   },
+  "type": {
+   "attr": "type",
+   "type": "string"
+  },
+  "name": {
+   "attr": "name",
+   "type": "string"
+  },
+  "value": {
+   "attr": "value",
+   "type": "string"
+  },
+  "checked": {
+   "attr": "checked",
+   "type": "boolean"
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
   "aria-describedby": {
    "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
    "type": "string"
   }
  },
  "states": {
   "checked": {
-   "selector": ":checked"
+   "selector": ":checked: the segment takes the primary fill and an inset bottom bar, so the selection is not colour alone"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": ":disabled: dimmed label and no pointer; the segment cannot be chosen"
+  },
+  "invalid": {
+   "selector": "[aria-invalid=\"true\"] on the radio, :user-invalid: the whole track outline turns danger colour; pair it with an error message linked by aria-describedby on the fieldset"
+  },
+  "hover": {
+   "selector": ":hover on an unchecked item: the segment is tinted bg.hover; the checked segment keeps its fill"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible: a 2px focus ring drawn inside the segment label"
   }
  },
  "slots": {
@@ -112,23 +153,34 @@
   "keyboard": [
    {
     "keys": "Arrow keys",
-    "action": "Move and select"
+    "action": "Move and select (native); wrap from last to first and back"
+   },
+   {
+    "keys": "Space",
+    "action": "Select the focused segment"
    },
    {
     "keys": "Tab",
-    "action": "Enter, leave group"
+    "action": "Enter the group on the checked segment (the first when none is checked); Tab again leaves the group"
    }
   ],
   "wcag": [
+   "1.3.1",
    "1.4.1",
    "1.4.11",
    "2.1.1",
+   "2.4.7",
    "2.5.8",
+   "3.3.2",
    "4.1.2"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
-   "Inputs stay focusable (opacity 0, not display none)."
+   "Name the group with its <legend> (visible or atlas-sr-only); the legend slot is optional in the anatomy, so a group without one has no accessible name. Do not add role=radiogroup on the fieldset.",
+   "The group is one Tab stop on the checked radio; arrow keys move and select, Space selects the focused radio.",
+   "The selected segment is shown by the primary fill and an inset bottom bar, not colour alone.",
+   "Inputs stay focusable (opacity 0, not display none).",
+   "A visible legend sits above the track; an atlas-sr-only legend keeps the track in place."
   ]
  },
  "tokens": [
@@ -141,6 +193,11 @@
    "ref": "--atlas-component-segmented-control-segmented-border",
    "semantic": "color.border.input",
    "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-segmented-control-segmented-border-invalid",
+   "semantic": "color.border.danger",
+   "token": "colorBorderDanger"
   },
   {
    "ref": "--atlas-component-segmented-control-label-text",

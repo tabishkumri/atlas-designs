@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "datetime",
   "version": "1.0.0",
-  "atlas": "1.74.0",
+  "atlas": "1.75.0",
   "status": "stable",
   "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed.",
   "root": {

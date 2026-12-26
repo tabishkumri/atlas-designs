@@ -3705,7 +3705,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-focus-ring-offset",
    "l": "semantic",
    "t": "dimension",
-   "d": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, segmented-control, show-more, stepper, tag-input, time-picker and transfer-list.",
+   "d": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, show-more, stepper, tag-input, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -8388,7 +8388,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8508,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, time-picker and transfer-list.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -18686,21 +18686,29 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "checked",
-     "how": ":checked"
+     "how": ":checked: the segment takes the primary fill and an inset bottom bar, so the selection is not colour alone"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": ":disabled: dimmed label and no pointer; the segment cannot be chosen"
+    },
+    {
+     "name": "invalid",
+     "how": "[aria-invalid=\"true\"] on the radio, :user-invalid: the whole track outline turns danger colour; pair it with an error message linked by aria-describedby on the fieldset"
+    },
+    {
+     "name": "hover",
+     "how": ":hover on an unchecked item: the segment is tinted bg.hover; the checked segment keeps its fill"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible: a 2px focus ring drawn inside the segment label"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-color-action-danger-bg",
+    "--atlas-border-heavy",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-text",
     "--atlas-color-bg-disabled",
@@ -18711,12 +18719,11 @@ window.ATLAS_DATA = {
     "--atlas-component-segmented-control-label-text",
     "--atlas-component-segmented-control-segmented-bg",
     "--atlas-component-segmented-control-segmented-border",
+    "--atlas-component-segmented-control-segmented-border-invalid",
     "--atlas-density-control-padding-x",
     "--atlas-density-gap-control",
-    "--atlas-density-space-px16",
     "--atlas-density-space-px2",
     "--atlas-density-space-px4",
-    "--atlas-focus-ring-offset",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-control",
@@ -18724,10 +18731,15 @@ window.ATLAS_DATA = {
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
-    "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-typography-body-small-leading",
-    "--atlas-typography-body-small-size"
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "Native radio group",
@@ -18736,25 +18748,36 @@ window.ATLAS_DATA = {
      "group"
     ],
     "wcag": [
+     "1.3.1",
      "1.4.1",
      "1.4.11",
      "2.1.1",
+     "2.4.7",
      "2.5.8",
+     "3.3.2",
      "4.1.2"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-     "Inputs stay focusable (opacity 0, not display none)."
+     "Name the group with its <legend> (visible or atlas-sr-only); the legend slot is optional in the anatomy, so a group without one has no accessible name. Do not add role=radiogroup on the fieldset.",
+     "The group is one Tab stop on the checked radio; arrow keys move and select, Space selects the focused radio.",
+     "The selected segment is shown by the primary fill and an inset bottom bar, not colour alone.",
+     "Inputs stay focusable (opacity 0, not display none).",
+     "A visible legend sits above the track; an atlas-sr-only legend keeps the track in place."
     ]
    },
    "keyboard": [
     {
      "keys": "Arrow keys",
-     "action": "Move and select"
+     "action": "Move and select (native); wrap from last to first and back"
+    },
+    {
+     "keys": "Space",
+     "action": "Select the focused segment"
     },
     {
      "keys": "Tab",
-     "action": "Enter, leave group"
+     "action": "Enter the group on the checked segment (the first when none is checked); Tab again leaves the group"
     }
    ],
    "events": [],
@@ -18765,31 +18788,38 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Basic",
-     "html": "<div class=\"atlas-stack\">\n  <fieldset class=\"atlas-segmented\" >\n    <legend class=\"atlas-sr-only\">View</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g1\" value=\"l\" checked><span class=\"atlas-segmented__label\">List</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g1\" value=\"g\" ><span class=\"atlas-segmented__label\">Grid</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g1\" value=\"t\" ><span class=\"atlas-segmented__label\">Table</span></label></fieldset>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <fieldset class=\"atlas-segmented\">\n    <legend class=\"atlas-sr-only\">View</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g1\" value=\"l\" checked><span class=\"atlas-segmented__label\">List</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g1\" value=\"g\" ><span class=\"atlas-segmented__label\">Grid</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g1\" value=\"t\" ><span class=\"atlas-segmented__label\">Table</span></label></fieldset>\n</div>"
     },
     {
      "title": "Sizes",
-     "html": "<div class=\"atlas-stack\">\n  <fieldset class=\"atlas-segmented\" data-size=\"sm\">\n    <legend class=\"atlas-sr-only\">Range small</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g2\" value=\"a\" checked><span class=\"atlas-segmented__label\">Day</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g2\" value=\"b\" ><span class=\"atlas-segmented__label\">Week</span></label></fieldset>\n  <fieldset class=\"atlas-segmented\" data-size=\"lg\">\n    <legend class=\"atlas-sr-only\">Range large</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g3\" value=\"a\" checked><span class=\"atlas-segmented__label\">Day</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g3\" value=\"b\" ><span class=\"atlas-segmented__label\">Week</span></label></fieldset>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <fieldset class=\"atlas-segmented\" data-size=\"sm\">\n    <legend class=\"atlas-sr-only\">Day or week, small</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g2\" value=\"a\" checked><span class=\"atlas-segmented__label\">Day</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g2\" value=\"b\" ><span class=\"atlas-segmented__label\">Week</span></label></fieldset>\n  <fieldset class=\"atlas-segmented\" data-size=\"lg\">\n    <legend class=\"atlas-sr-only\">Day or week, large</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g3\" value=\"a\" checked><span class=\"atlas-segmented__label\">Day</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g3\" value=\"b\" ><span class=\"atlas-segmented__label\">Week</span></label></fieldset>\n</div>"
     },
     {
      "title": "Full width and disabled",
-     "html": "<div class=\"atlas-stack\">\n  <fieldset class=\"atlas-segmented\" data-block>\n    <legend class=\"atlas-sr-only\">Block</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g4\" value=\"a\" checked><span class=\"atlas-segmented__label\">One</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g4\" value=\"b\" ><span class=\"atlas-segmented__label\">Two</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g4\" value=\"c\" disabled><span class=\"atlas-segmented__label\">Three</span></label></fieldset>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <fieldset class=\"atlas-segmented\" data-block>\n    <legend class=\"atlas-sr-only\">Block</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g4\" value=\"a\" checked disabled><span class=\"atlas-segmented__label\">One</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g4\" value=\"b\" ><span class=\"atlas-segmented__label\">Two</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"g4\" value=\"c\" disabled><span class=\"atlas-segmented__label\">Three</span></label></fieldset>\n</div>"
     },
     {
      "title": "Invalid with a message",
      "html": "<fieldset class=\"atlas-segmented\" aria-describedby=\"sg-i-err\">\n  <legend class=\"atlas-sr-only\">Billing period</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"sgi\" value=\"m\" aria-invalid=\"true\"><span class=\"atlas-segmented__label\">Monthly</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"sgi\" value=\"y\" aria-invalid=\"true\"><span class=\"atlas-segmented__label\">Yearly</span></label></fieldset>\n<p class=\"atlas-field__error\" id=\"sg-i-err\">Choose a billing period.</p>"
     },
     {
-     "title": "Hover, active and focus",
-     "html": "<p class=\"atlas-field__hint\">Hover tints a segment; the selected segment is filled and focus draws an inner ring. Tab to the sample to see the keyboard focus ring.</p>\n<fieldset class=\"atlas-segmented\">\n  <legend class=\"atlas-sr-only\">Layout</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"sgh\" value=\"a\" checked><span class=\"atlas-segmented__label\">Rows</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"sgh\" value=\"b\"><span class=\"atlas-segmented__label\">Columns</span></label></fieldset>"
+     "title": "Visible legend",
+     "html": "<fieldset class=\"atlas-segmented\">\n  <legend class=\"atlas-segmented__legend\">View</legend>\n  <label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"sgv\" value=\"l\" checked><span class=\"atlas-segmented__label\">List</span></label>\n  <label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"sgv\" value=\"g\"><span class=\"atlas-segmented__label\">Grid</span></label>\n</fieldset>"
+    },
+    {
+     "title": "Hover, selected and focus",
+     "html": "<p class=\"atlas-field__hint\">Hover tints a segment; the selected segment is filled with a bottom bar, and focus draws an inner ring. Tab to the sample to see the keyboard focus ring.</p>\n<fieldset class=\"atlas-segmented\">\n  <legend class=\"atlas-sr-only\">Layout</legend><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"sgh\" value=\"a\" checked><span class=\"atlas-segmented__label\">Rows</span></label><label class=\"atlas-segmented__item\"><input class=\"atlas-segmented__input\" type=\"radio\" name=\"sgh\" value=\"b\"><span class=\"atlas-segmented__label\">Columns</span></label></fieldset>"
     }
    ],
    "doDont": {
     "do": [
-     "Use for 2 to 5 short options"
+     "Use for 2 to 5 short options",
+     "Name the group with a legend that says what is being chosen"
     ],
     "dont": [
-     "Use for multiple selection (button-group + toggle-button)"
+     "Use for multiple selection (button-group + toggle-button)",
+     "Use for more than 5 options or long labels (select, radio-group)",
+     "Use for switching panels or pages (tabs; tabs data-appearance=\"segmented\" is tab navigation, segmented-control is a form radio group that submits its value)"
     ]
    },
    "related": [
@@ -18802,10 +18832,26 @@ window.ATLAS_DATA = {
      "Single choice only",
      "Legend can be visually hidden",
      "Root class is the short .atlas-segmented (component name segmented-control)",
-     "Choosing (How should they choose?): Are they switching between views of the same content? → Segmented control (<fieldset class=\"atlas-segmented\">)."
+     "Choosing (How should they choose?): Are they switching between views of the same content? → Segmented control (<fieldset class=\"atlas-segmented\">).",
+     "tabs with data-appearance=\"segmented\" switch panels; segmented-control is a form radio group that submits its value."
     ],
     "whenToUse": "Switch between views or modes.",
     "whenNotToUse": "Page navigation (tabs)."
+   },
+   "api": {
+    "attributes": [
+     "data-size",
+     "data-block",
+     "type",
+     "name",
+     "value",
+     "checked",
+     "disabled",
+     "aria-invalid",
+     "aria-describedby",
+     "aria-label",
+     "aria-labelledby"
+    ]
    }
   },
   {
@@ -35904,7 +35950,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 379,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 481,
+   "componentTokens": 482,
    "contracts": 116
   }
  },
@@ -36406,6 +36452,11 @@ window.ATLAS_DATA = {
    "version": "1.74.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.74.0: component review fixes for search-field (34). The clear button and the input end padding share one --_clear size, so typed text no longer runs under the clear button at lg or on coarse pointers; the input typography moves from heading-h6 to the body-base role; the disabled placeholder dims; the invalid outline and inset ring use the new search-field.input.border-invalid component token; the hover rule skips read-only fields; the clear button skips hover and active when disabled and a disabled input's clear is inert; read-only and disabled fields ignore Escape and the clear button; the enhancer tracks what it created or named, reverses it on teardown, re-syncs on change and search and keeps the clear button in step with the disabled state; states are written as selector plus prose (loading, invalid, disabled, read only, empty, hover, focus); a11y nameFrom takes aria-label and aria-labelledby, aria lists aria-labelledby, aria-describedby and aria-invalid, WCAG adds 1.4.11 and 2.4.7, and notes cover the landmark name, the clear button name and data-atlas-label-clear, loading announcement, Escape scope, locked fields and the atlas:change sources; api.attributes lists the native input and form attributes; keyboard and event docs cover Tab and Enter/Space on the clear button and the escape/button sources; examples add Translated clear label, drop the loose hint and give the disabled field a value; the description and Do's and Don'ts are clearer; token descriptions corrected."
+  },
+  {
+   "version": "1.75.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.75.0: component review fixes for segmented-control (35). The selected segment gains an inset bottom bar so selection is not colour alone, and forced-colors paints the checked and disabled-checked segment with system colours; the coarse-pointer rule raises the inline size to the 44px tap target and the 24px floors use the target-minimum role; the focus ring is drawn inside the label edge; the invalid outline uses the new segmented-control.segmented.border-invalid component token; the sm label keeps the body-small leading and lg takes the heading-h5 size and leading; the legend gets label-medium typography, a visible legend sits above the track, and a Visible legend example shows it; states are written as selector plus prose (checked, disabled, invalid, hover, focus); a11y WCAG adds 1.3.1, 2.4.7 and 3.3.2 and the notes cover naming, keyboard, selection cue and legend placement; keyboard adds Space, arrow wrap and the single Tab stop; api.attributes lists the radio and group attributes so the core and four native contracts carry them; the four native contracts map segmented-control to the platform segmented control; examples drop the stray space, fix the size legends, disable the checked segment and rename Hover, selected and focus; Do's and Don'ts and usage hints distinguish tabs; token descriptions corrected; segmented-control joins the visual baseline routes."
   }
  ],
  "colorPalettes": {

@@ -1,13 +1,15 @@
 <!-- Source file, not generated: node _core/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Primitive token audit
 
-Audit of all 304 primitive tokens in `_core/primitives.json` for Atlas Design 1.74.0 (26 December 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into the semantic layer.
+Audit of all 304 primitive tokens in `_core/primitives.json` for Atlas Design 1.75.0 (26 December 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into the semantic layer.
 
 **Counts:** 304 audited = **254 stable** + **0 experimental** + **50 deprecated**. Stable tokens are inherited by the semantic layer, the high-contrast overrides or a kept alias, or are kept as a defined scale step with a clear purpose; experimental tokens are labelled in the docs and held for review before promotion; deprecated tokens are old names kept as working aliases to their replacement for the governance deprecation window.
 
-**Verification status:** verified for 1.74.0 — the header, every count and the token statuses match `_core/primitives.json` as built, and the build fails if this header, the counts or this line drift from the release.
+**Verification status:** verified for 1.75.0 — the header, every count and the token statuses match `_core/primitives.json` as built, and the build fails if this header, the counts or this line drift from the release.
 
 **Status vocabulary:** every token carries one of three statuses. **stable** (no `$extensions.atlas.status`), **experimental** (`$extensions.atlas.status: "experimental"`, usable but may change before promotion), **deprecated** (`$extensions.atlas.status: "deprecated"`, still shipped and checked but no longer recommended; its description names the replacement, and every deprecated token names its removal release 2.0.0 in `$extensions.atlas.removalVersion` and carries `"$deprecated": true`). The build rejects any other value and rejects a deprecated token without a removal release.
+
+**What changed in 1.75.0:** no primitive token changed. The 1.75.0 release applies the component review fixes for segmented-control: the CSS uses existing semantic roles (the target-minimum role for the 24px floors, the heavy border for the selected bar, heading-h5 and label-medium typography for the label and legend) and one new component token maps to {color.border.danger} for the invalid outline; the rest is spec, contract, example, native-contract and token-description work. Tokens, components and contracts otherwise stay as they were in 1.74.0.
 
 **What changed in 1.74.0:** no primitive token changed. The 1.74.0 release applies the component review fixes for search-field: the CSS uses existing semantic roles (the body-base typography for typed text, motion duration and easing for the border transition, state.disabled for the disabled clear), one new component token maps to {color.border.danger} for the invalid outline, and the rest is spec, contract, example, enhancer and token-description work. Tokens, components and contracts otherwise stay as they were in 1.73.0.
 

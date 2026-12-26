@@ -1,6 +1,6 @@
-# Atlas Design 1.74.0, full documentation
+# Atlas Design 1.75.0, full documentation
 
-# Atlas Design 1.74.0: Overview
+# Atlas Design 1.75.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 379 semantic and 481 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 379 semantic and 482 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 379 semantic and 481 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 379 semantic and 482 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.74.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.75.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.74.0: Components
+# Atlas Design 1.75.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1148,12 +1148,13 @@ Radio group painted as one joined control for choosing one option. [See it live]
 - **Type:** component. **CSS section:** `segmented-control`. **JS enhancer:** none (CSS-only or native). **Native base:** fieldset + input[type=radio]. **Status:** stable.
 - **Anatomy:** `.atlas-segmented`, `.atlas-segmented__legend` (optional), `.atlas-segmented__item`, `.atlas-segmented__input`, `.atlas-segmented__label`
 - **Variants:** `data-size` sm / md / lg; `data-block` (present)
-- **States:** checked (`:checked`), disabled (`:disabled`), focus (`:focus-visible`)
-- **Keyboard:** Arrow keys: Move and select; Tab: Enter, leave group
-- **Accessibility:** Native radio group; roles radio, group; min target 24px (44px on coarse pointers). Inputs stay focusable (opacity 0, not display none).
-- **Do:** Use for 2 to 5 short options
-- **Don't:** Use for multiple selection (button-group + toggle-button)
-- **Notes:** Single choice only. Legend can be visually hidden. Root class is the short .atlas-segmented (component name segmented-control). Choosing (How should they choose?): Are they switching between views of the same content? → Segmented control (<fieldset class="atlas-segmented">).
+- **States:** checked (`:checked: the segment takes the primary fill and an inset bottom bar, so the selection is not colour alone`), disabled (`:disabled: dimmed label and no pointer; the segment cannot be chosen`), invalid (`[aria-invalid="true"] on the radio, :user-invalid: the whole track outline turns danger colour; pair it with an error message linked by aria-describedby on the fieldset`), hover (`:hover on an unchecked item: the segment is tinted bg.hover; the checked segment keeps its fill`), focus (`:focus-visible: a 2px focus ring drawn inside the segment label`)
+- **Keyboard:** Arrow keys: Move and select (native); wrap from last to first and back; Space: Select the focused segment; Tab: Enter the group on the checked segment (the first when none is checked); Tab again leaves the group
+- **Accessibility:** Native radio group; roles radio, group; min target 24px (44px on coarse pointers). Name the group with its <legend> (visible or atlas-sr-only); the legend slot is optional in the anatomy, so a group without one has no accessible name. Do not add role=radiogroup on the fieldset. The group is one Tab stop on the checked radio; arrow keys move and select, Space selects the focused radio. The selected segment is shown by the primary fill and an inset bottom bar, not colour alone. Inputs stay focusable (opacity 0, not display none). A visible legend sits above the track; an atlas-sr-only legend keeps the track in place.
+- **API:** attributes `data-size`, `data-block`, `type`, `name`, `value`, `checked`, `disabled`, `aria-invalid`, `aria-describedby`, `aria-label`, `aria-labelledby`
+- **Do:** Use for 2 to 5 short options; Name the group with a legend that says what is being chosen
+- **Don't:** Use for multiple selection (button-group + toggle-button); Use for more than 5 options or long labels (select, radio-group); Use for switching panels or pages (tabs; tabs data-appearance="segmented" is tab navigation, segmented-control is a form radio group that submits its value)
+- **Notes:** Single choice only. Legend can be visually hidden. Root class is the short .atlas-segmented (component name segmented-control). Choosing (How should they choose?): Are they switching between views of the same content? → Segmented control (<fieldset class="atlas-segmented">). tabs with data-appearance="segmented" switch panels; segmented-control is a form radio group that submits its value.
 - **Related:** radio-group, button-group, tabs
 
 Canonical:
@@ -4081,7 +4082,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.74.0: Tokens
+# Atlas Design 1.75.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -4879,7 +4880,7 @@ Focus ring: click the sentence, then press Tab:
 
 | Token | Value | Refers to | Use | Status |
 |---|---|---|---|---|
-| `--atlas-focus-ring-offset` | `0.125rem` | `--atlas-space-px2` | Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, segmented-control, show-more, stepper, tag-input, time-picker and transfer-list. |  |
+| `--atlas-focus-ring-offset` | `0.125rem` | `--atlas-space-px2` | Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, show-more, stepper, tag-input, time-picker and transfer-list. |  |
 | `--atlas-p-border-width-none` | `0px` |  | No border (0): explicitly clears an edge or resets a border on a component part. |  |
 | `--atlas-p-border-width-thin` | `1px` |  | 1px borders: fields, buttons, cards, dividers and rules. |  |
 | `--atlas-p-border-width-medium` | `2px` |  | 2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. |  |
@@ -5410,7 +5411,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-control-lg` | `3rem` | `--atlas-dimension-control-lg` | Height role for large and touch-first controls; its own control dimension value with compact and spacious steps. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 | `--atlas-size-icon-sm` | `1rem` | `--atlas-dimension-icon-sm` | 16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
 | `--atlas-size-icon-md` | `1.25rem` | `--atlas-dimension-icon-md` | 20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar. |  |
-| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
+| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
 | `--atlas-size-avatar-sm` | `1.5rem` | `--atlas-dimension-avatar-sm` | Small avatar size role (24px). Used by avatar. |  |
 | `--atlas-size-avatar-md` | `2rem` | `--atlas-dimension-avatar-md` | Default avatar size role (32px). Used by avatar. |  |
 | `--atlas-size-avatar-lg` | `2.5rem` | `--atlas-dimension-avatar-lg` | Large avatar size role (40px). Used by avatar. |  |
@@ -5420,7 +5421,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-icon-xs` | `0.75rem` | `--atlas-dimension-icon-xs` | 12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input. |  |
 | `--atlas-size-icon-xl` | `2rem` | `--atlas-dimension-icon-xl` | 32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag. |  |
 | `--atlas-size-icon-2xl` | `2.5rem` | `--atlas-dimension-icon-2xl` | 40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton. |  |
-| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, time-picker and transfer-list. |  |
+| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, time-picker and transfer-list. |  |
 
 ### State roles
 
@@ -5568,7 +5569,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 481 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 482 tokens across 116 components.
 
 ### button
 
@@ -6004,9 +6005,10 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
-| `--atlas-component-segmented-control-segmented-bg` | `--atlas-color-bg-surface` | `#ffffff` | Segmented control segmented fill. |
-| `--atlas-component-segmented-control-segmented-border` | `--atlas-color-border-input` | `#70757b` | Segmented control segmented outline colour. |
-| `--atlas-component-segmented-control-label-text` | `--atlas-color-text-primary` | `#1a1d20` | Segmented control label text and icon ink. |
+| `--atlas-component-segmented-control-segmented-bg` | `--atlas-color-bg-surface` | `#ffffff` | Segmented control track fill. |
+| `--atlas-component-segmented-control-segmented-border` | `--atlas-color-border-input` | `#70757b` | Segmented control track outline. |
+| `--atlas-component-segmented-control-segmented-border-invalid` | `--atlas-color-border-danger` | `#d5322f` | Segmented control track outline when invalid. |
+| `--atlas-component-segmented-control-label-text` | `--atlas-color-text-primary` | `#1a1d20` | Segmented control segment and legend label text. |
 
 ### slider
 
@@ -6813,7 +6815,7 @@ Total 683 tokens.
 
 ---
 
-# Atlas Design 1.74.0: Accessibility
+# Atlas Design 1.75.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -6961,7 +6963,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.2.2 | media |
 | 1.2.3 | media |
 | 1.2.5 | media |
-| 1.3.1 | 47 components |
+| 1.3.1 | 48 components |
 | 1.3.2 | layout |
 | 1.3.4 | bottom-sheet |
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
@@ -6984,7 +6986,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 2.4.4 | bottom-navigation, link, pagination, notification-row |
 | 2.4.5 | toc |
 | 2.4.6 | accordion, page-header, prose, row-actions, hero |
-| 2.4.7 | 43 components |
+| 2.4.7 | 44 components |
 | 2.4.8 | breadcrumb, sidenav, toc |
 | 2.4.10 | prose |
 | 2.4.11 | 16 components |
@@ -6999,7 +7001,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 3.2.5 | link |
 | 3.2.6 | navbar |
 | 3.3.1 | color-picker, error-summary, field, file-upload, inline-edit, masked-input, passkey-button, tag-input, time-picker, transfer-list |
-| 3.3.2 | 19 components |
+| 3.3.2 | 20 components |
 | 3.3.3 | error-summary, field, inline-edit, tag-input |
 | 3.3.4 | alert-dialog, dialog |
 | 3.3.7 | date-picker, pin-input, stepper |
@@ -7045,7 +7047,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [range-slider](index.html#c/range-slider) | ArrowRight, ArrowUp: Increase by one step; ArrowLeft, ArrowDown: Decrease by one step; PageUp, PageDown: Increase or decrease by the large step (default a tenth of the range); Home, End: Minimum and maximum (for a thumb, its own limit); Tab: Each thumb is one tab stop |
 | [rating](index.html#c/rating) | Tab: Enter the group on the checked star (or the first); ArrowRight, ArrowDown: Next star (next half star with data-allow-half); ArrowLeft, ArrowUp: Previous star; Delete, Backspace: Clear (only with data-atlas-clearable) |
 | [search-field](index.html#c/search-field) | Tab: Move from the input to the clear button while it is shown, then on to the next control; Enter: Submit; Enter / Space: On the clear button, clear the text; Escape: Clear the text while the caret is in the input |
-| [segmented-control](index.html#c/segmented-control) | Arrow keys: Move and select; Tab: Enter, leave group |
+| [segmented-control](index.html#c/segmented-control) | Arrow keys: Move and select (native); wrap from last to first and back; Space: Select the focused segment; Tab: Enter the group on the checked segment (the first when none is checked); Tab again leaves the group |
 | [select](index.html#c/select) | Tab / Shift+Tab: Move focus to and from the select; Space, or Alt+ArrowDown: Open the option list; ArrowUp / ArrowDown: Move to the previous or next option; Home / End: First / last option in the open list; A letter or digit: Jump to the next option that starts with it (type-ahead); Enter: Choose the highlighted option and close the list |
 | [slider](index.html#c/slider) | Arrow keys: Step; PageUp, PageDown: Big step; Home, End: Min, max |
 | [split-button](index.html#c/split-button) | Enter, Space: On the action: run it. On the toggle: open the menu; Alt+ArrowDown: Open the menu from the action; ArrowDown, ArrowUp: On the toggle: open at first or last item. In the menu: move; Escape: Close the menu and return focus to the toggle |
@@ -7132,7 +7134,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.74.0: Governance
+# Atlas Design 1.75.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7140,7 +7142,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.74.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.75.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7208,7 +7210,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.74.0: Platforms
+# Atlas Design 1.75.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7216,7 +7218,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.74.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.75.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

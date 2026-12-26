@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.74.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.75.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1504,6 +1504,7 @@
     --atlas-component-search-field-clear-text: var(--atlas-color-action-ghost-text);
     --atlas-component-segmented-control-segmented-bg: var(--atlas-color-bg-surface);
     --atlas-component-segmented-control-segmented-border: var(--atlas-color-border-input);
+    --atlas-component-segmented-control-segmented-border-invalid: var(--atlas-color-border-danger);
     --atlas-component-segmented-control-label-text: var(--atlas-color-text-primary);
     --atlas-component-slider-label-text: var(--atlas-color-text-primary);
     --atlas-component-slider-output-text: var(--atlas-color-text-secondary);
@@ -5610,6 +5611,7 @@
 @layer atlas.components {
   .atlas-segmented {
     --_h: var(--atlas-size-control-md);
+    position: relative;
     display: inline-flex;
     box-sizing: border-box;
     inline-size: fit-content;
@@ -5622,13 +5624,28 @@
     border-radius: var(--atlas-radius-control);
     background: var(--atlas-component-segmented-control-segmented-bg);
   }
+  /* A visible legend sits above the track instead of inside it. */
+  .atlas-segmented:has(> .atlas-segmented__legend:not(.atlas-sr-only)) {
+    margin-block-start: calc(var(--atlas-typography-label-medium-leading) + var(--atlas-density-space-px4));
+  }
   .atlas-segmented[data-size="sm"] { --_h: var(--atlas-size-control-sm); }
-  .atlas-segmented[data-size="sm"] .atlas-segmented__label { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-density-space-px16); }
+  .atlas-segmented[data-size="sm"] .atlas-segmented__label { font-size: var(--atlas-typography-body-small-size); }
   .atlas-segmented[data-size="lg"] { --_h: var(--atlas-size-control-lg); }
+  .atlas-segmented[data-size="lg"] .atlas-segmented__label { font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
   .atlas-segmented[data-block] { display: flex; inline-size: 100%; }
   .atlas-segmented[data-block] > .atlas-segmented__item { flex: 1 1 0; }
 
-  .atlas-segmented__legend { padding: 0; margin-block-end: var(--atlas-density-space-px4); }
+  .atlas-segmented__legend {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 100%;
+    padding: 0;
+    margin-block-end: var(--atlas-density-space-px4);
+    color: var(--atlas-component-segmented-control-label-text);
+    font-size: var(--atlas-typography-label-medium-size);
+    line-height: var(--atlas-typography-label-medium-leading);
+    letter-spacing: var(--atlas-typography-label-medium-tracking);
+  }
 
   .atlas-segmented__item { position: relative; display: flex; min-inline-size: 0; cursor: pointer; }
 
@@ -5639,7 +5656,7 @@
     inline-size: 100%;
     block-size: auto;
     /* Hit area grows past a short label so the target stays at least the minimum target size. */
-    inset-block: calc(min(0px, (var(--_h) - var(--atlas-density-space-px4) - var(--atlas-border-default) * 2 - var(--atlas-size-icon-lg)) / 2));
+    inset-block: calc(min(0px, (var(--_h) - var(--atlas-density-space-px4) - var(--atlas-border-default) * 2 - var(--atlas-size-target-min)) / 2));
     margin: 0;
     opacity: 0;
     cursor: inherit;
@@ -5653,7 +5670,7 @@
     gap: var(--atlas-density-gap-control);
     box-sizing: border-box;
     min-block-size: calc(var(--_h) - var(--atlas-density-space-px4) - var(--atlas-border-default) * 2);
-    min-inline-size: var(--atlas-size-icon-lg);
+    min-inline-size: var(--atlas-size-target-min);
     padding-inline: var(--atlas-density-control-padding-x);
     border: var(--atlas-border-default) solid transparent;
     border-radius: var(--atlas-radius-inner);
@@ -5666,24 +5683,25 @@
   }
   .atlas-segmented__item:hover .atlas-segmented__input:not(:checked, :disabled) + .atlas-segmented__label { background: var(--atlas-color-bg-hover); }
 
-  /* Selected: primary fill and underline bar, so selection is not colour alone. */
+  /* Selected: primary fill and an inset bottom bar, so selection is not colour alone. */
   .atlas-segmented__input:checked + .atlas-segmented__label {
     background: var(--atlas-color-action-primary-bg);
     color: var(--atlas-color-action-primary-text);
     border-color: var(--atlas-color-action-primary-bg);
+    box-shadow: inset 0 calc(var(--atlas-border-heavy) * -1) 0 0 var(--atlas-color-action-primary-text);
   }
-  /* Own focus ring on the label: the container is tight, so draw it inside. */
+  /* Own focus ring on the label: the track is tight, so draw it inside the label edge. */
   .atlas-segmented__input:focus-visible + .atlas-segmented__label {
     outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus);
-    outline-offset: var(--atlas-focus-ring-offset);
+    outline-offset: calc(var(--atlas-border-emphasis) * -1);
   }
   .atlas-segmented__input:focus-visible { outline-color: transparent; }
   .atlas-segmented__input:disabled + .atlas-segmented__label { color: var(--atlas-color-text-disabled); background: transparent; }
   .atlas-segmented__item:has(.atlas-segmented__input:disabled) { cursor: not-allowed; }
-  .atlas-segmented__input:disabled:checked + .atlas-segmented__label { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); }
-  .atlas-segmented:has(:is([aria-invalid="true"], :user-invalid)) { border-color: var(--atlas-color-action-danger-bg); }
+  .atlas-segmented__input:disabled:checked + .atlas-segmented__label { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); box-shadow: none; }
+  .atlas-segmented:has(:is([aria-invalid="true"], :user-invalid)) { border-color: var(--atlas-component-segmented-control-segmented-border-invalid); }
 
-  @media (pointer: coarse) { .atlas-segmented__label { min-block-size: var(--atlas-size-tap-target); } .atlas-segmented__input { inset-block: 0; } }
+  @media (pointer: coarse) { .atlas-segmented__label { min-block-size: var(--atlas-size-tap-target); min-inline-size: var(--atlas-size-tap-target); } .atlas-segmented__input { inset-block: 0; } }
   @media (prefers-reduced-motion: reduce) { .atlas-segmented__label { transition: none; } }
 }
 
@@ -13076,12 +13094,16 @@
     .atlas-checkbox__input:indeterminate,
     .atlas-radio-group__input:checked,
     .atlas-switch__input:checked,
-    .atlas-toggle-button[aria-pressed="true"] {
+    .atlas-toggle-button[aria-pressed="true"],
+    .atlas-segmented__input:checked + .atlas-segmented__label {
       forced-color-adjust: none;
       background: Highlight;
       border-color: Highlight;
       color: HighlightText;
     }
+    .atlas-segmented__input:checked + .atlas-segmented__label { box-shadow: none; }
+    .atlas-segmented__input:disabled:checked + .atlas-segmented__label { background: GrayText; border-color: GrayText; }
+    .atlas-segmented__input:checked:focus-visible + .atlas-segmented__label { outline-color: HighlightText; }
     /* Range slider track, fill, ticks and thumbs are drawn with backgrounds and shadows, which forced colors drops. */
     .atlas-range-slider__track { forced-color-adjust: none; background: Canvas; border: var(--atlas-border-default) solid CanvasText; }
     .atlas-range-slider__fill { forced-color-adjust: none; background: Highlight; }

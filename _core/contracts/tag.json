@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tag",
   "version": "1.0.0",
-  "atlas": "1.74.0",
+  "atlas": "1.75.0",
   "status": "stable",
   "description": "Chip for a keyword or filter. Tone via data-tone; appearance via data-appearance (soft default, solid, outline, ghost); sizes sm, md, lg. Removable tags carry a labelled remove button.",
   "root": {

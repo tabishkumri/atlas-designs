@@ -140,9 +140,18 @@ const ARIA_MAP = {
   },
 };
 
-function roleFor(platform, source) {
+const COMPONENT_ROLE_MAP = {
+  'segmented-control': {
+    swift: 'Picker with .pickerStyle(.segmented) (UISegmentedControl, .selectedSegmentIndex)',
+    kotlin: 'SingleChoiceSegmentedButtonRow with SegmentedButton',
+    flutter: 'SegmentedButton with Semantics(label: ...)',
+    'react-native': 'segmented control built from Pressable buttons with accessibilityRole="radio" and accessibilityState checked, or a segmented-control library component',
+  },
+};
+
+function roleFor(platform, source, component) {
   const key = String(source || '').toLowerCase();
-  return (ROLE_MAP[platform] && ROLE_MAP[platform][key]) || ROLE_FALLBACK[platform];
+  return (COMPONENT_ROLE_MAP[component] && COMPONENT_ROLE_MAP[component][platform]) || (ROLE_MAP[platform] && ROLE_MAP[platform][key]) || ROLE_FALLBACK[platform];
 }
 function ariaFor(platform, attr) {
   return (ARIA_MAP[platform] && ARIA_MAP[platform][attr]) || `aria attribute ${attr} mapped to the platform accessibility state`;
@@ -219,7 +228,7 @@ function nativeContract(platform, c, version, aliasOf, errors) {
     atlas: version,
     status: c.status,
     root: { selector: c.root.selector, el: c.root.el, source: `_core/contracts/${c.name}.json` },
-    role: roles.map((r) => ({ source: r, native: roleFor(platform.id, r) })),
+    role: roles.map((r) => ({ source: r, native: roleFor(platform.id, r, c.name) })),
     aria,
     variants,
     props: compactProps(c.props),

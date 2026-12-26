@@ -28,7 +28,7 @@ const specNames = new Set(D.specs.map((s) => s.name));
 const KEY_ROUTES = [
   'overview', 'button', 'text-field', 'select', 'checkbox', 'switch', 'card', 'alert',
   'banner', 'tabs', 'badge', 'table', 'data-grid', 'calendar', 'date-picker', 'dialog', 'toast',
-  'menu', 'command-palette', 'navbar', 'chart-frame',
+  'menu', 'command-palette', 'navbar', 'chart-frame', 'segmented-control',
 ];
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : def; };
 const browserName = ['chromium', 'firefox', 'webkit'].includes(arg('--browser', 'chromium')) ? arg('--browser', 'chromium') : 'chromium';
