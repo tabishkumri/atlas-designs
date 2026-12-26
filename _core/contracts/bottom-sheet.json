@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "bottom-sheet",
   "version": "1.0.0",
-  "atlas": "1.89.0",
+  "atlas": "1.90.0",
   "status": "stable",
   "description": "Sheet that rises from the bottom in a native dialog: modal or non-modal, drag handle, optional snap heights, safe-area aware. Centred dialog from 48rem.",
   "root": {
@@ -107,16 +107,16 @@
   },
   "states": {
     "open": {
-      "selector": "[open]"
+      "selector": "the sheet carries open: it shows as a flex column, full width on phones and a centred dialog with no handle from 48rem"
     },
     "modal": {
-      "selector": ":modal"
+      "selector": ":modal paints the scrim behind the sheet and locks page scroll; a non-modal sheet has no scrim and keeps a lighter elevation"
     },
     "dragging": {
-      "selector": "[data-dragging]"
+      "selector": "data-dragging while a pointer drag is under way: the handle turns to a grabbing cursor and height easing stops"
     },
     "focus": {
-      "selector": ":focus-visible"
+      "selector": ":focus-visible draws the shared 2px focus ring on the close button and, on the handle button, inside the handle"
     }
   },
   "a11y": {
@@ -152,7 +152,9 @@
     ],
     "wcag": [
       "1.3.4",
+      "1.4.3",
       "1.4.10",
+      "1.4.11",
       "2.1.1",
       "2.1.2",
       "2.4.3",
@@ -168,7 +170,9 @@
       "Non-modal (data-atlas-modal=\"false\"): no trap, the page stays usable; Escape closes it from inside. Keep it from covering the control that opened it",
       "Name it with aria-labelledby pointing at the title. Move initial focus with data-atlas-initial-focus when the first control is not the right start",
       "The drag handle is decorative (aria-hidden) unless it is a button with snap points; swipe is an enhancement only",
-      "From 48rem the sheet is a centred dialog and the handle disappears"
+      "From 48rem the sheet is a centred dialog and the handle disappears",
+      "A body that scrolls and holds nothing focusable takes tabindex=\"0\" so the keyboard can reach it",
+      "The snap handle reports the current height through aria-valuetext and is controlled by aria-controls"
     ]
   },
   "events": [
@@ -193,15 +197,26 @@
   "tokens": [
     "--atlas-component-bottom-sheet-root-bg",
     "--atlas-component-bottom-sheet-root-text",
-    "--atlas-component-bottom-sheet-root-border"
+    "--atlas-component-bottom-sheet-root-border",
+    "--atlas-component-bottom-sheet-root-shadow",
+    "--atlas-component-bottom-sheet-root-shadow-docked",
+    "--atlas-component-bottom-sheet-root-backdrop",
+    "--atlas-component-bottom-sheet-handle-bar",
+    "--atlas-component-bottom-sheet-handle-bg-hover",
+    "--atlas-component-bottom-sheet-body-text",
+    "--atlas-component-bottom-sheet-footer-border",
+    "--atlas-component-bottom-sheet-close-text",
+    "--atlas-component-bottom-sheet-close-bg-hover",
+    "--atlas-component-bottom-sheet-close-bg-active"
   ],
   "ai": {
     "usageHints": [
       "<dialog class=\"atlas-bottom-sheet\" aria-labelledby> with __handle, __header (__title, __close), __body, __footer",
       "Open modal with command=\"show-modal\" commandfor=\"id\"",
       "Non-modal: data-atlas-modal=\"false\" and a data-atlas-sheet=\"id\" trigger",
-      "Snap points: data-atlas-snaps=\"40,70,100\" and a button handle",
-      "Desktop shows a centred dialog automatically"
+      "Snap points: data-atlas-snaps=\"40,70,100\", data-atlas-snap-start and a button handle; listen for atlas:snap",
+      "Desktop shows a centred dialog automatically",
+      "data-atlas-close on a footer button dismisses the sheet"
     ],
     "whenToUse": "Mobile-first secondary tasks and choices that should keep the page context visible.",
     "whenNotToUse": "Primary navigation, long forms, or desktop-only layouts (use dialog or drawer).",

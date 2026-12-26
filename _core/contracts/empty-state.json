@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "empty-state",
   "version": "1.0.0",
-  "atlas": "1.89.0",
+  "atlas": "1.90.0",
   "status": "stable",
   "description": "Heading, short reason and one primary action for a blank area.",
   "root": {

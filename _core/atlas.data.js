@@ -6202,7 +6202,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-4",
    "l": "semantic",
    "t": "shadow",
-   "d": "Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by bottom-sheet, fab, hover-card, toast and tour.",
+   "d": "Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by fab, hover-card, toast and tour.",
    "m": {
     "theme:light": [
      "",
@@ -6218,7 +6218,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-5",
    "l": "semantic",
    "t": "shadow",
-   "d": "Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by bottom-sheet, command-palette and drawer.",
+   "d": "Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by command-palette and drawer.",
    "m": {
     "theme:light": [
      "",
@@ -22751,19 +22751,19 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": "[open]"
+     "how": "the sheet carries open: it shows as a flex column, full width on phones and a centred dialog with no handle from 48rem"
     },
     {
      "name": "modal",
-     "how": ":modal"
+     "how": ":modal paints the scrim behind the sheet and locks page scroll; a non-modal sheet has no scrim and keeps a lighter elevation"
     },
     {
      "name": "dragging",
-     "how": "[data-dragging]"
+     "how": "data-dragging while a pointer drag is under way: the handle turns to a grabbing cursor and height easing stops"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible draws the shared 2px focus ring on the close button and, on the handle button, inside the handle"
     }
    ],
    "tokens": [
@@ -22771,16 +22771,18 @@ window.ATLAS_DATA = {
     "--atlas-border-emphasis",
     "--atlas-border-none",
     "--atlas-bottom-sheet-max-inline-size",
-    "--atlas-color-action-ghost-bg-active",
-    "--atlas-color-action-ghost-bg-hover",
-    "--atlas-color-action-ghost-text",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-scrim",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-secondary",
+    "--atlas-component-bottom-sheet-body-text",
+    "--atlas-component-bottom-sheet-close-bg-active",
+    "--atlas-component-bottom-sheet-close-bg-hover",
+    "--atlas-component-bottom-sheet-close-text",
+    "--atlas-component-bottom-sheet-footer-border",
+    "--atlas-component-bottom-sheet-handle-bar",
+    "--atlas-component-bottom-sheet-handle-bg-hover",
+    "--atlas-component-bottom-sheet-root-backdrop",
     "--atlas-component-bottom-sheet-root-bg",
     "--atlas-component-bottom-sheet-root-border",
+    "--atlas-component-bottom-sheet-root-shadow",
+    "--atlas-component-bottom-sheet-root-shadow-docked",
     "--atlas-component-bottom-sheet-root-text",
     "--atlas-container-md",
     "--atlas-density-gap-control",
@@ -22792,8 +22794,6 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px40",
     "--atlas-density-space-px64",
     "--atlas-density-space-px8",
-    "--atlas-elevation-4",
-    "--atlas-elevation-5",
     "--atlas-layer-modal",
     "--atlas-motion-duration-base",
     "--atlas-motion-easing-decelerate",
@@ -22807,12 +22807,12 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
     "--atlas-space-stack-default",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-typography-quote-leading",
-    "--atlas-typography-quote-size",
-    "--atlas-typography-quote-tracking",
-    "--atlas-typography-quote-weight"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-tracking",
+    "--atlas-typography-heading-h5-weight"
    ],
    "a11y": {
     "pattern": "APG Dialog (modal) / non-modal dialog",
@@ -22828,7 +22828,9 @@ window.ATLAS_DATA = {
     ],
     "wcag": [
      "1.3.4",
+     "1.4.3",
      "1.4.10",
+     "1.4.11",
      "2.1.1",
      "2.1.2",
      "2.4.3",
@@ -22845,7 +22847,9 @@ window.ATLAS_DATA = {
      "Non-modal (data-atlas-modal=\"false\"): no trap, the page stays usable; Escape closes it from inside. Keep it from covering the control that opened it",
      "Name it with aria-labelledby pointing at the title. Move initial focus with data-atlas-initial-focus when the first control is not the right start",
      "The drag handle is decorative (aria-hidden) unless it is a button with snap points; swipe is an enhancement only",
-     "From 48rem the sheet is a centred dialog and the handle disappears"
+     "From 48rem the sheet is a centred dialog and the handle disappears",
+     "A body that scrolls and holds nothing focusable takes tabindex=\"0\" so the keyboard can reach it",
+     "The snap handle reports the current height through aria-valuetext and is controlled by aria-controls"
     ]
    },
    "keyboard": [
@@ -22925,12 +22929,14 @@ window.ATLAS_DATA = {
     "do": [
      "Use for short, focused tasks on phones: share, filter, choose",
      "Give it a title and a visible close button",
-     "Offer a non-drag way to resize or dismiss"
+     "Offer a non-drag way to resize or dismiss",
+     "Keep the main action in the footer and let the body scroll"
     ],
     "dont": [
      "Make dragging the only way to close it",
      "Stack a sheet over another sheet",
-     "Put long forms in it (use a page or drawer)"
+     "Put long forms in it (use a page or drawer)",
+     "Rely on the handle alone for keyboard users: make it a button when there are snap points"
     ]
    },
    "related": [
@@ -22944,8 +22950,9 @@ window.ATLAS_DATA = {
      "<dialog class=\"atlas-bottom-sheet\" aria-labelledby> with __handle, __header (__title, __close), __body, __footer",
      "Open modal with command=\"show-modal\" commandfor=\"id\"",
      "Non-modal: data-atlas-modal=\"false\" and a data-atlas-sheet=\"id\" trigger",
-     "Snap points: data-atlas-snaps=\"40,70,100\" and a button handle",
-     "Desktop shows a centred dialog automatically"
+     "Snap points: data-atlas-snaps=\"40,70,100\", data-atlas-snap-start and a button handle; listen for atlas:snap",
+     "Desktop shows a centred dialog automatically",
+     "data-atlas-close on a footer button dismisses the sheet"
     ],
     "whenToUse": "Mobile-first secondary tasks and choices that should keep the page context visible.",
     "whenNotToUse": "Primary navigation, long forms, or desktop-only layouts (use dialog or drawer).",
@@ -36396,7 +36403,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 563,
+   "componentTokens": 573,
    "contracts": 116
   }
  },
@@ -36973,6 +36980,11 @@ window.ATLAS_DATA = {
    "version": "1.89.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.89.0: component review fixes for bottom-navigation (50 of 116), first pass. Twelve new component tokens take the active ink, outline, indicator bar, the nav surface set (fill, muted ink, active ink and focus ring; the indicator reads the active ink token, since the build keeps one token per value), the hover fill, the selected pill and the badge ink for both the danger and the info tone, and the spec token list follows the stylesheet; the badge stops borrowing the display-large leading and reads the body-small leading; states read as prose and cover current, hover, focus and the badge; the WCAG list gains 1.4.3 and 2.4.7; the notes add the link-versus-tablist behaviour and data-atlas-select; Do's, Don'ts and usage hints are expanded."
+  },
+  {
+   "version": "1.90.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.90.0: component review fixes for bottom-sheet (51 of 116), first pass. The sheet text moves from the heading-h6 role to body-base and the title from the pull-quote role to heading-h5; the scrim, both elevations, the handle bar and its hover fill, the body ink, the footer divider and the close button ink and hover and pressed fills move to ten new component tokens, and the spec token list follows the stylesheet; states read as prose and cover open, modal, dragging and focus; the WCAG list gains 1.4.3 and 1.4.11; the notes add the scrollable-body tabindex and the snap handle reporting; Do's, Don'ts and usage hints are expanded."
   }
  ],
  "colorPalettes": {

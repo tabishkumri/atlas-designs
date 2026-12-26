@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "skip-link",
- "atlas": "1.89.0",
+ "atlas": "1.90.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-skip-link",

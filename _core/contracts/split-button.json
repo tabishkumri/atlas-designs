@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "split-button",
   "version": "1.0.0",
-  "atlas": "1.89.0",
+  "atlas": "1.90.0",
   "status": "stable",
   "description": "A primary action joined to a menu button. The menu is the Atlas menu with its popover, roving focus and positioner. Optionally remembers the last choice: remember updates the primary action's label and value for the current page only (not persisted across loads).",
   "root": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "bottom-sheet",
- "atlas": "1.89.0",
+ "atlas": "1.90.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-bottom-sheet",
@@ -70,16 +70,16 @@
  },
  "states": {
   "open": {
-   "selector": "[open]"
+   "selector": "the sheet carries open: it shows as a flex column, full width on phones and a centred dialog with no handle from 48rem"
   },
   "modal": {
-   "selector": ":modal"
+   "selector": ":modal paints the scrim behind the sheet and locks page scroll; a non-modal sheet has no scrim and keeps a lighter elevation"
   },
   "dragging": {
-   "selector": "[data-dragging]"
+   "selector": "data-dragging while a pointer drag is under way: the handle turns to a grabbing cursor and height easing stops"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible draws the shared 2px focus ring on the close button and, on the handle button, inside the handle"
   }
  },
  "slots": {
@@ -167,7 +167,9 @@
   ],
   "wcag": [
    "1.3.4",
+   "1.4.3",
    "1.4.10",
+   "1.4.11",
    "2.1.1",
    "2.1.2",
    "2.4.3",
@@ -183,7 +185,9 @@
    "Non-modal (data-atlas-modal=\"false\"): no trap, the page stays usable; Escape closes it from inside. Keep it from covering the control that opened it",
    "Name it with aria-labelledby pointing at the title. Move initial focus with data-atlas-initial-focus when the first control is not the right start",
    "The drag handle is decorative (aria-hidden) unless it is a button with snap points; swipe is an enhancement only",
-   "From 48rem the sheet is a centred dialog and the handle disappears"
+   "From 48rem the sheet is a centred dialog and the handle disappears",
+   "A body that scrolls and holds nothing focusable takes tabindex=\"0\" so the keyboard can reach it",
+   "The snap handle reports the current height through aria-valuetext and is controlled by aria-controls"
   ]
  },
  "tokens": [
@@ -201,6 +205,56 @@
    "ref": "--atlas-component-bottom-sheet-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-bottom-sheet-root-shadow",
+   "semantic": "elevation.5",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-bottom-sheet-root-shadow-docked",
+   "semantic": "elevation.4",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-bottom-sheet-root-backdrop",
+   "semantic": "color.bg.scrim",
+   "token": "colorBgScrim"
+  },
+  {
+   "ref": "--atlas-component-bottom-sheet-handle-bar",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-bottom-sheet-handle-bg-hover",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-bottom-sheet-body-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-bottom-sheet-footer-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-bottom-sheet-close-text",
+   "semantic": "color.action.ghost.text",
+   "token": "colorActionGhostText"
+  },
+  {
+   "ref": "--atlas-component-bottom-sheet-close-bg-hover",
+   "semantic": "color.action.ghost.bg-hover",
+   "token": "colorActionGhostBgHover"
+  },
+  {
+   "ref": "--atlas-component-bottom-sheet-close-bg-active",
+   "semantic": "color.action.ghost.bg-active",
+   "token": "colorActionGhostBgActive"
   }
  ]
 }

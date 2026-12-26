@@ -4089,6 +4089,114 @@
       "cssVar": "--atlas-component-bottom-sheet-root-border"
      }
     }
+   },
+   "shadow": {
+    "$type": "shadow",
+    "$value": "{elevation.5}",
+    "$description": "Sheet elevation when modal.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-sheet-root-shadow"
+     }
+    }
+   },
+   "shadow-docked": {
+    "$type": "shadow",
+    "$value": "{elevation.4}",
+    "$description": "Sheet elevation when non-modal.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-sheet-root-shadow-docked"
+     }
+    }
+   },
+   "backdrop": {
+    "$type": "color",
+    "$value": "{color.bg.scrim}",
+    "$description": "Scrim behind the modal sheet.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-sheet-root-backdrop"
+     }
+    }
+   }
+  },
+  "handle": {
+   "bar": {
+    "$type": "color",
+    "$value": "{color.border.strong}",
+    "$description": "Drag handle bar.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-sheet-handle-bar"
+     }
+    }
+   },
+   "bg-hover": {
+    "$type": "color",
+    "$value": "{color.bg.hover}",
+    "$description": "Handle hover fill when it is a button.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-sheet-handle-bg-hover"
+     }
+    }
+   }
+  },
+  "body": {
+   "text": {
+    "$type": "color",
+    "$value": "{color.text.secondary}",
+    "$description": "Sheet body ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-sheet-body-text"
+     }
+    }
+   }
+  },
+  "footer": {
+   "border": {
+    "$type": "color",
+    "$value": "{color.border.subtle}",
+    "$description": "Footer top divider.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-sheet-footer-border"
+     }
+    }
+   }
+  },
+  "close": {
+   "text": {
+    "$type": "color",
+    "$value": "{color.action.ghost.text}",
+    "$description": "Close button glyph.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-sheet-close-text"
+     }
+    }
+   },
+   "bg-hover": {
+    "$type": "color",
+    "$value": "{color.action.ghost.bg-hover}",
+    "$description": "Close button hover fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-sheet-close-bg-hover"
+     }
+    }
+   },
+   "bg-active": {
+    "$type": "color",
+    "$value": "{color.action.ghost.bg-active}",
+    "$description": "Close button pressed fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-bottom-sheet-close-bg-active"
+     }
+    }
    }
   }
  },

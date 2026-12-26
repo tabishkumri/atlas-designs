@@ -1,6 +1,6 @@
-# Atlas Design 1.89.0, full documentation
+# Atlas Design 1.90.0, full documentation
 
-# Atlas Design 1.89.0: Overview
+# Atlas Design 1.90.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 563 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 573 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 563 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 573 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.89.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.90.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.89.0: Components
+# Atlas Design 1.90.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1810,14 +1810,14 @@ Sheet that rises from the bottom in a native dialog: modal or non-modal, drag ha
 - **Type:** component. **CSS section:** `bottom-sheet`. **JS enhancer:** `bottom-sheet`. **Native base:** dialog (showModal / show). **Status:** stable.
 - **Anatomy:** `.atlas-bottom-sheet`, `.atlas-bottom-sheet__handle` (optional), `.atlas-bottom-sheet__header` (optional), `.atlas-bottom-sheet__title`, `.atlas-bottom-sheet__close` (optional), `.atlas-bottom-sheet__body`, `.atlas-bottom-sheet__footer` (optional)
 - **Variants:** `data-size` sm / lg
-- **States:** open (`[open]`), modal (`:modal`), dragging (`[data-dragging]`), focus (`:focus-visible`)
+- **States:** open (`the sheet carries open: it shows as a flex column, full width on phones and a centred dialog with no handle from 48rem`), modal (`:modal paints the scrim behind the sheet and locks page scroll; a non-modal sheet has no scrim and keeps a lighter elevation`), dragging (`data-dragging while a pointer drag is under way: the handle turns to a grabbing cursor and height easing stops`), focus (`:focus-visible draws the shared 2px focus ring on the close button and, on the handle button, inside the handle`)
 - **Keyboard:** Tab / Shift+Tab: Cycle through the controls inside (modal: trapped by the browser); Escape: Close the sheet, focus returns to the opener; ArrowUp / ArrowDown (on the handle button): Next taller / shorter snap height; Home / End (on the handle button): Shortest / tallest snap height; Enter / Space (on the handle button): Cycle to the next snap height
-- **Accessibility:** APG Dialog (modal) / non-modal dialog; roles dialog; min target handle and close at least 24px (44px on coarse pointers). Modal: showModal() traps focus, makes the page inert, closes on Escape and restores focus to the opener Non-modal (data-atlas-modal="false"): no trap, the page stays usable; Escape closes it from inside. Keep it from covering the control that opened it Name it with aria-labelledby pointing at the title. Move initial focus with data-atlas-initial-focus when the first control is not the right start The drag handle is decorative (aria-hidden) unless it is a button with snap points; swipe is an enhancement only From 48rem the sheet is a centred dialog and the handle disappears
+- **Accessibility:** APG Dialog (modal) / non-modal dialog; roles dialog; min target handle and close at least 24px (44px on coarse pointers). Modal: showModal() traps focus, makes the page inert, closes on Escape and restores focus to the opener Non-modal (data-atlas-modal="false"): no trap, the page stays usable; Escape closes it from inside. Keep it from covering the control that opened it Name it with aria-labelledby pointing at the title. Move initial focus with data-atlas-initial-focus when the first control is not the right start The drag handle is decorative (aria-hidden) unless it is a button with snap points; swipe is an enhancement only From 48rem the sheet is a centred dialog and the handle disappears A body that scrolls and holds nothing focusable takes tabindex="0" so the keyboard can reach it The snap handle reports the current height through aria-valuetext and is controlled by aria-controls
 - **Events:** `atlas:open`, `atlas:close`, `atlas:beforeclose`, `atlas:snap`
 - **API:** attributes `data-atlas-sheet="<id>" (trigger)`, `data-atlas-modal="false" (non-modal)`, `data-atlas-snaps="40,70,100" (percent of viewport height)`, `data-atlas-snap-start (initial snap index)`, `data-atlas-close`, `data-atlas-initial-focus`, `closedby`; methods `openBottomSheet(el, opener)`, `closeBottomSheet(el)`; cssHooks `--atlas-bottom-sheet-max-inline-size`
-- **Do:** Use for short, focused tasks on phones: share, filter, choose; Give it a title and a visible close button; Offer a non-drag way to resize or dismiss
-- **Don't:** Make dragging the only way to close it; Stack a sheet over another sheet; Put long forms in it (use a page or drawer)
-- **Notes:** <dialog class="atlas-bottom-sheet" aria-labelledby> with __handle, __header (__title, __close), __body, __footer. Open modal with command="show-modal" commandfor="id". Non-modal: data-atlas-modal="false" and a data-atlas-sheet="id" trigger. Snap points: data-atlas-snaps="40,70,100" and a button handle. Desktop shows a centred dialog automatically.
+- **Do:** Use for short, focused tasks on phones: share, filter, choose; Give it a title and a visible close button; Offer a non-drag way to resize or dismiss; Keep the main action in the footer and let the body scroll
+- **Don't:** Make dragging the only way to close it; Stack a sheet over another sheet; Put long forms in it (use a page or drawer); Rely on the handle alone for keyboard users: make it a button when there are snap points
+- **Notes:** <dialog class="atlas-bottom-sheet" aria-labelledby> with __handle, __header (__title, __close), __body, __footer. Open modal with command="show-modal" commandfor="id". Non-modal: data-atlas-modal="false" and a data-atlas-sheet="id" trigger. Snap points: data-atlas-snaps="40,70,100", data-atlas-snap-start and a button handle; listen for atlas:snap. Desktop shows a centred dialog automatically. data-atlas-close on a footer button dismisses the sheet.
 - **Related:** dialog, drawer, popover, bottom-navigation
 
 Modal:
@@ -4084,7 +4084,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.89.0: Tokens
+# Atlas Design 1.90.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -4899,8 +4899,8 @@ Soft, low shadows; dark theme deepens them. One token per step (0 none to 5 high
 | `--atlas-elevation-1` | `0px 1px 2px 0px #1b1e2214` (shadow.color.ink-08) | `0px 1px 2px 0px #00000080` (shadow.color.black-50) | Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility. Used by tabs. |  |
 | `--atlas-elevation-2` | `0px 1px 3px 0px #1b1e221a, 0px 2px 6px -1px #1b1e2214` (shadow.color.ink-10) | `0px 1px 3px 0px #0000008c, 0px 2px 6px -1px #00000073` (shadow.color.black-55) | Sticky headers and toolbars lifted over scrolling content. Used by fab and toolbar. |  |
 | `--atlas-elevation-3` | `0px 4px 8px -2px #1b1e221f, 0px 2px 4px -2px #1b1e2214` (shadow.color.ink-12) | `0px 4px 8px -2px #00000099, 0px 2px 4px -2px #00000080` (shadow.color.black-60) | Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, menu, navbar, popover, select, skip-link, tag-input, time-picker and toggletip. |  |
-| `--atlas-elevation-4` | `0px 12px 24px -6px #1b1e222e, 0px 4px 8px -4px #1b1e221a` (shadow.color.ink-18) | `0px 12px 24px -6px #000000b3, 0px 4px 8px -4px #00000080` (shadow.color.black-70) | Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by bottom-sheet, fab, hover-card, toast and tour. |  |
-| `--atlas-elevation-5` | `0px 24px 48px -12px #1b1e224d` (shadow.color.ink-30) | `0px 24px 48px -12px #000000cc` (shadow.color.black-80) | Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by bottom-sheet, command-palette and drawer. |  |
+| `--atlas-elevation-4` | `0px 12px 24px -6px #1b1e222e, 0px 4px 8px -4px #1b1e221a` (shadow.color.ink-18) | `0px 12px 24px -6px #000000b3, 0px 4px 8px -4px #00000080` (shadow.color.black-70) | Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by fab, hover-card, toast and tour. |  |
+| `--atlas-elevation-5` | `0px 24px 48px -12px #1b1e224d` (shadow.color.ink-30) | `0px 24px 48px -12px #000000cc` (shadow.color.black-80) | Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by command-palette and drawer. |  |
 
 Every elevation layer composes precomposed `shadow.color.*` primitives: colour and alpha live in one typed value and there is no separate alpha scale. The build fails if an elevation layer references anything else or a shadow colour loses its alpha.
 
@@ -5572,7 +5572,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 563 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 573 tokens across 116 components.
 
 ### button
 
@@ -6221,6 +6221,16 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-bottom-sheet-root-bg` | `--atlas-color-bg-surface-raised` | `#ffffff` | Bottom sheet fill. |
 | `--atlas-component-bottom-sheet-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Bottom sheet text and icon ink. |
 | `--atlas-component-bottom-sheet-root-border` | `--atlas-color-border-default` | `#dbdee1` | Bottom sheet outline colour. |
+| `--atlas-component-bottom-sheet-root-shadow` | `--atlas-elevation-5` | `0px 24px 48px -12px #1b1e224d` | Sheet elevation when modal. |
+| `--atlas-component-bottom-sheet-root-shadow-docked` | `--atlas-elevation-4` | `0px 12px 24px -6px #1b1e222e, 0px 4px 8px -4px #1b1e221a` | Sheet elevation when non-modal. |
+| `--atlas-component-bottom-sheet-root-backdrop` | `--atlas-color-bg-scrim` | `#1b1e228c` | Scrim behind the modal sheet. |
+| `--atlas-component-bottom-sheet-handle-bar` | `--atlas-color-border-strong` | `#70757b` | Drag handle bar. |
+| `--atlas-component-bottom-sheet-handle-bg-hover` | `--atlas-color-bg-hover` | `#ebedef` | Handle hover fill when it is a button. |
+| `--atlas-component-bottom-sheet-body-text` | `--atlas-color-text-secondary` | `#2d3135` | Sheet body ink. |
+| `--atlas-component-bottom-sheet-footer-border` | `--atlas-color-border-subtle` | `#ebedef` | Footer top divider. |
+| `--atlas-component-bottom-sheet-close-text` | `--atlas-color-action-ghost-text` | `#00446e` | Close button glyph. |
+| `--atlas-component-bottom-sheet-close-bg-hover` | `--atlas-color-action-ghost-bg-hover` | `#f0f8ff` | Close button hover fill. |
+| `--atlas-component-bottom-sheet-close-bg-active` | `--atlas-color-action-ghost-bg-active` | `#dff0ff` | Close button pressed fill. |
 
 ### breadcrumb
 
@@ -6900,7 +6910,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.89.0: Accessibility
+# Atlas Design 1.90.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7054,11 +7064,11 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
 | 1.4.1 | 30 components |
 | 1.4.2 | media |
-| 1.4.3 | 31 components |
+| 1.4.3 | 32 components |
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
-| 1.4.11 | 60 components |
+| 1.4.11 | 61 components |
 | 1.4.12 | textarea, layout |
 | 1.4.13 | command-palette, context-menu, hover-card, menu, menubar, popover, toggletip, tooltip |
 | 2.1.1 | 80 components |
@@ -7219,7 +7229,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.89.0: Governance
+# Atlas Design 1.90.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7227,7 +7237,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.89.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.90.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7295,7 +7305,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.89.0: Platforms
+# Atlas Design 1.90.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7303,7 +7313,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.89.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.90.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 
