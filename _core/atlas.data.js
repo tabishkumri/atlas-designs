@@ -6218,7 +6218,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-5",
    "l": "semantic",
    "t": "shadow",
-   "d": "Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by drawer.",
+   "d": "Highest layer: modal dialogs, alert dialogs, drawers and the command palette.",
    "m": {
     "theme:light": [
      "",
@@ -24213,19 +24213,32 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": "[open], :popover-open"
+     "how": "the dialog carries open, or the popover is :popover-open: it shows as a column docked to its side (or the bottom block-end)"
+    },
+    {
+     "name": "modal",
+     "how": ":modal on the dialog makes the page inert, paints the scrim and locks page scroll; the non-modal drawer has no scrim"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible draws the shared 2px focus ring on the focusable controls inside"
+    },
+    {
+     "name": "motion",
+     "how": "the drawer slides in from its edge and fades; reduced motion keeps only opacity"
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-action-ghost-bg-active",
-    "--atlas-color-action-ghost-bg-hover",
-    "--atlas-color-action-ghost-text",
-    "--atlas-color-bg-scrim",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-secondary",
+    "--atlas-component-drawer-body-text",
+    "--atlas-component-drawer-close-bg-active",
+    "--atlas-component-drawer-close-bg-hover",
+    "--atlas-component-drawer-close-text",
+    "--atlas-component-drawer-footer-border",
+    "--atlas-component-drawer-root-backdrop",
     "--atlas-component-drawer-root-bg",
     "--atlas-component-drawer-root-border",
+    "--atlas-component-drawer-root-shadow",
     "--atlas-component-drawer-root-text",
     "--atlas-container-sm",
     "--atlas-density-gap-control",
@@ -24235,7 +24248,6 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-drawer-inline-size",
-    "--atlas-elevation-5",
     "--atlas-motion-duration-base",
     "--atlas-motion-easing-decelerate",
     "--atlas-motion-easing-standard",
@@ -24246,12 +24258,12 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-typography-quote-leading",
-    "--atlas-typography-quote-size",
-    "--atlas-typography-quote-tracking",
-    "--atlas-typography-quote-weight"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-tracking",
+    "--atlas-typography-heading-h5-weight"
    ],
    "a11y": {
     "pattern": "APG Dialog (Modal) or non-modal region",
@@ -24267,7 +24279,10 @@ window.ATLAS_DATA = {
      "2.4.11",
      "2.4.3",
      "2.5.7",
-     "2.5.8"
+     "2.5.8",
+     "1.4.3",
+     "1.4.11",
+     "2.4.7"
     ],
     "dragAlternative": "No drag interaction: fixed width, close by button, Esc or light dismiss",
     "minTarget": "24px (44px on coarse pointers)",
@@ -36469,7 +36484,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 600,
+   "componentTokens": 607,
    "contracts": 116
   }
  },
@@ -37076,6 +37091,11 @@ window.ATLAS_DATA = {
    "version": "1.95.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.95.0: component review fixes for disclosure (56 of 116), first pass. The hover ink of the summary and trigger moves to a component token (summary.hover) and the spec token list follows the stylesheet; states read as prose and cover open, hover and focus; the WCAG list gains 1.4.3 and 2.4.7; the aria list names hidden; the notes, Do's, Don'ts, usage hints and common mistakes are expanded."
+  },
+  {
+   "version": "1.96.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.96.0: component review fixes for drawer (57 of 116), first pass. The drawer text moves from the heading-h6 role to body-base and the title from the pull-quote role to heading-h5; the elevation, the scrim, the body ink, the footer divider and the close button ink and its hover and pressed fills move to seven new component tokens, and the spec token list follows the stylesheet; states read as prose and cover open, modal, focus and motion; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7."
   }
  ],
  "colorPalettes": {

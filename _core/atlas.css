@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.95.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.96.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1710,6 +1710,13 @@
     --atlas-component-drawer-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-drawer-root-text: var(--atlas-color-text-primary);
     --atlas-component-drawer-root-border: var(--atlas-color-border-default);
+    --atlas-component-drawer-root-shadow: var(--atlas-elevation-5);
+    --atlas-component-drawer-root-backdrop: var(--atlas-color-bg-scrim);
+    --atlas-component-drawer-body-text: var(--atlas-color-text-secondary);
+    --atlas-component-drawer-footer-border: var(--atlas-color-border-subtle);
+    --atlas-component-drawer-close-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-drawer-close-bg-hover: var(--atlas-color-action-ghost-bg-hover);
+    --atlas-component-drawer-close-bg-active: var(--atlas-color-action-ghost-bg-active);
     --atlas-component-hover-card-root-bg: var(--atlas-color-bg-surface-raised);
     --atlas-component-hover-card-root-text: var(--atlas-color-text-primary);
     --atlas-component-hover-card-root-border: var(--atlas-color-border-default);
@@ -6520,7 +6527,7 @@
    data-side is logical: start | end | block-end. Slide direction uses --_dir.
    Non-modal drawers do not inert the page: keep them from covering the trigger or the next tab stop (2.4.11). */
 @layer atlas.components {
-  .atlas-drawer { --_size: var(--atlas-drawer-inline-size, 24rem); --_dir: 1; box-sizing: border-box; position: fixed; inset-block: 0; inset-inline: auto 0; margin: 0; padding: 0; inline-size: min(var(--_size), 100%); max-inline-size: 100%; block-size: 100dvh; max-block-size: 100dvh; overflow: hidden; border: var(--atlas-border-default) solid var(--atlas-component-drawer-root-border); border-radius: var(--atlas-radius-zero); border-inline-end-width: 0; background: var(--atlas-component-drawer-root-bg); color: var(--atlas-component-drawer-root-text); box-shadow: var(--atlas-elevation-5); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); overscroll-behavior: contain; }
+  .atlas-drawer { --_size: var(--atlas-drawer-inline-size, 24rem); --_dir: 1; box-sizing: border-box; position: fixed; inset-block: 0; inset-inline: auto 0; margin: 0; padding: 0; inline-size: min(var(--_size), 100%); max-inline-size: 100%; block-size: 100dvh; max-block-size: 100dvh; overflow: hidden; border: var(--atlas-border-default) solid var(--atlas-component-drawer-root-border); border-radius: var(--atlas-radius-zero); border-inline-end-width: 0; background: var(--atlas-component-drawer-root-bg); color: var(--atlas-component-drawer-root-text); box-shadow: var(--atlas-component-drawer-root-shadow); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); overscroll-behavior: contain; }
 
   .atlas-drawer[data-size="lg"] { --_size: var(--atlas-drawer-inline-size, var(--atlas-container-sm)); }
   .atlas-drawer[data-size="sm"] { --_size: var(--atlas-drawer-inline-size, 18rem); }
@@ -6555,7 +6562,7 @@
   }
   .atlas-drawer:popover-open { display: flex; flex-direction: column; }
 
-  .atlas-drawer::backdrop { background: var(--atlas-color-bg-scrim); }
+  .atlas-drawer::backdrop { background: var(--atlas-component-drawer-root-backdrop); }
   dialog.atlas-drawer:not(:modal)::backdrop { background: transparent; }
 
   :root:has(dialog.atlas-drawer:modal) {
@@ -6570,7 +6577,7 @@
     padding-inline: var(--atlas-density-space-px20);
   }
 
-  .atlas-drawer__title { flex: 1 1 auto; min-inline-size: 0; margin: 0; font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-quote-tracking); font-weight: var(--atlas-typography-quote-weight); overflow-wrap: anywhere; }
+  .atlas-drawer__title { flex: 1 1 auto; min-inline-size: 0; margin: 0; font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); letter-spacing: var(--atlas-typography-heading-h5-tracking); font-weight: var(--atlas-typography-heading-h5-weight); overflow-wrap: anywhere; }
 
   .atlas-drawer__body {
     flex: 1 1 auto;
@@ -6579,7 +6586,7 @@
     padding-inline: var(--atlas-density-space-px20);
     overflow: auto;
     overscroll-behavior: contain;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-drawer-body-text);
   }
 
   .atlas-drawer__footer {
@@ -6589,7 +6596,7 @@
     gap: var(--atlas-density-gap-control);
     padding-block: var(--atlas-density-space-px12) var(--atlas-density-space-px16);
     padding-inline: var(--atlas-density-space-px20);
-    border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle);
+    border-block-start: var(--atlas-border-default) solid var(--atlas-component-drawer-footer-border);
   }
 
   .atlas-drawer__close {
@@ -6607,11 +6614,11 @@
     border: var(--atlas-border-default) solid transparent;
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-action-ghost-text);
+    color: var(--atlas-component-drawer-close-text);
     cursor: pointer;
   }
-  .atlas-drawer__close:hover { background: var(--atlas-color-action-ghost-bg-hover); }
-  .atlas-drawer__close:active { background: var(--atlas-color-action-ghost-bg-active); }
+  .atlas-drawer__close:hover { background: var(--atlas-component-drawer-close-bg-hover); }
+  .atlas-drawer__close:active { background: var(--atlas-component-drawer-close-bg-active); }
   .atlas-drawer__close svg { inline-size: var(--atlas-size-icon-md); block-size: var(--atlas-size-icon-md); }
 
   @media (pointer: coarse) {

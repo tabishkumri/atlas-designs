@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "drawer",
- "atlas": "1.95.0",
+ "atlas": "1.96.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-drawer",
@@ -59,7 +59,16 @@
  },
  "states": {
   "open": {
-   "selector": "[open], :popover-open"
+   "selector": "the dialog carries open, or the popover is :popover-open: it shows as a column docked to its side (or the bottom block-end)"
+  },
+  "modal": {
+   "selector": ":modal on the dialog makes the page inert, paints the scrim and locks page scroll; the non-modal drawer has no scrim"
+  },
+  "focus": {
+   "selector": ":focus-visible draws the shared 2px focus ring on the focusable controls inside"
+  },
+  "motion": {
+   "selector": "the drawer slides in from its edge and fades; reduced motion keeps only opacity"
   }
  },
  "slots": {
@@ -127,7 +136,10 @@
    "2.4.11",
    "2.4.3",
    "2.5.7",
-   "2.5.8"
+   "2.5.8",
+   "1.4.3",
+   "1.4.11",
+   "2.4.7"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
@@ -149,6 +161,41 @@
    "ref": "--atlas-component-drawer-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-drawer-root-shadow",
+   "semantic": "elevation.5",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-drawer-root-backdrop",
+   "semantic": "color.bg.scrim",
+   "token": "colorBgScrim"
+  },
+  {
+   "ref": "--atlas-component-drawer-body-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-drawer-footer-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-drawer-close-text",
+   "semantic": "color.action.ghost.text",
+   "token": "colorActionGhostText"
+  },
+  {
+   "ref": "--atlas-component-drawer-close-bg-hover",
+   "semantic": "color.action.ghost.bg-hover",
+   "token": "colorActionGhostBgHover"
+  },
+  {
+   "ref": "--atlas-component-drawer-close-bg-active",
+   "semantic": "color.action.ghost.bg-active",
+   "token": "colorActionGhostBgActive"
   }
  ]
 }

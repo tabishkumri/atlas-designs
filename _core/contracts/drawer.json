@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "drawer",
   "version": "1.0.0",
-  "atlas": "1.95.0",
+  "atlas": "1.96.0",
   "status": "stable",
   "description": "Side or bottom panel. Modal variant is a <dialog>; non-modal variant is a popover and is not a dialog.",
   "root": {
@@ -83,7 +83,16 @@
   },
   "states": {
     "open": {
-      "selector": "[open], :popover-open"
+      "selector": "the dialog carries open, or the popover is :popover-open: it shows as a column docked to its side (or the bottom block-end)"
+    },
+    "modal": {
+      "selector": ":modal on the dialog makes the page inert, paints the scrim and locks page scroll; the non-modal drawer has no scrim"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the shared 2px focus ring on the focusable controls inside"
+    },
+    "motion": {
+      "selector": "the drawer slides in from its edge and fades; reduced motion keeps only opacity"
     }
   },
   "a11y": {
@@ -106,7 +115,10 @@
       "2.4.11",
       "2.4.3",
       "2.5.7",
-      "2.5.8"
+      "2.5.8",
+      "1.4.3",
+      "1.4.11",
+      "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -131,7 +143,14 @@
   "tokens": [
     "--atlas-component-drawer-root-bg",
     "--atlas-component-drawer-root-text",
-    "--atlas-component-drawer-root-border"
+    "--atlas-component-drawer-root-border",
+    "--atlas-component-drawer-root-shadow",
+    "--atlas-component-drawer-root-backdrop",
+    "--atlas-component-drawer-body-text",
+    "--atlas-component-drawer-footer-border",
+    "--atlas-component-drawer-close-text",
+    "--atlas-component-drawer-close-bg-hover",
+    "--atlas-component-drawer-close-bg-active"
   ],
   "ai": {
     "usageHints": [
