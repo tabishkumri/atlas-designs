@@ -8286,6 +8286,46 @@
      }
     }
    }
+  },
+  "subtle-border": {
+   "$type": "color",
+   "$value": "{color.border.default}",
+   "$description": "Subtle variant outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-kbd-subtle-border"
+    }
+   }
+  },
+  "inverse-text": {
+   "$type": "color",
+   "$value": "{color.text.inverse}",
+   "$description": "Inverse variant ink and outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-kbd-inverse-text"
+    }
+   }
+  },
+  "pressed-bg": {
+   "$type": "color",
+   "$value": "{color.bg.selected}",
+   "$description": "Pressed key fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-kbd-pressed-bg"
+    }
+   }
+  },
+  "sep-text": {
+   "$type": "color",
+   "$value": "{color.text.secondary}",
+   "$description": "Group separator ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-kbd-sep-text"
+    }
+   }
   }
  },
  "list": {

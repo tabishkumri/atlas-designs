@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "avatar",
   "version": "1.0.0",
-  "atlas": "2.37",
+  "atlas": "2.38",
   "status": "stable",
   "description": "Person or entity image or initials. Initials are hidden; the adjacent name is the text.",
   "root": {

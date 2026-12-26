@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.37: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.38: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2052,6 +2052,10 @@
     --atlas-component-kbd-root-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-kbd-root-text: var(--atlas-color-text-primary);
     --atlas-component-kbd-root-border: var(--atlas-color-border-strong);
+    --atlas-component-kbd-subtle-border: var(--atlas-color-border-default);
+    --atlas-component-kbd-inverse-text: var(--atlas-color-text-inverse);
+    --atlas-component-kbd-pressed-bg: var(--atlas-color-bg-selected);
+    --atlas-component-kbd-sep-text: var(--atlas-color-text-secondary);
     --atlas-component-list-root-text: var(--atlas-color-text-primary);
     --atlas-component-list-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-list-meta-text: var(--atlas-color-text-secondary);
@@ -10023,31 +10027,31 @@
 @layer atlas.components {
   .atlas-kbd { --_bg: var(--atlas-component-kbd-root-bg); --_fg: var(--atlas-component-kbd-root-text); --_bd: var(--atlas-component-kbd-root-border); --_min: var(--atlas-size-icon-lg); box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--_min); min-block-size: var(--_min); margin: 0; padding-block: 0; padding-inline: var(--atlas-density-space-px6); border: var(--atlas-border-default) solid var(--_bd); border-block-end-width: var(--atlas-border-emphasis); border-radius: var(--atlas-radius-inner); background: var(--_bg); color: var(--_fg); font-family: var(--atlas-typography-code-base-family); font-size: var(--atlas-typography-code-base-size); font-weight: var(--atlas-typography-code-base-weight); line-height: var(--atlas-typography-code-base-leading); white-space: nowrap; vertical-align: baseline; }
 
-  .atlas-kbd[data-size="sm"] { --_min: var(--atlas-size-icon-md); padding-inline: var(--atlas-density-space-px4); font-size: var(--atlas-typography-body-small-size); }
-  .atlas-kbd[data-size="lg"] { --_min: var(--atlas-density-space-px32); padding-inline: var(--atlas-density-space-px8); font-size: var(--atlas-typography-heading-h6-size); }
+  .atlas-kbd[data-size="sm"] { --_min: var(--atlas-size-icon-md); padding-inline: var(--atlas-density-space-px4); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-kbd[data-size="lg"] { --_min: var(--atlas-density-space-px32); padding-inline: var(--atlas-density-space-px8); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
 
   /* Subtle: no keycap depth, for dense lists and menus. */
   .atlas-kbd[data-variant="subtle"] {
     --_bg: transparent;
-    --_bd: var(--atlas-color-border-default);
+    --_bd: var(--atlas-component-kbd-subtle-border);
     border-block-end-width: var(--atlas-border-default);
   }
   /* Inverse: inside tooltips and other dark surfaces (text.inverse on bg.inverse is the tested pair). */
   .atlas-kbd[data-variant="inverse"] {
     --_bg: transparent;
-    --_fg: var(--atlas-color-text-inverse);
-    --_bd: var(--atlas-color-text-inverse);
+    --_fg: var(--atlas-component-kbd-inverse-text);
+    --_bd: var(--atlas-component-kbd-inverse-text);
     border-block-end-width: var(--atlas-border-default);
   }
 
   /* Pressed: for key visualisers. Shape changes too (the bottom edge thins), not only colour. */
   .atlas-kbd[data-pressed] {
-    --_bg: var(--atlas-color-bg-selected);
+    --_bg: var(--atlas-component-kbd-pressed-bg);
     border-block-end-width: var(--atlas-border-default);
     translate: 0 var(--atlas-border-default);
   }
 
-  .atlas-kbd__sym { line-height: var(--atlas-typography-display-large-leading); }
+  .atlas-kbd__sym { line-height: var(--atlas-typography-body-small-leading); }
 
   .atlas-kbd-group {
     display: inline-flex;
@@ -10061,13 +10065,13 @@
     unicode-bidi: isolate;
   }
   .atlas-kbd-group__sep {
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-kbd-sep-text);
     font-size: var(--atlas-typography-body-small-size);
-    line-height: var(--atlas-typography-display-large-leading);
+    line-height: var(--atlas-typography-body-small-leading);
   }
   .atlas-kbd-group[data-sep="none"] { gap: var(--atlas-density-space-px2); }
   .atlas-kbd-group[data-sep="none"] .atlas-kbd-group__sep { display: none; }
-  .atlas-kbd-group[data-variant="inverse"] .atlas-kbd-group__sep { color: var(--atlas-color-text-inverse); }
+  .atlas-kbd-group[data-variant="inverse"] .atlas-kbd-group__sep { color: var(--atlas-component-kbd-inverse-text); }
 
 }
 

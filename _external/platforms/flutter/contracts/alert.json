@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "alert",
- "atlas": "2.37",
+ "atlas": "2.38",
  "status": "stable",
  "root": {
   "selector": ".atlas-alert",

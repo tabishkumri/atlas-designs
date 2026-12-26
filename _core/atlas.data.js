@@ -32186,23 +32186,31 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "pressed",
-     "how": "[data-pressed]"
+     "how": "data-pressed fills the key and thins its bottom edge so the press shows by shape too"
     },
     {
      "name": "platform-resolved",
-     "how": "[data-atlas-resolved]"
+     "how": "data-atlas-resolved on a symbol key marks that the platform name was resolved into the glyph"
+    },
+    {
+     "name": "sizes",
+     "how": "data-size sm, md (default) or lg sets the key square and the label size"
+    },
+    {
+     "name": "variants",
+     "how": "data-variant subtle drops the keycap depth and inverse switches ink and outline for dark surfaces"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-color-bg-selected",
-    "--atlas-color-border-default",
-    "--atlas-color-text-inverse",
-    "--atlas-color-text-secondary",
+    "--atlas-component-kbd-inverse-text",
+    "--atlas-component-kbd-pressed-bg",
     "--atlas-component-kbd-root-bg",
     "--atlas-component-kbd-root-border",
     "--atlas-component-kbd-root-text",
+    "--atlas-component-kbd-sep-text",
+    "--atlas-component-kbd-subtle-border",
     "--atlas-density-space-px2",
     "--atlas-density-space-px32",
     "--atlas-density-space-px4",
@@ -32211,13 +32219,14 @@ window.ATLAS_DATA = {
     "--atlas-radius-inner",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-code-base-family",
     "--atlas-typography-code-base-leading",
     "--atlas-typography-code-base-size",
-    "--atlas-typography-code-base-weight",
-    "--atlas-typography-display-large-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-code-base-weight"
    ],
    "a11y": {
     "pattern": "Native <kbd> text",
@@ -36864,7 +36873,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 836,
+   "componentTokens": 840,
    "contracts": 116
   }
  },
@@ -37681,6 +37690,11 @@ window.ATLAS_DATA = {
    "version": "2.37",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.37: component review fixes for figure (98 of 116). The section already read only its three component tokens and the label-medium role, so no CSS change; states read as prose and cover static, ratio, fit and bordered, and the WCAG list gains 1.3.1 and 1.4.3."
+  },
+  {
+   "version": "2.38",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.38: component review fixes for kbd (99 of 116). Four new component tokens cover the subtle outline, inverse ink, pressed fill and separator ink; the sm and lg sizes take their body leadings, the symbol key and the separator take the body-small leading instead of the display-large leading, and lg uses the body-base size; states read as prose and cover pressed, platform-resolved, sizes and variants."
   }
  ],
  "colorPalettes": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "kbd",
- "atlas": "2.37",
+ "atlas": "2.38",
  "status": "stable",
  "root": {
   "selector": ".atlas-kbd",
@@ -80,10 +80,16 @@
  },
  "states": {
   "pressed": {
-   "selector": "[data-pressed]"
+   "selector": "data-pressed fills the key and thins its bottom edge so the press shows by shape too"
   },
   "platform-resolved": {
-   "selector": "[data-atlas-resolved]"
+   "selector": "data-atlas-resolved on a symbol key marks that the platform name was resolved into the glyph"
+  },
+  "sizes": {
+   "selector": "data-size sm, md (default) or lg sets the key square and the label size"
+  },
+  "variants": {
+   "selector": "data-variant subtle drops the keycap depth and inverse switches ink and outline for dark surfaces"
   }
  },
  "slots": {
@@ -158,6 +164,26 @@
    "ref": "--atlas-component-kbd-root-border",
    "semantic": "color.border.strong",
    "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-kbd-subtle-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-kbd-inverse-text",
+   "semantic": "color.text.inverse",
+   "token": "colorTextInverse"
+  },
+  {
+   "ref": "--atlas-component-kbd-pressed-bg",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-kbd-sep-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
   }
  ]
 }

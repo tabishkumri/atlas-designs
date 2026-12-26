@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "pagination",
- "atlas": "2.37",
+ "atlas": "2.38",
  "status": "stable",
  "root": {
   "selector": ".atlas-pagination",
