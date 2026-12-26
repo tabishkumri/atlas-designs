@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "1.73.0",
+  "atlas": "1.74.0",
   "count": 116,
   "contracts": [
     {
@@ -447,7 +447,7 @@
         ]
       },
       "file": "_core/contracts/search-field.json",
-      "description": "Search form with glass icon, input and a clear button. Escape clears."
+      "description": "Search form with magnifying-glass icon, input and a clear button. Escape clears."
     },
     {
       "name": "segmented-control",

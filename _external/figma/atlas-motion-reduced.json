@@ -9,7 +9,7 @@
    "fast": {
     "$type": "duration",
     "$value": "{duration/reduced}",
-    "$description": "Fast (100ms) hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view."
+    "$description": "Fast (100ms) hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, search-field, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view."
    },
    "base": {
     "$type": "duration",

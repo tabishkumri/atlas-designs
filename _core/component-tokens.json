@@ -2415,10 +2415,20 @@
    "text": {
     "$type": "color",
     "$value": "{color.text.primary}",
-    "$description": "Search field input text and icon ink.",
+    "$description": "Search field typed text.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-search-field-input-text"
+     }
+    }
+   },
+   "border-invalid": {
+    "$type": "color",
+    "$value": "{color.border.danger}",
+    "$description": "Search field outline when invalid.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-search-field-input-border-invalid"
      }
     }
    }

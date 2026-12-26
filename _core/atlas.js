@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.73.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.74.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -722,39 +722,54 @@ function init$14(root = document) {
     const input = host.querySelector('input[type="search"], .atlas-search-field__input');
     if (!input) return;
     let clear = host.querySelector('.atlas-search-field__clear');
+    let created = false;
+    let named = false;
     if (!clear) {
       clear = document.createElement('button');
       clear.type = 'button';
       clear.className = 'atlas-search-field__clear';
       clear.innerHTML = SVG.x;
       host.appendChild(clear);
+      created = true;
     }
-    if (!clear.hasAttribute('aria-label') && !clear.textContent.trim()) clear.setAttribute('aria-label', label$2(host, 'clear', 'Clear search'));
+    if (!clear.hasAttribute('aria-label') && !clear.textContent.trim()) {
+      clear.setAttribute('aria-label', label$2(host, 'clear', 'Clear search'));
+      named = true;
+    }
     clear.type = 'button';
 
-    const sync = () => { clear.hidden = input.value === ''; };
+    const locked = () => input.disabled || input.readOnly;
+    const sync = () => {
+      clear.hidden = input.value === '';
+      clear.disabled = input.disabled;
+    };
     const doClear = (source) => {
-      if (input.value === '') return;
+      if (locked() || input.value === '') return;
       input.value = '';
       fireNative(input);
       sync();
       input.focus();
       emit(host, 'change', { value: '', source });
     };
-    const onKey = (e) => { if (e.key === 'Escape' && input.value !== '') { e.preventDefault(); doClear('escape'); } };
+    const onKey = (e) => { if (e.key === 'Escape' && !locked() && input.value !== '') { e.preventDefault(); doClear('escape'); } };
     const onClear = () => doClear('button');
     input.addEventListener('input', sync);
+    input.addEventListener('change', sync);
+    input.addEventListener('search', sync);
     input.addEventListener('keydown', onKey);
     clear.addEventListener('click', onClear);
     sync();
     return () => {
       input.removeEventListener('input', sync);
+      input.removeEventListener('change', sync);
+      input.removeEventListener('search', sync);
       input.removeEventListener('keydown', onKey);
       clear.removeEventListener('click', onClear);
+      if (named) clear.removeAttribute('aria-label');
+      if (created) clear.remove();
     };
   });
 }
-
 // ==========================================================================
 // Component: number-field (Atlas.forms)
 // ==========================================================================
@@ -10753,7 +10768,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.73.0';
+const version = '1.74.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

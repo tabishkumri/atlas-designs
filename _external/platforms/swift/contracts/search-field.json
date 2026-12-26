@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "search-field",
- "atlas": "1.73.0",
+ "atlas": "1.74.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-search-field",
@@ -22,8 +22,11 @@
   }
  ],
  "aria": {
-  "aria-busy": ".accessibilityValue(\"Loading\")",
-  "aria-label": ".accessibilityLabel"
+  "aria-label": ".accessibilityLabel",
+  "aria-labelledby": ".accessibilityLabel(Text(...))",
+  "aria-describedby": ".accessibilityHint",
+  "aria-invalid": ".accessibilityValue(error text) with colorBorderDanger",
+  "aria-busy": ".accessibilityValue(\"Loading\")"
  },
  "variants": {
   "data-size": [
@@ -42,24 +45,88 @@
     "lg"
    ]
   },
-  "aria-busy": {
-   "attr": "aria-busy",
+  "action": {
+   "attr": "action",
+   "type": "string"
+  },
+  "method": {
+   "attr": "method",
+   "type": "string"
+  },
+  "name": {
+   "attr": "name",
+   "type": "string"
+  },
+  "value": {
+   "attr": "value",
+   "type": "string"
+  },
+  "placeholder": {
+   "attr": "placeholder",
+   "type": "string"
+  },
+  "autocomplete": {
+   "attr": "autocomplete",
+   "type": "string"
+  },
+  "enterkeyhint": {
+   "attr": "enterkeyhint",
+   "type": "string"
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
+  },
+  "readonly": {
+   "attr": "readonly",
    "type": "boolean"
   },
   "aria-label": {
    "attr": "aria-label",
    "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  },
+  "data-atlas-label-clear": {
+   "attr": "data-atlas-label-clear",
+   "type": "string"
   }
  },
  "states": {
   "loading": {
-   "selector": "[aria-busy=\"true\"]"
+   "selector": "[aria-busy=\"true\"]: the glass is replaced by a spinner while results load"
+  },
+  "invalid": {
+   "selector": "[aria-invalid=\"true\"], :user-invalid: the outline turns danger colour; pair it with an error message linked by aria-describedby"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": ":disabled: dimmed fill and no pointer; text, the clear button and Escape do nothing"
+  },
+  "read only": {
+   "selector": "[readonly]: sunken fill; the value can be read and copied but not typed or cleared"
   },
   "empty": {
-   "selector": "clear button hidden"
+   "selector": "default with :placeholder-shown: the clear button is hidden while the field is empty (needs placeholder=\" \" for the no-JS rule; the script hides it regardless)"
+  },
+  "hover": {
+   "selector": ":hover: the outline darkens (not on disabled or read-only)"
+  },
+  "focus": {
+   "selector": ":focus-visible: the global 2px focus ring"
   }
  },
  "slots": {
@@ -99,31 +166,46 @@
   ],
   "name": {
    "from": [
-    "text",
-    "aria-label"
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
   "keyboard": [
    {
+    "keys": "Tab",
+    "action": "Move from the input to the clear button while it is shown, then on to the next control"
+   },
+   {
     "keys": "Enter",
     "action": "Submit"
    },
    {
+    "keys": "Enter / Space",
+    "action": "On the clear button, clear the text"
+   },
+   {
     "keys": "Escape",
-    "action": "Clear the text"
+    "action": "Clear the text while the caret is in the input"
    }
   ],
   "wcag": [
    "1.3.5",
+   "1.4.11",
    "2.1.1",
+   "2.4.7",
    "2.5.8",
    "3.3.2",
    "4.1.2"
   ],
   "minTarget": "24px clear button (44px on coarse pointers)",
   "notes": [
-   "The input still needs an accessible name (label or aria-label)."
+   "Name the search landmark with aria-label (or aria-labelledby) on the form, or use a <search> element; name the input with a <label> or aria-label.",
+   "The clear button needs its own name: Clear search, or data-atlas-label-clear. The script adds the button if missing and names it Clear search unless it already has a name; set data-atlas-label-clear on the form or an ancestor to translate it.",
+   "While loading, set aria-busy=\"true\" on the form and state the loading in a polite status region (or Atlas.announce) next to the results; the spinner is decorative.",
+   "Typing shows the clear button; Escape clears only while the caret is in the input (not from the clear button).",
+   "Read-only and disabled fields ignore Escape and the clear button.",
+   "Clearing dispatches native input and change on the input and emits atlas:change with { value: \"\", source }, where source is escape or button."
   ]
  },
  "tokens": [
@@ -136,6 +218,11 @@
    "ref": "--atlas-component-search-field-input-text",
    "semantic": "color.text.primary",
    "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-search-field-input-border-invalid",
+   "semantic": "color.border.danger",
+   "token": "colorBorderDanger"
   },
   {
    "ref": "--atlas-component-search-field-clear-text",

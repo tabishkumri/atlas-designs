@@ -1,6 +1,6 @@
-# Atlas Design 1.73.0, full documentation
+# Atlas Design 1.74.0, full documentation
 
-# Atlas Design 1.73.0: Overview
+# Atlas Design 1.74.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 379 semantic and 480 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 379 semantic and 481 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 379 semantic and 480 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 379 semantic and 481 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.73.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.74.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.73.0: Components
+# Atlas Design 1.74.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1113,20 +1113,21 @@ Canonical:
 
 #### search-field
 
-Search form with glass icon, input and a clear button. Escape clears. [See it live](index.html#c/search-field).
+Search form with magnifying-glass icon, input and a clear button. Escape clears. [See it live](index.html#c/search-field).
 
 - **Use for:** Site or list search.
 - **Not for:** Picking from a fixed list (combobox).
 - **Type:** component. **CSS section:** `search-field`. **JS enhancer:** `search-field`. **Native base:** search > form + input[type=search] (or form[role=search]). **Status:** stable.
 - **Anatomy:** `.atlas-search-field`, `.atlas-search-field__icon` (optional), `.atlas-search-field__input`, `.atlas-search-field__clear` (optional)
 - **Variants:** `data-size` sm / md / lg
-- **States:** loading (`[aria-busy="true"]`), disabled (`:disabled`), empty (`clear button hidden`)
-- **Keyboard:** Enter: Submit; Escape: Clear the text
-- **Accessibility:** Search landmark; roles search, searchbox; min target 24px clear button (44px on coarse pointers). The input still needs an accessible name (label or aria-label).
+- **States:** loading (`[aria-busy="true"]: the glass is replaced by a spinner while results load`), invalid (`[aria-invalid="true"], :user-invalid: the outline turns danger colour; pair it with an error message linked by aria-describedby`), disabled (`:disabled: dimmed fill and no pointer; text, the clear button and Escape do nothing`), read only (`[readonly]: sunken fill; the value can be read and copied but not typed or cleared`), empty (`default with :placeholder-shown: the clear button is hidden while the field is empty (needs placeholder=" " for the no-JS rule; the script hides it regardless)`), hover (`:hover: the outline darkens (not on disabled or read-only)`), focus (`:focus-visible: the global 2px focus ring`)
+- **Keyboard:** Tab: Move from the input to the clear button while it is shown, then on to the next control; Enter: Submit; Enter / Space: On the clear button, clear the text; Escape: Clear the text while the caret is in the input
+- **Accessibility:** Search landmark; roles search, searchbox; min target 24px clear button (44px on coarse pointers). Name the search landmark with aria-label (or aria-labelledby) on the form, or use a <search> element; name the input with a <label> or aria-label. The clear button needs its own name: Clear search, or data-atlas-label-clear. The script adds the button if missing and names it Clear search unless it already has a name; set data-atlas-label-clear on the form or an ancestor to translate it. While loading, set aria-busy="true" on the form and state the loading in a polite status region (or Atlas.announce) next to the results; the spinner is decorative. Typing shows the clear button; Escape clears only while the caret is in the input (not from the clear button). Read-only and disabled fields ignore Escape and the clear button. Clearing dispatches native input and change on the input and emits atlas:change with { value: "", source }, where source is escape or button.
 - **Events:** `atlas:change`
-- **Do:** Keep a placeholder so the clear button can hide in pure CSS; Wrap the form in the search element; it is the search landmark, so drop role="search"; Set enterkeyhint="search" so the on-screen keyboard shows a search key
-- **Don't:** Leave both the native and the custom clear button
-- **Notes:** role="search" goes on the form. Clear button is added by JS if missing. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form.
+- **API:** attributes `data-size`, `action`, `method`, `name`, `value`, `placeholder`, `autocomplete`, `enterkeyhint`, `disabled`, `readonly`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-busy`, `data-atlas-label-clear`
+- **Do:** Keep a placeholder so the clear button can hide in pure CSS; always give the field one, even " " inside .atlas-field; Put the clear button after the input: the no-JS :placeholder-shown rule is a sibling selector and only hides a following sibling; Wrap the form in the search element; it is the search landmark, so drop role="search"; Set enterkeyhint="search" so the on-screen keyboard shows a search key
+- **Don't:** Leave both the native and the custom clear button; Put the clear button before the input: the :placeholder-shown rule only hides a following sibling
+- **Notes:** role="search" goes on the form. Clear button comes after the input; the script adds it if missing and names it Clear search unless it already has a name; data-atlas-label-clear on the form or an ancestor translates that name. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form.
 - **Related:** text-field, combobox
 
 Canonical:
@@ -4080,7 +4081,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.73.0: Tokens
+# Atlas Design 1.74.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5175,7 +5176,7 @@ Reduced motion on this device:
 | Token | Full | Reduced | Use | Status |
 |---|---|---|---|---|
 | `--atlas-motion-duration-instant` | `0ms` (duration.0) | `0.01ms` (duration.reduced) | Instant (0ms) state change. |  |
-| `--atlas-motion-duration-fast` | `100ms` (duration.100) | `0.01ms` (duration.reduced) | Fast (100ms) hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view. |  |
+| `--atlas-motion-duration-fast` | `100ms` (duration.100) | `0.01ms` (duration.reduced) | Fast (100ms) hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, search-field, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view. |  |
 | `--atlas-motion-duration-base` | `200ms` (duration.200) | `0.01ms` (duration.reduced) | Base (200ms) transitions: opening dialogs and drawers, rise and scale entrances, and state changes that need a visible beat. Retires the old 300ms step. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, meter, output, progress, progress-circle, toast and tour. |  |
 | `--atlas-motion-duration-slow` | `400ms` (duration.400) | `0.01ms` (duration.reduced) | Slow (400ms) transitions: scroll-driven reveals, ripples and large surfaces. Retires the old 500ms step. |  |
 | `--atlas-motion-duration-ambient` | `1200ms` (duration.1200) | `0.01ms` (duration.reduced) | Ambient (1200ms) looping or ambient motion. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field and skeleton. |  |
@@ -5567,7 +5568,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 480 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 481 tokens across 116 components.
 
 ### button
 
@@ -5995,7 +5996,8 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
 | `--atlas-component-search-field-input-bg` | `--atlas-color-bg-surface` | `#ffffff` | Search field input fill. |
-| `--atlas-component-search-field-input-text` | `--atlas-color-text-primary` | `#1a1d20` | Search field input text and icon ink. |
+| `--atlas-component-search-field-input-text` | `--atlas-color-text-primary` | `#1a1d20` | Search field typed text. |
+| `--atlas-component-search-field-input-border-invalid` | `--atlas-color-border-danger` | `#d5322f` | Search field outline when invalid. |
 | `--atlas-component-search-field-clear-text` | `--atlas-color-action-ghost-text` | `#00446e` | Search field clear text and icon ink. |
 
 ### segmented-control
@@ -6811,7 +6813,7 @@ Total 683 tokens.
 
 ---
 
-# Atlas Design 1.73.0: Accessibility
+# Atlas Design 1.74.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -6969,7 +6971,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
-| 1.4.11 | 55 components |
+| 1.4.11 | 56 components |
 | 1.4.12 | textarea, layout |
 | 1.4.13 | command-palette, context-menu, hover-card, menu, menubar, popover, toggletip, tooltip |
 | 2.1.1 | 79 components |
@@ -6982,7 +6984,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 2.4.4 | bottom-navigation, link, pagination, notification-row |
 | 2.4.5 | toc |
 | 2.4.6 | accordion, page-header, prose, row-actions, hero |
-| 2.4.7 | 42 components |
+| 2.4.7 | 43 components |
 | 2.4.8 | breadcrumb, sidenav, toc |
 | 2.4.10 | prose |
 | 2.4.11 | 16 components |
@@ -7042,7 +7044,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [radio-group](index.html#c/radio-group) | Tab / Shift+Tab: Move into the group to the checked radio (or the first when none is checked), and out again; Arrow keys: Move and select (native); Space: Select focused |
 | [range-slider](index.html#c/range-slider) | ArrowRight, ArrowUp: Increase by one step; ArrowLeft, ArrowDown: Decrease by one step; PageUp, PageDown: Increase or decrease by the large step (default a tenth of the range); Home, End: Minimum and maximum (for a thumb, its own limit); Tab: Each thumb is one tab stop |
 | [rating](index.html#c/rating) | Tab: Enter the group on the checked star (or the first); ArrowRight, ArrowDown: Next star (next half star with data-allow-half); ArrowLeft, ArrowUp: Previous star; Delete, Backspace: Clear (only with data-atlas-clearable) |
-| [search-field](index.html#c/search-field) | Enter: Submit; Escape: Clear the text |
+| [search-field](index.html#c/search-field) | Tab: Move from the input to the clear button while it is shown, then on to the next control; Enter: Submit; Enter / Space: On the clear button, clear the text; Escape: Clear the text while the caret is in the input |
 | [segmented-control](index.html#c/segmented-control) | Arrow keys: Move and select; Tab: Enter, leave group |
 | [select](index.html#c/select) | Tab / Shift+Tab: Move focus to and from the select; Space, or Alt+ArrowDown: Open the option list; ArrowUp / ArrowDown: Move to the previous or next option; Home / End: First / last option in the open list; A letter or digit: Jump to the next option that starts with it (type-ahead); Enter: Choose the highlighted option and close the list |
 | [slider](index.html#c/slider) | Arrow keys: Step; PageUp, PageDown: Big step; Home, End: Min, max |
@@ -7130,7 +7132,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.73.0: Governance
+# Atlas Design 1.74.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7138,7 +7140,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.73.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.74.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7206,7 +7208,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.73.0: Platforms
+# Atlas Design 1.74.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7214,7 +7216,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.73.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.74.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

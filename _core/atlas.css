@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.73.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.74.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1500,6 +1500,7 @@
     --atlas-component-rating-item-outline: var(--atlas-color-border-focus);
     --atlas-component-search-field-input-bg: var(--atlas-color-bg-surface);
     --atlas-component-search-field-input-text: var(--atlas-color-text-primary);
+    --atlas-component-search-field-input-border-invalid: var(--atlas-color-border-danger);
     --atlas-component-search-field-clear-text: var(--atlas-color-action-ghost-text);
     --atlas-component-segmented-control-segmented-bg: var(--atlas-color-bg-surface);
     --atlas-component-segmented-control-segmented-border: var(--atlas-color-border-input);
@@ -4741,6 +4742,7 @@
 @layer atlas.components {
   .atlas-search-field {
     --_h: var(--atlas-size-control-md);
+    --_clear: max(calc(var(--_h) - var(--atlas-density-space-px8)), var(--atlas-size-icon-lg));
     position: relative;
     display: flex;
     align-items: center;
@@ -4763,21 +4765,23 @@
     pointer-events: none;
   }
 
-  .atlas-search-field__input { appearance: none; box-sizing: border-box; flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; min-block-size: var(--_h); margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline-start: calc(var(--atlas-density-control-padding-x) + var(--atlas-size-icon-sm) + var(--atlas-density-space-px8)); padding-inline-end: calc(var(--atlas-size-icon-lg) + var(--atlas-density-space-px8)); border: var(--atlas-border-default) solid var(--atlas-color-border-input); border-radius: var(--atlas-radius-control); background: var(--atlas-component-search-field-input-bg); color: var(--atlas-component-search-field-input-text); font-family: var(--atlas-typography-heading-h6-family); font-size: var(--atlas-typography-heading-h6-size); font-weight: var(--atlas-typography-heading-h6-weight); line-height: var(--atlas-typography-heading-h6-leading); text-align: start; }
+  .atlas-search-field__input { appearance: none; box-sizing: border-box; flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; min-block-size: var(--_h); margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline-start: calc(var(--atlas-density-control-padding-x) + var(--atlas-size-icon-sm) + var(--atlas-density-space-px8)); padding-inline-end: calc(var(--_clear) + var(--atlas-space-inline-tight) + var(--atlas-density-space-px4)); border: var(--atlas-border-default) solid var(--atlas-color-border-input); border-radius: var(--atlas-radius-control); background: var(--atlas-component-search-field-input-bg); color: var(--atlas-component-search-field-input-text); font-family: var(--atlas-typography-body-base-family); font-size: var(--atlas-typography-body-base-size); font-weight: var(--atlas-typography-body-base-weight); line-height: var(--atlas-typography-body-base-leading); letter-spacing: var(--atlas-typography-body-base-tracking); text-align: start; transition: border-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard),
+      outline-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
   /* We ship our own clear button: hide the engine one so there are not two. */
   .atlas-search-field__input::-webkit-search-cancel-button,
   .atlas-search-field__input::-webkit-search-decoration { appearance: none; display: none; }
   .atlas-search-field__input::placeholder { color: var(--atlas-color-text-placeholder); opacity: 1; }
-  .atlas-search-field__input:hover:not(:disabled) { border-color: var(--atlas-color-border-strong); }
+  .atlas-search-field__input:hover:not(:disabled, [readonly]) { border-color: var(--atlas-color-border-strong); }
   .atlas-search-field__input:disabled {
     background: var(--atlas-color-bg-disabled);
     border-color: var(--atlas-color-border-subtle);
     color: var(--atlas-color-text-disabled);
     cursor: not-allowed;
   }
+  .atlas-search-field__input:disabled::placeholder { color: var(--atlas-color-text-disabled); }
   .atlas-search-field__input:is([aria-invalid="true"], :user-invalid) {
-    border-color: var(--atlas-color-action-danger-bg);
-    box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-color-action-danger-bg);
+    border-color: var(--atlas-component-search-field-input-border-invalid);
+    box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-component-search-field-input-border-invalid);
   }
   .atlas-search-field__input[readonly] { background: var(--atlas-color-bg-input-readonly); border-color: var(--atlas-color-border-default); }
 
@@ -4788,8 +4792,8 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    inline-size: max(calc(var(--_h) - var(--atlas-density-space-px8)), var(--atlas-size-icon-lg));
-    block-size: max(calc(var(--_h) - var(--atlas-density-space-px8)), var(--atlas-size-icon-lg));
+    inline-size: var(--_clear);
+    block-size: var(--_clear);
     margin: 0;
     padding: 0;
     border: var(--atlas-border-none);
@@ -4798,8 +4802,10 @@
     color: var(--atlas-component-search-field-clear-text);
     cursor: pointer;
   }
-  .atlas-search-field__clear:hover { background: var(--atlas-color-action-ghost-bg-hover); }
-  .atlas-search-field__clear:active { background: var(--atlas-color-action-ghost-bg-active); }
+  .atlas-search-field__clear:hover:not(:disabled) { background: var(--atlas-color-action-ghost-bg-hover); }
+  .atlas-search-field__clear:active:not(:disabled) { background: var(--atlas-color-action-ghost-bg-active); }
+  .atlas-search-field__clear:disabled { cursor: not-allowed; }
+  .atlas-search-field__input:disabled ~ .atlas-search-field__clear { pointer-events: none; opacity: var(--atlas-state-disabled); }
   .atlas-search-field__clear > svg { inline-size: var(--atlas-size-icon-xs); block-size: var(--atlas-size-icon-xs); fill: none; stroke: currentColor; pointer-events: none; }
   /* Clear only when there is something to clear. Works without JS via :placeholder-shown (needs a placeholder). */
   .atlas-search-field__input:placeholder-shown ~ .atlas-search-field__clear,
@@ -4824,8 +4830,9 @@
   }
 
   @media (pointer: coarse) {
+    .atlas-search-field { --_clear: var(--atlas-size-tap-target); }
     .atlas-search-field__input { min-block-size: max(var(--_h), var(--atlas-size-tap-target)); }
-    .atlas-search-field__clear { inline-size: var(--atlas-size-tap-target); block-size: var(--atlas-size-tap-target); inset-inline-end: 0; }
+    .atlas-search-field__clear { inset-inline-end: 0; }
   }
 }
 

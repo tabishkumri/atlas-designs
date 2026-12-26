@@ -6788,7 +6788,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-motion-duration-fast",
    "l": "semantic",
    "t": "duration",
-   "d": "Fast (100ms) hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view.",
+   "d": "Fast (100ms) hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, search-field, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view.",
    "m": {
     "motion:full": [
      "",
@@ -18357,7 +18357,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "search-field",
    "jsEnhancer": "search-field",
-   "description": "Search form with glass icon, input and a clear button. Escape clears.",
+   "description": "Search form with magnifying-glass icon, input and a clear button. Escape clears.",
    "native": "search > form + input[type=search] (or form[role=search])",
    "js": "progressive",
    "anatomy": [
@@ -18401,22 +18401,37 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "loading",
-     "how": "[aria-busy=\"true\"]"
+     "how": "[aria-busy=\"true\"]: the glass is replaced by a spinner while results load"
+    },
+    {
+     "name": "invalid",
+     "how": "[aria-invalid=\"true\"], :user-invalid: the outline turns danger colour; pair it with an error message linked by aria-describedby"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": ":disabled: dimmed fill and no pointer; text, the clear button and Escape do nothing"
+    },
+    {
+     "name": "read only",
+     "how": "[readonly]: sunken fill; the value can be read and copied but not typed or cleared"
     },
     {
      "name": "empty",
-     "how": "clear button hidden"
+     "how": "default with :placeholder-shown: the clear button is hidden while the field is empty (needs placeholder=\" \" for the no-JS rule; the script hides it regardless)"
+    },
+    {
+     "name": "hover",
+     "how": ":hover: the outline darkens (not on disabled or read-only)"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible: the global 2px focus ring"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-bg-disabled",
@@ -18430,13 +18445,16 @@ window.ATLAS_DATA = {
     "--atlas-color-text-secondary",
     "--atlas-component-search-field-clear-text",
     "--atlas-component-search-field-input-bg",
+    "--atlas-component-search-field-input-border-invalid",
     "--atlas-component-search-field-input-text",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-px2",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-motion-duration-ambient",
+    "--atlas-motion-duration-fast",
     "--atlas-motion-easing-linear",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-inner",
     "--atlas-radius-pill",
@@ -18448,14 +18466,16 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
     "--atlas-space-inline-tight",
+    "--atlas-state-disabled",
+    "--atlas-typography-body-base-family",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-base-tracking",
+    "--atlas-typography-body-base-weight",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-leading",
-    "--atlas-typography-heading-h5-size",
-    "--atlas-typography-heading-h6-family",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-typography-heading-h6-weight"
+    "--atlas-typography-heading-h5-size"
    ],
    "a11y": {
     "pattern": "Search landmark",
@@ -18463,36 +18483,58 @@ window.ATLAS_DATA = {
      "search",
      "searchbox"
     ],
+    "nameFrom": [
+     "aria-label",
+     "aria-labelledby"
+    ],
     "aria": [
      "aria-busy",
-     "aria-label"
+     "aria-describedby",
+     "aria-invalid",
+     "aria-label",
+     "aria-labelledby"
     ],
     "wcag": [
      "1.3.5",
+     "1.4.11",
      "2.1.1",
+     "2.4.7",
      "2.5.8",
      "3.3.2",
      "4.1.2"
     ],
     "notes": [
-     "The input still needs an accessible name (label or aria-label)."
+     "Name the search landmark with aria-label (or aria-labelledby) on the form, or use a <search> element; name the input with a <label> or aria-label.",
+     "The clear button needs its own name: Clear search, or data-atlas-label-clear. The script adds the button if missing and names it Clear search unless it already has a name; set data-atlas-label-clear on the form or an ancestor to translate it.",
+     "While loading, set aria-busy=\"true\" on the form and state the loading in a polite status region (or Atlas.announce) next to the results; the spinner is decorative.",
+     "Typing shows the clear button; Escape clears only while the caret is in the input (not from the clear button).",
+     "Read-only and disabled fields ignore Escape and the clear button.",
+     "Clearing dispatches native input and change on the input and emits atlas:change with { value: \"\", source }, where source is escape or button."
     ],
     "minTarget": "24px clear button (44px on coarse pointers)"
    },
    "keyboard": [
     {
+     "keys": "Tab",
+     "action": "Move from the input to the clear button while it is shown, then on to the next control"
+    },
+    {
      "keys": "Enter",
      "action": "Submit"
     },
     {
+     "keys": "Enter / Space",
+     "action": "On the clear button, clear the text"
+    },
+    {
      "keys": "Escape",
-     "action": "Clear the text"
+     "action": "Clear the text while the caret is in the input"
     }
    ],
    "events": [
     {
      "name": "atlas:change",
-     "detail": "{value, source}"
+     "detail": "{value, source} — source is escape or button"
     }
    ],
    "examples": [
@@ -18506,7 +18548,11 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Basic",
-     "html": "<p class=\"atlas-field__hint\">Type to show the clear button; Escape clears.</p>\n<form class=\"atlas-search-field\" role=\"search\" aria-label=\"Search example 1\" action=\"#\"><svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input class=\"atlas-search-field__input\" type=\"search\" name=\"q\" aria-label=\"Search the site\" placeholder=\"Search\" autocomplete=\"off\"><button type=\"button\" class=\"atlas-search-field__clear\" aria-label=\"Clear search\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></form>"
+     "html": "<form class=\"atlas-search-field\" role=\"search\" aria-label=\"Search example 1\" action=\"#\"><svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input class=\"atlas-search-field__input\" type=\"search\" name=\"q\" aria-label=\"Search the site\" placeholder=\"Search\" autocomplete=\"off\"><button type=\"button\" class=\"atlas-search-field__clear\" aria-label=\"Clear search\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></form>"
+    },
+    {
+     "title": "Translated clear label",
+     "html": "<div class=\"atlas-form\" data-label-position=\"top\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"sftr\">Search</label>\n    <form class=\"atlas-search-field\" role=\"search\" aria-label=\"Search sftr\" action=\"#\" onsubmit=\"return false\" data-atlas-label-clear=\"Clear search text\"><svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input class=\"atlas-search-field__input\" id=\"sftr\" name=\"q\" type=\"search\" placeholder=\" \" autocomplete=\"off\" value=\"invoices\"></form>\n  </div>\n</div>"
     },
     {
      "title": "Sizes",
@@ -18514,7 +18560,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Loading and disabled",
-     "html": "<div class=\"atlas-stack\">\n  <form class=\"atlas-search-field\" role=\"search\" aria-label=\"Search example 4\" aria-busy=\"true\" action=\"#\"><svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input class=\"atlas-search-field__input\" type=\"search\" aria-label=\"Search loading\" value=\"invoices\"></form>\n  <form class=\"atlas-search-field\" role=\"search\" aria-label=\"Search example 5\" action=\"#\"><svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input class=\"atlas-search-field__input\" type=\"search\" aria-label=\"Search disabled\" placeholder=\"Disabled\" disabled></form>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <form class=\"atlas-search-field\" role=\"search\" aria-label=\"Search example 4\" aria-busy=\"true\" action=\"#\"><svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input class=\"atlas-search-field__input\" type=\"search\" aria-label=\"Search loading\" value=\"invoices\"></form>\n  <form class=\"atlas-search-field\" role=\"search\" aria-label=\"Search example 5\" action=\"#\"><svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input class=\"atlas-search-field__input\" type=\"search\" aria-label=\"Search disabled\" placeholder=\"Disabled\" value=\"invoices\" disabled></form>\n</div>"
     },
     {
      "title": "Invalid and read only",
@@ -18535,12 +18581,14 @@ window.ATLAS_DATA = {
    ],
    "doDont": {
     "do": [
-     "Keep a placeholder so the clear button can hide in pure CSS",
+     "Keep a placeholder so the clear button can hide in pure CSS; always give the field one, even \" \" inside .atlas-field",
+     "Put the clear button after the input: the no-JS :placeholder-shown rule is a sibling selector and only hides a following sibling",
      "Wrap the form in the search element; it is the search landmark, so drop role=\"search\"",
      "Set enterkeyhint=\"search\" so the on-screen keyboard shows a search key"
     ],
     "dont": [
-     "Leave both the native and the custom clear button"
+     "Leave both the native and the custom clear button",
+     "Put the clear button before the input: the :placeholder-shown rule only hides a following sibling"
     ]
    },
    "related": [
@@ -18550,11 +18598,31 @@ window.ATLAS_DATA = {
    "ai": {
     "usageHints": [
      "role=\"search\" goes on the form",
-     "Clear button is added by JS if missing",
+     "Clear button comes after the input; the script adds it if missing and names it Clear search unless it already has a name; data-atlas-label-clear on the form or an ancestor translates that name",
      "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form"
     ],
     "whenToUse": "Site or list search.",
     "whenNotToUse": "Picking from a fixed list (combobox)."
+   },
+   "api": {
+    "attributes": [
+     "data-size",
+     "action",
+     "method",
+     "name",
+     "value",
+     "placeholder",
+     "autocomplete",
+     "enterkeyhint",
+     "disabled",
+     "readonly",
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-busy",
+     "data-atlas-label-clear"
+    ]
    }
   },
   {
@@ -35836,7 +35904,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 379,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 480,
+   "componentTokens": 481,
    "contracts": 116
   }
  },
@@ -36333,6 +36401,11 @@ window.ATLAS_DATA = {
    "version": "1.73.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.73.0: component review fixes for rating (33). Half-star items carry one glyph per item centred in the item grid and the half and whole labels no longer overlap; the target floors use the target-minimum role; disabled fieldsets and aria-disabled block hover and fill previews and pointer and key changes, and aria-disabled keeps the radios focusable; the invalid state colours the fill as well as the empty outline and the enhancer syncs aria-invalid on the radios; read-only and invalid state apply to both the fieldset and div role=radiogroup forms, are kept in sync when the attributes change and are restored on teardown; forced-colors paints the outline and fill with system colours; the static display is keyed on role=img for a div or span with a 10-star cap; clearable pointer and keyboard clearing, the value setter and inputs route through one commit path that fires native input and change events; api.attributes, states, a11y notes, Do's and Don'ts and usage hints cover data-half, data-size, data-atlas-clearable, data-invalid, aria-readonly, aria-invalid, aria-disabled and aria-describedby; the seven examples are complete and copyable (Canonical, Allow half, Clearable, Read only form, Invalid with error message, Static display, Sizes); token descriptions corrected."
+  },
+  {
+   "version": "1.74.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.74.0: component review fixes for search-field (34). The clear button and the input end padding share one --_clear size, so typed text no longer runs under the clear button at lg or on coarse pointers; the input typography moves from heading-h6 to the body-base role; the disabled placeholder dims; the invalid outline and inset ring use the new search-field.input.border-invalid component token; the hover rule skips read-only fields; the clear button skips hover and active when disabled and a disabled input's clear is inert; read-only and disabled fields ignore Escape and the clear button; the enhancer tracks what it created or named, reverses it on teardown, re-syncs on change and search and keeps the clear button in step with the disabled state; states are written as selector plus prose (loading, invalid, disabled, read only, empty, hover, focus); a11y nameFrom takes aria-label and aria-labelledby, aria lists aria-labelledby, aria-describedby and aria-invalid, WCAG adds 1.4.11 and 2.4.7, and notes cover the landmark name, the clear button name and data-atlas-label-clear, loading announcement, Escape scope, locked fields and the atlas:change sources; api.attributes lists the native input and form attributes; keyboard and event docs cover Tab and Enter/Space on the clear button and the escape/button sources; examples add Translated clear label, drop the loose hint and give the disabled field a value; the description and Do's and Don'ts are clearer; token descriptions corrected."
   }
  ],
  "colorPalettes": {
