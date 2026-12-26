@@ -30881,9 +30881,6 @@ window.ATLAS_DATA = {
     "--atlas-border-none",
     "--atlas-chart-frame-max-inline-size",
     "--atlas-chart-frame-min-inline-size",
-    "--atlas-color-bg-surface",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
     "--atlas-color-dataviz-1",
     "--atlas-color-dataviz-10",
     "--atlas-color-dataviz-11",
@@ -30914,12 +30911,13 @@ window.ATLAS_DATA = {
     "--atlas-color-dataviz-seq-5",
     "--atlas-color-dataviz-seq-6",
     "--atlas-color-dataviz-seq-7",
-    "--atlas-color-text-link",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-chart-frame-border-strong",
+    "--atlas-component-chart-frame-border-subtle",
     "--atlas-component-chart-frame-root-bg",
     "--atlas-component-chart-frame-root-border",
     "--atlas-component-chart-frame-root-text",
+    "--atlas-component-chart-frame-text-link",
+    "--atlas-component-chart-frame-text-secondary",
     "--atlas-container-sm",
     "--atlas-density-space-px12",
     "--atlas-density-space-px16",
@@ -30949,7 +30947,9 @@ window.ATLAS_DATA = {
     "wcag": [
      "1.1.1",
      "1.4.1",
-     "1.4.11"
+     "1.4.11",
+     "1.4.3",
+     "2.4.7"
     ],
     "notes": [
      "data-series 1..11 sets --_series from color.dataviz.*",
@@ -31002,11 +31002,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "focus",
-     "how": ".atlas-chart-frame__plot:focus-visible draws the ring inside the frame (the plot is tabindex=0 so a wide chart can be scrolled)"
+     "how": "the plot takes a focus ring drawn inside the frame (it is tabbable so a wide chart can be scrolled with the keyboard)"
     },
     {
      "name": "open",
-     "how": ".atlas-chart-frame__data[open]: the data table summary opens (native details)"
+     "how": "the data table fallback is a native details element; open shows the table under the chart"
+    },
+    {
+     "name": "series",
+     "how": "data-series 1 to 11 on a mark or a group picks the dataviz colour; every series must also differ by shape, dash or direct label, never by colour alone"
+    },
+    {
+     "name": "scales",
+     "how": "heatmap cells take seq-1 to seq-7 or div-1 to div-7 through data-level; an unset cell is neutral; deltas take positive, negative or neutral"
+    },
+    {
+     "name": "narrow",
+     "how": "below a 24rem container the legend stacks; the SVG keeps a 30rem minimum width and scrolls inside the plot rather than shrinking chart text below legible size"
     }
    ],
    "sizes": [
@@ -36787,7 +36799,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 808,
+   "componentTokens": 812,
    "contracts": 116
   }
  },
@@ -37569,6 +37581,11 @@ window.ATLAS_DATA = {
    "version": "2.30",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.30: component review fixes for carousel (91 of 116). Five new component tokens cover the button outline, hover and pressed fills, and the disabled fill and ink; the status line gains the body-small leading; states read as prose and cover ready, disabled, off-screen, focus and per-view; the WCAG list gains 1.4.3 and 2.4.7."
+  },
+  {
+   "version": "2.31",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.31: component review fixes for chart-frame (92 of 116). Four new component tokens cover the swatch outline, table divider, link ink and secondary text, and the surface strokes reuse the frame fill token (the dataviz series and scale colours stay on their chart colour roles, which the build requires a chart rule to read directly); states read as prose and cover focus, open, series, scales and narrow; the WCAG list gains 1.4.3 and 2.4.7."
   }
  ],
  "colorPalettes": {

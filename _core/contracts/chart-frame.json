@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "chart-frame",
   "version": "1.0.0",
-  "atlas": "2.30",
+  "atlas": "2.31",
   "status": "stable",
   "description": "Frame for hand-authored SVG charts: dataviz colours, legend, text summary and data table fallback. No chart engine. Examples cover the categorical series, the seven-step sequential and diverging scales, neutral, positive and negative deltas, axis and grid in light, dark and high contrast.",
   "root": {
@@ -121,10 +121,19 @@
   },
   "states": {
     "focus": {
-      "selector": ".atlas-chart-frame__plot:focus-visible draws the ring inside the frame (the plot is tabindex=0 so a wide chart can be scrolled)"
+      "selector": "the plot takes a focus ring drawn inside the frame (it is tabbable so a wide chart can be scrolled with the keyboard)"
     },
     "open": {
-      "selector": ".atlas-chart-frame__data[open]: the data table summary opens (native details)"
+      "selector": "the data table fallback is a native details element; open shows the table under the chart"
+    },
+    "series": {
+      "selector": "data-series 1 to 11 on a mark or a group picks the dataviz colour; every series must also differ by shape, dash or direct label, never by colour alone"
+    },
+    "scales": {
+      "selector": "heatmap cells take seq-1 to seq-7 or div-1 to div-7 through data-level; an unset cell is neutral; deltas take positive, negative or neutral"
+    },
+    "narrow": {
+      "selector": "below a 24rem container the legend stacks; the SVG keeps a 30rem minimum width and scrolls inside the plot rather than shrinking chart text below legible size"
     }
   },
   "a11y": {
@@ -152,7 +161,9 @@
     "wcag": [
       "1.1.1",
       "1.4.1",
-      "1.4.11"
+      "1.4.11",
+      "1.4.3",
+      "2.4.7"
     ],
     "minTarget": "n/a, no Atlas control: the plot is a scroll region and the data table opens from a native summary",
     "notes": [
@@ -166,7 +177,11 @@
   "tokens": [
     "--atlas-component-chart-frame-root-bg",
     "--atlas-component-chart-frame-root-text",
-    "--atlas-component-chart-frame-root-border"
+    "--atlas-component-chart-frame-root-border",
+    "--atlas-component-chart-frame-border-strong",
+    "--atlas-component-chart-frame-border-subtle",
+    "--atlas-component-chart-frame-text-link",
+    "--atlas-component-chart-frame-text-secondary"
   ],
   "ai": {
     "usageHints": [

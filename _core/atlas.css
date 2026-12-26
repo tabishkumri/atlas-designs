@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.30: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.31: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2003,6 +2003,10 @@
     --atlas-component-chart-frame-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-chart-frame-root-text: var(--atlas-color-text-primary);
     --atlas-component-chart-frame-root-border: var(--atlas-color-border-default);
+    --atlas-component-chart-frame-border-strong: var(--atlas-color-border-strong);
+    --atlas-component-chart-frame-border-subtle: var(--atlas-color-border-subtle);
+    --atlas-component-chart-frame-text-link: var(--atlas-color-text-link);
+    --atlas-component-chart-frame-text-secondary: var(--atlas-color-text-secondary);
     --atlas-component-code-block-root-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-code-block-root-text: var(--atlas-color-text-primary);
     --atlas-component-code-block-root-border: var(--atlas-color-border-default);
@@ -9506,8 +9510,8 @@
     min-inline-size: 0;
   }
   .atlas-chart-frame__header { display: flex; flex-direction: column; gap: var(--atlas-density-space-px2); }
-  .atlas-chart-frame__title { font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); letter-spacing: var(--atlas-typography-heading-h5-tracking); color: var(--atlas-color-text-primary); }
-  .atlas-chart-frame__desc { color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-chart-frame__title { font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); letter-spacing: var(--atlas-typography-heading-h5-tracking); color: var(--atlas-component-chart-frame-root-text); }
+  .atlas-chart-frame__desc { color: var(--atlas-component-chart-frame-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
 
   .atlas-chart-frame__plot { min-inline-size: 0; overflow-x: auto; }
   .atlas-chart-frame__plot:focus-visible { outline-offset: calc(var(--atlas-border-emphasis) * -1); }
@@ -9518,19 +9522,19 @@
 
   .atlas-chart-frame__axis { stroke: var(--atlas-color-dataviz-axis); stroke-width: var(--atlas-border-default); fill: none; }
   .atlas-chart-frame__grid { stroke: var(--atlas-color-dataviz-grid); stroke-width: var(--atlas-border-default); fill: none; }
-  .atlas-chart-frame__tick { fill: var(--atlas-color-text-secondary); font-family: var(--atlas-typography-body-small-family); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; }
-  .atlas-chart-frame__label { fill: var(--atlas-color-text-primary); font-family: var(--atlas-typography-body-small-family); font-size: var(--atlas-typography-body-small-size); }
+  .atlas-chart-frame__tick { fill: var(--atlas-component-chart-frame-text-secondary); font-family: var(--atlas-typography-body-small-family); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; }
+  .atlas-chart-frame__label { fill: var(--atlas-component-chart-frame-root-text); font-family: var(--atlas-typography-body-small-family); font-size: var(--atlas-typography-body-small-size); }
 
   /* Marks: set data-series="1..11" on the mark or on a <g> */
-  .atlas-chart-frame__bar { fill: var(--_series); stroke: var(--atlas-color-bg-surface); stroke-width: var(--atlas-border-default); }
+  .atlas-chart-frame__bar { fill: var(--_series); stroke: var(--atlas-component-chart-frame-root-bg); stroke-width: var(--atlas-border-default); }
   .atlas-chart-frame__line { fill: none; stroke: var(--_series); stroke-width: var(--atlas-border-emphasis); stroke-linejoin: round; stroke-linecap: round; }
   .atlas-chart-frame__line[data-dash="dashed"] { stroke-dasharray: 8 4; }
   .atlas-chart-frame__line[data-dash="dotted"] { stroke-dasharray: 2 4; }
   .atlas-chart-frame__area { fill: var(--_series); fill-opacity: 0.16; stroke: none; }
-  .atlas-chart-frame__point { fill: var(--_series); stroke: var(--atlas-color-bg-surface); stroke-width: var(--atlas-border-emphasis); }
-  .atlas-chart-frame__slice { fill: var(--_series); stroke: var(--atlas-color-bg-surface); stroke-width: var(--atlas-border-emphasis); }
+  .atlas-chart-frame__point { fill: var(--_series); stroke: var(--atlas-component-chart-frame-root-bg); stroke-width: var(--atlas-border-emphasis); }
+  .atlas-chart-frame__slice { fill: var(--_series); stroke: var(--atlas-component-chart-frame-root-bg); stroke-width: var(--atlas-border-emphasis); }
   /* Scales for heatmap cells: sequential (seq-1 to seq-7) and diverging (div-1 to div-7); a neutral cell when no level is set. */
-  .atlas-chart-frame__cell { fill: var(--atlas-color-dataviz-neutral); stroke: var(--atlas-color-bg-surface); stroke-width: var(--atlas-border-default); }
+  .atlas-chart-frame__cell { fill: var(--atlas-color-dataviz-neutral); stroke: var(--atlas-component-chart-frame-root-bg); stroke-width: var(--atlas-border-default); }
   .atlas-chart-frame__cell--seq[data-level="1"] { fill: var(--atlas-color-dataviz-seq-1); }
   .atlas-chart-frame__cell--seq[data-level="2"] { fill: var(--atlas-color-dataviz-seq-2); }
   .atlas-chart-frame__cell--seq[data-level="3"] { fill: var(--atlas-color-dataviz-seq-3); }
@@ -9562,15 +9566,15 @@
   .atlas-chart-frame [data-series="11"] { --_series: var(--atlas-color-dataviz-11); }
 
   /* Legend: swatch + text. Shape reinforces colour (data-marker). */
-  .atlas-chart-frame__legend { display: flex; flex-wrap: wrap; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px16); margin: 0; padding: 0; list-style: none; font-size: var(--atlas-typography-body-small-size); color: var(--atlas-color-text-primary); }
+  .atlas-chart-frame__legend { display: flex; flex-wrap: wrap; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px16); margin: 0; padding: 0; list-style: none; font-size: var(--atlas-typography-body-small-size); color: var(--atlas-component-chart-frame-root-text); }
   .atlas-chart-frame__legend-item { display: inline-flex; align-items: center; gap: var(--atlas-density-space-px8); }
   .atlas-chart-frame__swatch {
     flex: none;
     inline-size: var(--atlas-size-icon-xs);
     block-size: var(--atlas-size-icon-xs);
     background: var(--_series);
-    border: var(--atlas-border-default) solid var(--atlas-color-bg-surface);
-    outline: var(--atlas-border-default) solid var(--atlas-color-border-strong);
+    border: var(--atlas-border-default) solid var(--atlas-component-chart-frame-root-bg);
+    outline: var(--atlas-border-default) solid var(--atlas-component-chart-frame-border-strong);
     border-radius: var(--atlas-radius-tiny);
   }
   .atlas-chart-frame__swatch[data-marker="circle"] { border-radius: var(--atlas-radius-pill); }
@@ -9580,8 +9584,8 @@
   .atlas-chart-frame__swatch[data-marker="line"][data-dash="dashed"] { background: repeating-linear-gradient(to right, var(--_series) 0 0.5rem, transparent 0.5rem 0.75rem); }
 
   /* Data table fallback */
-  .atlas-chart-frame__data { border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); padding-block-start: var(--atlas-density-space-px8); }
-  .atlas-chart-frame__data > summary { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); cursor: pointer; color: var(--atlas-color-text-link); text-decoration: underline; text-decoration-thickness: var(--atlas-border-default); text-underline-offset: 0.2em; }
+  .atlas-chart-frame__data { border-block-start: var(--atlas-border-default) solid var(--atlas-component-chart-frame-border-subtle); padding-block-start: var(--atlas-density-space-px8); }
+  .atlas-chart-frame__data > summary { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); cursor: pointer; color: var(--atlas-component-chart-frame-text-link); text-decoration: underline; text-decoration-thickness: var(--atlas-border-default); text-underline-offset: 0.2em; }
   .atlas-chart-frame__data[open] > summary { margin-block-end: var(--atlas-density-space-px8); }
 
   @container atlas-chart-frame (inline-size < 24rem) {
