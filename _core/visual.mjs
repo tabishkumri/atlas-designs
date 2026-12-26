@@ -26,7 +26,7 @@ const D = JSON.parse(data.slice(data.indexOf('window.ATLAS_DATA = ') + 19, data.
 const specNames = new Set(D.specs.map((s) => s.name));
 
 const KEY_ROUTES = [
-  'overview', 'canvas', 'button', 'text-field', 'select', 'checkbox', 'switch', 'card', 'alert',
+  'overview', 'button', 'text-field', 'select', 'checkbox', 'switch', 'card', 'alert',
   'banner', 'tabs', 'badge', 'table', 'data-grid', 'calendar', 'date-picker', 'dialog', 'toast',
   'menu', 'command-palette', 'navbar', 'chart-frame',
 ];
@@ -35,8 +35,8 @@ const browserName = ['chromium', 'firefox', 'webkit'].includes(arg('--browser', 
 const update = process.argv.includes('--update');
 const threshold = Number(arg('--threshold', '0.02'));
 const chosen = arg('--routes', null) ? arg('--routes').split(',').map((s) => s.trim()).filter(Boolean) : KEY_ROUTES;
-for (const r of chosen) if (r !== 'overview' && r !== 'canvas' && !specNames.has(r)) { console.error(`Unknown route: ${r}`); process.exit(1); }
-const hashFor = (r) => (r === 'overview' || r === 'canvas' ? `#${r}` : `#c/${r}`);
+for (const r of chosen) if (r !== 'overview' && !specNames.has(r)) { console.error(`Unknown route: ${r}`); process.exit(1); }
+const hashFor = (r) => (r === 'overview' ? `#${r}` : `#c/${r}`);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',

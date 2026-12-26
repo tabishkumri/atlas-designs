@@ -1,65 +1,62 @@
 # Atlas Design
 
-> A general, industry-agnostic design system: one stylesheet, one script and one data file. 304 primitive, 379 semantic and 473 component tokens, 118 specifications (116 components, 2 foundations), rules, examples and a page builder.
+> A general, industry-agnostic design system: one stylesheet, one script and one data file. 304 primitive, 379 semantic and 473 component tokens, 118 specifications (116 components, 2 foundations), rules, examples and contracts.
 
-Version 1.67.11, released 25 Dec 2026. Live at https://atlas-designs-iota.vercel.app/.
+Version 1.68.0, released 26 Dec 2026. Live at https://atlas-designs.netlify.app/.
 
-Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt` for every document in one file. Pages use Atlas classes only; the rules are in the pack and in the Overview document.
+Read `llms-full.txt` for every document in one file: overview and rules, components, tokens, accessibility, governance and platforms. Pages use Atlas classes only.
 Tokens use DTCG 2025.10 typed values pinned to version 2025.10. The pure export `_external/tokens/atlas-tokens.dtcg.json` is validated against the vendored official DTCG 2025.10 schema (`_core/schemas/dtcg-2025.10.json`) by the zero-dependency validator `_core/dtcg-schema.mjs` in the build and CI; the build also enforces that no stable semantic or component token depends on an experimental or deprecated primitive in any mode, contrast-high or brand context.
 
 ## Docs
-- [Overview](https://atlas-designs-iota.vercel.app/_core/docs/overview.md): what Atlas is, how it is built and the rules.
-- [Components](https://atlas-designs-iota.vercel.app/_core/docs/components.md): every component with its markup, anatomy and notes, and the headless primitives.
-- [Tokens](https://atlas-designs-iota.vercel.app/_core/docs/tokens.md): every primitive, semantic and component token with its value in each mode, high-contrast and density documentation.
-- [Accessibility](https://atlas-designs-iota.vercel.app/_core/docs/accessibility.md): WCAG 2.2 AA patterns, measured contrast and keyboard.
-- [Governance](https://atlas-designs-iota.vercel.app/_core/docs/governance.md): ownership, RFC by pull request, semver, deprecation, changelog, axe and telemetry.
-- [Platforms](https://atlas-designs-iota.vercel.app/_core/docs/platforms.md): the platform matrix, the generated token exports, the native component contracts and primitives, and the guidance for each surface.
-- [llms-full.txt](https://atlas-designs-iota.vercel.app/llms-full.txt): the docs above concatenated into one file.
+- [llms-full.txt](https://atlas-designs.netlify.app/llms-full.txt): every document in one file: overview and rules, components, tokens, accessibility, governance and platforms.
+- [Overview](https://atlas-designs.netlify.app/): what Atlas is, how it is built and the rules.
+- [Foundations](https://atlas-designs.netlify.app/#foundations): the foundations with their markup and notes.
+- [Components](https://atlas-designs.netlify.app/#components): every component with its markup, anatomy and notes, and the headless primitives.
+- [Accessibility](https://atlas-designs.netlify.app/#accessibility): WCAG 2.2 AA patterns, measured contrast and keyboard.
+- [Motion gallery](https://atlas-designs.netlify.app/#motion-gallery): the motion utilities in use.
 
 ## Files
-- [Pack](https://atlas-designs-iota.vercel.app/_core/atlas.md): rules, tokens and the markup of every specification in one file for any AI or design tool.
-- [Stylesheet](https://atlas-designs-iota.vercel.app/_core/atlas.css)
-- [Script](https://atlas-designs-iota.vercel.app/_core/atlas.js): component enhancers and the headless primitives (Atlas.headless).
-- [Data](https://atlas-designs-iota.vercel.app/_core/atlas.data.js)
-- [Component contracts index](https://atlas-designs-iota.vercel.app/_core/contracts/index.json): one machine-readable contract per component (116), with schema at _core/contracts/schema.json.
-- [Component tokens](https://atlas-designs-iota.vercel.app/_core/component-tokens.json): tier-3 component tokens.
-- [Pure DTCG 2025.10 tokens](https://atlas-designs-iota.vercel.app/_external/tokens/atlas-tokens.dtcg.json): interop-safe typed DTCG 2025.10 export, expressions pre-resolved, validated against the official schema in build and CI.
-- [DTCG 2025.10 schema](https://atlas-designs-iota.vercel.app/_core/schemas/dtcg-2025.10.json) and [validator](https://atlas-designs-iota.vercel.app/_core/dtcg-schema.mjs): the vendored official schema and zero-dependency validator.
-- [High-contrast overrides](https://atlas-designs-iota.vercel.app/_core/contrast-high.json): data-contrast="high" values in light and dark.
-- [Agent interaction patterns](https://atlas-designs-iota.vercel.app/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.
-- [Platform exports](https://atlas-designs-iota.vercel.app/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, 116 native component contracts and six starter primitives per native platform, desktop guidance, embedded notes, voice patterns and the resolved JSON; the manifest names every file.
-- [Validator](https://atlas-designs-iota.vercel.app/_core/validate.mjs): zero-dependency contract validator CLI and export.
-- [Components kit](https://atlas-designs-iota.vercel.app/dist/atlas-design.zip): offline copy with every component rendered.
-- [Feedback cues](https://atlas-designs-iota.vercel.app/_core/feedback.json): haptic patterns and opt-in audio cues (atlas.feedback/1).
-- [Sitemap](https://atlas-designs-iota.vercel.app/sitemap.xml) and [robots.txt](https://atlas-designs-iota.vercel.app/robots.txt)
+- [Stylesheet](https://atlas-designs.netlify.app/_core/atlas.css)
+- [Script](https://atlas-designs.netlify.app/_core/atlas.js): component enhancers and the headless primitives (Atlas.headless).
+- [Data](https://atlas-designs.netlify.app/_core/atlas.data.js)
+- [Component contracts index](https://atlas-designs.netlify.app/_core/contracts/index.json): one machine-readable contract per component (116), with schema at _core/contracts/schema.json.
+- [Component tokens](https://atlas-designs.netlify.app/_core/component-tokens.json): tier-3 component tokens.
+- [Pure DTCG 2025.10 tokens](https://atlas-designs.netlify.app/_external/tokens/atlas-tokens.dtcg.json): interop-safe typed DTCG 2025.10 export, expressions pre-resolved, validated against the official schema in build and CI.
+- [DTCG 2025.10 schema](https://atlas-designs.netlify.app/_core/schemas/dtcg-2025.10.json) and [validator](https://atlas-designs.netlify.app/_core/dtcg-schema.mjs): the vendored official schema and zero-dependency validator.
+- [High-contrast overrides](https://atlas-designs.netlify.app/_core/contrast-high.json): data-contrast="high" values in light and dark.
+- [Agent interaction patterns](https://atlas-designs.netlify.app/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.
+- [Platform exports](https://atlas-designs.netlify.app/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, 116 native component contracts and six starter primitives per native platform, desktop guidance, embedded notes, voice patterns and the resolved JSON; the manifest names every file.
+- [Validator](https://atlas-designs.netlify.app/_core/validate.mjs): zero-dependency contract validator CLI and export.
+- [Components kit](https://atlas-designs.netlify.app/dist/atlas-design.zip): offline copy with every component rendered.
+- [Feedback cues](https://atlas-designs.netlify.app/_core/feedback.json): haptic patterns and opt-in audio cues (atlas.feedback/1).
+- [Sitemap](https://atlas-designs.netlify.app/sitemap.xml) and [robots.txt](https://atlas-designs.netlify.app/robots.txt)
 
 Telemetry: off by default. `Atlas.telemetry` sends nothing until a product calls `Atlas.telemetry.enable(endpoint)` with its own endpoint; aggregate events only, no personal data.
 
 ## Guides
 
-- [Overview](https://atlas-designs-iota.vercel.app/): A general, industry-agnostic design system: tokens, components and rules for pages that people and AI agents can read.
-- [Canvas](https://atlas-designs-iota.vercel.app/#canvas): Build a page from Atlas blocks on a device frame and take clean markup out.
-- [Accessibility](https://atlas-designs-iota.vercel.app/#accessibility): Built to WCAG 2.2 AA. These are the rules every component follows; each component page lists its pattern, roles, keyboard and criteria.
-- [Motion gallery](https://atlas-designs-iota.vercel.app/#motion-gallery): Every motion helper running live on real components: entrance fade, rise and scale, a staggered list, scroll-driven reveal, count-up stats, a…
+- [Overview](https://atlas-designs.netlify.app/): A general, industry-agnostic design system: tokens, components and rules for pages that people and AI agents can read.
+- [Accessibility](https://atlas-designs.netlify.app/#accessibility): Built to WCAG 2.2 AA. These are the rules every component follows; each component page lists its pattern, roles, keyboard and criteria.
+- [Motion gallery](https://atlas-designs.netlify.app/#motion-gallery): Every motion helper running live on real components: entrance fade, rise and scale, a staggered list, scroll-driven reveal, count-up stats, a…
 
 ## Foundations
 
-- [Primitive colours](https://atlas-designs-iota.vercel.app/#scales): The raw palette. Semantic colours point at these; product code uses the semantic tokens.
-- [Semantic colours](https://atlas-designs-iota.vercel.app/#colors): Built on the primitive colours: each role points at a primitive in light and in dark. Choose by role, never by hue.
-- [Typography](https://atlas-designs-iota.vercel.app/#type): ABeeZee for display and headings h1 to h4, Inter with real weights for h5, h6, body, label and UI. Use `atlas-type-<style>` classes in markup;…
-- [Spacing](https://atlas-designs-iota.vercel.app/#space): A 4px grid: `--atlas-density-space-px4` is 4px; half steps use `-5`. In markup, `data-gap` and `data-pad` take the step number.
-- [Density](https://atlas-designs-iota.vercel.app/#density): Set `data-density` on `<html>` or any container: control heights, paddings, margins and gaps scale together (0.75 compact, 1 comfortable, 1.25…
-- [Radius](https://atlas-designs-iota.vercel.app/#radius): Corner size steps only, one token per value; each Use cell names the components it serves.
-- [Borders and focus](https://atlas-designs-iota.vercel.app/#borders): Whole pixels only: border widths and the focus ring offset are named by usage (`none`, `thin`, `medium`, `thick`, `offset`). Focus ring: 2px with a…
-- [Elevation](https://atlas-designs-iota.vercel.app/#elevation): Soft, low shadows; dark theme deepens them. One token per step (0 none to 5 highest); the Use column names the components each step serves.
-- [Layers](https://atlas-designs-iota.vercel.app/#layers): One stacking token per level (`--atlas-layer-base` to `--atlas-layer-toast`), never raw z-index. Popovers sit above dialogs so a menu inside a…
-- [Motion](https://atlas-designs-iota.vercel.app/#motion): Motion follows the operating system: reduced motion drops durations to near zero and stops loops. Durations are named by value in milliseconds;…
-- [Haptics and audio](https://atlas-designs-iota.vercel.app/#feedback): Haptic patterns and opt-in audio cues as tokens: `_core/feedback.json` in W3C Design Tokens format (`atlas.feedback/1`). Nothing plays on its own; a…
-- [Layout and breakpoints](https://atlas-designs-iota.vercel.app/#layout): Container widths and breakpoints share the same five rem values (`--atlas-container-sm` 40rem to `--atlas-container-2xl` 96rem; prose uses…
-- [Sizes and opacity](https://atlas-designs-iota.vercel.app/#other): Sizes and opacity: value-named sizes for icons, targets, carets and containers, plus the disabled opacity.
+- [Primitive colours](https://atlas-designs.netlify.app/#scales): The raw palette. Semantic colours point at these; product code uses the semantic tokens.
+- [Semantic colours](https://atlas-designs.netlify.app/#colors): Built on the primitive colours: each role points at a primitive in light and in dark. Choose by role, never by hue.
+- [Typography](https://atlas-designs.netlify.app/#type): ABeeZee for display and headings h1 to h4, Inter with real weights for h5, h6, body, label and UI. Use `atlas-type-<style>` classes in markup;…
+- [Spacing](https://atlas-designs.netlify.app/#space): A 4px grid: `--atlas-density-space-px4` is 4px; half steps use `-5`. In markup, `data-gap` and `data-pad` take the step number.
+- [Density](https://atlas-designs.netlify.app/#density): Set `data-density` on `<html>` or any container: control heights, paddings, margins and gaps scale together (0.75 compact, 1 comfortable, 1.25…
+- [Radius](https://atlas-designs.netlify.app/#radius): Corner size steps only, one token per value; each Use cell names the components it serves.
+- [Borders and focus](https://atlas-designs.netlify.app/#borders): Whole pixels only: border widths and the focus ring offset are named by usage (`none`, `thin`, `medium`, `thick`, `offset`). Focus ring: 2px with a…
+- [Elevation](https://atlas-designs.netlify.app/#elevation): Soft, low shadows; dark theme deepens them. One token per step (0 none to 5 highest); the Use column names the components each step serves.
+- [Layers](https://atlas-designs.netlify.app/#layers): One stacking token per level (`--atlas-layer-base` to `--atlas-layer-toast`), never raw z-index. Popovers sit above dialogs so a menu inside a…
+- [Motion](https://atlas-designs.netlify.app/#motion): Motion follows the operating system: reduced motion drops durations to near zero and stops loops. Durations are named by value in milliseconds;…
+- [Haptics and audio](https://atlas-designs.netlify.app/#feedback): Haptic patterns and opt-in audio cues as tokens: `_core/feedback.json` in W3C Design Tokens format (`atlas.feedback/1`). Nothing plays on its own; a…
+- [Layout and breakpoints](https://atlas-designs.netlify.app/#layout): Container widths and breakpoints share the same five rem values (`--atlas-container-sm` 40rem to `--atlas-container-2xl` 96rem; prose uses…
+- [Sizes and opacity](https://atlas-designs.netlify.app/#other): Sizes and opacity: value-named sizes for icons, targets, carets and containers, plus the disabled opacity.
 
 ## Components by group
 
-- [Forms](https://atlas-designs-iota.vercel.app/#c/datetime): 43 components
-- [Overlays, feedback and navigation](https://atlas-designs-iota.vercel.app/#c/footer): 42 components
-- [Data display and layout](https://atlas-designs-iota.vercel.app/#c/show-more): 31 components
+- [Forms](https://atlas-designs.netlify.app/#c/datetime): 43 components
+- [Overlays, feedback and navigation](https://atlas-designs.netlify.app/#c/footer): 42 components
+- [Data display and layout](https://atlas-designs.netlify.app/#c/show-more): 31 components

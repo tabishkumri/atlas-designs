@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Atlas Design 1.67.11: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.68.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
-   Project changes go in _canvas/custom.css (loaded after this file), never here.
+   Project changes go in _core/brands.css (loaded after this file), never here.
    Section 3 (Tokens) is generated from _core/primitives.json and _core/semantics.json: edit those, then run node _core/build.mjs.
 
    116 component sections cover 116 components: every component has its own section, and the two

@@ -2,8 +2,8 @@
 /**
  * Atlas live-site crawl.
  *
- * Crawls the deployed site (default https://atlas-designs-iota.vercel.app) across every route in
- * its sitemap, the canvas included, at desktop (1280) and mobile (390) widths with Playwright, and
+ * Crawls the deployed site (default https://atlas-designs.netlify.app) across every route in
+ * its sitemap at desktop (1280) and mobile (390) widths with Playwright, and
  * checks:
  *   - console errors, uncaught page errors, failed requests and any response of 400 or above
  *   - every internal link and asset URL answers 2xx; internal hash links point at a real route
@@ -12,9 +12,9 @@
  *   - version read-back: llms.txt, the index atlas-version meta and atlas.js carry the released version
  *
  *   node _core/crawl.mjs
- *   node _core/crawl.mjs --url https://atlas-designs-iota.vercel.app
+ *   node _core/crawl.mjs --url https://atlas-designs.netlify.app
  *   node _core/crawl.mjs --browser webkit          (chromium, firefox or webkit)
- *   node _core/crawl.mjs --route button            (one route; name, or a guide id like canvas)
+ *   node _core/crawl.mjs --route button            (one route; name, or a guide id)
  *   node _core/crawl.mjs --expect-version 1.59.0
  *
  * Exit codes: 0 clean, 1 issues found, 2 Playwright not installed or bad arguments.
@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : def; };
-const BASE = arg('--url', 'https://atlas-designs-iota.vercel.app').replace(/\/+$/, '');
+const BASE = arg('--url', 'https://atlas-designs.netlify.app').replace(/\/+$/, '');
 const ORIGIN = new URL(BASE).origin;
 const browserName = ['chromium', 'firefox', 'webkit'].includes(arg('--browser', 'chromium')) ? arg('--browser', 'chromium') : 'chromium';
 const entry = fs.readFileSync(path.join(root, '_core/src/086-entry.js'), 'utf8');

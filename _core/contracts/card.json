@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "card",
   "version": "1.0.0",
-  "atlas": "1.67.11",
+  "atlas": "1.68.0",
   "status": "stable",
   "description": "Surface that groups related content with at most one primary action. Variants outlined, raised, filled, inverse, accent (brand wash) and ghost (no fill or shadow); padding 0, 2, 6 or 8; horizontal or vertical. The title link, or one control in the action row, can open the whole card when data-interactive is set.",
   "root": {

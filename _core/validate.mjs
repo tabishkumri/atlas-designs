@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Atlas contract validator (zero dependencies, shared by the build, the CLI and the canvas).
+// Atlas contract validator (zero dependencies, shared by the build and the CLI).
 // Validates generated or authored HTML against _core/contracts/*.json.
 //
 // CLI: node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>

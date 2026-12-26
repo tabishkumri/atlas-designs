@@ -55,8 +55,6 @@ jobs:
         run: node _core/smoke.mjs --widths --browser chromium
       - name: Accessibility check (axe-core WCAG A/AA across every route)
         run: node _core/a11y.mjs --browser chromium
-      - name: Canvas proof in Chromium, Firefox and WebKit
-        run: node _core/canvas-proof.mjs
       - name: Headless primitives proof in Chromium, Firefox and WebKit
         run: node _core/headless-proof.mjs
 

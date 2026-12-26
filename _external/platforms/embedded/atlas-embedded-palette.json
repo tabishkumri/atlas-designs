@@ -1,6 +1,6 @@
 {
  "$pattern": "atlas.embedded/1",
- "version": "1.67.11",
+ "version": "1.68.0",
  "surfaces": [
   "embedded",
   "automotive",
@@ -14,8 +14,7 @@
   "textContrast": 4.5,
   "largeTextAndUiContrast": 3,
   "highContrastText": 7,
-  "minTouchTargetDp": 48,
-  "guidance": "_external/platforms/embedded/atlas-embedded-automotive.md"
+  "minTouchTargetDp": 48
  },
  "palette": {
   "day": {

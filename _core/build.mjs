@@ -11,7 +11,7 @@
 //   _core/contrast-high.json                       high-contrast semantic overrides (data-contrast="high")
 //   _core/agent-interaction.json                   agent interaction pattern set (atlas.agent/1)
 //   _core/feedback.json                            haptic patterns and opt-in audio cue tokens (atlas.feedback/1)
-//   _canvas/brands.json                            brands
+//   _core/brands.json                             brands
 //   _core/atlas.data.js                            component specs, examples and guides (everything except "tokens", "brands" and "registry.counts")
 //   _core/atlas.css                               styles (except the parts below)
 //   _core/src/*.js                                the script, one file per section,
@@ -23,11 +23,10 @@
 //   _core/atlas.css    section 3 (Tokens), the version line and the contents list
 //   _core/atlas.js     the whole file: _core/src/*.js assembled, with the version line and the contents list stamped
 //   _core/atlas.data.js  "tokens", "scaleDesc", "brands" and "registry.counts"
-//   _canvas/custom.css   the block between the atlas:brands markers
+//   _core/brands.css   the block between the atlas:brands markers
 //   _core/contracts/<name>.json and index.json   component contracts generated from the specs
-//   _core/atlas-<version>.md   the full reference for AI tools and design tools
-//   _core/docs/*.md      the same reference split for people
-//   llms.txt, llms-full.txt, sitemap.xml, robots.txt, CHANGELOG.md
+//   llms.txt, llms-full.txt, sitemap.xml, robots.txt   the machine-readable docs surface (no Markdown files)
+//   _external/*   Figma and platform token exports (JSON, CSS and platform code)
 // ==========================================================================
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,10 +35,9 @@ import { createHash } from 'node:crypto';
 import { validateHtml } from './validate.mjs';
 import { validateDTCG, SCHEMA_SHA256 } from './dtcg-schema.mjs';
 import { checkLifecycle } from './lifecycle.mjs';
-import { buildCanvasPages } from './canvas-pages.mjs';
 import { buildPlatforms } from './platforms.mjs';
 import { buildNativePlatforms } from './platforms-native.mjs';
-import { governanceDoc, rfcTemplate, governanceRoot, platformsDoc, platformsRoot } from './docs-content.mjs';
+import { governanceDoc, platformsDoc } from './docs-content.mjs';
 
 const CORE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(CORE);
@@ -99,11 +97,11 @@ let D;
 try { D = JSON.parse(dataText.slice(dataAt + DATA_HEAD.length).trim().replace(/;\s*$/, '')); } catch (e) { console.error(`_core/atlas.data.js: the value after "window.ATLAS_DATA = " is not valid JSON. ${e.message}`); process.exit(1); }
 const PRIM = parseJson('_core/primitives.json');
 const SEM = parseJson('_core/semantics.json');
-const BRANDS = parseJson('_canvas/brands.json');
+const BRANDS = parseJson('_core/brands.json');
 const COMP = JSON.parse(read('_core/component-tokens.json'));
 const HIGH = JSON.parse(read('_core/contrast-high.json'));
 const AGENT = JSON.parse(read('_core/agent-interaction.json'));
-const customCss = read('_canvas/custom.css');
+const customCss = read('_core/brands.css');
 
 const version = (js.match(/^const version = '([^']+)';$/m) || [])[1];
 if (!version || !/^\d+\.\d+\.\d+$/.test(version)) { console.error("_core/src/086-entry.js: const version = 'X.Y.Z'; not found."); process.exit(1); }
@@ -764,7 +762,7 @@ const brandNames = Object.keys(BRANDS).map(K).filter((k) => !k.startsWith('$') &
 const brandOverrides = {}; // name -> Map(cssVar -> raw value)
 for (const name of brandNames) {
   const map = new Map();
-  if (!/^[a-z][a-z0-9-]*$/.test(name)) fail(`_canvas/brands.json: brand name "${name}" must be lower case letters, digits and hyphens.`);
+  if (!/^[a-z][a-z0-9-]*$/.test(name)) fail(`_core/brands.json: brand name "${name}" must be lower case letters, digits and hyphens.`);
   const walk = (node, trail) => {
     for (const [key, v] of Object.entries(node || {})) {
       const k = K(key);
@@ -774,9 +772,9 @@ for (const name of brandNames) {
         v.$value = v['~$value'];
         const id = p.join('.');
         const t = byPath.get(id);
-        if (!t || t.layer !== 'primitive' || !/^color\.(brand|accent)\./.test(id)) fail(`_canvas/brands.json ${name}: ${id} is not a color.brand or color.accent primitive.`);
-        for (const r of refsOf(v.$value)) if (!byPath.has(r)) fail(`_canvas/brands.json ${name} ${id}: {${r}} does not exist.`);
-        if (!refsOf(v.$value).length && !/^#[0-9a-f]{6}$/i.test(v.$value)) fail(`_canvas/brands.json ${name} ${id}: use a {reference} or a #rrggbb hex value.`);
+        if (!t || t.layer !== 'primitive' || !/^color\.(brand|accent)\./.test(id)) fail(`_core/brands.json ${name}: ${id} is not a color.brand or color.accent primitive.`);
+        for (const r of refsOf(v.$value)) if (!byPath.has(r)) fail(`_core/brands.json ${name} ${id}: {${r}} does not exist.`);
+        if (!refsOf(v.$value).length && !/^#[0-9a-f]{6}$/i.test(v.$value)) fail(`_core/brands.json ${name} ${id}: use a {reference} or a #rrggbb hex value.`);
         if (t) map.set(t.cssVar, v.$value);
       } else if (v && typeof v === 'object') walk(v, p);
     }
@@ -789,15 +787,15 @@ for (const name of brandNames) {
   const active = brandNames.filter((n) => brandOverrides[n].size);
   const body = active.length
     ? `@layer atlas.overrides {\n${active.map((n) => `  [data-brand="${n}"] {\n${[...brandOverrides[n]].map(([v, raw]) => `    ${v}: ${toCss(raw)};`).join('\n')}\n  }`).join('\n\n')}\n}`
-    : '/* No brand overrides yet. Add one to _canvas/brands.json (copy "_template"), then run node _core/build.mjs. */';
-  const block = `/* Brands: generated from _canvas/brands.json by node _core/build.mjs. Do not edit between the markers. */\n${START}\n${body}\n${END}\n`;
+    : '/* No brand overrides yet. Add one to _core/brands.json (copy "_template"), then run node _core/build.mjs. */';
+  const block = `/* Brands: generated from _core/brands.json by node _core/build.mjs. Do not edit between the markers. */\n${START}\n${body}\n${END}\n`;
   let next;
   if (customCss.includes(START) && customCss.includes(END)) {
     const a = customCss.indexOf(START), z = customCss.indexOf(END) + END.length;
     const lineStart = customCss.lastIndexOf('/* Brands: generated', a);
     next = customCss.slice(0, lineStart >= 0 ? lineStart : a) + block + customCss.slice(z).replace(/^\n/, '');
   } else next = customCss.replace(/\s*$/, '\n\n') + block;
-  write('_canvas/custom.css', next);
+  write('_core/brands.css', next);
 }
 
 // ---------------------------------------------------------------- 4b. lifecycle enforcement
@@ -893,7 +891,7 @@ for (const s of specs) {
   seen.add(s.name);
   for (const k of ['name', 'status', 'since', 'group', 'type', 'description']) if (!s[k]) fail(`${w}: "${k}" is missing.`);
   if (!['component', 'foundation'].includes(s.type)) fail(`${w}: type must be component or foundation.`);
-  if (s.uses !== undefined) fail(`${w}: "uses" is not allowed; templates were removed in 1.51.0 and pages are composed in the Canvas from components.`);
+  if (s.uses !== undefined) fail(`${w}: "uses" is not allowed; templates were removed in 1.51.0.`);
   if (!s.cssSection) fail(`${w}: "cssSection" is missing.`);
   if (s.cssSection && !cssSectionOf(s.cssSection)) fail(`${w}: cssSection "${s.cssSection}" has no section in _core/atlas.css.`);
   if (s.type === 'foundation' ? !/^(Base|Layout)/.test(s.cssSection) : s.cssSection !== s.name) fail(`${w}: cssSection must be ${s.type === 'foundation' ? '"Base: native HTML elements" or "Layout primitives"' : `"${s.name}"`}.`);
@@ -1346,48 +1344,6 @@ const contractExampleDocs = [];
     if (missing.length) fail(`validator fixture bad.html: planted violations were not reported: ${missing.join(', ')}.`);
     warnings.push(`validator fixtures: good.html 0 errors; bad.html ${badErrors.length} errors (${codes.join(', ')})`);
   }
-
-// ------------------------------------------- 6b2. canvas prepared pages (1.55.0)
-{
-  const pages = buildCanvasPages(version);
-  for (const [p, text] of Object.entries(pages)) write(p, text);
-  const filesToCheck = new Map();
-  for (const [p, text] of Object.entries(pages)) if (p.endsWith('.html')) filesToCheck.set(p, text);
-  const dir = path.join(ROOT, '_canvas');
-  if (fs.existsSync(dir)) {
-    for (const f of fs.readdirSync(dir).sort()) {
-      if (!f.endsWith('.html')) continue;
-      const p = '_canvas/' + f;
-      if (!filesToCheck.has(p)) filesToCheck.set(p, read(p));
-    }
-  }
-  let pageErrors = 0;
-  for (const [p, html] of filesToCheck) {
-    for (const e of validateHtml(html, contracts, { cssClasses: cssClassSet })) {
-      pageErrors += 1;
-      fail(`canvas template ${p}:${e.line}: [${e.code}] ${e.message}`);
-    }
-    if (/<style[\s>]/i.test(html)) { pageErrors += 1; fail(`canvas template ${p}: contains a style block.`); }
-    if (/\sstyle\s*=/i.test(html)) { pageErrors += 1; fail(`canvas template ${p}: contains an inline style.`); }
-    if (/class="[^"]*\bds-/.test(html)) { pageErrors += 1; fail(`canvas template ${p}: contains a scaffolding class.`); }
-    if (!/<link rel="stylesheet" href="\.\.\/_core\/atlas\.css">/.test(html) || !/<link rel="stylesheet" href="custom\.css">/.test(html) || !/<script src="\.\.\/_core\/atlas\.js"><\/script>/.test(html)) {
-      pageErrors += 1;
-      fail(`canvas template ${p}: must link ../_core/atlas.css, custom.css and ../_core/atlas.js in head order.`);
-    }
-  }
-  try {
-    const manifest = JSON.parse(pages['_canvas/index.json']);
-    if (manifest.$contract !== 'atlas.canvas.pages/1') fail('canvas index.json: $contract must be atlas.canvas.pages/1.');
-    if (!Array.isArray(manifest.pages) || !manifest.pages.length) fail('canvas index.json: pages is empty.');
-    for (const pg of manifest.pages || []) {
-      if (!pg || !pg.id || !pg.file || !pg.title || !pg.prompt) { fail('canvas index.json: every page needs id, file, title and prompt.'); continue; }
-      if (!/^[a-z][a-z0-9-]*\.html$/.test(pg.file) && !/^[A-Za-z0-9][A-Za-z0-9._-]*\.html$/.test(pg.file)) fail(`canvas index.json: ${pg.file} is not a safe .html file name.`);
-      if (!filesToCheck.has('_canvas/' + pg.file)) fail(`canvas index.json lists ${pg.file}, but _canvas/${pg.file} is missing.`);
-    }
-  } catch (e) { fail('canvas index.json does not parse: ' + e.message); }
-  if (!exists('_canvas/README.md')) fail('_canvas/README.md is missing.');
-  if (!pageErrors) warnings.push(`canvas prepared pages: ${filesToCheck.size} HTML files validated across ${Object.keys(contracts).length} contracts`);
-}
 }
 
 // ------------------------------------------- 6c. native platform contracts and starter primitives
@@ -1413,7 +1369,7 @@ PLAT.manifest = NATIVE.manifest;
 {
   const important = (cssNoComments.match(/!important/g) || []).length;
   if (important !== 1) fail(`_core/atlas.css: ${important} !important found; only the one in Reset (the hidden attribute) is allowed.`);
-  if (/!important/.test(customCss.replace(/\/\*[\s\S]*?\*\//g, ''))) fail('_canvas/custom.css: do not use !important; your rules already win through @layer atlas.overrides.');
+  if (/!important/.test(customCss.replace(/\/\*[\s\S]*?\*\//g, ''))) fail('_core/brands.css: do not use !important; your rules already win through @layer atlas.overrides.');
   const used = new Set();
   for (const text of [cssNoComments, customCss.replace(/\/\*[\s\S]*?\*\//g, ''), read('index.html')]) for (const m of text.matchAll(/var\((--atlas-[\w-]+)\s*\)/g)) used.add(m[1]);
   for (const v of used) if (!declared.has(v) && !byVar.has(v)) fail(`var(${v}) is used without a fallback but never defined.`);
@@ -1868,7 +1824,7 @@ const consumerReport = { internal: 0, external: [], publicApi: [], experimental:
   const scan = (where, text) => { for (const m of text.matchAll(primRe)) { const t = byVar.get(m[0]); if (t && t.layer === 'primitive' && !PRIMITIVE_ALLOWLIST[m[0]]) hits.push(`${where}: ${m[0]}`); } };
   scan('_core/atlas.css', outsideTokens);
   scan('_core/atlas.js', js);
-  scan('_canvas/custom.css', customCss.replace(/\/\*[\s\S]*?\*\//g, ''));
+  scan('_core/brands.css', customCss.replace(/\/\*[\s\S]*?\*\//g, ''));
   scan('index.html', read('index.html'));
   const scanData = (node, path) => {
     if (typeof node === 'string') { for (const m of node.matchAll(primRe)) { const t = byVar.get(m[0]); if (t && t.layer === 'primitive' && !PRIMITIVE_ALLOWLIST[m[0]]) hits.push(`_core/atlas.data.js ${path}: ${m[0]}`); } }
@@ -2120,7 +2076,7 @@ const addMatrix = (cat, fg, bg, min) => MATRIX_PAIRS.push({ cat, fg, bg, min });
 
   for (let i = 1; i <= 6; i += 1) for (const bg of ['color.bg.canvas','color.bg.surface']) addMatrix('dataviz', `color.dataviz.${i}`, bg, 3);
 }
-// The sample brand override is the template in _canvas/brands.json (brand and accent ramps replaced with hex values).
+// The sample brand override is the template in _core/brands.json (brand and accent ramps replaced with hex values).
 const sampleBrand = new Map();
 {
   const walk = (node, trail) => {
@@ -2197,32 +2153,12 @@ if (!matrixStats.failures) {
 
 // ---------------------------------------------------------------- 9. documents (see buildDocs at the end of this file)
 for (const [p, text] of Object.entries(buildDocs())) write(p, text);
-{
-  const rel = (D.releases || []).slice().reverse();
-  const fmt = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-  const body = rel.map((r) => `## ${r.version} — ${fmt(r.date)}\n\n${r.summary}\n`).join('\n');
-  write('CHANGELOG.md', `# Changelog\n\nEvery release of Atlas Design, newest first. The build writes this file from \`releases\` in \`_core/atlas.data.js\`: add an entry there and run \`node _core/build.mjs\`.\n\n${body}`);
-}
 
 // ---------------------------------------------------------------- 10. write and report
 write('_core/atlas.css', css);
 write('_core/atlas.js', js);
 write('_core/atlas.data.js', dataPreamble + DATA_HEAD + JSON.stringify(D, null, 1) + ';\n');
 
-if (!errors.length && !CHECK) {
-  for (const f of fs.readdirSync(CORE)) {
-    // The components-only downloads are retired: one pack, one kit. Clear any copy left behind.
-    if (/^components.*\.md$/.test(f)) {
-      fs.rmSync(path.join(CORE, f));
-      warnings.push('removed a retired components-only file: _core/' + f);
-    }
-    const keep = `atlas-${version}.md`;
-    if (/^atlas-[\d.]+\.md$/.test(f) && f !== keep) {
-      fs.rmSync(path.join(CORE, f));
-      warnings.push('removed a superseded reference file: _core/' + f + ' (the current one is _core/' + keep + ')');
-    }
-  }
-}
 if (!errors.length) for (const [full, text, p] of pending) { fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, text); written.push(p); }
 for (const w of warnings) console.log(`warning  ${w}`);
 for (const e of errors) console.log(`error    ${e}`);
@@ -2234,7 +2170,7 @@ if (!errors.length) console.log(written.length ? `Updated: ${written.join(', ')}
 if (errors.length) { console.log(`${errors.length} error(s).${pending.length ? ' Nothing was written; fix them and run again.' : ''}`); process.exit(1); }
 
 // ==========================================================================
-// Documents: _core/atlas.md (everything, for AI tools) and _core/docs/*.md (the same, split for people).
+// Documents: rendered in memory for llms-full.txt (every document in one file); the build writes no Markdown files.
 // Every sentence here comes from the token files or from atlas.data.js, so the documents cannot drift.
 // ==========================================================================
 function checkMachineContract(out) {
@@ -2243,7 +2179,7 @@ function checkMachineContract(out) {
   // shows money or a date carries its machine twin, and the root files agree with the data the site
   // renders.
   {
-    const SITE_URL = 'https://atlas-designs-iota.vercel.app';
+    const SITE_URL = 'https://atlas-designs.netlify.app';
     const html = read('index.html');
     const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
     const found = {};
@@ -2270,7 +2206,7 @@ function checkMachineContract(out) {
     if (!/getElementById\('ds-route-ld'\)/.test(html)) fail('index.html: the dynamic BreadcrumbList script (ds-route-ld) is missing.');
     if (!/<footer\b/.test(html)) fail('index.html: the footer landmark is missing.');
     if (!/data-font="abeezee"/.test(html)) fail('index.html: the default docs chrome font (data-font="abeezee") is missing.');
-    for (const id of ['overview', 'canvas', 'foundations', 'components', 'motion-gallery', 'accessibility']) if (!html.includes(`class="ds-nav-link" href="#${id}"`)) fail(`index.html: the header link #${id} is missing.`);
+    for (const id of ['overview', 'foundations', 'components', 'motion-gallery', 'accessibility']) if (!html.includes(`class="ds-nav-link" href="#${id}"`)) fail(`index.html: the header link #${id} is missing.`);
     if (!/name="description"/.test(html)) fail('index.html: the meta description is missing.');
     let timesChecked = 0;
     const checkMachine = (where, text) => {
@@ -2295,7 +2231,8 @@ function checkMachineContract(out) {
       if (!out['sitemap.xml'].startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail('sitemap.xml: XML declaration missing.');
     }
     if (out['llms.txt']) {
-      for (const ref of ['llms-full.txt', '_core/docs/overview.md', '_core/atlas.md']) if (!out['llms.txt'].includes(ref)) fail(`llms.txt: no reference to ${ref}.`);
+      if (!out['llms.txt'].includes('llms-full.txt')) fail('llms.txt: no reference to llms-full.txt.');
+      if (/\.md\b/.test(out['llms.txt'])) fail('llms.txt references a Markdown file; the build emits no Markdown files.');
       if (!out['llms.txt'].startsWith('# Atlas Design\n\n> ')) fail('llms.txt: expected an H1 and a blockquote summary.');
     }
     warnings.push(`machine contract checked: ${timesChecked} time elements, ${blocks.length} JSON-LD blocks in index.html`);
@@ -2354,7 +2291,7 @@ function buildDocs() {
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page title</title>
   <link rel="stylesheet" href="_core/atlas.css">
-  <link rel="stylesheet" href="_canvas/custom.css">
+  <link rel="stylesheet" href="_core/brands.css">
   <script src="_core/atlas.js"></script> <!-- in head, no defer: applies saved theme, density and brand before first paint -->
 </head>
 <body>
@@ -2406,7 +2343,7 @@ ${G.browsers.tiers.map((t) => `| ${t.tier} | ${cell(t.rule)} | ${cell(t.examples
 
 ${G.browsers.notes.map((x) => `- ${x}`).join('\n')}
 
-The CSS3 audit of the stylesheet and script is recorded in the [CSS3 audit](css-audit.md): 12 findings (1 high, 4 medium, 5 low, 2 informational), 8 fixed in CSS or JS, 2 documented as accepted exceptions, 2 verified clean, with the cascade, token, layout, colour, typography, motion, forms, states, browser-support and performance counts behind them.`;
+The CSS3 audit of the stylesheet and script is recorded in the CSS3 audit (\`_core/docs/css-audit.md\`): 12 findings (1 high, 4 medium, 5 low, 2 informational), 8 fixed in CSS or JS, 2 documented as accepted exceptions, 2 verified clean, with the cascade, token, layout, colour, typography, motion, forms, states, browser-support and performance counts behind them.`;
 
   S.overview = (L) => `### What Atlas is
 
@@ -2414,20 +2351,19 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
 - **Tokens, one value each.** ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens across light, dark, high contrast, density and motion.
-- **Readable by AI agents.** \`llms.txt\`, \`llms-full.txt\`, a versioned pack and a machine-readable contract for every component (\`_core/contracts/\`), validated by a zero-dependency validator.
-- **The canvas.** Prompt-first page builder: a deterministic offline composer turns a plain prompt into a layout intent and Atlas blocks, validated by the contracts, and exports one HTML file linked to the published Atlas assets.
+- **Readable by AI agents.** \`llms.txt\`, \`llms-full.txt\` and a machine-readable contract for every component (\`_core/contracts/\`), validated by a zero-dependency validator.
 - **Headless primitives.** \`Atlas.headless\` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
 - **Free and self-contained.** No framework, no build step, no dependency.
 
 ### Get started
 
-1. **Load the assets.** Copy \`_core\` and \`_canvas\`, then link the stylesheet, overrides and script in the head.
-2. **Compose with Atlas.** Open the Canvas or a component page, then copy only Atlas classes and \`data-*\` variants.
+1. **Load the assets.** Copy \`_core\`, then link the stylesheet, the brand overrides and the script in the head.
+2. **Compose with Atlas.** Open a component page, then copy only Atlas classes and \`data-*\` variants.
 
 See every component live in [index.html](${L.index}) (double-click it).
 
-The docs browser has a header blended into the page canvas: no sticky bar, no separate surface colour, no border or shadow band. The brand, six visible links (Overview, Canvas, Foundations, Components, Motion gallery, Accessibility, with the current section marked), an inline search whose results list works from the keyboard (\`/\` focuses it, arrow keys move, Enter opens the first match, Escape closes) and the theme, density, brand and Font pickers sit up front; at narrow widths the same links wrap in place. New Foundations and Components index pages list every foundation and every component by group. The Font picker switches the docs chrome's body and UI family between ABeeZee (default on this site) and Inter through \`data-font\` on \`<html>\`; the exported token default stays Inter for product code and Canvas previews keep it.`;
+The docs browser has a header blended into the page canvas: no sticky bar, no separate surface colour, no border or shadow band. The brand, five visible links (Overview, Foundations, Components, Motion gallery, Accessibility, with the current section marked), an inline search whose results list works from the keyboard (\`/\` focuses it, arrow keys move, Enter opens the first match, Escape closes) and the theme, density, brand and Font pickers sit up front; at narrow widths the same links wrap in place. New Foundations and Components index pages list every foundation and every component by group. The Font picker switches the docs chrome's body and UI family between ABeeZee (default on this site) and Inter through \`data-font\` on \`<html>\`; the exported token default stays Inter for product code.`;
 
 
 
@@ -2610,7 +2546,7 @@ Total ${consumerReport.total} tokens.
     const calcN = tokens.filter((t) => t.expression && t.expression.type === 'calc').length;
     const clampN = tokens.filter((t) => t.expression && t.expression.type === 'clamp').length;
     const emN = tokens.filter((t) => t.expression && t.expression.type === 'em').length;
-    return `Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $value is a typed 2025.10 value: colours \`{ colorSpace: "srgb", components: [r, g, b], alpha? }\`, dimensions \`{ value, unit: "px" | "rem" }\`, durations \`{ value, unit: "ms" | "s" }\`, numbers and font weights as JSON numbers, cubic-bezier and font-family arrays, and shadow objects; a plain single reference such as \`{space.px16}\` stays a standard DTCG alias string. Atlas metadata lives under \`$extensions.atlas\` (\`cssVar\`, \`modes\`, \`status\`, \`expression\`, \`pattern\`), and every deprecated token also carries the standard \`"$deprecated": true\` beside its Atlas status.\n\nAn Atlas expression such as \`{space.px16} * {density.scale}\`, the clamp on \`font.size.fluid-32-40\`, or the em formula on the tracking primitives is not a 2025.10 $value: it is declared in \`$extensions.atlas.expression { type, formula }\` against a typed fallback in \`$value\` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, compares the emitted CSS declaration of every clamp token with its expression formula so a fluid token cannot be flattened, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under \`$extensions.atlas.modes\` are an Atlas extension: standard DTCG has no modes.\n\nThe interop-safe artifact is [\`_external/tokens/atlas-tokens.dtcg.json\`](../../_external/tokens/atlas-tokens.dtcg.json): every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example \`0.75rem\` in compact mode), no expression extension, aliases preserved, and \`$deprecated: true\` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (\`_core/schemas/dtcg-2025.10.json\`, with source and SHA-256 in \`_core/schemas/README.md\`) with the zero-dependency validator \`_core/dtcg-schema.mjs\`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas expression (${calcN} calc, ${clampN} clamp, ${emN} em).`;
+    return `Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $value is a typed 2025.10 value: colours \`{ colorSpace: "srgb", components: [r, g, b], alpha? }\`, dimensions \`{ value, unit: "px" | "rem" }\`, durations \`{ value, unit: "ms" | "s" }\`, numbers and font weights as JSON numbers, cubic-bezier and font-family arrays, and shadow objects; a plain single reference such as \`{space.px16}\` stays a standard DTCG alias string. Atlas metadata lives under \`$extensions.atlas\` (\`cssVar\`, \`modes\`, \`status\`, \`expression\`, \`pattern\`), and every deprecated token also carries the standard \`"$deprecated": true\` beside its Atlas status.\n\nAn Atlas expression such as \`{space.px16} * {density.scale}\`, the clamp on \`font.size.fluid-32-40\`, or the em formula on the tracking primitives is not a 2025.10 $value: it is declared in \`$extensions.atlas.expression { type, formula }\` against a typed fallback in \`$value\` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, compares the emitted CSS declaration of every clamp token with its expression formula so a fluid token cannot be flattened, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under \`$extensions.atlas.modes\` are an Atlas extension: standard DTCG has no modes.\n\nThe interop-safe artifact is \`_external/tokens/atlas-tokens.dtcg.json\`: every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example \`0.75rem\` in compact mode), no expression extension, aliases preserved, and \`$deprecated: true\` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (\`_core/schemas/dtcg-2025.10.json\`, with source and SHA-256 in \`_core/schemas/README.md\`) with the zero-dependency validator \`_core/dtcg-schema.mjs\`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas expression (${calcN} calc, ${clampN} clamp, ${emN} em).`;
   };
   S.deprecatedAliases = () => {
     const dep = tokens.filter((t) => t.status === 'deprecated');
@@ -2733,23 +2669,6 @@ tabs.destroy()
 Every controller emits Atlas events (\`atlas:<name>\`, \`CustomEvent\`, bubbling and composed) from the element it controls. The proof is \`_core/headless-proof.mjs\`, run in Chromium, Firefox and WebKit with reduced motion emulated.`;
   };
 
-  S.canvas = (L) => [
-    "The Canvas page (`#canvas`) is a prompt-first page builder: describe a page, press Compose page, and a deterministic offline composer turns the prompt into a layout intent and Atlas blocks, then exports one HTML file.",
-    "",
-    "- Prompt composer: no model and no network call. The prompt is parsed into a page kind (login, sign up, dashboard, contact, settings, pricing, landing, form or a generic page), fields, stat count, spacing gap from the Atlas space scale, density, theme, high contrast and alert tone; the same prompt always gives the same page.",
-    "- Prepared pages: the prompt presets are committed as real HTML files in _canvas/ (login.html, dashboard.html, contact.html, pricing.html, settings.html, landing.html) with _canvas/index.json and _canvas/README.md. The Canvas lists them from the manifest, loads one onto the stage and downloads it; the build writes and checks them and validates every _canvas/*.html against the contracts.",
-    "- Atlas only: built blocks come from the component specs and layout blocks, using atlas-* classes, data-* contract attributes and Atlas tokens, with no inline styles, no scaffolding classes and no external assets.",
-    "- Tokens everywhere: the canvas chrome and stage draw spacing from the Atlas space scale, and radius, elevation, motion, colour and type from Atlas semantic tokens; the grid overlay uses space-4 gutters and space-6 margins (space-4 on mobile) and never enters the export.",
-    "- Edit and inspect: click a block on the stage or in the outline to edit its text or variant and layout Gap, Columns, Padding, Surface, Justify or Align in the inspector; Move, Duplicate and Delete sit above the controls; Undo or Ctrl/Cmd Z restores the last change and Clear resets the page.",
-    "- Device and preview: Desktop, Tablet and Mobile frames; Preview shows the page at the chosen device with the editor hidden; the Advanced bar holds zoom, Fit width, Grid lines, Clear and the block count.",
-    "- Export: Code opens the single HTML file with doctype, html carrying lang, dir, data-theme, data-brand, data-density and data-contrast when high contrast is asked, and a head linking the published stylesheet, custom stylesheet and script by absolute https URL (https://atlas-designs-iota.vercel.app/_core/atlas.css, /_canvas/custom.css and /_core/atlas.js) so the file works online.",
-    "- Validation: the status line checks every class against atlas.css and validates the generated HTML against the component contracts with _core/validate.mjs (which runs in the browser and Node); Copy markup copies it and Download canvas.html saves it.",
-  ].join("\n");
-
-
-
-
-
   S.components = (L) => {
     const list = (a) => (a && a.length ? a.map((x) => `\`${cell(x)}\``).join(', ') : '');
     const block = (s) => {
@@ -2785,7 +2704,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
 
 
   // ---------------------------------------------------------------- assemble
-  const GEN = `<!-- Generated by node _core/build.mjs from _core/primitives.json, _core/semantics.json, _core/atlas.data.js and _canvas/brands.json. Edit those, not this file. -->`;
+  const GEN = `<!-- Generated by node _core/build.mjs from _core/primitives.json, _core/semantics.json, _core/atlas.data.js and _core/brands.json. Edit those, not this file. -->`;
   const tidy = (t) => t.replace(/\n{3,}/g, '\n\n').replace(/\s*$/, '\n');
   const out = {};
 
@@ -2796,179 +2715,25 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
   const pageEx = (id) => ((page(id).examples || []).length ? `### Examples\n\nEach one is live on the ${page(id).title} page of \`index.html\`.\n\n${page(id).examples.map((e) => `${e.title}:\n\n\`\`\`html\n${e.html.trim()}\n\`\`\``).join('\n\n')}${pageTokens(id)}` : '');
   const sec = (id) => [page(id).title, (L) => `${page(id).lead}\n\n${pageEx(id)}${S[id](L)}`];
   const comps = [`Components and foundations (${c.total})`, S.components];
-  // one file for AI tools
-  const L1 = { index: '../index.html' };
-  const full = [...G.pages.guides.map((x) => sec(x.id)), ...G.pages.foundations.map((x) => sec(x.id)), comps];
-
-  // one compact file any design tool or AI model can take whole: rules, tokens, every component's markup
-  const pack = () => {
-    const line = (x) => String(x ?? '').replace(/\s*\n\s*/g, ' ').trim();
-    const tok = { semantic: {}, component: {}, primitives: {}, beta: [] };
-    for (const t of tokens) {
-      if (t.status === 'experimental') (tok.experimental = tok.experimental || []).push(t.cssVar);
-      if (t.status === 'deprecated') (tok.deprecated = tok.deprecated || []).push(t.cssVar);
-      const target = t.layer === 'semantic' ? tok.semantic : tok.primitives;
-      const valOf = (tk, m) => (tk.expression ? evalExpressionAt(tk, m) : resolve(tk, m));
-      const base = valOf(t, null);
-      const rest = {};
-      for (const m of ['dark', 'compact', 'spacious', 'reduced']) { const v = valOf(t, m); if (v !== base) rest[m] = v; }
-      target[t.cssVar] = Object.keys(rest).length ? [base, rest] : base;
-    }
-    for (const t of componentTokens) {
-      const ref = String(t.value).match(/^\{([^}]+)\}$/)[1];
-      tok.component[t.cssVar] = (byPath.get(ref) || {}).cssVar || ref;
-    }
-    const comp = (sp) => {
-      const o = [`### ${sp.name}${sp.type === 'foundation' ? ' (foundation)' : ''}`, line(sp.description)];
-      if (sp.type === 'component') o.push(`Contract: _core/contracts/${sp.name}.json`);
-      const v = Object.entries(sp.variants || {}).map(([k, a]) => `\`${k}\`: ${a.join(' ')}`);
-      if (v.length) o.push(`Variants: ${v.join(' · ')}`);
-      if ((sp.sizes || []).length) o.push(`Sizes: ${sp.sizes.join(', ')}`);
-      if (sp.ai && sp.ai.whenToUse) o.push(`Use for: ${line(sp.ai.whenToUse)}`);
-      if (sp.ai && sp.ai.whenNotToUse) o.push(`Not for: ${line(sp.ai.whenNotToUse)}`);
-      const exs = (sp.examples || []).slice(0, 1);
-      for (const ex of exs) o.push('```html', ex.html, '```');
-      if (sp.keyboard && sp.keyboard.length) o.push(`Keyboard: ${sp.keyboard.map((k) => `${k.keys}: ${line(k.action)}`).join('; ')}`);
-      if (sp.states && sp.states.length) o.push(`States: ${sp.states.map((x) => `${x.name} (${line(x.how)})`).join('; ')}`);
-      o.push(sp.js && sp.js !== 'none' ? `JavaScript: ${sp.js}` : 'JavaScript: none needed');
-      return o.join('\n');
-    };
-    const groups = D.groups.filter(([gid]) => specs.some((x) => x.group === gid && x.type === 'component')).map(([gid, label]) => {
-      const list = specs.filter((x) => x.group === gid && x.type === 'component');
-      return `## ${label} (${list.length})\n\n${list.map(comp).join('\n\n')}`;
-    }).join('\n\n');
-    const foundations = specs.filter((x) => x.type === 'foundation');
-    const page = [
-      '<!doctype html>',
-      `<html lang="en" dir="ltr" data-theme="light" data-brand="default" data-density="comfortable">`,
-      '<head>',
-      '  <meta charset="utf-8">',
-      '  <meta name="viewport" content="width=device-width, initial-scale=1">',
-      '  <title>Page title</title>',
-      '  <link rel="stylesheet" href="_core/atlas.css">',
-      '  <link rel="stylesheet" href="_canvas/custom.css">',
-      '  <script src="_core/atlas.js"></script>',
-      '</head>',
-      '<body>',
-      '  <a class="atlas-skip-link" href="#main">Skip to main content</a>',
-      '  <header> ... </header>',
-      '  <main id="main" tabindex="-1">',
-      '    <h1>Page title</h1>',
-      '  </main>',
-      '  <footer> ... </footer>',
-      '</body>',
-      '</html>',
-    ].join('\n');
-    const rules = [
-      '1. Load the system, never restate it. Every page links the three assets in this order in <head>: `_core/atlas.css`, `_canvas/custom.css`, then `_core/atlas.js` without defer. Never copy, inline, minify or re-declare the stylesheet, and never define a --atlas-* variable yourself. A screen that carries its own :root block or its own component CSS is rejected even if it looks right.',
-      '2. Atlas only: no Tailwind, Bootstrap, React, Material, or any other CSS framework or UI library. Do not load one from a CDN or use its classes. Atlas is the only styling layer.',
-      '3. Only names in this file. Every atlas-* class, data-* attribute, attribute value and --atlas-* token you write must appear in this file. The Class index at the end lists every class that exists. Never invent a class or token name; if the thing you need has no entry, say so in one line and compose from the layout primitives. Names that do not exist include atlas-input, atlas-hero, atlas-section and atlas-page-head: the real ones are atlas-text-field, atlas-page-header and the layout primitives.',
-      '4. Copy the canonical Atlas markup from this file exactly. Change text, values, ids and href only. Keep every wrapper, role, aria-* attribute and class. Drop a style that sizes a preview in an example; never add your own inline style.',
-      '5. Variants are data-* attributes with the exact values listed. State is ARIA or native: aria-expanded, aria-current, aria-busy, aria-disabled, disabled. No other variant values.',
-      '6. Custom CSS goes in _canvas/custom.css only, uses semantic tokens only, never a hex value, never !important, and never restyles a component class.',
-      '7. Every page: doctype, lang, one h1, header, main and footer landmarks, a skip link, headings in order with no level skipped, a label on every field, no control under 24px. In a dl, dt comes before dd.',
-      '8. An empty list on a component means it has none of that thing, not that it was undocumented: no sizes, no states, no events.',
-      '9. Motion is opt-in, never required: use only the motion utilities (atlas-animate-fade, atlas-animate-rise, atlas-animate-scale, atlas-animate-stagger, atlas-animate-enter, atlas-animate-count, atlas-reveal, atlas-lift, atlas-tilt, atlas-press, atlas-ripple, atlas-vt, atlas-motion-scope) or a component\'s built-in transition; animate opacity, translate, scale and a small rotate for tilt only, with the motion duration and easing tokens; never add keyframes, raw ms values or cubic-bezier in custom CSS, and never hide content that a reveal would show.',
-      '10. Machine-readable semantics. Every page exposes its content to an agent as well as to a person: real landmarks (header, nav, main, footer) with accessible names; a name on every control that says what it does; structured data (JSON-LD) where the page states a product, a price, a rate, an FAQ or its path; amounts with data-value and their ISO 4217 code in data-currency; dates as <time datetime> with an ISO 8601 value; status as text plus data-tone; and state in ARIA. Never leave content only in a pseudo-element, a colour or a hover.',
-      '11. Check before you return. Search your own output and confirm: no <style> block; the three asset links above present and unchanged; no Tailwind, Bootstrap, framework or other library class anywhere; every atlas- class matches the Class index; no invented class or token name; no #hex, rgb() or hsl() colour anywhere; no --atlas- variable assigned in :root; no inline style on a component. Fix anything that fails before answering.',
-    ];
-    return [
-      `${GEN}# Atlas Design ${version}: import pack`,
-      '',
-      `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components and ${c.foundation} foundations) of Atlas Design ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_canvas/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
-      '',
-      'The site publishes its machine-readable surface at the root: \`llms.txt\` (a short index of everything below), \`llms-full.txt\` (the documents in full), \`robots.txt\` (AI crawlers allowed, sitemap named) and \`sitemap.xml\` (every route).',
-      '',
-      '## The page',
-      '',
-      '```html',
-      page,
-      '```',
-      '',
-      'Modes go on `<html>`: `data-theme` light, dark or auto; `data-contrast` high (or standard to pin standard when the OS asks for more contrast; the OS `prefers-contrast: more` setting enables high automatically); `data-density` compact, comfortable or spacious; `data-brand`. Any container may override theme, contrast or density for its own subtree.',
-      '',
-      '## Rules',
-      '',
-      rules.join('\n'),
-      '',
-      '### System rules',
-      '',
-      S.rules(),
-      '',
-      '## Typography roles',
-      '',
-      tySummaryTable(),
-      '',
-      '## Tokens',
-      '',
-      `\`semantic\` are the tokens a screen or custom CSS uses. \`component\` are tier-3 component tokens, each an alias to one semantic token (override one on a selector to restyle one component). \`primitives\` carry the raw palette, the type scale, the spacing steps, radii and durations: never used directly, but they hold the exact values a tool needs to reproduce a screen. High-contrast values live in \`_core/contrast-high.json\` and switch on through \`data-contrast="high"\`. A string means one value in every mode; an array is [default, { mode: value }] for the modes that change it. Values in this pack are resolved literals per mode. Tokens use typed DTCG 2025.10 values pinned to version 2025.10. In \`_core/semantics.json\`, a plain single reference is a standard DTCG alias, while an expression is marked \`$extensions.atlas.expression {type, formula}\` against a typed fallback as an Atlas extension, never passed off as a plain alias. The pure-DTCG 2025.10 interop artifact with every expression pre-resolved is \`_external/tokens/atlas-tokens.dtcg.json\`; the build validates it against the vendored official schema (\`_core/schemas/dtcg-2025.10.json\`) with \`_core/dtcg-schema.mjs\` and fails on any error.`,
-      '',
-      '```json',
-      JSON.stringify(tok),
-      '```',
-      '',
-      `## Components and foundations (${c.total})`,
-      '',
-      'Each entry: what it is, its variants, when to use it, the canonical markup, its keyboard and states.',
-      '',
-      groups,
-      '',
-      `## Foundations (${foundations.length})`,
-      '',
-      'Styles for native HTML rather than components: they are not components and not tokens, and they are the layer everything else is built on.',
-      '',
-      foundations.map(comp).join('\n\n'),
-      '',
-      '## Machine files',
-      '',
-      '- `_core/contracts/index.json`: index of the generated component contracts; one contract per component at `_core/contracts/<name>.json` and the schema at `_core/contracts/schema.json`.',
-      '- `_core/component-tokens.json`: tier-3 component tokens in DTCG 2025.10 alias form (plain semantic aliases).',
-      '- `_core/schemas/dtcg-2025.10.json` and `_core/dtcg-schema.mjs`: vendored official DTCG 2025.10 JSON Schema (source and SHA-256 in `_core/schemas/README.md`) and its zero-dependency validator; the export and the good and bad fixtures are checked in build and CI.',
-      '- `_external/tokens/atlas-tokens.dtcg.json`: pure DTCG 2025.10 export of every token, typed values with expressions pre-resolved, no expression extension, standard aliases preserved, `$deprecated: true` on deprecated tokens; validated against the official schema.',
-      '- `_core/contrast-high.json`: high-contrast semantic overrides for `data-contrast="high"` in light and dark.',
-      '- `_core/agent-interaction.json`: agent interaction patterns (`atlas.agent/1`) for generating, streaming, confirmation, provenance and empty, loading and error states.',
-      '- `_core/feedback.json`: haptic pattern and opt-in audio cue tokens in DTCG 2025.10 typed duration values (`atlas.feedback/1`, pattern in `$extensions.atlas.pattern`).',
-      '- `_core/validate.mjs`: zero-dependency validator and CLI for markup against the contracts.',
-      '- `Atlas.headless` in `_core/atlas.js`: behaviour-only controllers for plain semantic HTML (focusTrap, dialog, menu, tabs, listbox, combobox, toggle, tooltip): state, ARIA and keyboard with no styling.',
-      '- `_external/platforms/`: Swift, Kotlin, Dart and React Native token exports with a compact native contract for every component (`atlas.native-component/1`, with schema, index and six starter primitives per platform), plus desktop guidance, embedded notes, voice patterns, email values and the resolved JSON. `MANIFEST.json` (`atlas.platforms/1`) lists every file.',
-      '',
-      'No network calls and no runtime dependency; telemetry is off by default. `Atlas.telemetry` sends nothing until a product calls `Atlas.telemetry.enable(endpoint)` with its own endpoint; events stay aggregate, with no personal data and no per-user identifiers.',
-      '',
-      '## Class index',
-      '',
-      'Every `atlas-` class that exists in the stylesheet, sorted. A class outside this list does not exist; check your output against it before returning.',
-      '',
-      '```',
-      [...new Set([...css.matchAll(/\.(atlas-[a-z0-9_-]+)/g)].map((m) => m[1]))].sort().join(' '),
-      '```',
-      '',
-      '',
-    ].join('\n');
-  };
-
   S.governance = () => governanceDoc(version);
   S.platforms = () => platformsDoc(PLAT);
 
-  // The pack ships twice: a stable name a visitor can always download, and the versioned one for
-  // anyone pinning a release. The stable one is rewritten every build, so it is never stale.
-  const packText = tidy(pack());
-  out[`_core/atlas-${version}.md`] = packText;
-  out['_core/atlas.md'] = packText;
-
-  // the same, split for people
-  const L2 = { index: '../../index.html' };
+  // The documents are rendered in memory and written only as llms-full.txt: the build emits no
+  // Markdown files.
+  const docsOut = {};
+  const L2 = { index: 'index.html' };
   const fids = G.pages.foundations.map((x) => x.id);
   const DOCS = [
     ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Machine interface, agent patterns and telemetry', S.machine], ['Load Atlas, API and folder', S.load]]],
     ['components', 'Components', 'The rules, which component to use, and every component with its markup.', [['Rules', S.rules], ['Headless primitives', S.headless], comps]],
-    ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['DTCG 2025.10 typed tokens, aliases and Atlas expressions', S.expressions], ['Deprecated aliases', S.deprecatedAliases], ['Component tokens (tier 3)', S.componentTokens], ['Contrast coverage matrix and modes', S.contrastModes], ['Unused token report', S.unused]]],
+    ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (\`_core/docs/primitive-audit.md\`); semantic verdicts and reasons in the semantic audit (\`_core/docs/semantic-audit.md\`).', [...fids.map(sec), ['DTCG 2025.10 typed tokens, aliases and Atlas expressions', S.expressions], ['Deprecated aliases', S.deprecatedAliases], ['Component tokens (tier 3)', S.componentTokens], ['Contrast coverage matrix and modes', S.contrastModes], ['Unused token report', S.unused]]],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['governance', 'Governance', 'Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.', [['Charter', S.governance]]],
     ['platforms', 'Platforms', 'The platform matrix, the generated token exports and the native contracts and primitives each surface receives.', [['Matrix and exports', S.platforms]]],
   ];
-  const nav = (self) => DOCS.map(([f, t]) => (f === self ? t : `[${t}](${f}.md)`)).join(' · ');
+  const nav = (self) => DOCS.map(([f, t]) => (f === self ? t : t)).join(' · ');
   for (const [file, title, lead, parts] of DOCS) {
-    out[`_core/docs/${file}.md`] = tidy(`${GEN}
+    docsOut[file] = tidy(`${GEN}
 # Atlas Design ${version}: ${title}
 
 ${lead}
@@ -3082,40 +2847,17 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
   const left = tokens.filter((t) => figValue(t, 'light') === null).map((t) => t.type);
   const leftCount = Object.fromEntries([...new Set(left)].map((k) => [k, left.filter((x) => x === k).length]));
   warnings.push('figma export: ' + importable.length + ' tokens importable, left out by type ' + JSON.stringify(leftCount));
-  out['_external/figma/README.md'] = [
-    '# Atlas Design ' + version + ', tokens for Figma',
-    '',
-    'Import these in Figma Design, in the Variables view. Each file becomes one mode, so drag a collection\'s files in together.',
-    '',
-    '| Collection | Files | Modes |',
-    '|---|---|---|',
-    '| Atlas theme | `atlas-theme-light.json`, `atlas-theme-dark.json` | Light, Dark |',
-    '| Atlas density | `atlas-density-comfortable.json`, `atlas-density-compact.json`, `atlas-density-spacious.json` | Comfortable, Compact, Spacious |',
-    '| Atlas motion | `atlas-motion-full.json`, `atlas-motion-reduced.json` | Full, Reduced |',
-    '',
-    'Steps: open Variables, create a new collection, then drag that collection\'s files into the Variables view. Figma only creates a variable for a token that appears in every file with the same type, which is how these are built.',
-    '',
-    'The theme collection carries every token at the default density and with full motion. Density and motion sit in their own collections, since Figma picks one mode per collection and cannot combine two.',
-    '',
-    'Names use `/` for groups: `color/bg/canvas` is the variable canvas, in group bg, in group color. Values are in the Design Tokens Community Group format Figma imports: colours as sRGB, dimensions in px, durations in seconds, font families as a single name. An alias is kept where a token points at another token in the same file, so editing a primitive updates the roles that use it.',
-    '',
-    'Not importable, and left out (' + (tokens.length - importable.length) + ' tokens): ' + Object.entries(leftCount).map(([k, v]) => k + ' ' + v).join(', ') + '. Figma has no variable type for those. They stay in `_core/primitives.json` and `_core/semantics.json`, and the CSS carries them.',
-    '',
-    'These files are generated: rebuild them with `node _core/build.mjs`, never by hand.',
-  ].join('\n');
-
   // ---------------------------------------------------------------- machine-readable root files
   // The site's own discovery surface, generated from the same data the pages render: llms.txt (a
   // concise index with links), llms-full.txt (the documents concatenated), robots.txt (AI crawlers
   // welcome, sitemap named) and sitemap.xml (every route). Written to the repo root, which the
   // static site serves as its root.
   {
-    const SITE = 'https://atlas-designs-iota.vercel.app';
+    const SITE = 'https://atlas-designs.netlify.app';
     const latest = (D.releases || [])[D.releases.length - 1] || { date: '' };
     const day = new Date(latest.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
     const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; };
     const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const doc = (f) => `${SITE}/_core/docs/${f}.md`;
     const guideLines = G.pages.guides.map((p) => `- [${p.title}](${p.id === 'overview' ? SITE + '/' : SITE + '/#' + p.id}): ${cut(p.lead, 150)}`).join('\n');
     const foundLines = G.pages.foundations.map((p) => `- [${p.title}](${SITE}/#${p.id}): ${cut(p.lead, 150)}`).join('\n');
     const groupLines = D.groups.map(([g, label]) => {
@@ -3126,24 +2868,22 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     out['llms.txt'] = [
       '# Atlas Design',
       '',
-      `> A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations), rules, examples and a page builder.`,
+      `> A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations), rules, examples and contracts.`,
       '',
       `Version ${version}, released ${day}. Live at ${SITE}/.`,
       '',
-      'Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt` for every document in one file. Pages use Atlas classes only; the rules are in the pack and in the Overview document.',
+      'Read `llms-full.txt` for every document in one file: overview and rules, components, tokens, accessibility, governance and platforms. Pages use Atlas classes only.',
       'Tokens use DTCG 2025.10 typed values pinned to version 2025.10. The pure export `_external/tokens/atlas-tokens.dtcg.json` is validated against the vendored official DTCG 2025.10 schema (`_core/schemas/dtcg-2025.10.json`) by the zero-dependency validator `_core/dtcg-schema.mjs` in the build and CI; the build also enforces that no stable semantic or component token depends on an experimental or deprecated primitive in any mode, contrast-high or brand context.',
       '',
       '## Docs',
-      `- [Overview](${doc('overview')}): what Atlas is, how it is built and the rules.`,
-      `- [Components](${doc('components')}): every component with its markup, anatomy and notes, and the headless primitives.`,
-      `- [Tokens](${doc('tokens')}): every primitive, semantic and component token with its value in each mode, high-contrast and density documentation.`,
-      `- [Accessibility](${doc('accessibility')}): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
-      `- [Governance](${doc('governance')}): ownership, RFC by pull request, semver, deprecation, changelog, axe and telemetry.`,
-      `- [Platforms](${doc('platforms')}): the platform matrix, the generated token exports, the native component contracts and primitives, and the guidance for each surface.`,
-            `- [llms-full.txt](${SITE}/llms-full.txt): the docs above concatenated into one file.`,
+      `- [llms-full.txt](${SITE}/llms-full.txt): every document in one file: overview and rules, components, tokens, accessibility, governance and platforms.`,
+      `- [Overview](${SITE}/): what Atlas is, how it is built and the rules.`,
+      `- [Foundations](${SITE}/#foundations): the foundations with their markup and notes.`,
+      `- [Components](${SITE}/#components): every component with its markup, anatomy and notes, and the headless primitives.`,
+      `- [Accessibility](${SITE}/#accessibility): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
+      `- [Motion gallery](${SITE}/#motion-gallery): the motion utilities in use.`,
       '',
       '## Files',
-      `- [Pack](${SITE}/_core/atlas.md): rules, tokens and the markup of every specification in one file for any AI or design tool.`,
       `- [Stylesheet](${SITE}/_core/atlas.css)`,
       `- [Script](${SITE}/_core/atlas.js): component enhancers and the headless primitives (Atlas.headless).`,
       `- [Data](${SITE}/_core/atlas.data.js)`,
@@ -3175,7 +2915,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '',
     ].join('\n');
     const FULL = ['overview', 'components', 'tokens', 'accessibility', 'governance', 'platforms'];
-    out['llms-full.txt'] = tidy(`# Atlas Design ${version}, full documentation\n\n${FULL.map((f) => (out[`_core/docs/${f}.md`] || '').replace(/^<!--[^\n]*-->\n/, '').trim()).join('\n\n---\n\n')}\n`);
+    out['llms-full.txt'] = tidy(`# Atlas Design ${version}, full documentation\n\n${FULL.map((f) => (docsOut[f] || '').replace(/^<!--[^\n]*-->\n/, '').trim()).join('\n\n---\n\n')}\n`);
     out['robots.txt'] = [
       '# Atlas Design documentation: every page is public and AI crawlers are welcome.',
       'User-agent: *',
@@ -3192,36 +2932,32 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
   }
 
   {
-    const tokMd = out['_core/docs/tokens.md'] || '';
+    const tokMd = docsOut.tokens || '';
     // The dedicated Deprecated aliases table restates deprecated tokens on purpose; the main value tables are unique per token.
     const tokMdMain = tokMd.replace(/^## Deprecated aliases[\s\S]*?(?=^## |(?![\s\S]))/m, '');
     const names = [...tokMdMain.matchAll(/^\| `(--atlas-[\w-]+)` \|/gm)].map((m) => m[1]);
     const counts = new Map();
     for (const n of names) counts.set(n, (counts.get(n) || 0) + 1);
     const dups = [...counts.entries()].filter(([, c]) => c > 1).map(([n]) => n);
-    if (dups.length) fail(`_core/docs/tokens.md: token rows appear more than once: ${dups.join(', ')}.`);
+    if (dups.length) fail(`tokens document: token rows appear more than once: ${dups.join(', ')}.`);
     const seen = new Set(names);
     const expected = [...tokens.filter((t) => !(t.layer === 'primitive' && t.type === 'color')).map((t) => t.cssVar), ...componentTokens.map((t) => t.cssVar)];
     const missing = expected.filter((v) => !seen.has(v));
-    if (missing.length) fail(`_core/docs/tokens.md: tokens missing from the tables: ${missing.join(', ')}.`);
+    if (missing.length) fail(`tokens document: tokens missing from the tables: ${missing.join(', ')}.`);
   }
 
-  // Every markdown table row closes its pipe: the generated docs and the two source audits alike.
+  // Every markdown table row closes its pipe: the generated documents and the hand-written audits alike.
   {
-    const mdFiles = Object.fromEntries(Object.entries(out).filter(([p]) => p.startsWith('_core/docs/')));
-    for (const f of ['_core/docs/semantic-audit.md', '_core/docs/primitive-audit.md']) if (exists(f)) mdFiles[f] = read(f);
+    const mdFiles = Object.fromEntries(Object.entries(docsOut).map(([f, txt]) => [`document ${f}`, txt]));
+    for (const f of ['_core/docs/semantic-audit.md', '_core/docs/primitive-audit.md', '_core/docs/css-audit.md']) if (exists(f)) mdFiles[f] = read(f);
     for (const [f, txt] of Object.entries(mdFiles)) {
       const bad = txt.split('\n').map((l, i) => [l, i + 1]).filter(([l]) => /^\s*\|/.test(l) && !/\|\s*$/.test(l));
       if (bad.length) fail(`${f}: ${bad.length} table row(s) do not end with a pipe (first at line ${bad[0][1]}).`);
     }
   }
 
-  // Platform token exports, the RFC pull request template and the repo-root pointers.
+  // Platform token exports.
   for (const [p, t] of Object.entries(PLAT.files)) out[p] = t;
-  out['_core/docs/rfc-template.md'] = rfcTemplate();
-  out['.github/pull_request_template.md'] = rfcTemplate();
-  out['GOVERNANCE.md'] = governanceRoot(version);
-  out['PLATFORMS.md'] = platformsRoot(version);
 
   checkMachineContract(out);
 

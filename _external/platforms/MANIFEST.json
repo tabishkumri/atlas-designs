@@ -1,6 +1,6 @@
 {
  "$pattern": "atlas.platforms/1",
- "version": "1.67.11",
+ "version": "1.68.0",
  "generatedBy": "node _core/build.mjs (_core/platforms.mjs)",
  "sources": [
   "_core/primitives.json",
@@ -40,8 +40,7 @@
    "files": [
     "_external/platforms/swift/AtlasTokens.swift",
     "_external/platforms/swift/contracts/",
-    "_external/platforms/swift/primitives/",
-    "_external/platforms/swift/README.md"
+    "_external/platforms/swift/primitives/"
    ],
    "note": "Semantic tokens, 116 native component contracts with schema and index, and six SwiftUI starter primitives."
   },
@@ -52,8 +51,7 @@
    "files": [
     "_external/platforms/kotlin/AtlasTokens.kt",
     "_external/platforms/kotlin/contracts/",
-    "_external/platforms/kotlin/primitives/",
-    "_external/platforms/kotlin/README.md"
+    "_external/platforms/kotlin/primitives/"
    ],
    "note": "Semantic tokens, 116 native component contracts with schema and index, and six Compose starter primitives."
   },
@@ -64,8 +62,7 @@
    "files": [
     "_external/platforms/flutter/atlas_tokens.dart",
     "_external/platforms/flutter/contracts/",
-    "_external/platforms/flutter/primitives/",
-    "_external/platforms/flutter/README.md"
+    "_external/platforms/flutter/primitives/"
    ],
    "note": "Semantic tokens, 116 native component contracts with schema and index, and six Flutter starter primitives."
   },
@@ -76,8 +73,7 @@
    "files": [
     "_external/platforms/react-native/atlas-tokens.ts",
     "_external/platforms/react-native/contracts/",
-    "_external/platforms/react-native/primitives/",
-    "_external/platforms/react-native/README.md"
+    "_external/platforms/react-native/primitives/"
    ],
    "note": "Semantic tokens, 116 native component contracts with schema and index, and six React Native starter primitives."
   },
@@ -88,11 +84,9 @@
    "files": [
     "_external/platforms/swift/AtlasTokens.swift",
     "_external/platforms/swift/contracts/",
-    "_external/platforms/swift/primitives/",
-    "_external/platforms/swift/README.md",
-    "_external/platforms/desktop/atlas-desktop-guidance.md"
+    "_external/platforms/swift/primitives/"
    ],
-   "note": "Uses the Swift token export, contracts and primitives; desktop guidance covers macOS window, focus and density rules."
+   "note": "Uses the Swift token export, contracts and primitives; macOS follows the desktop density, focus and keyboard rules from the contracts."
   },
   {
    "id": "windows",
@@ -100,29 +94,25 @@
    "status": "tokens and contracts via resolved JSON",
    "files": [
     "_external/platforms/atlas-tokens.resolved.json",
-    "_external/platforms/desktop/atlas-desktop-guidance.md",
     "_external/platforms/swift/contracts/schema.json"
    ],
-   "note": "WinUI and WPF consume the resolved JSON tokens with the native contract schema; desktop guidance covers Windows."
+   "note": "WinUI and WPF consume the resolved JSON tokens with the native contract schema."
   },
   {
    "id": "embedded",
    "name": "Embedded and automotive",
-   "status": "palette and guidance",
+   "status": "palette exported",
    "files": [
-    "_external/platforms/embedded/atlas-embedded-palette.json",
-    "_external/platforms/embedded/atlas-embedded-automotive.md",
-    "_external/platforms/embedded/atlas-embedded-notes.md"
+    "_external/platforms/embedded/atlas-embedded-palette.json"
    ],
    "note": "Day, night and high-contrast palettes with measured contrast."
   },
   {
    "id": "email",
    "name": "Email",
-   "status": "static CSS and value tables",
+   "status": "static CSS exported",
    "files": [
-    "_external/platforms/email/atlas-email.css",
-    "_external/platforms/email/atlas-email-tokens.md"
+    "_external/platforms/email/atlas-email.css"
    ],
    "note": "Literal hex values, no custom properties."
   },
@@ -131,8 +121,7 @@
    "name": "Conversational and voice",
    "status": "semantic prompt tokens",
    "files": [
-    "_external/platforms/voice/atlas-voice-tokens.json",
-    "_external/platforms/voice/atlas-voice-patterns.md"
+    "_external/platforms/voice/atlas-voice-tokens.json"
    ],
    "note": "Prompt rules, limits and status mapping for voice agents."
   },
@@ -164,7 +153,7 @@
  ],
  "native": {
   "$contract": "atlas.native/1",
-  "version": "1.67.11",
+  "version": "1.68.0",
   "components": 116,
   "contracts": 464,
   "primitives": 24,
@@ -177,8 +166,7 @@
     "index": "_external/platforms/swift/contracts/index.json",
     "schema": "_external/platforms/swift/contracts/schema.json",
     "primitives": 6,
-    "primitivesDir": "_external/platforms/swift/primitives",
-    "readme": "_external/platforms/swift/README.md"
+    "primitivesDir": "_external/platforms/swift/primitives"
    },
    {
     "id": "kotlin",
@@ -187,8 +175,7 @@
     "index": "_external/platforms/kotlin/contracts/index.json",
     "schema": "_external/platforms/kotlin/contracts/schema.json",
     "primitives": 6,
-    "primitivesDir": "_external/platforms/kotlin/primitives",
-    "readme": "_external/platforms/kotlin/README.md"
+    "primitivesDir": "_external/platforms/kotlin/primitives"
    },
    {
     "id": "flutter",
@@ -197,8 +184,7 @@
     "index": "_external/platforms/flutter/contracts/index.json",
     "schema": "_external/platforms/flutter/contracts/schema.json",
     "primitives": 6,
-    "primitivesDir": "_external/platforms/flutter/primitives",
-    "readme": "_external/platforms/flutter/README.md"
+    "primitivesDir": "_external/platforms/flutter/primitives"
    },
    {
     "id": "react-native",
@@ -207,14 +193,8 @@
     "index": "_external/platforms/react-native/contracts/index.json",
     "schema": "_external/platforms/react-native/contracts/schema.json",
     "primitives": 6,
-    "primitivesDir": "_external/platforms/react-native/primitives",
-    "readme": "_external/platforms/react-native/README.md"
+    "primitivesDir": "_external/platforms/react-native/primitives"
    }
-  ],
-  "guidance": [
-   "_external/platforms/desktop/atlas-desktop-guidance.md",
-   "_external/platforms/embedded/atlas-embedded-notes.md",
-   "_external/platforms/voice/atlas-voice-patterns.md"
   ]
  }
 }

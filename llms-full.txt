@@ -1,10 +1,10 @@
-# Atlas Design 1.67.11, full documentation
+# Atlas Design 1.68.0, full documentation
 
-# Atlas Design 1.67.11: Overview
+# Atlas Design 1.68.0: Overview
 
 What Atlas is and how it is built.
 
-Overview · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Governance](governance.md) · [Platforms](platforms.md) · [Live browser](../../index.html)
+Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
 
 ## Contents
 1. Overview
@@ -21,20 +21,19 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
 - **Tokens, one value each.** 304 primitive, 379 semantic and 473 component tokens across light, dark, high contrast, density and motion.
-- **Readable by AI agents.** `llms.txt`, `llms-full.txt`, a versioned pack and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
-- **The canvas.** Prompt-first page builder: a deterministic offline composer turns a plain prompt into a layout intent and Atlas blocks, validated by the contracts, and exports one HTML file linked to the published Atlas assets.
+- **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
 - **Free and self-contained.** No framework, no build step, no dependency.
 
 ### Get started
 
-1. **Load the assets.** Copy `_core` and `_canvas`, then link the stylesheet, overrides and script in the head.
-2. **Compose with Atlas.** Open the Canvas or a component page, then copy only Atlas classes and `data-*` variants.
+1. **Load the assets.** Copy `_core`, then link the stylesheet, the brand overrides and the script in the head.
+2. **Compose with Atlas.** Open a component page, then copy only Atlas classes and `data-*` variants.
 
-See every component live in [index.html](../../index.html) (double-click it).
+See every component live in [index.html](index.html) (double-click it).
 
-The docs browser has a header blended into the page canvas: no sticky bar, no separate surface colour, no border or shadow band. The brand, six visible links (Overview, Canvas, Foundations, Components, Motion gallery, Accessibility, with the current section marked), an inline search whose results list works from the keyboard (`/` focuses it, arrow keys move, Enter opens the first match, Escape closes) and the theme, density, brand and Font pickers sit up front; at narrow widths the same links wrap in place. New Foundations and Components index pages list every foundation and every component by group. The Font picker switches the docs chrome's body and UI family between ABeeZee (default on this site) and Inter through `data-font` on `<html>`; the exported token default stays Inter for product code and Canvas previews keep it.
+The docs browser has a header blended into the page canvas: no sticky bar, no separate surface colour, no border or shadow band. The brand, five visible links (Overview, Foundations, Components, Motion gallery, Accessibility, with the current section marked), an inline search whose results list works from the keyboard (`/` focuses it, arrow keys move, Enter opens the first match, Escape closes) and the theme, density, brand and Font pickers sit up front; at narrow widths the same links wrap in place. New Foundations and Components index pages list every foundation and every component by group. The Font picker switches the docs chrome's body and UI family between ABeeZee (default on this site) and Inter through `data-font` on `<html>`; the exported token default stays Inter for product code.
 
 ## Machine interface, agent patterns and telemetry
 
@@ -95,7 +94,7 @@ Atlas ships no analytics and makes no network calls by default. The one opt-in c
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page title</title>
   <link rel="stylesheet" href="_core/atlas.css">
-  <link rel="stylesheet" href="_canvas/custom.css">
+  <link rel="stylesheet" href="_core/brands.css">
   <script src="_core/atlas.js"></script> <!-- in head, no defer: applies saved theme, density and brand before first paint -->
 </head>
 <body>
@@ -113,12 +112,12 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.67.11'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.68.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
 | `theme` | `Atlas.theme.set('light' \| 'dark' \| 'auto')` | Shortcut for the theme. Also `get()`, `resolved()` (light or dark after auto) and `toggle()`. |
-| `brand` | `Atlas.brand.set(name)` | Shortcut for `data-brand`. Brand names come from `_canvas/brands.json`. |
+| `brand` | `Atlas.brand.set(name)` | Shortcut for `data-brand`. Brand names come from `_core/brands.json`. |
 | `density` | `Atlas.density.set('compact' \| 'comfortable' \| 'spacious')` | Shortcut for `data-density`. |
 | `toast` | `Atlas.toast(message, { tone, title, duration, action, dismissible, id })` | Shows a toast in the page's toast region. Tones: info, success, warning, danger. |
 | `announce` | `Atlas.announce(message, { politeness: 'polite' \| 'assertive' })` | Reads a message to screen readers through a live region. |
@@ -155,13 +154,12 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 | `_core/atlas.css` | The only stylesheet, in numbered sections. Section 3 (tokens) is generated. | Yes |
 | `_core/atlas.js` | The only script, in numbered sections. Sets `window.Atlas`. | Yes |
 | `_core/assets/fonts/` | ABeeZee, with its SIL Open Font License. | Yes |
-| `_core/atlas.data.js` | The documentation source: component specs, examples and guides as JSON in `window.ATLAS_DATA`. `index.html` renders it live, and the build writes `atlas-<version>.md` and `docs/` from it. | No |
+| `_core/atlas.data.js` | The documentation source: component specs, examples and guides as JSON in `window.ATLAS_DATA`. `index.html` renders it live, and the build checks it. | No |
 | `_core/primitives.json`, `_core/semantics.json` | Every token, in W3C Design Tokens (DTCG) format. The token source. | No |
-| `_core/build.mjs` | Generates the token CSS, the token list, the brand CSS and the documents, and checks the system. | No |
-| `_core/atlas-<version>.md` | The full reference in one file, for AI tools. | No |
-| `_core/docs/` | The same reference split for people: overview, components, tokens, accessibility, governance, platforms, the RFC template, production and integration guides, plus the primitive and semantic audits. | No |
-| `_canvas/custom.css` | Your project's changes, loaded after Atlas so they win. Its brand block is generated. | Yes |
-| `_canvas/brands.json` | Your brands. | No |
+| `_core/build.mjs` | Generates the token CSS, the token list, the brand CSS and the machine files, and checks the system. | No |
+| `_core/docs/` | Hand-written audit records (primitive, semantic, CSS3) and component review notes. | No |
+| `_core/brands.css` | Brand overrides, loaded after Atlas so they win. Its brand block is generated from _core/brands.json. | Yes |
+| `_core/brands.json` | Your brands. | No |
 | `_external/figma/` | Figma variable export: seven JSON files plus README, one JSON per mode (theme light and dark, density comfortable, compact and spacious, motion full and reduced), imported by dragging a collection's files into Figma's Variables view. | No |
 | `_core/contracts/` | Machine-readable component contracts: one JSON per component, plus index.json, schema.json and the validator fixtures. | No |
 | `_core/component-tokens.json` | Tier-3 component tokens in W3C Design Tokens format: scoped aliases to semantic tokens for all 116 components, one token per value. | No |
@@ -170,15 +168,14 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 | `_core/feedback.json` | Feedback cue tokens in W3C Design Tokens format (`atlas.feedback/1`): six haptic patterns with duration and intensity, four opt-in audio cues with duration and tone. | No |
 | `_core/validate.mjs` | Zero-dependency contract validator, CLI and exported validateHtml; run by the build, the CLI and CI. | No |
 | `_external/platforms/` | Generated platform token exports: Swift, Kotlin, Dart, React Native, email static CSS and value tables, embedded and automotive palette and guidance, voice prompt tokens, the resolved JSON and MANIFEST.json. | No |
-| `GOVERNANCE.md`, `PLATFORMS.md`, `.github/pull_request_template.md` | Repo-root pointers to the governance charter and platform matrix, and the one RFC pull request template every change uses. | No |
 
 ---
 
-# Atlas Design 1.67.11: Components
+# Atlas Design 1.68.0: Components
 
 The rules, which component to use, and every component with its markup.
 
-[Overview](overview.md) · Components · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Governance](governance.md) · [Platforms](platforms.md) · [Live browser](../../index.html)
+Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
 
 ## Contents
 1. Rules
@@ -224,7 +221,7 @@ Judge a CSS property by browser support (Baseline status), not by its spec statu
 - Motion layer: every animation and transition in the motion section is built from the motion duration and easing tokens and sits inside `prefers-reduced-motion: no-preference`. The scroll reveal applies only behind `@supports (animation-timeline: view())`, view transitions and `@starting-style` degrade to no transition, and nothing is hidden waiting for an animation, so an unsupported API never blocks input or hides content.
 - In Chromium previews (Figma Make, Lovable, Stitch) the scroll reveal and view transitions look live. Check the same screen in Firefox and Safari before shipping: where the API is missing the content must simply be visible and still.
 
-The CSS3 audit of the stylesheet and script is recorded in the [CSS3 audit](css-audit.md): 12 findings (1 high, 4 medium, 5 low, 2 informational), 8 fixed in CSS or JS, 2 documented as accepted exceptions, 2 verified clean, with the cascade, token, layout, colour, typography, motion, forms, states, browser-support and performance counts behind them.
+The CSS3 audit of the stylesheet and script is recorded in the CSS3 audit (`_core/docs/css-audit.md`): 12 findings (1 high, 4 medium, 5 low, 2 informational), 8 fixed in CSS or JS, 2 documented as accepted exceptions, 2 verified clean, with the cascade, token, layout, colour, typography, motion, forms, states, browser-support and performance counts behind them.
 
 ## Headless primitives
 
@@ -260,7 +257,7 @@ Each specification has a **type**: `component` (a reusable UI element, 116) or `
 
 #### datetime
 
-A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. [See it live](../../index.html#c/datetime).
+A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. [See it live](index.html#c/datetime).
 
 - **Use for:** A moment that needs a date and a time together: pickup, appointment, cutoff.
 - **Not for:** When only a date (date-picker) or only a time (time-picker) is needed.
@@ -290,7 +287,7 @@ Date and time in one row:
 
 #### captcha
 
-The slot for a provider's challenge: a labelled box, the challenge, a refresh control and a status line that states the outcome in words. [See it live](../../index.html#c/captcha).
+The slot for a provider's challenge: a labelled box, the challenge, a refresh control and a status line that states the outcome in words. [See it live](index.html#c/captcha).
 
 - **Use for:** Before an action that must not be automated: sign-up, password reset, payment.
 - **Not for:** As a substitute for server-side rate limiting.
@@ -320,7 +317,7 @@ Unchecked:
 
 #### affix
 
-A text control with a fixed start or end part: a currency code, a unit, a domain. The input keeps .atlas-text-field; the parts are spans. [See it live](../../index.html#c/affix).
+A text control with a fixed start or end part: a currency code, a unit, a domain. The input keeps .atlas-text-field; the parts are spans. [See it live](index.html#c/affix).
 
 - **Use for:** When a unit or prefix is fixed and would otherwise be retyped.
 - **Not for:** For an editable prefix (two fields) or a button inside the field (icon-button).
@@ -349,7 +346,7 @@ Currency at the start:
 
 #### button
 
-Action button with data-variant looks (primary, secondary, ghost, danger, link, inverse, ghost-inverse), or compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger); three sizes and a loading state. [See it live](../../index.html#c/button).
+Action button with data-variant looks (primary, secondary, ghost, danger, link, inverse, ghost-inverse), or compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger); three sizes and a loading state. [See it live](index.html#c/button).
 
 - **Use for:** Any action: submit, save, open a dialog.
 - **Not for:** Navigation to another page (use link).
@@ -372,7 +369,7 @@ Canonical:
 
 #### button-group
 
-Group of related buttons with one label. Not a toolbar: each button stays a tab stop. [See it live](../../index.html#c/button-group).
+Group of related buttons with one label. Not a toolbar: each button stays a tab stop. [See it live](index.html#c/button-group).
 
 - **Use for:** Related actions side by side.
 - **Not for:** Single choice among options (segmented-control).
@@ -398,7 +395,7 @@ Canonical:
 
 #### calendar
 
-Inline month grid for picking one date. Native date input as fallback, APG grid keyboard, min, max, disabled dates, week start and . [See it live](../../index.html#c/calendar).
+Inline month grid for picking one date. Native date input as fallback, APG grid keyboard, min, max, disabled dates, week start and . [See it live](index.html#c/calendar).
 
 - **Use for:** A date is chosen from a visible month, for example booking or scheduling.
 - **Not for:** Far away or known dates where typing is faster (date-picker); ranges (date-range).
@@ -425,7 +422,7 @@ Canonical:
 
 #### checkbox
 
-Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all. [See it live](../../index.html#c/checkbox).
+Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all. [See it live](index.html#c/checkbox).
 
 - **Use for:** Pick any of several; consent.
 - **Not for:** Settings that apply immediately.
@@ -453,7 +450,7 @@ Canonical:
 
 #### color-picker
 
-Colour picker with a saturation and brightness area, hue and opacity sliders, hex field and preset swatches. Fully keyboard operable. [See it live](../../index.html#c/color-picker).
+Colour picker with a saturation and brightness area, hue and opacity sliders, hex field and preset swatches. Fully keyboard operable. [See it live](index.html#c/color-picker).
 
 - **Use for:** Letting people choose any colour (themes, labels, charts), with optional opacity.
 - **Not for:** Choosing among a handful of colours (radio-group of swatches) or a plain native colour input.
@@ -481,7 +478,7 @@ Canonical:
 
 #### combobox
 
-Editable combobox with filtered listbox, select-only variant, async options and chips for multiple. [See it live](../../index.html#c/combobox).
+Editable combobox with filtered listbox, select-only variant, async options and chips for multiple. [See it live](index.html#c/combobox).
 
 - **Use for:** Long, searchable, or multi-value lists.
 - **Not for:** Short fixed lists.
@@ -512,7 +509,7 @@ Canonical:
 
 #### copy-button
 
-Button that copies text to the clipboard, with a selection fallback, then confirms with an icon, label and live-region announcement. [See it live](../../index.html#c/copy-button).
+Button that copies text to the clipboard, with a selection fallback, then confirms with an icon, label and live-region announcement. [See it live](index.html#c/copy-button).
 
 - **Use for:** Letting people copy a code, link, key or command without selecting it.
 - **Not for:** Anything that is not a clipboard copy.
@@ -550,7 +547,7 @@ Text button and icon button:
 
 #### date-picker
 
-Date field with typed entry and a calendar dialog. Range, min/max, locale and calendar system. [See it live](../../index.html#c/date-picker).
+Date field with typed entry and a calendar dialog. Range, min/max, locale and calendar system. [See it live](index.html#c/date-picker).
 
 - **Use for:** Picking dates.
 - **Not for:** Birth dates years back (typed text is faster).
@@ -580,7 +577,7 @@ Canonical:
 
 #### date-range
 
-Inline range calendar with one or two months, optional presets, hover and keyboard preview and a live summary. Start and end submit as two values. [See it live](../../index.html#c/date-range).
+Inline range calendar with one or two months, optional presets, hover and keyboard preview and a live summary. Start and end submit as two values. [See it live](index.html#c/date-range).
 
 - **Use for:** Choosing a period such as a report range or a stay, with the months visible.
 - **Not for:** Typed entry in a compact form (date-picker with range).
@@ -610,7 +607,7 @@ Canonical:
 
 #### error-summary
 
-Region at the top of a form that lists every error as a link to its field. [See it live](../../index.html#c/error-summary).
+Region at the top of a form that lists every error as a link to its field. [See it live](index.html#c/error-summary).
 
 - **Use for:** Forms with more than one error.
 - **Not for:** Single inline error (field).
@@ -638,7 +635,7 @@ Canonical:
 
 #### fab
 
-Floating action button: the one primary action of a screen. Sizes, extended with label, position helper with safe areas, tooltip for icon-only. [See it live](../../index.html#c/fab).
+Floating action button: the one primary action of a screen. Sizes, extended with label, position helper with safe areas, tooltip for icon-only. [See it live](index.html#c/fab).
 
 - **Use for:** The single most important action of a mobile or content screen (create, compose).
 - **Not for:** Several equal actions (button group, toolbar), desktop forms (button).
@@ -668,7 +665,7 @@ Sizes, variants and shapes (icon-only):
 
 #### field
 
-Wrapper that joins label, hint, control, error and counter and wires them with aria-describedby. [See it live](../../index.html#c/field).
+Wrapper that joins label, hint, control, error and counter and wires them with aria-describedby. [See it live](index.html#c/field).
 
 - **Use for:** Every form control.
 - **Not for:** Standalone buttons.
@@ -697,7 +694,7 @@ Canonical:
 
 #### file-upload
 
-File chooser with an additive drop zone, validation, and a file list whose rows outlive the chooser: a type label, uploading, done and failed rows with a retry. [See it live](../../index.html#c/file-upload).
+File chooser with an additive drop zone, validation, and a file list whose rows outlive the chooser: a type label, uploading, done and failed rows with a retry. [See it live](index.html#c/file-upload).
 
 - **Use for:** Attach files.
 - **Not for:** Large resumable uploads.
@@ -727,7 +724,7 @@ Canonical:
 
 #### filter-bar
 
-Row of applied filter chips with remove buttons, an Add filter menu and Clear all. Announces changes, keeps focus, wraps in narrow containers. [See it live](../../index.html#c/filter-bar).
+Row of applied filter chips with remove buttons, an Add filter menu and Clear all. Announces changes, keeps focus, wraps in narrow containers. [See it live](index.html#c/filter-bar).
 
 - **Use for:** Showing and editing the filters applied to a table, list or dashboard.
 - **Not for:** Free text tokens (tag-input), one on/off choice (switch, toggle-button) or a fixed row of toggle pills (filter-pills).
@@ -769,7 +766,7 @@ Canonical:
 
 #### icon-button
 
-Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks. [See it live](../../index.html#c/icon-button).
+Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks. [See it live](index.html#c/icon-button).
 
 - **Use for:** Compact toolbars and row actions.
 - **Not for:** Actions that need a visible text label.
@@ -794,7 +791,7 @@ Canonical:
 
 #### inline-edit
 
-Text that becomes an input in place. Enter or F2 starts editing, Enter saves, Escape cancels, focus returns to the text and the result is announced. [See it live](../../index.html#c/inline-edit).
+Text that becomes an input in place. Enter or F2 starts editing, Enter saves, Escape cancels, focus returns to the text and the result is announced. [See it live](index.html#c/inline-edit).
 
 - **Use for:** Renaming or tweaking a single value in context, such as a title, owner or note.
 - **Not for:** Several related fields, or values that need explicit review before saving.
@@ -822,7 +819,7 @@ Canonical:
 
 #### listbox
 
-Always-visible listbox, single or multiple, with one tab stop and aria-activedescendant. [See it live](../../index.html#c/listbox).
+Always-visible listbox, single or multiple, with one tab stop and aria-activedescendant. [See it live](index.html#c/listbox).
 
 - **Use for:** Visible lists that stay on the page, one selection or several.
 - **Not for:** Compact dropdowns (select) or navigation (tabs, links).
@@ -850,7 +847,7 @@ Canonical:
 
 #### masked-input
 
-Text field that formats input against a pattern (phone, date, card, ID) with caret-safe editing, paste handling and a screen reader hint. [See it live](../../index.html#c/masked-input).
+Text field that formats input against a pattern (phone, date, card, ID) with caret-safe editing, paste handling and a screen reader hint. [See it live](index.html#c/masked-input).
 
 - **Use for:** Fixed-format identifiers: phone, date, card, tax ID, postal code.
 - **Not for:** Free text or numbers that need locale formatting (number-field).
@@ -880,7 +877,7 @@ Canonical:
 
 #### number-field
 
-Numeric input with optional pointer-only steppers, Page Up/Down big step and tabular digits. [See it live](../../index.html#c/number-field).
+Numeric input with optional pointer-only steppers, Page Up/Down big step and tabular digits. [See it live](index.html#c/number-field).
 
 - **Use for:** Quantities and amounts.
 - **Not for:** Codes, account numbers.
@@ -906,7 +903,7 @@ Canonical:
 
 #### password-field
 
-Password input with a show/hide toggle. Paste and password managers always work. [See it live](../../index.html#c/password-field).
+Password input with a show/hide toggle. Paste and password managers always work. [See it live](index.html#c/password-field).
 
 - **Use for:** Sign-in and sign-up.
 - **Not for:** Short one-time codes (pin-input).
@@ -935,7 +932,7 @@ Canonical:
 
 #### pin-input
 
-One-time code and PIN input. One real input behind a cell frame, or split digits. 4 for a card PIN, 6 for a one-time code. [See it live](../../index.html#c/pin-input).
+One-time code and PIN input. One real input behind a cell frame, or split digits. 4 for a card PIN, 6 for a one-time code. [See it live](index.html#c/pin-input).
 
 - **Use for:** OTP and verification codes.
 - **Not for:** Passwords.
@@ -962,7 +959,7 @@ Canonical:
 
 #### passkey-button
 
-A real button for signing in with a passkey, with the states the ceremony goes through and a plain fallback where the browser has no WebAuthn. [See it live](../../index.html#c/passkey-button).
+A real button for signing in with a passkey, with the states the ceremony goes through and a plain fallback where the browser has no WebAuthn. [See it live](index.html#c/passkey-button).
 
 - **Use for:** Signing in, unlocking an app, or approving a transaction with a passkey or the device's own biometric.
 - **Not for:** A password form, a code, or a distinct identity the server cannot hold a public key for. Those are the field, the pin-input and the password-field.
@@ -992,7 +989,7 @@ Canonical: passkey first, above the password:
 
 #### radio-group
 
-Native fieldset of radios with custom paint. Native arrow-key roving. [See it live](../../index.html#c/radio-group).
+Native fieldset of radios with custom paint. Native arrow-key roving. [See it live](index.html#c/radio-group).
 
 - **Use for:** Choose one of 2 to 7.
 - **Not for:** Multiple choice (checkbox).
@@ -1019,7 +1016,7 @@ Canonical:
 
 #### range-slider
 
-One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimum gap, ticks, vertical, form values from native range inputs. [See it live](../../index.html#c/range-slider).
+One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimum gap, ticks, vertical, form values from native range inputs. [See it live](index.html#c/range-slider).
 
 - **Use for:** Choosing a value or an interval on a bounded scale where approximate is fine (price, volume, date window).
 - **Not for:** Exact entry (number-field) or a single native range without extras (slider).
@@ -1053,7 +1050,7 @@ Canonical:
 
 #### rating
 
-Star rating as a native radio group: arrow keys, form value, optional half stars, clearing, read only and a static display form. [See it live](../../index.html#c/rating).
+Star rating as a native radio group: arrow keys, form value, optional half stars, clearing, read only and a static display form. [See it live](index.html#c/rating).
 
 - **Use for:** Collecting or showing a 1 to 5 (or 1 to 10) quality score.
 - **Not for:** Precise numbers (number-field, slider) or yes/no (switch, radio-group).
@@ -1090,7 +1087,7 @@ Canonical:
 
 #### search-field
 
-Search form with glass icon, input and a clear button. Escape clears. [See it live](../../index.html#c/search-field).
+Search form with glass icon, input and a clear button. Escape clears. [See it live](index.html#c/search-field).
 
 - **Use for:** Site or list search.
 - **Not for:** Picking from a fixed list (combobox).
@@ -1117,7 +1114,7 @@ Canonical:
 
 #### segmented-control
 
-Radio group painted as one joined control for choosing one option. [See it live](../../index.html#c/segmented-control).
+Radio group painted as one joined control for choosing one option. [See it live](index.html#c/segmented-control).
 
 - **Use for:** Switch between views or modes.
 - **Not for:** Page navigation (tabs).
@@ -1144,7 +1141,7 @@ Canonical:
 
 #### select
 
-Native select with a CSS chevron. data-appearance picks outline (default), filled or flush. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used. [See it live](../../index.html#c/select).
+Native select with a CSS chevron. data-appearance picks outline (default), filled or flush. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used. [See it live](index.html#c/select).
 
 - **Use for:** Pick one of 5 to 15 options.
 - **Not for:** Searchable lists (combobox).
@@ -1175,7 +1172,7 @@ Canonical:
 
 #### slider
 
-Native range input with fill, output and a dual-thumb variant with numeric alternatives. [See it live](../../index.html#c/slider).
+Native range input with fill, output and a dual-thumb variant with numeric alternatives. [See it live](index.html#c/slider).
 
 - **Use for:** Approximate values in a range.
 - **Not for:** Exact numbers (number-field).
@@ -1203,7 +1200,7 @@ Canonical:
 
 #### split-button
 
-A primary action joined to a menu button. The menu is the Atlas menu with its popover, roving focus and positioner. Optionally remembers the last choice. [See it live](../../index.html#c/split-button).
+A primary action joined to a menu button. The menu is the Atlas menu with its popover, roving focus and positioner. Optionally remembers the last choice. [See it live](index.html#c/split-button).
 
 - **Use for:** One default action plus a few close alternatives, such as Save and Save as draft.
 - **Not for:** Unrelated actions (menu button) or one action (button).
@@ -1238,7 +1235,7 @@ Canonical:
 
 #### switch
 
-On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger. [See it live](../../index.html#c/switch).
+On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger. [See it live](index.html#c/switch).
 
 - **Use for:** Instant settings.
 - **Not for:** Form values submitted later.
@@ -1264,7 +1261,7 @@ Canonical:
 
 #### tag-input
 
-Input that turns entries into removable chips. Add with Enter or comma, remove with Backspace, Delete or the button; duplicate, limit and suggestion rules. [See it live](../../index.html#c/tag-input).
+Input that turns entries into removable chips. Add with Enter or comma, remove with Backspace, Delete or the button; duplicate, limit and suggestion rules. [See it live](index.html#c/tag-input).
 
 - **Use for:** Free-form lists such as recipients, keywords or labels.
 - **Not for:** A small fixed set (checkboxes) or one choice (select, combobox).
@@ -1296,7 +1293,7 @@ Canonical:
 
 #### text-field
 
-Single-line text input for text, email, tel, url, and month or week entry. data-appearance picks outline (default), filled or flush. [See it live](../../index.html#c/text-field).
+Single-line text input for text, email, tel, url, and month or week entry. data-appearance picks outline (default), filled or flush. [See it live](index.html#c/text-field).
 
 - **Use for:** Short free text.
 - **Not for:** Long text (textarea) or passwords (password-field).
@@ -1319,7 +1316,7 @@ Canonical:
 
 #### textarea
 
-Multi-line text input with optional auto-grow and a threshold-announced counter. [See it live](../../index.html#c/textarea).
+Multi-line text input with optional auto-grow and a threshold-announced counter. [See it live](index.html#c/textarea).
 
 - **Use for:** Comments, descriptions.
 - **Not for:** Single-line input.
@@ -1343,7 +1340,7 @@ Canonical:
 
 #### time-picker
 
-Time field in the text-field frame: native time input (default), or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max. [See it live](../../index.html#c/time-picker).
+Time field in the text-field frame: native time input (default), or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max. [See it live](index.html#c/time-picker).
 
 - **Use for:** Picking a time of day with a known step, such as appointments.
 - **Not for:** Durations or free-form timestamps; a date and time together (pair with date-picker).
@@ -1373,7 +1370,7 @@ Canonical (native):
 
 #### toggle-button
 
-Button that holds an on/off state through aria-pressed. Label stays the same in both states. [See it live](../../index.html#c/toggle-button).
+Button that holds an on/off state through aria-pressed. Label stays the same in both states. [See it live](index.html#c/toggle-button).
 
 - **Use for:** A single independent on/off toggle whose label stays the same, such as Bold, Mute or Pin.
 - **Not for:** A setting that saves immediately (use switch), choosing one of several options (use segmented-control or a radio group), or removable filter chips (use filter-bar).
@@ -1398,7 +1395,7 @@ Canonical:
 
 #### transfer-list
 
-Two multi-select listboxes with buttons that move items between them. Select with Space or click, move with Enter, Alt+Arrow or the buttons. [See it live](../../index.html#c/transfer-list).
+Two multi-select listboxes with buttons that move items between them. Select with Space or click, move with Enter, Alt+Arrow or the buttons. [See it live](index.html#c/transfer-list).
 
 - **Use for:** Picking a subset from a moderate list when seeing both the pool and the result matters, such as assigning roles.
 - **Not for:** Choosing one value, or very long lists (use a combobox, tag input or data grid).
@@ -1437,7 +1434,7 @@ Canonical:
 
 #### filter-pills
 
-Single-select row of pills that filters a list. Each pill is a button with aria-pressed; counts live in the button label ("All (8)"). Distinct from filter-bar (applied chips) and segmented-control (radio modes). [See it live](../../index.html#c/filter-pills).
+Single-select row of pills that filters a list. Each pill is a button with aria-pressed; counts live in the button label ("All (8)"). Distinct from filter-bar (applied chips) and segmented-control (radio modes). [See it live](index.html#c/filter-pills).
 
 - **Use for:** Filtering a list by one category at a time with visible result counts.
 - **Not for:** Showing applied filters that are removed one by one (filter-bar), choosing a mode (segmented-control), or toggling a single option (toggle-button).
@@ -1468,7 +1465,7 @@ Categories with counts, All selected:
 
 #### choice-card
 
-Selectable cards in a group, built on native radio inputs in a fieldset. One choice, badge, title and description; the selected state comes from :checked and the keyboard is the native radio arrow keys. [See it live](../../index.html#c/choice-card).
+Selectable cards in a group, built on native radio inputs in a fieldset. One choice, badge, title and description; the selected state comes from :checked and the keyboard is the native radio arrow keys. [See it live](index.html#c/choice-card).
 
 - **Use for:** Choosing one option from a few rich options such as plans, account types or delivery methods.
 - **Not for:** Multiple selection (checkbox), long lists (radio-group or select), or switching views (tabs).
@@ -1518,7 +1515,7 @@ Plan cards, one selected:
 
 #### output
 
-A calculated or result value in the native <output> element, with an optional label and unit. Changes announce themselves, because <output> carries the status role. [See it live](../../index.html#c/output).
+A calculated or result value in the native <output> element, with an optional label and unit. Changes announce themselves, because <output> carries the status role. [See it live](index.html#c/output).
 
 - **Use for:** A value computed from form inputs, such as a total, tax or converted amount.
 - **Not for:** A static metric on a dashboard: use stat.
@@ -1546,7 +1543,7 @@ Result with label and unit:
 
 #### footer
 
-Page footer: a row of links, an optional legal line, and a top rule. <footer> at body level is the contentinfo landmark. [See it live](../../index.html#c/footer).
+Page footer: a row of links, an optional legal line, and a top rule. <footer> at body level is the contentinfo landmark. [See it live](index.html#c/footer).
 
 - **Use for:** Close a page with secondary navigation and legal text.
 - **Not for:** For actions after a form (button-group) or site navigation (navbar).
@@ -1579,7 +1576,7 @@ Links and legal line:
 
 #### coachmark
 
-Anchored bubble that points at one control: a step counter, a title, a body and its actions. Place it against the element it describes. [See it live](../../index.html#c/coachmark).
+Anchored bubble that points at one control: a step counter, a title, a body and its actions. Place it against the element it describes. [See it live](index.html#c/coachmark).
 
 - **Use for:** Teach one control the first time it matters.
 - **Not for:** For a hover hint (tooltip) or a multi-step walkthrough (tour).
@@ -1611,7 +1608,7 @@ Pointing down at a control:
 
 #### accordion
 
-Stack of expandable sections on native <details>. Exclusive groups with the name attribute. Height animation where supported. [See it live](../../index.html#c/accordion).
+Stack of expandable sections on native <details>. Exclusive groups with the name attribute. Height animation where supported. [See it live](index.html#c/accordion).
 
 - **Use for:** Long related content, FAQs.
 - **Not for:** A single show/hide (disclosure).
@@ -1645,7 +1642,7 @@ Basic:
 
 #### alert
 
-Inline message with a tone, icon and text. Tone via data-tone (info, success, warning, danger, neutral, brand); appearance via data-appearance: surface (default, neutral surface with a tone edge bar), soft (tone wash), solid (tone fill) or outline (tone outline on the page). Static by default; add role only when it appears dynamically. [See it live](../../index.html#c/alert).
+Inline message with a tone, icon and text. Tone via data-tone (info, success, warning, danger, neutral, brand); appearance via data-appearance: surface (default, neutral surface with a tone edge bar), soft (tone wash), solid (tone fill) or outline (tone outline on the page). Static by default; add role only when it appears dynamically. [See it live](index.html#c/alert).
 
 - **Use for:** Contextual message inside content.
 - **Not for:** Site-wide notices (banner), transient feedback (toast).
@@ -1678,7 +1675,7 @@ Basic:
 
 #### alert-dialog
 
-Modal alertdialog for confirmations. Focus starts on the least destructive action; description is required. [See it live](../../index.html#c/alert-dialog).
+Modal alertdialog for confirmations. Focus starts on the least destructive action; description is required. [See it live](index.html#c/alert-dialog).
 
 - **Use for:** Confirm destructive or irreversible actions (3.3.4).
 - **Not for:** Forms or rich content (dialog).
@@ -1712,7 +1709,7 @@ Basic:
 
 #### banner
 
-Persistent page-level notice across the width of a page or section. Tone via data-tone (brand, neutral, info, success, warning, danger); appearance via data-appearance: surface (default), soft or solid. Optional dismiss. Not the banner landmark. [See it live](../../index.html#c/banner).
+Persistent page-level notice across the width of a page or section. Tone via data-tone (brand, neutral, info, success, warning, danger); appearance via data-appearance: surface (default), soft or solid. Optional dismiss. Not the banner landmark. [See it live](index.html#c/banner).
 
 - **Use for:** Page-wide announcements.
 - **Not for:** Messages tied to a form field or card (alert).
@@ -1742,7 +1739,7 @@ Basic:
 
 #### bottom-navigation
 
-Bottom navigation bar of 3 to 5 top-level destinations for small screens: active state, badges, safe-area inset, optional hide on large screens. [See it live](../../index.html#c/bottom-navigation).
+Bottom navigation bar of 3 to 5 top-level destinations for small screens: active state, badges, safe-area inset, optional hide on large screens. [See it live](index.html#c/bottom-navigation).
 
 - **Use for:** Primary navigation between 3 to 5 top-level views on phones and small tablets.
 - **Not for:** Page-level tabs (tabs), long menus (sidenav), desktop headers (navbar).
@@ -1776,7 +1773,7 @@ Four destinations (contained preview):
 
 #### bottom-sheet
 
-Sheet that rises from the bottom in a native dialog: modal or non-modal, drag handle, optional snap heights, safe-area aware. Centred dialog from 48rem. [See it live](../../index.html#c/bottom-sheet).
+Sheet that rises from the bottom in a native dialog: modal or non-modal, drag handle, optional snap heights, safe-area aware. Centred dialog from 48rem. [See it live](index.html#c/bottom-sheet).
 
 - **Use for:** Mobile-first secondary tasks and choices that should keep the page context visible.
 - **Not for:** Primary navigation, long forms, or desktop-only layouts (use dialog or drawer).
@@ -1815,7 +1812,7 @@ Modal:
 
 #### breadcrumb
 
-Location trail in a nav landmark. Last item is the current page. Separators are decorative CSS and mirror in . [See it live](../../index.html#c/breadcrumb).
+Location trail in a nav landmark. Last item is the current page. Separators are decorative CSS and mirror in . [See it live](index.html#c/breadcrumb).
 
 - **Use for:** Deep hierarchies.
 - **Not for:** Flat sites.
@@ -1845,7 +1842,7 @@ Basic:
 
 #### command-palette
 
-Command palette on native <dialog>: search input with listbox results, groups, filtering, empty state, optional Ctrl/Cmd+K hotkey, aria-activedescendant. [See it live](../../index.html#c/command-palette).
+Command palette on native <dialog>: search input with listbox results, groups, filtering, empty state, optional Ctrl/Cmd+K hotkey, aria-activedescendant. [See it live](index.html#c/command-palette).
 
 - **Use for:** Many commands or destinations that power users reach by typing.
 - **Not for:** Picking a form value (combobox, select), a short action list (menu).
@@ -1889,7 +1886,7 @@ Basic with groups, icons, shortcuts and Ctrl/Cmd+K:
 
 #### context-menu
 
-Menu opened at the pointer by right-click, at the focused element by Shift+F10 or the Menu key, and by long press on touch. Reuses the menu surface. [See it live](../../index.html#c/context-menu).
+Menu opened at the pointer by right-click, at the focused element by Shift+F10 or the Menu key, and by long press on touch. Reuses the menu surface. [See it live](index.html#c/context-menu).
 
 - **Use for:** Secondary, object-specific actions in editors, file lists and canvases.
 - **Not for:** Primary actions, navigation, or anything only reachable by right-click.
@@ -1923,7 +1920,7 @@ Basic: right-click, Shift+F10 or long press:
 
 #### dialog
 
-Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener. data-tone adds a confirmation accent on the top edge and title; data-appearance picks elevated (default) or flat. [See it live](../../index.html#c/dialog).
+Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener. data-tone adds a confirmation accent on the top edge and title; data-appearance picks elevated (default) or flat. [See it live](index.html#c/dialog).
 
 - **Use for:** Focused task or decision that blocks the page.
 - **Not for:** Non-blocking info (popover/toast) or destructive confirm (alert-dialog).
@@ -1961,7 +1958,7 @@ Basic:
 
 #### disclosure
 
-Single show/hide control: <details> or a button with aria-expanded controlling a region. [See it live](../../index.html#c/disclosure).
+Single show/hide control: <details> or a button with aria-expanded controlling a region. [See it live](index.html#c/disclosure).
 
 - **Use for:** One optional block of content.
 - **Not for:** Groups of sections (accordion).
@@ -1989,7 +1986,7 @@ Basic:
 
 #### drawer
 
-Side or bottom panel. Modal variant is a <dialog>; non-modal variant is a popover and is not a dialog. [See it live](../../index.html#c/drawer).
+Side or bottom panel. Modal variant is a <dialog>; non-modal variant is a popover and is not a dialog. [See it live](index.html#c/drawer).
 
 - **Use for:** Secondary tasks, filters, detail panels.
 - **Not for:** Primary navigation (sidenav).
@@ -2024,7 +2021,7 @@ Basic:
 
 #### hover-card
 
-Rich preview popover on hover and keyboard focus with delays. Dismiss with Escape, hoverable, never traps focus. The trigger link is the alternative. [See it live](../../index.html#c/hover-card).
+Rich preview popover on hover and keyboard focus with delays. Dismiss with Escape, hoverable, never traps focus. The trigger link is the alternative. [See it live](index.html#c/hover-card).
 
 - **Use for:** A short preview of a person, team or object behind a link, for pointer and keyboard users.
 - **Not for:** Content users need (use popover), touch flows (toggletip), short text hints (tooltip).
@@ -2060,7 +2057,7 @@ Basic:
 
 #### lightbox
 
-Full-screen image viewer in a native dialog: previous and next, zoom, caption, arrow keys, preloading, focus returns to the thumbnail. [See it live](../../index.html#c/lightbox).
+Full-screen image viewer in a native dialog: previous and next, zoom, caption, arrow keys, preloading, focus returns to the thumbnail. [See it live](index.html#c/lightbox).
 
 - **Use for:** Enlarging photos and screenshots from a gallery or article.
 - **Not for:** Slideshows of content (carousel), video, or documents (open the file).
@@ -2107,7 +2104,7 @@ Gallery:
 
 #### link
 
-Text link with a retained underline, hover and visited options, subtle and inverse variants, external-link icon with hidden text. [See it live](../../index.html#c/link).
+Text link with a retained underline, hover and visited options, subtle and inverse variants, external-link icon with hidden text. [See it live](index.html#c/link).
 
 - **Use for:** Navigation to another location.
 - **Not for:** Actions (button).
@@ -2132,7 +2129,7 @@ Basic:
 
 #### menu
 
-Action menu (menu button) on popover with roving focus, typeahead, submenus and -aware arrows. Not for site navigation. [See it live](../../index.html#c/menu).
+Action menu (menu button) on popover with roving focus, typeahead, submenus and -aware arrows. Not for site navigation. [See it live](index.html#c/menu).
 
 - **Use for:** A short list of actions on one object.
 - **Not for:** Site navigation, selection of a value (select/combobox).
@@ -2165,7 +2162,7 @@ Basic:
 
 #### menubar
 
-Horizontal bar of menu triggers (File, Edit, View) with roving tabindex, arrows between triggers, submenus, typeahead and -aware keys. [See it live](../../index.html#c/menubar).
+Horizontal bar of menu triggers (File, Edit, View) with roving tabindex, arrows between triggers, submenus, typeahead and -aware keys. [See it live](index.html#c/menubar).
 
 - **Use for:** Desktop-style application command bars with several menus.
 - **Not for:** Site navigation, a single menu (use menu), mobile primary navigation.
@@ -2208,7 +2205,7 @@ Basic:
 
 #### meter
 
-Scalar measurement in a known range on native meter, with low, high and optimum tones from status tokens, a text value and a status word. Not task progress. [See it live](../../index.html#c/meter).
+Scalar measurement in a known range on native meter, with low, high and optimum tones from status tokens, a text value and a status word. Not task progress. [See it live](index.html#c/meter).
 
 - **Use for:** Disk use, scores, password strength, any value in a known range.
 - **Not for:** A task that finishes (progress, progress-circle).
@@ -2240,7 +2237,7 @@ Canonical:
 
 #### navbar
 
-Site header with links, per-item disclosure submenus, a megamenu panel and a mobile drawer with nested groups. Disclosure navigation, never ARIA menu roles. [See it live](../../index.html#c/navbar).
+Site header with links, per-item disclosure submenus, a megamenu panel and a mobile drawer with nested groups. Disclosure navigation, never ARIA menu roles. [See it live](index.html#c/navbar).
 
 - **Use for:** Top-level site navigation.
 - **Not for:** Action lists (menu).
@@ -2284,7 +2281,7 @@ Basic:
 
 #### navigation-rail
 
-Vertical rail of 3 to 7 destinations: icon with a short label, active indicator, badges. Expands to a full side navigation; icon-only variant gets tooltips. [See it live](../../index.html#c/navigation-rail).
+Vertical rail of 3 to 7 destinations: icon with a short label, active indicator, badges. Expands to a full side navigation; icon-only variant gets tooltips. [See it live](index.html#c/navigation-rail).
 
 - **Use for:** Primary navigation for tablet and desktop apps with a few top-level areas.
 - **Not for:** Phones (bottom-navigation), deep hierarchies (sidenav), page sections (toc).
@@ -2319,7 +2316,7 @@ Basic with badges:
 
 #### pagination
 
-Page navigation of links or buttons with aria-current on the current page. Optional client-side paging with announcement. [See it live](../../index.html#c/pagination).
+Page navigation of links or buttons with aria-current on the current page. Optional client-side paging with announcement. [See it live](index.html#c/pagination).
 
 - **Use for:** Paged lists and tables.
 - **Not for:** Wizard steps (stepper).
@@ -2354,7 +2351,7 @@ Basic:
 
 #### popover
 
-Anchored panel on native popover: Esc and light dismiss for free, JS positioner with flip and . [See it live](../../index.html#c/popover).
+Anchored panel on native popover: Esc and light dismiss for free, JS positioner with flip and . [See it live](index.html#c/popover).
 
 - **Use for:** Small anchored content with interaction.
 - **Not for:** Action lists (menu) or plain descriptions (tooltip).
@@ -2386,7 +2383,7 @@ Basic:
 
 #### progress
 
-Progress bar: native <progress> when determinate, role=progressbar div when indeterminate. Text label and value included. [See it live](../../index.html#c/progress).
+Progress bar: native <progress> when determinate, role=progressbar div when indeterminate. Text label and value included. [See it live](index.html#c/progress).
 
 - **Use for:** Operations longer than about a second with known or unknown length.
 - **Not for:** Page loading skeletons.
@@ -2413,7 +2410,7 @@ Basic:
 
 #### progress-circle
 
-Circular progress with the value in the centre: determinate or indeterminate, three sizes, tones and chart colours. Static under reduced motion. [See it live](../../index.html#c/progress-circle).
+Circular progress with the value in the centre: determinate or indeterminate, three sizes, tones and chart colours. Static under reduced motion. [See it live](index.html#c/progress-circle).
 
 - **Use for:** Compact progress for an upload, export or score ring.
 - **Not for:** Wide layouts where a bar reads better (progress) or a plain loading state (spinner).
@@ -2444,7 +2441,7 @@ Canonical:
 
 #### sidenav
 
-Vertical navigation of links with collapsible groups and an optional icon rail. Collapse state is exposed through an event. [See it live](../../index.html#c/sidenav).
+Vertical navigation of links with collapsible groups and an optional icon rail. Collapse state is exposed through an event. [See it live](index.html#c/sidenav).
 
 - **Use for:** Section navigation in app shells.
 - **Not for:** Hierarchies with many levels (tree-view).
@@ -2480,7 +2477,7 @@ Basic:
 
 #### skeleton
 
-Placeholder blocks that hold layout while content loads. Container is aria-busy; blocks are hidden from AT; no shimmer under reduced motion. [See it live](../../index.html#c/skeleton).
+Placeholder blocks that hold layout while content loads. Container is aria-busy; blocks are hidden from AT; no shimmer under reduced motion. [See it live](index.html#c/skeleton).
 
 - **Use for:** Content areas with known layout.
 - **Not for:** Unknown layout (spinner).
@@ -2508,7 +2505,7 @@ Basic:
 
 #### skip-link
 
-First element on the page; hidden until focused, then jumps past repeated navigation to the main content. [See it live](../../index.html#c/skip-link).
+First element on the page; hidden until focused, then jumps past repeated navigation to the main content. [See it live](index.html#c/skip-link).
 
 - **Use for:** Every page with repeated header navigation.
 - **Not for:** Never skip it.
@@ -2545,7 +2542,7 @@ Basic: click the first sentence, then press Tab:
 
 #### spinner
 
-Loading indicator with visually hidden text. Becomes a static pulse under reduced motion. [See it live](../../index.html#c/spinner).
+Loading indicator with visually hidden text. Becomes a static pulse under reduced motion. [See it live](index.html#c/spinner).
 
 - **Use for:** Short unknown-length waits, inside buttons or small areas.
 - **Not for:** Long operations (progress).
@@ -2569,7 +2566,7 @@ Basic:
 
 #### stepper
 
-Wizard progress as an ordered list. State uses marker shape and text, not colour alone. Horizontal or vertical. The wizard variant makes each step a button that switches its panel (aria-current="step", aria-controls, panels with hidden); it is a stepper, not tabs (never role="tablist"). [See it live](../../index.html#c/stepper).
+Wizard progress as an ordered list. State uses marker shape and text, not colour alone. Horizontal or vertical. The wizard variant makes each step a button that switches its panel (aria-current="step", aria-controls, panels with hidden); it is a stepper, not tabs (never role="tablist"). [See it live](index.html#c/stepper).
 
 - **Use for:** Linear multi-step flows, including a wizard that switches its own panels.
 - **Not for:** Peer views of the same object (tabs); never role="tablist" on a stepper.
@@ -2598,7 +2595,7 @@ Basic:
 
 #### tabs
 
-Tabs (APG): roving focus, automatic or manual activation, arrow keys, vertical orientation, one panel at a time. data-appearance on the root picks underline (default), pills or segmented; data-size picks sm, md or lg. [See it live](../../index.html#c/tabs).
+Tabs (APG): roving focus, automatic or manual activation, arrow keys, vertical orientation, one panel at a time. data-appearance on the root picks underline (default), pills or segmented; data-size picks sm, md or lg. [See it live](index.html#c/tabs).
 
 - **Use for:** Switch between related panels without leaving the page.
 - **Not for:** Navigation between pages.
@@ -2632,7 +2629,7 @@ Basic:
 
 #### toast
 
-Transient status message. Announced via live regions, pauses on hover and focus, never under 6 s, never hides focus. Tone via data-tone; appearance via data-appearance: surface (default), soft or solid. toast() takes tone and appearance options. [See it live](../../index.html#c/toast).
+Transient status message. Announced via live regions, pauses on hover and focus, never under 6 s, never hides focus. Tone via data-tone; appearance via data-appearance: surface (default), soft or solid. toast() takes tone and appearance options. [See it live](index.html#c/toast).
 
 - **Use for:** Brief non-blocking confirmation.
 - **Not for:** Errors needing action, long content.
@@ -2662,7 +2659,7 @@ Basic:
 
 #### toc
 
-On-this-page contents: in-page links with a scrollspy (IntersectionObserver) that sets aria-current="location". Nested, sticky, collapses on small screens. [See it live](../../index.html#c/toc).
+On-this-page contents: in-page links with a scrollspy (IntersectionObserver) that sets aria-current="location". Nested, sticky, collapses on small screens. [See it live](index.html#c/toc).
 
 - **Use for:** Long articles and reference pages where readers jump between sections.
 - **Not for:** Site-wide navigation (use navbar or sidenav), short pages, wizard steps (use stepper).
@@ -2699,7 +2696,7 @@ Basic with nested levels:
 
 #### toggletip
 
-Info button that opens a short status message. Works for touch, keyboard and screen readers; use instead of a tooltip for essential hints. [See it live](../../index.html#c/toggletip).
+Info button that opens a short status message. Works for touch, keyboard and screen readers; use instead of a tooltip for essential hints. [See it live](index.html#c/toggletip).
 
 - **Use for:** Help text that must work on touch.
 - **Not for:** Interactive content (popover).
@@ -2727,7 +2724,7 @@ Basic:
 
 #### toolbar
 
-Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, -aware, horizontal or vertical. [See it live](../../index.html#c/toolbar).
+Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, -aware, horizontal or vertical. [See it live](index.html#c/toolbar).
 
 - **Use for:** Dense sets of related tools.
 - **Not for:** A few buttons.
@@ -2757,7 +2754,7 @@ Basic:
 
 #### tooltip
 
-Short text description for a control on hover and keyboard focus. Dismissible, hoverable, persistent (1.4.13). No interactive content. [See it live](../../index.html#c/tooltip).
+Short text description for a control on hover and keyboard focus. Dismissible, hoverable, persistent (1.4.13). No interactive content. [See it live](index.html#c/tooltip).
 
 - **Use for:** Extra hint for an icon button or truncated text.
 - **Not for:** Anything needed on touch or containing interaction.
@@ -2783,7 +2780,7 @@ Basic:
 
 #### tour
 
-Product tour of coachmarks: one step popover at a time, anchored to a target over a spotlight scrim. Next, Back, Skip, progress dots, focus management, Escape. [See it live](../../index.html#c/tour).
+Product tour of coachmarks: one step popover at a time, anchored to a target over a spotlight scrim. Next, Back, Skip, progress dots, focus management, Escape. [See it live](index.html#c/tour).
 
 - **Use for:** Introducing a new interface or feature to first-time users, on request.
 - **Not for:** Help text that belongs inline (toggletip, field hints), blocking onboarding, or multi-page flows (stepper).
@@ -2827,7 +2824,7 @@ Basic:
 
 #### tree-view
 
-Hierarchical tree (APG): roving focus, expand/collapse with -aware arrows, typeahead, single selection. [See it live](../../index.html#c/tree-view).
+Hierarchical tree (APG): roving focus, expand/collapse with -aware arrows, typeahead, single selection. [See it live](index.html#c/tree-view).
 
 - **Use for:** Deep hierarchies the user browses and selects from.
 - **Not for:** Navigation, short lists.
@@ -2864,7 +2861,7 @@ Basic:
 
 #### export-menu
 
-One control that asks the server for a file in one of a few formats, each with a line on what it is for. [See it live](../../index.html#c/export-menu).
+One control that asks the server for a file in one of a few formats, each with a line on what it is for. [See it live](index.html#c/export-menu).
 
 - **Use for:** A statement or a report the customer takes away in one of a few file formats.
 - **Not for:** One format only: use a plain button. A file the browser already has: use a download link.
@@ -2908,7 +2905,7 @@ Three formats, each with a sentence:
 
 #### row-actions
 
-The contextual actions of one table row behind one compact trigger, with the destructive item last. [See it live](../../index.html#c/row-actions).
+The contextual actions of one table row behind one compact trigger, with the destructive item last. [See it live](index.html#c/row-actions).
 
 - **Use for:** Three or more actions on a row of a table: transfers, invoices, users, documents.
 - **Not for:** One action: use a plain button or icon-button. Right-click only: that is context-menu.
@@ -2965,7 +2962,7 @@ One trigger per row, destructive action last:
 
 #### utility-bar
 
-Slim top strip above the navbar for a phone or email and a short note, on the inverse surface. [See it live](../../index.html#c/utility-bar).
+Slim top strip above the navbar for a phone or email and a short note, on the inverse surface. [See it live](index.html#c/utility-bar).
 
 - **Use for:** A slim contact and context strip at the very top of a marketing page.
 - **Not for:** For dismissible messages (alert or banner).
@@ -2998,7 +2995,7 @@ Phone, email and a short note:
 
 #### show-more
 
-A details element whose summary carries the excerpt and the toggle, so long text opens and closes with no script. [See it live](../../index.html#c/show-more).
+A details element whose summary carries the excerpt and the toggle, so long text opens and closes with no script. [See it live](index.html#c/show-more).
 
 - **Use for:** Long descriptive text that most readers skip.
 - **Not for:** For a list that grows (load-more) or sections that expand one at a time (accordion).
@@ -3029,7 +3026,7 @@ Closed, with the excerpt showing:
 
 #### load-more
 
-The control that appends the next page of a list, with a status line saying how much is shown and how much is left. [See it live](../../index.html#c/load-more).
+The control that appends the next page of a list, with a status line saying how much is shown and how much is left. [See it live](index.html#c/load-more).
 
 - **Use for:** Long lists where the count is unknown up front.
 - **Not for:** When the reader needs to jump to a page (pagination) or the list is short.
@@ -3055,7 +3052,7 @@ More to load:
 
 #### count
 
-A number in a pill: on its own, or pinned to the corner of a control to show how many items are waiting. [See it live](../../index.html#c/count).
+A number in a pill: on its own, or pinned to the corner of a control to show how many items are waiting. [See it live](index.html#c/count).
 
 - **Use for:** A quantity waiting behind a control or a label.
 - **Not for:** For status or category: use badge.
@@ -3078,7 +3075,7 @@ Standalone:
 
 #### avatar
 
-Person or entity image or initials. Initials are hidden; the adjacent name is the text. [See it live](../../index.html#c/avatar).
+Person or entity image or initials. Initials are hidden; the adjacent name is the text. [See it live](index.html#c/avatar).
 
 - **Use for:** Identify people or teams.
 - **Not for:** Content imagery: use figure.
@@ -3103,7 +3100,7 @@ Sizes: small, medium (default), large and extra large:
 
 #### avatar-group
 
-Overlapping avatar stack with group sizes, overlap control, an overflow count that is real text, and an accessible group name. Builds on avatar. [See it live](../../index.html#c/avatar-group).
+Overlapping avatar stack with group sizes, overlap control, an overflow count that is real text, and an accessible group name. Builds on avatar. [See it live](index.html#c/avatar-group).
 
 - **Use for:** Showing who is involved (members, reviewers, attendees) in little space.
 - **Not for:** Selectable people (use a list or tag-input) or one person (avatar).
@@ -3131,7 +3128,7 @@ Canonical:
 
 #### badge
 
-Small status or count label. Meaning is in the text; tone adds icon, border and colour. Variants subtle, solid, outline and ghost (no fill or border, tone text); sizes sm, md, lg. [See it live](../../index.html#c/badge).
+Small status or count label. Meaning is in the text; tone adds icon, border and colour. Variants subtle, solid, outline and ghost (no fill or border, tone text); sizes sm, md, lg. [See it live](index.html#c/badge).
 
 - **Use for:** Show a short status or count next to content.
 - **Not for:** Removable or selectable chips: use tag.
@@ -3165,7 +3162,7 @@ Every tone in every variant (tone is carried by text, icon and border, not fill 
 
 #### card
 
-Surface that groups related content with at most one primary action. Variants outlined, raised, filled, inverse, accent (brand wash) and ghost (no fill or shadow); padding 0, 2, 6 or 8; horizontal or vertical. The title link, or one control in the action row, can open the whole card when data-interactive is set. [See it live](../../index.html#c/card).
+Surface that groups related content with at most one primary action. Variants outlined, raised, filled, inverse, accent (brand wash) and ghost (no fill or shadow); padding 0, 2, 6 or 8; horizontal or vertical. The title link, or one control in the action row, can open the whole card when data-interactive is set. [See it live](index.html#c/card).
 
 - **Use for:** Group a summary with one destination. Meta is for a date or read-time line; interactive is for a card that is one target; inverse is for emphasis on a dark card.
 - **Not for:** Tabular data: use table. Never for a card with several equal actions as one surface.
@@ -3207,7 +3204,7 @@ Outlined, raised and filled variants:
 
 #### carousel
 
-Scroll-snap carousel with required Prev/Next buttons. No auto-rotation. [See it live](../../index.html#c/carousel).
+Scroll-snap carousel with required Prev/Next buttons. No auto-rotation. [See it live](index.html#c/carousel).
 
 - **Use for:** Optional browsing of peer items.
 - **Not for:** Essential content or steps.
@@ -3246,7 +3243,7 @@ One slide per view with figures (previous is disabled on the first slide):
 
 #### chart-frame
 
-Frame for hand-authored SVG charts: dataviz colours, legend, text summary and data table fallback. No chart engine. Examples cover the categorical series, the seven-step sequential and diverging scales, neutral, positive and negative deltas, axis and grid in light, dark and high contrast. [See it live](../../index.html#c/chart-frame).
+Frame for hand-authored SVG charts: dataviz colours, legend, text summary and data table fallback. No chart engine. Examples cover the categorical series, the seven-step sequential and diverging scales, neutral, positive and negative deltas, axis and grid in light, dark and high contrast. [See it live](index.html#c/chart-frame).
 
 - **Use for:** Show a chart with an accessible fallback.
 - **Not for:** Interactive analytics (bring an engine).
@@ -3285,7 +3282,7 @@ Line chart: series differ by colour, marker shape and dash, with direct labels (
 
 #### code-block
 
-Preformatted code with a language label and a copy button. The syntax example exercises every syntax role and a highlighted line; inline code uses color.code.inline-bg, all switching with light, dark and high contrast. [See it live](../../index.html#c/code-block).
+Preformatted code with a language label and a copy button. The syntax example exercises every syntax role and a highlighted line; inline code uses color.code.inline-bg, all switching with light, dark and high contrast. [See it live](index.html#c/code-block).
 
 - **Use for:** Show code or commands.
 - **Not for:** Inline code: use <code>.
@@ -3317,7 +3314,7 @@ HTML with a copy button:
 
 #### data-grid
 
-Interactive grid: roving focus, sort, selection, inline edit and keyboard-accessible column resize. [See it live](../../index.html#c/data-grid).
+Interactive grid: roving focus, sort, selection, inline edit and keyboard-accessible column resize. [See it live](index.html#c/data-grid).
 
 - **Use for:** Spreadsheet-like interaction.
 - **Not for:** Static data tables.
@@ -3381,7 +3378,7 @@ Selectable, sortable, editable and resizable (rows from datasets/team.json):
 
 #### description-list
 
-Term and description pairs. Side by side when the container is wide, stacked when narrow. [See it live](../../index.html#c/description-list).
+Term and description pairs. Side by side when the container is wide, stacked when narrow. [See it live](index.html#c/description-list).
 
 - **Use for:** Key-value details.
 - **Not for:** Many records: table.
@@ -3411,7 +3408,7 @@ Details that sit side by side when there is room and stack when there is not:
 
 #### divider
 
-Horizontal or vertical separator. <hr> when decorative, role=separator when labelled or vertical. [See it live](../../index.html#c/divider).
+Horizontal or vertical separator. <hr> when decorative, role=separator when labelled or vertical. [See it live](index.html#c/divider).
 
 - **Use for:** Separate groups of content.
 - **Not for:** Spacing: use layout gap.
@@ -3440,7 +3437,7 @@ Horizontal: default, subtle and strong:
 
 #### empty-state
 
-Heading, short reason and one primary action for a blank area. [See it live](../../index.html#c/empty-state).
+Heading, short reason and one primary action for a blank area. [See it live](index.html#c/empty-state).
 
 - **Use for:** Empty lists, first-use and no-results.
 - **Not for:** Errors: use alert or error page.
@@ -3468,7 +3465,7 @@ Default: icon, heading, reason and one primary action:
 
 #### figure
 
-Figure with figcaption and fixed aspect ratio. Alt text is required. [See it live](../../index.html#c/figure).
+Figure with figcaption and fixed aspect ratio. Alt text is required. [See it live](index.html#c/figure).
 
 - **Use for:** Images, video and diagrams with captions.
 - **Not for:** Charts: chart-frame.
@@ -3496,7 +3493,7 @@ Aspect ratios: 16:9, 4:3, 1:1 and 3:4:
 
 #### kbd
 
-Inline key display on native <kbd>: single keys, combos, sizes and an optional platform-aware symbol mode with accessible spoken names. [See it live](../../index.html#c/kbd).
+Inline key display on native <kbd>: single keys, combos, sizes and an optional platform-aware symbol mode with accessible spoken names. [See it live](index.html#c/kbd).
 
 - **Use for:** Show a keyboard shortcut or key name inside text, menus, tooltips or help.
 - **Not for:** A clickable control (use button), code samples (use code-block).
@@ -3525,7 +3522,7 @@ Single keys and sizes:
 
 #### list
 
-Plain, divided or bordered list. Interactive rows are links or buttons that fill the row. [See it live](../../index.html#c/list).
+Plain, divided or bordered list. Interactive rows are links or buttons that fill the row. [See it live](index.html#c/list).
 
 - **Use for:** Simple collections.
 - **Not for:** Multi-column data: table.
@@ -3552,7 +3549,7 @@ Plain list:
 
 #### media
 
-Video, audio and embedded content in a consistent frame, with captions, transcripts and a fallback for every format. [See it live](../../index.html#c/media).
+Video, audio and embedded content in a consistent frame, with captions, transcripts and a fallback for every format. [See it live](index.html#c/media).
 
 - **Use for:** Product videos, recorded briefings, podcasts, embedded maps, documents and widgets.
 - **Not for:** Still images: use figure.
@@ -3589,7 +3586,7 @@ Video with sources, captions and a transcript:
 
 #### page-header
 
-Header at the top of main: breadcrumb, optional eyebrow, the page h1, description and actions, with a display size for marketing pages. [See it live](../../index.html#c/page-header).
+Header at the top of main: breadcrumb, optional eyebrow, the page h1, description and actions, with a display size for marketing pages. [See it live](index.html#c/page-header).
 
 - **Use for:** Top of every page.
 - **Not for:** Section headings.
@@ -3617,7 +3614,7 @@ Breadcrumb, title, description and actions:
 
 #### prose
 
-Long-form content (articles, help pages, policies, release notes) written in plain semantic HTML inside one container. [See it live](../../index.html#c/prose).
+Long-form content (articles, help pages, policies, release notes) written in plain semantic HTML inside one container. [See it live](index.html#c/prose).
 
 - **Use for:** Articles, help and policy pages, release notes, terms and conditions.
 - **Not for:** Application screens: use the layout primitives and components.
@@ -3674,7 +3671,7 @@ Article with hgroup, sections, aside, address and footer:
 
 #### quote
 
-Block quotation with its source: a blockquote inside a figure, attributed in the figcaption with cite. [See it live](../../index.html#c/quote).
+Block quotation with its source: a blockquote inside a figure, attributed in the figcaption with cite. [See it live](index.html#c/quote).
 
 - **Use for:** Quoting a person, a document or a customer.
 - **Not for:** Callouts and notes: use alert or banner.
@@ -3702,7 +3699,7 @@ Quote with attribution:
 
 #### sparkline
 
-Tiny inline chart of one series as line, bar or area SVG with a text summary, an optional data table and dataviz series colours. [See it live](../../index.html#c/sparkline).
+Tiny inline chart of one series as line, bar or area SVG with a text summary, an optional data table and dataviz series colours. [See it live](index.html#c/sparkline).
 
 - **Use for:** A compact trend next to a number in a stat, table row or card.
 - **Not for:** Multi-series comparison, axes, tooltips or exploring data (use chart-frame).
@@ -3730,7 +3727,7 @@ Canonical:
 
 #### split-pane
 
-Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical,  safe. [See it live](../../index.html#c/split-pane).
+Two resizable panes divided by a window splitter: drag or arrow keys, Home and End, Enter to collapse, min sizes, horizontal and vertical,  safe. [See it live](index.html#c/split-pane).
 
 - **Use for:** Resizable master-detail, editor plus output, or list plus preview layouts.
 - **Not for:** Fixed layouts (use the layout primitives) or a panel that slides over content (drawer).
@@ -3765,7 +3762,7 @@ Canonical:
 
 #### stat
 
-KPI with label, value and an optional delta that is always written out in words. [See it live](../../index.html#c/stat).
+KPI with label, value and an optional delta that is always written out in words. [See it live](index.html#c/stat).
 
 - **Use for:** Headline metrics.
 - **Not for:** Time series: chart-frame.
@@ -3792,7 +3789,7 @@ KPI with a textual delta (the arrow never carries the meaning alone):
 
 #### table
 
-Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll. data-variant picks bordered or plain; data-size picks sm, md or lg. [See it live](../../index.html#c/table).
+Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll. data-variant picks bordered or plain; data-size picks sm, md or lg. [See it live](index.html#c/table).
 
 - **Use for:** Read-only tabular data.
 - **Not for:** Editable or selectable cells: data-grid.
@@ -3831,7 +3828,7 @@ Sortable columns, numbers end-aligned:
 
 #### tag
 
-Chip for a keyword or filter. Tone via data-tone; appearance via data-appearance (soft default, solid, outline, ghost); sizes sm, md, lg. Removable tags carry a labelled remove button. [See it live](../../index.html#c/tag).
+Chip for a keyword or filter. Tone via data-tone; appearance via data-appearance (soft default, solid, outline, ghost); sizes sm, md, lg. Removable tags carry a labelled remove button. [See it live](index.html#c/tag).
 
 - **Use for:** Show applied filters or keywords.
 - **Not for:** Static status: use badge.
@@ -3858,7 +3855,7 @@ Tones:
 
 #### timeline
 
-Chronological ordered list with decorative markers and <time> values. [See it live](../../index.html#c/timeline).
+Chronological ordered list with decorative markers and <time> values. [See it live](index.html#c/timeline).
 
 - **Use for:** History and activity.
 - **Not for:** Wizard steps: stepper.
@@ -3887,7 +3884,7 @@ Order history with tones and a current step (events from datasets/events.json):
 
 #### notification-row
 
-One thing that happened: icon, title, body, when, unread state and a link, in a list that carries its own unread count. [See it live](../../index.html#c/notification-row).
+One thing that happened: icon, title, body, when, unread state and a link, in a list that carries its own unread count. [See it live](index.html#c/notification-row).
 
 - **Use for:** A notifications centre, an alerts panel, the last few things that happened on an account.
 - **Not for:** A message that interrupts: use toast or alert. A list that never changes: use list.
@@ -3946,7 +3943,7 @@ Two unread rows and one already read:
 
 #### cta-band
 
-Full-width call-to-action band with a heading, one line of text and two actions on the inverse surface. [See it live](../../index.html#c/cta-band).
+Full-width call-to-action band with a heading, one line of text and two actions on the inverse surface. [See it live](index.html#c/cta-band).
 
 - **Use for:** A closing call to action on a marketing page.
 - **Not for:** The top of a page (hero) or a long notice (banner).
@@ -3980,7 +3977,7 @@ Heading, one line and two actions:
 
 #### hero
 
-Page hero with an overline, an h1, a lead paragraph, two actions and an optional metrics slot. [See it live](../../index.html#c/hero).
+Page hero with an overline, an h1, a lead paragraph, two actions and an optional metrics slot. [See it live](index.html#c/hero).
 
 - **Use for:** The top of a marketing page.
 - **Not for:** Inside an app screen: use page-header.
@@ -4029,7 +4026,7 @@ Overline, h1, lead, two actions and metrics:
 
 #### copy-value
 
-One-line monospace value (a DNS TXT record, a reference code) with the existing copy-button beside it. The button announces the copy through the shared polite live region. [See it live](../../index.html#c/copy-value).
+One-line monospace value (a DNS TXT record, a reference code) with the existing copy-button beside it. The button announces the copy through the shared polite live region. [See it live](index.html#c/copy-value).
 
 - **Use for:** Showing a single copyable value such as a DNS TXT record, reference code or API token.
 - **Not for:** Multi-line code or configuration (code-block).
@@ -4057,11 +4054,11 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.67.11: Tokens
+# Atlas Design 1.68.0: Tokens
 
-Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
+Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
-[Overview](overview.md) · [Components](components.md) · Tokens · [Accessibility](accessibility.md) · [Governance](governance.md) · [Platforms](platforms.md) · [Live browser](../../index.html)
+Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
 
 ## Contents
 1. Primitive colours
@@ -5460,7 +5457,7 @@ Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $v
 
 An Atlas expression such as `{space.px16} * {density.scale}`, the clamp on `font.size.fluid-32-40`, or the em formula on the tracking primitives is not a 2025.10 $value: it is declared in `$extensions.atlas.expression { type, formula }` against a typed fallback in `$value` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, compares the emitted CSS declaration of every clamp token with its expression formula so a fluid token cannot be flattened, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under `$extensions.atlas.modes` are an Atlas extension: standard DTCG has no modes.
 
-The interop-safe artifact is [`_external/tokens/atlas-tokens.dtcg.json`](../../_external/tokens/atlas-tokens.dtcg.json): every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example `0.75rem` in compact mode), no expression extension, aliases preserved, and `$deprecated: true` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (`_core/schemas/dtcg-2025.10.json`, with source and SHA-256 in `_core/schemas/README.md`) with the zero-dependency validator `_core/dtcg-schema.mjs`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at `_external/platforms/atlas-tokens.resolved.json` also carries no expressions and includes the resolved typography roles. 30 tokens carry an Atlas expression (25 calc, 1 clamp, 4 em).
+The interop-safe artifact is `_external/tokens/atlas-tokens.dtcg.json`: every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example `0.75rem` in compact mode), no expression extension, aliases preserved, and `$deprecated: true` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (`_core/schemas/dtcg-2025.10.json`, with source and SHA-256 in `_core/schemas/README.md`) with the zero-dependency validator `_core/dtcg-schema.mjs`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at `_external/platforms/atlas-tokens.resolved.json` also carries no expressions and includes the resolved typography roles. 30 tokens carry an Atlas expression (25 calc, 1 clamp, 4 em).
 
 ## Deprecated aliases
 
@@ -6781,11 +6778,11 @@ Total 683 tokens.
 
 ---
 
-# Atlas Design 1.67.11: Accessibility
+# Atlas Design 1.68.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
-[Overview](overview.md) · [Components](components.md) · [Tokens](tokens.md) · Accessibility · [Governance](governance.md) · [Platforms](platforms.md) · [Live browser](../../index.html)
+Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
 
 ## Accessibility
 
@@ -6979,136 +6976,136 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 | Component | Keys |
 |---|---|
-| [show-more](../../index.html#c/show-more) | Tab: Moves to the summary; Enter, Space: Opens and closes the block |
-| [load-more](../../index.html#c/load-more) | Tab: Moves to the button; Enter, Space: Appends the next page |
-| [datetime](../../index.html#c/datetime) | Tab: Moves from the date field to the time field; Typing, arrows: Native date and time editing in the segments |
-| [count](../../index.html#c/count) | None: Not interactive, focus passes through |
-| [footer](../../index.html#c/footer) | Tab: Moves through the links in order |
-| [coachmark](../../index.html#c/coachmark) | Tab: Moves to the card's actions; Enter, Space: Activates the focused action; Escape: Dismisses it, wherever focus is |
-| [captcha](../../index.html#c/captcha) | Tab: Moves to the checkbox, then the refresh control; Space: Toggles the checkbox; Enter: Asks for a new challenge from the refresh control |
-| [affix](../../index.html#c/affix) | Tab: Moves into the input; Typing: Native editing; the affixes are not focus stops |
-| [button](../../index.html#c/button) | Enter, Space: Activate |
-| [button-group](../../index.html#c/button-group) | Tab: Move between buttons |
-| [calendar](../../index.html#c/calendar) | Arrow keys: Move by day or week; Home, End: Start, end of the week; PageUp, PageDown: Previous, next month; Shift+PageUp, Shift+PageDown: Previous, next year; Enter, Space: Select the focused day |
-| [checkbox](../../index.html#c/checkbox) | Space: Toggle |
-| [color-picker](../../index.html#c/color-picker) | ArrowLeft, ArrowRight (area): Saturation -1 or +1 (Shift: 10); ArrowUp, ArrowDown (area): Brightness +1 or -1 (Shift: 10); PageUp, PageDown (area): Brightness +10 or -10; Home, End (area): Saturation 0 or 100; Arrow keys (hue, opacity): Value -1 or +1 (Shift: 10); PageUp, PageDown, Home, End (hue, opacity): Value +10, -10, minimum, maximum; Enter, Escape (hex): Apply the typed value, or revert it |
-| [combobox](../../index.html#c/combobox) | ArrowDown: Open, move to next; ArrowUp: Open on last, move to previous; Alt+ArrowDown: Open without moving; Enter: Select active option; Escape: Close; again clears; Tab: Accept active option, move on; Backspace: Remove last chip when empty (multiple); Type letters: Type-ahead (select-only) |
-| [copy-button](../../index.html#c/copy-button) | Enter, Space: Copy and show the confirmation; focus stays on the button |
-| [date-picker](../../index.html#c/date-picker) | Arrow keys: Day or week (flip in ); Home, End: Start, end of week; PageUp, PageDown: Month; Shift+PageUp/Down: Year; Enter, Space: Select; Escape: Close, focus the button; Alt+ArrowDown: Open from input |
-| [date-range](../../index.html#c/date-range) | Arrow keys: Move by day or week; the preview follows; Home, End: Start, end of the week; PageUp, PageDown: Previous, next month (Shift: year); Enter, Space: Choose the start, then the end; Escape: Cancel a pending range |
-| [error-summary](../../index.html#c/error-summary) | Enter: Follow link, focus the field; Tab: Move between the error links |
-| [fab](../../index.html#c/fab) | Enter / Space: Activate; Escape: Dismiss the tooltip (focus stays); Tab: Focus. The tooltip shows on keyboard focus |
-| [field](../../index.html#c/field) | Tab / Shift+Tab: Move into and out of the control inside; the wrapper itself takes no focus; Enter: Submit the form from a single-line control inside (native) |
-| [file-upload](../../index.html#c/file-upload) | Enter, Space: Open file picker (native); Tab: Move from the chooser to each row's retry and remove buttons |
-| [filter-bar](../../index.html#c/filter-bar) | Tab, Shift+Tab: Move through the chip remove buttons, Add filter and Clear all (one tab stop each); Enter, Space: On a remove button: remove the chip. On Add filter: open the menu. On Clear all: remove every chip; ArrowDown, ArrowUp: On Add filter: open the menu on the first or last item. In the menu: move between items; Enter, Space: On a menu item: add the filter and close the menu; Escape: Close the menu and return focus to Add filter |
-| [icon-button](../../index.html#c/icon-button) | Enter, Space: Activate |
-| [inline-edit](../../index.html#c/inline-edit) | Enter, Space, F2: Start editing from the display button; Enter: Save (Control+Enter in a textarea); Escape: Cancel and restore the previous value; Tab: Move through the input, save and cancel; leaving the editor saves unless data-atlas-blur says otherwise |
-| [listbox](../../index.html#c/listbox) | ArrowUp, ArrowDown: Move; ArrowLeft, ArrowRight: Move when aria-orientation is horizontal (reversed in right-to-left pages); Home, End: First, last; Space: Toggle (multiple) or select; Enter: Select (single); Shift+Arrows: Extend range (multiple); Ctrl+A: Select all (multiple); Type letters: Type-ahead |
-| [masked-input](../../index.html#c/masked-input) | Printable characters: Insert if they fit the next slot; matching literals are swallowed; Backspace, Delete: Delete the neighbouring slot character and re-flow, caret stays beside its neighbours; Ctrl+Backspace, Ctrl+Delete: Delete to the start or end of the value; Ctrl+A then type: Replace the whole value |
-| [number-field](../../index.html#c/number-field) | ArrowUp, ArrowDown: Step; PageUp, PageDown: Big step (data-atlas-big-step, default 10x) |
-| [password-field](../../index.html#c/password-field) | Enter, Space: Toggle visibility (on the button) |
-| [pin-input](../../index.html#c/pin-input) | ArrowLeft, ArrowRight: Move between digits (split); Backspace: Clear and go back (split) |
-| [passkey-button](../../index.html#c/passkey-button) | Enter, Space: Start the passkey ceremony; Tab: Reach the button; it is one stop |
-| [radio-group](../../index.html#c/radio-group) | Arrow keys: Move and select (native); Space: Select focused |
-| [range-slider](../../index.html#c/range-slider) | ArrowRight, ArrowUp: Increase by one step; ArrowLeft, ArrowDown: Decrease by one step; PageUp, PageDown: Increase or decrease by the large step (default a tenth of the range); Home, End: Minimum and maximum (for a thumb, its own limit); Tab: Each thumb is one tab stop |
-| [rating](../../index.html#c/rating) | Tab: Enter the group on the checked star (or the first); ArrowRight, ArrowDown: Next star (next half star with data-allow-half); ArrowLeft, ArrowUp: Previous star; Delete, Backspace: Clear (only with data-atlas-clearable) |
-| [search-field](../../index.html#c/search-field) | Enter: Submit; Escape: Clear the text |
-| [segmented-control](../../index.html#c/segmented-control) | Arrow keys: Move and select; Tab: Enter, leave group |
-| [select](../../index.html#c/select) | Tab / Shift+Tab: Move focus to and from the select; Space, or Alt+ArrowDown: Open the option list; ArrowUp / ArrowDown: Move to the previous or next option; Home / End: First / last option in the open list; A letter or digit: Jump to the next option that starts with it (type-ahead); Enter: Choose the highlighted option and close the list |
-| [slider](../../index.html#c/slider) | Arrow keys: Step; PageUp, PageDown: Big step; Home, End: Min, max |
-| [split-button](../../index.html#c/split-button) | Enter, Space: On the action: run it. On the toggle: open the menu; Alt+ArrowDown: Open the menu from the action; ArrowDown, ArrowUp: On the toggle: open at first or last item. In the menu: move; Escape: Close the menu and return focus to the toggle |
-| [switch](../../index.html#c/switch) | Space: Toggle |
-| [tag-input](../../index.html#c/tag-input) | Enter, comma: Add the typed value as a chip; Backspace (empty input): Remove the last chip; ArrowLeft at caret start: Move focus to the last chip; ArrowLeft, ArrowRight on a chip: Move between chips; past the last returns to the input; Delete, Backspace on a chip: Remove it and focus the next chip or the input; ArrowDown, ArrowUp: Open suggestions, move the highlight; Escape: Close suggestions |
-| [text-field](../../index.html#c/text-field) | Tab / Shift+Tab: Move focus into and out of the field; Enter: Submit the form the field is in; a single-line field never takes a newline; ArrowLeft / ArrowRight, Home / End: Move the caret; Ctrl+A, then type: Replace the whole value |
-| [textarea](../../index.html#c/textarea) | Tab / Shift+Tab: Move focus into and out of the textarea; Enter: Insert a newline; it never submits the form; ArrowUp / ArrowDown, Home / End: Move the caret through the text |
-| [time-picker](../../index.html#c/time-picker) | ArrowDown, ArrowUp: Open the list, then move the highlight; PageDown, PageUp: Move the highlight by six options; Enter: Choose the highlighted option, or commit the typed time; Escape: Close the list, or restore the last value; Tab: Close the list and commit the typed time; Ctrl/Cmd+A: Select all in the input; Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z: Undo and redo typing |
-| [toggle-button](../../index.html#c/toggle-button) | Enter, Space: Toggle |
-| [transfer-list](../../index.html#c/transfer-list) | ArrowDown, ArrowUp, Home, End, PageUp, PageDown: Move focus within the list; Space: Toggle the focused option; Shift+ArrowDown, Shift+ArrowUp, Shift+Space: Extend the selection as a range; Ctrl+A: Select all enabled options (again to clear); Enter: Move the selected options (or the focused one) to the other list; Alt+ArrowRight, Alt+ArrowLeft, Alt+ArrowDown, Alt+ArrowUp: Move the selected options (or the focused one) to the other list in that direction (right and left side by side, down and up when stacked; reversed in right-to-left pages); Escape: Clear the selection; Characters: Jump to the next option starting with them |
-| [accordion](../../index.html#c/accordion) | Enter / Space: Toggle section; ArrowDown / ArrowUp: Next / previous header; Home / End: First / last header |
-| [alert](../../index.html#c/alert) | Enter / Space: Activate dismiss button |
-| [alert-dialog](../../index.html#c/alert-dialog) | Tab / Shift+Tab: Cycle inside dialog; Escape: Cancel (unless data-atlas-escape="block") |
-| [banner](../../index.html#c/banner) | Enter / Space: Activate dismiss |
-| [bottom-navigation](../../index.html#c/bottom-navigation) | Tab / Shift+Tab: Move between destinations; Enter: Follow the link (button items: Enter or Space) |
-| [bottom-sheet](../../index.html#c/bottom-sheet) | Tab / Shift+Tab: Cycle through the controls inside (modal: trapped by the browser); Escape: Close the sheet, focus returns to the opener; ArrowUp / ArrowDown (on the handle button): Next taller / shorter snap height; Home / End (on the handle button): Shortest / tallest snap height; Enter / Space (on the handle button): Cycle to the next snap height |
-| [breadcrumb](../../index.html#c/breadcrumb) | Enter: Follow link |
-| [command-palette](../../index.html#c/command-palette) | Ctrl+K / Cmd+K (opt-in): Open or close the palette from anywhere; Type: Filter results; first result becomes active; ArrowDown / ArrowUp: Next / previous result (wraps); PageDown / PageUp: Move five results; Enter: Run the active result and close; Escape: Close, focus returns to the opener; Tab: Stays inside the dialog |
-| [context-menu](../../index.html#c/context-menu) | Shift+F10 / Menu key: Open the menu at the focused element and focus the first item; ArrowDown / ArrowUp: Next / previous item (wraps); Home / End: First / last item; Type a character: Typeahead to an item; Arrow toward inline-end: Open a submenu; Arrow toward inline-start: Close the submenu, focus its opener; Enter / Space: Activate the item and close the menu; Escape: Close the menu, focus returns to where it was; Tab: Close the menu and continue from the region |
-| [dialog](../../index.html#c/dialog) | Tab / Shift+Tab: Cycle inside dialog (page is inert); Escape: Close; focus returns to opener |
-| [disclosure](../../index.html#c/disclosure) | Enter / Space: Toggle |
-| [drawer](../../index.html#c/drawer) | Escape: Close; focus returns to the opener |
-| [hover-card](../../index.html#c/hover-card) | Tab (to trigger): Focus the trigger; the card opens; Tab (from trigger): Move into the card links and buttons, then on; Escape: Close the card, focus stays; Enter (on trigger): Follow the link (the keyboard alternative) |
-| [lightbox](../../index.html#c/lightbox) | Arrow toward inline-end / inline-start: Next / previous image (not while zoomed with focus on the image: then they scroll); Home / End: First / last image; + / - / 0: Zoom in / zoom out / reset; Tab / Shift+Tab: Move between the controls (trapped in the dialog); Escape: Close the viewer, focus returns to the current thumbnail |
-| [link](../../index.html#c/link) | Enter: Follow link |
-| [menu](../../index.html#c/menu) | Enter / Space / ArrowDown: Open, focus first item; ArrowUp (on trigger): Open, focus last item; ArrowDown / ArrowUp: Next / previous item (wraps); Home / End: First / last item; Type a character: Typeahead; Arrow toward inline-end: Open submenu; Arrow toward inline-start: Close submenu; Escape: Close, focus returns to trigger; Tab: Close, focus moves on |
-| [menubar](../../index.html#c/menubar) | Arrow toward inline-end / inline-start: Next / previous trigger (wraps). While a menu is open, moves to the next menu and opens it; ArrowDown / Enter / Space: Open the menu, focus first item; ArrowUp: Open the menu, focus last item; Home / End: First / last trigger; Type a character: Typeahead to a trigger; Arrow toward inline-end (in menu): Open submenu, or next menu if the item has none; Arrow toward inline-start (in menu): Close submenu, or previous menu from a top-level menu; Escape: Close the menu, focus returns to its trigger; Tab: Close the menu and leave the bar |
-| [meter](../../index.html#c/meter) | Tab: Passes over the meter: it is not interactive |
-| [navbar](../../index.html#c/navbar) | Enter / Space: Toggle submenu, megamenu or drawer group; Escape: Close open submenu, megamenu or mobile menu; focus returns to its button; Tab: Natural order; closes a panel when focus leaves it; None: Hover-intent never takes over keyboard focus; the same panels open by click, Enter or Space |
-| [navigation-rail](../../index.html#c/navigation-rail) | Tab / Shift+Tab: Move between destinations (one tab stop for the rail with data-atlas-roving); Enter: Follow the link; aria-current moves to it; ArrowDown / ArrowUp (roving): Next / previous destination (wraps); Home / End (roving): First / last destination; Type a character (roving): Typeahead to a destination; Enter / Space (on the toggle): Expand or collapse the rail |
-| [pagination](../../index.html#c/pagination) | Enter / Space: Go to page |
-| [popover](../../index.html#c/popover) | Enter / Space: Toggle from trigger; Escape: Close, focus returns to trigger; Tab: Moves on; the popover closes when focus leaves it (unless focus returns to the trigger) |
-| [progress](../../index.html#c/progress) | Tab: Passes over the bar: it is not interactive |
-| [progress-circle](../../index.html#c/progress-circle) | Tab: Passes over the ring: it is not interactive |
-| [sidenav](../../index.html#c/sidenav) | Enter / Space: Toggle group or collapse; Tab: Move through links |
-| [skeleton](../../index.html#c/skeleton) | None: Not focusable. The blocks are aria-hidden and the container is a busy region |
-| [skip-link](../../index.html#c/skip-link) | Enter: Move focus to main |
-| [spinner](../../index.html#c/spinner) | None: Not focusable. The status text inside it is announced once |
-| [stepper](../../index.html#c/stepper) | Enter: Follow link to a completed step; Tab, Shift+Tab: In the wizard: move through the step buttons, then into the visible panel; Enter, Space: In the wizard: open the panel for the focused step; Arrow toward inline-end / inline-start: In the wizard: open the next / previous step; ArrowDown / ArrowUp: In a vertical wizard: open the next / previous step; Home / End: In the wizard: open the first / last step |
-| [tabs](../../index.html#c/tabs) | Arrow toward inline-end / inline-start: Next / previous tab; ArrowDown / ArrowUp: Next / previous when vertical; Home / End: First / last tab; Enter / Space: Activate (manual mode); Delete: Emit atlas:dismiss on a [data-atlas-closable] tab |
-| [toast](../../index.html#c/toast) | Escape (focus inside toast): Dismiss, focus returns; Tab: Reach action and dismiss buttons |
-| [toc](../../index.html#c/toc) | Tab: Move through the links in reading order (every link is a tab stop); Enter: Follow the link: scroll to the section and update the hash. The current mark follows; Enter / Space (on the summary): Open or close the collapsed list on small screens |
-| [toggletip](../../index.html#c/toggletip) | Enter / Space: Toggle; Escape: Close, focus stays on trigger |
-| [toolbar](../../index.html#c/toolbar) | Arrow toward inline-end / inline-start: Next / previous control (wraps); ArrowDown / ArrowUp: Next / previous when vertical; Home / End: First / last control; Tab: Leaves the toolbar |
-| [tooltip](../../index.html#c/tooltip) | Focus (keyboard): Show; Escape: Hide; Blur: Hide |
-| [tour](../../index.html#c/tour) | Enter / Space: Activate the focused button (Next, Back, Skip); Arrow toward inline-end / inline-start: Next / previous step while focus is in the card; Tab / Shift+Tab: Cycle Skip, Back and Next inside the card; Escape: End the tour, focus returns to the starter |
-| [tree-view](../../index.html#c/tree-view) | ArrowDown / ArrowUp: Next / previous visible item; Arrow toward inline-end: Expand, or move to first child; Arrow toward inline-start: Collapse, or move to parent; Home / End: First / last visible item; *: Expand all siblings; Type a character: Typeahead; Enter: Activate (follows inner link); Space: Select |
-| [avatar](../../index.html#c/avatar) | None: Not interactive, focus passes through. The image or initials are read as an image |
-| [avatar-group](../../index.html#c/avatar-group) | Tab: Passes over the group: it holds no interactive controls |
-| [badge](../../index.html#c/badge) | None: Not interactive, focus passes through. The text and any icon are read in place |
-| [card](../../index.html#c/card) | Tab: The title link (one stop; its hit area is the whole card), then any control in __actions; Enter: Follow the title link |
-| [carousel](../../index.html#c/carousel) | Tab: Viewport, then Prev/Next; Enter, Space: Activate button; Arrow keys: Scroll the focused viewport |
-| [chart-frame](../../index.html#c/chart-frame) | Tab: The plot (role=img with tabindex=0) then the data-table summary; Arrow keys: Scroll the focused plot (the browser's own scrolling); Enter, Space: Open or close the data table (native details) |
-| [code-block](../../index.html#c/code-block) | Enter, Space: Copy (on button); Arrow keys: Scroll pre when focused |
-| [data-grid](../../index.html#c/data-grid) | Arrow keys: Move between cells; Home / End: First / last cell in row; Ctrl+Home / Ctrl+End: First / last cell in grid; PageUp / PageDown: Move by page-size rows; Enter / F2: Edit cell, enter cell widget, or sort header; Escape: Cancel edit or return from widget to cell; Space: Toggle row selection or sort header; Ctrl+A: Select all rows (selectable=multiple); Ctrl+Shift+Left/Right: Resize column (header focused); + / - / 0: Widen, narrow, reset column width (header focused; alternative to Ctrl+Arrow, which macOS reserves) |
-| [description-list](../../index.html#c/description-list) | Tab: Links in the descriptions, one stop each; the list itself is not focusable; Enter: Follow the link |
-| [divider](../../index.html#c/divider) | None: Not interactive, focus passes through |
-| [empty-state](../../index.html#c/empty-state) | Tab: The action (a link or a button); Enter, Space: Activate the action |
-| [figure](../../index.html#c/figure) | None: Not interactive, focus passes through. The image's alt text is the figure's text |
-| [kbd](../../index.html#c/kbd) | None: Not focusable. Displays keys, does not receive them |
-| [layout](../../index.html#c/layout) | None: The containers take no focus; Tab moves through the controls they hold, in DOM order |
-| [list](../../index.html#c/list) | Tab: Move between row links |
-| [media](../../index.html#c/media) | Tab: Move to the player controls; Space: Play or pause (native controls) |
-| [page-header](../../index.html#c/page-header) | Tab: The breadcrumb links, then the action links and buttons, in DOM order; Enter, Space: Follow a link or activate a button |
-| [prose](../../index.html#c/prose) | Tab: Links in the text, in reading order; the container takes no focus; Enter: Follow the link |
-| [quote](../../index.html#c/quote) | None: Not interactive, focus passes through |
-| [sparkline](../../index.html#c/sparkline) | None: Not focusable. The summary is read as an image; a data table, when present, is read with table navigation keys. |
-| [split-pane](../../index.html#c/split-pane) | Tab: Focus the separator (one tab stop); ArrowRight: Side by side: grow the primary pane by one step; ArrowLeft: Side by side: shrink the primary pane by one step; ArrowDown, ArrowUp: Stacked: grow or shrink the primary pane by one step; PageUp, PageDown: Grow or shrink by four steps; Home, End: Primary pane to its minimum or maximum size; Enter: Collapse the primary pane, or restore it (unless data-atlas-collapsible="false") |
-| [stat](../../index.html#c/stat) | None: Not interactive, focus passes through. The value and the delta are text |
-| [table](../../index.html#c/table) | Tab: Focus scroll region, then sort buttons; Enter, Space: Sort column |
-| [tag](../../index.html#c/tag) | Enter, Space: Remove the tag (on the remove button) |
-| [text](../../index.html#c/text) | Tab: Links and any other focusable inline content in the text, in reading order; Enter: Follow the link |
-| [timeline](../../index.html#c/timeline) | None: Not interactive, focus passes through. Times and markers are text |
-| [notification-row](../../index.html#c/notification-row) | Tab: Move through the rows, one stop each; Enter: Open the row's title link |
-| [export-menu](../../index.html#c/export-menu) | Enter, Space, Arrow Down: Open the menu on the first item; Arrow Up, Arrow Down: Move between formats; Escape: Close and return focus to the trigger |
-| [row-actions](../../index.html#c/row-actions) | Enter, Space: Open the row's menu; Arrow Up, Arrow Down: Move between the row's actions; Escape: Close and return focus to the trigger |
-| [utility-bar](../../index.html#c/utility-bar) | Tab: Moves through the phone and email links in DOM order; Enter: Follow the focused link |
-| [cta-band](../../index.html#c/cta-band) | Tab: Moves to the actions in DOM order; Enter, Space: Activate the focused button |
-| [hero](../../index.html#c/hero) | Tab: Moves through the actions in DOM order; Enter, Space: Activate the focused button |
-| [filter-pills](../../index.html#c/filter-pills) | Tab, Shift+Tab: Move through the pills (one tab stop each); Enter, Space: Select the focused pill |
-| [choice-card](../../index.html#c/choice-card) | Arrow keys: Move and select the next / previous card (native radio,  aware); Tab: Enter the group on the checked card and leave the group; Space: Select the focused card |
-| [output](../../index.html#c/output) | None: Not interactive, focus passes through; the value is read when it changes |
-| [copy-value](../../index.html#c/copy-value) | Tab, Shift+Tab: Move to and from the copy button; Enter, Space: Copy the value; focus stays on the button and the result is announced |
+| [show-more](index.html#c/show-more) | Tab: Moves to the summary; Enter, Space: Opens and closes the block |
+| [load-more](index.html#c/load-more) | Tab: Moves to the button; Enter, Space: Appends the next page |
+| [datetime](index.html#c/datetime) | Tab: Moves from the date field to the time field; Typing, arrows: Native date and time editing in the segments |
+| [count](index.html#c/count) | None: Not interactive, focus passes through |
+| [footer](index.html#c/footer) | Tab: Moves through the links in order |
+| [coachmark](index.html#c/coachmark) | Tab: Moves to the card's actions; Enter, Space: Activates the focused action; Escape: Dismisses it, wherever focus is |
+| [captcha](index.html#c/captcha) | Tab: Moves to the checkbox, then the refresh control; Space: Toggles the checkbox; Enter: Asks for a new challenge from the refresh control |
+| [affix](index.html#c/affix) | Tab: Moves into the input; Typing: Native editing; the affixes are not focus stops |
+| [button](index.html#c/button) | Enter, Space: Activate |
+| [button-group](index.html#c/button-group) | Tab: Move between buttons |
+| [calendar](index.html#c/calendar) | Arrow keys: Move by day or week; Home, End: Start, end of the week; PageUp, PageDown: Previous, next month; Shift+PageUp, Shift+PageDown: Previous, next year; Enter, Space: Select the focused day |
+| [checkbox](index.html#c/checkbox) | Space: Toggle |
+| [color-picker](index.html#c/color-picker) | ArrowLeft, ArrowRight (area): Saturation -1 or +1 (Shift: 10); ArrowUp, ArrowDown (area): Brightness +1 or -1 (Shift: 10); PageUp, PageDown (area): Brightness +10 or -10; Home, End (area): Saturation 0 or 100; Arrow keys (hue, opacity): Value -1 or +1 (Shift: 10); PageUp, PageDown, Home, End (hue, opacity): Value +10, -10, minimum, maximum; Enter, Escape (hex): Apply the typed value, or revert it |
+| [combobox](index.html#c/combobox) | ArrowDown: Open, move to next; ArrowUp: Open on last, move to previous; Alt+ArrowDown: Open without moving; Enter: Select active option; Escape: Close; again clears; Tab: Accept active option, move on; Backspace: Remove last chip when empty (multiple); Type letters: Type-ahead (select-only) |
+| [copy-button](index.html#c/copy-button) | Enter, Space: Copy and show the confirmation; focus stays on the button |
+| [date-picker](index.html#c/date-picker) | Arrow keys: Day or week (flip in ); Home, End: Start, end of week; PageUp, PageDown: Month; Shift+PageUp/Down: Year; Enter, Space: Select; Escape: Close, focus the button; Alt+ArrowDown: Open from input |
+| [date-range](index.html#c/date-range) | Arrow keys: Move by day or week; the preview follows; Home, End: Start, end of the week; PageUp, PageDown: Previous, next month (Shift: year); Enter, Space: Choose the start, then the end; Escape: Cancel a pending range |
+| [error-summary](index.html#c/error-summary) | Enter: Follow link, focus the field; Tab: Move between the error links |
+| [fab](index.html#c/fab) | Enter / Space: Activate; Escape: Dismiss the tooltip (focus stays); Tab: Focus. The tooltip shows on keyboard focus |
+| [field](index.html#c/field) | Tab / Shift+Tab: Move into and out of the control inside; the wrapper itself takes no focus; Enter: Submit the form from a single-line control inside (native) |
+| [file-upload](index.html#c/file-upload) | Enter, Space: Open file picker (native); Tab: Move from the chooser to each row's retry and remove buttons |
+| [filter-bar](index.html#c/filter-bar) | Tab, Shift+Tab: Move through the chip remove buttons, Add filter and Clear all (one tab stop each); Enter, Space: On a remove button: remove the chip. On Add filter: open the menu. On Clear all: remove every chip; ArrowDown, ArrowUp: On Add filter: open the menu on the first or last item. In the menu: move between items; Enter, Space: On a menu item: add the filter and close the menu; Escape: Close the menu and return focus to Add filter |
+| [icon-button](index.html#c/icon-button) | Enter, Space: Activate |
+| [inline-edit](index.html#c/inline-edit) | Enter, Space, F2: Start editing from the display button; Enter: Save (Control+Enter in a textarea); Escape: Cancel and restore the previous value; Tab: Move through the input, save and cancel; leaving the editor saves unless data-atlas-blur says otherwise |
+| [listbox](index.html#c/listbox) | ArrowUp, ArrowDown: Move; ArrowLeft, ArrowRight: Move when aria-orientation is horizontal (reversed in right-to-left pages); Home, End: First, last; Space: Toggle (multiple) or select; Enter: Select (single); Shift+Arrows: Extend range (multiple); Ctrl+A: Select all (multiple); Type letters: Type-ahead |
+| [masked-input](index.html#c/masked-input) | Printable characters: Insert if they fit the next slot; matching literals are swallowed; Backspace, Delete: Delete the neighbouring slot character and re-flow, caret stays beside its neighbours; Ctrl+Backspace, Ctrl+Delete: Delete to the start or end of the value; Ctrl+A then type: Replace the whole value |
+| [number-field](index.html#c/number-field) | ArrowUp, ArrowDown: Step; PageUp, PageDown: Big step (data-atlas-big-step, default 10x) |
+| [password-field](index.html#c/password-field) | Enter, Space: Toggle visibility (on the button) |
+| [pin-input](index.html#c/pin-input) | ArrowLeft, ArrowRight: Move between digits (split); Backspace: Clear and go back (split) |
+| [passkey-button](index.html#c/passkey-button) | Enter, Space: Start the passkey ceremony; Tab: Reach the button; it is one stop |
+| [radio-group](index.html#c/radio-group) | Arrow keys: Move and select (native); Space: Select focused |
+| [range-slider](index.html#c/range-slider) | ArrowRight, ArrowUp: Increase by one step; ArrowLeft, ArrowDown: Decrease by one step; PageUp, PageDown: Increase or decrease by the large step (default a tenth of the range); Home, End: Minimum and maximum (for a thumb, its own limit); Tab: Each thumb is one tab stop |
+| [rating](index.html#c/rating) | Tab: Enter the group on the checked star (or the first); ArrowRight, ArrowDown: Next star (next half star with data-allow-half); ArrowLeft, ArrowUp: Previous star; Delete, Backspace: Clear (only with data-atlas-clearable) |
+| [search-field](index.html#c/search-field) | Enter: Submit; Escape: Clear the text |
+| [segmented-control](index.html#c/segmented-control) | Arrow keys: Move and select; Tab: Enter, leave group |
+| [select](index.html#c/select) | Tab / Shift+Tab: Move focus to and from the select; Space, or Alt+ArrowDown: Open the option list; ArrowUp / ArrowDown: Move to the previous or next option; Home / End: First / last option in the open list; A letter or digit: Jump to the next option that starts with it (type-ahead); Enter: Choose the highlighted option and close the list |
+| [slider](index.html#c/slider) | Arrow keys: Step; PageUp, PageDown: Big step; Home, End: Min, max |
+| [split-button](index.html#c/split-button) | Enter, Space: On the action: run it. On the toggle: open the menu; Alt+ArrowDown: Open the menu from the action; ArrowDown, ArrowUp: On the toggle: open at first or last item. In the menu: move; Escape: Close the menu and return focus to the toggle |
+| [switch](index.html#c/switch) | Space: Toggle |
+| [tag-input](index.html#c/tag-input) | Enter, comma: Add the typed value as a chip; Backspace (empty input): Remove the last chip; ArrowLeft at caret start: Move focus to the last chip; ArrowLeft, ArrowRight on a chip: Move between chips; past the last returns to the input; Delete, Backspace on a chip: Remove it and focus the next chip or the input; ArrowDown, ArrowUp: Open suggestions, move the highlight; Escape: Close suggestions |
+| [text-field](index.html#c/text-field) | Tab / Shift+Tab: Move focus into and out of the field; Enter: Submit the form the field is in; a single-line field never takes a newline; ArrowLeft / ArrowRight, Home / End: Move the caret; Ctrl+A, then type: Replace the whole value |
+| [textarea](index.html#c/textarea) | Tab / Shift+Tab: Move focus into and out of the textarea; Enter: Insert a newline; it never submits the form; ArrowUp / ArrowDown, Home / End: Move the caret through the text |
+| [time-picker](index.html#c/time-picker) | ArrowDown, ArrowUp: Open the list, then move the highlight; PageDown, PageUp: Move the highlight by six options; Enter: Choose the highlighted option, or commit the typed time; Escape: Close the list, or restore the last value; Tab: Close the list and commit the typed time; Ctrl/Cmd+A: Select all in the input; Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z: Undo and redo typing |
+| [toggle-button](index.html#c/toggle-button) | Enter, Space: Toggle |
+| [transfer-list](index.html#c/transfer-list) | ArrowDown, ArrowUp, Home, End, PageUp, PageDown: Move focus within the list; Space: Toggle the focused option; Shift+ArrowDown, Shift+ArrowUp, Shift+Space: Extend the selection as a range; Ctrl+A: Select all enabled options (again to clear); Enter: Move the selected options (or the focused one) to the other list; Alt+ArrowRight, Alt+ArrowLeft, Alt+ArrowDown, Alt+ArrowUp: Move the selected options (or the focused one) to the other list in that direction (right and left side by side, down and up when stacked; reversed in right-to-left pages); Escape: Clear the selection; Characters: Jump to the next option starting with them |
+| [accordion](index.html#c/accordion) | Enter / Space: Toggle section; ArrowDown / ArrowUp: Next / previous header; Home / End: First / last header |
+| [alert](index.html#c/alert) | Enter / Space: Activate dismiss button |
+| [alert-dialog](index.html#c/alert-dialog) | Tab / Shift+Tab: Cycle inside dialog; Escape: Cancel (unless data-atlas-escape="block") |
+| [banner](index.html#c/banner) | Enter / Space: Activate dismiss |
+| [bottom-navigation](index.html#c/bottom-navigation) | Tab / Shift+Tab: Move between destinations; Enter: Follow the link (button items: Enter or Space) |
+| [bottom-sheet](index.html#c/bottom-sheet) | Tab / Shift+Tab: Cycle through the controls inside (modal: trapped by the browser); Escape: Close the sheet, focus returns to the opener; ArrowUp / ArrowDown (on the handle button): Next taller / shorter snap height; Home / End (on the handle button): Shortest / tallest snap height; Enter / Space (on the handle button): Cycle to the next snap height |
+| [breadcrumb](index.html#c/breadcrumb) | Enter: Follow link |
+| [command-palette](index.html#c/command-palette) | Ctrl+K / Cmd+K (opt-in): Open or close the palette from anywhere; Type: Filter results; first result becomes active; ArrowDown / ArrowUp: Next / previous result (wraps); PageDown / PageUp: Move five results; Enter: Run the active result and close; Escape: Close, focus returns to the opener; Tab: Stays inside the dialog |
+| [context-menu](index.html#c/context-menu) | Shift+F10 / Menu key: Open the menu at the focused element and focus the first item; ArrowDown / ArrowUp: Next / previous item (wraps); Home / End: First / last item; Type a character: Typeahead to an item; Arrow toward inline-end: Open a submenu; Arrow toward inline-start: Close the submenu, focus its opener; Enter / Space: Activate the item and close the menu; Escape: Close the menu, focus returns to where it was; Tab: Close the menu and continue from the region |
+| [dialog](index.html#c/dialog) | Tab / Shift+Tab: Cycle inside dialog (page is inert); Escape: Close; focus returns to opener |
+| [disclosure](index.html#c/disclosure) | Enter / Space: Toggle |
+| [drawer](index.html#c/drawer) | Escape: Close; focus returns to the opener |
+| [hover-card](index.html#c/hover-card) | Tab (to trigger): Focus the trigger; the card opens; Tab (from trigger): Move into the card links and buttons, then on; Escape: Close the card, focus stays; Enter (on trigger): Follow the link (the keyboard alternative) |
+| [lightbox](index.html#c/lightbox) | Arrow toward inline-end / inline-start: Next / previous image (not while zoomed with focus on the image: then they scroll); Home / End: First / last image; + / - / 0: Zoom in / zoom out / reset; Tab / Shift+Tab: Move between the controls (trapped in the dialog); Escape: Close the viewer, focus returns to the current thumbnail |
+| [link](index.html#c/link) | Enter: Follow link |
+| [menu](index.html#c/menu) | Enter / Space / ArrowDown: Open, focus first item; ArrowUp (on trigger): Open, focus last item; ArrowDown / ArrowUp: Next / previous item (wraps); Home / End: First / last item; Type a character: Typeahead; Arrow toward inline-end: Open submenu; Arrow toward inline-start: Close submenu; Escape: Close, focus returns to trigger; Tab: Close, focus moves on |
+| [menubar](index.html#c/menubar) | Arrow toward inline-end / inline-start: Next / previous trigger (wraps). While a menu is open, moves to the next menu and opens it; ArrowDown / Enter / Space: Open the menu, focus first item; ArrowUp: Open the menu, focus last item; Home / End: First / last trigger; Type a character: Typeahead to a trigger; Arrow toward inline-end (in menu): Open submenu, or next menu if the item has none; Arrow toward inline-start (in menu): Close submenu, or previous menu from a top-level menu; Escape: Close the menu, focus returns to its trigger; Tab: Close the menu and leave the bar |
+| [meter](index.html#c/meter) | Tab: Passes over the meter: it is not interactive |
+| [navbar](index.html#c/navbar) | Enter / Space: Toggle submenu, megamenu or drawer group; Escape: Close open submenu, megamenu or mobile menu; focus returns to its button; Tab: Natural order; closes a panel when focus leaves it; None: Hover-intent never takes over keyboard focus; the same panels open by click, Enter or Space |
+| [navigation-rail](index.html#c/navigation-rail) | Tab / Shift+Tab: Move between destinations (one tab stop for the rail with data-atlas-roving); Enter: Follow the link; aria-current moves to it; ArrowDown / ArrowUp (roving): Next / previous destination (wraps); Home / End (roving): First / last destination; Type a character (roving): Typeahead to a destination; Enter / Space (on the toggle): Expand or collapse the rail |
+| [pagination](index.html#c/pagination) | Enter / Space: Go to page |
+| [popover](index.html#c/popover) | Enter / Space: Toggle from trigger; Escape: Close, focus returns to trigger; Tab: Moves on; the popover closes when focus leaves it (unless focus returns to the trigger) |
+| [progress](index.html#c/progress) | Tab: Passes over the bar: it is not interactive |
+| [progress-circle](index.html#c/progress-circle) | Tab: Passes over the ring: it is not interactive |
+| [sidenav](index.html#c/sidenav) | Enter / Space: Toggle group or collapse; Tab: Move through links |
+| [skeleton](index.html#c/skeleton) | None: Not focusable. The blocks are aria-hidden and the container is a busy region |
+| [skip-link](index.html#c/skip-link) | Enter: Move focus to main |
+| [spinner](index.html#c/spinner) | None: Not focusable. The status text inside it is announced once |
+| [stepper](index.html#c/stepper) | Enter: Follow link to a completed step; Tab, Shift+Tab: In the wizard: move through the step buttons, then into the visible panel; Enter, Space: In the wizard: open the panel for the focused step; Arrow toward inline-end / inline-start: In the wizard: open the next / previous step; ArrowDown / ArrowUp: In a vertical wizard: open the next / previous step; Home / End: In the wizard: open the first / last step |
+| [tabs](index.html#c/tabs) | Arrow toward inline-end / inline-start: Next / previous tab; ArrowDown / ArrowUp: Next / previous when vertical; Home / End: First / last tab; Enter / Space: Activate (manual mode); Delete: Emit atlas:dismiss on a [data-atlas-closable] tab |
+| [toast](index.html#c/toast) | Escape (focus inside toast): Dismiss, focus returns; Tab: Reach action and dismiss buttons |
+| [toc](index.html#c/toc) | Tab: Move through the links in reading order (every link is a tab stop); Enter: Follow the link: scroll to the section and update the hash. The current mark follows; Enter / Space (on the summary): Open or close the collapsed list on small screens |
+| [toggletip](index.html#c/toggletip) | Enter / Space: Toggle; Escape: Close, focus stays on trigger |
+| [toolbar](index.html#c/toolbar) | Arrow toward inline-end / inline-start: Next / previous control (wraps); ArrowDown / ArrowUp: Next / previous when vertical; Home / End: First / last control; Tab: Leaves the toolbar |
+| [tooltip](index.html#c/tooltip) | Focus (keyboard): Show; Escape: Hide; Blur: Hide |
+| [tour](index.html#c/tour) | Enter / Space: Activate the focused button (Next, Back, Skip); Arrow toward inline-end / inline-start: Next / previous step while focus is in the card; Tab / Shift+Tab: Cycle Skip, Back and Next inside the card; Escape: End the tour, focus returns to the starter |
+| [tree-view](index.html#c/tree-view) | ArrowDown / ArrowUp: Next / previous visible item; Arrow toward inline-end: Expand, or move to first child; Arrow toward inline-start: Collapse, or move to parent; Home / End: First / last visible item; *: Expand all siblings; Type a character: Typeahead; Enter: Activate (follows inner link); Space: Select |
+| [avatar](index.html#c/avatar) | None: Not interactive, focus passes through. The image or initials are read as an image |
+| [avatar-group](index.html#c/avatar-group) | Tab: Passes over the group: it holds no interactive controls |
+| [badge](index.html#c/badge) | None: Not interactive, focus passes through. The text and any icon are read in place |
+| [card](index.html#c/card) | Tab: The title link (one stop; its hit area is the whole card), then any control in __actions; Enter: Follow the title link |
+| [carousel](index.html#c/carousel) | Tab: Viewport, then Prev/Next; Enter, Space: Activate button; Arrow keys: Scroll the focused viewport |
+| [chart-frame](index.html#c/chart-frame) | Tab: The plot (role=img with tabindex=0) then the data-table summary; Arrow keys: Scroll the focused plot (the browser's own scrolling); Enter, Space: Open or close the data table (native details) |
+| [code-block](index.html#c/code-block) | Enter, Space: Copy (on button); Arrow keys: Scroll pre when focused |
+| [data-grid](index.html#c/data-grid) | Arrow keys: Move between cells; Home / End: First / last cell in row; Ctrl+Home / Ctrl+End: First / last cell in grid; PageUp / PageDown: Move by page-size rows; Enter / F2: Edit cell, enter cell widget, or sort header; Escape: Cancel edit or return from widget to cell; Space: Toggle row selection or sort header; Ctrl+A: Select all rows (selectable=multiple); Ctrl+Shift+Left/Right: Resize column (header focused); + / - / 0: Widen, narrow, reset column width (header focused; alternative to Ctrl+Arrow, which macOS reserves) |
+| [description-list](index.html#c/description-list) | Tab: Links in the descriptions, one stop each; the list itself is not focusable; Enter: Follow the link |
+| [divider](index.html#c/divider) | None: Not interactive, focus passes through |
+| [empty-state](index.html#c/empty-state) | Tab: The action (a link or a button); Enter, Space: Activate the action |
+| [figure](index.html#c/figure) | None: Not interactive, focus passes through. The image's alt text is the figure's text |
+| [kbd](index.html#c/kbd) | None: Not focusable. Displays keys, does not receive them |
+| [layout](index.html#c/layout) | None: The containers take no focus; Tab moves through the controls they hold, in DOM order |
+| [list](index.html#c/list) | Tab: Move between row links |
+| [media](index.html#c/media) | Tab: Move to the player controls; Space: Play or pause (native controls) |
+| [page-header](index.html#c/page-header) | Tab: The breadcrumb links, then the action links and buttons, in DOM order; Enter, Space: Follow a link or activate a button |
+| [prose](index.html#c/prose) | Tab: Links in the text, in reading order; the container takes no focus; Enter: Follow the link |
+| [quote](index.html#c/quote) | None: Not interactive, focus passes through |
+| [sparkline](index.html#c/sparkline) | None: Not focusable. The summary is read as an image; a data table, when present, is read with table navigation keys. |
+| [split-pane](index.html#c/split-pane) | Tab: Focus the separator (one tab stop); ArrowRight: Side by side: grow the primary pane by one step; ArrowLeft: Side by side: shrink the primary pane by one step; ArrowDown, ArrowUp: Stacked: grow or shrink the primary pane by one step; PageUp, PageDown: Grow or shrink by four steps; Home, End: Primary pane to its minimum or maximum size; Enter: Collapse the primary pane, or restore it (unless data-atlas-collapsible="false") |
+| [stat](index.html#c/stat) | None: Not interactive, focus passes through. The value and the delta are text |
+| [table](index.html#c/table) | Tab: Focus scroll region, then sort buttons; Enter, Space: Sort column |
+| [tag](index.html#c/tag) | Enter, Space: Remove the tag (on the remove button) |
+| [text](index.html#c/text) | Tab: Links and any other focusable inline content in the text, in reading order; Enter: Follow the link |
+| [timeline](index.html#c/timeline) | None: Not interactive, focus passes through. Times and markers are text |
+| [notification-row](index.html#c/notification-row) | Tab: Move through the rows, one stop each; Enter: Open the row's title link |
+| [export-menu](index.html#c/export-menu) | Enter, Space, Arrow Down: Open the menu on the first item; Arrow Up, Arrow Down: Move between formats; Escape: Close and return focus to the trigger |
+| [row-actions](index.html#c/row-actions) | Enter, Space: Open the row's menu; Arrow Up, Arrow Down: Move between the row's actions; Escape: Close and return focus to the trigger |
+| [utility-bar](index.html#c/utility-bar) | Tab: Moves through the phone and email links in DOM order; Enter: Follow the focused link |
+| [cta-band](index.html#c/cta-band) | Tab: Moves to the actions in DOM order; Enter, Space: Activate the focused button |
+| [hero](index.html#c/hero) | Tab: Moves through the actions in DOM order; Enter, Space: Activate the focused button |
+| [filter-pills](index.html#c/filter-pills) | Tab, Shift+Tab: Move through the pills (one tab stop each); Enter, Space: Select the focused pill |
+| [choice-card](index.html#c/choice-card) | Arrow keys: Move and select the next / previous card (native radio,  aware); Tab: Enter the group on the checked card and leave the group; Space: Select the focused card |
+| [output](index.html#c/output) | None: Not interactive, focus passes through; the value is read when it changes |
+| [copy-value](index.html#c/copy-value) | Tab, Shift+Tab: Move to and from the copy button; Enter, Space: Copy the value; focus stays on the button and the result is announced |
 
 ---
 
-# Atlas Design 1.67.11: Governance
+# Atlas Design 1.68.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
-[Overview](overview.md) · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · Governance · [Platforms](platforms.md) · [Live browser](../../index.html)
+Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.67.11 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.68.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7116,7 +7113,7 @@ Tabish owns core: the tokens (`_core/primitives.json`, `_core/semantics.json`, `
 
 ## Changes: RFC by pull request, one template
 
-Every change to core arrives as a pull request that is its RFC, using the one template at `.github/pull_request_template.md` (the same text is kept at `_core/docs/rfc-template.md`). The RFC states the problem, the change, its semver type, the platforms it touches, the deprecation path when anything is removed or renamed, the accessibility effect and the verification run. Discussion happens on the pull request. Tabish approves there, and only then does it merge. The owner may merge his own changes. A change that lands without his approval is reverted.
+Every change to core arrives as a pull request that is its RFC, using one RFC template (recorded here in the Governance document). The RFC states the problem, the change, its semver type, the platforms it touches, the deprecation path when anything is removed or renamed, the accessibility effect and the verification run. Discussion happens on the pull request. Tabish approves there, and only then does it merge. The owner may merge his own changes. A change that lands without his approval is reverted.
 
 Small fixes arrive the same way: an RFC with the Patch box ticked and the verification lines filled in. There is one template for every change, small or large.
 
@@ -7136,14 +7133,14 @@ Adding an optional value to an existing data-* attribute and adding a new state 
 
 Nothing is removed in the release that first marks it deprecated.
 
-- The release that deprecates a token, class, attribute, contract field or export keeps it working, documents it as Deprecated and names the replacement in the docs and in the CHANGELOG.
+- The release that deprecates a token, class, attribute, contract field or export keeps it working, documents it as Deprecated and names the replacement in the docs and in its release notes.
 - A renamed token or class keeps the old name as an alias to the new one for the whole deprecation window.
-- The deprecation window is at least the next two MINOR releases and the next MAJOR release; removal happens only in a MAJOR release, whose CHANGELOG entry lists what was removed.
+- The deprecation window is at least the next two MINOR releases and the next MAJOR release; removal happens only in a MAJOR release, whose release notes list what was removed.
 - Until removal, a deprecated item still passes the build, the validator, the contrast checks and the axe gate.
 
 ## Changelog
 
-CHANGELOG.md is generated by `node _core/build.mjs` from `releases` in `_core/atlas.data.js`: version, date and a plain summary. Every release has an entry in the same commit as the version bump. Hand edits to CHANGELOG.md are overwritten and fail the build check.
+Release notes live in `releases` in `_core/atlas.data.js`: version, date and a plain summary, shown on the site and in the release page. Every release has an entry in the same commit as the version bump. The build emits no Markdown files, so there is no generated CHANGELOG.md.
 
 ## Token architecture
 
@@ -7153,7 +7150,7 @@ Every token carries one of three statuses: stable (unmarked), experimental or de
 
 ## Accessibility: axe is part of the bar
 
-- axe-core is an allowed devDependency and the build runs it. `node _core/a11y.mjs` runs axe-core WCAG 2.0/2.1/2.2 A and AA rules across every route (specs, overview and canvas) in Chromium with reduced motion, and fails on any serious or critical violation. CI runs the same gate, and `node _core/a11y.mjs` is listed in the RFC verification block.
+- axe-core is an allowed devDependency and the build runs it. `node _core/a11y.mjs` runs axe-core WCAG 2.0/2.1/2.2 A and AA rules across every route (specs, overview, foundations and components) in Chromium with reduced motion, and fails on any serious or critical violation. CI runs the same gate, and `node _core/a11y.mjs` is listed in the RFC verification block.
 - A release ships with zero serious or critical axe violations. A finding is fixed or the change is not merged: it is not waived.
 - Contrast is measured by the build in light, dark, high-contrast light and high-contrast dark; text targets 4.5:1, large text and UI 3:1, high-contrast text 7:1. The documented pairs are supplemented by a generated coverage matrix across core text, icons, status, interactive states, disabled and read-only, inverse and navigation, focus indicators and the 6 dataviz series, checked for the default brand and a sample brand override, plus an OKLab separation check for the 6 chart series under normal, protan and deutan simulation (target 0.08). The same gate covers keyboard focus, target size and reduced motion.
 - An RFC that adds a component or state names its keyboard map and focus behaviour.
@@ -7164,42 +7161,42 @@ Atlas makes no network calls at runtime and ships no analytics by default. `Atla
 
 ## Platforms
 
-The platform matrix is decided by the owner and recorded in `_core/docs/platforms.md`. The current matrix: plain HTML web with no other JS framework; mobile native iOS SwiftUI and Android Jetpack Compose; Flutter; React Native; desktop native macOS and Windows; embedded and automotive; conversational and voice; email. Spatial is not required. Adding, removing or changing the place of a platform is an RFC.
+The platform matrix is decided by the owner and recorded in the Platforms document and `_external/platforms/MANIFEST.json`. The current matrix: plain HTML web with no other JS framework; mobile native iOS SwiftUI and Android Jetpack Compose; Flutter; React Native; desktop native macOS and Windows; embedded and automotive; conversational and voice; email. Spatial is not required. Adding, removing or changing the place of a platform is an RFC.
 
 ## Releases
 
-A release is: bump the version in `_core/src/086-entry.js`, add the release entry to `_core/atlas.data.js`, run `node _core/build.mjs` (writes the generated files and the changelog), pass every gate in `_core/docs/governance.md` and the RFC template: `build --check`, `node --check`, the contract validator fixtures, smoke harness, three-engine smoke, seven-width smoke, the canvas proof, `a11y.mjs`, `visual.mjs` and the kit. Then commit, push, and confirm the live site serves the version.
+A release is: bump the version in `_core/src/086-entry.js`, add the release entry to `_core/atlas.data.js`, run `node _core/build.mjs` (writes the generated files), pass every gate: `build --check`, `node --check`, the contract validator fixtures, smoke harness, three-engine smoke, seven-width smoke, `a11y.mjs`, `visual.mjs` and the kit. Then commit, push, and confirm the live site serves the version.
 
 ## Changing this charter
 
-This charter changes only through an RFC pull request approved by the owner. After a change, `node _core/build.mjs` rewrites this document and the root pointer so they cannot drift.
+This charter changes only through an RFC pull request approved by the owner. After a change, `node _core/build.mjs` rewrites this document so it cannot drift.
 
 ---
 
-# Atlas Design 1.67.11: Platforms
+# Atlas Design 1.68.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
-[Overview](overview.md) · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Governance](governance.md) · Platforms · [Live browser](../../index.html)
+Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.67.11, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.68.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 
 | Platform | Status | Generated files | What it is |
 |---|---|---|---|
 | Web (plain HTML) | shipped | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js`, `_core/contracts/`, `_core/validate.mjs` | The primary target: one stylesheet, one script, one data file. No other JS framework. |
-| iOS (SwiftUI, UIKit) | tokens, contracts and primitives exported | `_external/platforms/swift/AtlasTokens.swift`, `_external/platforms/swift/contracts/`, `_external/platforms/swift/primitives/`, `_external/platforms/swift/README.md` | Semantic tokens, 116 native component contracts with schema and index, and six SwiftUI starter primitives. |
-| Android (Jetpack Compose) | tokens, contracts and primitives exported | `_external/platforms/kotlin/AtlasTokens.kt`, `_external/platforms/kotlin/contracts/`, `_external/platforms/kotlin/primitives/`, `_external/platforms/kotlin/README.md` | Semantic tokens, 116 native component contracts with schema and index, and six Compose starter primitives. |
-| Flutter | tokens, contracts and primitives exported | `_external/platforms/flutter/atlas_tokens.dart`, `_external/platforms/flutter/contracts/`, `_external/platforms/flutter/primitives/`, `_external/platforms/flutter/README.md` | Semantic tokens, 116 native component contracts with schema and index, and six Flutter starter primitives. |
-| React Native | tokens, contracts and primitives exported | `_external/platforms/react-native/atlas-tokens.ts`, `_external/platforms/react-native/contracts/`, `_external/platforms/react-native/primitives/`, `_external/platforms/react-native/README.md` | Semantic tokens, 116 native component contracts with schema and index, and six React Native starter primitives. |
-| Desktop native: macOS (SwiftUI, AppKit) | tokens, contracts and primitives exported | `_external/platforms/swift/AtlasTokens.swift`, `_external/platforms/swift/contracts/`, `_external/platforms/swift/primitives/`, `_external/platforms/swift/README.md`, `_external/platforms/desktop/atlas-desktop-guidance.md` | Uses the Swift token export, contracts and primitives; desktop guidance covers macOS window, focus and density rules. |
-| Desktop native: Windows (WinUI, WPF) | tokens and contracts via resolved JSON | `_external/platforms/atlas-tokens.resolved.json`, `_external/platforms/desktop/atlas-desktop-guidance.md`, `_external/platforms/swift/contracts/schema.json` | WinUI and WPF consume the resolved JSON tokens with the native contract schema; desktop guidance covers Windows. |
-| Embedded and automotive | palette and guidance | `_external/platforms/embedded/atlas-embedded-palette.json`, `_external/platforms/embedded/atlas-embedded-automotive.md`, `_external/platforms/embedded/atlas-embedded-notes.md` | Day, night and high-contrast palettes with measured contrast. |
-| Email | static CSS and value tables | `_external/platforms/email/atlas-email.css`, `_external/platforms/email/atlas-email-tokens.md` | Literal hex values, no custom properties. |
-| Conversational and voice | semantic prompt tokens | `_external/platforms/voice/atlas-voice-tokens.json`, `_external/platforms/voice/atlas-voice-patterns.md` | Prompt rules, limits and status mapping for voice agents. |
+| iOS (SwiftUI, UIKit) | tokens, contracts and primitives exported | `_external/platforms/swift/AtlasTokens.swift`, `_external/platforms/swift/contracts/`, `_external/platforms/swift/primitives/` | Semantic tokens, 116 native component contracts with schema and index, and six SwiftUI starter primitives. |
+| Android (Jetpack Compose) | tokens, contracts and primitives exported | `_external/platforms/kotlin/AtlasTokens.kt`, `_external/platforms/kotlin/contracts/`, `_external/platforms/kotlin/primitives/` | Semantic tokens, 116 native component contracts with schema and index, and six Compose starter primitives. |
+| Flutter | tokens, contracts and primitives exported | `_external/platforms/flutter/atlas_tokens.dart`, `_external/platforms/flutter/contracts/`, `_external/platforms/flutter/primitives/` | Semantic tokens, 116 native component contracts with schema and index, and six Flutter starter primitives. |
+| React Native | tokens, contracts and primitives exported | `_external/platforms/react-native/atlas-tokens.ts`, `_external/platforms/react-native/contracts/`, `_external/platforms/react-native/primitives/` | Semantic tokens, 116 native component contracts with schema and index, and six React Native starter primitives. |
+| Desktop native: macOS (SwiftUI, AppKit) | tokens, contracts and primitives exported | `_external/platforms/swift/AtlasTokens.swift`, `_external/platforms/swift/contracts/`, `_external/platforms/swift/primitives/` | Uses the Swift token export, contracts and primitives; macOS follows the desktop density, focus and keyboard rules from the contracts. |
+| Desktop native: Windows (WinUI, WPF) | tokens and contracts via resolved JSON | `_external/platforms/atlas-tokens.resolved.json`, `_external/platforms/swift/contracts/schema.json` | WinUI and WPF consume the resolved JSON tokens with the native contract schema. |
+| Embedded and automotive | palette exported | `_external/platforms/embedded/atlas-embedded-palette.json` | Day, night and high-contrast palettes with measured contrast. |
+| Email | static CSS exported | `_external/platforms/email/atlas-email.css` | Literal hex values, no custom properties. |
+| Conversational and voice | semantic prompt tokens | `_external/platforms/voice/atlas-voice-tokens.json` | Prompt rules, limits and status mapping for voice agents. |
 | Spatial | not required | none | Owner decision, 18 December 2026: spatial is not in the platform matrix. |
 | Any other surface | resolved JSON | `_external/platforms/atlas-tokens.resolved.json` | Every token resolved flat in light, dark and high contrast, plus the resolved semantic typography roles. |
 | Interop-safe DTCG tokens | pure DTCG | `_external/tokens/atlas-tokens.dtcg.json` | Pure DTCG export: every Atlas calc expression pre-resolved to a standard DTCG value, no custom expression extension. |
@@ -7208,15 +7205,15 @@ Spatial is not required: the owner ruled it out of the matrix on 18 December 202
 
 ## How each surface is served
 
-- **Web (plain HTML)** is the primary target and the only web target. A page loads `_core/atlas.css`, `_canvas/custom.css` and `_core/atlas.js`; no other JS framework and no other CSS framework is used (no Tailwind, Bootstrap, React or Material web). Components, contracts, the validator and the canvas all belong to this surface.
-- **iOS native** is SwiftUI with UIKit interop: `_external/platforms/swift/AtlasTokens.swift` gives semantic colours light and dark as `Color` and dynamic `UIColor`, the radius, space, size, font size, leading, border width, tracking, opacity and z scales, density in comfortable, compact and spacious, and motion durations and easing; `_external/platforms/swift/contracts/` holds 116 native contracts with index and schema, `primitives/` six SwiftUI starter primitives, and `README.md` how to use them.
-- **Android native** is Jetpack Compose: `_external/platforms/kotlin/AtlasTokens.kt` gives the same roles as `Color` (ARGB), `dp` and `sp` values, density and motion; `contracts/` holds the 116 native contracts with index and schema, `primitives/` six Compose starter primitives, and `README.md` how to use them.
-- **Flutter** reads `_external/platforms/flutter/atlas_tokens.dart` (const colour, scale and motion classes for light and dark), the 116 native contracts under `contracts/`, six starter primitives under `primitives/` and `README.md` how to use them.
-- **React Native** reads `_external/platforms/react-native/atlas-tokens.ts` (typed colour, scale and motion objects, numbers in density-independent pixels), the 116 native contracts under `contracts/`, six starter primitives under `primitives/` and `README.md` how to use them.
-- **Desktop native** covers macOS and Windows: macOS uses the Swift token export, contracts and primitives; Windows consumes `_external/platforms/atlas-tokens.resolved.json` with the native contract schema (a WinUI or WPF export is the next addition, through an RFC). `_external/platforms/desktop/atlas-desktop-guidance.md` covers focus, keyboard, density, contrast and motion on both.
-- **Embedded and automotive** reads `_external/platforms/embedded/atlas-embedded-palette.json` (day, night, high-contrast day and high-contrast night palettes with measured contrast), the guidance in `_external/platforms/embedded/atlas-embedded-automotive.md` and the component notes in `_external/platforms/embedded/atlas-embedded-notes.md`.
-- **Email** reads `_external/platforms/email/atlas-email.css` (static values, no custom properties) and `_external/platforms/email/atlas-email-tokens.md` (every colour as a literal value in light and dark, plus the type and spacing scale in px).
-- **Conversational and voice** reads `_external/platforms/voice/atlas-voice-tokens.json` (semantic prompt tokens for role, tone, length, confirmation, errors, disclosure, interruption, repeat, handoff, spoken numbers and status phrases, with status colours mapped to the semantic tokens) and the flow patterns in `_external/platforms/voice/atlas-voice-patterns.md`.
+- **Web (plain HTML)** is the primary target and the only web target. A page loads `_core/atlas.css` and `_core/atlas.js`; no other JS framework and no other CSS framework is used (no Tailwind, Bootstrap, React or Material web). Components, contracts and the validator all belong to this surface.
+- **iOS native** is SwiftUI with UIKit interop: `_external/platforms/swift/AtlasTokens.swift` gives semantic colours light and dark as `Color` and dynamic `UIColor`, the radius, space, size, font size, leading, border width, tracking, opacity and z scales, density in comfortable, compact and spacious, and motion durations and easing; `_external/platforms/swift/contracts/` holds 116 native contracts with index and schema, `primitives/` six SwiftUI starter primitives.
+- **Android native** is Jetpack Compose: `_external/platforms/kotlin/AtlasTokens.kt` gives the same roles as `Color` (ARGB), `dp` and `sp` values, density and motion; `contracts/` holds the 116 native contracts with index and schema, `primitives/` six Compose starter primitives.
+- **Flutter** reads `_external/platforms/flutter/atlas_tokens.dart` (const colour, scale and motion classes for light and dark), the 116 native contracts under `contracts/` and six starter primitives under `primitives/`.
+- **React Native** reads `_external/platforms/react-native/atlas-tokens.ts` (typed colour, scale and motion objects, numbers in density-independent pixels), the 116 native contracts under `contracts/` and six starter primitives under `primitives/`.
+- **Desktop native** covers macOS and Windows: macOS uses the Swift token export, contracts and primitives; Windows consumes `_external/platforms/atlas-tokens.resolved.json` with the native contract schema (a WinUI or WPF export is the next addition, through an RFC). Focus, keyboard, density, contrast and motion rules for both come from the contracts.
+- **Embedded and automotive** reads `_external/platforms/embedded/atlas-embedded-palette.json` (day, night, high-contrast day and high-contrast night palettes with measured contrast), and the component contracts.
+- **Email** reads `_external/platforms/email/atlas-email.css` (static values, no custom properties): every email role as a class in light and dark, with every colour as a literal hex value.
+- **Conversational and voice** reads `_external/platforms/voice/atlas-voice-tokens.json` (semantic prompt tokens for role, tone, length, confirmation, errors, disclosure, interruption, repeat, handoff, spoken numbers and status phrases, with status colours mapped to the semantic tokens).
 - **Any other surface** (desktop toolkits, terminals, print) reads `_external/platforms/atlas-tokens.resolved.json`: every token resolved flat in light, dark, high-contrast light and high-contrast dark.
 
 ## What the native and resolved exports carry
@@ -7238,18 +7235,16 @@ Generated in this build: Swift (150 semantic colours, light and dark, plus scale
 
 Every native platform carries a compact contract for each of the 116 components plus 6 starter primitives, generated from the web contracts by `_core/platforms-native.mjs` and validated by the build.
 
-| Platform | Contracts | Schema and index | Starter primitives | README |
-|---|---|---|---|---|
-| swift | 116 | `_external/platforms/swift/contracts/index.json`, `_external/platforms/swift/contracts/schema.json` | 6 in `_external/platforms/swift/primitives/` | `_external/platforms/swift/README.md` |
-| kotlin | 116 | `_external/platforms/kotlin/contracts/index.json`, `_external/platforms/kotlin/contracts/schema.json` | 6 in `_external/platforms/kotlin/primitives/` | `_external/platforms/kotlin/README.md` |
-| flutter | 116 | `_external/platforms/flutter/contracts/index.json`, `_external/platforms/flutter/contracts/schema.json` | 6 in `_external/platforms/flutter/primitives/` | `_external/platforms/flutter/README.md` |
-| react-native | 116 | `_external/platforms/react-native/contracts/index.json`, `_external/platforms/react-native/contracts/schema.json` | 6 in `_external/platforms/react-native/primitives/` | `_external/platforms/react-native/README.md` |
+| Platform | Contracts | Schema and index | Starter primitives |
+|---|---|---|---|
+| swift | 116 | `_external/platforms/swift/contracts/index.json`, `_external/platforms/swift/contracts/schema.json` | 6 in `_external/platforms/swift/primitives/` |
+| kotlin | 116 | `_external/platforms/kotlin/contracts/index.json`, `_external/platforms/kotlin/contracts/schema.json` | 6 in `_external/platforms/kotlin/primitives/` |
+| flutter | 116 | `_external/platforms/flutter/contracts/index.json`, `_external/platforms/flutter/contracts/schema.json` | 6 in `_external/platforms/flutter/primitives/` |
+| react-native | 116 | `_external/platforms/react-native/contracts/index.json`, `_external/platforms/react-native/contracts/schema.json` | 6 in `_external/platforms/react-native/primitives/` |
 
 Each contract (`atlas.native-component/1`) mirrors its web contract in compact form: name, platform, root selector and elements, the ARIA role and each ARIA attribute mapped to the native equivalent, variants, props, states, slots, accessibility (name, keyboard, WCAG criteria, minimum target, notes) and the component tokens mapped to the generated token identifiers (density tokens carry comfortable, compact and spacious identifiers; elevation tokens resolve in `atlas-tokens.resolved.json`). The attribute names, variants and roles come from `_core/contracts/<name>.json`, which stays the single source.
 
 The starter primitives (Button, TextField, Card, Alert, Badge, Switch per platform) live under each platform's `primitives/` folder and use only token names exported in that platform's token file. They are starting points, not a complete component library; the contracts carry the behaviour and accessibility every component needs.
-
-Guidance for the other surfaces: desktop `_external/platforms/desktop/atlas-desktop-guidance.md`, embedded `_external/platforms/embedded/atlas-embedded-notes.md`, voice `_external/platforms/voice/atlas-voice-patterns.md`.
 
 The build checks that every contract token reference resolves to an identifier in the platform token export, every code file has balanced brackets, every generated file is listed in its index or the manifest, and `MANIFEST.json` carries the native section (`atlas.native/1`).
 

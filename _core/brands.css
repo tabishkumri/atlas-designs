@@ -1,5 +1,5 @@
 /* Atlas Design: project customisations. Loaded after _core/atlas.css, so anything here wins.
-   Put extra components and small fixes here, never in _core. Brands go in _canvas/brands.json; the build writes them below.
+   Put extra components and small fixes here, never in _core. Brands go in _core/brands.json; the build writes them below.
    Write rules inside the overrides layer with semantic tokens and logical properties:
 
    @layer atlas.overrides {
@@ -7,7 +7,7 @@
    }
 */
 
-/* Brands: generated from _canvas/brands.json by node _core/build.mjs. Do not edit between the markers. */
+/* Brands: generated from _core/brands.json by node _core/build.mjs. Do not edit between the markers. */
 /* atlas:brands:start */
-/* No brand overrides yet. Add one to _canvas/brands.json (copy "_template"), then run node _core/build.mjs. */
+/* No brand overrides yet. Add one to _core/brands.json (copy "_template"), then run node _core/build.mjs. */
 /* atlas:brands:end */

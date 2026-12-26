@@ -133,11 +133,11 @@ Copy \`_core\` beside your page (or link these files where they are), then load 
 
 \`\`\`html
 <link rel="stylesheet" href="_core/atlas.css">
-<link rel="stylesheet" href="_canvas/custom.css">
+<link rel="stylesheet" href="_core/brands.css">
 <script src="_core/atlas.js"></script>
 \`\`\`
 
-\`atlas.js\` goes in the head without \`defer\`, so a saved theme, density or brand applies before first paint. \`_canvas/custom.css\` is your project's override file, loaded after Atlas so it wins; this kit does not include it. Create it for project CSS, or leave that line out when you have none.
+\`atlas.js\` goes in the head without \`defer\`, so a saved theme, density or brand applies before first paint. \`_core/brands.css\` is your project's override file, loaded after Atlas so it wins; this kit does not include it. Create it for project CSS, or leave that line out when you have none.
 
 Set the modes on \`<html>\`: \`data-theme\` (\`light\`, \`dark\` or \`auto\`), \`data-contrast\` (\`high\` for AAA text contrast and raised UI contrast; the OS \`prefers-contrast: more\` setting enables it unless \`data-contrast="standard"\` pins standard), \`data-density\` (\`compact\`, \`comfortable\` or \`spacious\`), and \`data-brand\` when you add a brand. Any container can override theme, contrast or density for its own subtree.
 
@@ -150,7 +150,7 @@ A minimal page:
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page title</title>
   <link rel="stylesheet" href="_core/atlas.css">
-  <link rel="stylesheet" href="_canvas/custom.css">
+  <link rel="stylesheet" href="_core/brands.css">
   <script src="_core/atlas.js"></script>
 </head>
 <body>
@@ -173,7 +173,7 @@ A minimal page:
 - Variants and sizes are \`data-*\` attributes (\`data-variant\`, \`data-size\`, \`data-tone\`). State is ARIA or native: \`aria-pressed\`, \`aria-expanded\`, \`aria-invalid="true"\`, \`disabled\`.
 - Copy a component's canonical markup from \`components.html\` or \`llms-full.txt\` and change only text, values, ids and links.
 - Style with semantic tokens only; never hard-code a colour, space, radius, shadow or font, and never add an inline \`style\` or \`!important\`.
-- Project CSS belongs in \`_canvas/custom.css\` inside \`@layer atlas.overrides\`, using semantic tokens only, and never restyles a component class.
+- Project CSS belongs in \`_core/brands.css\` inside \`@layer atlas.overrides\`, using semantic tokens only, and never restyles a component class.
 - Every page has one \`h1\`, \`header\`, \`main\` and \`footer\` landmarks, a skip link, a label on every field, and headings in order.
 
 The full rules, and the checks to run before returning markup, are in \`llms-full.txt\`.

@@ -8967,7 +8967,7 @@ window.ATLAS_DATA = {
   ]
  ],
  "guides": {
-  "$description": "Guides for people and AI tools. index.html shows them; node _core/build.mjs writes them into _core/atlas-<version>.md and _core/docs. Text may use `code` spans. A step's spec names the component page it links to.",
+  "$description": "Guides for people and AI tools. index.html shows them; node _core/build.mjs renders them into llms-full.txt. Text may use `code` spans. A step's spec names the component page it links to.",
   "rules": [
    "Build UI by writing HTML with Atlas classes and data attributes. Use only class names and `data-*` values that this reference documents. If nothing fits, use a layout primitive and leave `<!-- atlas-gap: what is missing -->`. Never invent a class.",
    "Use semantic tokens only. Never hard-code a colour, space, radius, shadow or font. Primitive tokens feed the semantic ones and are reference only: a theme or brand change would skip them.",
@@ -9643,11 +9643,6 @@ window.ATLAS_DATA = {
      "lead": "A general, industry-agnostic design system: tokens, components and rules for pages that people and AI agents can read."
     },
     {
-     "id": "canvas",
-     "title": "Canvas",
-     "lead": "Build a page from Atlas blocks on a device frame and take clean markup out."
-    },
-    {
      "id": "accessibility",
      "title": "Accessibility",
      "lead": "Built to WCAG 2.2 AA. These are the rules every component follows; each component page lists its pattern, roles, keyboard and criteria."
@@ -9905,7 +9900,7 @@ window.ATLAS_DATA = {
    {
     "name": "brand",
     "use": "Atlas.brand.set(name)",
-    "text": "Shortcut for `data-brand`. Brand names come from `_canvas/brands.json`."
+    "text": "Shortcut for `data-brand`. Brand names come from `_core/brands.json`."
    },
    {
     "name": "density",
@@ -10001,7 +9996,7 @@ window.ATLAS_DATA = {
    },
    {
     "path": "_core/atlas.data.js",
-    "what": "The documentation source: component specs, examples and guides as JSON in `window.ATLAS_DATA`. `index.html` renders it live, and the build writes `atlas-<version>.md` and `docs/` from it.",
+    "what": "The documentation source: component specs, examples and guides as JSON in `window.ATLAS_DATA`. `index.html` renders it live, and the build checks it.",
     "app": false
    },
    {
@@ -10011,26 +10006,21 @@ window.ATLAS_DATA = {
    },
    {
     "path": "_core/build.mjs",
-    "what": "Generates the token CSS, the token list, the brand CSS and the documents, and checks the system.",
-    "app": false
-   },
-   {
-    "path": "_core/atlas-<version>.md",
-    "what": "The full reference in one file, for AI tools.",
+    "what": "Generates the token CSS, the token list, the brand CSS and the machine files, and checks the system.",
     "app": false
    },
    {
     "path": "_core/docs/",
-    "what": "The same reference split for people: overview, components, tokens, accessibility, governance, platforms, the RFC template, production and integration guides, plus the primitive and semantic audits.",
+    "what": "Hand-written audit records (primitive, semantic, CSS3) and component review notes.",
     "app": false
    },
    {
-    "path": "_canvas/custom.css",
-    "what": "Your project's changes, loaded after Atlas so they win. Its brand block is generated.",
+    "path": "_core/brands.css",
+    "what": "Brand overrides, loaded after Atlas so they win. Its brand block is generated from _core/brands.json.",
     "app": true
    },
    {
-    "path": "_canvas/brands.json",
+    "path": "_core/brands.json",
     "what": "Your brands.",
     "app": false
    },
@@ -10072,11 +10062,6 @@ window.ATLAS_DATA = {
    {
     "path": "_external/platforms/",
     "what": "Generated platform token exports: Swift, Kotlin, Dart, React Native, email static CSS and value tables, embedded and automotive palette and guidance, voice prompt tokens, the resolved JSON and MANIFEST.json.",
-    "app": false
-   },
-   {
-    "path": "GOVERNANCE.md, PLATFORMS.md, .github/pull_request_template.md",
-    "what": "Repo-root pointers to the governance charter and platform matrix, and the one RFC pull request template every change uses.",
     "app": false
    }
   ],
@@ -10121,7 +10106,7 @@ window.ATLAS_DATA = {
         "prose",
         "layout"
        ],
-       "note": "A section needs a labelled heading; the canvas offers a section block built from the layout primitives."
+       "note": "A section needs a labelled heading."
       },
       {
        "elements": "nav",
@@ -10761,7 +10746,7 @@ window.ATLAS_DATA = {
    {
     "name": "Pages",
     "source": "your product",
-    "what": "Your screens: components arranged with the layout primitives and filled with your content, plus project rules in `_canvas/custom.css`.",
+    "what": "Your screens: components arranged with the layout primitives and filled with your content, plus brand overrides in `_core/brands.css`.",
     "rule": "Never edit `_core` for one project."
    }
   ],
@@ -13111,12 +13096,6 @@ window.ATLAS_DATA = {
     "slider",
     "range-slider"
    ],
-   "canvas": {
-    "accepts": [
-     "@none"
-    ],
-    "root": ".atlas-color-picker"
-   },
    "ai": {
     "usageHints": [
      "Author a native <input type=color> inside the root; JS hides it and adds a hidden field with the same name",
@@ -15518,12 +15497,6 @@ window.ATLAS_DATA = {
     "whenToUse": "Showing and editing the filters applied to a table, list or dashboard.",
     "whenNotToUse": "Free text tokens (tag-input), one on/off choice (switch, toggle-button) or a fixed row of toggle pills (filter-pills)."
    },
-   "canvas": {
-    "accepts": [
-     "@none"
-    ],
-    "root": ".atlas-filter-bar"
-   },
    "tokens": [
     "--atlas-border-default",
     "--atlas-color-action-ghost-bg-active",
@@ -16560,12 +16533,6 @@ window.ATLAS_DATA = {
     "field",
     "pin-input"
    ],
-   "canvas": {
-    "accepts": [
-     "@none"
-    ],
-    "root": ".atlas-masked-input"
-   },
    "ai": {
     "usageHints": [
      "Add the class pair atlas-text-field atlas-masked-input to a type=text input",
@@ -17810,12 +17777,6 @@ window.ATLAS_DATA = {
     "number-field",
     "field"
    ],
-   "canvas": {
-    "accepts": [
-     "@none"
-    ],
-    "root": ".atlas-range-slider"
-   },
    "ai": {
     "usageHints": [
      "Author native <input type=range> elements; the component hides them and keeps them in sync",
@@ -22090,12 +22051,6 @@ window.ATLAS_DATA = {
      "--atlas-bottom-sheet-max-inline-size"
     ]
    },
-   "canvas": {
-    "accepts": [
-     "@flow"
-    ],
-    "root": ".atlas-bottom-sheet"
-   },
    "examples": [
     {
      "title": "Modal",
@@ -22823,12 +22778,6 @@ window.ATLAS_DATA = {
      "--atlas-menu-min-inline-size",
      "--atlas-menu-max-inline-size"
     ]
-   },
-   "canvas": {
-    "accepts": [
-     "@flow"
-    ],
-    "root": ".atlas-context-region"
    },
    "examples": [
     {
@@ -23911,12 +23860,6 @@ window.ATLAS_DATA = {
      "--atlas-lightbox-thumb-size"
     ]
    },
-   "canvas": {
-    "accepts": [
-     "@none"
-    ],
-    "root": ".atlas-lightbox-gallery"
-   },
    "examples": [
     {
      "title": "Gallery",
@@ -24793,11 +24736,6 @@ window.ATLAS_DATA = {
     "whenToUse": "Disk use, scores, password strength, any value in a known range.",
     "whenNotToUse": "A task that finishes (progress, progress-circle)."
    },
-   "canvas": {
-    "accepts": [
-     "@none"
-    ]
-   },
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-none",
@@ -25422,13 +25360,6 @@ window.ATLAS_DATA = {
      "--atlas-nav-rail-inline-size",
      "--atlas-nav-rail-expanded-inline-size"
     ]
-   },
-   "canvas": {
-    "accepts": [
-     "link",
-     "button"
-    ],
-    "root": ".atlas-nav-rail"
    },
    "examples": [
     {
@@ -26162,11 +26093,6 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Compact progress for an upload, export or score ring.",
     "whenNotToUse": "Wide layouts where a bar reads better (progress) or a plain loading state (spinner)."
-   },
-   "canvas": {
-    "accepts": [
-     "@none"
-    ]
    },
    "tokens": [
     "--atlas-color-dataviz-1",
@@ -27619,12 +27545,6 @@ window.ATLAS_DATA = {
      "--atlas-toc-spy-offset (fraction of the viewport height that counts as \"reading\", default 0.25)"
     ]
    },
-   "canvas": {
-    "accepts": [
-     "@none"
-    ],
-    "root": ".atlas-toc"
-   },
    "examples": [
     {
      "title": "Basic with nested levels",
@@ -28388,12 +28308,6 @@ window.ATLAS_DATA = {
      "--atlas-tour-max-inline-size"
     ]
    },
-   "canvas": {
-    "accepts": [
-     "@none"
-    ],
-    "root": ".atlas-tour"
-   },
    "examples": [
     {
      "title": "Basic",
@@ -28957,11 +28871,6 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Showing who is involved (members, reviewers, attendees) in little space.",
     "whenNotToUse": "Selectable people (use a list or tag-input) or one person (avatar)."
-   },
-   "canvas": {
-    "accepts": [
-     "@none"
-    ]
    },
    "tokens": [
     "--atlas-component-avatar-group-root-margin",
@@ -32447,12 +32356,6 @@ window.ATLAS_DATA = {
     "whenToUse": "A compact trend next to a number in a stat, table row or card.",
     "whenNotToUse": "Multi-series comparison, axes, tooltips or exploring data (use chart-frame)."
    },
-   "canvas": {
-    "accepts": [
-     "@none"
-    ],
-    "root": ".atlas-sparkline"
-   },
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
@@ -32673,16 +32576,6 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Resizable master-detail, editor plus output, or list plus preview layouts.",
     "whenNotToUse": "Fixed layouts (use the layout primitives) or a panel that slides over content (drawer)."
-   },
-   "canvas": {
-    "accepts": [
-     "@flow"
-    ],
-    "root": ".atlas-split-pane",
-    "resizable": [
-     "inline",
-     "block"
-    ]
    },
    "tokens": [
     "--atlas-border-default",
@@ -35823,7 +35716,7 @@ window.ATLAS_DATA = {
   {
    "version": "1.23.0",
    "date": "2026-12-16",
-   "summary": "The primitive palette lost two names and gained a way to add more. Earth and Neptune are gone: brand and accent now hold those ramps directly, so the alias layer had nothing to duplicate. Jade and Gold sit below them as Brand 2, the Islamic brand. node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] builds both ramps on Brand's lightness ladder, writes the entry to _canvas/brands.json, runs the build and rolls back if a contrast pair fails; remove deletes an added brand; list shows what exists. Semantic tokens are untouched: they already read brand and accent, so a new brand inherits through every component."
+   "summary": "The primitive palette lost two names and gained a way to add more. Earth and Neptune are gone: brand and accent now hold those ramps directly, so the alias layer had nothing to duplicate. Jade and Gold sit below them as Brand 2, the Islamic brand. node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] builds both ramps on Brand's lightness ladder, writes the entry to _core/brands.json, runs the build and rolls back if a contrast pair fails; remove deletes an added brand; list shows what exists. Semantic tokens are untouched: they already read brand and accent, so a new brand inherits through every component."
   },
   {
    "version": "1.23.1",
@@ -35848,7 +35741,7 @@ window.ATLAS_DATA = {
   {
    "version": "1.27.0",
    "date": "2026-12-16",
-   "summary": "The Primitive colours page can now create a brand: a name, a primary colour and a secondary colour, both ramps generated on Brand's lightness ladder, stored as JSON in the browser, previewed live and removable, with the JSON to paste into _canvas/brands.json. Brand and Accent are labelled the primary and secondary palettes of the Conventional (default) brand, Jade and Gold of the Islamic brand (Brand 2). Every solar-system name is gone from the palette descriptions, the branding guide and the docs."
+   "summary": "The Primitive colours page can now create a brand: a name, a primary colour and a secondary colour, both ramps generated on Brand's lightness ladder, stored as JSON in the browser, previewed live and removable, with the JSON to paste into _core/brands.json. Brand and Accent are labelled the primary and secondary palettes of the Conventional (default) brand, Jade and Gold of the Islamic brand (Brand 2). Every solar-system name is gone from the palette descriptions, the branding guide and the docs."
   },
   {
    "version": "1.28.0",
@@ -35868,7 +35761,7 @@ window.ATLAS_DATA = {
   {
    "version": "1.30.1",
    "date": "2026-12-16",
-   "summary": "The Add a brand palette form now applies a saved palette on every page and every visit: the generated ramp CSS and the brand option are restored at start-up, the picker keeps the chosen palette after reload, and removing the active palette returns to default. New brand Mars and Jupiter: Mars is the primary palette (rust red) and Jupiter the secondary (gold), in _canvas/brands.json."
+   "summary": "The Add a brand palette form now applies a saved palette on every page and every visit: the generated ramp CSS and the brand option are restored at start-up, the picker keeps the chosen palette after reload, and removing the active palette returns to default. New brand Mars and Jupiter: Mars is the primary palette (rust red) and Jupiter the secondary (gold), in _core/brands.json."
   },
   {
    "version": "1.31.0",
@@ -36018,7 +35911,7 @@ window.ATLAS_DATA = {
   {
    "version": "1.59.0",
    "date": "2026-12-18",
-   "summary": "Atlas Design 1.59.0: live-site crawl. New _core/crawl.mjs crawls the deployed site (default atlas-designs-iota.vercel.app, --url for another deployment) across every route in its sitemap.xml, the canvas included, at desktop 1280 and mobile 390 (Chromium by default, --browser firefox or webkit, --route for one route) and exits nonzero on any issue. It fails on console errors, uncaught page errors, failed requests and any response of 400 or above; verifies every internal link and asset URL answers 2xx, including stylesheet url() and @import references, and that internal hash links point at a deployed route; parses every JSON-LD block for @context and @type and requires the route BreadcrumbList; requires exactly one h1 per route and a unique non-empty meta title; and reads the version back from llms.txt, the index atlas-version meta, the SoftwareApplication JSON-LD and _core/atlas.js against the released version, checking the deployed sitemap covers every local route. Preview-only demo URLs inside component examples are skipped. Run against the live 1.58.0 deployment before commit: 135 routes across desktop and mobile (270 page loads), 1,080 JSON-LD blocks parsed, 15 internal links and assets checked, 7 preview-only demo URLs skipped, no issues. README documents the crawl, the build checks that it exists and is listed there, and 086-entry.js bumps to 1.59.0."
+   "summary": "Atlas Design 1.59.0: live-site crawl. New _core/crawl.mjs crawls the deployed site (default atlas-designs.netlify.app, --url for another deployment) across every route in its sitemap.xml, the canvas included, at desktop 1280 and mobile 390 (Chromium by default, --browser firefox or webkit, --route for one route) and exits nonzero on any issue. It fails on console errors, uncaught page errors, failed requests and any response of 400 or above; verifies every internal link and asset URL answers 2xx, including stylesheet url() and @import references, and that internal hash links point at a deployed route; parses every JSON-LD block for @context and @type and requires the route BreadcrumbList; requires exactly one h1 per route and a unique non-empty meta title; and reads the version back from llms.txt, the index atlas-version meta, the SoftwareApplication JSON-LD and _core/atlas.js against the released version, checking the deployed sitemap covers every local route. Preview-only demo URLs inside component examples are skipped. Run against the live 1.58.0 deployment before commit: 135 routes across desktop and mobile (270 page loads), 1,080 JSON-LD blocks parsed, 15 internal links and assets checked, 7 preview-only demo URLs skipped, no issues. README documents the crawl, the build checks that it exists and is listed there, and 086-entry.js bumps to 1.59.0."
   },
   {
    "version": "1.60.0",
@@ -36114,6 +36007,11 @@ window.ATLAS_DATA = {
    "version": "1.67.11",
    "date": "2026-12-25",
    "summary": "Atlas Design 1.67.11: component review 45, transfer-list, fixed in place. On coarse pointers the 44px row target now beats the data-size rules, so sm rows no longer drop to 32px on touch, and the 24px row floors use the target-min token instead of the icon size. The invalid list paints its border and inner ring with the danger border token instead of the solid danger fill. The move arrows mirror in right-to-left pages, matching the keyboard direction the enhancer already reversed. The enhancer honours an authored data-stacked (the resize observer no longer clears it), Escape no longer clears the selection in a read-only or disabled list, and teardown restores authored option ids and aria-selected, drops its own data-stacked and data-atlas-value, and clears the type-ahead timers. The component token layer grows from 3 to 12 tokens covering the list outline, the invalid, read-only and disabled list fills and outlines, and the option hover, selected and disabled ink; the root description drops its icon claim and the count description names the empty message ink. data-stacked is typed boolean in the contracts; the 10 data-atlas-label-* keys, data-size, data-layout, aria-label, aria-labelledby and aria-invalid are documented and seeded into the contract props; states are written in words and the phantom option[aria-disabled] selector is gone; wcag adds 1.4.1 and 1.4.3; the keyboard row covers Alt+ArrowDown and Alt+ArrowUp and right-to-left reversal; the stale extended-group hint is removed and the hints cover the label keys, stacked layout and data-atlas-value mirror; examples add Stacked small, Disabled, Invalid with an error message and Translated labels. Contracts, docs, native contracts and kit regenerated; 086-entry.js bumps to 1.67.11."
+  },
+  {
+   "version": "1.68.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.68.0: Canvas removed and no Markdown files built. The Canvas page, route, prompt composer, _canvas folder and its proof are gone from the site, the build and CI; brands.json and custom.css move to _core/brands.json and _core/brands.css and the site links _core/brands.css. The build no longer writes any Markdown files: the documents are rendered in memory for llms-full.txt only, the platform exports are JSON, CSS and native code, and the hand-written audits stay in the repo. Live site URLs point at atlas-designs.netlify.app. Tokens, components and the 116 contracts are unchanged."
   }
  ],
  "colorPalettes": {

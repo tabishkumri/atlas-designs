@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Atlas brand helper. Add, remove or list brands in _canvas/brands.json.
+// Atlas brand helper. Add, remove or list brands in _core/brands.json.
 //
 //   node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] [--name "Display name"]
 //   node _core/brand.mjs remove <name>
@@ -15,7 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const file = path.join(root, '_canvas', 'brands.json');
+const file = path.join(root, '_core', 'brands.json');
 const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 const LADDER = [0.975, 0.947, 0.892, 0.806, 0.704, 0.612, 0.524, 0.445, 0.373, 0.302, 0.232];
 const PROFILE = [0.087, 0.18, 0.367, 0.7, 0.9, 1.0, 0.873, 0.733, 0.62, 0.5, 0.36];

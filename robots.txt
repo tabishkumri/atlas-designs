@@ -39,4 +39,4 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://atlas-designs-iota.vercel.app/sitemap.xml
+Sitemap: https://atlas-designs.netlify.app/sitemap.xml

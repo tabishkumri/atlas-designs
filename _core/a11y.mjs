@@ -2,7 +2,7 @@
 /**
  * Atlas accessibility regression check.
  *
- * Loads every route in Chromium (specs as #c/<name>, plus #overview and #canvas), injects
+ * Loads every route in Chromium (specs as #c/<name>, plus #overview, #foundations and #components), injects
  * axe-core and runs the WCAG 2.0/2.1/2.2 A and AA rule sets on the rendered page. Fails on any
  * serious or critical violation; moderate and minor findings are reported as counts for follow-up.
  *
@@ -28,9 +28,9 @@ const only = arg('--route', null);
 const verbose = process.argv.includes('--verbose');
 
 const specNames = new Set(D.specs.map((s) => s.name));
-const pageNames = [...((D.guides && D.guides.pages && D.guides.pages.guides) || []), ...((D.guides && D.guides.pages && D.guides.pages.foundations) || [])].map((p) => p.id).filter((id) => id !== 'overview' && id !== 'canvas');
-const routes = ['overview', 'canvas', 'foundations', 'components', ...pageNames.filter((id) => !specNames.has(id)).map((id) => 'page:' + id), ...D.specs.map((s) => s.name)];
-const hashFor = (r) => (r === 'overview' || r === 'canvas' || r === 'foundations' || r === 'components' ? `#${r}` : r.startsWith('page:') ? `#${r.slice(5)}` : `#c/${r}`);
+const pageNames = [...((D.guides && D.guides.pages && D.guides.pages.guides) || []), ...((D.guides && D.guides.pages && D.guides.pages.foundations) || [])].map((p) => p.id).filter((id) => id !== 'overview');
+const routes = ['overview', 'foundations', 'components', ...pageNames.filter((id) => !specNames.has(id)).map((id) => 'page:' + id), ...D.specs.map((s) => s.name)];
+const hashFor = (r) => (r === 'overview' || r === 'foundations' || r === 'components' ? `#${r}` : r.startsWith('page:') ? `#${r.slice(5)}` : `#c/${r}`);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
