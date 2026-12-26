@@ -1,6 +1,8 @@
 # Atlas Design: component review notes (32)
 
-Entry for range-slider (32 of 116), reviewed 25 Dec 2026 at Atlas 1.67.8, main `c9e5782`. Its findings are all open: the review ran while the MacBook is off for the macOS reinstall (last seen 24 Dec 2026 21:21 UTC), and the code fixes need `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts and the docs, which the GitHub API route cannot do. The automation state carries cursor 32; next: rating (33 of 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. The previous pass's commit `c9e5782` (review 31, radio-group) is verified: its `ci` job succeeded (run 51693021300, job 159795833729, completed 00:27:02Z); its `visual` job (159795833977) failed on the Linux baseline comparison as before (snapshot baselines are informational on Linux).
+Entry for range-slider (32 of 116), reviewed 25 Dec 2026 at Atlas 1.67.8, main `c9e5782`. At review, its findings were all open: the review ran while the MacBook is off for the macOS reinstall (last seen 24 Dec 2026 21:21 UTC), and the code fixes need `node _core/build.mjs` to regenerate `_core/atlas.js`, the contracts and the docs, which the GitHub API route cannot do. The automation state carries cursor 32; next: rating (33 of 116). `_core/docs/component-review.md` still prints cursor 25 until the build pass edits it. The previous pass's commit `c9e5782` (review 31, radio-group) is verified: its `ci` job succeeded (run 51693021300, job 159795833729, completed 00:27:02Z); its `visual` job (159795833977) failed on the Linux baseline comparison as before (snapshot baselines are informational on Linux).
+
+Resolution: applied in Atlas Design 1.72.0 (commit `a85aa037`, tag `v1.72.0`). Findings still open are marked open below; the native-contract finding (F14) is partially fixed and stays open (systemic).
 
 ## 32. range-slider (reviewed 25 Dec 2026)
 
@@ -22,9 +24,13 @@ Fix in section 101:
 
 and either keep density scaling and reword `minTarget`/the docs to "24px minimum (sm 24px; md 28px, lg 32px at comfortable density; compact clamps to 24px)" or switch to fixed size roles if 24/28/32 must hold at every density. In the spec's `tokens` list replace `--atlas-size-icon-lg` with `--atlas-size-target-min`.
 
+Status: fixed in 1.72.0 (a85aa037). The md and lg thumb floors read `max(density, --atlas-size-target-min)` and sm reads `--atlas-size-target-min`; the token list swaps `--atlas-size-icon-lg` for `--atlas-size-target-min` and the minTarget sentence gives the sizes per density.
+
 ### F2 (medium, visual contrast and tokens): the range fill and the rail are nearly the same luminance, so the filled range disappears in dark theme
 
 `.atlas-range-slider__fill` uses `--atlas-component-range-slider-root-fill` (`color.action.primary.bg`) and the rail uses `--atlas-component-range-slider-root-rail` (`color.border.input`). Measured: fill on rail 1.63:1 light (brand.700 on neutral.500) and 1.03:1 dark (brand.300 on neutral.300) — in dark theme the filled portion is indistinguishable from the rail by luminance or contrast (only a faint hue difference). The same pair is used by the slider component's dual-thumb rail (section 24: `linear-gradient(... var(--atlas-color-border-input) ... var(--atlas-color-action-primary-bg) ...)`), so this is a systemic token-pair issue. The thumb still identifies the component and its position, so this is not a WCAG failure by itself, but the fill the CSS draws is visually lost in dark mode. Fix: give the fill and rail roles that separate in dark (for example a rail token at neutral.500 in both themes gives 3.64:1 against the dark surface and 2.57:1 against brand.300, against 1.03 today), or if the fill is decorative make that explicit and measure the pair in the build's contrast check instead of leaving a 1.03:1 pair in the stylesheet. Apply the chosen pair to section 101, section 24's dual rail and the component tokens.
+
+Status: open. The fill-on-rail token pair is unchanged (it is shared with slider section 24); settling it needs one token decision for both components.
 
 ### F3 (medium, semantic tokens and states): read-only and disabled fills equal the rail exactly, so the fill vanishes
 
@@ -33,11 +39,15 @@ and either keep density scaling and reword `minTarget`/the docs to "24px minimum
 
 Fix: choose roles whose resolved values differ from the rail in the state and record the pairs in the contrast check. For disabled, `--_fill: var(--atlas-color-text-disabled)` against rail `bg.disabled` measures 8.13:1 light / 3.24:1 dark (knob can stay `text.disabled`). For read only, pick a fill distinct from `border.input` (for example a darker neutral in both themes or an added component token `range-slider.root.fill-readonly` / `knob-readonly` mapped to a dedicated semantic role), and similarly add component tokens for the disabled/readonly/invalid states so they are part of the contract rather than unreachable overrides; update the spec's `tokens` list and rebuild.
 
+Status: open. The read-only and disabled fills still resolve to the rail value; no state component tokens were added in this release.
+
 ### F4 (medium, accessibility and behaviour): values that start closer than `data-atlas-min-gap`, or reversed, produce invalid ARIA ranges and out-of-sync form values
 
 `vals` is clamped to `[min, max]` and reversed when `vals[0] > vals[1]`, but the gap is not enforced at init and a reversal is not written back to the inputs. With inputs 200 and 250 and `data-atlas-min-gap="100"`, `render()` sets thumb 0 `aria-valuenow="200"` with `aria-valuemax="150"` and thumb 1 `aria-valuenow="250"` with `aria-valuemin="300"` — the ARIA value is outside its own range, and the first arrow press jumps to 150/300. With reversed inputs (first 800, second 200), `vals.reverse()` shows 200/800 on the thumbs while the hidden native inputs still hold 800/200, so the form submits the swapped pair until the first interaction; `onReset` recomputes `vals` from the inputs without re-sorting or re-applying the gap, so resetting restores the crossing pair.
 
 Fix in `init$6`: after computing `vals`, enforce order and gap (sort the two, then if `vals[1] - vals[0] < gap`, push apart deterministically within `[min, max]`), then write the corrected values back to both native inputs before the first `render()`; call the same enforcement in `onReset`; and enforce it in the `atlasRangeSlider.value` setter after assignment. The corrected initial gap keeps `limits()` valid so `aria-valuenow` always sits between its `aria-valuemin` and `aria-valuemax`.
+
+Status: fixed in 1.72.0 (a85aa037). `orderVals()` sorts the thumbs and enforces `data-atlas-min-gap` inside [min, max] on init, on form reset and in the API setter, and writes the corrected values back to the native inputs, so every aria-valuenow sits inside its own range.
 
 ### F5 (medium, accessibility and CSS): the active thumb's z-index is a no-op, so a focused thumb can be painted under the other
 
@@ -49,6 +59,8 @@ Fix in `init$6`: after computing `vals`, enforce order and gap (sort the two, th
 ```
 
 (isolation keeps the layer token scoped to the control's own track and thumb; if a dedicated single-step layer token is added, use it instead and add it to the spec's `tokens` list). Re-test that the lower thumb's focus outline is visible when both thumbs share a value.
+
+Status: fixed in 1.72.0 (a85aa037). The control is `isolation: isolate` and the active thumb uses `z-index: var(--atlas-layer-sticky)`; the token list swaps `--atlas-layer-base` for `--atlas-layer-sticky`.
 
 ### F6 (medium, accessibility, forced colors): the custom track, fill and ticks disappear in forced-colors mode
 
@@ -65,9 +77,13 @@ Section 125's forced-colors block paints checkbox, radio and switch with Highlig
 
 Verify in Windows High Contrast (or a forced-colors emulator) that the rail, fill, ticks and thumb remain distinguishable in both high-contrast themes.
 
+Status: fixed in 1.72.0 (a85aa037). A range-slider block joins the forced-colors rules: track, fill, thumb and tick repaint with Canvas, CanvasText, Highlight and GrayText.
+
 ### F7 (medium, accessibility and docs): the group takes role=group but gets no accessible name unless the author wires aria-labelledby by hand
 
 `init$6` adds `role="group"` when missing and computes `groupLabel` as a fallback for thumb names, but it never sets `aria-labelledby`/`aria-label` on the root. If the author includes the required `.atlas-range-slider__label` without `aria-labelledby` on the root (nothing in the docs says the group must be named), the group is unnamed while the thumbs are named; `a11y.requiredAttrs` is empty and the docs Accessibility line never mentions naming the group. Fix in `init$6`: when the root has neither `aria-label` nor `aria-labelledby`, find `.atlas-range-slider__label`, give it an `id` if it lacks one, and set `aria-labelledby` on the root (matching both examples); keep an explicit author `aria-label`/`aria-labelledby` untouched. Add the a11y notes: "Name the group with aria-labelledby pointing at the label (or aria-label)"; "Each thumb takes its name from its native input's aria-label, its label, or the group label plus min/max"; "Keep aria-live=\"off\" on the output so the value is not announced twice"; "data-invalid only recolours the track and sets aria-invalid; pair it with a visible error message linked through aria-describedby on the group".
+
+Status: fixed in 1.72.0 (a85aa037). The enhancer gives the root `aria-labelledby` pointing at `.atlas-range-slider__label` when the author set neither aria-label nor aria-labelledby; four a11y notes cover group naming, thumb naming, the output live rule and the visible-error pairing.
 
 ### F8 (medium, docs and examples): only two examples; vertical, ticks, sizes and the states have none
 
@@ -81,6 +97,8 @@ The spec has two examples (Canonical, Single thumb). None uses `data-orientation
 
 Rebuild so the docs, `index.html` and the four native contracts pick them up.
 
+Status: fixed in 1.72.0 (a85aa037). Five examples were added: Vertical, Ticks and large step, Invalid with an error, Read only and disabled, and Sizes.
+
 ### F9 (low, docs wording): the states list prints bare selectors and says nothing about what each state does
 
 The spec's `states` are selector-only (`focus (.atlas-range-slider__thumb:focus-visible)`, `dragging ([data-dragging])`, `disabled ([data-disabled])`, `read only ([data-readonly])`, `invalid ([data-invalid])`), so the docs, accessibility.md and the contracts print bare selectors (the show-more F4, count F6, radio-group F5 pattern). Rewrite as prose:
@@ -91,27 +109,39 @@ The spec's `states` are selector-only (`focus (.atlas-range-slider__thumb:focus-
 - read only: `[data-readonly]`: the value cannot be changed and the thumb keeps the default cursor
 - invalid: `[data-invalid]`: the fill and knob turn danger and the thumbs get aria-invalid; pair it with visible error text, since colour alone is not enough
 
+Status: fixed in 1.72.0 (a85aa037). The five states are written in words.
+
 ### F10 (low, contract): the contract props omit aria-describedby and mistype data-atlas-tick-labels
 
 - `aria-describedby` is read by `init$6` (copied from the group onto every thumb and watched with a MutationObserver), is listed in `a11y.aria`, and is in the docs Notes ("Set aria-describedby on the group to link error text to every thumb"), yet the core contract and all four native contracts have no `aria-describedby` prop, because `_core/atlas.data.js` `api.attributes` does not list it. Add `"aria-describedby"` to `api.attributes`; the build's aria seeding types it as a string.
 - `data-atlas-tick-labels` is a presence flag (`el.hasAttribute('data-atlas-tick-labels')`), but the contracts type it as `string` because it is seeded from `api.attributes` and no example sets it. Adding the Tick example from F8 with the bare attribute turns it into a boolean through the build's observed-attribute rule (or add it to `variants` as `(present)` / to `BOOL_DATA`). Rebuild to update the core and the four native contracts.
+
+Status: fixed in 1.72.0 (a85aa037). `aria-describedby` is in `api.attributes` and the contract; `data-atlas-tick-labels` is in the build boolean list and the Tick example sets it bare, so the contract types it boolean.
 
 ### F11 (low, behaviour and events): a click without movement fires a change event, and the API setter behaves differently from pointer and keyboard
 
 - `onPointerDown` sets `dirty = i` unconditionally; `onPointerUp` then calls `finish(i, 'pointer')` even when the value never changed, so a plain click on a thumb dispatches a native `change` and `atlas:change` with no preceding `input` event. Set `dirty` only when `setVal` reports a change (or reset it in `onPointerDown` and only advance it in the changed branch).
 - The `atlasRangeSlider.value` setter updates `vals` and the inputs, then calls `render()` and emits `atlas:change` even when no value changed, and it never dispatches the native `input`/`change` events that pointer and keyboard changes dispatch via `fireNative`. Make the setter use the same change path (changed check, write inputs, dispatch native events when changed, emit only on change) so listeners on the native inputs stay in sync.
 
+Status: fixed in 1.72.0 (a85aa037). `dirty` is set only when the value changed, so a click without movement fires no change event; the value setter now uses the same change path and dispatches the native input and change events when the value changed, emitting atlas:input and atlas:change only then.
+
 ### F12 (low, docs notes): the scale is read from the first input only, and a few defaults are unstated
 
 `init$6` reads `min`, `max` and `step` from `inputs[0]` only (defaults 0, 100, 1) and ignores those attributes on the second input; `large` defaults to a tenth of the range rounded to the step; the vertical length defaults to `--atlas-density-space-px128` (8rem at comfortable density). Add to `ai.usageHints` / Notes: "Both inputs must share the same min, max and step; the component reads them from the first input"; "Without data-atlas-large-step, PageUp/PageDown move by a tenth of the range rounded to the step"; "The tick row is hidden when data-orientation=\"vertical\"".
+
+Status: fixed in 1.72.0 (a85aa037). Three usage hints were added: shared min/max/step from the first input, the default large step, and the hidden tick row in vertical orientation.
 
 ### F13 (low, component token docs): descriptions carry the icon-ink boilerplate
 
 In `_core/component-tokens.json`, `range-slider.label.text` reads "Range slider label text and icon ink." though the component has no icons (the same boilerplate recorded for datetime F6, count F8, footer F6, coachmark F8, radio-group F9, masked-input F9, number-field F9, password-field F17, pin-input F16, passkey-button F12). Fix the descriptions: "Range slider active range fill.", "Range slider track rail.", "Range slider label text." (and describe any new state tokens from F3 in the same plain words).
 
+Status: fixed in 1.72.0 (a85aa037). The descriptions read "Range slider active range fill.", "Range slider track rail." and "Range slider label text.".
+
 ### F14 (low, native contracts): Open (systemic)
 
 The four generated native contracts mirror the core contract but carry only the three current component tokens, repeat the a11y wording and states, and will need the F1-F13 rebuild: `aria-describedby` in props, `data-atlas-tick-labels` as boolean, the rewritten states notes and any new component tokens. Also check the group role mapping in `_core/platforms-native.mjs`: Flutter maps `group` to "Semantics(label: ..., value: ...) on the native widget" and Swift to "native control role plus .accessibilityLabel and .accessibilityValue" although only each thumb has a value; the group should be a labelled container without a value. Open (systemic) until the build pass rebuilds them from the corrected spec.
+
+Status: partially fixed in 1.72.0 (a85aa037). The four native contracts were rebuilt with the corrected props, boolean tick-labels, states and notes; the group role mapping (a labelled container without a value) is unchanged and stays open (systemic).
 
 ## Systemic notes from this pass
 
