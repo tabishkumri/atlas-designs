@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "avatar-group",
   "version": "1.0.0",
-  "atlas": "1.80.0",
+  "atlas": "1.81.0",
   "status": "stable",
   "description": "Overlapping avatar stack with group sizes, overlap control, an overflow count that is real text, and an accessible group name. Builds on avatar.",
   "root": {

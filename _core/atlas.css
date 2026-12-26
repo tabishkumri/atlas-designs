@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.80.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.81.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1310,7 +1310,11 @@
     --atlas-component-text-field-control-bg: var(--atlas-color-bg-surface);
     --atlas-component-text-field-control-bg-disabled: var(--atlas-color-bg-disabled);
     --atlas-component-text-field-control-border: var(--atlas-color-border-input);
+    --atlas-component-text-field-control-border-hover: var(--atlas-color-border-input-hover);
+    --atlas-component-text-field-control-border-disabled: var(--atlas-color-border-strong);
     --atlas-component-text-field-control-border-invalid: var(--atlas-color-border-danger);
+    --atlas-component-text-field-control-text: var(--atlas-color-text-primary);
+    --atlas-component-text-field-control-text-disabled: var(--atlas-color-text-disabled);
     --atlas-component-text-field-placeholder-text: var(--atlas-color-text-placeholder);
     --atlas-component-text-field-filled-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-dialog-surface-bg: var(--atlas-color-bg-surface-raised);
@@ -4601,53 +4605,50 @@
    13. Component: text-field (Forms)
    ========================================================================== */
 
-/* Atlas text-field. Native <input> (text, email, tel, url, search-less). Put inside .atlas-field for label, hint and error. */
+/* Atlas text-field. Native <input> (text, email, tel, url, month, week). Put inside .atlas-field for label, hint and error. */
 @layer atlas.components {
-  .atlas-text-field { --_h: var(--atlas-size-control-md); box-sizing: border-box; inline-size: 100%; min-inline-size: 0; min-block-size: var(--_h); margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline: var(--atlas-density-control-padding-x); border: var(--atlas-border-default) solid var(--atlas-component-text-field-control-border); border-radius: var(--atlas-radius-control); background: var(--atlas-component-text-field-control-bg); color: var(--atlas-color-text-primary); font-family: var(--atlas-typography-body-base-family); font-size: var(--atlas-typography-body-base-size); font-weight: var(--atlas-typography-body-base-weight); line-height: var(--atlas-typography-body-base-leading); letter-spacing: var(--atlas-typography-body-base-tracking); text-align: start; transition: border-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard),
+  .atlas-text-field { --_h: var(--atlas-size-control-md); box-sizing: border-box; inline-size: 100%; min-inline-size: 0; min-block-size: var(--_h); margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline: var(--atlas-density-control-padding-x); border: var(--atlas-border-default) solid var(--atlas-component-text-field-control-border); border-radius: var(--atlas-radius-control); background: var(--atlas-component-text-field-control-bg); color: var(--atlas-component-text-field-control-text); font-family: var(--atlas-typography-body-base-family); font-size: var(--atlas-typography-body-base-size); font-weight: var(--atlas-typography-body-base-weight); line-height: var(--atlas-typography-body-base-leading); letter-spacing: var(--atlas-typography-body-base-tracking); text-align: start; transition: border-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard),
       outline-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
   .atlas-text-field[data-size="sm"] { --_h: var(--atlas-size-control-sm); padding-block: var(--atlas-density-space-px2); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
-  .atlas-text-field[data-size="lg"] { --_h: var(--atlas-size-control-lg); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
+  .atlas-text-field[data-size="lg"] { --_h: var(--atlas-size-control-lg); font-size: var(--atlas-typography-body-large-size); line-height: var(--atlas-typography-body-large-leading); }
   .atlas-text-field::placeholder { color: var(--atlas-component-text-field-placeholder-text); opacity: 1; }
-  .atlas-text-field:hover:not(:disabled, [readonly]) { border-color: var(--atlas-color-border-strong); }
-  .atlas-text-field:is([aria-invalid="true"], :user-invalid) {
+  .atlas-text-field:hover:not(:disabled, [readonly]) { border-color: var(--atlas-component-text-field-control-border-hover); }
+  /* Invalid only on an editable field, drawn with a real emphasis border so it keeps the control height. */
+  .atlas-text-field:is([aria-invalid="true"], :user-invalid):not(:disabled, [readonly]) {
     border-color: var(--atlas-component-text-field-control-border-invalid);
-    box-shadow: inset 0 0 0 var(--atlas-border-default) var(--atlas-component-text-field-control-border-invalid);
+    border-width: var(--atlas-border-emphasis);
   }
-  .atlas-text-field[readonly] { background: var(--atlas-color-bg-input-readonly); border-color: var(--atlas-color-border-default); }
+  .atlas-text-field[readonly] { background: var(--atlas-color-bg-input-readonly); border-color: var(--atlas-component-text-field-control-border); }
   .atlas-text-field:disabled {
     background: var(--atlas-component-text-field-control-bg-disabled);
-    border-color: var(--atlas-color-border-subtle);
-    color: var(--atlas-color-text-disabled);
+    border-color: var(--atlas-component-text-field-control-border-disabled);
+    color: var(--atlas-component-text-field-control-text-disabled);
     cursor: not-allowed;
   }
-  .atlas-text-field:disabled::placeholder { color: var(--atlas-color-text-disabled); }
+  .atlas-text-field:disabled::placeholder { color: var(--atlas-component-text-field-control-text-disabled); }
   .atlas-text-field[aria-busy="true"] { cursor: progress; }
   @media (pointer: coarse) { .atlas-text-field { min-block-size: max(var(--_h), var(--atlas-size-tap-target)); } }
-  /* Email, URL and tel values stay left to right but sit at the inline end. */
+  /* Email, URL and tel values stay left to right (they start at the left edge) on RTL pages; other types follow the page direction.
+     [dir="ltr"] makes this rule a no-op on a field that already declares its direction. */
   .atlas-text-field:is([type="email"], [type="url"], [type="tel"], [dir="ltr"]) { direction: ltr; }
 
-
-  /* 1.56.0: data-appearance: outline (default), filled, flush. */
-  .atlas-text-field[data-appearance="outline"] { border-color: var(--atlas-component-text-field-control-border); background: var(--atlas-component-text-field-control-bg); }
-  .atlas-text-field[data-appearance="filled"] { background: var(--atlas-component-text-field-filled-bg); border-color: var(--atlas-color-border-input); }
-  .atlas-text-field[data-appearance="filled"]:hover:not(:disabled, [readonly]) { border-color: var(--atlas-color-border-strong); }
-  .atlas-text-field[data-appearance="filled"]:is([aria-invalid="true"], :user-invalid) { border-color: var(--atlas-component-text-field-control-border-invalid); }
-  .atlas-text-field[data-appearance="filled"]:disabled { background: var(--atlas-component-text-field-control-bg-disabled); border-color: var(--atlas-color-border-subtle); }
-  .atlas-text-field[data-appearance="filled"][readonly] { background: var(--atlas-color-bg-input-readonly); border-color: var(--atlas-color-border-default); }
+  /* 1.56.0: data-appearance: outline (default), filled, flush. The outline look is the base rule above. */
+  .atlas-text-field[data-appearance="filled"] { background: var(--atlas-component-text-field-filled-bg); border-color: var(--atlas-component-text-field-control-border); }
+  .atlas-text-field[data-appearance="filled"]:hover:not(:disabled, [readonly]) { border-color: var(--atlas-component-text-field-control-border-hover); }
+  .atlas-text-field[data-appearance="filled"]:is([aria-invalid="true"], :user-invalid):not(:disabled, [readonly]) { border-color: var(--atlas-component-text-field-control-border-invalid); border-width: var(--atlas-border-emphasis); }
+  .atlas-text-field[data-appearance="filled"]:disabled { background: var(--atlas-component-text-field-control-bg-disabled); border-color: var(--atlas-component-text-field-control-border-disabled); }
+  .atlas-text-field[data-appearance="filled"][readonly] { background: var(--atlas-color-bg-input-readonly); border-color: var(--atlas-component-text-field-control-border); }
   .atlas-text-field[data-appearance="flush"] {
     padding-inline: 0;
     border: var(--atlas-border-none);
-    border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-input);
+    border-block-end: var(--atlas-border-default) solid var(--atlas-component-text-field-control-border);
     border-radius: var(--atlas-radius-zero);
     background: transparent;
   }
-  .atlas-text-field[data-appearance="flush"]:hover:not(:disabled, [readonly]) { border-block-end-color: var(--atlas-color-border-strong); }
-  .atlas-text-field[data-appearance="flush"]:is([aria-invalid="true"], :user-invalid) {
-    border-block-end: var(--atlas-border-emphasis) solid var(--atlas-component-text-field-control-border-invalid);
-    box-shadow: none;
-  }
-  .atlas-text-field[data-appearance="flush"]:disabled { background: transparent; border-block-end-color: var(--atlas-color-border-subtle); }
-  .atlas-text-field[data-appearance="flush"][readonly] { background: transparent; border-block-end-color: var(--atlas-color-border-default); }
+  .atlas-text-field[data-appearance="flush"]:hover:not(:disabled, [readonly]) { border-block-end-color: var(--atlas-component-text-field-control-border-hover); }
+  .atlas-text-field[data-appearance="flush"]:is([aria-invalid="true"], :user-invalid):not(:disabled, [readonly]) { border-block-end: var(--atlas-border-emphasis) solid var(--atlas-component-text-field-control-border-invalid); }
+  .atlas-text-field[data-appearance="flush"]:disabled { background: transparent; border-block-end-color: var(--atlas-component-text-field-control-border-disabled); }
+  .atlas-text-field[data-appearance="flush"][readonly] { background: transparent; border-block-end-color: var(--atlas-component-text-field-control-border); }
 }
 
 /* ==========================================================================
@@ -13180,6 +13181,8 @@
     /* Chart series keep their colours in forced colors; shapes, dashes and labels already carry identity. */
     .atlas-chart-frame svg,
     .atlas-sparkline svg { forced-color-adjust: none; }
+    /* Text field: the invalid border is a colour cue that forced colors flattens; a system inset outline keeps it visible. */
+    .atlas-text-field:is([aria-invalid="true"], :user-invalid) { forced-color-adjust: none; border-color: Highlight; }
     /* Tag input: the invalid cue is a colour outline, which forced colors flattens; a system outline keeps it visible. */
     .atlas-tag-input:has(> .atlas-tag-input__input[aria-invalid="true"]:not(:disabled, [readonly])) { outline: var(--atlas-border-emphasis) solid CanvasText; }
     .atlas-tag-input__chip { forced-color-adjust: none; border-color: CanvasText; }

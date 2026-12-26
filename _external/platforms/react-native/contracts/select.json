@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "select",
- "atlas": "1.80.0",
+ "atlas": "1.81.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-select",

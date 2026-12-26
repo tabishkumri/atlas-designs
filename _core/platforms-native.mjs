@@ -141,6 +141,12 @@ const ARIA_MAP = {
 };
 
 const COMPONENT_ROLE_MAP = {
+  'text-field': {
+    swift: 'native TextField with .accessibilityLabel; mark the busy state with .accessibilityValue or an announcement rather than a fixed "Loading" label. A label is required: the platform field needs its own label or accessibilityLabel',
+    kotlin: 'native TextField or BasicTextField with contentDescription or a labelled TextField; expose busy with stateDescription instead of a fixed "Loading". A label is required',
+    flutter: 'native TextField with a labelled InputDecoration; the busy state uses Semantics(value: ...) rather than a fixed "Loading". A label is required',
+    'react-native': 'native TextInput with accessibilityLabel and accessibilityState {{ busy }}; a label is required',
+  },
   'tag-input': {
     swift: 'an editable TextField plus a wrapped row of chip views, each chip a text label with a remove Button labelled Remove <value>; suggestions as a Menu or a list under the field',
     kotlin: 'OutlinedTextField or a FlowRow of AssistChip (each with a trailing remove IconButton and contentDescription) around a BasicTextField; suggestions in an ExposedDropdownMenuBox',

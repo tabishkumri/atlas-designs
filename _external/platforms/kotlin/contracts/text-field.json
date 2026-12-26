@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "text-field",
- "atlas": "1.80.0",
+ "atlas": "1.81.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-text-field",
@@ -14,15 +14,15 @@
  "role": [
   {
    "source": "textbox",
-   "native": "native TextField with contentDescription and error()"
+   "native": "native TextField or BasicTextField with contentDescription or a labelled TextField; expose busy with stateDescription instead of a fixed \"Loading\". A label is required"
   }
  ],
  "aria": {
-  "aria-busy": "Modifier.semantics { stateDescription = \"Loading\" }",
+  "aria-label": "Modifier.semantics { contentDescription = ... }",
+  "aria-labelledby": "contentDescription from the label node",
   "aria-describedby": "Modifier.semantics { stateDescription = ... }",
   "aria-invalid": "Modifier.semantics { error(...) }",
-  "aria-label": "Modifier.semantics { contentDescription = ... }",
-  "aria-labelledby": "contentDescription from the label node"
+  "aria-busy": "Modifier.semantics { stateDescription = \"Loading\" }"
  },
  "variants": {
   "data-size": [
@@ -44,7 +44,8 @@
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "default": "md"
   },
   "data-appearance": {
    "attr": "data-appearance",
@@ -53,11 +54,102 @@
     "outline",
     "filled",
     "flush"
+   ],
+   "default": "outline"
+  },
+  "type": {
+   "attr": "type",
+   "type": "enum",
+   "values": [
+    "text",
+    "email",
+    "tel",
+    "url",
+    "month",
+    "week",
+    "date",
+    "time",
+    "datetime-local",
+    "number",
+    "password",
+    "search"
    ]
   },
-  "aria-busy": {
-   "attr": "aria-busy",
+  "name": {
+   "attr": "name",
+   "type": "string"
+  },
+  "value": {
+   "attr": "value",
+   "type": "string"
+  },
+  "placeholder": {
+   "attr": "placeholder",
+   "type": "string"
+  },
+  "autocomplete": {
+   "attr": "autocomplete",
+   "type": "string"
+  },
+  "inputmode": {
+   "attr": "inputmode",
+   "type": "string"
+  },
+  "dir": {
+   "attr": "dir",
+   "type": "string"
+  },
+  "required": {
+   "attr": "required",
    "type": "boolean"
+  },
+  "readonly": {
+   "attr": "readonly",
+   "type": "boolean"
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
+  },
+  "maxlength": {
+   "attr": "maxlength",
+   "type": "string"
+  },
+  "minlength": {
+   "attr": "minlength",
+   "type": "string"
+  },
+  "pattern": {
+   "attr": "pattern",
+   "type": "string"
+  },
+  "min": {
+   "attr": "min",
+   "type": "string"
+  },
+  "max": {
+   "attr": "max",
+   "type": "string"
+  },
+  "step": {
+   "attr": "step",
+   "type": "string"
+  },
+  "list": {
+   "attr": "list",
+   "type": "string"
+  },
+  "form": {
+   "attr": "form",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
   },
   "aria-describedby": {
    "attr": "aria-describedby",
@@ -67,9 +159,9 @@
    "attr": "aria-invalid",
    "type": "boolean"
   },
-  "aria-label": {
-   "attr": "aria-label",
-   "type": "string"
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
   },
   "data-atlas-mask": {
    "attr": "data-atlas-mask",
@@ -86,36 +178,29 @@
   "data-variant": {
    "attr": "data-variant",
    "type": "string"
-  },
-  "aria-labelledby": {
-   "attr": "aria-labelledby",
-   "type": "string"
   }
  },
  "states": {
   "invalid": {
-   "selector": "[aria-invalid=\"true\"], :user-invalid"
+   "selector": "aria-invalid=\"true\" on the input (or native :user-invalid after interaction) turns the outline to the danger colour and thickens it; pair it with a .atlas-field__error linked through aria-describedby; not shown on disabled or read-only fields"
   },
   "disabled": {
-   "selector": ":disabled",
+   "selector": "disabled fills the field with the disabled surface, greys text and placeholder, blocks edits and sets a not-allowed cursor",
    "when": {
     "disabled": true
    }
   },
-  "readonly": {
-   "selector": "[readonly]",
-   "when": {
-    "readonly": true
-   }
+  "read only": {
+   "selector": "readonly fills the field with the read-only surface, keeps the value focusable and selectable, and blocks edits"
   },
   "loading": {
-   "selector": "[aria-busy=\"true\"]"
+   "selector": "aria-busy=\"true\" on the input sets the progress cursor; on the surrounding .atlas-field__control it shows the field spinner (see the Loading example)"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible draws the shared 2px focus ring outside the border"
   },
   "hover": {
-   "selector": ":hover"
+   "selector": ".atlas-text-field:hover:not(:disabled, [readonly]) moves the outline to the hover border colour on an enabled, editable field"
   }
  },
  "slots": {
@@ -155,7 +240,7 @@
     "action": "Move the caret"
    },
    {
-    "keys": "Ctrl+A, then type",
+    "keys": "Ctrl/Cmd+A, then type",
     "action": "Replace the whole value"
    }
   ],
@@ -168,7 +253,13 @@
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
-   "Always set autocomplete."
+   "Always set autocomplete so browsers and password managers can fill the field.",
+   "Set aria-invalid=\"true\" on the input and link the .atlas-field__error with aria-describedby; never rely on the outline colour alone.",
+   "Loading is aria-busy=\"true\" on the input and on the surrounding .atlas-field__control for the field spinner.",
+   "Use dir=\"auto\" for free text; email, url and tel stay direction ltr in RTL pages.",
+   "On coarse pointers the control is at least 44px tall (sm and md grow from 32 and 40px).",
+   "A label is required: give the field a <label for> in .atlas-field, or aria-label where no label shows.",
+   "In a native month or week control the arrow keys move between segments and change the value; on phones the OS picker takes over."
   ]
  },
  "tokens": [
@@ -188,9 +279,29 @@
    "token": "colorBorderInput"
   },
   {
+   "ref": "--atlas-component-text-field-control-border-hover",
+   "semantic": "color.border.input-hover",
+   "token": "colorBorderInputHover"
+  },
+  {
+   "ref": "--atlas-component-text-field-control-border-disabled",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
    "ref": "--atlas-component-text-field-control-border-invalid",
    "semantic": "color.border.danger",
    "token": "colorBorderDanger"
+  },
+  {
+   "ref": "--atlas-component-text-field-control-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-text-field-control-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
   },
   {
    "ref": "--atlas-component-text-field-placeholder-text",

@@ -9563,6 +9563,26 @@
       }
      }
     },
+    "border-hover": {
+     "$type": "color",
+     "$value": "{color.border.input-hover}",
+     "$description": "Field outline on hover.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-text-field-control-border-hover"
+      }
+     }
+    },
+    "border-disabled": {
+     "$type": "color",
+     "$value": "{color.border.strong}",
+     "$description": "Field outline when disabled; kept visible (3.96:1 light, 5.45:1 dark) against the disabled fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-text-field-control-border-disabled"
+      }
+     }
+    },
     "border-invalid": {
      "$type": "color",
      "$value": "{color.border.danger}",
@@ -9570,6 +9590,26 @@
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-text-field-control-border-invalid"
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.text.primary}",
+     "$description": "Field text.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-text-field-control-text"
+      }
+     }
+    },
+    "text-disabled": {
+     "$type": "color",
+     "$value": "{color.text.disabled}",
+     "$description": "Field text and placeholder when disabled.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-text-field-control-text-disabled"
       }
      }
     }

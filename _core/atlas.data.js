@@ -20227,11 +20227,11 @@ window.ATLAS_DATA = {
    "variants": {
     "data-size": [
      "sm",
-     "md",
+     "md (default)",
      "lg"
     ],
     "data-appearance": [
-     "outline",
+     "outline (default)",
      "filled",
      "flush"
     ]
@@ -20244,27 +20244,27 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "invalid",
-     "how": "[aria-invalid=\"true\"], :user-invalid"
+     "how": "aria-invalid=\"true\" on the input (or native :user-invalid after interaction) turns the outline to the danger colour and thickens it; pair it with a .atlas-field__error linked through aria-describedby; not shown on disabled or read-only fields"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": "disabled fills the field with the disabled surface, greys text and placeholder, blocks edits and sets a not-allowed cursor"
     },
     {
-     "name": "readonly",
-     "how": "[readonly]"
+     "name": "read only",
+     "how": "readonly fills the field with the read-only surface, keeps the value focusable and selectable, and blocks edits"
     },
     {
      "name": "loading",
-     "how": "[aria-busy=\"true\"]"
+     "how": "aria-busy=\"true\" on the input sets the progress cursor; on the surrounding .atlas-field__control it shows the field spinner (see the Loading example)"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible draws the shared 2px focus ring outside the border"
     },
     {
      "name": "hover",
-     "how": ":hover"
+     "how": ".atlas-text-field:hover:not(:disabled, [readonly]) moves the outline to the hover border colour on an enabled, editable field"
     }
    ],
    "tokens": [
@@ -20272,16 +20272,14 @@ window.ATLAS_DATA = {
     "--atlas-border-emphasis",
     "--atlas-border-none",
     "--atlas-color-bg-input-readonly",
-    "--atlas-color-border-default",
-    "--atlas-color-border-input",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
     "--atlas-component-text-field-control-bg",
     "--atlas-component-text-field-control-bg-disabled",
     "--atlas-component-text-field-control-border",
+    "--atlas-component-text-field-control-border-disabled",
+    "--atlas-component-text-field-control-border-hover",
     "--atlas-component-text-field-control-border-invalid",
+    "--atlas-component-text-field-control-text",
+    "--atlas-component-text-field-control-text-disabled",
     "--atlas-component-text-field-filled-bg",
     "--atlas-component-text-field-placeholder-text",
     "--atlas-density-control-padding-x",
@@ -20300,10 +20298,10 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-base-size",
     "--atlas-typography-body-base-tracking",
     "--atlas-typography-body-base-weight",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
     "--atlas-typography-body-small-leading",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h5-leading",
-    "--atlas-typography-heading-h5-size"
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Native input",
@@ -20312,7 +20310,8 @@ window.ATLAS_DATA = {
     ],
     "aria": [
      "aria-describedby",
-     "aria-invalid"
+     "aria-invalid",
+     "aria-busy"
     ],
     "wcag": [
      "1.3.5",
@@ -20323,7 +20322,13 @@ window.ATLAS_DATA = {
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-     "Always set autocomplete."
+     "Always set autocomplete so browsers and password managers can fill the field.",
+     "Set aria-invalid=\"true\" on the input and link the .atlas-field__error with aria-describedby; never rely on the outline colour alone.",
+     "Loading is aria-busy=\"true\" on the input and on the surrounding .atlas-field__control for the field spinner.",
+     "Use dir=\"auto\" for free text; email, url and tel stay direction ltr in RTL pages.",
+     "On coarse pointers the control is at least 44px tall (sm and md grow from 32 and 40px).",
+     "A label is required: give the field a <label for> in .atlas-field, or aria-label where no label shows.",
+     "In a native month or week control the arrow keys move between segments and change the value; on phones the OS picker takes over."
     ]
    },
    "keyboard": [
@@ -20340,7 +20345,7 @@ window.ATLAS_DATA = {
      "action": "Move the caret"
     },
     {
-     "keys": "Ctrl+A, then type",
+     "keys": "Ctrl/Cmd+A, then type",
      "action": "Replace the whole value"
     }
    ],
@@ -20375,8 +20380,8 @@ window.ATLAS_DATA = {
      "html": "<p class=\"atlas-field__hint\">The label sits inside the control and moves onto the border on focus or when there is a value. Inputs, textareas, number, password, search and combobox need placeholder=\" \" so the CSS can tell empty from filled.</p>\n<div class=\"atlas-form\" data-label-position=\"floating\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tff1\">Full name <span class=\"atlas-field__required\">(required)</span></label>\n    <p class=\"atlas-field__hint\" id=\"tff1-hint\">As on your ID.</p><input class=\"atlas-text-field\" id=\"tff1\" name=\"tff1\" placeholder=\" \" value=\"Sam Taylor\" aria-describedby=\"tff1-hint\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tff2\">Email</label><input class=\"atlas-text-field\" id=\"tff2\" name=\"tff2\" placeholder=\" \" type=\"email\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tff3\">Email (invalid)</label><input class=\"atlas-text-field\" id=\"tff3\" name=\"tff3\" placeholder=\" \" value=\"sam@\" type=\"email\" aria-describedby=\"tff3-err\" aria-invalid=\"true\">\n    <p class=\"atlas-field__error\" id=\"tff3-err\">Enter an email like name@example.com.</p></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tff4\">Read only</label><input class=\"atlas-text-field\" id=\"tff4\" name=\"tff4\" placeholder=\" \" value=\"Read-only value\" readonly></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tff5\">Disabled</label><input class=\"atlas-text-field\" id=\"tff5\" name=\"tff5\" placeholder=\" \" value=\"Disabled\" disabled></div>\n</div>"
     },
     {
-     "title": "Hover, active and focus",
-     "html": "<p class=\"atlas-field__hint\">Hover darkens the border; focus draws the ring. Tab to the sample to see the keyboard focus ring.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-h\">Name</label><input class=\"atlas-text-field\" id=\"tf-h\" name=\"tf-h\" placeholder=\" \"></div>\n</div>"
+     "title": "Hover and focus",
+     "html": "<p class=\"atlas-field__hint\">Hover darkens the border. Tab to the sample to see the keyboard focus ring.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-h\">Name</label><input class=\"atlas-text-field\" id=\"tf-h\" name=\"tf-h\" placeholder=\" \"></div>\n</div>"
     },
     {
      "title": "Month and week",
@@ -20385,16 +20390,25 @@ window.ATLAS_DATA = {
     {
      "title": "Appearance: filled and flush",
      "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-ap-outline\">Outline (default)</label><input class=\"atlas-text-field\" id=\"tf-ap-outline\" name=\"tf-outline\" data-appearance=\"outline\" value=\"Riya Kapoor\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-ap-filled\">Filled</label><input class=\"atlas-text-field\" id=\"tf-ap-filled\" name=\"tf-filled\" data-appearance=\"filled\" value=\"riya@example.com\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-ap-flush\">Flush</label><input class=\"atlas-text-field\" id=\"tf-ap-flush\" name=\"tf-flush\" data-appearance=\"flush\" placeholder=\"Search orders\"></div>\n</div>"
+    },
+    {
+     "title": "Appearances in invalid, disabled and read-only states",
+     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-fill-inv\">Filled, invalid</label>\n    <input class=\"atlas-text-field\" id=\"tf-fill-inv\" type=\"text\" data-appearance=\"filled\" value=\"ana at example\" aria-invalid=\"true\" aria-describedby=\"tf-fill-err\">\n    <p class=\"atlas-field__error\" id=\"tf-fill-err\">Enter a valid email address.</p>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-fill-dis\">Filled, disabled</label>\n    <input class=\"atlas-text-field\" id=\"tf-fill-dis\" type=\"text\" data-appearance=\"filled\" value=\"Not editable\" disabled>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-flush-ro\">Flush, read only</label>\n    <input class=\"atlas-text-field\" id=\"tf-flush-ro\" type=\"text\" data-appearance=\"flush\" value=\"Reference only\" readonly>\n  </div>\n</div>"
     }
    ],
    "doDont": {
     "do": [
-     "Set autocomplete and inputmode",
-     "dir=\"auto\" for user-generated text"
+     "Give every field a visible label (a <label for> in .atlas-field); use the placeholder for an example, never the label",
+     "Set autocomplete and inputmode so phones show the right keyboard and password managers can fill",
+     "Use dir=\"auto\" for text the user writes in any language",
+     "Link the error with aria-describedby and set aria-invalid=\"true\"",
+     "Pick type=email, tel, url, month or week so native validation and pickers work"
     ],
     "dont": [
-     "Block paste",
-     "Use placeholder as the only label"
+     "Use placeholder as the only label",
+     "Block paste or rewrite the value while the user types",
+     "Rely on colour for invalid: pair the red outline with an error message",
+     "Use a text field for long answers (textarea) or secrets (password-field)"
     ]
    },
    "related": [
@@ -20404,13 +20418,45 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "Wrap in .atlas-field for label and error",
-     "Invalid: aria-invalid=\"true\"",
-     "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form",
-     "month and week use their native input types with the same look; Firefox desktop falls back to a text box"
+     "Wrap in .atlas-field for label, hint and error",
+     "data-size sm|md|lg (default md) sets the 32/40/48px control height; data-appearance outline|filled|flush (default outline) picks the look",
+     "For loading put aria-busy=\"true\" on .atlas-field__control (spinner) and on the input (progress cursor)",
+     "aria-invalid=\"true\" on the input turns the outline to danger; link the .atlas-field__error with aria-describedby",
+     "Email, url and tel stay left-to-right on RTL pages; other types follow the page direction",
+     "date, time, datetime-local and number inputs keep .atlas-text-field inside datetime, field and output; month and week use their native input types with the same look (Firefox desktop falls back to a text box)",
+     "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form"
     ],
     "whenToUse": "Short free text.",
     "whenNotToUse": "Long text (textarea) or passwords (password-field)."
+   },
+   "api": {
+    "attributes": [
+     "data-size=sm|md|lg (default md)",
+     "data-appearance=outline|filled|flush (default outline)",
+     "type=text|email|tel|url|month|week|date|time|datetime-local|number|password|search",
+     "name",
+     "value",
+     "placeholder",
+     "autocomplete",
+     "inputmode",
+     "dir",
+     "required",
+     "readonly",
+     "disabled",
+     "maxlength",
+     "minlength",
+     "pattern",
+     "min",
+     "max",
+     "step",
+     "list",
+     "form",
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-busy"
+    ]
    }
   },
   {
@@ -36173,7 +36219,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 503,
+   "componentTokens": 507,
    "contracts": 116
   }
  },
@@ -36705,6 +36751,11 @@ window.ATLAS_DATA = {
    "version": "1.80.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.80.0: component review fixes for tag-input (40). Disabled and read-only controls no longer keep the invalid cue and the invalid state draws a real outline with a forced-colors fallback; the chips, remove button, suggestions, options and every state move to component tokens, the invalid role becomes color.border.danger, disabled chips keep a visible edge and ink, and the read-only outline meets 3:1; the field and suggestion text use the body roles and the control heights follow the size, with the input leading no longer overrunning the sm control; the raw rem lengths become density tokens; the chip and remove floors use the target-minimum role; the canonical example carries name and value for a real no-JS fallback, and new Sizes and Invalid, disabled and read only examples exercise the variants; anatomy adds the text and empty parts; states are prose with hover and focus; the keyboard table matches the code (ArrowDown opens, Enter picks the suggestion, Home and End, Tab, the inline-start arrow, delimiters) and the notes cover localisation, the script-made error, the display-contents list and RTL; api typing, label hooks, delimiters and data-size are documented; the enhancer keeps an author autocomplete, removes case-insensitively, reports dropped initial duplicates, focuses the input from a chip text click and restores name and autocomplete on teardown; Do's and Don'ts and usage hints updated; the four native contracts map the editable field with removable chips."
+  },
+  {
+   "version": "1.81.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.81.0: component review fixes for text-field (41). The explicit outline appearance no longer overrides the disabled, read-only and invalid states; the invalid cue applies only to editable fields and is a real emphasis border (with a forced-colors rule) instead of a 1px shadow; disabled and read-only fields keep a visible 3:1 outline and the hover outline uses the input-hover role through a component token; the field, hover, disabled and read-only colours move to component tokens and the control text and placeholder use them; the lg size takes the body-large role; variants carry their defaults; states read as prose with hover and focus; the API lists the native input attributes and the two data attributes so the contract and the four native contracts carry typed props, and the build records example attributes only for the root a spec owns, so the masked-input, slider and variant props leave the text-field contract; the hover example is renamed and matched to the behaviour, a new appearances-in-states example exercises filled and flush with invalid, disabled and read-only; Do's, Don'ts, usage hints, aria and notes are expanded; the keyboard row is Ctrl/Cmd+A and the month and week native editing is noted; the CSS comment that misdescribed the email, url and tel alignment is corrected; the four native contracts gain a text-field role mapping with the busy state and a label note."
   }
  ],
  "colorPalettes": {

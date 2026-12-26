@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "lightbox",
   "version": "1.0.0",
-  "atlas": "1.80.0",
+  "atlas": "1.81.0",
   "status": "stable",
   "description": "Full-screen image viewer in a native dialog: previous and next, zoom, caption, arrow keys, preloading, focus returns to the thumbnail.",
   "root": {
