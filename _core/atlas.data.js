@@ -8404,7 +8404,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8524,7 +8524,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, switch, time-picker and transfer-list.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, switch, tag-input, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -19880,6 +19880,12 @@ window.ATLAS_DATA = {
      "el": "li (built by JS)"
     },
     {
+     "part": "text",
+     "selector": ".atlas-tag-input__text",
+     "required": false,
+     "el": "span (built by JS)"
+    },
+    {
      "part": "remove",
      "selector": ".atlas-tag-input__remove",
      "required": false,
@@ -19902,6 +19908,12 @@ window.ATLAS_DATA = {
      "selector": ".atlas-tag-input__option",
      "required": false,
      "el": "li role=option (built by JS)"
+    },
+    {
+     "part": "empty",
+     "selector": ".atlas-tag-input__empty",
+     "required": false,
+     "el": "li (built by JS)"
     }
    ],
    "variants": {
@@ -19919,23 +19931,31 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "invalid",
-     "how": "input[aria-invalid=\"true\"]"
+     "how": "aria-invalid=\"true\" on the input: the control border turns to the danger colour and thickens; pair it with a .atlas-field__error message"
     },
     {
      "name": "disabled",
-     "how": "input:disabled"
+     "how": ":disabled on the input: the fill flattens to the disabled colour, chips and remove buttons dim and nothing can be added or removed"
     },
     {
      "name": "read only",
-     "how": "input[readonly]"
+     "how": "readonly on the input: the fill turns to the input-readonly surface, the cursor is default and chips cannot be changed"
     },
     {
      "name": "empty",
-     "how": "[data-empty]"
+     "how": "[data-empty] on the wrapper (set by JS when no chips remain): the placeholder shows again"
     },
     {
      "name": "highlighted suggestion",
-     "how": "[aria-selected=\"true\"]"
+     "how": "aria-selected=\"true\" on the active option: the option takes the hover fill and a strong outline"
+    },
+    {
+     "name": "hover",
+     "how": ".atlas-tag-input:hover:not(:has(:disabled, [readonly])): a stronger outline on an enabled, editable control"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible on the input: the focus ring on the wrapper; on a remove button: the ring moves to the button"
     }
    ],
    "a11y": {
@@ -19971,22 +19991,27 @@ window.ATLAS_DATA = {
     "minTarget": "24px remove button (44px coarse pointer)",
     "notes": [
      "Every add, remove and rejection is announced through the polite live region; errors also appear as text beside the control.",
-     "Remove buttons are named per chip (Remove ana@example.com) and reachable with ArrowLeft from the input; they are not tab stops.",
+     "Remove buttons are named per chip (Remove ana@example.com) and reachable with the inline-start arrow (ArrowLeft, ArrowRight in RTL) from the input; they are not tab stops.",
      "Values are submitted as one hidden field per chip under data-atlas-name.",
-     "Without JavaScript the input holds a comma separated list."
+     "Without JavaScript the input holds a comma separated list, so give it name and a comma list in value.",
+     "All user-facing strings can be localised with data-atlas-label-<key> on the control or an ancestor.",
+     "When the control is not inside a .atlas-field, the script creates its own .atlas-field__error paragraph after the wrapper and links it with aria-describedby.",
+     "The chips list is a <ul> with display: contents in CSS: check in WebKit and VoiceOver that list semantics survive (or add an explicit role) before relying on it.",
+     "In RTL the inline-start arrow (ArrowRight) moves focus from the input to the last chip and the chip arrows mirror.",
+     "aria-current is not used; the eight aria attributes in a11y.aria match what the script sets."
     ]
    },
    "keyboard": [
     {
-     "keys": "Enter, comma",
-     "action": "Add the typed value as a chip"
+     "keys": "Enter, or the delimiter",
+     "action": "Add the typed value as a chip; with a highlighted suggestion, Enter picks that suggestion instead; the delimiter defaults to comma and follows data-atlas-delimiters"
     },
     {
      "keys": "Backspace (empty input)",
      "action": "Remove the last chip"
     },
     {
-     "keys": "ArrowLeft at caret start",
+     "keys": "ArrowLeft at caret start (the inline-start arrow; ArrowRight in RTL)",
      "action": "Move focus to the last chip"
     },
     {
@@ -19994,12 +20019,20 @@ window.ATLAS_DATA = {
      "action": "Move between chips; past the last returns to the input"
     },
     {
+     "keys": "Home, End on a chip",
+     "action": "First chip, or back to the input"
+    },
+    {
      "keys": "Delete, Backspace on a chip",
      "action": "Remove it and focus the next chip or the input"
     },
     {
-     "keys": "ArrowDown, ArrowUp",
-     "action": "Open suggestions, move the highlight"
+     "keys": "ArrowDown",
+     "action": "Open the suggestions and highlight the first; ArrowUp then moves the highlight up"
+    },
+    {
+     "keys": "Tab",
+     "action": "Close the suggestions and move on"
     },
     {
      "keys": "Escape",
@@ -20042,15 +20075,17 @@ window.ATLAS_DATA = {
      "data-atlas-tag-input",
      "data-atlas-name",
      "data-atlas-value",
-     "data-atlas-type",
+     "data-atlas-type=text|email",
      "data-atlas-pattern",
-     "data-atlas-max",
-     "data-atlas-max-length",
-     "data-atlas-duplicates",
+     "data-atlas-max (number)",
+     "data-atlas-max-length (number)",
+     "data-atlas-duplicates=reject|ignore|allow (default reject)",
      "data-atlas-suggestions",
      "data-atlas-allow-custom",
      "data-atlas-add-on-blur",
-     "data-atlas-delimiters"
+     "data-atlas-delimiters (default \",\")",
+     "data-size=sm|md|lg (on the wrapper)",
+     "data-atlas-label-<key> (on the control or an ancestor)"
     ],
     "properties": [
      "atlasTagInput.values"
@@ -20064,7 +20099,7 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Canonical",
-     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"ti1\">Recipients</label>\n  <div class=\"atlas-tag-input\" data-atlas-tag-input data-atlas-name=\"to\" data-atlas-type=\"email\"\n       data-atlas-value=\"ana@example.com, bo@example.com\">\n    <input class=\"atlas-tag-input__input\" id=\"ti1\" type=\"text\">\n  </div>\n  <p class=\"atlas-field__hint\">Press Enter or comma after each address.</p>\n</div>"
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"ti1\">Recipients</label>\n  <div class=\"atlas-tag-input\" data-atlas-tag-input data-atlas-name=\"to\" data-atlas-type=\"email\"\n       data-atlas-value=\"ana@example.com, bo@example.com\">\n    <input class=\"atlas-tag-input__input\" id=\"ti1\" name=\"to\" type=\"text\" value=\"ana@example.com, bo@example.com\">\n  </div>\n  <p class=\"atlas-field__hint\">Press Enter or comma after each address.</p>\n</div>"
     },
     {
      "title": "Suggestions",
@@ -20073,16 +20108,27 @@ window.ATLAS_DATA = {
     {
      "title": "List only, maximum three",
      "html": "<div class=\"atlas-tag-input\" data-atlas-tag-input data-atlas-max=\"3\" data-atlas-allow-custom=\"false\" data-atlas-suggestions=\"Finance, Legal, People, Product\">\n  <input class=\"atlas-tag-input__input\" aria-label=\"Department\" type=\"text\">\n</div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-tag-input\" data-atlas-tag-input data-size=\"sm\" data-atlas-value=\"Design, Research\">\n    <input class=\"atlas-tag-input__input\" aria-label=\"Topics, small\" name=\"topics-sm\" type=\"text\" value=\"Design, Research\">\n  </div>\n  <div class=\"atlas-tag-input\" data-atlas-tag-input data-size=\"lg\" data-atlas-value=\"Design, Research\">\n    <input class=\"atlas-tag-input__input\" aria-label=\"Topics, large\" name=\"topics-lg\" type=\"text\" value=\"Design, Research\">\n  </div>\n</div>"
+    },
+    {
+     "title": "Invalid, disabled and read only",
+     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"ti-inv\">Recipients</label>\n    <div class=\"atlas-tag-input\" data-atlas-tag-input data-atlas-name=\"to-invalid\" data-atlas-value=\"ana at example\">\n      <input class=\"atlas-tag-input__input\" id=\"ti-inv\" name=\"to-invalid\" type=\"text\" value=\"ana at example\" aria-invalid=\"true\" aria-describedby=\"ti-inv-err\">\n    </div>\n    <p class=\"atlas-field__error\" id=\"ti-inv-err\">ana at example is not a valid email address</p>\n  </div>\n  <div class=\"atlas-tag-input\" data-atlas-tag-input data-atlas-value=\"Design, Research\">\n    <input class=\"atlas-tag-input__input\" aria-label=\"Topics, disabled\" name=\"topics-disabled\" type=\"text\" value=\"Design, Research\" disabled>\n  </div>\n  <div class=\"atlas-tag-input\" data-atlas-tag-input data-atlas-value=\"Design, Research\">\n    <input class=\"atlas-tag-input__input\" aria-label=\"Topics, read only\" name=\"topics-readonly\" type=\"text\" value=\"Design, Research\" readonly>\n  </div>\n</div>"
     }
    ],
    "doDont": {
     "do": [
-     "Say in a hint which key adds a value",
-     "Reject duplicates and invalid values with a message"
+     "Say in a hint which key adds a value (Enter or the delimiter)",
+     "Keep the per-chip remove button and name it (the component does this for you)",
+     "Show a message when a value is refused and link it with aria-describedby",
+     "Use data-atlas-allow-custom=\"false\" with data-atlas-suggestions for a closed list of several values"
     ],
     "dont": [
-     "Use it for a fixed set of options (checkbox group or combobox)",
-     "Hide the error: it is how the user knows a value was refused"
+     "Use it for a single choice (select, combobox) or a handful of binary options (checkbox group)",
+     "Hide the error: it is how the user knows a value was refused",
+     "Silently accept values the system cannot store"
     ]
    },
    "related": [
@@ -20093,10 +20139,15 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "Initial chips: data-atlas-value=\"a, b\" or a comma list in the input value",
+     "Initial chips: data-atlas-value=\"a, b\" or a comma list in the input value; the input needs name and value for the no-JS fallback",
      "Validate with data-atlas-type=\"email\" or data-atlas-pattern",
      "data-atlas-duplicates: reject (default), ignore, allow",
      "One hidden input per chip is submitted under data-atlas-name",
+     "data-size (sm, md, lg) goes on the .atlas-tag-input wrapper",
+     "Every visible string can be overridden with data-atlas-label-<key> on the control or an ancestor",
+     "data-atlas-max, -max-length, -pattern and -type validate before a chip is added; a refusal fires atlas:invalid and sets the error text",
+     "Paste text with a delimiter, newline or semicolon and it splits into chips",
+     "Read or change values with el.atlasTagInput.values, .add(v), .remove(v) (case-insensitive), .clear()",
      "Choosing (How should they choose?): Free-form values such as recipients or keywords? → Tag input (<div class=\"atlas-tag-input\" data-atlas-tag-input>)."
     ],
     "whenToUse": "Free-form lists such as recipients, keywords or labels.",
@@ -20106,28 +20157,33 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-action-danger-bg",
-    "--atlas-color-bg-active",
-    "--atlas-color-bg-disabled",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-surface-raised",
-    "--atlas-color-bg-surface-sunken",
-    "--atlas-color-border-default",
     "--atlas-color-border-focus",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
     "--atlas-color-text-disabled",
     "--atlas-color-text-placeholder",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-tag-input-chip-bg",
+    "--atlas-component-tag-input-chip-border-disabled",
+    "--atlas-component-tag-input-chip-text-disabled",
+    "--atlas-component-tag-input-empty-text",
+    "--atlas-component-tag-input-remove-bg-active",
+    "--atlas-component-tag-input-remove-bg-hover",
     "--atlas-component-tag-input-root-bg",
+    "--atlas-component-tag-input-root-bg-disabled",
+    "--atlas-component-tag-input-root-bg-readonly",
     "--atlas-component-tag-input-root-border",
+    "--atlas-component-tag-input-root-border-disabled",
+    "--atlas-component-tag-input-root-border-hover",
+    "--atlas-component-tag-input-root-border-readonly",
+    "--atlas-component-tag-input-root-invalid",
     "--atlas-component-tag-input-root-text",
+    "--atlas-component-tag-input-suggestions-bg",
     "--atlas-density-control-padding-x",
+    "--atlas-density-space-px128",
     "--atlas-density-space-px16",
     "--atlas-density-space-px2",
     "--atlas-density-space-px4",
+    "--atlas-density-space-px64",
     "--atlas-density-space-px8",
+    "--atlas-density-space-px96",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
     "--atlas-motion-duration-fast",
@@ -20138,15 +20194,15 @@ window.ATLAS_DATA = {
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
-    "--atlas-size-icon-lg",
     "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
     "--atlas-typography-body-small-leading",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h5-size",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-typography-quote-leading"
+    "--atlas-typography-body-small-size"
    ]
   },
   {
@@ -36117,7 +36173,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 490,
+   "componentTokens": 503,
    "contracts": 116
   }
  },
@@ -36644,6 +36700,11 @@ window.ATLAS_DATA = {
    "version": "1.79.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.79.0: component review fixes for switch (39). Tone, hover, disabled and invalid rules no longer override each other and the invalid cue is an outer ring on the surface so it reads on a checked fill; the checked thumb follows writing direction with a --_dir multiplier; a busy switch blocks pointer changes and dims, with the keyboard duty stated; the state word is documented as two spans and marked aria-hidden in the example and anatomy, and dims when disabled; the label uses the body-base role and the floor the target-minimum role; hover, invalid, disabled, label and state colours move to component tokens (the tone hovers stay color-mix over the tone tokens), the invalid role is color.border.danger and the tone token descriptions are corrected; states are selector plus prose; wcag and aria lists and the notes are extended; new On/Off state word example, Hover and focus retitled without the doc hint, stray spaces cleaned; Do's and Don'ts and usage hints updated."
+  },
+  {
+   "version": "1.80.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.80.0: component review fixes for tag-input (40). Disabled and read-only controls no longer keep the invalid cue and the invalid state draws a real outline with a forced-colors fallback; the chips, remove button, suggestions, options and every state move to component tokens, the invalid role becomes color.border.danger, disabled chips keep a visible edge and ink, and the read-only outline meets 3:1; the field and suggestion text use the body roles and the control heights follow the size, with the input leading no longer overrunning the sm control; the raw rem lengths become density tokens; the chip and remove floors use the target-minimum role; the canonical example carries name and value for a real no-JS fallback, and new Sizes and Invalid, disabled and read only examples exercise the variants; anatomy adds the text and empty parts; states are prose with hover and focus; the keyboard table matches the code (ArrowDown opens, Enter picks the suggestion, Home and End, Tab, the inline-start arrow, delimiters) and the notes cover localisation, the script-made error, the display-contents list and RTL; api typing, label hooks, delimiters and data-size are documented; the enhancer keeps an author autocomplete, removes case-insensitively, reports dropped initial duplicates, focuses the input from a chip text click and restores name and autocomplete on teardown; Do's and Don'ts and usage hints updated; the four native contracts map the editable field with removable chips."
   }
  ],
  "colorPalettes": {

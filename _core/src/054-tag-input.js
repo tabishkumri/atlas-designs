@@ -5,7 +5,8 @@
 // Native first: the <input> inside works as a plain text field holding a comma separated list until JavaScript runs.
 // Attributes: data-atlas-name, -value (comma list), -type (text|email), -pattern (regex), -max (chip count), -max-length (per chip),
 // -duplicates (reject|ignore|allow), -suggestions (comma list; or a <datalist> on the input), -allow-custom (false = suggestions only),
-// -add-on-blur, -delimiters (default ","), -min (required count message uses native required).
+// -add-on-blur, -delimiters (default ","). Every visible string can be overridden with data-atlas-label-<key> on the control or an ancestor
+// (selected, suggestions, remove, added, removed, duplicate, max, too-long, invalid-email, invalid, not-listed, no-suggestions).
 
 const canPopover = typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -20,7 +21,8 @@ function init$s(root = document) {
     const wasRequired = input.required;
     input.removeAttribute('name');
     input.classList.add('atlas-tag-input__input');
-    input.setAttribute('autocomplete', 'off');
+    const hadAutocomplete = input.getAttribute('autocomplete');
+    if (!hadAutocomplete) input.setAttribute('autocomplete', 'off');
     if (!input.hasAttribute('placeholder')) input.setAttribute('placeholder', ' ');
     const placeholder = input.getAttribute('placeholder');
 
@@ -68,10 +70,12 @@ function init$s(root = document) {
       ownErr = true;
     }
     if (!err.id) err.id = uid('atlas-tag-error');
+    let scriptInvalid = false;
     const setError = (msg) => {
       err.textContent = msg;
       err.hidden = !msg;
-      if (msg) { input.setAttribute('aria-invalid', 'true'); announce(msg); } else if (input.getAttribute('aria-invalid') === 'true') input.removeAttribute('aria-invalid');
+      if (msg) { input.setAttribute('aria-invalid', 'true'); scriptInvalid = true; announce(msg); }
+      else if (scriptInvalid) { input.removeAttribute('aria-invalid'); scriptInvalid = false; }
       describe(input, err.id, !!msg);
     };
 
@@ -150,7 +154,7 @@ function init$s(root = document) {
       return true;
     }
     function remove(v, source = 'keyboard') {
-      const i = values.findIndex((x) => x === v);
+      const i = values.findIndex((x) => x.toLowerCase() === String(v).toLowerCase());
       if (i < 0 || lockedNow()) return;
       values.splice(i, 1);
       setError('');
@@ -284,7 +288,7 @@ function init$s(root = document) {
         (rest[i] || rest[i - 1] || input).focus();
       }
     });
-    on(el, 'pointerdown', (e) => { if (e.target === el || e.target === list) { e.preventDefault(); input.focus(); } });
+    on(el, 'pointerdown', (e) => { if (e.target === el || e.target === list || e.target.classList.contains('atlas-tag-input__text') || e.target.classList.contains('atlas-tag-input__chip')) { e.preventDefault(); input.focus(); } });
     if (pop) {
       on(pop, 'pointerdown', (e) => e.preventDefault());
       on(pop, 'click', (e) => { const o = e.target.closest('[role="option"]'); if (o) { hide(); input.value = ''; add(o.textContent, 'suggestion'); input.focus(); } });
@@ -300,7 +304,10 @@ function init$s(root = document) {
     const mo = new MutationObserver(() => { renderChips(); syncHidden(); });
     mo.observe(input, { attributes: true, attributeFilter: ['disabled', 'readonly'] });
 
-    values = []; for (const v of initial) if (a('duplicates') === 'allow' || !has(v)) values.push(v);
+    values = [];
+    const dropped = [];
+    for (const v of initial) { if (a('duplicates') === 'allow' || !has(v)) values.push(v); else dropped.push(v); }
+    if (dropped.length && a('duplicates') !== 'allow') { setError(label$2(el, 'duplicate', '{value} is already added', { value: dropped[0] })); dropped.forEach((v) => emit(el, 'invalid', { value: v, reason: 'duplicate' })); }
     input.value = '';
     renderChips(); syncHidden();
     el.setAttribute('data-atlas-value', values.join(', '));
@@ -318,6 +325,9 @@ function init$s(root = document) {
       if (ownErr) err.remove();
       input.value = values.join(', ');
       input.placeholder = placeholder;
+      if (name) input.name = name;
+      if (hadAutocomplete === null) input.removeAttribute('autocomplete'); else input.setAttribute('autocomplete', hadAutocomplete);
+      if (ownErr && input.getAttribute('aria-describedby') === err.id) input.removeAttribute('aria-describedby');
       ['role', 'aria-autocomplete', 'aria-expanded', 'aria-controls', 'aria-activedescendant'].forEach((k) => input.removeAttribute(k));
       delete el.atlasTagInput;
     };

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "footer",
- "atlas": "1.79.0",
+ "atlas": "1.80.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-footer",

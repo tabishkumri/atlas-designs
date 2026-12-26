@@ -1,6 +1,6 @@
-# Atlas Design 1.79.0, full documentation
+# Atlas Design 1.80.0, full documentation
 
-# Atlas Design 1.79.0: Overview
+# Atlas Design 1.80.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 490 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 503 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 490 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 503 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.79.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.80.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.79.0: Components
+# Atlas Design 1.80.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1295,16 +1295,16 @@ Input that turns entries into removable chips. Add with Enter or comma, remove w
 - **Use for:** Free-form lists such as recipients, keywords or labels.
 - **Not for:** A small fixed set (checkboxes) or one choice (select, combobox).
 - **Type:** component. **CSS section:** `tag-input`. **JS enhancer:** `tag-input`. **Native base:** input type=text (comma separated fallback). **Status:** stable.
-- **Anatomy:** `.atlas-tag-input`, `.atlas-tag-input__chips` (optional), `.atlas-tag-input__chip` (optional), `.atlas-tag-input__remove` (optional), `.atlas-tag-input__input`, `.atlas-tag-input__suggestions` (optional), `.atlas-tag-input__option` (optional)
+- **Anatomy:** `.atlas-tag-input`, `.atlas-tag-input__chips` (optional), `.atlas-tag-input__chip` (optional), `.atlas-tag-input__text` (optional), `.atlas-tag-input__remove` (optional), `.atlas-tag-input__input`, `.atlas-tag-input__suggestions` (optional), `.atlas-tag-input__option` (optional), `.atlas-tag-input__empty` (optional)
 - **Variants:** `data-size` sm / md / lg
-- **States:** invalid (`input[aria-invalid="true"]`), disabled (`input:disabled`), read only (`input[readonly]`), empty (`[data-empty]`), highlighted suggestion (`[aria-selected="true"]`)
-- **Keyboard:** Enter, comma: Add the typed value as a chip; Backspace (empty input): Remove the last chip; ArrowLeft at caret start: Move focus to the last chip; ArrowLeft, ArrowRight on a chip: Move between chips; past the last returns to the input; Delete, Backspace on a chip: Remove it and focus the next chip or the input; ArrowDown, ArrowUp: Open suggestions, move the highlight; Escape: Close suggestions
-- **Accessibility:** Text input with a list of buttons; APG editable combobox for suggestions; roles combobox, listbox, option, list, listitem; min target 24px remove button (44px coarse pointer). Every add, remove and rejection is announced through the polite live region; errors also appear as text beside the control. Remove buttons are named per chip (Remove ana@example.com) and reachable with ArrowLeft from the input; they are not tab stops. Values are submitted as one hidden field per chip under data-atlas-name. Without JavaScript the input holds a comma separated list.
+- **States:** invalid (`aria-invalid="true" on the input: the control border turns to the danger colour and thickens; pair it with a .atlas-field__error message`), disabled (`:disabled on the input: the fill flattens to the disabled colour, chips and remove buttons dim and nothing can be added or removed`), read only (`readonly on the input: the fill turns to the input-readonly surface, the cursor is default and chips cannot be changed`), empty (`[data-empty] on the wrapper (set by JS when no chips remain): the placeholder shows again`), highlighted suggestion (`aria-selected="true" on the active option: the option takes the hover fill and a strong outline`), hover (`.atlas-tag-input:hover:not(:has(:disabled, [readonly])): a stronger outline on an enabled, editable control`), focus (`:focus-visible on the input: the focus ring on the wrapper; on a remove button: the ring moves to the button`)
+- **Keyboard:** Enter, or the delimiter: Add the typed value as a chip; with a highlighted suggestion, Enter picks that suggestion instead; the delimiter defaults to comma and follows data-atlas-delimiters; Backspace (empty input): Remove the last chip; ArrowLeft at caret start (the inline-start arrow; ArrowRight in RTL): Move focus to the last chip; ArrowLeft, ArrowRight on a chip: Move between chips; past the last returns to the input; Home, End on a chip: First chip, or back to the input; Delete, Backspace on a chip: Remove it and focus the next chip or the input; ArrowDown: Open the suggestions and highlight the first; ArrowUp then moves the highlight up; Tab: Close the suggestions and move on; Escape: Close suggestions
+- **Accessibility:** Text input with a list of buttons; APG editable combobox for suggestions; roles combobox, listbox, option, list, listitem; min target 24px remove button (44px coarse pointer). Every add, remove and rejection is announced through the polite live region; errors also appear as text beside the control. Remove buttons are named per chip (Remove ana@example.com) and reachable with the inline-start arrow (ArrowLeft, ArrowRight in RTL) from the input; they are not tab stops. Values are submitted as one hidden field per chip under data-atlas-name. Without JavaScript the input holds a comma separated list, so give it name and a comma list in value. All user-facing strings can be localised with data-atlas-label-<key> on the control or an ancestor. When the control is not inside a .atlas-field, the script creates its own .atlas-field__error paragraph after the wrapper and links it with aria-describedby. The chips list is a <ul> with display: contents in CSS: check in WebKit and VoiceOver that list semantics survive (or add an explicit role) before relying on it. In RTL the inline-start arrow (ArrowRight) moves focus from the input to the last chip and the chip arrows mirror. aria-current is not used; the eight aria attributes in a11y.aria match what the script sets.
 - **Events:** `atlas:add`, `atlas:beforeadd`, `atlas:remove`, `atlas:change`, `atlas:invalid`, `atlas:open`, `atlas:close`
-- **API:** attributes `data-atlas-tag-input`, `data-atlas-name`, `data-atlas-value`, `data-atlas-type`, `data-atlas-pattern`, `data-atlas-max`, `data-atlas-max-length`, `data-atlas-duplicates`, `data-atlas-suggestions`, `data-atlas-allow-custom`, `data-atlas-add-on-blur`, `data-atlas-delimiters`; properties `atlasTagInput.values`; methods `atlasTagInput.add(value)`, `atlasTagInput.remove(value)`, `atlasTagInput.clear()`
-- **Do:** Say in a hint which key adds a value; Reject duplicates and invalid values with a message
-- **Don't:** Use it for a fixed set of options (checkbox group or combobox); Hide the error: it is how the user knows a value was refused
-- **Notes:** Initial chips: data-atlas-value="a, b" or a comma list in the input value. Validate with data-atlas-type="email" or data-atlas-pattern. data-atlas-duplicates: reject (default), ignore, allow. One hidden input per chip is submitted under data-atlas-name. Choosing (How should they choose?): Free-form values such as recipients or keywords? → Tag input (<div class="atlas-tag-input" data-atlas-tag-input>).
+- **API:** attributes `data-atlas-tag-input`, `data-atlas-name`, `data-atlas-value`, `data-atlas-type=text\|email`, `data-atlas-pattern`, `data-atlas-max (number)`, `data-atlas-max-length (number)`, `data-atlas-duplicates=reject\|ignore\|allow (default reject)`, `data-atlas-suggestions`, `data-atlas-allow-custom`, `data-atlas-add-on-blur`, `data-atlas-delimiters (default ",")`, `data-size=sm\|md\|lg (on the wrapper)`, `data-atlas-label-<key> (on the control or an ancestor)`; properties `atlasTagInput.values`; methods `atlasTagInput.add(value)`, `atlasTagInput.remove(value)`, `atlasTagInput.clear()`
+- **Do:** Say in a hint which key adds a value (Enter or the delimiter); Keep the per-chip remove button and name it (the component does this for you); Show a message when a value is refused and link it with aria-describedby; Use data-atlas-allow-custom="false" with data-atlas-suggestions for a closed list of several values
+- **Don't:** Use it for a single choice (select, combobox) or a handful of binary options (checkbox group); Hide the error: it is how the user knows a value was refused; Silently accept values the system cannot store
+- **Notes:** Initial chips: data-atlas-value="a, b" or a comma list in the input value; the input needs name and value for the no-JS fallback. Validate with data-atlas-type="email" or data-atlas-pattern. data-atlas-duplicates: reject (default), ignore, allow. One hidden input per chip is submitted under data-atlas-name. data-size (sm, md, lg) goes on the .atlas-tag-input wrapper. Every visible string can be overridden with data-atlas-label-<key> on the control or an ancestor. data-atlas-max, -max-length, -pattern and -type validate before a chip is added; a refusal fires atlas:invalid and sets the error text. Paste text with a delimiter, newline or semicolon and it splits into chips. Read or change values with el.atlasTagInput.values, .add(v), .remove(v) (case-insensitive), .clear(). Choosing (How should they choose?): Free-form values such as recipients or keywords? → Tag input (<div class="atlas-tag-input" data-atlas-tag-input>).
 - **Related:** tag, combobox, text-field, field
 
 Canonical:
@@ -1314,7 +1314,7 @@ Canonical:
   <label class="atlas-field__label" for="ti1">Recipients</label>
   <div class="atlas-tag-input" data-atlas-tag-input data-atlas-name="to" data-atlas-type="email"
        data-atlas-value="ana@example.com, bo@example.com">
-    <input class="atlas-tag-input__input" id="ti1" type="text">
+    <input class="atlas-tag-input__input" id="ti1" name="to" type="text" value="ana@example.com, bo@example.com">
   </div>
   <p class="atlas-field__hint">Press Enter or comma after each address.</p>
 </div>
@@ -4083,7 +4083,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.79.0: Tokens
+# Atlas Design 1.80.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5413,7 +5413,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-control-lg` | `3rem` | `--atlas-dimension-control-lg` | Height role for large and touch-first controls; its own control dimension value with compact and spacious steps. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 | `--atlas-size-icon-sm` | `1rem` | `--atlas-dimension-icon-sm` | 16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
 | `--atlas-size-icon-md` | `1.25rem` | `--atlas-dimension-icon-md` | 20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, tag and toolbar. |  |
-| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
+| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, toast, toc, toggletip, tree-view and utility-bar. |  |
 | `--atlas-size-avatar-sm` | `1.5rem` | `--atlas-dimension-avatar-sm` | Small avatar size role (24px). Used by avatar. |  |
 | `--atlas-size-avatar-md` | `2rem` | `--atlas-dimension-avatar-md` | Default avatar size role (32px). Used by avatar. |  |
 | `--atlas-size-avatar-lg` | `2.5rem` | `--atlas-dimension-avatar-lg` | Large avatar size role (40px). Used by avatar. |  |
@@ -5423,7 +5423,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-icon-xs` | `0.75rem` | `--atlas-dimension-icon-xs` | 12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input. |  |
 | `--atlas-size-icon-xl` | `2rem` | `--atlas-dimension-icon-xl` | 32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag. |  |
 | `--atlas-size-icon-2xl` | `2.5rem` | `--atlas-dimension-icon-2xl` | 40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton. |  |
-| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, switch, time-picker and transfer-list. |  |
+| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, split-button, switch, tag-input, time-picker and transfer-list. |  |
 
 ### State roles
 
@@ -5571,7 +5571,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 490 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 503 tokens across 116 components.
 
 ### button
 
@@ -6041,8 +6041,21 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
 | `--atlas-component-tag-input-root-bg` | `--atlas-color-bg-surface` | `#ffffff` | Tag input fill. |
-| `--atlas-component-tag-input-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Tag input text and icon ink. |
+| `--atlas-component-tag-input-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Tag input text. |
 | `--atlas-component-tag-input-root-border` | `--atlas-color-border-input` | `#70757b` | Tag input outline colour. |
+| `--atlas-component-tag-input-root-border-hover` | `--atlas-color-border-input-hover` | `#565b61` | Tag input outline on hover. |
+| `--atlas-component-tag-input-root-invalid` | `--atlas-color-border-danger` | `#d5322f` | Tag input outline when invalid. |
+| `--atlas-component-tag-input-root-bg-disabled` | `--atlas-color-bg-disabled` | `#ebedef` | Tag input fill when disabled. |
+| `--atlas-component-tag-input-root-border-disabled` | `--atlas-color-border-subtle` | `#ebedef` | Tag input outline when disabled (disabled states are exempt from contrast minimums). |
+| `--atlas-component-tag-input-root-bg-readonly` | `--atlas-color-bg-input-readonly` | `#ebedef` | Tag input fill when read only. |
+| `--atlas-component-tag-input-root-border-readonly` | `--atlas-color-border-strong` | `#70757b` | Tag input outline when read only; meets 3:1 against the read-only fill. |
+| `--atlas-component-tag-input-chip-bg` | `--atlas-color-bg-surface-sunken` | `#ebedef` | Chip fill; the chip outline reuses the field outline token. |
+| `--atlas-component-tag-input-chip-border-disabled` | `--atlas-color-border-default` | `#dbdee1` | Chip outline when the control is disabled, so the chip keeps a visible edge. |
+| `--atlas-component-tag-input-chip-text-disabled` | `--atlas-color-text-disabled` | `#41464a` | Chip text when the control is disabled. |
+| `--atlas-component-tag-input-remove-bg-hover` | `--atlas-color-bg-hover` | `#ebedef` | Remove button fill on hover; the highlighted suggestion reuses it. |
+| `--atlas-component-tag-input-remove-bg-active` | `--atlas-color-bg-active` | `#dbdee1` | Remove button fill when pressed. |
+| `--atlas-component-tag-input-suggestions-bg` | `--atlas-color-bg-surface-raised` | `#ffffff` | Suggestion list fill. |
+| `--atlas-component-tag-input-empty-text` | `--atlas-color-text-secondary` | `#2d3135` | No-suggestions row text. |
 
 ### textarea
 
@@ -6826,7 +6839,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.79.0: Accessibility
+# Atlas Design 1.80.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7063,7 +7076,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [slider](index.html#c/slider) | Tab: Moves between the two thumbs in a dual slider; Arrow keys: Step; PageUp, PageDown: Big step; Home, End: Min, max |
 | [split-button](index.html#c/split-button) | Tab: Move from the action to the toggle; in the open menu, closes it and moves on from the toggle; Enter, Space: On the action: run it. On the toggle: open the menu; Alt+ArrowDown: Open the menu from the action; ArrowDown, ArrowUp: On the toggle: open at first or last item. In the menu: move; Escape: Close the menu and return focus to the toggle |
 | [switch](index.html#c/switch) | Space: Toggle |
-| [tag-input](index.html#c/tag-input) | Enter, comma: Add the typed value as a chip; Backspace (empty input): Remove the last chip; ArrowLeft at caret start: Move focus to the last chip; ArrowLeft, ArrowRight on a chip: Move between chips; past the last returns to the input; Delete, Backspace on a chip: Remove it and focus the next chip or the input; ArrowDown, ArrowUp: Open suggestions, move the highlight; Escape: Close suggestions |
+| [tag-input](index.html#c/tag-input) | Enter, or the delimiter: Add the typed value as a chip; with a highlighted suggestion, Enter picks that suggestion instead; the delimiter defaults to comma and follows data-atlas-delimiters; Backspace (empty input): Remove the last chip; ArrowLeft at caret start (the inline-start arrow; ArrowRight in RTL): Move focus to the last chip; ArrowLeft, ArrowRight on a chip: Move between chips; past the last returns to the input; Home, End on a chip: First chip, or back to the input; Delete, Backspace on a chip: Remove it and focus the next chip or the input; ArrowDown: Open the suggestions and highlight the first; ArrowUp then moves the highlight up; Tab: Close the suggestions and move on; Escape: Close suggestions |
 | [text-field](index.html#c/text-field) | Tab / Shift+Tab: Move focus into and out of the field; Enter: Submit the form the field is in; a single-line field never takes a newline; ArrowLeft / ArrowRight, Home / End: Move the caret; Ctrl+A, then type: Replace the whole value |
 | [textarea](index.html#c/textarea) | Tab / Shift+Tab: Move focus into and out of the textarea; Enter: Insert a newline; it never submits the form; ArrowUp / ArrowDown, Home / End: Move the caret through the text |
 | [time-picker](index.html#c/time-picker) | ArrowDown, ArrowUp: Open the list, then move the highlight; PageDown, PageUp: Move the highlight by six options; Enter: Choose the highlighted option, or commit the typed time; Escape: Close the list, or restore the last value; Tab: Close the list and commit the typed time; Ctrl/Cmd+A: Select all in the input; Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z: Undo and redo typing |
@@ -7145,7 +7158,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.79.0: Governance
+# Atlas Design 1.80.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7153,7 +7166,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.79.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.80.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7221,7 +7234,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.79.0: Platforms
+# Atlas Design 1.80.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7229,7 +7242,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.79.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.80.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

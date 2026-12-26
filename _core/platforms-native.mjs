@@ -141,6 +141,12 @@ const ARIA_MAP = {
 };
 
 const COMPONENT_ROLE_MAP = {
+  'tag-input': {
+    swift: 'an editable TextField plus a wrapped row of chip views, each chip a text label with a remove Button labelled Remove <value>; suggestions as a Menu or a list under the field',
+    kotlin: 'OutlinedTextField or a FlowRow of AssistChip (each with a trailing remove IconButton and contentDescription) around a BasicTextField; suggestions in an ExposedDropdownMenuBox',
+    flutter: 'TextField with InputChip widgets (each onDeleted and deleteButtonTooltipMessage) in a Wrap; suggestions in a MenuAnchor or an Autocomplete',
+    'react-native': 'TextInput plus a wrapped row of Pressable chip views, each with a Pressable remove button (accessibilityLabel Remove <value>); suggestions in a Modal or an overlay list',
+  },
   'split-button': {
     swift: 'an action Button next to a Menu toggle button (.accessibilityLabel naming the options); group both with .accessibilityElement(children: .contain) and a container label',
     kotlin: 'a Row of the action Button and an IconButton that opens a DropdownMenu; the root Row carries Modifier.semantics(mergeDescendants = true) { contentDescription = ... }',

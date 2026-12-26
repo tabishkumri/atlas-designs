@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tag-input",
   "version": "1.0.0",
-  "atlas": "1.79.0",
+  "atlas": "1.80.0",
   "status": "stable",
   "description": "Input that turns entries into removable chips. Add with Enter or comma, remove with Backspace, Delete or the button; duplicate, limit and suggestion rules.",
   "root": {
@@ -35,7 +35,11 @@
     },
     "data-atlas-type": {
       "attr": "data-atlas-type",
-      "type": "string"
+      "type": "enum",
+      "values": [
+        "text",
+        "email"
+      ]
     },
     "data-atlas-pattern": {
       "attr": "data-atlas-pattern",
@@ -51,7 +55,12 @@
     },
     "data-atlas-duplicates": {
       "attr": "data-atlas-duplicates",
-      "type": "string"
+      "type": "enum",
+      "values": [
+        "reject",
+        "ignore",
+        "allow"
+      ]
     },
     "data-atlas-suggestions": {
       "attr": "data-atlas-suggestions",
@@ -92,6 +101,13 @@
         "li"
       ]
     },
+    "text": {
+      "selector": ".atlas-tag-input__text",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
     "remove": {
       "selector": ".atlas-tag-input__remove",
       "required": false,
@@ -119,23 +135,36 @@
       "el": [
         "li"
       ]
+    },
+    "empty": {
+      "selector": ".atlas-tag-input__empty",
+      "required": false,
+      "el": [
+        "li"
+      ]
     }
   },
   "states": {
     "invalid": {
-      "selector": "input[aria-invalid=\"true\"]"
+      "selector": "aria-invalid=\"true\" on the input: the control border turns to the danger colour and thickens; pair it with a .atlas-field__error message"
     },
     "disabled": {
-      "selector": "input:disabled"
+      "selector": ":disabled on the input: the fill flattens to the disabled colour, chips and remove buttons dim and nothing can be added or removed"
     },
     "read only": {
-      "selector": "input[readonly]"
+      "selector": "readonly on the input: the fill turns to the input-readonly surface, the cursor is default and chips cannot be changed"
     },
     "empty": {
-      "selector": "[data-empty]"
+      "selector": "[data-empty] on the wrapper (set by JS when no chips remain): the placeholder shows again"
     },
     "highlighted suggestion": {
-      "selector": "[aria-selected=\"true\"]"
+      "selector": "aria-selected=\"true\" on the active option: the option takes the hover fill and a strong outline"
+    },
+    "hover": {
+      "selector": ".atlas-tag-input:hover:not(:has(:disabled, [readonly])): a stronger outline on an enabled, editable control"
+    },
+    "focus": {
+      "selector": ":focus-visible on the input: the focus ring on the wrapper; on a remove button: the ring moves to the button"
     }
   },
   "a11y": {
@@ -155,15 +184,15 @@
     "requiredAttrs": [],
     "keyboard": [
       {
-        "keys": "Enter, comma",
-        "action": "Add the typed value as a chip"
+        "keys": "Enter, or the delimiter",
+        "action": "Add the typed value as a chip; with a highlighted suggestion, Enter picks that suggestion instead; the delimiter defaults to comma and follows data-atlas-delimiters"
       },
       {
         "keys": "Backspace (empty input)",
         "action": "Remove the last chip"
       },
       {
-        "keys": "ArrowLeft at caret start",
+        "keys": "ArrowLeft at caret start (the inline-start arrow; ArrowRight in RTL)",
         "action": "Move focus to the last chip"
       },
       {
@@ -171,12 +200,20 @@
         "action": "Move between chips; past the last returns to the input"
       },
       {
+        "keys": "Home, End on a chip",
+        "action": "First chip, or back to the input"
+      },
+      {
         "keys": "Delete, Backspace on a chip",
         "action": "Remove it and focus the next chip or the input"
       },
       {
-        "keys": "ArrowDown, ArrowUp",
-        "action": "Open suggestions, move the highlight"
+        "keys": "ArrowDown",
+        "action": "Open the suggestions and highlight the first; ArrowUp then moves the highlight up"
+      },
+      {
+        "keys": "Tab",
+        "action": "Close the suggestions and move on"
       },
       {
         "keys": "Escape",
@@ -197,9 +234,14 @@
     "minTarget": "24px remove button (44px coarse pointer)",
     "notes": [
       "Every add, remove and rejection is announced through the polite live region; errors also appear as text beside the control.",
-      "Remove buttons are named per chip (Remove ana@example.com) and reachable with ArrowLeft from the input; they are not tab stops.",
+      "Remove buttons are named per chip (Remove ana@example.com) and reachable with the inline-start arrow (ArrowLeft, ArrowRight in RTL) from the input; they are not tab stops.",
       "Values are submitted as one hidden field per chip under data-atlas-name.",
-      "Without JavaScript the input holds a comma separated list."
+      "Without JavaScript the input holds a comma separated list, so give it name and a comma list in value.",
+      "All user-facing strings can be localised with data-atlas-label-<key> on the control or an ancestor.",
+      "When the control is not inside a .atlas-field, the script creates its own .atlas-field__error paragraph after the wrapper and links it with aria-describedby.",
+      "The chips list is a <ul> with display: contents in CSS: check in WebKit and VoiceOver that list semantics survive (or add an explicit role) before relying on it.",
+      "In RTL the inline-start arrow (ArrowRight) moves focus from the input to the last chip and the chip arrows mirror.",
+      "aria-current is not used; the eight aria attributes in a11y.aria match what the script sets."
     ]
   },
   "events": [
@@ -236,14 +278,32 @@
   "tokens": [
     "--atlas-component-tag-input-root-bg",
     "--atlas-component-tag-input-root-text",
-    "--atlas-component-tag-input-root-border"
+    "--atlas-component-tag-input-root-border",
+    "--atlas-component-tag-input-root-border-hover",
+    "--atlas-component-tag-input-root-invalid",
+    "--atlas-component-tag-input-root-bg-disabled",
+    "--atlas-component-tag-input-root-border-disabled",
+    "--atlas-component-tag-input-root-bg-readonly",
+    "--atlas-component-tag-input-root-border-readonly",
+    "--atlas-component-tag-input-chip-bg",
+    "--atlas-component-tag-input-chip-border-disabled",
+    "--atlas-component-tag-input-chip-text-disabled",
+    "--atlas-component-tag-input-remove-bg-hover",
+    "--atlas-component-tag-input-remove-bg-active",
+    "--atlas-component-tag-input-suggestions-bg",
+    "--atlas-component-tag-input-empty-text"
   ],
   "ai": {
     "usageHints": [
-      "Initial chips: data-atlas-value=\"a, b\" or a comma list in the input value",
+      "Initial chips: data-atlas-value=\"a, b\" or a comma list in the input value; the input needs name and value for the no-JS fallback",
       "Validate with data-atlas-type=\"email\" or data-atlas-pattern",
       "data-atlas-duplicates: reject (default), ignore, allow",
       "One hidden input per chip is submitted under data-atlas-name",
+      "data-size (sm, md, lg) goes on the .atlas-tag-input wrapper",
+      "Every visible string can be overridden with data-atlas-label-<key> on the control or an ancestor",
+      "data-atlas-max, -max-length, -pattern and -type validate before a chip is added; a refusal fires atlas:invalid and sets the error text",
+      "Paste text with a delimiter, newline or semicolon and it splits into chips",
+      "Read or change values with el.atlasTagInput.values, .add(v), .remove(v) (case-insensitive), .clear()",
       "Choosing (How should they choose?): Free-form values such as recipients or keywords? → Tag input (<div class=\"atlas-tag-input\" data-atlas-tag-input>)."
     ],
     "whenToUse": "Free-form lists such as recipients, keywords or labels.",
@@ -252,7 +312,7 @@
   "examples": [
     {
       "title": "Canonical",
-      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"ti1\">Recipients</label>\n  <div class=\"atlas-tag-input\" data-atlas-tag-input data-atlas-name=\"to\" data-atlas-type=\"email\"\n       data-atlas-value=\"ana@example.com, bo@example.com\">\n    <input class=\"atlas-tag-input__input\" id=\"ti1\" type=\"text\">\n  </div>\n  <p class=\"atlas-field__hint\">Press Enter or comma after each address.</p>\n</div>"
+      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"ti1\">Recipients</label>\n  <div class=\"atlas-tag-input\" data-atlas-tag-input data-atlas-name=\"to\" data-atlas-type=\"email\"\n       data-atlas-value=\"ana@example.com, bo@example.com\">\n    <input class=\"atlas-tag-input__input\" id=\"ti1\" name=\"to\" type=\"text\" value=\"ana@example.com, bo@example.com\">\n  </div>\n  <p class=\"atlas-field__hint\">Press Enter or comma after each address.</p>\n</div>"
     }
   ]
 }

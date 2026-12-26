@@ -11972,7 +11972,7 @@
     "text": {
      "$type": "color",
      "$value": "{color.text.primary}",
-     "$description": "Tag input text and icon ink.",
+     "$description": "Tag input text.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-tag-input-root-text"
@@ -11986,6 +11986,144 @@
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-tag-input-root-border"
+      }
+     }
+    },
+    "border-hover": {
+     "$type": "color",
+     "$value": "{color.border.input-hover}",
+     "$description": "Tag input outline on hover.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-root-border-hover"
+      }
+     }
+    },
+    "invalid": {
+     "$type": "color",
+     "$value": "{color.border.danger}",
+     "$description": "Tag input outline when invalid.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-root-invalid"
+      }
+     }
+    },
+    "bg-disabled": {
+     "$type": "color",
+     "$value": "{color.bg.disabled}",
+     "$description": "Tag input fill when disabled.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-root-bg-disabled"
+      }
+     }
+    },
+    "border-disabled": {
+     "$type": "color",
+     "$value": "{color.border.subtle}",
+     "$description": "Tag input outline when disabled (disabled states are exempt from contrast minimums).",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-root-border-disabled"
+      }
+     }
+    },
+    "bg-readonly": {
+     "$type": "color",
+     "$value": "{color.bg.input-readonly}",
+     "$description": "Tag input fill when read only.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-root-bg-readonly"
+      }
+     }
+    },
+    "border-readonly": {
+     "$type": "color",
+     "$value": "{color.border.strong}",
+     "$description": "Tag input outline when read only; meets 3:1 against the read-only fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-root-border-readonly"
+      }
+     }
+    }
+   },
+   "chip": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.bg.surface-sunken}",
+     "$description": "Chip fill; the chip outline reuses the field outline token.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-chip-bg"
+      }
+     }
+    },
+    "border-disabled": {
+     "$type": "color",
+     "$value": "{color.border.default}",
+     "$description": "Chip outline when the control is disabled, so the chip keeps a visible edge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-chip-border-disabled"
+      }
+     }
+    },
+    "text-disabled": {
+     "$type": "color",
+     "$value": "{color.text.disabled}",
+     "$description": "Chip text when the control is disabled.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-chip-text-disabled"
+      }
+     }
+    }
+   },
+   "remove": {
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.bg.hover}",
+     "$description": "Remove button fill on hover; the highlighted suggestion reuses it.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-remove-bg-hover"
+      }
+     }
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.bg.active}",
+     "$description": "Remove button fill when pressed.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-remove-bg-active"
+      }
+     }
+    }
+   },
+   "suggestions": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.bg.surface-raised}",
+     "$description": "Suggestion list fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-suggestions-bg"
+      }
+     }
+    }
+   },
+   "empty": {
+    "text": {
+     "$type": "color",
+     "$value": "{color.text.secondary}",
+     "$description": "No-suggestions row text.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-tag-input-empty-text"
       }
      }
     }
