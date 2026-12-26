@@ -26837,18 +26837,25 @@ window.ATLAS_DATA = {
    },
    "states": [
     {
+     "name": "determinate",
+     "how": "the native element or role=\"progressbar\" with aria-valuenow fills the bar to the value; the div form reads --atlas-progress-value"
+    },
+    {
      "name": "indeterminate",
-     "how": ":indeterminate | no aria-valuenow"
+     "how": ":indeterminate on the native element or a progressbar without aria-valuenow shows static stripes (native) or a sliding fill that respects reduced motion (div form)"
+    },
+    {
+     "name": "success, danger",
+     "how": "data-tone success or danger swaps the fill to the status icon token; the track and outline stay"
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-border-input",
-    "--atlas-color-status-danger-icon",
-    "--atlas-color-status-success-icon",
-    "--atlas-color-text-secondary",
+    "--atlas-component-progress-bar-border",
     "--atlas-component-progress-header-text",
     "--atlas-component-progress-root-fill",
+    "--atlas-component-progress-root-fill-danger",
+    "--atlas-component-progress-root-fill-success",
     "--atlas-component-progress-root-track",
     "--atlas-density-space-px12",
     "--atlas-density-space-px6",
@@ -26875,7 +26882,9 @@ window.ATLAS_DATA = {
     "wcag": [
      "1.1.1",
      "1.4.11",
-     "4.1.2"
+     "4.1.2",
+     "1.3.1",
+     "1.4.3"
     ],
     "minTarget": "n/a, not interactive",
     "notes": [
@@ -36569,7 +36578,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 681,
+   "componentTokens": 684,
    "contracts": 116
   }
  },
@@ -37231,6 +37240,11 @@ window.ATLAS_DATA = {
    "version": "1.106.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.106.0: component review fixes for popover (67 of 116), first pass. The panel text moves from the heading-h6 role to body-base; the elevation and the body ink move to two new component tokens (the title ink reads the root text token), and the spec token list follows the stylesheet; states read as prose and cover open, placed, the anchor enhancement and motion; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7."
+  },
+  {
+   "version": "1.107.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.107.0: component review fixes for progress (68 of 116), first pass. The bar outline and the success and danger tone fills move to three new component tokens (the label ink reads the existing header text token), and the spec token list follows the stylesheet; states read as prose and cover determinate, indeterminate and the two tones; the WCAG list gains 1.3.1 and 1.4.3."
   }
  ],
  "colorPalettes": {

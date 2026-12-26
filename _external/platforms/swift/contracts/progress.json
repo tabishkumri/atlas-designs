@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "progress",
- "atlas": "1.106.0",
+ "atlas": "1.107.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-progress",
@@ -49,8 +49,14 @@
   }
  },
  "states": {
+  "determinate": {
+   "selector": "the native element or role=\"progressbar\" with aria-valuenow fills the bar to the value; the div form reads --atlas-progress-value"
+  },
   "indeterminate": {
-   "selector": ":indeterminate | no aria-valuenow"
+   "selector": ":indeterminate on the native element or a progressbar without aria-valuenow shows static stripes (native) or a sliding fill that respects reduced motion (div form)"
+  },
+  "success, danger": {
+   "selector": "data-tone success or danger swaps the fill to the status icon token; the track and outline stay"
   }
  },
  "slots": {
@@ -115,7 +121,9 @@
   "wcag": [
    "1.1.1",
    "1.4.11",
-   "4.1.2"
+   "4.1.2",
+   "1.3.1",
+   "1.4.3"
   ],
   "minTarget": "n/a, not interactive",
   "notes": [
@@ -137,9 +145,24 @@
    "token": "colorBgSurfaceSunken"
   },
   {
+   "ref": "--atlas-component-progress-root-fill-success",
+   "semantic": "color.status.success.icon",
+   "token": "colorStatusSuccessIcon"
+  },
+  {
+   "ref": "--atlas-component-progress-root-fill-danger",
+   "semantic": "color.status.danger.icon",
+   "token": "colorStatusDangerIcon"
+  },
+  {
    "ref": "--atlas-component-progress-header-text",
    "semantic": "color.text.secondary",
    "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-progress-bar-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
   }
  ]
 }

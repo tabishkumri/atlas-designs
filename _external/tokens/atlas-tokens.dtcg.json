@@ -15168,6 +15168,26 @@
        "cssVar": "--atlas-component-progress-root-track"
       }
      }
+    },
+    "fill-success": {
+     "$type": "color",
+     "$value": "{color.status.success.icon}",
+     "$description": "Success tone fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-progress-root-fill-success"
+      }
+     }
+    },
+    "fill-danger": {
+     "$type": "color",
+     "$value": "{color.status.danger.icon}",
+     "$description": "Danger tone fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-progress-root-fill-danger"
+      }
+     }
     }
    },
    "header": {
@@ -15178,6 +15198,18 @@
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-progress-header-text"
+      }
+     }
+    }
+   },
+   "bar": {
+    "border": {
+     "$type": "color",
+     "$value": "{color.border.input}",
+     "$description": "Bar outline.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-progress-bar-border"
       }
      }
     }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.106.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.107.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1823,7 +1823,10 @@
     --atlas-component-popover-body-text: var(--atlas-color-text-secondary);
     --atlas-component-progress-root-fill: var(--atlas-color-action-primary-bg);
     --atlas-component-progress-root-track: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-progress-root-fill-success: var(--atlas-color-status-success-icon);
+    --atlas-component-progress-root-fill-danger: var(--atlas-color-status-danger-icon);
     --atlas-component-progress-header-text: var(--atlas-color-text-secondary);
+    --atlas-component-progress-bar-border: var(--atlas-color-border-input);
     --atlas-component-progress-circle-root-text: var(--atlas-color-text-primary);
     --atlas-component-progress-circle-root-fill: var(--atlas-color-action-primary-bg);
     --atlas-component-progress-circle-root-track: var(--atlas-color-border-default);
@@ -7283,7 +7286,7 @@
   .atlas-progress[data-size="lg"] { --_height: var(--atlas-density-space-px12); }
 
   .atlas-progress__header { display: flex; justify-content: space-between; gap: var(--atlas-density-space-px12); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-component-progress-header-text); }
-  .atlas-progress__label { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-color-text-secondary); }
+  .atlas-progress__label { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-component-progress-header-text); }
   .atlas-progress__value { font-variant-numeric: tabular-nums; }
 
   .atlas-progress__bar {
@@ -7297,7 +7300,7 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: var(--atlas-border-default) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-default) solid var(--atlas-component-progress-bar-border);
     border-radius: var(--atlas-radius-pill);
     background: var(--_track);
     color: var(--_fill);
@@ -7334,8 +7337,8 @@
   /* Determinate div form (when a native element is not possible): --atlas-progress-value: 40% */
   .atlas-progress__bar[role="progressbar"][aria-valuenow] .atlas-progress__fill { inline-size: var(--atlas-progress-value, 0%); }
 
-  .atlas-progress[data-tone="success"] { --_fill: var(--atlas-color-status-success-icon); }
-  .atlas-progress[data-tone="danger"] { --_fill: var(--atlas-color-status-danger-icon); }
+  .atlas-progress[data-tone="success"] { --_fill: var(--atlas-component-progress-root-fill-success); }
+  .atlas-progress[data-tone="danger"] { --_fill: var(--atlas-component-progress-root-fill-danger); }
 }
 
 /* ==========================================================================
