@@ -27430,10 +27430,13 @@ window.ATLAS_DATA = {
     {
      "name": "none",
      "how": "static: no hover, focus, pressed or disabled state"
+    },
+    {
+     "name": "shimmer",
+     "how": "when motion is allowed the blocks carry a moving highlight on the block fill; under reduced motion they stay a flat fill"
     }
    ],
    "tokens": [
-    "--atlas-color-bg-skeleton",
     "--atlas-component-skeleton-block-bg",
     "--atlas-component-skeleton-block-bg-skeleton-shimmer",
     "--atlas-component-skeleton-root-gap",
@@ -37305,6 +37308,11 @@ window.ATLAS_DATA = {
    "version": "1.113.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.113.0: component review fixes for sidenav (74 of 116). Four new component tokens cover the link ink, hover fill, current fill and current edge bar (hover and current ink read the sidenav text token, since the build keeps one token per value), and the sidenav text moves from the heading-h6 role to body-base; states read as prose and cover current, group open, collapsed, hover and focus; the WCAG list gains 1.4.3 and 2.4.7."
+  },
+  {
+   "version": "1.114.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.114.0: component review fixes for skeleton (75 of 116), first pass. The shimmer gradient stops now read the skeleton block fill token instead of the bare palette role, so no new token was needed and the spec token list follows the stylesheet; the states list gains the shimmer state and its reduced-motion fallback."
   }
  ],
  "colorPalettes": {

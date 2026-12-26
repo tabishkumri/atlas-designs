@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "skeleton",
   "version": "1.0.0",
-  "atlas": "1.113.0",
+  "atlas": "1.114.0",
   "status": "stable",
   "description": "Placeholder blocks that hold layout while content loads. Container is aria-busy; blocks are hidden from AT; no shimmer under reduced motion.",
   "root": {
@@ -57,6 +57,9 @@
   "states": {
     "none": {
       "selector": "static: no hover, focus, pressed or disabled state"
+    },
+    "shimmer": {
+      "selector": "when motion is allowed the blocks carry a moving highlight on the block fill; under reduced motion they stay a flat fill"
     }
   },
   "a11y": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "skeleton",
- "atlas": "1.113.0",
+ "atlas": "1.114.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-skeleton",
@@ -63,6 +63,9 @@
  "states": {
   "none": {
    "selector": "static: no hover, focus, pressed or disabled state"
+  },
+  "shimmer": {
+   "selector": "when motion is allowed the blocks carry a moving highlight on the block fill; under reduced motion they stay a flat fill"
   }
  },
  "slots": {
