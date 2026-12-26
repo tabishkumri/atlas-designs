@@ -12,6 +12,8 @@ v1.67.9 is pushed. The GitHub Release object could not be created from here: the
 release notes live in CHANGELOG.md and the release needs creating from the tabishkumri account. The
 automation state carries cursor 43; next: toggle-button (44 of 116).
 
+Resolution: the remaining open findings (F3 hover role, F4 disabled/read-only/popup boundaries, F12 the error message ownership, F15 the observed attributes) plus the forced-colors rule are applied in Atlas Design 1.83.0 (commit `6f6f3931`); the findings fixed in 1.67.9 stay as recorded.
+
 ## 43. time-picker (reviewed 25 Dec 2026)
 
 Source read at main `f5be50c` (Atlas 1.67.8): spec in `_core/atlas.data.js`, contract
@@ -60,8 +62,8 @@ The hover rule sets `border-strong`, which equals `border-input` in both themes 
 4.65:1 light / 9.67:1 dark before and after hover). Resting and hovered outlines are the same colour.
 Same finding as textarea F3 and text-field F4; it is a field-family decision, not a component fix.
 
-Status: open. Recorded fix: give hover a semantic hover role that differs from rest (or a deliberate
-`border.strong` change across the field family) and route it through `control.border-hover` (added in F5).
+
+Status: fixed in 1.83.0 (6f6f3931). Hover reads the new `control.border-hover` alias of `color.border.input-hover`, so the hovered outline differs from rest in both themes, and the hover rule no longer covers an invalid or disabled field.
 
 ### F4 (medium, contrast): disabled, read-only and popup boundaries are under 3:1
 
@@ -74,9 +76,8 @@ Measured against their own fills (WCAG 1.4.11 asks 3:1 for UI boundaries):
 - listbox popup: `border.default` on `bg.surface-raised` is #dbdee1 on #ffffff **1.35:1** light and #565b61 on
   #2d3135 **1.91:1** dark; the elevation shadow is the only edge in light.
 
-Status: open, the field-family pair decision (textarea F4, text-field F3, tag-input F3, switch F4). Recorded
-candidates: `border.strong` on `bg.disabled` is 3.96:1 light / 5.45:1 dark and on `bg.surface-sunken` 3.96:1
-light / 7.49:1 dark; a stronger popup border role and a readable dark disabled text role are needed.
+
+Status: fixed in 1.83.0 (6f6f3931). The disabled outline takes `control.border-disabled` (`color.border.strong`, 3.96:1 light and 5.45:1 dark on the disabled fill); the read-only field and the listbox popup read the field outline token (`color.border.input`, 3.96:1 light / 7.49:1 dark on the sunken fill and 4.65:1 / 9.67:1 on the raised popup fill); the read-only edge token is removed because it repeated the field outline. Disabled text stays `color.text.disabled`, which is exempt from 1.4.3.
 
 ### F5 (medium, component token layer): only three tokens existed, so every state bypassed the layer
 
@@ -168,8 +169,8 @@ message and hiding and emptying it when the message cleared; without a `.atlas-f
 message. Blocking form submission through the visible input works (constraint validation still applies to
 unnamed inputs), but the error text belongs to the field component.
 
-Status: open. Recorded fix: let the field's own error element own its message (or create a dedicated live
-message that does not overwrite authored text) and document the markup for a field-less picker.
+
+Status: fixed in 1.83.0 (6f6f3931). The enhancer creates its own message paragraph (`.atlas-time-picker__error` with the `.atlas-field__error` styling) directly after the component, links it with aria-describedby and hides it when empty; an authored `.atlas-field__error` is never overwritten, a picker outside `.atlas-field` still shows the message, and teardown removes the paragraph and restores aria-describedby. The a11y notes and a usage hint document the element and the field-less picker.
 
 ### F13 (low, JS robustness): an invalid locale threw RangeError and aborted enhancement
 
@@ -197,9 +198,8 @@ The MutationObserver watched hour-cycle, step, min, max, locale and the root's o
 changing min/max can also leave a committed value outside the new range. `data-atlas-value` is read at
 init only, which the API does not say.
 
-Status: open. Recorded fix: decide the contract for re-observing values (reset to the attribute on change,
-or state read-at-init in the API), observe the nearest labelled ancestor's `lang` via `document.documentElement`
-where needed, and clamp or clear an out-of-range value when min/max change.
+
+Status: fixed in 1.83.0 (6f6f3931). The observer now also watches `data-atlas-value` (resets the value), `data-atlas-name` (updates the submitted name) and the document's `lang` (rebuilds the labels and placeholder); when `data-atlas-min` or `data-atlas-max` changes it rebuilds the options and clears a value that is now out of range with the out-of-range message and a change event. A usage hint states the observed attribute contract.
 
 ### F16 (low, docs accuracy): the locale note, the placeholder Do and the keyboard table were wrong or thin
 
@@ -245,7 +245,7 @@ option role mapping was checked and matches the pattern.
 - Disabled boundary 1.00:1 and read-only 1.15:1 light / 2.87:1 dark: time-picker F4 joins textarea F4,
   text-field F3, tag-input F3 and switch F4.
 - Invalid ring surviving disabled and read-only: time-picker F1 joins textarea F1, text-field F2 and tag-input F1.
-- Invalid cue in forced colors: section 125 has no time-picker rule, so the inset ring is dropped and the
+- Invalid cue in forced colors: fixed in 1.83.0 with the other field components (section 125 now paints the time-picker invalid border Highlight). Original note: section 125 has no time-picker rule, so the inset ring is dropped and the
   outline is forced to the system colour; invalid and valid look alike. Same gap as text-field F7, tag-input
   F2, switch F1 and textarea (systemic note).
 - Heading roles on body text: time-picker F7 joins textarea F7, text-field F6, tag-input F4, switch F5,
