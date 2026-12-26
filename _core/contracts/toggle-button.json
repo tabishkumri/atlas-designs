@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "toggle-button",
   "version": "1.0.0",
-  "atlas": "1.83.0",
+  "atlas": "1.84.0",
   "status": "stable",
   "description": "Button that holds an on/off state through aria-pressed. Label stays the same in both states.",
   "root": {
@@ -88,7 +88,7 @@
       "selector": ":active deepens the fill while the pointer is down"
     },
     "disabled": {
-      "selector": ":disabled dims the fill and label and blocks clicks; [aria-disabled=\"true\"] keeps the button focusable and the enhancer ignores activation"
+      "selector": "disabled or aria-disabled fills the toggle with the disabled surface, dims the ink to the muted placeholder colour that still clears 4.5:1 in both themes, keeps a visible strong outline, and blocks activation"
     },
     "focus": {
       "selector": ":focus-visible draws the focus ring"

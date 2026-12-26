@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tabs",
   "version": "1.0.0",
-  "atlas": "1.83.0",
+  "atlas": "1.84.0",
   "status": "stable",
   "description": "Tabs (APG): roving focus, automatic or manual activation, arrow keys, vertical orientation, one panel at a time. data-appearance on the root picks underline (default), pills or segmented; data-size picks sm, md or lg.",
   "root": {

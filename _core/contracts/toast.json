@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "toast",
   "version": "1.0.0",
-  "atlas": "1.83.0",
+  "atlas": "1.84.0",
   "status": "stable",
   "description": "Transient status message. Announced via live regions, pauses on hover and focus, never under 6 s, never hides focus. Tone via data-tone; appearance via data-appearance: surface (default), soft or solid. toast() takes tone and appearance options.",
   "root": {

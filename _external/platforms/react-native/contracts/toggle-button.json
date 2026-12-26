@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "toggle-button",
- "atlas": "1.83.0",
+ "atlas": "1.84.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-toggle-button",
@@ -89,7 +89,7 @@
    "selector": ":active deepens the fill while the pointer is down"
   },
   "disabled": {
-   "selector": ":disabled dims the fill and label and blocks clicks; [aria-disabled=\"true\"] keeps the button focusable and the enhancer ignores activation"
+   "selector": "disabled or aria-disabled fills the toggle with the disabled surface, dims the ink to the muted placeholder colour that still clears 4.5:1 in both themes, keeps a visible strong outline, and blocks activation"
   },
   "focus": {
    "selector": ":focus-visible draws the focus ring"
@@ -199,13 +199,13 @@
   },
   {
    "ref": "--atlas-component-toggle-button-disabled-text",
-   "semantic": "color.text.disabled",
-   "token": "colorTextDisabled"
+   "semantic": "color.text.placeholder",
+   "token": "colorTextPlaceholder"
   },
   {
    "ref": "--atlas-component-toggle-button-disabled-border",
-   "semantic": "color.border.subtle",
-   "token": "colorBorderSubtle"
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
   }
  ]
 }

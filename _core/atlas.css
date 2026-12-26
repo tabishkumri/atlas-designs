@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.83.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.84.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1579,8 +1579,8 @@
     --atlas-component-toggle-button-pressed-bg-hover: var(--atlas-color-action-primary-bg-hover);
     --atlas-component-toggle-button-pressed-bg-active: var(--atlas-color-action-primary-bg-active);
     --atlas-component-toggle-button-disabled-bg: var(--atlas-color-bg-disabled);
-    --atlas-component-toggle-button-disabled-text: var(--atlas-color-text-disabled);
-    --atlas-component-toggle-button-disabled-border: var(--atlas-color-border-subtle);
+    --atlas-component-toggle-button-disabled-text: var(--atlas-color-text-placeholder);
+    --atlas-component-toggle-button-disabled-border: var(--atlas-color-border-strong);
     --atlas-component-transfer-list-root-text: var(--atlas-color-text-primary);
     --atlas-component-transfer-list-count-text: var(--atlas-color-text-secondary);
     --atlas-component-transfer-list-list-bg: var(--atlas-color-bg-surface);
@@ -4401,7 +4401,7 @@
       outline-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard);
   }
   .atlas-toggle-button[data-size="sm"] { --_h: var(--atlas-size-control-sm); }
-  .atlas-toggle-button[data-size="lg"] { --_h: var(--atlas-size-control-lg); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
+  .atlas-toggle-button[data-size="lg"] { --_h: var(--atlas-size-control-lg); font-size: var(--atlas-typography-body-large-size); line-height: var(--atlas-typography-body-large-leading); }
   .atlas-toggle-button:not([aria-pressed="true"], :disabled, [aria-disabled="true"]):hover { background: var(--atlas-component-toggle-button-root-bg-hover); }
   .atlas-toggle-button:not([aria-pressed="true"], :disabled, [aria-disabled="true"]):active { background: var(--atlas-component-toggle-button-root-bg-active); }
 

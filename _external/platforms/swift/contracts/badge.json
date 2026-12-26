@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "badge",
- "atlas": "1.83.0",
+ "atlas": "1.84.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-badge",

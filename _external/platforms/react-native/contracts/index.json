@@ -1,7 +1,7 @@
 {
  "$contract": "atlas.native-contract-index/1",
  "platform": "react-native",
- "atlas": "1.83.0",
+ "atlas": "1.84.0",
  "count": 116,
  "tokens": "_external/platforms/react-native/atlas-tokens.ts",
  "schema": "_external/platforms/react-native/contracts/schema.json",

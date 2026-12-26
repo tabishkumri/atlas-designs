@@ -3248,8 +3248,8 @@
    },
    "text": {
     "$type": "color",
-    "$value": "{color.text.disabled}",
-    "$description": "Disabled toggle label, icon and check ink.",
+    "$value": "{color.text.placeholder}",
+    "$description": "Toggle ink when disabled; the muted placeholder ink still clears 4.5:1 in both themes.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-toggle-button-disabled-text"
@@ -3258,8 +3258,8 @@
    },
    "border": {
     "$type": "color",
-    "$value": "{color.border.subtle}",
-    "$description": "Disabled toggle outline colour.",
+    "$value": "{color.border.strong}",
+    "$description": "Toggle outline when disabled; kept visible (3.96:1 light, 5.45:1 dark) against the disabled fill.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-toggle-button-disabled-border"

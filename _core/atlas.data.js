@@ -21092,7 +21092,7 @@ window.ATLAS_DATA = {
     },
     {
      "name": "disabled",
-     "how": ":disabled dims the fill and label and blocks clicks; [aria-disabled=\"true\"] keeps the button focusable and the enhancer ignores activation"
+     "how": "disabled or aria-disabled fills the toggle with the disabled surface, dims the ink to the muted placeholder colour that still clears 4.5:1 in both themes, keeps a visible strong outline, and blocks activation"
     },
     {
      "name": "focus",
@@ -21123,11 +21123,11 @@ window.ATLAS_DATA = {
     "--atlas-size-control-sm",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
-    "--atlas-typography-body-small-weight",
-    "--atlas-typography-heading-h5-leading",
-    "--atlas-typography-heading-h5-size"
+    "--atlas-typography-body-small-weight"
    ],
    "a11y": {
     "pattern": "APG Button (toggle)",
@@ -36833,6 +36833,11 @@ window.ATLAS_DATA = {
    "version": "1.83.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.83.0: component review fixes for time-picker (43), the findings left open after 1.67.9. The hover outline reads the input-hover role through its own token and no longer overrides the invalid state; the invalid cue is a real emphasis border with a forced-colors rule; the disabled outline uses the strong border role (3.96:1 light, 5.45:1 dark on the disabled fill), the read-only field and the listbox popup keep the field outline role instead of the faint default border; the read-only edge token is gone because it reused the field outline; the enhancer writes its own message paragraph linked by aria-describedby instead of overwriting an authored field error, shows the message on a picker outside a field, and removes it on teardown; it now observes data-atlas-value and data-atlas-name, watches an ancestor lang change, and clears a value that falls out of range when min or max changes, with the out-of-range message and a change event; the notes and hints document the message element, the observed attributes and the field-less picker."
+  },
+  {
+   "version": "1.84.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.84.0: component review fixes for toggle-button (44), the finding left open after 1.67.10. The disabled outline moves to the strong border role (3.96:1 light, 5.45:1 dark on the disabled fill, up from 1.00:1) and the disabled ink to the muted placeholder colour, which still clears 4.5:1 in both themes instead of 3.24:1 in dark; the large size takes the body-large role instead of a heading role; the disabled state text describes the visible outline and the readable ink; the spec token list follows the stylesheet (the heading-h5 tokens leave it and the body-large ones join it)."
   }
  ],
  "colorPalettes": {

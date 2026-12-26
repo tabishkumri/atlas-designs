@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "segmented-control",
   "version": "1.0.0",
-  "atlas": "1.83.0",
+  "atlas": "1.84.0",
   "status": "stable",
   "description": "Radio group painted as one joined control for choosing one option.",
   "root": {

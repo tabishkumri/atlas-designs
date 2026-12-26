@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "chart-frame",
   "version": "1.0.0",
-  "atlas": "1.83.0",
+  "atlas": "1.84.0",
   "status": "stable",
   "description": "Frame for hand-authored SVG charts: dataviz colours, legend, text summary and data table fallback. No chart engine. Examples cover the categorical series, the seven-step sequential and diverging scales, neutral, positive and negative deltas, axis and grid in light, dark and high contrast.",
   "root": {

@@ -1,6 +1,6 @@
-# Atlas Design 1.83.0, full documentation
+# Atlas Design 1.84.0, full documentation
 
-# Atlas Design 1.83.0: Overview
+# Atlas Design 1.84.0: Overview
 
 What Atlas is and how it is built.
 
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.83.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.84.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.83.0: Components
+# Atlas Design 1.84.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1407,7 +1407,7 @@ Button that holds an on/off state through aria-pressed. Label stays the same in 
 - **Type:** component. **CSS section:** `toggle-button`. **JS enhancer:** `toggle-button`. **Native base:** button[aria-pressed]. **Status:** stable.
 - **Anatomy:** `.atlas-toggle-button`, `.atlas-toggle-button__icon` (optional)
 - **Variants:** `data-size` sm / md (default) / lg
-- **States:** pressed (`[aria-pressed="true"] fills the button with the primary colour, switches the label ink and adds a check mark before the label so the state is not colour alone`), hover (`:hover steps the fill, and on a pressed button uses the pressed hover fill`), active (`:active deepens the fill while the pointer is down`), disabled (`:disabled dims the fill and label and blocks clicks; [aria-disabled="true"] keeps the button focusable and the enhancer ignores activation`), focus (`:focus-visible draws the focus ring`)
+- **States:** pressed (`[aria-pressed="true"] fills the button with the primary colour, switches the label ink and adds a check mark before the label so the state is not colour alone`), hover (`:hover steps the fill, and on a pressed button uses the pressed hover fill`), active (`:active deepens the fill while the pointer is down`), disabled (`disabled or aria-disabled fills the toggle with the disabled surface, dims the ink to the muted placeholder colour that still clears 4.5:1 in both themes, keeps a visible strong outline, and blocks activation`), focus (`:focus-visible draws the focus ring`)
 - **Keyboard:** Enter, Space: Toggle
 - **Accessibility:** APG Button (toggle); roles button; min target 24px (44px on coarse pointers). Pressed adds a check glyph, not colour alone. Set aria-pressed to "true" or "false" in the markup; the enhancer sets false when it is missing. The label stays the same in both states; the state lives in aria-pressed, not in the words. Set type="button" so the toggle does not submit a form. With aria-disabled="true" the button stays focusable and the enhancer ignores activation; disabled removes it from the tab order.
 - **Events:** `atlas:change`
@@ -4084,7 +4084,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.83.0: Tokens
+# Atlas Design 1.84.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -6112,8 +6112,8 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-toggle-button-pressed-bg-hover` | `--atlas-color-action-primary-bg-hover` | `#00446e` | Pressed toggle fill on hover. |
 | `--atlas-component-toggle-button-pressed-bg-active` | `--atlas-color-action-primary-bg-active` | `#013151` | Pressed toggle fill while pressed down. |
 | `--atlas-component-toggle-button-disabled-bg` | `--atlas-color-bg-disabled` | `#ebedef` | Disabled toggle fill. |
-| `--atlas-component-toggle-button-disabled-text` | `--atlas-color-text-disabled` | `#41464a` | Disabled toggle label, icon and check ink. |
-| `--atlas-component-toggle-button-disabled-border` | `--atlas-color-border-subtle` | `#ebedef` | Disabled toggle outline colour. |
+| `--atlas-component-toggle-button-disabled-text` | `--atlas-color-text-placeholder` | `#565b61` | Toggle ink when disabled; the muted placeholder ink still clears 4.5:1 in both themes. |
+| `--atlas-component-toggle-button-disabled-border` | `--atlas-color-border-strong` | `#70757b` | Toggle outline when disabled; kept visible (3.96:1 light, 5.45:1 dark) against the disabled fill. |
 
 ### transfer-list
 
@@ -6850,7 +6850,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.83.0: Accessibility
+# Atlas Design 1.84.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7169,7 +7169,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.83.0: Governance
+# Atlas Design 1.84.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7177,7 +7177,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.83.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.84.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7245,7 +7245,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.83.0: Platforms
+# Atlas Design 1.84.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7253,7 +7253,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.83.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.84.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 
