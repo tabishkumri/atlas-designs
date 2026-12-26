@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "badge",
   "version": "1.0.0",
-  "atlas": "2.27",
+  "atlas": "2.28",
   "status": "stable",
   "description": "Small status or count label. Meaning is in the text; tone adds icon, border and colour. Variants subtle, solid, outline and ghost (no fill or border, tone text); sizes sm, md, lg.",
   "root": {
@@ -55,8 +55,17 @@
     }
   },
   "states": {
-    "solid": {
-      "selector": "[data-variant=solid]"
+    "variant": {
+      "selector": "data-variant subtle (default: tone wash with matching border), solid (tone fill with the tested solid ink), outline (surface fill, tone border) or ghost (no fill, no border, tone text)"
+    },
+    "tone": {
+      "selector": "data-tone neutral (default), brand, info, success, warning or danger paints fill, border and ink; the meaning stays in the text and an icon can reinforce it"
+    },
+    "size": {
+      "selector": "data-size sm, md (default) or lg sets the label size and padding"
+    },
+    "wrapping": {
+      "selector": "a badge inside a table cell or a list end keeps one line; elsewhere a very long label wraps instead of widening the page"
     }
   },
   "a11y": {
@@ -99,7 +108,20 @@
     "--atlas-component-badge-warning-bg",
     "--atlas-component-badge-warning-text",
     "--atlas-component-badge-danger-bg",
-    "--atlas-component-badge-danger-text"
+    "--atlas-component-badge-danger-text",
+    "--atlas-component-badge-brand-bg",
+    "--atlas-component-badge-info-solid-bg",
+    "--atlas-component-badge-info-solid-text",
+    "--atlas-component-badge-success-solid-bg",
+    "--atlas-component-badge-success-solid-text",
+    "--atlas-component-badge-warning-solid-bg",
+    "--atlas-component-badge-warning-solid-text",
+    "--atlas-component-badge-danger-solid-bg",
+    "--atlas-component-badge-danger-solid-text",
+    "--atlas-component-badge-primary-bg",
+    "--atlas-component-badge-primary-text",
+    "--atlas-component-badge-outline-bg",
+    "--atlas-component-badge-brand-ghost-text"
   ],
   "ai": {
     "usageHints": [

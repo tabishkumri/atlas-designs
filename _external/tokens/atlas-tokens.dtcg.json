@@ -10443,6 +10443,136 @@
       }
      }
     }
+   },
+   "brand-bg": {
+    "$type": "color",
+    "$value": "{color.bg.brand-subtle}",
+    "$description": "Brand tone wash fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-brand-bg"
+     }
+    }
+   },
+   "info-solid-bg": {
+    "$type": "color",
+    "$value": "{color.status.info.solid-bg}",
+    "$description": "Solid badge fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-info-solid-bg"
+     }
+    }
+   },
+   "info-solid-text": {
+    "$type": "color",
+    "$value": "{color.status.info.solid-text}",
+    "$description": "Solid badge label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-info-solid-text"
+     }
+    }
+   },
+   "success-solid-bg": {
+    "$type": "color",
+    "$value": "{color.status.success.solid-bg}",
+    "$description": "Solid badge fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-success-solid-bg"
+     }
+    }
+   },
+   "success-solid-text": {
+    "$type": "color",
+    "$value": "{color.status.success.solid-text}",
+    "$description": "Solid badge label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-success-solid-text"
+     }
+    }
+   },
+   "warning-solid-bg": {
+    "$type": "color",
+    "$value": "{color.status.warning.solid-bg}",
+    "$description": "Solid badge fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-warning-solid-bg"
+     }
+    }
+   },
+   "warning-solid-text": {
+    "$type": "color",
+    "$value": "{color.status.warning.solid-text}",
+    "$description": "Solid badge label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-warning-solid-text"
+     }
+    }
+   },
+   "danger-solid-bg": {
+    "$type": "color",
+    "$value": "{color.status.danger.solid-bg}",
+    "$description": "Solid badge fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-danger-solid-bg"
+     }
+    }
+   },
+   "danger-solid-text": {
+    "$type": "color",
+    "$value": "{color.status.danger.solid-text}",
+    "$description": "Solid badge label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-danger-solid-text"
+     }
+    }
+   },
+   "primary-bg": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Solid neutral and brand badge fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-primary-bg"
+     }
+    }
+   },
+   "primary-text": {
+    "$type": "color",
+    "$value": "{color.action.primary.text}",
+    "$description": "Solid neutral and brand badge label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-primary-text"
+     }
+    }
+   },
+   "outline-bg": {
+    "$type": "color",
+    "$value": "{color.bg.surface}",
+    "$description": "Outline badge fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-outline-bg"
+     }
+    }
+   },
+   "brand-ghost-text": {
+    "$type": "color",
+    "$value": "{color.text.brand}",
+    "$description": "Ghost brand badge label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-badge-brand-ghost-text"
+     }
+    }
    }
   },
   "tooltip": {

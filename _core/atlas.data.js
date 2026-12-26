@@ -30153,8 +30153,20 @@ window.ATLAS_DATA = {
    ],
    "states": [
     {
-     "name": "solid",
-     "how": "[data-variant=solid]"
+     "name": "variant",
+     "how": "data-variant subtle (default: tone wash with matching border), solid (tone fill with the tested solid ink), outline (surface fill, tone border) or ghost (no fill, no border, tone text)"
+    },
+    {
+     "name": "tone",
+     "how": "data-tone neutral (default), brand, info, success, warning or danger paints fill, border and ink; the meaning stays in the text and an icon can reinforce it"
+    },
+    {
+     "name": "size",
+     "how": "data-size sm, md (default) or lg sets the label size and padding"
+    },
+    {
+     "name": "wrapping",
+     "how": "a badge inside a table cell or a list end keeps one line; elsewhere a very long label wraps instead of widening the page"
     }
    ],
    "doDont": {
@@ -30186,29 +30198,29 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-action-primary-text",
-    "--atlas-color-bg-brand-subtle",
-    "--atlas-color-bg-surface",
-    "--atlas-color-status-danger-solid-bg",
-    "--atlas-color-status-danger-solid-text",
-    "--atlas-color-status-info-solid-bg",
-    "--atlas-color-status-info-solid-text",
-    "--atlas-color-status-success-solid-bg",
-    "--atlas-color-status-success-solid-text",
-    "--atlas-color-status-warning-solid-bg",
-    "--atlas-color-status-warning-solid-text",
-    "--atlas-color-text-brand",
+    "--atlas-component-badge-brand-bg",
+    "--atlas-component-badge-brand-ghost-text",
     "--atlas-component-badge-danger-bg",
+    "--atlas-component-badge-danger-solid-bg",
+    "--atlas-component-badge-danger-solid-text",
     "--atlas-component-badge-danger-text",
     "--atlas-component-badge-info-bg",
+    "--atlas-component-badge-info-solid-bg",
+    "--atlas-component-badge-info-solid-text",
     "--atlas-component-badge-info-text",
     "--atlas-component-badge-neutral-bg",
     "--atlas-component-badge-neutral-border",
     "--atlas-component-badge-neutral-text",
+    "--atlas-component-badge-outline-bg",
+    "--atlas-component-badge-primary-bg",
+    "--atlas-component-badge-primary-text",
     "--atlas-component-badge-success-bg",
+    "--atlas-component-badge-success-solid-bg",
+    "--atlas-component-badge-success-solid-text",
     "--atlas-component-badge-success-text",
     "--atlas-component-badge-warning-bg",
+    "--atlas-component-badge-warning-solid-bg",
+    "--atlas-component-badge-warning-solid-text",
     "--atlas-component-badge-warning-text",
     "--atlas-density-space-px10",
     "--atlas-density-space-px2",
@@ -36759,7 +36771,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 780,
+   "componentTokens": 793,
    "contracts": 116
   }
  },
@@ -37526,6 +37538,11 @@ window.ATLAS_DATA = {
    "version": "2.27",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.27: component review fixes for avatar-group (88 of 116). The lg and xl overflow count sizes move from heading roles to body-base and body-large with their leadings (the sm size gains the body-small leading too); states read as prose and cover overflow, sizes and overlap; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.28",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.28: component review fixes for badge (89 of 116). Thirteen new component tokens cover the brand wash, the four solid tone fills and inks, the solid neutral and brand pair, the outline fill and the ghost brand ink; states read as prose and cover variant, tone, size and wrapping."
   }
  ],
  "colorPalettes": {
