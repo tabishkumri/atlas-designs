@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "radio-group",
- "atlas": "1.108.0",
+ "atlas": "1.109.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-radio-group",
@@ -131,7 +131,8 @@
    "2.4.7",
    "2.5.8",
    "3.3.2",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [

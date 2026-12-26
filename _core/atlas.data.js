@@ -17650,8 +17650,6 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
     "--atlas-component-radio-group-input-bg",
     "--atlas-component-radio-group-input-bg-disabled",
     "--atlas-component-radio-group-input-border",
@@ -17696,7 +17694,8 @@ window.ATLAS_DATA = {
      "2.4.7",
      "2.5.8",
      "3.3.2",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
@@ -37265,6 +37264,11 @@ window.ATLAS_DATA = {
    "version": "1.108.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.108.0: component review fixes for progress-circle (69 of 116), first pass. The label leading moves from the display-large role to body-small and the large size from the quote role to body-large; the four tone fills and the eleven series fills move to fifteen new component tokens, and the spec token list follows the stylesheet; states read as prose and cover determinate, indeterminate, zero, tones and series and the small size; the WCAG list gains 1.4.1 and 1.4.3."
+  },
+  {
+   "version": "1.109.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.109.0: component review fixes for radio-group (70 of 116), first pass. The option label ink and the disabled option label ink now read existing component tokens (the legend text token and the input dot-disabled token, since the build keeps one token per value) and the spec token list follows the stylesheet; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

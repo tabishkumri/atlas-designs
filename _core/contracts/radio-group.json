@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "radio-group",
   "version": "1.0.0",
-  "atlas": "1.108.0",
+  "atlas": "1.109.0",
   "status": "stable",
   "description": "Native fieldset of radios with custom paint. Native arrow-key roving.",
   "root": {
@@ -112,7 +112,8 @@
       "2.4.7",
       "2.5.8",
       "3.3.2",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
