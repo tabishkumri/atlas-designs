@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.71.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.72.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -11657,7 +11657,7 @@
    Sizes via data-size, vertical via data-orientation="vertical", states via data-disabled, data-readonly, data-invalid. */
 @layer atlas.components {
   .atlas-range-slider {
-    --_thumb: var(--atlas-density-space-px28);
+    --_thumb: max(var(--atlas-density-space-px28), var(--atlas-size-target-min));
     --_track: var(--atlas-density-space-px6);
     --_fill: var(--atlas-component-range-slider-root-fill);
     --_rail: var(--atlas-component-range-slider-root-rail);
@@ -11667,14 +11667,14 @@
     min-inline-size: 0;
     max-inline-size: 100%;
   }
-  .atlas-range-slider[data-size="sm"] { --_thumb: var(--atlas-size-icon-lg); --_track: var(--atlas-density-space-px4); }
-  .atlas-range-slider[data-size="lg"] { --_thumb: var(--atlas-density-space-px32); --_track: var(--atlas-density-space-px8); }
+  .atlas-range-slider[data-size="sm"] { --_thumb: var(--atlas-size-target-min); --_track: var(--atlas-density-space-px4); }
+  .atlas-range-slider[data-size="lg"] { --_thumb: max(var(--atlas-density-space-px32), var(--atlas-size-target-min)); --_track: var(--atlas-density-space-px8); }
 
   .atlas-range-slider__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--atlas-density-space-px12); }
   .atlas-range-slider__label { color: var(--atlas-component-range-slider-label-text); font-size: var(--atlas-typography-label-medium-size); line-height: var(--atlas-typography-label-medium-leading); letter-spacing: var(--atlas-typography-label-medium-tracking); }
   .atlas-range-slider__output { color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  .atlas-range-slider__control { position: relative; box-sizing: border-box; min-block-size: max(var(--_thumb), var(--atlas-size-control-sm)); touch-action: pan-y; }
+  .atlas-range-slider__control { position: relative; isolation: isolate; box-sizing: border-box; min-block-size: max(var(--_thumb), var(--atlas-size-control-sm)); touch-action: pan-y; }
   /* Before enhancement: the native inputs, stacked. */
   .atlas-range-slider__input { inline-size: 100%; margin: 0; accent-color: var(--atlas-color-action-primary-bg); }
   .atlas-range-slider__input[hidden] { display: none; }
@@ -11713,7 +11713,7 @@
     cursor: grab;
     touch-action: none;
   }
-  .atlas-range-slider__thumb[data-active] { z-index: var(--atlas-layer-base); }
+  .atlas-range-slider__thumb[data-active] { z-index: var(--atlas-layer-sticky); }
   .atlas-range-slider[data-dragging] .atlas-range-slider__thumb { cursor: grabbing; }
   .atlas-range-slider__thumb:hover { --_knob: var(--atlas-color-action-primary-bg-hover); }
   .atlas-range-slider[data-dragging] .atlas-range-slider__thumb[data-active] { --_knob: var(--atlas-color-action-primary-bg-active); }
@@ -13070,6 +13070,13 @@
       border-color: Highlight;
       color: HighlightText;
     }
+    /* Range slider track, fill, ticks and thumbs are drawn with backgrounds and shadows, which forced colors drops. */
+    .atlas-range-slider__track { forced-color-adjust: none; background: Canvas; border: var(--atlas-border-default) solid CanvasText; }
+    .atlas-range-slider__fill { forced-color-adjust: none; background: Highlight; }
+    .atlas-range-slider__thumb { forced-color-adjust: none; background: Highlight; border-color: CanvasText; box-shadow: none; }
+    .atlas-range-slider__tick::before { forced-color-adjust: none; background: CanvasText; }
+    .atlas-range-slider[data-disabled] .atlas-range-slider__fill,
+    .atlas-range-slider[data-disabled] .atlas-range-slider__thumb { background: GrayText; }
     /* Selected table rows rely on an inset box-shadow in colour mode, which forced colors drops: a real border replaces it. */
     .atlas-table tbody tr[aria-selected="true"] > :first-child,
     atlas-data-grid tbody tr[aria-selected="true"] > :first-child {

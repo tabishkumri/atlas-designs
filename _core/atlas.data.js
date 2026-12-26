@@ -8388,7 +8388,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8508,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, time-picker and transfer-list.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -17867,23 +17867,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "focus",
-     "how": ".atlas-range-slider__thumb:focus-visible"
+     "how": ":focus-visible on a thumb draws the shared 2px focus ring"
     },
     {
      "name": "dragging",
-     "how": "[data-dragging]"
+     "how": "[data-dragging] while a pointer drags a thumb: the active thumb darkens and the cursor reads grabbing"
     },
     {
      "name": "disabled",
-     "how": "[data-disabled]"
+     "how": "[data-disabled] or a disabled fieldset: the rail, fill and knob dim, the thumbs leave the tab order with aria-disabled and the native inputs are disabled so nothing submits"
     },
     {
      "name": "read only",
-     "how": "[data-readonly]"
+     "how": "[data-readonly]: the value cannot be changed and the thumb keeps the default cursor"
     },
     {
      "name": "invalid",
-     "how": "[data-invalid]"
+     "how": "[data-invalid]: the fill and knob turn danger and the thumbs get aria-invalid; pair it with visible error text, since colour alone is not enough"
     }
    ],
    "a11y": {
@@ -17913,11 +17913,15 @@ window.ATLAS_DATA = {
      "4.1.2"
     ],
     "dragAlternative": "Arrow and Page keys, Home and End, and pressing the track to move the nearest thumb",
-    "minTarget": "24px (thumb 24, 28 or 32px; 44px hit area on coarse pointers)",
+    "minTarget": "24px minimum (sm 24px; md 28px, lg 32px at comfortable density; clamped to the 24px floor in compact density; 44px hit area on coarse pointers)",
     "notes": [
      "Dual thumbs never cross: the lower thumb's aria-valuemax is the upper value minus the gap, and the reverse for the upper thumb.",
      "Arrow Left and Right follow the reading direction on a horizontal slider; Up always increases.",
-     "Without JavaScript the native range inputs stay visible and submit."
+     "Without JavaScript the native range inputs stay visible and submit.",
+     "Name the group with aria-labelledby pointing at the label (or aria-label).",
+     "Each thumb takes its name from its native input's aria-label, its label, or the group label plus min/max.",
+     "Keep aria-live=\"off\" on the output so the value is not announced twice.",
+     "data-invalid only recolours the track and sets aria-invalid; pair it with a visible error message linked through aria-describedby on the group."
     ]
    },
    "keyboard": [
@@ -17964,7 +17968,8 @@ window.ATLAS_DATA = {
      "data-orientation",
      "data-readonly",
      "data-disabled",
-     "data-invalid"
+     "data-invalid",
+     "aria-describedby"
     ],
     "properties": [
      "atlasRangeSlider.value",
@@ -17986,6 +17991,26 @@ window.ATLAS_DATA = {
     {
      "title": "Single thumb",
      "html": "<div class=\"atlas-range-slider\" data-atlas-range-slider role=\"group\" aria-labelledby=\"vol-l\">\n  <div class=\"atlas-range-slider__header\"><span class=\"atlas-range-slider__label\" id=\"vol-l\">Volume</span><output class=\"atlas-range-slider__output\" aria-live=\"off\"></output></div>\n  <div class=\"atlas-range-slider__control\"><input class=\"atlas-range-slider__input\" type=\"range\" name=\"volume\" value=\"40\" aria-label=\"Volume\"></div>\n</div>"
+    },
+    {
+     "title": "Vertical",
+     "html": "<div class=\"atlas-range-slider\" data-atlas-range-slider role=\"group\" aria-labelledby=\"zoom-l\" data-orientation=\"vertical\" style=\"--atlas-range-slider-length: 12rem\">\n  <div class=\"atlas-range-slider__header\">\n    <span class=\"atlas-range-slider__label\" id=\"zoom-l\">Zoom</span>\n    <output class=\"atlas-range-slider__output\" aria-live=\"off\"></output>\n  </div>\n  <div class=\"atlas-range-slider__control\">\n    <input class=\"atlas-range-slider__input\" type=\"range\" name=\"zoom\" min=\"50\" max=\"200\" value=\"100\" aria-label=\"Zoom\">\n  </div>\n</div>"
+    },
+    {
+     "title": "Ticks and large step",
+     "html": "<div class=\"atlas-range-slider\" data-atlas-range-slider role=\"group\" aria-labelledby=\"discount-l\" data-atlas-ticks=\"25\" data-atlas-tick-labels data-atlas-large-step=\"50\" data-atlas-suffix=\"%\">\n  <div class=\"atlas-range-slider__header\">\n    <span class=\"atlas-range-slider__label\" id=\"discount-l\">Discount</span>\n    <output class=\"atlas-range-slider__output\" aria-live=\"off\"></output>\n  </div>\n  <div class=\"atlas-range-slider__control\">\n    <input class=\"atlas-range-slider__input\" type=\"range\" name=\"discount\" min=\"0\" max=\"100\" step=\"5\" value=\"25\" aria-label=\"Discount\">\n  </div>\n</div>"
+    },
+    {
+     "title": "Invalid with an error",
+     "html": "<div class=\"atlas-field\">\n  <div class=\"atlas-range-slider\" data-atlas-range-slider role=\"group\" aria-labelledby=\"budget-l\" data-invalid aria-describedby=\"budget-err\">\n    <div class=\"atlas-range-slider__header\">\n      <span class=\"atlas-range-slider__label\" id=\"budget-l\">Budget</span>\n      <output class=\"atlas-range-slider__output\" aria-live=\"off\"></output>\n    </div>\n    <div class=\"atlas-range-slider__control\">\n      <input class=\"atlas-range-slider__input\" type=\"range\" name=\"budget\" min=\"0\" max=\"5000\" step=\"100\" value=\"100\" aria-label=\"Budget\">\n    </div>\n  </div>\n  <p class=\"atlas-field__error\" id=\"budget-err\">Budget must be at least $500.</p>\n</div>"
+    },
+    {
+     "title": "Read only and disabled",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-range-slider\" data-atlas-range-slider role=\"group\" aria-labelledby=\"ro-l\" data-readonly>\n    <div class=\"atlas-range-slider__header\"><span class=\"atlas-range-slider__label\" id=\"ro-l\">Locked budget</span><output class=\"atlas-range-slider__output\" aria-live=\"off\"></output></div>\n    <div class=\"atlas-range-slider__control\"><input class=\"atlas-range-slider__input\" type=\"range\" name=\"locked\" min=\"0\" max=\"1000\" step=\"10\" value=\"600\" aria-label=\"Locked budget\"></div>\n  </div>\n  <div class=\"atlas-range-slider\" data-atlas-range-slider role=\"group\" aria-labelledby=\"dis-l\" data-disabled>\n    <div class=\"atlas-range-slider__header\"><span class=\"atlas-range-slider__label\" id=\"dis-l\">Disabled budget</span><output class=\"atlas-range-slider__output\" aria-live=\"off\"></output></div>\n    <div class=\"atlas-range-slider__control\"><input class=\"atlas-range-slider__input\" type=\"range\" name=\"paused\" min=\"0\" max=\"1000\" step=\"10\" value=\"400\" aria-label=\"Disabled budget\"></div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-range-slider\" data-atlas-range-slider role=\"group\" aria-labelledby=\"sz-sm\" data-size=\"sm\" data-atlas-prefix=\"$\">\n    <div class=\"atlas-range-slider__header\"><span class=\"atlas-range-slider__label\" id=\"sz-sm\">Small</span><output class=\"atlas-range-slider__output\" aria-live=\"off\"></output></div>\n    <div class=\"atlas-range-slider__control\"><input class=\"atlas-range-slider__input\" type=\"range\" name=\"sz-sm\" min=\"0\" max=\"100\" value=\"30\" aria-label=\"Small\"></div>\n  </div>\n  <div class=\"atlas-range-slider\" data-atlas-range-slider role=\"group\" aria-labelledby=\"sz-md\" data-atlas-prefix=\"$\">\n    <div class=\"atlas-range-slider__header\"><span class=\"atlas-range-slider__label\" id=\"sz-md\">Default</span><output class=\"atlas-range-slider__output\" aria-live=\"off\"></output></div>\n    <div class=\"atlas-range-slider__control\"><input class=\"atlas-range-slider__input\" type=\"range\" name=\"sz-md\" min=\"0\" max=\"100\" value=\"50\" aria-label=\"Default\"></div>\n  </div>\n  <div class=\"atlas-range-slider\" data-atlas-range-slider role=\"group\" aria-labelledby=\"sz-lg\" data-size=\"lg\" data-atlas-prefix=\"$\">\n    <div class=\"atlas-range-slider__header\"><span class=\"atlas-range-slider__label\" id=\"sz-lg\">Large</span><output class=\"atlas-range-slider__output\" aria-live=\"off\"></output></div>\n    <div class=\"atlas-range-slider__control\"><input class=\"atlas-range-slider__input\" type=\"range\" name=\"sz-lg\" min=\"0\" max=\"100\" value=\"70\" aria-label=\"Large\"></div>\n  </div>\n</div>"
     }
    ],
    "doDont": {
@@ -18010,7 +18035,10 @@ window.ATLAS_DATA = {
      "Set data-atlas-min-gap to keep thumbs apart",
      "data-atlas-ticks=\"25\" draws ticks, add data-atlas-tick-labels for text",
      "Vertical needs a length: --atlas-range-slider-length (default 8rem)",
-     "Set aria-describedby on the group to link error text to every thumb"
+     "Set aria-describedby on the group to link error text to every thumb",
+     "Both inputs must share the same min, max and step; the component reads them from the first input",
+     "Without data-atlas-large-step, PageUp/PageDown move by a tenth of the range rounded to the step",
+     "The tick row is hidden when data-orientation=\"vertical\""
     ],
     "whenToUse": "Choosing a value or an interval on a bounded scale where approximate is fine (price, volume, date window).",
     "whenNotToUse": "Exact entry (number-field) or a single native range without extras (slider)."
@@ -18043,12 +18071,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px6",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
-    "--atlas-layer-base",
+    "--atlas-layer-sticky",
     "--atlas-radius-pill",
     "--atlas-range-slider-length",
     "--atlas-size-control-sm",
-    "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-typography-body-small-size",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
@@ -36253,6 +36281,11 @@ window.ATLAS_DATA = {
    "version": "1.71.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.71.0: component review fixes for passkey-button (30) and radio-group (31), plus the error-summary radio group fix. Passkey button: an authored data-atlas-state wins over detection, reset() returns to checking before detection resolves, and clicks are ignored while checking; the failed status uses the status danger text token; the roles are button and status, with the fallback line as the status live region and unsupported no longer repeating its sentence; the API documents aria-label, aria-busy, aria-disabled, the four status label hooks and data-atlas-conditional; disabled on the host reflects to the button, the type guard works on an authored button without type, and teardown removes script-created nodes and the conditional attribute; WCAG list, min target, states, related list and notes corrected, and examples add the fallback markup in the no-WebAuthn example, a failed example and translated labels. Radio group: the hover ring no longer overrides checked or invalid rings; the item and input use the body-base typography, the target-minimum role and logical margins; the dot inset uses the border-emphasis width; the ring states move to eight component tokens (border, hover, checked, invalid, disabled fill, ring and dot) with the invalid ring on border-danger; aria, WCAG and notes cover naming, shared name and error wiring; states, keyboard, examples (a hint example, cleaned markup, required on every radio), Do's and Don'ts and hints rewritten. Error summary: a required radio group reports one row named by its fieldset legend, linking to the first radio, instead of one row per radio."
+  },
+  {
+   "version": "1.72.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.72.0: component review fixes for range-slider (32). Thumb sizes clamp to the 24px target-minimum floor at every density (sm 24px, md 28px and lg 32px at comfortable density); the active thumb paints above its sibling (isolation and the sticky layer) so the focus ring stays visible when two thumbs meet; the track, fill, ticks and thumb are painted in forced-colors mode; the group takes its name from its label when the author did not wire aria-labelledby; thumbs that start crossed or closer than data-atlas-min-gap are ordered and pushed apart in the native inputs too, on init, reset and through the API; a click without movement no longer fires a change event and the value setter uses the same change path as pointer and keyboard; aria-describedby joins the props, data-atlas-tick-labels is typed boolean, the states, notes and usage hints are rewritten, token descriptions are corrected, and five new examples cover vertical, ticks with a large step, invalid with an error, read only and disabled, and sizes."
   }
  ],
  "colorPalettes": {
@@ -37062,6 +37095,7 @@ window.ATLAS_DATA = {
   "atlas-radius-sm",
   "atlas-radius-xl",
   "atlas-radius-xs",
+  "atlas-range-label",
   "atlas-range-slider",
   "atlas-range-slider__control",
   "atlas-range-slider__fill",

@@ -11627,7 +11627,7 @@
     "fill": {
      "$type": "color",
      "$value": "{color.action.primary.bg}",
-     "$description": "Range slider fill colour.",
+     "$description": "Range slider active range fill.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-range-slider-root-fill"
@@ -11637,7 +11637,7 @@
     "rail": {
      "$type": "color",
      "$value": "{color.border.input}",
-     "$description": "Range slider rail.",
+     "$description": "Range slider track rail.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-range-slider-root-rail"
@@ -11649,7 +11649,7 @@
     "text": {
      "$type": "color",
      "$value": "{color.text.primary}",
-     "$description": "Range slider label text and icon ink.",
+     "$description": "Range slider label text.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-component-range-slider-label-text"

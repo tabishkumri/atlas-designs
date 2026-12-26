@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.71.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.72.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -8063,7 +8063,7 @@ function init$6(root = document) {
     const step = num(inputs[0].getAttribute('step'), 1) > 0 ? num(inputs[0].getAttribute('step'), 1) : 1;
     const digits = Math.max(decimals(step), decimals(min));
     const large = num(a('large-step'), Math.max(step, Math.round((max - min) / 10 / step) * step));
-    const gap = Math.max(0, num(a('min-gap'), 0));
+    const gap = Math.min(Math.max(0, num(a('min-gap'), 0)), max - min);
     const prefix = a('prefix') || '';
     const suffix = a('suffix') || '';
     const snap = (v) => Number((min + Math.round((v - min) / step) * step).toFixed(digits));
@@ -8072,6 +8072,10 @@ function init$6(root = document) {
     const fmt = (v) => `${prefix}${nf.format(v)}${suffix}`;
 
     if (!el.hasAttribute('role')) el.setAttribute('role', 'group');
+    if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) {
+      const lab = el.querySelector('.atlas-range-slider__label');
+      if (lab) { if (!lab.id) lab.id = uid('atlas-range-label'); el.setAttribute('aria-labelledby', lab.id); }
+    }
     const control = el.querySelector('.atlas-range-slider__control') || inputs[0].parentElement;
     const output = el.querySelector('.atlas-range-slider__output');
     const groupLabel = (() => {
@@ -8079,8 +8083,20 @@ function init$6(root = document) {
       const n = id ? document.getElementById(id.split(/\s+/)[0]) : el.querySelector('.atlas-range-slider__label');
       return n ? n.textContent.trim() : el.getAttribute('aria-label') || '';
     })();
-    let vals = inputs.map((i) => clamp$1(snap(num(i.value, min)), min, max));
-    if (dual && vals[0] > vals[1]) vals.reverse();
+    // Order the thumbs and enforce data-atlas-min-gap inside [min, max] so every ARIA range stays valid.
+    const orderVals = (arr) => {
+      if (!dual) return [arr[0]];
+      let lo = arr[0] <= arr[1] ? arr[0] : arr[1];
+      let hi = arr[0] <= arr[1] ? arr[1] : arr[0];
+      if (hi - lo < gap) {
+        lo = clamp$1(lo, min, max - gap);
+        hi = clamp$1(hi < lo + gap ? lo + gap : hi, lo + gap, max);
+        if (hi - lo < gap) lo = Math.max(min, hi - gap);
+      }
+      return [lo, hi];
+    };
+    let vals = orderVals(inputs.map((i) => clamp$1(snap(num(i.value, min)), min, max)));
+    vals.forEach((v, i) => { inputs[i].value = String(v); });
     const defaults = vals.slice();
 
     // Track, fill, ticks, thumbs. The native inputs stay in the DOM (hidden) so the form value and events keep working.
@@ -8234,19 +8250,19 @@ function init$6(root = document) {
       e.preventDefault();
       thumbs[i].focus({ preventScroll: true });
       drag = i;
-      dirty = i;
+      dirty = -1;
       try { control.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
       el.setAttribute('data-dragging', '');
-      setVal(i, toValue(clamp$1(f + grab, 0, 1)), 'pointer', false);
+      if (setVal(i, toValue(clamp$1(f + grab, 0, 1)), 'pointer', false)) dirty = i;
     };
     const onPointerMove = (e) => {
       if (drag < 0) return;
       const v = toValue(clamp$1(fraction(e) + grab, 0, 1));
       if (dual && vals[0] === vals[1] && v !== vals[0]) {
         const j = v > vals[0] ? 1 : 0;
-        if (j !== drag) { drag = j; dirty = j; thumbs[j].focus({ preventScroll: true }); }
+        if (j !== drag) { drag = j; dirty = -1; thumbs[j].focus({ preventScroll: true }); }
       }
-      setVal(drag, v, 'pointer', false);
+      if (setVal(drag, v, 'pointer', false)) dirty = drag;
     };
     const onPointerUp = (e) => {
       if (drag < 0) return;
@@ -8263,7 +8279,8 @@ function init$6(root = document) {
 
     const form = el.closest('form');
     const onReset = () => setTimeout(() => {
-      vals = inputs.map((inp, i) => clamp$1(snap(num(inp.value, defaults[i])), min, max));
+      vals = orderVals(inputs.map((inp, i) => clamp$1(snap(num(inp.value, defaults[i])), min, max)));
+      vals.forEach((v, i) => { inputs[i].value = String(v); });
       render();
     }, 0);
     const mo = new MutationObserver(() => { refresh(); });
@@ -8281,7 +8298,20 @@ function init$6(root = document) {
 
     el.atlasRangeSlider = {
       get value() { return dual ? vals.slice() : vals[0]; },
-      set value(v) { [].concat(v).slice(0, thumbs.length).forEach((x, i) => { const [lo, hi] = limits(i); const n = clamp$1(snap(num(x, vals[i])), lo, hi); if (n !== vals[i]) { vals[i] = n; inputs[i].value = String(n); } }); render(); emit(el, 'change', detail('api')); },
+      set value(v) {
+        const before = vals.slice();
+        const next = [].concat(v).slice(0, thumbs.length).map((x, i) => clamp$1(snap(num(x, vals[i])), min, max));
+        while (next.length < thumbs.length) next.push(vals[next.length]);
+        vals = orderVals(next);
+        if (!vals.some((n, i) => n !== before[i])) return;
+        vals.forEach((n, i) => { inputs[i].value = String(n); });
+        render();
+        inputs.forEach((inp, i) => {
+          if (vals[i] !== before[i]) { inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
+        });
+        emit(el, 'input', detail('api'));
+        emit(el, 'change', detail('api'));
+      },
       get values() { return vals.slice(); },
       get disabled() { return disabled; },
       set disabled(on) { el.toggleAttribute('data-disabled', !!on); refresh(); },
@@ -10674,7 +10704,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.71.0';
+const version = '1.72.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

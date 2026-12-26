@@ -1,6 +1,6 @@
-# Atlas Design 1.71.0, full documentation
+# Atlas Design 1.72.0, full documentation
 
-# Atlas Design 1.71.0: Overview
+# Atlas Design 1.72.0: Overview
 
 What Atlas is and how it is built.
 
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.71.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.72.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.71.0: Components
+# Atlas Design 1.72.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1032,14 +1032,14 @@ One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimu
 - **Type:** component. **CSS section:** `range-slider`. **JS enhancer:** `range-slider`. **Native base:** input type=range (hidden once enhanced). **Status:** stable.
 - **Anatomy:** `.atlas-range-slider`, `.atlas-range-slider__header` (optional), `.atlas-range-slider__label`, `.atlas-range-slider__output` (optional), `.atlas-range-slider__control`, `.atlas-range-slider__input`, `.atlas-range-slider__track` (optional), `.atlas-range-slider__fill` (optional), `.atlas-range-slider__thumb` (optional), `.atlas-range-slider__ticks` (optional), `.atlas-range-slider__tick` (optional)
 - **Variants:** `data-orientation` vertical; `data-readonly` (present); `data-disabled` (present); `data-invalid` (present); `data-size` sm / md / lg
-- **States:** focus (`.atlas-range-slider__thumb:focus-visible`), dragging (`[data-dragging]`), disabled (`[data-disabled]`), read only (`[data-readonly]`), invalid (`[data-invalid]`)
+- **States:** focus (`:focus-visible on a thumb draws the shared 2px focus ring`), dragging (`[data-dragging] while a pointer drags a thumb: the active thumb darkens and the cursor reads grabbing`), disabled (`[data-disabled] or a disabled fieldset: the rail, fill and knob dim, the thumbs leave the tab order with aria-disabled and the native inputs are disabled so nothing submits`), read only (`[data-readonly]: the value cannot be changed and the thumb keeps the default cursor`), invalid (`[data-invalid]: the fill and knob turn danger and the thumbs get aria-invalid; pair it with visible error text, since colour alone is not enough`)
 - **Keyboard:** ArrowRight, ArrowUp: Increase by one step; ArrowLeft, ArrowDown: Decrease by one step; PageUp, PageDown: Increase or decrease by the large step (default a tenth of the range); Home, End: Minimum and maximum (for a thumb, its own limit); Tab: Each thumb is one tab stop
-- **Accessibility:** APG Slider (Multi-Thumb): each thumb is role=slider with its own name, value and limits; roles slider, group; min target 24px (thumb 24, 28 or 32px; 44px hit area on coarse pointers). Dual thumbs never cross: the lower thumb's aria-valuemax is the upper value minus the gap, and the reverse for the upper thumb. Arrow Left and Right follow the reading direction on a horizontal slider; Up always increases. Without JavaScript the native range inputs stay visible and submit.
+- **Accessibility:** APG Slider (Multi-Thumb): each thumb is role=slider with its own name, value and limits; roles slider, group; min target 24px minimum (sm 24px; md 28px, lg 32px at comfortable density; clamped to the 24px floor in compact density; 44px hit area on coarse pointers). Dual thumbs never cross: the lower thumb's aria-valuemax is the upper value minus the gap, and the reverse for the upper thumb. Arrow Left and Right follow the reading direction on a horizontal slider; Up always increases. Without JavaScript the native range inputs stay visible and submit. Name the group with aria-labelledby pointing at the label (or aria-label). Each thumb takes its name from its native input's aria-label, its label, or the group label plus min/max. Keep aria-live="off" on the output so the value is not announced twice. data-invalid only recolours the track and sets aria-invalid; pair it with a visible error message linked through aria-describedby on the group.
 - **Events:** `atlas:input`, `atlas:change`
-- **API:** attributes `data-atlas-range-slider`, `data-atlas-large-step`, `data-atlas-min-gap`, `data-atlas-prefix`, `data-atlas-suffix`, `data-atlas-ticks`, `data-atlas-tick-labels`, `data-orientation`, `data-readonly`, `data-disabled`, `data-invalid`; properties `atlasRangeSlider.value`, `atlasRangeSlider.values`, `atlasRangeSlider.disabled`; methods `atlasRangeSlider.refresh()`; cssHooks `--atlas-range-slider-length`
+- **API:** attributes `data-atlas-range-slider`, `data-atlas-large-step`, `data-atlas-min-gap`, `data-atlas-prefix`, `data-atlas-suffix`, `data-atlas-ticks`, `data-atlas-tick-labels`, `data-orientation`, `data-readonly`, `data-disabled`, `data-invalid`, `aria-describedby`; properties `atlasRangeSlider.value`, `atlasRangeSlider.values`, `atlasRangeSlider.disabled`; methods `atlasRangeSlider.refresh()`; cssHooks `--atlas-range-slider-length`
 - **Do:** Name every thumb (aria-label on its input), and show the value next to the label; Show a unit with data-atlas-prefix or data-atlas-suffix so valuetext is meaningful
 - **Don't:** Use it for choosing a precise number; add a number field; Put it in a horizontal scroller where touch-action: pan-y fights the thumb
-- **Notes:** Author native <input type=range> elements; the component hides them and keeps them in sync. Two inputs make a range; the second must be the maximum. Set data-atlas-min-gap to keep thumbs apart. data-atlas-ticks="25" draws ticks, add data-atlas-tick-labels for text. Vertical needs a length: --atlas-range-slider-length (default 8rem). Set aria-describedby on the group to link error text to every thumb.
+- **Notes:** Author native <input type=range> elements; the component hides them and keeps them in sync. Two inputs make a range; the second must be the maximum. Set data-atlas-min-gap to keep thumbs apart. data-atlas-ticks="25" draws ticks, add data-atlas-tick-labels for text. Vertical needs a length: --atlas-range-slider-length (default 8rem). Set aria-describedby on the group to link error text to every thumb. Both inputs must share the same min, max and step; the component reads them from the first input. Without data-atlas-large-step, PageUp/PageDown move by a tenth of the range rounded to the step. The tick row is hidden when data-orientation="vertical".
 - **Related:** slider, number-field, field
 
 Canonical:
@@ -4063,7 +4063,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.71.0: Tokens
+# Atlas Design 1.72.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5392,7 +5392,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-control-lg` | `3rem` | `--atlas-dimension-control-lg` | Height role for large and touch-first controls; its own control dimension value with compact and spacious steps. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 | `--atlas-size-icon-sm` | `1rem` | `--atlas-dimension-icon-sm` | 16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
 | `--atlas-size-icon-md` | `1.25rem` | `--atlas-dimension-icon-md` | 20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar. |  |
-| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
+| `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar. |  |
 | `--atlas-size-avatar-sm` | `1.5rem` | `--atlas-dimension-avatar-sm` | Small avatar size role (24px). Used by avatar. |  |
 | `--atlas-size-avatar-md` | `2rem` | `--atlas-dimension-avatar-md` | Default avatar size role (32px). Used by avatar. |  |
 | `--atlas-size-avatar-lg` | `2.5rem` | `--atlas-dimension-avatar-lg` | Large avatar size role (40px). Used by avatar. |  |
@@ -5402,7 +5402,7 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-icon-xs` | `0.75rem` | `--atlas-dimension-icon-xs` | 12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input. |  |
 | `--atlas-size-icon-xl` | `2rem` | `--atlas-dimension-icon-xl` | 32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag. |  |
 | `--atlas-size-icon-2xl` | `2.5rem` | `--atlas-dimension-icon-2xl` | 40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton. |  |
-| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, time-picker and transfer-list. |  |
+| `--atlas-size-target-min` | `1.5rem` | `--atlas-dimension-target-min` | 24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, time-picker and transfer-list. |  |
 
 ### State roles
 
@@ -5961,9 +5961,9 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
-| `--atlas-component-range-slider-root-fill` | `--atlas-color-action-primary-bg` | `#05588c` | Range slider fill colour. |
-| `--atlas-component-range-slider-root-rail` | `--atlas-color-border-input` | `#70757b` | Range slider rail. |
-| `--atlas-component-range-slider-label-text` | `--atlas-color-text-primary` | `#1a1d20` | Range slider label text and icon ink. |
+| `--atlas-component-range-slider-root-fill` | `--atlas-color-action-primary-bg` | `#05588c` | Range slider active range fill. |
+| `--atlas-component-range-slider-root-rail` | `--atlas-color-border-input` | `#70757b` | Range slider track rail. |
+| `--atlas-component-range-slider-label-text` | `--atlas-color-text-primary` | `#1a1d20` | Range slider label text. |
 
 ### rating
 
@@ -6794,7 +6794,7 @@ Total 683 tokens.
 
 ---
 
-# Atlas Design 1.71.0: Accessibility
+# Atlas Design 1.72.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7113,7 +7113,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.71.0: Governance
+# Atlas Design 1.72.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7121,7 +7121,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.71.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.72.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7189,7 +7189,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.71.0: Platforms
+# Atlas Design 1.72.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7197,7 +7197,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.71.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.72.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

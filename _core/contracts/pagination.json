@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "pagination",
   "version": "1.0.0",
-  "atlas": "1.71.0",
+  "atlas": "1.72.0",
   "status": "stable",
   "description": "Page navigation of links or buttons with aria-current on the current page. Optional client-side paging with announcement.",
   "root": {

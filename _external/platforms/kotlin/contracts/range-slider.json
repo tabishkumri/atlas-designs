@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "range-slider",
- "atlas": "1.71.0",
+ "atlas": "1.72.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-range-slider",
@@ -22,6 +22,7 @@
   }
  ],
  "aria": {
+  "aria-describedby": "Modifier.semantics { stateDescription = ... }",
   "aria-labelledby": "contentDescription from the label node",
   "aria-label": "Modifier.semantics { contentDescription = ... }"
  },
@@ -90,6 +91,10 @@
   },
   "data-atlas-tick-labels": {
    "attr": "data-atlas-tick-labels",
+   "type": "boolean"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
    "type": "string"
   },
   "aria-labelledby": {
@@ -103,19 +108,19 @@
  },
  "states": {
   "focus": {
-   "selector": ".atlas-range-slider__thumb:focus-visible"
+   "selector": ":focus-visible on a thumb draws the shared 2px focus ring"
   },
   "dragging": {
-   "selector": "[data-dragging]"
+   "selector": "[data-dragging] while a pointer drags a thumb: the active thumb darkens and the cursor reads grabbing"
   },
   "disabled": {
-   "selector": "[data-disabled]"
+   "selector": "[data-disabled] or a disabled fieldset: the rail, fill and knob dim, the thumbs leave the tab order with aria-disabled and the native inputs are disabled so nothing submits"
   },
   "read only": {
-   "selector": "[data-readonly]"
+   "selector": "[data-readonly]: the value cannot be changed and the thumb keeps the default cursor"
   },
   "invalid": {
-   "selector": "[data-invalid]"
+   "selector": "[data-invalid]: the fill and knob turn danger and the thumbs get aria-invalid; pair it with visible error text, since colour alone is not enough"
   }
  },
  "slots": {
@@ -240,11 +245,15 @@
    "2.5.8",
    "4.1.2"
   ],
-  "minTarget": "24px (thumb 24, 28 or 32px; 44px hit area on coarse pointers)",
+  "minTarget": "24px minimum (sm 24px; md 28px, lg 32px at comfortable density; clamped to the 24px floor in compact density; 44px hit area on coarse pointers)",
   "notes": [
    "Dual thumbs never cross: the lower thumb's aria-valuemax is the upper value minus the gap, and the reverse for the upper thumb.",
    "Arrow Left and Right follow the reading direction on a horizontal slider; Up always increases.",
-   "Without JavaScript the native range inputs stay visible and submit."
+   "Without JavaScript the native range inputs stay visible and submit.",
+   "Name the group with aria-labelledby pointing at the label (or aria-label).",
+   "Each thumb takes its name from its native input's aria-label, its label, or the group label plus min/max.",
+   "Keep aria-live=\"off\" on the output so the value is not announced twice.",
+   "data-invalid only recolours the track and sets aria-invalid; pair it with a visible error message linked through aria-describedby on the group."
   ]
  },
  "tokens": [

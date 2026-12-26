@@ -1105,7 +1105,7 @@ const contractExampleDocs = [];
     // Seed props from the spec's declared API (api.attributes) before merging observed example attributes,
     // so every documented attribute reaches the core contract and the four native contracts even when no example sets it.
     const BOOL_HTML = new Set(['disabled', 'required', 'readonly', 'checked', 'selected', 'multiple', 'open', 'hidden', 'inert', 'autofocus', 'novalidate', 'formnovalidate', 'reversed', 'loop', 'muted', 'controls', 'autoplay', 'playsinline', 'allowfullscreen', 'ismap', 'defer', 'async', 'nomodule', 'itemscope', 'range']);
-    const BOOL_DATA = new Set(['data-atlas-readonly', 'data-atlas-indeterminate', 'data-atlas-all', 'data-atlas-keep-open', 'data-atlas-loop', 'data-atlas-dismiss', 'data-atlas-closable', 'data-atlas-roving', 'data-atlas-show-today', 'data-atlas-tooltip-off', 'data-atlas-buttons', 'data-atlas-trim', 'data-disabled', 'data-stacked', 'data-filled']);
+    const BOOL_DATA = new Set(['data-atlas-readonly', 'data-atlas-indeterminate', 'data-atlas-all', 'data-atlas-keep-open', 'data-atlas-loop', 'data-atlas-dismiss', 'data-atlas-closable', 'data-atlas-roving', 'data-atlas-show-today', 'data-atlas-tooltip-off', 'data-atlas-buttons', 'data-atlas-trim', 'data-disabled', 'data-stacked', 'data-filled', 'data-atlas-tick-labels']);
     const seeded = new Set();
     for (const rawEntry of s.api?.attributes || []) {
       const entry = String(rawEntry).trim();
