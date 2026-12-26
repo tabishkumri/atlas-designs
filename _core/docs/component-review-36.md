@@ -10,6 +10,8 @@ segmented-control) is verified: workflow run 51700648293 concluded success at 20
 (job `ci` success; job `visual` is `continue-on-error: true` and failed on the known Linux-vs-macOS font
 difference).
 
+Resolution: applied in Atlas Design 1.76.0 (commit `87a929d8`). All findings F1-F15 are fixed; the select visual baseline is refreshed, the validator accepts an ancestor wrapper for a required slot, and the four native contracts carry the platform picker rows.
+
 ## 36. select (reviewed 25 Dec 2026)
 
 Source read at main `26db867` (Atlas 1.67.8): spec in `_core/atlas.data.js`, contract
@@ -59,6 +61,7 @@ it again for the "Multiple" example, which has no wrap: wrap that example too, o
 its own contract note), and change the Do to "Always wrap a single select in .atlas-select-wrap: it draws
 the chevron and the open-state flip".
 
+Status: fixed in 1.76.0 (87a929d8). The picker icon hides only inside `.atlas-select-wrap`; `wrap` is required in the spec and the contract, every select example (including Multiple) is wrapped, and `_core/validate.mjs` accepts an ancestor carrying the class for a required wrapper slot (which also restores notification-row's list and items slots to required). The Do says the wrapper draws the chevron and the open-state flip.
 ### F2 (medium, CSS states): the filled and flush open lists lose their hover and chosen fills
 
 In the `@supports (appearance: base-select)` block, `.atlas-select option:hover` and
@@ -85,6 +88,7 @@ the base-select path:
 (delete the two bare rules from the appearance block). Add the filled and flush appearances to the select
 route in `_core/visual.mjs` so the check covers the open list too.
 
+Status: fixed in 1.76.0 (87a929d8). Both option fill rules moved into `@supports not (appearance: base-select)` at the end of section 18 so the styled list keeps its hover and chosen fills; visual-baselines/select.png is refreshed with the new examples.
 ### F3 (medium, states and semantic tokens): the hover outline does not change colour in either theme
 
 Every hover rule moves the outline from `--atlas-color-border-input` (the component token) to
@@ -106,6 +110,7 @@ the three hover rules and add it to the spec's `tokens` list; or raise `color.bo
 `neutral.600`, dark `neutral.100`), which also changes every other border.strong user (table header rules,
 secondary buttons) and needs its own audit. Either way update the hover state text (F6).
 
+Status: fixed in 1.76.0 (87a929d8). New semantic role `color.border.input-hover` (light neutral.600, dark neutral.100, high contrast neutral.950 and white, in the contrast matrix) and component token `select.control.border-hover`; the three hover rules (including the flush underline) read it and the spec token list swaps border-strong out for it.
 ### F4 (medium, accessibility): the open list's option rows ignore the coarse-pointer target and use an icon role
 
 `.atlas-select option { min-block-size: var(--atlas-size-icon-lg); ... padding: var(--atlas-density-space-px6) var(--atlas-density-space-px8); }`
@@ -122,6 +127,7 @@ segmented-control F3 applies: the minimum target role is `--atlas-size-target-mi
 In the spec's `tokens` list drop `--atlas-size-icon-lg` and add `--atlas-size-target-min` and
 `--atlas-size-tap-target`.
 
+Status: fixed in 1.76.0 (87a929d8). Option rows floor on `--atlas-size-target-min`, a coarse-pointer block inside the base-select block raises them to `--atlas-size-tap-target`, and the spec token list swaps icon-lg for target-min (tap-target stays).
 ### F5 (medium, typography): the control text is set in heading-h6 (600) while its siblings use body-base (400)
 
 `.atlas-select` sets `font-family`, `font-size`, `font-weight` and `line-height` from
@@ -138,6 +144,7 @@ spec's `tokens` list: drop `--atlas-typography-heading-h6-family`, `-size`, `-we
 is deliberate for dropdowns, say so in the rules and apply h6 tracking; the same choice sits in
 password-field, search-field and combobox (see the systemic notes).
 
+Status: fixed in 1.76.0 (87a929d8). The control and grouped option text use body-base family, size, weight, leading and tracking; the spec token list swaps the four heading-h6 tokens for the five body-base tokens; the lg step keeps heading-h5.
 ### F6 (low, states and docs accuracy): the state lines are bare selectors, the loading state is split across two elements, and the open state is missing
 
 `states[].how` is `[aria-invalid="true"], :user-invalid`, `:disabled`, `[aria-busy="true"]`, `:hover`, so
@@ -158,6 +165,7 @@ keep the selector recognisable):
 and add the loading note to `a11y.notes`. The "States" and "Loading" examples can then drop the duplicate
 `aria-busy` from the select if the design keeps only the wrapper, or keep both and say why.
 
+Status: fixed in 1.76.0 (87a929d8). States are selector plus prose (invalid, disabled, loading, hover, new open); the loading note is in a11y.notes; the Loading example keeps aria-busy on both the wrapper and the select and its hint explains each (spinner, cursor).
 ### F7 (low, example accuracy): the open-list example's options are nonsense and its title overclaims
 
 `examples[6]` ("Open list: matches the field, scrolls, marks the choice") has a "Gulf" optgroup holding
@@ -183,6 +191,7 @@ group. Also the list is `min-inline-size: anchor-size(inline)`: it is at least a
 rename the example "Open list: at least as wide as the field, scrolls, marks the choice", and change the
 hint's "in Chrome and Edge" to "in Chrome and Edge 135+".
 
+Status: fixed in 1.76.0 (87a929d8). The example is renamed "Open list: at least as wide as the field, scrolls, marks the choice", the hint says Chrome and Edge 135+, and the options are real currencies in the Gulf and Other groups with AED chosen and JPY disabled.
 ### F8 (low, example markup)
 
 - `class="atlas-field" >` (stray space before `>`) in Basic (1), States (3), Multiple (1).
@@ -192,6 +201,7 @@ hint's "in Chrome and Edge" to "in Chrome and Edge 135+".
   demo, not the choice; wrap each in `.atlas-field` with a visible label ("Country, small") or name them
   "Country (small size)".
 
+Status: fixed in 1.76.0 (87a929d8). Stray spaces are gone from Basic, States and Multiple; Basic no longer wraps its field in an atlas-stack; Sizes wraps each select in .atlas-field with the visible labels Country, small / medium / large.
 ### F9 (low, accessibility docs and the Multiple example)
 
 The "Multiple" example (`<select multiple size="4">`) is a list box the way a browser draws one: no hint
@@ -203,6 +213,7 @@ or closed` (it is currently only listed as opening) and, for multiple or `size>1
 the selection in the list box` and `Ctrl+A: Select every option in the list box`. Rebuild so the contract
 and the four native contracts carry the rows.
 
+Status: fixed in 1.76.0 (87a929d8). Multiple is wrapped, labelled "Languages (select all that apply)" and has the Ctrl/Command hint wired through aria-describedby s8-hint; keyboard adds Space toggle, Alt+ArrowDown, Escape, Ctrl/Shift+Arrow and Ctrl+A.
 ### F10 (low, accessibility metadata): the wcag list is thin
 
 `a11y.wcag` is `["1.4.11", "3.2.2", "3.3.2", "4.1.2"]`. The same block cites `minTarget` (2.5.8) and a
@@ -210,6 +221,7 @@ keyboard table (2.1.1), the label lives in `.atlas-field__label` (1.3.1) and the
 one (2.4.7). radio-group and choice-card list `1.3.1, 1.4.11, 2.1.1, 2.5.8, 3.3.2, 4.1.2`. Fix:
 `["1.3.1", "1.4.11", "2.1.1", "2.4.7", "2.5.8", "3.2.2", "3.3.2", "4.1.2"]`.
 
+Status: fixed in 1.76.0 (87a929d8). WCAG is 1.3.1, 1.4.11, 2.1.1, 2.4.7, 2.5.8, 3.2.2, 3.3.2, 4.1.2 in the spec and contracts.
 ### F11 (low, docs: Do/Don't and the floating-label hint)
 
 `doDont` is one line each (`do: ["Wrap in .atlas-select-wrap for the chevron"]`, `dont: ["Change page on
@@ -220,6 +232,7 @@ in a select it is always floated, because field section 12 floats the label for 
 "On a select the label always sits on the border, because the control always shows a value; inputs and
 textareas need placeholder=\" \" so the CSS can tell empty from filled."
 
+Status: fixed in 1.76.0 (87a929d8). Do's add the wrapper and visible-label rules; Don'ts add the >15 options / searchable-list rule; the Floating label hint says a select's label always sits on the border.
 ### F12 (low, semantic tokens): the open list's height cap is a raw length
 
 `max-block-size: min(20rem, 60dvh)` in `::picker(select)`: 20rem is a literal (combobox builds the same
@@ -227,6 +240,7 @@ textareas need placeholder=\" \" so the CSS can tell empty from filled."
 `max-block-size: min(calc(var(--atlas-density-space-px128) * 2.5), 60dvh);` and add
 `--atlas-density-space-px128` to the spec's `tokens` list.
 
+Status: fixed in 1.76.0 (87a929d8). The cap is `min(calc(var(--atlas-density-space-px128) * 2.5), 60dvh)` and the px128 density token is in the spec tokens list.
 ### F13 (low, component-token docs)
 
 `select.option.bg-hover` "Option fill on hover." and `select.option.bg-selected` "Selected option fill."
@@ -235,6 +249,7 @@ native list is drawn by the OS. Fix the descriptions to "Chosen option fill in t
 (Chrome and Edge)." and "Option fill on hover in the styled open list (Chrome and Edge).", and add the
 same caveat to the `ai.usageHints`.
 
+Status: fixed in 1.76.0 (87a929d8). Both option token descriptions and a new usage hint say the fills style only the styled open list in Chrome and Edge; the native list is drawn by the OS.
 ### F14 (low, native contracts): the role rows are the generic role-word map, not the platform's control
 
 `_core/platforms-native.mjs` maps by role word only, so all four contracts inherit the same rows every
@@ -250,6 +265,7 @@ LazyColumn; Flutter `DropdownMenu`/`DropdownButtonFormField` and a ListView of `
 rows; React Native a picker package or pressable button plus modal list with
 `accessibilityState={{ selected }}`. Then rebuild the four contracts.
 
+Status: fixed in 1.76.0 (87a929d8). `COMPONENT_ROLE_MAP` in `_core/platforms-native.mjs` carries select rows for Swift, Kotlin, Flutter and React Native with the platform picker and selected state; the four native contracts are rebuilt.
 ### F15 (low, contract props, shared blocker)
 
 The core contract's `props` holds only `data-size`, `data-appearance`, `aria-busy`, `aria-describedby`,
@@ -259,6 +275,8 @@ The core contract's `props` holds only `data-size`, `data-appearance`, `aria-bus
 blocker already recorded on date-picker F2, combobox F8, calendar F5, copy-button F2, search-field F8 and
 segmented-control F15. No new blocker; the select props flow once that builder pass lands, together with
 the states and notes from F6 and F9.
+
+Status: fixed in 1.76.0 (87a929d8). `api.attributes` lists name, value, disabled, required, multiple, size, selected, autocomplete, aria-label, aria-labelledby, aria-describedby, aria-invalid and aria-busy; the builder seeds them into the core contract and the four native contracts.
 
 ## Systemic notes from this pass
 
