@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.34: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.35: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2040,6 +2040,7 @@
     --atlas-component-divider-root-text: var(--atlas-color-text-secondary);
     --atlas-component-divider-root-color: var(--atlas-color-border-default);
     --atlas-component-divider-root-color-subtle: var(--atlas-color-border-subtle);
+    --atlas-component-divider-root-color-strong: var(--atlas-color-border-strong);
     --atlas-component-empty-state-root-text: var(--atlas-color-text-secondary);
     --atlas-component-empty-state-icon-text: var(--atlas-color-text-tertiary);
     --atlas-component-empty-state-title-text: var(--atlas-color-text-primary);
@@ -9308,7 +9309,7 @@
     color: var(--atlas-component-divider-root-text);
   }
   .atlas-divider[data-strength="subtle"] { --_color: var(--atlas-component-divider-root-color-subtle); }
-  .atlas-divider[data-strength="strong"] { --_color: var(--atlas-color-border-strong); }
+  .atlas-divider[data-strength="strong"] { --_color: var(--atlas-component-divider-root-color-strong); }
   .atlas-divider[data-inset] { margin-inline-start: var(--atlas-density-control-padding-x); }
 
   .atlas-divider[role="separator"]:has(.atlas-divider__label) { display: flex; align-items: center; gap: var(--atlas-density-space-px12); block-size: auto; border: var(--atlas-border-none); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }

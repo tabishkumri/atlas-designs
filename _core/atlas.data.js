@@ -31755,8 +31755,8 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-none",
-    "--atlas-color-border-strong",
     "--atlas-component-divider-root-color",
+    "--atlas-component-divider-root-color-strong",
     "--atlas-component-divider-root-color-subtle",
     "--atlas-component-divider-root-text",
     "--atlas-density-control-padding-x",
@@ -31775,7 +31775,9 @@ window.ATLAS_DATA = {
      "aria-orientation"
     ],
     "wcag": [
-     "1.3.1"
+     "1.3.1",
+     "1.4.3",
+     "1.4.11"
     ],
     "notes": [
      "Labelled divider text is real content",
@@ -31811,6 +31813,22 @@ window.ATLAS_DATA = {
     {
      "name": "none",
      "how": "static: no state of its own; strength, inset, orientation and a label are set by attributes"
+    },
+    {
+     "name": "strength",
+     "how": "data-strength subtle or strong picks a softer or stronger rule; the default sits between them"
+    },
+    {
+     "name": "inset",
+     "how": "data-inset indents the start edge to the control padding"
+    },
+    {
+     "name": "labelled",
+     "how": "role=\"separator\" with a label inside centres the text between two rules"
+    },
+    {
+     "name": "vertical",
+     "how": "aria-orientation=\"vertical\" turns the rule upright and stretches it to the line height of its row"
     }
    ]
   },
@@ -36823,7 +36841,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 833,
+   "componentTokens": 834,
    "contracts": 116
   }
  },
@@ -37625,6 +37643,11 @@ window.ATLAS_DATA = {
    "version": "2.34",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.34: component review fixes for description-list (95 of 116). The section already read only its three component tokens and roles for type, so no CSS change; states read as prose and cover static, wide, narrow and divided, and the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.35",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.35: component review fixes for divider (96 of 116). One new component token covers the strong divider rule; states read as prose and cover static, strength, inset, labelled and vertical; the WCAG list gains 1.4.3 and 1.4.11."
   }
  ],
  "colorPalettes": {

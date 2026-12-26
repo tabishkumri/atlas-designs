@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "page-header",
- "atlas": "2.34",
+ "atlas": "2.35",
  "status": "stable",
  "root": {
   "selector": ".atlas-page-header",

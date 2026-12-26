@@ -17454,6 +17454,16 @@
        "cssVar": "--atlas-component-divider-root-color-subtle"
       }
      }
+    },
+    "color-strong": {
+     "$type": "color",
+     "$value": "{color.border.strong}",
+     "$description": "Divider color strong.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-divider-root-color-strong"
+      }
+     }
     }
    }
   },
