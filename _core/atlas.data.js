@@ -32079,7 +32079,9 @@ window.ATLAS_DATA = {
     "wcag": [
      "1.1.1",
      "1.2.1",
-     "1.4.5"
+     "1.4.5",
+     "1.3.1",
+     "1.4.3"
     ],
     "notes": [
      "alt required; alt=\"\" only when decorative",
@@ -32111,6 +32113,18 @@ window.ATLAS_DATA = {
     {
      "name": "none",
      "how": "static: the frame and caption never change state"
+    },
+    {
+     "name": "ratio",
+     "how": "data-ratio 16-9, 4-3, 1-1 or 3-4 fixes the media box; unset lets the media keep its own shape"
+    },
+    {
+     "name": "fit",
+     "how": "the media covers the box by default; data-fit=\"contain\" fits it inside without cropping"
+    },
+    {
+     "name": "bordered",
+     "how": "data-bordered draws the frame outline around the media box"
     }
    ]
   },
@@ -37662,6 +37676,11 @@ window.ATLAS_DATA = {
    "version": "2.36",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.36: component review fixes for empty-state (97 of 116). Two new component tokens cover the bordered variant outline and fill; the title moves from the quote role to heading-h5 size, leading and tracking; states read as prose and cover static, variant and size; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.37",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.37: component review fixes for figure (98 of 116). The section already read only its three component tokens and the label-medium role, so no CSS change; states read as prose and cover static, ratio, fit and bordered, and the WCAG list gains 1.3.1 and 1.4.3."
   }
  ],
  "colorPalettes": {

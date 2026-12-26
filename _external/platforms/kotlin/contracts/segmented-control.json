@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "segmented-control",
- "atlas": "2.36",
+ "atlas": "2.37",
  "status": "stable",
  "root": {
   "selector": ".atlas-segmented",
