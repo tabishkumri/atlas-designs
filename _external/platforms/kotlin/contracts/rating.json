@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "rating",
- "atlas": "1.110.0",
+ "atlas": "1.111.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-rating",
@@ -204,7 +204,8 @@
    "2.4.7",
    "2.5.8",
    "3.3.2",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3"
   ],
   "minTarget": "24px minimum; whole-star items are 44px on coarse pointers; half-star cells stay 24px",
   "notes": [
@@ -228,6 +229,21 @@
    "ref": "--atlas-component-rating-root-full",
    "semantic": "color.action.primary.bg",
    "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-rating-root-disabled-empty",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-rating-root-disabled-full",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
+  },
+  {
+   "ref": "--atlas-component-rating-root-invalid",
+   "semantic": "color.action.danger.bg",
+   "token": "colorActionDangerBg"
   },
   {
    "ref": "--atlas-component-rating-item-outline",

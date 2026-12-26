@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.110.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.111.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1552,6 +1552,9 @@
     --atlas-component-range-slider-knob-active: var(--atlas-color-action-primary-bg-active);
     --atlas-component-rating-root-empty: var(--atlas-color-border-strong);
     --atlas-component-rating-root-full: var(--atlas-color-action-primary-bg);
+    --atlas-component-rating-root-disabled-empty: var(--atlas-color-border-subtle);
+    --atlas-component-rating-root-disabled-full: var(--atlas-color-text-disabled);
+    --atlas-component-rating-root-invalid: var(--atlas-color-action-danger-bg);
     --atlas-component-rating-item-outline: var(--atlas-color-border-focus);
     --atlas-component-search-field-input-bg: var(--atlas-color-bg-surface);
     --atlas-component-search-field-input-text: var(--atlas-color-text-primary);
@@ -10739,10 +10742,10 @@
   .atlas-rating[role="img"] > .atlas-rating__item:nth-child(n + 11) { --_i: 10; }
 
   /* Disabled */
-  fieldset:disabled .atlas-rating, .atlas-rating[aria-disabled="true"] { --_empty: var(--atlas-color-border-subtle); --_full: var(--atlas-color-text-disabled); }
+  fieldset:disabled .atlas-rating, .atlas-rating[aria-disabled="true"] { --_empty: var(--atlas-component-rating-root-disabled-empty); --_full: var(--atlas-component-rating-root-disabled-full); }
   fieldset:disabled .atlas-rating .atlas-rating__label, .atlas-rating[aria-disabled="true"] .atlas-rating__label { cursor: not-allowed; }
   /* Invalid: both the empty outline and the fill turn danger so the state shows at any value; pair it with visible error text. */
-  .atlas-rating[data-invalid] { --_empty: var(--atlas-color-action-danger-bg); --_full: var(--atlas-color-action-danger-bg); }
+  .atlas-rating[data-invalid] { --_empty: var(--atlas-component-rating-root-invalid); --_full: var(--atlas-component-rating-root-invalid); }
 }
 
 /* ==========================================================================

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "rating",
   "version": "1.0.0",
-  "atlas": "1.110.0",
+  "atlas": "1.111.0",
   "status": "stable",
   "description": "Star rating as a native radio group: arrow keys, form value, optional half stars, clearing, read only and a static display form.",
   "root": {
@@ -172,7 +172,8 @@
       "2.4.7",
       "2.5.8",
       "3.3.2",
-      "4.1.2"
+      "4.1.2",
+      "1.4.3"
     ],
     "minTarget": "24px minimum; whole-star items are 44px on coarse pointers; half-star cells stay 24px",
     "notes": [
@@ -195,6 +196,9 @@
   "tokens": [
     "--atlas-component-rating-root-empty",
     "--atlas-component-rating-root-full",
+    "--atlas-component-rating-root-disabled-empty",
+    "--atlas-component-rating-root-disabled-full",
+    "--atlas-component-rating-root-invalid",
     "--atlas-component-rating-item-outline"
   ],
   "ai": {

@@ -18231,7 +18231,8 @@ window.ATLAS_DATA = {
      "2.4.7",
      "2.5.8",
      "3.3.2",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "minTarget": "24px minimum; whole-star items are 44px on coarse pointers; half-star cells stay 24px",
     "notes": [
@@ -18353,16 +18354,16 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-action-danger-bg",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-disabled",
     "--atlas-component-rating-item-outline",
+    "--atlas-component-rating-root-disabled-empty",
+    "--atlas-component-rating-root-disabled-full",
     "--atlas-component-rating-root-empty",
     "--atlas-component-rating-root-full",
+    "--atlas-component-rating-root-invalid",
     "--atlas-density-space-px2",
     "--atlas-focus-ring-offset",
-    "--atlas-rating-value",
     "--atlas-radius-inner",
+    "--atlas-rating-value",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-icon-xl",
@@ -36596,7 +36597,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 710,
+   "componentTokens": 713,
    "contracts": 116
   }
  },
@@ -37278,6 +37279,11 @@ window.ATLAS_DATA = {
    "version": "1.110.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.110.0: component review fixes for range-slider (71 of 116), first pass. Eleven new component tokens cover the thumb ring, focus ring, output and tick ink, tick and read-only strong colour, danger and danger hover fills, disabled rail, fill and knob, and knob hover and active fills (the knob resting fill and the native accent read the root fill token), and the spec token list follows the stylesheet; states read as prose and cover focus, dragging, hover, disabled, read only and invalid; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "1.111.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.111.0: component review fixes for rating (72 of 116), first pass. The disabled empty and full star colours and the invalid outline and fill move to three new component tokens, and the spec token list follows the stylesheet; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {
