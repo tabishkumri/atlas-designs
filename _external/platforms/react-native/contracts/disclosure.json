@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "disclosure",
- "atlas": "1.94.0",
+ "atlas": "1.95.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-disclosure",
@@ -34,7 +34,13 @@
  },
  "states": {
   "open": {
-   "selector": "details[open] | [aria-expanded=true]"
+   "selector": "details carries open, or the trigger carries aria-expanded=\"true\": the chevron turns and the content shows"
+  },
+  "hover": {
+   "selector": "the summary or trigger takes the hover ink and an underline"
+  },
+  "focus": {
+   "selector": ":focus-visible draws the shared 2px focus ring on the summary or trigger"
   }
  },
  "slots": {
@@ -85,12 +91,16 @@
   "wcag": [
    "2.1.1",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3",
+   "2.4.7"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
-   "Button form: JS toggles hidden on the controlled region",
-   "Label does not change with state"
+   "Button form: the enhancer toggles the controlled region and keeps aria-expanded in step; the page can also do it directly",
+   "Label does not change with state (\"Show details\" stays \"Show details\")",
+   "hidden=\"until-found\" keeps collapsed content findable and lets fragment links open it",
+   "The chevron turns with --_dir so it mirrors in right-to-left pages"
   ]
  },
  "tokens": [
@@ -103,6 +113,11 @@
    "ref": "--atlas-component-disclosure-summary-text",
    "semantic": "color.text.link",
    "token": "colorTextLink"
+  },
+  {
+   "ref": "--atlas-component-disclosure-summary-hover",
+   "semantic": "color.text.link-hover",
+   "token": "colorTextLinkHover"
   },
   {
    "ref": "--atlas-component-disclosure-content-text",

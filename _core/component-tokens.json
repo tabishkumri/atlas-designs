@@ -4597,6 +4597,16 @@
       "cssVar": "--atlas-component-disclosure-summary-text"
      }
     }
+   },
+   "hover": {
+    "$type": "color",
+    "$value": "{color.text.link-hover}",
+    "$description": "Summary and trigger ink on hover.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-disclosure-summary-hover"
+     }
+    }
    }
   },
   "content": {

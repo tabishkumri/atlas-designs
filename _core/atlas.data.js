@@ -24035,15 +24035,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "open",
-     "how": "details[open] | [aria-expanded=true]"
+     "how": "details carries open, or the trigger carries aria-expanded=\"true\": the chevron turns and the content shows"
+    },
+    {
+     "name": "hover",
+     "how": "the summary or trigger takes the hover ink and an underline"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible draws the shared 2px focus ring on the summary or trigger"
     }
    ],
    "tokens": [
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-text-link-hover",
     "--atlas-component-disclosure-content-text",
     "--atlas-component-disclosure-root-text",
+    "--atlas-component-disclosure-summary-hover",
     "--atlas-component-disclosure-summary-text",
     "--atlas-density-space-px20",
     "--atlas-density-space-px4",
@@ -24060,17 +24068,22 @@ window.ATLAS_DATA = {
     "roles": [],
     "aria": [
      "aria-expanded",
-     "aria-controls"
+     "aria-controls",
+     "hidden"
     ],
     "wcag": [
      "2.1.1",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3",
+     "2.4.7"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-     "Button form: JS toggles hidden on the controlled region",
-     "Label does not change with state"
+     "Button form: the enhancer toggles the controlled region and keeps aria-expanded in step; the page can also do it directly",
+     "Label does not change with state (\"Show details\" stays \"Show details\")",
+     "hidden=\"until-found\" keeps collapsed content findable and lets fragment links open it",
+     "The chevron turns with --_dir so it mirrors in right-to-left pages"
     ]
    },
    "keyboard": [
@@ -24108,10 +24121,13 @@ window.ATLAS_DATA = {
    "doDont": {
     "do": [
      "Prefer details when no JS control is needed",
-     "Use hidden=\"until-found\" on long collapsed content so find-in-page and links to a fragment can open it"
+     "Use hidden=\"until-found\" on long collapsed content so find-in-page and links to a fragment can open it",
+     "Keep the label the same in both states"
     ],
     "dont": [
-     "Change the label to \"Show less\""
+     "Change the label to \"Show less\"",
+     "Use a disclosure for a group of sections (accordion)",
+     "Hide required information the user needs before acting behind it"
     ]
    },
    "related": [
@@ -24119,12 +24135,17 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "details first, button form when state must be controlled"
+     "details first, button form when state must be controlled",
+     "<details class=\"atlas-disclosure\"><summary class=\"atlas-disclosure__summary\">…</summary><div class=\"atlas-disclosure__content\">…</div></details>",
+     "Button form: button.atlas-disclosure__trigger[aria-expanded][aria-controls] and a content div",
+     "Collapsed long content: hidden=\"until-found\""
     ],
     "whenToUse": "One optional block of content.",
     "whenNotToUse": "Groups of sections (accordion).",
     "commonMistakes": [
-     "Missing aria-controls on the button form"
+     "Missing aria-controls on the button form",
+     "Changing the label to \"Show less\"",
+     "Not keeping aria-expanded in step"
     ]
    }
   },
@@ -36448,7 +36469,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 599,
+   "componentTokens": 600,
    "contracts": 116
   }
  },
@@ -37050,6 +37071,11 @@ window.ATLAS_DATA = {
    "version": "1.94.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.94.0: component review fixes for dialog (55 of 116), first pass. The dialog text moves from the heading-h6 role to body-base and the title from the pull-quote role to heading-h5; the outline, the flat outline, the text ink, the body ink, the close button ink and its hover and pressed fills, and the four tone title inks move to eleven new component tokens, and the spec token list follows the stylesheet; states read as prose and cover open, modal, focus and the flat appearance; the WCAG list gains 1.4.3, 1.4.11 and 2.4.7."
+  },
+  {
+   "version": "1.95.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.95.0: component review fixes for disclosure (56 of 116), first pass. The hover ink of the summary and trigger moves to a component token (summary.hover) and the spec token list follows the stylesheet; states read as prose and cover open, hover and focus; the WCAG list gains 1.4.3 and 2.4.7; the aria list names hidden; the notes, Do's, Don'ts, usage hints and common mistakes are expanded."
   }
  ],
  "colorPalettes": {
