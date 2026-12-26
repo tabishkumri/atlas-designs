@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "navigation-rail",
- "atlas": "1.111.0",
+ "atlas": "1.112.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-nav-rail",
@@ -102,19 +102,22 @@
  },
  "states": {
   "current": {
-   "selector": "[aria-current]"
+   "selector": "aria-current on the item: ink goes to the primary text, the icon takes a pill behind it and an edge bar marks the row (the expanded rail paints the whole row)"
   },
   "disabled": {
-   "selector": "[aria-disabled=true]"
+   "selector": "aria-disabled=\"true\" on an item: the ink goes to disabled and the pointer reads not-allowed"
   },
   "expanded": {
-   "selector": "[data-state=expanded]"
+   "selector": "data-state=\"expanded\" on the rail: the width opens, icon and label sit side by side at body-base size and the badge moves to the row end"
   },
   "hover": {
-   "selector": ":hover"
+   "selector": "an item takes the hover fill and primary ink"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": "focus-visible draws the shared focus ring inset so it reads inside the rail"
+  },
+  "icons only": {
+   "selector": "data-variant=\"icons\" draws icons alone; the label stays in the accessibility tree and tooltips name each item"
   }
  },
  "slots": {
@@ -222,7 +225,8 @@
    "2.4.3",
    "2.4.7",
    "2.5.8",
-   "4.1.2"
+   "4.1.2",
+   "1.4.3"
   ],
   "minTarget": "item height >= 44px (hit target)",
   "notes": [
@@ -248,6 +252,51 @@
    "ref": "--atlas-component-navigation-rail-badge-bg",
    "semantic": "color.status.danger.solid-bg",
    "token": "colorStatusDangerSolidBg"
+  },
+  {
+   "ref": "--atlas-component-navigation-rail-badge-text",
+   "semantic": "color.status.danger.solid-text",
+   "token": "colorStatusDangerSolidText"
+  },
+  {
+   "ref": "--atlas-component-navigation-rail-badge-info-bg",
+   "semantic": "color.status.info.solid-bg",
+   "token": "colorStatusInfoSolidBg"
+  },
+  {
+   "ref": "--atlas-component-navigation-rail-badge-info-text",
+   "semantic": "color.status.info.solid-text",
+   "token": "colorStatusInfoSolidText"
+  },
+  {
+   "ref": "--atlas-component-navigation-rail-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-navigation-rail-item-text-hover",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-navigation-rail-item-bg-hover",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-navigation-rail-item-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
+  },
+  {
+   "ref": "--atlas-component-navigation-rail-item-bg-current",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-navigation-rail-item-indicator",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
   }
  ]
 }

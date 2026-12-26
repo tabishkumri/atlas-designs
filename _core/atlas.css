@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.111.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.112.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1824,6 +1824,15 @@
     --atlas-component-navigation-rail-nav-rail-bg: var(--atlas-color-bg-surface);
     --atlas-component-navigation-rail-nav-rail-text: var(--atlas-color-text-secondary);
     --atlas-component-navigation-rail-badge-bg: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-navigation-rail-badge-text: var(--atlas-color-status-danger-solid-text);
+    --atlas-component-navigation-rail-badge-info-bg: var(--atlas-color-status-info-solid-bg);
+    --atlas-component-navigation-rail-badge-info-text: var(--atlas-color-status-info-solid-text);
+    --atlas-component-navigation-rail-border: var(--atlas-color-border-default);
+    --atlas-component-navigation-rail-item-text-hover: var(--atlas-color-text-primary);
+    --atlas-component-navigation-rail-item-bg-hover: var(--atlas-color-bg-hover);
+    --atlas-component-navigation-rail-item-text-disabled: var(--atlas-color-text-disabled);
+    --atlas-component-navigation-rail-item-bg-current: var(--atlas-color-bg-selected);
+    --atlas-component-navigation-rail-item-indicator: var(--atlas-color-action-primary-bg);
     --atlas-component-pagination-link-text: var(--atlas-color-text-primary);
     --atlas-component-pagination-link-bg: var(--atlas-color-bg-hover);
     --atlas-component-pagination-link-bg-selected: var(--atlas-color-bg-selected);
@@ -11130,15 +11139,15 @@
 /* Atlas navigation-rail. A vertical <nav> of 3 to 7 top-level destinations: icon above a short label. Expands to a full side navigation
    (data-state="expanded": icon and label side by side); data-variant="icons" shows icons only (labels stay for assistive tech, tooltips name them). */
 @layer atlas.components {
-  .atlas-nav-rail { --_dir: 1; --_w: var(--atlas-nav-rail-inline-size, var(--atlas-density-space-px80)); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--atlas-density-space-px8); inline-size: var(--_w); max-inline-size: 100%; padding-block: var(--atlas-density-space-px8); padding-inline: var(--atlas-density-space-px4); border-inline-end: var(--atlas-border-default) solid var(--atlas-color-border-default); background: var(--atlas-component-navigation-rail-nav-rail-bg); color: var(--atlas-component-navigation-rail-nav-rail-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); transition: inline-size var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
+  .atlas-nav-rail { --_dir: 1; --_w: var(--atlas-nav-rail-inline-size, var(--atlas-density-space-px80)); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--atlas-density-space-px8); inline-size: var(--_w); max-inline-size: 100%; padding-block: var(--atlas-density-space-px8); padding-inline: var(--atlas-density-space-px4); border-inline-end: var(--atlas-border-default) solid var(--atlas-component-navigation-rail-border); background: var(--atlas-component-navigation-rail-nav-rail-bg); color: var(--atlas-component-navigation-rail-nav-rail-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); transition: inline-size var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
 
   .atlas-nav-rail[data-variant="icons"] { --_w: var(--atlas-nav-rail-inline-size, var(--atlas-density-space-px64)); }
-  .atlas-nav-rail[data-state="expanded"] { --_w: var(--atlas-nav-rail-expanded-inline-size, 15rem); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); padding-inline: var(--atlas-density-space-px8); }
+  .atlas-nav-rail[data-state="expanded"] { --_w: var(--atlas-nav-rail-expanded-inline-size, 15rem); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); padding-inline: var(--atlas-density-space-px8); }
   .atlas-nav-rail[data-sticky] { position: sticky; inset-block-start: 0; block-size: 100dvh; overflow: auto; z-index: var(--atlas-layer-dropdown); }
 
   .atlas-nav-rail__list { display: flex; flex-direction: column; gap: var(--atlas-density-space-px4); margin: 0; padding: 0; list-style: none; }
   .atlas-nav-rail__list--end { margin-block-start: auto; }
-  .atlas-nav-rail__heading { margin: 0; padding-inline: var(--atlas-density-space-px8); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
+  .atlas-nav-rail__heading { margin: 0; padding-inline: var(--atlas-density-space-px8); color: var(--atlas-component-navigation-rail-nav-rail-text); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
   .atlas-nav-rail:not([data-state="expanded"]) .atlas-nav-rail__heading { display: none; }
 
   .atlas-nav-rail__item,
@@ -11159,15 +11168,15 @@
     border: var(--atlas-border-default) solid transparent;
     border-radius: var(--atlas-radius-control);
     background: transparent;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-navigation-rail-nav-rail-text);
     font: inherit;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
   }
   .atlas-nav-rail__item:hover,
-  .atlas-nav-rail__toggle:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); text-decoration: none; }
-  .atlas-nav-rail__item[aria-disabled="true"] { color: var(--atlas-color-text-disabled); background: transparent; cursor: not-allowed; }
+  .atlas-nav-rail__toggle:hover { background: var(--atlas-component-navigation-rail-item-bg-hover); color: var(--atlas-component-navigation-rail-item-text-hover); text-decoration: none; }
+  .atlas-nav-rail__item[aria-disabled="true"] { color: var(--atlas-component-navigation-rail-item-text-disabled); background: transparent; cursor: not-allowed; }
 
   .atlas-nav-rail__icon {
     position: relative;
@@ -11181,8 +11190,8 @@
   .atlas-nav-rail__label { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* Active: darker text, a pill behind the icon and an edge bar (shape and position, not colour alone). */
-  .atlas-nav-rail__item[aria-current] { color: var(--atlas-color-text-primary); }
-  .atlas-nav-rail__item[aria-current] .atlas-nav-rail__icon { background: var(--atlas-color-bg-selected); }
+  .atlas-nav-rail__item[aria-current] { color: var(--atlas-component-navigation-rail-item-text-hover); }
+  .atlas-nav-rail__item[aria-current] .atlas-nav-rail__icon { background: var(--atlas-component-navigation-rail-item-bg-current); }
   .atlas-nav-rail__item[aria-current]::before {
     content: "";
     position: absolute;
@@ -11191,7 +11200,7 @@
     inline-size: var(--atlas-border-heavy);
     border-start-end-radius: var(--atlas-radius-pill);
     border-end-end-radius: var(--atlas-radius-pill);
-    background: var(--atlas-color-action-primary-bg);
+    background: var(--atlas-component-navigation-rail-item-indicator);
   }
 
   .atlas-nav-rail__item:focus-visible, .atlas-nav-rail__toggle:focus-visible { outline-offset: calc(var(--atlas-border-emphasis) * -1); }
@@ -11208,16 +11217,16 @@
     min-inline-size: var(--atlas-size-icon-sm);
     block-size: var(--atlas-size-icon-sm);
     padding-inline: var(--atlas-density-space-px4);
-    border: var(--atlas-border-emphasis) solid var(--atlas-color-bg-surface);
+    border: var(--atlas-border-emphasis) solid var(--atlas-component-navigation-rail-nav-rail-bg);
     border-radius: var(--atlas-radius-pill);
     background: var(--atlas-component-navigation-rail-badge-bg);
-    color: var(--atlas-color-status-danger-solid-text);
+    color: var(--atlas-component-navigation-rail-badge-text);
     font-size: var(--atlas-typography-body-small-size);
-    line-height: var(--atlas-typography-display-large-leading);
+    line-height: var(--atlas-typography-body-small-leading);
     font-variant-numeric: tabular-nums;
     pointer-events: none;
   }
-  .atlas-nav-rail__badge[data-tone="info"] { background: var(--atlas-color-status-info-solid-bg); color: var(--atlas-color-status-info-solid-text); }
+  .atlas-nav-rail__badge[data-tone="info"] { background: var(--atlas-component-navigation-rail-badge-info-bg); color: var(--atlas-component-navigation-rail-badge-info-text); }
   .atlas-nav-rail__badge[data-shape="dot"] { min-inline-size: var(--atlas-density-space-px12); inline-size: var(--atlas-density-space-px12); block-size: var(--atlas-density-space-px12); padding: 0; }
 
   /* Icons only: the label stays in the accessibility tree but is not drawn. */
@@ -11243,7 +11252,7 @@
   }
   .atlas-nav-rail[data-state="expanded"] .atlas-nav-rail__icon { inline-size: var(--atlas-size-icon-md); block-size: var(--atlas-size-icon-md); background: transparent; }
   .atlas-nav-rail[data-state="expanded"] .atlas-nav-rail__label { flex: 1 1 auto; min-inline-size: 0; text-align: start; }
-  .atlas-nav-rail[data-state="expanded"] .atlas-nav-rail__item[aria-current] { background: var(--atlas-color-bg-selected); }
+  .atlas-nav-rail[data-state="expanded"] .atlas-nav-rail__item[aria-current] { background: var(--atlas-component-navigation-rail-item-bg-current); }
   .atlas-nav-rail[data-state="expanded"] .atlas-nav-rail__item[aria-current]::before { inset-block: 0; inset-inline-start: 0; border-radius: var(--atlas-radius-control) 0 0 var(--atlas-radius-control); }
   /* The badge leaves the icon and sits at the inline-end of the row, clear of the label. */
   .atlas-nav-rail[data-state="expanded"] .atlas-nav-rail__icon { position: static; }

@@ -15164,6 +15164,98 @@
        "cssVar": "--atlas-component-navigation-rail-badge-bg"
       }
      }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.status.danger.solid-text}",
+     "$description": "Badge count ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navigation-rail-badge-text"
+      }
+     }
+    },
+    "info-bg": {
+     "$type": "color",
+     "$value": "{color.status.info.solid-bg}",
+     "$description": "Info badge fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navigation-rail-badge-info-bg"
+      }
+     }
+    },
+    "info-text": {
+     "$type": "color",
+     "$value": "{color.status.info.solid-text}",
+     "$description": "Info badge count ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navigation-rail-badge-info-text"
+      }
+     }
+    }
+   },
+   "border": {
+    "$type": "color",
+    "$value": "{color.border.default}",
+    "$description": "Rail edge border.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-navigation-rail-border"
+     }
+    }
+   },
+   "item": {
+    "text-hover": {
+     "$type": "color",
+     "$value": "{color.text.primary}",
+     "$description": "Item ink on hover and when current.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navigation-rail-item-text-hover"
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.bg.hover}",
+     "$description": "Item fill on hover.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navigation-rail-item-bg-hover"
+      }
+     }
+    },
+    "text-disabled": {
+     "$type": "color",
+     "$value": "{color.text.disabled}",
+     "$description": "Disabled item ink.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navigation-rail-item-text-disabled"
+      }
+     }
+    },
+    "bg-current": {
+     "$type": "color",
+     "$value": "{color.bg.selected}",
+     "$description": "Current item pill fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navigation-rail-item-bg-current"
+      }
+     }
+    },
+    "indicator": {
+     "$type": "color",
+     "$value": "{color.action.primary.bg}",
+     "$description": "Current item edge bar.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-navigation-rail-item-indicator"
+      }
+     }
     }
    }
   },

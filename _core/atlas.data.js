@@ -26217,41 +26217,43 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "current",
-     "how": "[aria-current]"
+     "how": "aria-current on the item: ink goes to the primary text, the icon takes a pill behind it and an edge bar marks the row (the expanded rail paints the whole row)"
     },
     {
      "name": "disabled",
-     "how": "[aria-disabled=true]"
+     "how": "aria-disabled=\"true\" on an item: the ink goes to disabled and the pointer reads not-allowed"
     },
     {
      "name": "expanded",
-     "how": "[data-state=expanded]"
+     "how": "data-state=\"expanded\" on the rail: the width opens, icon and label sit side by side at body-base size and the badge moves to the row end"
     },
     {
      "name": "hover",
-     "how": ":hover"
+     "how": "an item takes the hover fill and primary ink"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": "focus-visible draws the shared focus ring inset so it reads inside the rail"
+    },
+    {
+     "name": "icons only",
+     "how": "data-variant=\"icons\" draws icons alone; the label stays in the accessibility tree and tooltips name each item"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-selected",
-    "--atlas-color-bg-surface",
-    "--atlas-color-border-default",
-    "--atlas-color-status-danger-solid-text",
-    "--atlas-color-status-info-solid-bg",
-    "--atlas-color-status-info-solid-text",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
     "--atlas-component-navigation-rail-badge-bg",
+    "--atlas-component-navigation-rail-badge-info-bg",
+    "--atlas-component-navigation-rail-badge-info-text",
+    "--atlas-component-navigation-rail-badge-text",
+    "--atlas-component-navigation-rail-border",
+    "--atlas-component-navigation-rail-item-bg-current",
+    "--atlas-component-navigation-rail-item-bg-hover",
+    "--atlas-component-navigation-rail-item-indicator",
+    "--atlas-component-navigation-rail-item-text-disabled",
+    "--atlas-component-navigation-rail-item-text-hover",
     "--atlas-component-navigation-rail-nav-rail-bg",
     "--atlas-component-navigation-rail-nav-rail-text",
     "--atlas-density-control-padding-x",
@@ -26278,11 +26280,10 @@ window.ATLAS_DATA = {
     "--atlas-space-inline-loose",
     "--atlas-space-inline-tight",
     "--atlas-space-stack-tight",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
-    "--atlas-typography-display-large-leading",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
     "--atlas-typography-overline-leading",
     "--atlas-typography-overline-size",
     "--atlas-typography-overline-tracking"
@@ -26309,7 +26310,8 @@ window.ATLAS_DATA = {
      "2.4.3",
      "2.4.7",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "1.4.3"
     ],
     "minTarget": "item height >= 44px (hit target)",
     "notes": [
@@ -36597,7 +36599,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 713,
+   "componentTokens": 722,
    "contracts": 116
   }
  },
@@ -37284,6 +37286,11 @@ window.ATLAS_DATA = {
    "version": "1.111.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.111.0: component review fixes for rating (72 of 116), first pass. The disabled empty and full star colours and the invalid outline and fill move to three new component tokens, and the spec token list follows the stylesheet; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "1.112.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.112.0: component review fixes for navigation-rail (73 of 116). Nine new component tokens cover the rail edge border, item hover ink and fill, disabled ink, current pill fill and edge bar, and badge count ink and info fills (the badge ring reads the rail fill token, since the build keeps one token per value); the expanded rail text moves from the heading-h6 role to body-base and the badge leading from display-large to body-small; states read as prose and cover current, disabled, expanded, hover, focus and the icons-only variant; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {
