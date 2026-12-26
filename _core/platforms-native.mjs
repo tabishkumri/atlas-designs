@@ -141,6 +141,12 @@ const ARIA_MAP = {
 };
 
 const COMPONENT_ROLE_MAP = {
+  'textarea': {
+    swift: 'native TextEditor or a UITextView wrapper with .accessibilityLabel; expose busy as an accessibility value or an announcement, never a fixed "Loading" label; a label is required',
+    kotlin: 'native BasicTextField with a labelled container and stateDescription for busy (not a fixed "Loading"); a label is required',
+    flutter: 'TextField with maxLines greater than 1 and a labelled InputDecoration; the busy state uses Semantics(value: ...) rather than a fixed "Loading"; a label is required',
+    'react-native': 'TextInput with multiline and accessibilityLabel, accessibilityState {{ busy }} for the busy state, and scrollEnabled for growth; a label is required',
+  },
   'text-field': {
     swift: 'native TextField with .accessibilityLabel; mark the busy state with .accessibilityValue or an announcement rather than a fixed "Loading" label. A label is required: the platform field needs its own label or accessibilityLabel',
     kotlin: 'native TextField or BasicTextField with contentDescription or a labelled TextField; expose busy with stateDescription instead of a fixed "Loading". A label is required',

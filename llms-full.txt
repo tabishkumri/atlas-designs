@@ -1,6 +1,6 @@
-# Atlas Design 1.81.0, full documentation
+# Atlas Design 1.82.0, full documentation
 
-# Atlas Design 1.81.0: Overview
+# Atlas Design 1.82.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 507 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 514 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 507 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 514 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -112,7 +112,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.81.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.82.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -171,7 +171,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.81.0: Components
+# Atlas Design 1.82.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -1352,14 +1352,14 @@ Multi-line text input with optional auto-grow and a threshold-announced counter.
 - **Not for:** Single-line input.
 - **Type:** component. **CSS section:** `textarea`. **JS enhancer:** `textarea`. **Native base:** textarea. **Status:** stable.
 - **Anatomy:** `.atlas-textarea`, `.atlas-field__counter` (optional)
-- **Variants:** `data-size` sm / md / lg; `data-resize` none / auto
-- **States:** invalid (`[aria-invalid="true"], :user-invalid`), disabled (`:disabled`), readonly (`[readonly]`), focus (`:focus-visible`)
-- **Keyboard:** Tab / Shift+Tab: Move focus into and out of the textarea; Enter: Insert a newline; it never submits the form; ArrowUp / ArrowDown, Home / End: Move the caret through the text
-- **Accessibility:** Native textarea; roles textbox; min target 24px (44px on coarse pointers). Counter text is aria-hidden; screen readers hear thresholds at 80, 90 and 100 percent.
-- **API:** attributes `maxlength`, `data-max`, `data-resize`
-- **Do:** Use min-block-size, text can grow
-- **Don't:** Announce the count on every key
-- **Notes:** data-resize="auto" uses field-sizing: content. Counter lives in .atlas-field__counter. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form.
+- **Variants:** `data-size` sm / md (default) / lg; `data-resize` none / auto / vertical (default)
+- **States:** invalid (`aria-invalid="true" on the textarea (or native :user-invalid after interaction) turns the outline to the danger colour and thickens it; pair it with a .atlas-field__error linked through aria-describedby; not shown on disabled or read-only fields`), disabled (`disabled fills the field with the disabled surface, greys text and placeholder, blocks edits and sets a not-allowed cursor`), read only (`readonly fills the field with the read-only surface, keeps the value focusable and selectable, and blocks edits`), loading (`aria-busy="true" on the textarea sets the progress cursor; on the surrounding .atlas-field__control it shows the field spinner (see the Loading example)`), focus (`:focus-visible draws the shared 2px focus ring outside the border`), hover (`.atlas-textarea:hover:not(:disabled, [readonly], [aria-invalid="true"], :user-invalid) moves the outline to the hover border colour on an enabled, valid, editable field`), at the limit (`the counter reaches the maximum: its count turns to the secondary ink; past the limit it turns to the danger ink (data-state over)`)
+- **Keyboard:** Tab / Shift+Tab: Move focus into and out of the textarea; Tab never inserts a tab character; Enter: Insert a newline; it never submits the form; ArrowUp / ArrowDown, Home / End: Move the caret through the text; Ctrl/Cmd+A: Select all the text; Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z: Undo and redo typing
+- **Accessibility:** Native textarea; roles textbox; min target 24px (44px on coarse pointers). Give every textarea a visible label linked with for/id, or aria-label. The counter text is aria-hidden; the live region announces the remaining count when the text crosses 80, 90 and 100 percent, not on every key. Set aria-invalid="true" on the textarea and link the .atlas-field__error with aria-describedby; never rely on the outline colour alone. For loading put aria-busy="true" on the input and on the surrounding .atlas-field__control for the field spinner. On coarse pointers the field is at least 110px tall, the 2.5× control height for its size. data-max is a soft limit: without maxlength the script sets aria-invalid when the count passes it; the error message stays the author's to write. Tab moves focus out of the field; it never inserts a tab character.
+- **API:** attributes `data-size=sm\|md\|lg (default md)`, `data-resize=none\|auto\|vertical (default vertical)`, `data-max (number)`, `data-atlas-label-remaining`, `rows`, `cols`, `name`, `id`, `placeholder`, `autocomplete`, `minlength`, `maxlength`, `wrap`, `dir`, `spellcheck`, `form`, `required`, `readonly`, `disabled`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-busy`
+- **Do:** Give every textarea a visible label (a <label for> in .atlas-field); the placeholder is an example, never the label; Set maxlength for a hard limit, or data-max for a soft one; put the counter in .atlas-field__counter inside the same .atlas-field; Use data-resize="auto" with rows for a field that grows with content; Link the hint and the error with aria-describedby and set aria-invalid="true"
+- **Don't:** Use the placeholder as the only label; Use a textarea for a single-line answer (text-field); Wrap a textarea in .atlas-field__control unless it is loading; the spinner is the only thing that needs it; Rely on the red outline alone: always pair aria-invalid with an error message
+- **Notes:** data-size sm|md|lg (default md) sets 80/100/120px min height with 12/14/16px text; data-resize none|auto (default vertical) turns resizing off or grows with content. Counter lives in .atlas-field__counter inside the same .atlas-field; data-max is a soft limit and maxlength is the browser hard cap. The threshold announcement reads data-atlas-label-remaining on the textarea or an ancestor; default "{n} characters remaining". For loading put aria-busy="true" on .atlas-field__control (field spinner) and on the textarea (progress cursor). Put it in .atlas-field; data-label-position top, start or floating works on the field or the form.
 - **Related:** field, text-field
 
 Canonical:
@@ -4084,7 +4084,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.81.0: Tokens
+# Atlas Design 1.82.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5572,7 +5572,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 507 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 514 tokens across 116 components.
 
 ### button
 
@@ -6069,6 +6069,13 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-textarea-root-bg` | `--atlas-color-bg-surface` | `#ffffff` | Textarea fill. |
 | `--atlas-component-textarea-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Textarea text and icon ink. |
 | `--atlas-component-textarea-root-border` | `--atlas-color-border-input` | `#70757b` | Textarea outline colour. |
+| `--atlas-component-textarea-control-placeholder-text` | `--atlas-color-text-placeholder` | `#565b61` | Placeholder ink inside an empty textarea. |
+| `--atlas-component-textarea-control-border-hover` | `--atlas-color-border-input-hover` | `#565b61` | Textarea outline on hover. |
+| `--atlas-component-textarea-control-border-invalid` | `--atlas-color-border-danger` | `#d5322f` | Textarea outline when invalid. |
+| `--atlas-component-textarea-control-bg-readonly` | `--atlas-color-bg-input-readonly` | `#ebedef` | Textarea fill when read only. |
+| `--atlas-component-textarea-control-bg-disabled` | `--atlas-color-bg-disabled` | `#ebedef` | Textarea fill when disabled. |
+| `--atlas-component-textarea-control-border-disabled` | `--atlas-color-border-strong` | `#70757b` | Textarea outline when disabled; kept visible (3.96:1 light, 5.45:1 dark) against the disabled fill. |
+| `--atlas-component-textarea-control-text-disabled` | `--atlas-color-text-disabled` | `#41464a` | Textarea text and placeholder when disabled. |
 
 ### time-picker
 
@@ -6844,7 +6851,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 1.81.0: Accessibility
+# Atlas Design 1.82.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7002,7 +7009,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.4.5 | figure |
 | 1.4.8 | prose |
 | 1.4.10 | bottom-sheet, navigation-rail, toc, tour, code-block, data-grid, layout, sparkline, split-pane, table, hero, copy-value |
-| 1.4.11 | 57 components |
+| 1.4.11 | 58 components |
 | 1.4.12 | textarea, layout |
 | 1.4.13 | command-palette, context-menu, hover-card, menu, menubar, popover, toggletip, tooltip |
 | 2.1.1 | 80 components |
@@ -7022,7 +7029,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 2.5.1 | context-menu, carousel |
 | 2.5.3 | button, copy-button, icon-button, inline-edit, passkey-button, switch, toggle-button, tag, row-actions |
 | 2.5.7 | color-picker, date-picker, date-range, file-upload, range-slider, slider, bottom-sheet, drawer, carousel, data-grid, split-pane |
-| 2.5.8 | 75 components |
+| 2.5.8 | 76 components |
 | 3.1.4 | text |
 | 3.2.1 | context-menu |
 | 3.2.2 | filter-bar, select, command-palette |
@@ -7083,7 +7090,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [switch](index.html#c/switch) | Space: Toggle |
 | [tag-input](index.html#c/tag-input) | Enter, or the delimiter: Add the typed value as a chip; with a highlighted suggestion, Enter picks that suggestion instead; the delimiter defaults to comma and follows data-atlas-delimiters; Backspace (empty input): Remove the last chip; ArrowLeft at caret start (the inline-start arrow; ArrowRight in RTL): Move focus to the last chip; ArrowLeft, ArrowRight on a chip: Move between chips; past the last returns to the input; Home, End on a chip: First chip, or back to the input; Delete, Backspace on a chip: Remove it and focus the next chip or the input; ArrowDown: Open the suggestions and highlight the first; ArrowUp then moves the highlight up; Tab: Close the suggestions and move on; Escape: Close suggestions |
 | [text-field](index.html#c/text-field) | Tab / Shift+Tab: Move focus into and out of the field; Enter: Submit the form the field is in; a single-line field never takes a newline; ArrowLeft / ArrowRight, Home / End: Move the caret; Ctrl/Cmd+A, then type: Replace the whole value |
-| [textarea](index.html#c/textarea) | Tab / Shift+Tab: Move focus into and out of the textarea; Enter: Insert a newline; it never submits the form; ArrowUp / ArrowDown, Home / End: Move the caret through the text |
+| [textarea](index.html#c/textarea) | Tab / Shift+Tab: Move focus into and out of the textarea; Tab never inserts a tab character; Enter: Insert a newline; it never submits the form; ArrowUp / ArrowDown, Home / End: Move the caret through the text; Ctrl/Cmd+A: Select all the text; Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z: Undo and redo typing |
 | [time-picker](index.html#c/time-picker) | ArrowDown, ArrowUp: Open the list, then move the highlight; PageDown, PageUp: Move the highlight by six options; Enter: Choose the highlighted option, or commit the typed time; Escape: Close the list, or restore the last value; Tab: Close the list and commit the typed time; Ctrl/Cmd+A: Select all in the input; Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z: Undo and redo typing |
 | [toggle-button](index.html#c/toggle-button) | Enter, Space: Toggle |
 | [transfer-list](index.html#c/transfer-list) | ArrowDown, ArrowUp, Home, End, PageUp, PageDown: Move focus within the list; Space: Toggle the focused option; Shift+ArrowDown, Shift+ArrowUp, Shift+Space: Extend the selection as a range; Ctrl+A: Select all enabled options (again to clear); Enter: Move the selected options (or the focused one) to the other list; Alt+ArrowRight, Alt+ArrowLeft, Alt+ArrowDown, Alt+ArrowUp: Move the selected options (or the focused one) to the other list in that direction (right and left side by side, down and up when stacked; reversed in right-to-left pages); Escape: Clear the selection; Characters: Jump to the next option starting with them |
@@ -7163,7 +7170,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.81.0: Governance
+# Atlas Design 1.82.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7171,7 +7178,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.81.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.82.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7239,7 +7246,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.81.0: Platforms
+# Atlas Design 1.82.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7247,7 +7254,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.81.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.82.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

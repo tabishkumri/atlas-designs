@@ -12201,6 +12201,78 @@
       }
      }
     }
+   },
+   "control": {
+    "placeholder-text": {
+     "$type": "color",
+     "$value": "{color.text.placeholder}",
+     "$description": "Placeholder ink inside an empty textarea.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-textarea-control-placeholder-text"
+      }
+     }
+    },
+    "border-hover": {
+     "$type": "color",
+     "$value": "{color.border.input-hover}",
+     "$description": "Textarea outline on hover.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-textarea-control-border-hover"
+      }
+     }
+    },
+    "border-invalid": {
+     "$type": "color",
+     "$value": "{color.border.danger}",
+     "$description": "Textarea outline when invalid.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-textarea-control-border-invalid"
+      }
+     }
+    },
+    "bg-readonly": {
+     "$type": "color",
+     "$value": "{color.bg.input-readonly}",
+     "$description": "Textarea fill when read only.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-textarea-control-bg-readonly"
+      }
+     }
+    },
+    "bg-disabled": {
+     "$type": "color",
+     "$value": "{color.bg.disabled}",
+     "$description": "Textarea fill when disabled.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-textarea-control-bg-disabled"
+      }
+     }
+    },
+    "border-disabled": {
+     "$type": "color",
+     "$value": "{color.border.strong}",
+     "$description": "Textarea outline when disabled; kept visible (3.96:1 light, 5.45:1 dark) against the disabled fill.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-textarea-control-border-disabled"
+      }
+     }
+    },
+    "text-disabled": {
+     "$type": "color",
+     "$value": "{color.text.disabled}",
+     "$description": "Textarea text and placeholder when disabled.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-component-textarea-control-text-disabled"
+      }
+     }
+    }
    }
   },
   "time-picker": {

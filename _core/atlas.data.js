@@ -14773,6 +14773,7 @@ window.ATLAS_DATA = {
     "--atlas-color-text-disabled",
     "--atlas-color-text-link",
     "--atlas-color-text-placeholder",
+    "--atlas-color-text-secondary",
     "--atlas-component-field-error-bg",
     "--atlas-component-field-error-on",
     "--atlas-component-field-error-text",
@@ -20487,12 +20488,13 @@ window.ATLAS_DATA = {
    "variants": {
     "data-size": [
      "sm",
-     "md",
+     "md (default)",
      "lg"
     ],
     "data-resize": [
      "none",
-     "auto"
+     "auto",
+     "vertical (default)"
     ]
    },
    "sizes": [
@@ -20503,37 +20505,48 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "invalid",
-     "how": "[aria-invalid=\"true\"], :user-invalid"
+     "how": "aria-invalid=\"true\" on the textarea (or native :user-invalid after interaction) turns the outline to the danger colour and thickens it; pair it with a .atlas-field__error linked through aria-describedby; not shown on disabled or read-only fields"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": "disabled fills the field with the disabled surface, greys text and placeholder, blocks edits and sets a not-allowed cursor"
     },
     {
-     "name": "readonly",
-     "how": "[readonly]"
+     "name": "read only",
+     "how": "readonly fills the field with the read-only surface, keeps the value focusable and selectable, and blocks edits"
+    },
+    {
+     "name": "loading",
+     "how": "aria-busy=\"true\" on the textarea sets the progress cursor; on the surrounding .atlas-field__control it shows the field spinner (see the Loading example)"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible draws the shared 2px focus ring outside the border"
+    },
+    {
+     "name": "hover",
+     "how": ".atlas-textarea:hover:not(:disabled, [readonly], [aria-invalid=\"true\"], :user-invalid) moves the outline to the hover border colour on an enabled, valid, editable field"
+    },
+    {
+     "name": "at the limit",
+     "how": "the counter reaches the maximum: its count turns to the secondary ink; past the limit it turns to the danger ink (data-state over)"
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-action-danger-bg",
-    "--atlas-color-bg-disabled",
-    "--atlas-color-bg-input-readonly",
-    "--atlas-color-border-default",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-disabled",
-    "--atlas-color-text-placeholder",
+    "--atlas-border-emphasis",
+    "--atlas-component-textarea-control-bg-disabled",
+    "--atlas-component-textarea-control-bg-readonly",
+    "--atlas-component-textarea-control-border-disabled",
+    "--atlas-component-textarea-control-border-hover",
+    "--atlas-component-textarea-control-border-invalid",
+    "--atlas-component-textarea-control-placeholder-text",
+    "--atlas-component-textarea-control-text-disabled",
     "--atlas-component-textarea-root-bg",
     "--atlas-component-textarea-root-border",
     "--atlas-component-textarea-root-text",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-px128",
-    "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
@@ -20547,10 +20560,10 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-base-size",
     "--atlas-typography-body-base-tracking",
     "--atlas-typography-body-base-weight",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
     "--atlas-typography-body-small-leading",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h5-leading",
-    "--atlas-typography-heading-h5-size"
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Native textarea",
@@ -20559,23 +20572,34 @@ window.ATLAS_DATA = {
     ],
     "aria": [
      "aria-describedby",
-     "aria-invalid"
+     "aria-invalid",
+     "aria-label",
+     "aria-labelledby",
+     "aria-busy"
     ],
     "wcag": [
      "1.3.5",
+     "1.4.11",
      "1.4.12",
+     "2.5.8",
      "3.3.2",
      "4.1.2"
     ],
     "notes": [
-     "Counter text is aria-hidden; screen readers hear thresholds at 80, 90 and 100 percent."
+     "Give every textarea a visible label linked with for/id, or aria-label.",
+     "The counter text is aria-hidden; the live region announces the remaining count when the text crosses 80, 90 and 100 percent, not on every key.",
+     "Set aria-invalid=\"true\" on the textarea and link the .atlas-field__error with aria-describedby; never rely on the outline colour alone.",
+     "For loading put aria-busy=\"true\" on the input and on the surrounding .atlas-field__control for the field spinner.",
+     "On coarse pointers the field is at least 110px tall, the 2.5× control height for its size.",
+     "data-max is a soft limit: without maxlength the script sets aria-invalid when the count passes it; the error message stays the author's to write.",
+     "Tab moves focus out of the field; it never inserts a tab character."
     ],
     "minTarget": "24px (44px on coarse pointers)"
    },
    "keyboard": [
     {
      "keys": "Tab / Shift+Tab",
-     "action": "Move focus into and out of the textarea"
+     "action": "Move focus into and out of the textarea; Tab never inserts a tab character"
     },
     {
      "keys": "Enter",
@@ -20584,14 +20608,43 @@ window.ATLAS_DATA = {
     {
      "keys": "ArrowUp / ArrowDown, Home / End",
      "action": "Move the caret through the text"
+    },
+    {
+     "keys": "Ctrl/Cmd+A",
+     "action": "Select all the text"
+    },
+    {
+     "keys": "Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z",
+     "action": "Undo and redo typing"
     }
    ],
    "events": [],
    "api": {
     "attributes": [
+     "data-size=sm|md|lg (default md)",
+     "data-resize=none|auto|vertical (default vertical)",
+     "data-max (number)",
+     "data-atlas-label-remaining",
+     "rows",
+     "cols",
+     "name",
+     "id",
+     "placeholder",
+     "autocomplete",
+     "minlength",
      "maxlength",
-     "data-max",
-     "data-resize"
+     "wrap",
+     "dir",
+     "spellcheck",
+     "form",
+     "required",
+     "readonly",
+     "disabled",
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-busy"
     ]
    },
    "examples": [
@@ -20601,11 +20654,11 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Basic with counter",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"a1\">Message</label>\n    <p class=\"atlas-field__hint\" id=\"a1-hint\">Counter is announced at 80, 90 and 100 percent.</p>\n    <textarea class=\"atlas-textarea\" id=\"a1\" name=\"message\" rows=\"4\" maxlength=\"120\"></textarea>\n    <p class=\"atlas-field__counter\" aria-hidden=\"true\">0 / 120</p></div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"a1\">Message</label>\n    <p class=\"atlas-field__hint\" id=\"a1-hint\">Up to 120 characters.</p>\n    <textarea class=\"atlas-textarea\" id=\"a1\" name=\"message\" rows=\"4\" maxlength=\"120\" aria-describedby=\"a1-hint\"></textarea>\n    <p class=\"atlas-field__counter\" aria-hidden=\"true\">0 / 120</p></div>\n</div>"
     },
     {
      "title": "Auto-grow",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"a2\">Notes</label>\n    <p class=\"atlas-field__hint\" id=\"a2-hint\">Grows with content where field-sizing is supported.</p>\n    <textarea class=\"atlas-textarea\" id=\"a2\" data-resize=\"auto\" rows=\"2\"></textarea>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\" ><label class=\"atlas-field__label\" for=\"a2\">Notes</label>\n    <p class=\"atlas-field__hint\" id=\"a2-hint\">Type as much as you need; the box grows.</p>\n    <textarea class=\"atlas-textarea\" id=\"a2\" data-resize=\"auto\" rows=\"2\" aria-describedby=\"a2-hint\"></textarea>\n  </div>\n</div>"
     },
     {
      "title": "States",
@@ -20613,7 +20666,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Sizes",
-     "html": "<p class=\"atlas-field__hint\">Small, medium and large set the minimum height with the text size.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tas-sm\">Notes (sm)</label>\n    <textarea class=\"atlas-textarea\" id=\"tas-sm\" name=\"tas-sm\" rows=\"3\" placeholder=\" \" data-size=\"sm\"></textarea>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tas-md\">Notes (md)</label>\n    <textarea class=\"atlas-textarea\" id=\"tas-md\" name=\"tas-md\" rows=\"3\" placeholder=\" \"></textarea>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tas-lg\">Notes (lg)</label>\n    <textarea class=\"atlas-textarea\" id=\"tas-lg\" name=\"tas-lg\" rows=\"3\" placeholder=\" \" data-size=\"lg\"></textarea>\n  </div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">Small, medium and large set the minimum height with the text size.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tas-sm\">Notes (sm)</label>\n    <textarea class=\"atlas-textarea\" id=\"tas-sm\" name=\"tas-sm\" rows=\"3\" data-size=\"sm\"></textarea>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tas-md\">Notes (md)</label>\n    <textarea class=\"atlas-textarea\" id=\"tas-md\" name=\"tas-md\" rows=\"3\"></textarea>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tas-lg\">Notes (lg)</label>\n    <textarea class=\"atlas-textarea\" id=\"tas-lg\" name=\"tas-lg\" rows=\"3\" data-size=\"lg\"></textarea>\n  </div>\n</div>"
     },
     {
      "title": "Loading",
@@ -20621,23 +20674,33 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Label above (default)",
-     "html": "<p class=\"atlas-field__hint\">data-label-position=\"top\" is the default. Set it on one field, or on a form to apply to every field inside.</p>\n<div class=\"atlas-form\" data-label-position=\"top\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tat1\">Message</label>\n    <p class=\"atlas-field__hint\" id=\"tat1-hint\">Up to 500 characters.</p>\n    <textarea class=\"atlas-textarea\" id=\"tat1\" name=\"tat1\" rows=\"3\" placeholder=\" \" aria-describedby=\"tat1-hint\"></textarea>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tat2\">Message (invalid)</label>\n    <textarea class=\"atlas-textarea\" id=\"tat2\" name=\"tat2\" rows=\"3\" placeholder=\" \" aria-describedby=\"tat2-err\" aria-invalid=\"true\">x</textarea>\n    <p class=\"atlas-field__error\" id=\"tat2-err\">Write at least 20 characters.</p></div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">data-label-position=\"top\" is the default. Set it on one field, or on a form to apply to every field inside.</p>\n<div class=\"atlas-form\" data-label-position=\"top\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tat1\">Message</label>\n    <p class=\"atlas-field__hint\" id=\"tat1-hint\">Up to 500 characters.</p>\n    <textarea class=\"atlas-textarea\" id=\"tat1\" name=\"tat1\" rows=\"3\" aria-describedby=\"tat1-hint\"></textarea>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tat2\">Message (invalid)</label>\n    <textarea class=\"atlas-textarea\" id=\"tat2\" name=\"tat2\" rows=\"3\" aria-describedby=\"tat2-err\" aria-invalid=\"true\">x</textarea>\n    <p class=\"atlas-field__error\" id=\"tat2-err\">Write at least 20 characters.</p></div>\n</div>"
     },
     {
      "title": "Label at the start",
-     "html": "<p class=\"atlas-field__hint\">The label sits beside the control; hint and error line up under the control. It stacks above the control below 40rem.</p>\n<div class=\"atlas-form\" data-label-position=\"start\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tas1\">Message</label>\n    <p class=\"atlas-field__hint\" id=\"tas1-hint\">Up to 500 characters.</p>\n    <textarea class=\"atlas-textarea\" id=\"tas1\" name=\"tas1\" rows=\"3\" placeholder=\" \" aria-describedby=\"tas1-hint\"></textarea>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tas2\">Message (invalid)</label>\n    <textarea class=\"atlas-textarea\" id=\"tas2\" name=\"tas2\" rows=\"3\" placeholder=\" \" aria-describedby=\"tas2-err\" aria-invalid=\"true\">x</textarea>\n    <p class=\"atlas-field__error\" id=\"tas2-err\">Write at least 20 characters.</p></div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">The label sits beside the control; hint and error line up under the control. It stacks above the control below 40rem.</p>\n<div class=\"atlas-form\" data-label-position=\"start\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tas1\">Message</label>\n    <p class=\"atlas-field__hint\" id=\"tas1-hint\">Up to 500 characters.</p>\n    <textarea class=\"atlas-textarea\" id=\"tas1\" name=\"tas1\" rows=\"3\" aria-describedby=\"tas1-hint\"></textarea>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tas2\">Message (invalid)</label>\n    <textarea class=\"atlas-textarea\" id=\"tas2\" name=\"tas2\" rows=\"3\" aria-describedby=\"tas2-err\" aria-invalid=\"true\">x</textarea>\n    <p class=\"atlas-field__error\" id=\"tas2-err\">Write at least 20 characters.</p></div>\n</div>"
     },
     {
      "title": "Floating label",
      "html": "<p class=\"atlas-field__hint\">The label sits inside the control and moves onto the border on focus or when there is a value. Inputs, textareas, number, password, search and combobox need placeholder=\" \" so the CSS can tell empty from filled.</p>\n<div class=\"atlas-form\" data-label-position=\"floating\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"taf1\">Message</label>\n    <p class=\"atlas-field__hint\" id=\"taf1-hint\">Up to 500 characters.</p>\n    <textarea class=\"atlas-textarea\" id=\"taf1\" name=\"taf1\" rows=\"3\" placeholder=\" \" aria-describedby=\"taf1-hint\"></textarea>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"taf2\">Message (invalid)</label>\n    <textarea class=\"atlas-textarea\" id=\"taf2\" name=\"taf2\" rows=\"3\" placeholder=\" \" aria-describedby=\"taf2-err\" aria-invalid=\"true\">x</textarea>\n    <p class=\"atlas-field__error\" id=\"taf2-err\">Write at least 20 characters.</p></div>\n</div>"
+    },
+    {
+     "title": "Soft limit (data-max)",
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"ta-soft\">Message</label>\n  <textarea class=\"atlas-textarea\" id=\"ta-soft\" name=\"message\" rows=\"3\" data-max=\"280\" aria-describedby=\"ta-soft-hint\">Short note.</textarea>\n  <p class=\"atlas-field__counter\" aria-hidden=\"true\">10 / 280</p>\n  <p class=\"atlas-field__hint\" id=\"ta-soft-hint\">Up to 280 characters; you can keep typing past the limit.</p>\n</div>"
     }
    ],
    "doDont": {
     "do": [
-     "Use min-block-size, text can grow"
+     "Give every textarea a visible label (a <label for> in .atlas-field); the placeholder is an example, never the label",
+     "Set maxlength for a hard limit, or data-max for a soft one; put the counter in .atlas-field__counter inside the same .atlas-field",
+     "Use data-resize=\"auto\" with rows for a field that grows with content",
+     "Link the hint and the error with aria-describedby and set aria-invalid=\"true\""
     ],
     "dont": [
-     "Announce the count on every key"
+     "Use the placeholder as the only label",
+     "Use a textarea for a single-line answer (text-field)",
+     "Wrap a textarea in .atlas-field__control unless it is loading; the spinner is the only thing that needs it",
+     "Rely on the red outline alone: always pair aria-invalid with an error message"
     ]
    },
    "related": [
@@ -20646,8 +20709,10 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "data-resize=\"auto\" uses field-sizing: content",
-     "Counter lives in .atlas-field__counter",
+     "data-size sm|md|lg (default md) sets 80/100/120px min height with 12/14/16px text; data-resize none|auto (default vertical) turns resizing off or grows with content",
+     "Counter lives in .atlas-field__counter inside the same .atlas-field; data-max is a soft limit and maxlength is the browser hard cap",
+     "The threshold announcement reads data-atlas-label-remaining on the textarea or an ancestor; default \"{n} characters remaining\"",
+     "For loading put aria-busy=\"true\" on .atlas-field__control (field spinner) and on the textarea (progress cursor)",
      "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form"
     ],
     "whenToUse": "Comments, descriptions.",
@@ -36219,7 +36284,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 507,
+   "componentTokens": 514,
    "contracts": 116
   }
  },
@@ -36756,6 +36821,11 @@ window.ATLAS_DATA = {
    "version": "1.81.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.81.0: component review fixes for text-field (41). The explicit outline appearance no longer overrides the disabled, read-only and invalid states; the invalid cue applies only to editable fields and is a real emphasis border (with a forced-colors rule) instead of a 1px shadow; disabled and read-only fields keep a visible 3:1 outline and the hover outline uses the input-hover role through a component token; the field, hover, disabled and read-only colours move to component tokens and the control text and placeholder use them; the lg size takes the body-large role; variants carry their defaults; states read as prose with hover and focus; the API lists the native input attributes and the two data attributes so the contract and the four native contracts carry typed props, and the build records example attributes only for the root a spec owns, so the masked-input, slider and variant props leave the text-field contract; the hover example is renamed and matched to the behaviour, a new appearances-in-states example exercises filled and flush with invalid, disabled and read-only; Do's, Don'ts, usage hints, aria and notes are expanded; the keyboard row is Ctrl/Cmd+A and the month and week native editing is noted; the CSS comment that misdescribed the email, url and tel alignment is corrected; the four native contracts gain a text-field role mapping with the busy state and a label note."
+  },
+  {
+   "version": "1.82.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.82.0: component review fixes for textarea (42). The invalid cue applies only to editable fields, hover no longer strips the danger outline, and the cue is a real emphasis border with a forced-colors rule; hover now visibly moves the outline through its own component token; disabled and read-only fields keep a visible 3:1 outline and dimmed ink; the placeholder, hover, invalid, read-only and disabled colours all come through seven new component tokens and the invalid outline uses the danger border role instead of the destructive-action fill; the large size takes the body-large role; the section collapses to one base block with a size-aware coarse-pointer height (80/100/120px on fine pointers, at least 110px on touch, density respected); the counter styles its at-the-limit state and the soft data-max limit no longer overwrites an author aria-invalid at init; states read as prose and cover loading, hover and the limit; variants carry their defaults; the API lists the native textarea attributes, the remaining-label hook and the resize default; aria and wcag gain aria-label, aria-busy, 1.4.11 and 2.5.8; Do's, Don'ts, usage hints and notes are expanded; two hints are linked with aria-describedby, floating-label placeholders leave the non-floating examples, two implementation-flavoured hints become practical ones and a Soft limit example is added; the keyboard table adds select-all and undo/redo; the four native contracts gain a textarea role mapping with an honest busy state."
   }
  ],
  "colorPalettes": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "textarea",
- "atlas": "1.81.0",
+ "atlas": "1.82.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-textarea",
@@ -14,15 +14,15 @@
  "role": [
   {
    "source": "textbox",
-   "native": "native TextField with contentDescription and error()"
+   "native": "native BasicTextField with a labelled container and stateDescription for busy (not a fixed \"Loading\"); a label is required"
   }
  ],
  "aria": {
-  "aria-busy": "Modifier.semantics { stateDescription = \"Loading\" }",
+  "aria-label": "Modifier.semantics { contentDescription = ... }",
+  "aria-labelledby": "contentDescription from the label node",
   "aria-describedby": "Modifier.semantics { stateDescription = ... }",
   "aria-invalid": "Modifier.semantics { error(...) }",
-  "aria-label": "Modifier.semantics { contentDescription = ... }",
-  "aria-labelledby": "contentDescription from the label node"
+  "aria-busy": "Modifier.semantics { stateDescription = \"Loading\" }"
  },
  "variants": {
   "data-size": [
@@ -32,7 +32,8 @@
   ],
   "data-resize": [
    "none",
-   "auto"
+   "auto",
+   "vertical"
   ]
  },
  "props": {
@@ -43,34 +44,85 @@
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "default": "md"
   },
   "data-resize": {
    "attr": "data-resize",
    "type": "enum",
    "values": [
     "none",
-    "auto"
-   ]
-  },
-  "maxlength": {
-   "attr": "maxlength",
-   "type": "string"
+    "auto",
+    "vertical"
+   ],
+   "default": "vertical"
   },
   "data-max": {
    "attr": "data-max",
    "type": "string"
   },
-  "aria-busy": {
-   "attr": "aria-busy",
-   "type": "boolean"
-  },
-  "aria-describedby": {
-   "attr": "aria-describedby",
+  "data-atlas-label-remaining": {
+   "attr": "data-atlas-label-remaining",
    "type": "string"
   },
-  "aria-invalid": {
-   "attr": "aria-invalid",
+  "rows": {
+   "attr": "rows",
+   "type": "string"
+  },
+  "cols": {
+   "attr": "cols",
+   "type": "string"
+  },
+  "name": {
+   "attr": "name",
+   "type": "string"
+  },
+  "id": {
+   "attr": "id",
+   "type": "string"
+  },
+  "placeholder": {
+   "attr": "placeholder",
+   "type": "string"
+  },
+  "autocomplete": {
+   "attr": "autocomplete",
+   "type": "string"
+  },
+  "minlength": {
+   "attr": "minlength",
+   "type": "string"
+  },
+  "maxlength": {
+   "attr": "maxlength",
+   "type": "string"
+  },
+  "wrap": {
+   "attr": "wrap",
+   "type": "string"
+  },
+  "dir": {
+   "attr": "dir",
+   "type": "string"
+  },
+  "spellcheck": {
+   "attr": "spellcheck",
+   "type": "string"
+  },
+  "form": {
+   "attr": "form",
+   "type": "string"
+  },
+  "required": {
+   "attr": "required",
+   "type": "boolean"
+  },
+  "readonly": {
+   "attr": "readonly",
+   "type": "boolean"
+  },
+  "disabled": {
+   "attr": "disabled",
    "type": "boolean"
   },
   "aria-label": {
@@ -80,20 +132,41 @@
   "aria-labelledby": {
    "attr": "aria-labelledby",
    "type": "string"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
   }
  },
  "states": {
   "invalid": {
-   "selector": "[aria-invalid=\"true\"], :user-invalid"
+   "selector": "aria-invalid=\"true\" on the textarea (or native :user-invalid after interaction) turns the outline to the danger colour and thickens it; pair it with a .atlas-field__error linked through aria-describedby; not shown on disabled or read-only fields"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": "disabled fills the field with the disabled surface, greys text and placeholder, blocks edits and sets a not-allowed cursor"
   },
-  "readonly": {
-   "selector": "[readonly]"
+  "read only": {
+   "selector": "readonly fills the field with the read-only surface, keeps the value focusable and selectable, and blocks edits"
+  },
+  "loading": {
+   "selector": "aria-busy=\"true\" on the textarea sets the progress cursor; on the surrounding .atlas-field__control it shows the field spinner (see the Loading example)"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible draws the shared 2px focus ring outside the border"
+  },
+  "hover": {
+   "selector": ".atlas-textarea:hover:not(:disabled, [readonly], [aria-invalid=\"true\"], :user-invalid) moves the outline to the hover border colour on an enabled, valid, editable field"
+  },
+  "at the limit": {
+   "selector": "the counter reaches the maximum: its count turns to the secondary ink; past the limit it turns to the danger ink (data-state over)"
   }
  },
  "slots": {
@@ -126,7 +199,7 @@
   "keyboard": [
    {
     "keys": "Tab / Shift+Tab",
-    "action": "Move focus into and out of the textarea"
+    "action": "Move focus into and out of the textarea; Tab never inserts a tab character"
    },
    {
     "keys": "Enter",
@@ -135,17 +208,33 @@
    {
     "keys": "ArrowUp / ArrowDown, Home / End",
     "action": "Move the caret through the text"
+   },
+   {
+    "keys": "Ctrl/Cmd+A",
+    "action": "Select all the text"
+   },
+   {
+    "keys": "Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z",
+    "action": "Undo and redo typing"
    }
   ],
   "wcag": [
    "1.3.5",
+   "1.4.11",
    "1.4.12",
+   "2.5.8",
    "3.3.2",
    "4.1.2"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
-   "Counter text is aria-hidden; screen readers hear thresholds at 80, 90 and 100 percent."
+   "Give every textarea a visible label linked with for/id, or aria-label.",
+   "The counter text is aria-hidden; the live region announces the remaining count when the text crosses 80, 90 and 100 percent, not on every key.",
+   "Set aria-invalid=\"true\" on the textarea and link the .atlas-field__error with aria-describedby; never rely on the outline colour alone.",
+   "For loading put aria-busy=\"true\" on the input and on the surrounding .atlas-field__control for the field spinner.",
+   "On coarse pointers the field is at least 110px tall, the 2.5× control height for its size.",
+   "data-max is a soft limit: without maxlength the script sets aria-invalid when the count passes it; the error message stays the author's to write.",
+   "Tab moves focus out of the field; it never inserts a tab character."
   ]
  },
  "tokens": [
@@ -163,6 +252,41 @@
    "ref": "--atlas-component-textarea-root-border",
    "semantic": "color.border.input",
    "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-textarea-control-placeholder-text",
+   "semantic": "color.text.placeholder",
+   "token": "colorTextPlaceholder"
+  },
+  {
+   "ref": "--atlas-component-textarea-control-border-hover",
+   "semantic": "color.border.input-hover",
+   "token": "colorBorderInputHover"
+  },
+  {
+   "ref": "--atlas-component-textarea-control-border-invalid",
+   "semantic": "color.border.danger",
+   "token": "colorBorderDanger"
+  },
+  {
+   "ref": "--atlas-component-textarea-control-bg-readonly",
+   "semantic": "color.bg.input-readonly",
+   "token": "colorBgInputReadonly"
+  },
+  {
+   "ref": "--atlas-component-textarea-control-bg-disabled",
+   "semantic": "color.bg.disabled",
+   "token": "colorBgDisabled"
+  },
+  {
+   "ref": "--atlas-component-textarea-control-border-disabled",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-textarea-control-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
   }
  ]
 }

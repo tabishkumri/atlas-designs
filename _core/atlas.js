@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.81.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.82.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -684,6 +684,8 @@ function init$16(root = document) {
 // Component: textarea (Atlas.forms)
 // ==========================================================================
 // textarea: character counter. Visible count updates per key (aria-hidden); screen readers hear thresholds only.
+// data-max is a soft limit: from the first input the script sets aria-invalid when the count passes it and clears it
+// when the count comes back. An author's own aria-invalid survives init, and the error message stays theirs to write.
 
 const THRESHOLDS = [0.8, 0.9, 1];
 
@@ -695,12 +697,20 @@ function init$15(root = document) {
     if (!counter || !max) return;
     const soft = !ta.hasAttribute('maxlength');
     let said = -1;
+    let over = null; // the soft limit's own state; the author's aria-invalid is never touched at init
     const render = (silent) => {
       const n = ta.value.length;
       counter.textContent = `${n} / ${max}`;
       counter.setAttribute('aria-hidden', 'true');
       counter.dataset.state = n > max ? 'over' : n === max ? 'limit' : 'ok';
-      if (soft) ta.setAttribute('aria-invalid', n > max ? 'true' : 'false');
+      // data-max is a soft limit: only the script's own over state changes aria-invalid, and the error text stays the author's.
+      if (soft) {
+        const nowOver = n > max;
+        if (nowOver !== over) {
+          over = nowOver;
+          ta.setAttribute('aria-invalid', nowOver ? 'true' : 'false');
+        }
+      }
       const level = THRESHOLDS.reduce((acc, t, i) => (n >= max * t ? i : acc), -1);
       if (level > said && silent !== true) announce(label$2(ta, 'remaining', '{n} characters remaining', { n: Math.max(max - n, 0) }));
       said = level;
@@ -10798,7 +10808,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.81.0';
+const version = '1.82.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

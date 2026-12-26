@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "disclosure",
   "version": "1.0.0",
-  "atlas": "1.81.0",
+  "atlas": "1.82.0",
   "status": "stable",
   "description": "Single show/hide control: <details> or a button with aria-expanded controlling a region.",
   "root": {
