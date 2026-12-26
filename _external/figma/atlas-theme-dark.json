@@ -2781,12 +2781,12 @@
   "icon-md": {
    "$type": "dimension",
    "$value": "{dimension/icon/md}",
-   "$description": "20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar."
+   "$description": "20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, tag and toolbar."
   },
   "icon-lg": {
    "$type": "dimension",
    "$value": "{dimension/icon/lg}",
-   "$description": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar."
+   "$description": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar."
   },
   "avatar-sm": {
    "$type": "dimension",
@@ -2836,7 +2836,7 @@
   "target-min": {
    "$type": "dimension",
    "$value": "{dimension/target/min}",
-   "$description": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, time-picker and transfer-list."
+   "$description": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, time-picker and transfer-list."
   }
  },
  "space": {

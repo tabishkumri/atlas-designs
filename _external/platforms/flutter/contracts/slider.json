@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "slider",
- "atlas": "1.76.0",
+ "atlas": "1.77.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-slider",
@@ -14,7 +14,7 @@
  "role": [
   {
    "source": "slider",
-   "native": "Slider with Semantics(label: ...)"
+   "native": "Slider for one thumb; RangeSlider for data-range, with Semantics(label: ..., value: ..., increasedValue: ..., decreasedValue: ...) on each thumb"
   }
  ],
  "aria": {},
@@ -31,17 +31,59 @@
   "data-unit": {
    "attr": "data-unit",
    "type": "string"
+  },
+  "data-atlas-slider-number": {
+   "attr": "data-atlas-slider-number",
+   "type": "string"
+  },
+  "data-slider-number": {
+   "attr": "data-slider-number",
+   "type": "string"
+  },
+  "type": {
+   "attr": "type",
+   "type": "string"
+  },
+  "name": {
+   "attr": "name",
+   "type": "string"
+  },
+  "value": {
+   "attr": "value",
+   "type": "string"
+  },
+  "min": {
+   "attr": "min",
+   "type": "string"
+  },
+  "max": {
+   "attr": "max",
+   "type": "string"
+  },
+  "step": {
+   "attr": "step",
+   "type": "string"
+  },
+  "disabled": {
+   "attr": "disabled",
+   "type": "boolean"
   }
  },
  "states": {
-  "disabled": {
-   "selector": ":disabled"
-  },
   "invalid": {
-   "selector": "[aria-invalid=\"true\"]"
+   "selector": "[aria-invalid=\"true\"] or :user-invalid: the thumb takes the danger fill; pair it with the message through aria-describedby"
+  },
+  "disabled": {
+   "selector": ":disabled: disabled fill and thumb, not-allowed cursor"
   },
   "focus": {
-   "selector": ":focus-visible"
+   "selector": ":focus-visible: the focus ring around the input"
+  },
+  "hover": {
+   "selector": ":hover on the input: the thumb steps to the hover fill"
+  },
+  "active": {
+   "selector": ":active on the input: the thumb steps to the pressed fill"
   }
  },
  "slots": {
@@ -60,11 +102,25 @@
     "span"
    ]
   },
+  "header": {
+   "selector": ".atlas-slider__header",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
   "output": {
    "selector": ".atlas-slider__output",
    "required": false,
    "el": [
     "output"
+   ]
+  },
+  "control": {
+   "selector": ".atlas-slider__control",
+   "required": true,
+   "el": [
+    "div"
    ]
   },
   "input": {
@@ -87,17 +143,29 @@
    "el": [
     "input"
    ]
+  },
+  "numbers": {
+   "selector": ".atlas-slider__numbers",
+   "required": false,
+   "el": [
+    "div"
+   ]
   }
  },
  "a11y": {
   "role": "slider",
   "name": {
    "from": [
-    "text"
+    "text",
+    "aria-label"
    ]
   },
   "requiredAttrs": [],
   "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Moves between the two thumbs in a dual slider"
+   },
    {
     "keys": "Arrow keys",
     "action": "Step"
@@ -112,14 +180,22 @@
    }
   ],
   "wcag": [
+   "1.3.1",
    "1.4.11",
    "2.1.1",
+   "2.4.7",
    "2.5.7",
    "2.5.8",
    "4.1.2"
   ],
-  "minTarget": "24px (thumb 24px, 32px on coarse pointers)",
-  "notes": []
+  "minTarget": "24px (thumb 24px; 44px track box on coarse pointers)",
+  "notes": [
+   "Dual thumb: name the group with role=group and aria-labelledby, and give each range input its own aria-label or label; each thumb is one tab stop",
+   "aria-valuetext and the output take their unit from data-atlas-unit",
+   "The number inputs [data-atlas-slider-number] are the non-drag alternative for 2.5.7",
+   "Invalid shows on the thumb: pair it with a message through aria-describedby",
+   "Arrow Left and Right follow the reading direction on a horizontal slider; Up always increases"
+  ]
  },
  "tokens": [
   {

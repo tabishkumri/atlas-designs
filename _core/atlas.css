@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.76.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.77.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -5514,35 +5514,37 @@
 /* Atlas slider. Native <input type=range>. Dual thumb = two overlaid ranges, enhanced by JS. */
 @layer atlas.components {
   .atlas-slider {
+    --_to: to right;
     display: grid;
     gap: var(--atlas-density-space-px4);
     min-inline-size: 0;
   }
+  .atlas-slider:dir(rtl) { --_to: to left; }
   .atlas-slider__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--atlas-density-space-px12); }
   .atlas-slider__label { color: var(--atlas-component-slider-label-text); font-size: var(--atlas-typography-label-medium-size); line-height: var(--atlas-typography-label-medium-leading); letter-spacing: var(--atlas-typography-label-medium-tracking); }
   .atlas-slider__output { color: var(--atlas-component-slider-output-text); font-size: var(--atlas-typography-body-small-size); font-variant-numeric: tabular-nums; }
 
-  .atlas-slider__control { position: relative; min-block-size: var(--atlas-size-icon-lg); display: grid; align-items: center; }
+  .atlas-slider__control { position: relative; min-block-size: var(--atlas-size-target-min); display: grid; align-items: center; }
 
   .atlas-slider__input {
     --_track: var(--atlas-density-space-px4);
-    --_thumb: var(--atlas-size-icon-md);
+    --_thumb: var(--atlas-size-target-min);
     --_fill: 0%;
     appearance: none;
     box-sizing: border-box;
     inline-size: 100%;
-    block-size: max(var(--_thumb), var(--atlas-size-icon-lg));
+    block-size: max(var(--_thumb), var(--atlas-size-target-min));
     margin: 0;
     padding: 0;
     background: transparent;
     cursor: pointer;
   }
-  @media (pointer: coarse) { .atlas-slider__input { --_thumb: var(--atlas-size-icon-lg); block-size: var(--atlas-size-tap-target); } }
+  @media (pointer: coarse) { .atlas-slider__input { --_thumb: var(--atlas-size-target-min); block-size: var(--atlas-size-tap-target); } }
 
   .atlas-slider__input::-webkit-slider-runnable-track {
     block-size: var(--_track);
     border-radius: var(--atlas-radius-pill);
-    background: linear-gradient(to right, var(--atlas-component-slider-input-bg) var(--_fill), var(--atlas-color-border-input) var(--_fill));
+    background: linear-gradient(var(--_to), var(--atlas-component-slider-input-bg) var(--_fill), var(--atlas-color-border-input) var(--_fill));
   }
   .atlas-slider__input::-moz-range-track {
     block-size: var(--_track);
@@ -5552,7 +5554,7 @@
   .atlas-slider__input::-moz-range-progress {
     block-size: var(--_track);
     border-radius: var(--atlas-radius-pill);
-    background: var(--atlas-color-action-primary-bg);
+    background: var(--atlas-component-slider-input-bg);
   }
 
   .atlas-slider__input::-webkit-slider-thumb {
@@ -5563,8 +5565,8 @@
     margin-block-start: calc((var(--_track) - var(--_thumb)) / 2);
     border: var(--atlas-border-heavy) solid var(--atlas-color-bg-surface);
     border-radius: var(--atlas-radius-pill);
-    background: var(--atlas-color-action-primary-bg);
-    box-shadow: 0 0 0 var(--atlas-border-default) var(--atlas-color-action-primary-bg);
+    background: var(--atlas-component-slider-input-bg);
+    box-shadow: 0 0 0 var(--atlas-border-default) var(--atlas-component-slider-input-bg);
   }
   .atlas-slider__input::-moz-range-thumb {
     box-sizing: border-box;
@@ -5572,8 +5574,8 @@
     block-size: var(--_thumb);
     border: var(--atlas-border-heavy) solid var(--atlas-color-bg-surface);
     border-radius: var(--atlas-radius-pill);
-    background: var(--atlas-color-action-primary-bg);
-    box-shadow: 0 0 0 var(--atlas-border-default) var(--atlas-color-action-primary-bg);
+    background: var(--atlas-component-slider-input-bg);
+    box-shadow: 0 0 0 var(--atlas-border-default) var(--atlas-component-slider-input-bg);
   }
   .atlas-slider__input:hover::-webkit-slider-thumb { background: var(--atlas-color-action-primary-bg-hover); }
   .atlas-slider__input:active::-webkit-slider-thumb { background: var(--atlas-color-action-primary-bg-active); }
@@ -5592,15 +5594,19 @@
   /* Dual thumb: two ranges stacked. Only the thumbs take pointer events; the track belongs to a drawn rail. */
   .atlas-slider[data-range] .atlas-slider__control { display: block; }
   .atlas-slider[data-range] .atlas-slider__rail {
+    --_rail: var(--atlas-color-border-input);
+    --_rail-fill: var(--atlas-component-slider-input-bg);
     position: absolute;
-    inset-inline: calc(var(--atlas-size-icon-md) / 2);
+    inset-inline: calc(var(--atlas-size-target-min) / 2);
     inset-block-start: 50%;
     block-size: var(--atlas-density-space-px4);
     margin-block-start: calc(var(--atlas-density-space-px2) * -1);
     border-radius: var(--atlas-radius-pill);
-    background: linear-gradient(to right, var(--atlas-color-border-input) var(--_start, 0%), var(--atlas-color-action-primary-bg) var(--_start, 0%), var(--atlas-color-action-primary-bg) var(--_end, 100%), var(--atlas-color-border-input) var(--_end, 100%));
+    background: linear-gradient(var(--_to), var(--_rail) var(--_start, 0%), var(--_rail-fill) var(--_start, 0%), var(--_rail-fill) var(--_end, 100%), var(--_rail) var(--_end, 100%));
     pointer-events: none;
   }
+  .atlas-slider[data-range]:has(.atlas-slider__input:disabled) .atlas-slider__rail { --_rail: var(--atlas-color-bg-disabled); --_rail-fill: var(--atlas-color-border-subtle); }
+  .atlas-slider[data-range]:has(.atlas-slider__input[aria-invalid="true"], .atlas-slider__input:user-invalid) .atlas-slider__rail { --_rail-fill: var(--atlas-color-action-danger-bg); }
 
   .atlas-slider[data-range] .atlas-slider__input { position: absolute; inset: 0; pointer-events: none; }
   .atlas-slider[data-range] .atlas-slider__input:first-of-type { position: relative; }

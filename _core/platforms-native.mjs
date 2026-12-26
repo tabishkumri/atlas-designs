@@ -141,6 +141,12 @@ const ARIA_MAP = {
 };
 
 const COMPONENT_ROLE_MAP = {
+  slider: {
+    swift: 'Slider(value:in:step:) for one thumb, or Slider(value:in:) bound to a ClosedRange for the dual variant, each thumb with its own accessibilityLabel and accessibilityValue',
+    kotlin: 'Slider with SliderState for one thumb; RangeSlider for data-range, each thumb with its own contentDescription and stateDescription',
+    flutter: 'Slider for one thumb; RangeSlider for data-range, with Semantics(label: ..., value: ..., increasedValue: ..., decreasedValue: ...) on each thumb',
+    'react-native': 'a community slider package such as @react-native-community/slider; data-range as two sliders or a custom dual-thumb control, each thumb labelled with accessibilityLabel and accessibilityValue',
+  },
   select: {
     swift: 'Picker with .pickerStyle(.menu) for a single choice, and a List of rows with .isSelected for the open menu (UIKit: UIPickerView or a UIButton menu)',
     kotlin: 'ExposedDropdownMenuBox with ExposedDropdownMenuDefaults.TrailingIcon and DropdownMenuItem rows; for a multiple or size>1 list use a LazyColumn whose rows set Modifier.selectable(selected = ...)',

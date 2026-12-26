@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "notification-row",
- "atlas": "1.76.0",
+ "atlas": "1.77.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-notification-row",

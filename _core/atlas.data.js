@@ -8392,7 +8392,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-md",
    "l": "semantic",
    "t": "dimension",
-   "d": "20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar.",
+   "d": "20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, tag and toolbar.",
    "m": {
     "base": [
      "",
@@ -8404,7 +8404,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8524,7 +8524,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, time-picker and transfer-list.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, range-slider, rating, segmented-control, select, slider, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -19185,13 +19185,28 @@ window.ATLAS_DATA = {
      "part": "label",
      "selector": ".atlas-slider__label",
      "required": true,
-     "el": "label"
+     "el": [
+      "label",
+      "span"
+     ]
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-slider__header",
+     "required": true,
+     "el": "div"
     },
     {
      "part": "output",
      "selector": ".atlas-slider__output",
      "required": false,
      "el": "output"
+    },
+    {
+     "part": "control",
+     "selector": ".atlas-slider__control",
+     "required": true,
+     "el": "div"
     },
     {
      "part": "input",
@@ -19210,6 +19225,12 @@ window.ATLAS_DATA = {
      "selector": ".atlas-slider__number",
      "required": false,
      "el": "input"
+    },
+    {
+     "part": "numbers",
+     "selector": ".atlas-slider__numbers",
+     "required": false,
+     "el": "div"
     }
    ],
    "variants": {
@@ -19219,23 +19240,30 @@ window.ATLAS_DATA = {
    },
    "states": [
     {
-     "name": "disabled",
-     "how": ":disabled"
+     "name": "invalid",
+     "how": "[aria-invalid=\"true\"] or :user-invalid: the thumb takes the danger fill; pair it with the message through aria-describedby"
     },
     {
-     "name": "invalid",
-     "how": "[aria-invalid=\"true\"]"
+     "name": "disabled",
+     "how": ":disabled: disabled fill and thumb, not-allowed cursor"
     },
     {
      "name": "focus",
-     "how": ":focus-visible"
+     "how": ":focus-visible: the focus ring around the input"
+    },
+    {
+     "name": "hover",
+     "how": ":hover on the input: the thumb steps to the hover fill"
+    },
+    {
+     "name": "active",
+     "how": ":active on the input: the thumb steps to the pressed fill"
     }
    ],
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-heavy",
     "--atlas-color-action-danger-bg",
-    "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-bg-active",
     "--atlas-color-action-primary-bg-hover",
     "--atlas-color-bg-disabled",
@@ -19252,9 +19280,8 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px8",
     "--atlas-density-space-px96",
     "--atlas-radius-pill",
-    "--atlas-size-icon-lg",
-    "--atlas-size-icon-md",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-typography-body-small-size",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
@@ -19266,20 +19293,36 @@ window.ATLAS_DATA = {
      "slider"
     ],
     "aria": [
-     "aria-valuetext"
+     "aria-label",
+     "aria-labelledby",
+     "aria-valuetext",
+     "aria-describedby",
+     "aria-invalid"
     ],
     "wcag": [
+     "1.3.1",
      "1.4.11",
      "2.1.1",
+     "2.4.7",
      "2.5.7",
      "2.5.8",
      "4.1.2"
     ],
-    "dragAlternative": "Keyboard arrows, click on track, and optional numeric inputs [data-atlas-slider-number]",
-    "minTarget": "24px (thumb 24px, 32px on coarse pointers)",
-    "notes": []
+    "dragAlternative": "Keyboard arrows, and numeric inputs [data-atlas-slider-number] on a dual slider (2.5.7); the thumb pointer drag and, on a single slider, a click on the track",
+    "minTarget": "24px (thumb 24px; 44px track box on coarse pointers)",
+    "notes": [
+     "Dual thumb: name the group with role=group and aria-labelledby, and give each range input its own aria-label or label; each thumb is one tab stop",
+     "aria-valuetext and the output take their unit from data-atlas-unit",
+     "The number inputs [data-atlas-slider-number] are the non-drag alternative for 2.5.7",
+     "Invalid shows on the thumb: pair it with a message through aria-describedby",
+     "Arrow Left and Right follow the reading direction on a horizontal slider; Up always increases"
+    ]
    },
    "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves between the two thumbs in a dual slider"
+    },
     {
      "keys": "Arrow keys",
      "action": "Step"
@@ -19295,15 +19338,28 @@ window.ATLAS_DATA = {
    ],
    "events": [
     {
+     "name": "atlas:input",
+     "detail": "{ value, source }: as the value changes while dragging or typing; value is a number, or [min, max] with data-range"
+    },
+    {
      "name": "atlas:change",
-     "detail": "{value}"
+     "detail": "{ value, source }: when the value is committed; value is a number, or [min, max] with data-range"
     }
    ],
    "api": {
     "attributes": [
      "data-range",
      "data-atlas-unit",
-     "data-unit (deprecated, use data-atlas-unit)"
+     "data-unit (deprecated, use data-atlas-unit)",
+     "data-atlas-slider-number",
+     "data-slider-number (deprecated, use data-atlas-slider-number)",
+     "type",
+     "name",
+     "value",
+     "min",
+     "max",
+     "step",
+     "disabled"
     ]
    },
    "examples": [
@@ -19312,16 +19368,12 @@ window.ATLAS_DATA = {
      "html": "<div class=\"atlas-slider\" data-atlas-unit=\"%\">\n  <div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"vol\">Volume</label><output class=\"atlas-slider__output\" for=\"vol\">40%</output></div>\n  <div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"vol\" type=\"range\" min=\"0\" max=\"100\" value=\"40\"></div>\n</div>"
     },
     {
-     "title": "Single",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-slider\" data-atlas-unit=\"%\">\n    <div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"l1\">Volume</label>\n      <output class=\"atlas-slider__output\" for=\"l1\">40%</output></div>\n    <div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"l1\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" ></div>\n  </div>\n</div>"
-    },
-    {
      "title": "Dual thumb with numeric alternative",
-     "html": "<p class=\"atlas-field__hint\">2.5.7: the number inputs are the non-drag alternative.</p>\n<div class=\"atlas-slider\" data-range data-atlas-unit=\" EGP\">\n  <div class=\"atlas-slider__header\"><span class=\"atlas-slider__label\" id=\"pr\">Price range</span>\n    <output class=\"atlas-slider__output\"></output></div>\n  <div class=\"atlas-slider__control\" role=\"group\" aria-labelledby=\"pr\"><span class=\"atlas-slider__rail\" aria-hidden=\"true\"></span><input class=\"atlas-slider__input\" type=\"range\" min=\"0\" max=\"1000\" value=\"200\" aria-label=\"Minimum price\"><input class=\"atlas-slider__input\" type=\"range\" min=\"0\" max=\"1000\" value=\"700\" aria-label=\"Maximum price\"></div>\n  <div class=\"atlas-slider__numbers\"><input class=\"atlas-text-field atlas-slider__number\" type=\"number\" min=\"0\" max=\"1000\" data-atlas-slider-number=\"min\" aria-label=\"Minimum price value\"><span aria-hidden=\"true\">to</span><input class=\"atlas-text-field atlas-slider__number\" type=\"number\" min=\"0\" max=\"1000\" data-atlas-slider-number=\"max\" aria-label=\"Maximum price value\"></div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">Or type the two prices in the boxes to set the range exactly.</p>\n<div class=\"atlas-slider\" data-range data-atlas-unit=\" EGP\">\n  <div class=\"atlas-slider__header\"><span class=\"atlas-slider__label\" id=\"pr\">Price range</span>\n    <output class=\"atlas-slider__output\" for=\"pr-min pr-max\">200 EGP – 700 EGP</output></div>\n  <div class=\"atlas-slider__control\" role=\"group\" aria-labelledby=\"pr\"><span class=\"atlas-slider__rail\" aria-hidden=\"true\"></span><input class=\"atlas-slider__input\" id=\"pr-min\" name=\"price-min\" type=\"range\" min=\"0\" max=\"1000\" value=\"200\" aria-label=\"Minimum price\"><input class=\"atlas-slider__input\" id=\"pr-max\" name=\"price-max\" type=\"range\" min=\"0\" max=\"1000\" value=\"700\" aria-label=\"Maximum price\"></div>\n  <div class=\"atlas-slider__numbers\"><input class=\"atlas-text-field atlas-slider__number\" type=\"number\" min=\"0\" max=\"1000\" data-atlas-slider-number=\"min\" aria-label=\"Minimum price value\"><span aria-hidden=\"true\">to</span><input class=\"atlas-text-field atlas-slider__number\" type=\"number\" min=\"0\" max=\"1000\" data-atlas-slider-number=\"max\" aria-label=\"Maximum price value\"></div>\n</div>"
     },
     {
      "title": "States",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-slider\" data-atlas-unit=\"%\">\n    <div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"l2\">Disabled</label>\n      <output class=\"atlas-slider__output\" for=\"l2\">30%</output></div>\n    <div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"l2\" type=\"range\" min=\"0\" max=\"100\" value=\"30\" disabled></div>\n  </div>\n  <div class=\"atlas-slider\" data-atlas-unit=\"%\">\n    <div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"l3\">Invalid</label>\n      <output class=\"atlas-slider__output\" for=\"l3\">90%</output></div>\n    <div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"l3\" type=\"range\" min=\"0\" max=\"100\" value=\"90\" aria-invalid=\"true\"></div>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-slider\" data-atlas-unit=\"%\">\n    <div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"l2\">Disabled</label>\n      <output class=\"atlas-slider__output\" for=\"l2\">30%</output></div>\n    <div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"l2\" type=\"range\" min=\"0\" max=\"100\" value=\"30\" disabled></div>\n  </div>\n</div>"
     },
     {
      "title": "Invalid with a message",
@@ -19329,24 +19381,34 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Hover, active and focus",
-     "html": "<p class=\"atlas-field__hint\">Hover enlarges the thumb ring; dragging presses it. Tab to the sample to see the keyboard focus ring.</p>\n<div class=\"atlas-slider\" data-atlas-unit=\"%\">\n  <div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"sl-h\">Brightness</label>\n    <output class=\"atlas-slider__output\" for=\"sl-h\">60%</output></div>\n  <div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"sl-h\" type=\"range\" min=\"0\" max=\"100\" value=\"60\"></div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">Hover darkens the thumb fill; dragging presses it. Tab to the sample to see the focus ring.</p>\n<div class=\"atlas-slider\" data-atlas-unit=\"%\">\n  <div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"sl-h\">Brightness</label>\n    <output class=\"atlas-slider__output\" for=\"sl-h\">60%</output></div>\n  <div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"sl-h\" type=\"range\" min=\"0\" max=\"100\" value=\"60\"></div>\n</div>"
+    },
+    {
+     "title": "Dual thumb: disabled and invalid",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-slider\" data-range data-atlas-unit=\" EGP\">\n    <div class=\"atlas-slider__header\"><span class=\"atlas-slider__label\" id=\"sd-d\">Disabled range</span>\n      <output class=\"atlas-slider__output\" for=\"sd-dmin sd-dmax\">200 EGP – 700 EGP</output></div>\n    <div class=\"atlas-slider__control\" role=\"group\" aria-labelledby=\"sd-d\"><span class=\"atlas-slider__rail\" aria-hidden=\"true\"></span><input class=\"atlas-slider__input\" id=\"sd-dmin\" type=\"range\" min=\"0\" max=\"1000\" value=\"200\" aria-label=\"Minimum price\" disabled><input class=\"atlas-slider__input\" id=\"sd-dmax\" type=\"range\" min=\"0\" max=\"1000\" value=\"700\" aria-label=\"Maximum price\" disabled></div>\n  </div>\n  <div class=\"atlas-field\">\n    <div class=\"atlas-slider\" data-range data-atlas-unit=\" EGP\">\n      <div class=\"atlas-slider__header\"><span class=\"atlas-slider__label\" id=\"sd-i\">Invalid range</span>\n        <output class=\"atlas-slider__output\" for=\"sd-imin sd-imax\">900 EGP – 1000 EGP</output></div>\n      <div class=\"atlas-slider__control\" role=\"group\" aria-labelledby=\"sd-i\"><span class=\"atlas-slider__rail\" aria-hidden=\"true\"></span><input class=\"atlas-slider__input\" id=\"sd-imin\" type=\"range\" min=\"0\" max=\"1000\" value=\"900\" aria-label=\"Minimum price\" aria-invalid=\"true\" aria-describedby=\"sd-ierr\"><input class=\"atlas-slider__input\" id=\"sd-imax\" type=\"range\" min=\"0\" max=\"1000\" value=\"1000\" aria-label=\"Maximum price\" aria-invalid=\"true\" aria-describedby=\"sd-ierr\"></div>\n    </div>\n    <p class=\"atlas-field__error\" id=\"sd-ierr\">Above 800 EGP needs approval.</p>\n  </div>\n</div>"
     }
    ],
    "doDont": {
     "do": [
-     "Provide a numeric input for precise values"
+     "Provide a numeric input for precise values",
+     "Give the input a visible label and show the current value in an output"
     ],
     "dont": [
-     "Hide the current value"
+     "Hide the current value",
+     "Use it for exact numbers without a number input (data-atlas-slider-number)",
+     "Rely on the thumb colour alone to say invalid: show the message and wire it with aria-describedby"
     ]
    },
    "related": [
-    "number-field"
+    "number-field",
+    "range-slider"
    ],
    "ai": {
     "usageHints": [
-     "data-range uses two inputs and a rail",
-     "aria-valuetext carries units"
+     "data-range uses two inputs plus .atlas-slider__rail",
+     "Give each dual input its own aria-label and name the group with aria-labelledby",
+     "The number inputs need class=\"atlas-text-field atlas-slider__number\" and data-atlas-slider-number=\"min\" or \"max\"",
+     "data-atlas-unit feeds the output and aria-valuetext; for a word unit include the leading space: data-atlas-unit=\" EGP\""
     ],
     "whenToUse": "Approximate values in a range.",
     "whenNotToUse": "Exact numbers (number-field)."
@@ -36525,6 +36587,11 @@ window.ATLAS_DATA = {
    "version": "1.76.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.76.0: component review fixes for select (36). The chevron wrapper is required and the picker icon hides only inside it, so a wrapped select shows one chevron in Chrome and Edge; the filled and flush option fills move behind @supports not (appearance: base-select) so the styled open list keeps its hover and chosen fills; a new color.border.input-hover semantic role and select.control.border-hover component token (with a high-contrast override) make the hover outline visibly change; option rows use the target-minimum role with a 44px coarse-pointer rule; the control typography moves from heading-h6 to body-base; the open list height cap reads the px128 density token; states are written as selector plus prose (invalid, disabled, loading, hover, open) and the loading note covers the wrapper spinner and select cursor; keyboard adds Space toggle, Escape, Alt+ArrowDown, Ctrl/Shift+Arrow and Ctrl+A; WCAG adds 1.3.1, 2.1.1, 2.4.7 and 2.5.8; api.attributes carries the native select attributes into the core and four native contracts; the four native contracts map select to the platform picker and selected state; the open-list example lists real currencies, Sizes and Multiple have visible labels, wrapped multiple select and a hint, and the Basic, States and Multiple examples drop stray spaces; Do's and Don'ts and usage hints updated; the select visual baseline is refreshed."
+  },
+  {
+   "version": "1.77.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.77.0: component review fixes for slider (37). The thumb and control box hold the 24px target-minimum role with the 44px track box on coarse pointers; the dual rail is driven by custom properties and follows disabled and invalid through :has(); the thumb, fill and dual rail read the slider.input.bg component token; the numeric inputs no longer snap the slider to minimum when cleared and follow typing, restoring the box on blur; events split into atlas:input and atlas:change with { value, source }; the fill gradients follow writing direction with :dir(rtl); anatomy adds header, control and numbers and the label span form; aria-valuetext is written only when a unit is set; states are selector plus prose (invalid, disabled, focus, hover, active); wcag, aria and notes are extended; keyboard adds the dual Tab row; api.attributes carries the slider hooks and native range attributes; the four native contracts map slider to the platform slider and RangeSlider; examples drop the duplicate Single and add a dual disabled/invalid example, bind and prefill the dual output, add names and reword hints; token descriptions corrected; related links range-slider."
   }
  ],
  "colorPalettes": {

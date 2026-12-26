@@ -2507,7 +2507,7 @@
    "text": {
     "$type": "color",
     "$value": "{color.text.primary}",
-    "$description": "Slider label text and icon ink.",
+    "$description": "Slider label text.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-slider-label-text"
@@ -2519,7 +2519,7 @@
    "text": {
     "$type": "color",
     "$value": "{color.text.secondary}",
-    "$description": "Slider output text and icon ink.",
+    "$description": "Slider output text.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-slider-output-text"
@@ -2531,7 +2531,7 @@
    "bg": {
     "$type": "color",
     "$value": "{color.action.primary.bg}",
-    "$description": "Slider input fill.",
+    "$description": "Slider filled track, dual rail segment and thumb fill.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-slider-input-bg"

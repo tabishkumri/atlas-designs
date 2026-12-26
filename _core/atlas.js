@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.76.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.77.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -890,7 +890,8 @@ function init$12(root = document) {
 // Component: slider (Atlas.forms)
 // ==========================================================================
 // slider: fill percentage for single sliders; dual thumb (data-range) with two overlaid ranges, never crossing,
-// plus optional numeric inputs [data-slider-number="min|max"] as the non-drag alternative (WCAG 2.5.7).
+// plus optional numeric inputs [data-atlas-slider-number="min|max"] as the non-drag alternative (WCAG 2.5.7).
+// Events: atlas:input while moving, atlas:change on commit; detail { value, source }, value a number or [min, max] with data-range.
 
 const pct = (input, v = input.value) => {
   const min = Number(input.min || 0), max = Number(input.max || 100);
@@ -910,19 +911,21 @@ function init$11(root = document) {
     const control = host.querySelector('.atlas-slider__control') || host;
 
     const text = (v) => `${v}${unit}`;
+    // aria-valuetext only carries the unit; without a unit the native value is announced as usual.
+    const setValueText = (el, v) => { if (unit) el.setAttribute('aria-valuetext', text(v)); else el.removeAttribute('aria-valuetext'); };
     const render = () => {
       if (range) {
         const lo = Number(a.value), hi = Number(b.value);
         control.style.setProperty('--_start', `${pct(a)}%`);
         control.style.setProperty('--_end', `${pct(b)}%`);
-        a.setAttribute('aria-valuetext', text(lo));
-        b.setAttribute('aria-valuetext', text(hi));
+        setValueText(a, lo);
+        setValueText(b, hi);
         if (out) out.textContent = `${text(lo)} – ${text(hi)}`;
         if (numMin) numMin.value = a.value;
         if (numMax) numMax.value = b.value;
       } else {
         a.style.setProperty('--_fill', `${pct(a)}%`);
-        a.setAttribute('aria-valuetext', text(a.value));
+        setValueText(a, a.value);
         if (out) out.textContent = text(a.value);
       }
     };
@@ -930,25 +933,32 @@ function init$11(root = document) {
       if (!range) return;
       if (Number(a.value) > Number(b.value)) { if (src === a) a.value = b.value; else b.value = a.value; }
     };
-    const onInput = (e) => { clamp(e.target); render(); emit(host, 'change', { value: range ? [Number(a.value), Number(b.value)] : Number(a.value), source: 'slider' }); };
-    inputs.forEach((i) => i.addEventListener('input', onInput));
+    const value = () => (range ? [Number(a.value), Number(b.value)] : Number(a.value));
+    const onInput = (e) => { clamp(e.target); render(); emit(host, 'input', { value: value(), source: 'slider' }); };
+    const onChange = (e) => { clamp(e.target); render(); emit(host, 'change', { value: value(), source: 'slider' }); };
+    inputs.forEach((i) => { i.addEventListener('input', onInput); i.addEventListener('change', onChange); });
 
     const fromNumber = (target, num) => () => {
-      const v = Math.min(Number(target.max), Math.max(Number(target.min), Number(num.value)));
-      if (Number.isNaN(v)) return;
-      target.value = String(v);
+      const raw = String(num.value).trim();
+      if (raw === '') { render(); return; }            /* empty: keep the slider where it is */
+      const v = Number(raw);
+      if (!Number.isFinite(v)) { render(); return; }
+      const next = Math.min(Number(target.max), Math.max(Number(target.min), v));
+      if (String(next) === target.value) { render(); return; }
+      target.value = String(next);
       clamp(target);
       render();
       fireNative(target);
     };
+    const onNumberBlur = () => { render(); };          /* restore the box to the slider value if left empty */
     const nm = numMin && fromNumber(a, numMin), nx = numMax && fromNumber(b, numMax);
-    if (nm) numMin.addEventListener('change', nm);
-    if (nx) numMax.addEventListener('change', nx);
+    if (nm) { numMin.addEventListener('input', nm); numMin.addEventListener('change', nm); numMin.addEventListener('blur', onNumberBlur); }
+    if (nx) { numMax.addEventListener('input', nx); numMax.addEventListener('change', nx); numMax.addEventListener('blur', onNumberBlur); }
     render();
     return () => {
-      inputs.forEach((i) => i.removeEventListener('input', onInput));
-      if (nm) numMin.removeEventListener('change', nm);
-      if (nx) numMax.removeEventListener('change', nx);
+      inputs.forEach((i) => { i.removeEventListener('input', onInput); i.removeEventListener('change', onChange); });
+      if (nm) { numMin.removeEventListener('input', nm); numMin.removeEventListener('change', nm); numMin.removeEventListener('blur', onNumberBlur); }
+      if (nx) { numMax.removeEventListener('input', nx); numMax.removeEventListener('change', nx); numMax.removeEventListener('blur', onNumberBlur); }
     };
   });
 }
@@ -10768,7 +10778,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.76.0';
+const version = '1.77.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;
