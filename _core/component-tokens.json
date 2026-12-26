@@ -8578,6 +8578,26 @@
      }
     }
    }
+  },
+  "card-bg": {
+   "$type": "color",
+   "$value": "{color.bg.surface}",
+   "$description": "Card variant fill.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-quote-card-bg"
+    }
+   }
+  },
+  "card-border": {
+   "$type": "color",
+   "$value": "{color.border.default}",
+   "$description": "Card variant outline.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-quote-card-border"
+    }
+   }
   }
  },
  "sparkline": {

@@ -33469,6 +33469,14 @@ window.ATLAS_DATA = {
     {
      "name": "none",
      "how": "static: the quote, its mark and the caption never change state"
+    },
+    {
+     "name": "pull",
+     "how": "data-variant=\"pull\" centres the quote without the start bar at the heading-h2 size"
+    },
+    {
+     "name": "card",
+     "how": "data-variant=\"card\" puts the quote in a surface card with its outline"
     }
    ],
    "doDont": {
@@ -33505,10 +33513,9 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-heavy",
     "--atlas-border-none",
-    "--atlas-color-bg-surface",
-    "--atlas-color-border-default",
-    "--atlas-color-text-secondary",
     "--atlas-component-quote-caption-text",
+    "--atlas-component-quote-card-bg",
+    "--atlas-component-quote-card-border",
     "--atlas-component-quote-text-border",
     "--atlas-component-quote-text-text",
     "--atlas-density-space-px12",
@@ -33517,12 +33524,13 @@ window.ATLAS_DATA = {
     "--atlas-radius-surface",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
-    "--atlas-typography-code-base-tracking",
+    "--atlas-typography-heading-h2-leading",
+    "--atlas-typography-heading-h2-size",
+    "--atlas-typography-heading-h2-tracking",
     "--atlas-typography-quote-family",
     "--atlas-typography-quote-leading",
     "--atlas-typography-quote-size",
-    "--atlas-typography-quote-tracking",
-    "--atlas-typography-stat-leading"
+    "--atlas-typography-quote-tracking"
    ],
    "a11y": {
     "pattern": "figure with blockquote and figcaption",
@@ -33531,7 +33539,8 @@ window.ATLAS_DATA = {
     ],
     "aria": [],
     "wcag": [
-     "1.3.1"
+     "1.3.1",
+     "1.4.3"
     ],
     "notes": [
      "figure ties the quote to its attribution",
@@ -36951,7 +36960,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 847,
+   "componentTokens": 849,
    "contracts": 116
   }
  },
@@ -37793,6 +37802,11 @@ window.ATLAS_DATA = {
    "version": "2.42",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.42: component review fixes for prose (103 of 116). The header and footer read the prose ink token instead of the role; the footer takes the body-small leading; states read as prose and cover static, rhythm and footer; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.43",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.43: component review fixes for quote (104 of 116). Two new component tokens cover the card variant fill and outline (the cite reads the caption ink token); the pull variant moves from a body-small size on a stat leading to the heading-h2 size, leading and tracking; states read as prose and cover static, pull and card; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

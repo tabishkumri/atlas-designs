@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.42: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.43: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2078,6 +2078,8 @@
     --atlas-component-quote-text-text: var(--atlas-color-text-primary);
     --atlas-component-quote-text-border: var(--atlas-color-border-brand);
     --atlas-component-quote-caption-text: var(--atlas-color-text-secondary);
+    --atlas-component-quote-card-bg: var(--atlas-color-bg-surface);
+    --atlas-component-quote-card-border: var(--atlas-color-border-default);
     --atlas-component-sparkline-root-text: var(--atlas-color-text-primary);
     --atlas-component-sparkline-root-color: var(--atlas-color-dataviz-1);
     --atlas-component-sparkline-caption-text: var(--atlas-color-text-secondary);
@@ -9699,20 +9701,20 @@
   .atlas-quote__text { margin: 0; padding-inline-start: var(--atlas-density-space-px16); border-inline-start: var(--atlas-border-heavy) solid var(--atlas-component-quote-text-border); color: var(--atlas-component-quote-text-text); font-family: var(--atlas-typography-quote-family); font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-quote-tracking); }
   .atlas-quote__text > * + * { margin-block-start: var(--atlas-density-space-px12); }
   .atlas-quote__caption { padding-inline-start: calc(var(--atlas-density-space-px16) + var(--atlas-border-heavy)); color: var(--atlas-component-quote-caption-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
-  .atlas-quote__caption cite { font-style: italic; color: var(--atlas-color-text-secondary); }
+  .atlas-quote__caption cite { font-style: italic; color: var(--atlas-component-quote-caption-text); }
   .atlas-quote[data-variant="pull"] { align-items: center; text-align: center; }
   .atlas-quote[data-variant="pull"] .atlas-quote__text {
     padding: 0;
     border: var(--atlas-border-none);
-    font-size: var(--atlas-typography-body-small-size);
-    line-height: var(--atlas-typography-stat-leading);
-    letter-spacing: var(--atlas-typography-code-base-tracking);
+    font-size: var(--atlas-typography-heading-h2-size);
+    line-height: var(--atlas-typography-heading-h2-leading);
+    letter-spacing: var(--atlas-typography-heading-h2-tracking);
   }
   .atlas-quote[data-variant="pull"] .atlas-quote__caption { padding: 0; }
   .atlas-quote[data-variant="card"] {
     padding: var(--atlas-density-space-px20);
-    background: var(--atlas-color-bg-surface);
-    border: var(--atlas-border-default) solid var(--atlas-color-border-default);
+    background: var(--atlas-component-quote-card-bg);
+    border: var(--atlas-border-default) solid var(--atlas-component-quote-card-border);
     border-radius: var(--atlas-radius-surface);
   }
 }
