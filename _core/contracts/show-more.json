@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "show-more",
   "version": "1.0.0",
-  "atlas": "1.70.0",
+  "atlas": "1.71.0",
   "status": "stable",
   "description": "A details element whose summary carries the excerpt and the toggle, so long text opens and closes with no script.",
   "root": {

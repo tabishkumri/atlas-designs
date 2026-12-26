@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tree-view",
   "version": "1.0.0",
-  "atlas": "1.70.0",
+  "atlas": "1.71.0",
   "status": "stable",
   "description": "Hierarchical tree (APG): roving focus, expand/collapse with -aware arrows, typeahead, single selection.",
   "root": {

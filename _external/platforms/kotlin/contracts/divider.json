@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "divider",
- "atlas": "1.70.0",
+ "atlas": "1.71.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-divider",

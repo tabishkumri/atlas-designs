@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.70.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.71.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1482,8 +1482,15 @@
     --atlas-component-passkey-button-status-text: var(--atlas-color-text-secondary);
     --atlas-component-passkey-button-status-text-pending: var(--atlas-color-text-primary);
     --atlas-component-passkey-button-status-text-verified: var(--atlas-color-status-success-text);
+    --atlas-component-passkey-button-status-text-failed: var(--atlas-color-status-danger-text);
     --atlas-component-radio-group-input-bg: var(--atlas-color-bg-surface);
-    --atlas-component-radio-group-input-text: var(--atlas-color-action-primary-bg);
+    --atlas-component-radio-group-input-border: var(--atlas-color-border-input);
+    --atlas-component-radio-group-input-border-hover: var(--atlas-color-border-strong);
+    --atlas-component-radio-group-input-border-checked: var(--atlas-color-action-primary-bg);
+    --atlas-component-radio-group-input-border-invalid: var(--atlas-color-border-danger);
+    --atlas-component-radio-group-input-bg-disabled: var(--atlas-color-bg-disabled);
+    --atlas-component-radio-group-input-border-disabled: var(--atlas-color-border-subtle);
+    --atlas-component-radio-group-input-dot-disabled: var(--atlas-color-text-disabled);
     --atlas-component-radio-group-legend-text: var(--atlas-color-text-primary);
     --atlas-component-range-slider-root-fill: var(--atlas-color-action-primary-bg);
     --atlas-component-range-slider-root-rail: var(--atlas-color-border-input);
@@ -5348,7 +5355,7 @@
   .atlas-radio-group[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; gap: var(--atlas-density-gap-stack) var(--atlas-density-space-px24); }
   .atlas-radio-group__legend { padding: 0; margin-block-end: var(--atlas-density-space-px4); color: var(--atlas-component-radio-group-legend-text); font-size: var(--atlas-typography-label-medium-size); line-height: var(--atlas-typography-label-medium-leading); letter-spacing: var(--atlas-typography-label-medium-tracking); }
 
-  .atlas-radio-group__item { display: flex; align-items: flex-start; gap: var(--atlas-density-space-px8); min-block-size: var(--atlas-size-icon-lg); color: var(--atlas-color-text-primary); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); cursor: pointer; }
+  .atlas-radio-group__item { display: flex; align-items: flex-start; gap: var(--atlas-density-space-px8); min-block-size: var(--atlas-size-target-min); color: var(--atlas-color-text-primary); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); cursor: pointer; }
   @media (pointer: coarse) { .atlas-radio-group__item { min-block-size: var(--atlas-size-tap-target); align-items: center; } }
 
   .atlas-radio-group__input {
@@ -5358,31 +5365,32 @@
     box-sizing: border-box;
     inline-size: var(--atlas-size-icon-sm);
     block-size: var(--atlas-size-icon-sm);
-    margin: calc((var(--atlas-typography-quote-leading) - var(--atlas-size-icon-sm)) / 2) 0 0;
-    border: var(--atlas-border-emphasis) solid var(--atlas-color-border-input);
+    margin-block: calc((var(--atlas-typography-body-base-leading) - var(--atlas-size-icon-sm)) / 2) 0;
+    margin-inline: 0;
+    border: var(--atlas-border-emphasis) solid var(--atlas-component-radio-group-input-border);
     border-radius: var(--atlas-radius-pill);
     background: var(--atlas-component-radio-group-input-bg);
-    color: var(--atlas-component-radio-group-input-text);
+    color: var(--atlas-component-radio-group-input-border-checked);
     cursor: inherit;
   }
-  .atlas-radio-group__item:hover .atlas-radio-group__input:not(:disabled) { border-color: var(--atlas-color-border-strong); }
+  .atlas-radio-group__item:hover .atlas-radio-group__input:not(:checked, :disabled, [aria-invalid="true"], :user-invalid) { border-color: var(--atlas-component-radio-group-input-border-hover); }
   .atlas-radio-group__input::before {
     content: "";
     position: absolute;
-    inset: var(--atlas-density-space-px2);
+    inset: var(--atlas-border-emphasis);
     border-radius: var(--atlas-radius-pill);
     background: currentColor;
     transform: scale(0);
     transition: transform var(--atlas-motion-duration-fast) var(--atlas-motion-easing-decelerate);
   }
   /* Checked: thick primary ring plus inner dot. Shape change, not just colour. */
-  .atlas-radio-group__input:checked { border-color: var(--atlas-color-action-primary-bg); }
+  .atlas-radio-group__input:checked { border-color: var(--atlas-component-radio-group-input-border-checked); }
   .atlas-radio-group__input:checked::before { transform: scale(1); }
-  .atlas-radio-group__input:is([aria-invalid="true"], :user-invalid):not(:checked) { border-color: var(--atlas-color-action-danger-bg); }
+  .atlas-radio-group__input:is([aria-invalid="true"], :user-invalid):not(:checked) { border-color: var(--atlas-component-radio-group-input-border-invalid); }
   .atlas-radio-group__input:disabled {
-    background: var(--atlas-color-bg-disabled);
-    border-color: var(--atlas-color-border-subtle);
-    color: var(--atlas-color-text-disabled);
+    background: var(--atlas-component-radio-group-input-bg-disabled);
+    border-color: var(--atlas-component-radio-group-input-border-disabled);
+    color: var(--atlas-component-radio-group-input-dot-disabled);
     cursor: not-allowed;
   }
   .atlas-radio-group__item:has(.atlas-radio-group__input:disabled) { color: var(--atlas-color-text-disabled); cursor: not-allowed; }
@@ -6074,7 +6082,7 @@
   .atlas-passkey-button__status:empty { display: none; }
   atlas-passkey-button[data-atlas-state="pending"] .atlas-passkey-button__status { color: var(--atlas-component-passkey-button-status-text-pending); }
   atlas-passkey-button[data-atlas-state="verified"] .atlas-passkey-button__status { color: var(--atlas-component-passkey-button-status-text-verified); }
-  atlas-passkey-button[data-atlas-state="failed"] .atlas-passkey-button__status { color: var(--atlas-color-action-danger-text); }
+  atlas-passkey-button[data-atlas-state="failed"] .atlas-passkey-button__status { color: var(--atlas-component-passkey-button-status-text-failed); }
 
   .atlas-passkey-button__fallback { margin: 0; max-inline-size: var(--atlas-container-prose); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-passkey-button__fallback[hidden] { display: none; }

@@ -36,19 +36,26 @@ function init$Z(root = document) {
       form.noValidate = true; // we show our own messages; server validation still applies
       const onSubmit = (e) => {
         const items = [];
+        const seenRadios = new Set();
         for (const c of form.elements) {
           if (!c.willValidate || c.checkValidity()) {
             const f = c.closest && c.closest('.atlas-field');
             if (f && c.checkValidity && c.checkValidity()) { const er = f.querySelector('.atlas-field__error'); if (er && hasHook$1(f, 'validate')) { er.hidden = true; er.textContent = ''; } }
             continue;
           }
+          c.setAttribute('aria-invalid', 'true');
+          // A radio group is one choice: one error row for the group, linking to its first radio.
+          if (c.type === 'radio' && c.name) {
+            if (seenRadios.has(c.name)) continue;
+            seenRadios.add(c.name);
+          }
           const f = c.closest('.atlas-field');
           const er = f && f.querySelector('.atlas-field__error');
           const msg = (f && hook$1(f, 'error-message')) || c.validationMessage;
           if (er) { er.textContent = msg; er.hidden = false; }
-          c.setAttribute('aria-invalid', 'true');
           if (!c.id) c.id = uid('atlas-control');
-          const lab = (f && f.querySelector('.atlas-field__label')) || (c.labels && c.labels[0]);
+          let lab = (f && f.querySelector('.atlas-field__label')) || (c.labels && c.labels[0]);
+          if (c.type === 'radio') { const fs = c.closest('fieldset'); const lg = fs && fs.querySelector('legend'); if (lg) lab = lg; }
           items.push({ id: c.id, label: lab ? lab.textContent.replace(/\*|\(.*?\)/g, '').trim() : c.name, message: msg });
         }
         if (!items.length) { box.hidden = true; return; }

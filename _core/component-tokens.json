@@ -2193,7 +2193,7 @@
       "text": {
         "$type": "color",
         "$value": "{color.text.secondary}",
-        "$description": "Passkey button status text and icon ink.",
+        "$description": "Passkey button status text.",
         "$extensions": {
           "atlas": {
             "cssVar": "--atlas-component-passkey-button-status-text"
@@ -2203,7 +2203,7 @@
       "text-pending": {
         "$type": "color",
         "$value": "{color.text.primary}",
-        "$description": "Passkey button status text pending.",
+        "$description": "Passkey button status text in the pending state.",
         "$extensions": {
           "atlas": {
             "cssVar": "--atlas-component-passkey-button-status-text-pending"
@@ -2213,10 +2213,20 @@
       "text-verified": {
         "$type": "color",
         "$value": "{color.status.success.text}",
-        "$description": "Passkey button status text verified.",
+        "$description": "Passkey button status text in the verified state.",
         "$extensions": {
           "atlas": {
             "cssVar": "--atlas-component-passkey-button-status-text-verified"
+          }
+        }
+      },
+      "text-failed": {
+        "$type": "color",
+        "$value": "{color.status.danger.text}",
+        "$description": "Passkey button status text in the failed state.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-passkey-button-status-text-failed"
           }
         }
       }
@@ -2227,20 +2237,80 @@
       "bg": {
         "$type": "color",
         "$value": "{color.bg.surface}",
-        "$description": "Radio group input fill.",
+        "$description": "Radio circle fill when unchecked.",
         "$extensions": {
           "atlas": {
             "cssVar": "--atlas-component-radio-group-input-bg"
           }
         }
       },
-      "text": {
+      "border": {
         "$type": "color",
-        "$value": "{color.action.primary.bg}",
-        "$description": "Radio group input text and icon ink.",
+        "$value": "{color.border.input}",
+        "$description": "Radio ring colour.",
         "$extensions": {
           "atlas": {
-            "cssVar": "--atlas-component-radio-group-input-text"
+            "cssVar": "--atlas-component-radio-group-input-border"
+          }
+        }
+      },
+      "border-hover": {
+        "$type": "color",
+        "$value": "{color.border.strong}",
+        "$description": "Radio ring colour on hover.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-radio-group-input-border-hover"
+          }
+        }
+      },
+      "border-checked": {
+        "$type": "color",
+        "$value": "{color.action.primary.bg}",
+        "$description": "Checked radio ring and dot colour.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-radio-group-input-border-checked"
+          }
+        }
+      },
+      "border-invalid": {
+        "$type": "color",
+        "$value": "{color.border.danger}",
+        "$description": "Radio ring colour when invalid.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-radio-group-input-border-invalid"
+          }
+        }
+      },
+      "bg-disabled": {
+        "$type": "color",
+        "$value": "{color.bg.disabled}",
+        "$description": "Radio fill when disabled.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-radio-group-input-bg-disabled"
+          }
+        }
+      },
+      "border-disabled": {
+        "$type": "color",
+        "$value": "{color.border.subtle}",
+        "$description": "Radio ring colour when disabled.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-radio-group-input-border-disabled"
+          }
+        }
+      },
+      "dot-disabled": {
+        "$type": "color",
+        "$value": "{color.text.disabled}",
+        "$description": "Radio dot colour when disabled.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-radio-group-input-dot-disabled"
           }
         }
       }
@@ -2249,7 +2319,7 @@
       "text": {
         "$type": "color",
         "$value": "{color.text.primary}",
-        "$description": "Radio group legend text and icon ink.",
+        "$description": "Radio group legend text.",
         "$extensions": {
           "atlas": {
             "cssVar": "--atlas-component-radio-group-legend-text"

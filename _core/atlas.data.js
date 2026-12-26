@@ -8388,7 +8388,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, list, media, menubar, navbar, number-field, page-header, pagination, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -8508,7 +8508,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-target-min",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, time-picker and transfer-list.",
+   "d": "24px absolute minimum target size role (WCAG 2.2). Used by error-summary, filter-bar, icon-button, inline-edit, listbox, password-field, radio-group, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -17391,34 +17391,38 @@ window.ATLAS_DATA = {
    },
    "states": [
     {
+     "name": "checking",
+     "how": "[data-atlas-state=\"checking\"]: the default before detection resolves; the button is shown and waits"
+    },
+    {
      "name": "supported",
-     "how": "[data-atlas-state=\"supported\"]"
+     "how": "[data-atlas-state=\"supported\"]: the browser has WebAuthn and the button is offered"
     },
     {
      "name": "unsupported",
-     "how": "[data-atlas-state=\"unsupported\"]"
+     "how": "[data-atlas-state=\"unsupported\"]: the button is hidden and the fallback line takes its place"
     },
     {
      "name": "pending",
-     "how": "[data-atlas-state=\"pending\"]"
+     "how": "[data-atlas-state=\"pending\"]: the button keeps focus with aria-busy and aria-disabled, the .atlas-button spinner shows and the status reads Waiting for your passkey…"
     },
     {
      "name": "verified",
-     "how": "[data-atlas-state=\"verified\"]"
+     "how": "[data-atlas-state=\"verified\"]: the status line reads Verified in the success colour"
     },
     {
      "name": "failed",
-     "how": "[data-atlas-state=\"failed\"]"
+     "how": "[data-atlas-state=\"failed\"]: the status line shows the error message in the danger colour"
     },
     {
      "name": "disabled",
-     "how": ".atlas-passkey-button__action[disabled]"
+     "how": ".atlas-passkey-button__action[disabled] or disabled on the host: the button's disabled look; it cannot be pressed"
     }
    ],
    "tokens": [
-    "--atlas-color-action-danger-text",
     "--atlas-color-text-secondary",
     "--atlas-component-passkey-button-status-text",
+    "--atlas-component-passkey-button-status-text-failed",
     "--atlas-component-passkey-button-status-text-pending",
     "--atlas-component-passkey-button-status-text-verified",
     "--atlas-container-prose",
@@ -17428,8 +17432,9 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-small-size"
    ],
    "a11y": {
-    "pattern": "Native button; the ceremony is the browser's, the states are the page's",
+    "pattern": "Button with a polite live-region status message; the ceremony is the browser's, the states are the page's",
     "roles": [
+     "button",
      "status"
     ],
     "aria": [
@@ -17439,17 +17444,23 @@ window.ATLAS_DATA = {
     ],
     "wcag": [
      "1.3.1",
+     "1.4.1",
+     "1.4.11",
      "2.1.1",
      "2.4.7",
+     "2.5.3",
+     "2.5.8",
      "3.3.1",
+     "4.1.2",
      "4.1.3"
     ],
-    "minTarget": "44px",
+    "minTarget": "24px floor (40px at md, 32px sm, 48px lg; 44px on coarse pointers)",
     "notes": [
      "The button is a real button: Enter and Space activate it, it takes the ordinary focus ring, and it carries the button's own 44px target on a coarse pointer.",
-     "Where the browser has no WebAuthn the button is not offered: the fallback sentence takes its place and names the way in that works, so nobody presses a control that cannot work.",
-     "The status line is a polite live region and is empty until there is something to say, so the page does not announce anything on load.",
+     "Where the browser has no WebAuthn the button is not offered: the fallback sentence takes its place, is the live region that announces the state, and names the way in that works, so nobody presses a control that cannot work.",
+     "The status line is a polite live region and is empty until there is something to say, so the page does not announce anything on load. The fallback line (.atlas-passkey-button__fallback) carries role=status for the unsupported state, not the root.",
      "Pending sets aria-busy and aria-disabled on the button rather than removing it, so focus stays where the person put it.",
+     "An authored data-atlas-state in the markup wins over detection; detection only fills in the default when none is set or the state is checking.",
      "The browser draws its own passkey sheet: do not put a password or a code field behind this button as a substitute."
     ]
    },
@@ -17478,6 +17489,13 @@ window.ATLAS_DATA = {
      "data-atlas-state",
      "data-atlas-label-action",
      "data-atlas-label-fallback",
+     "data-atlas-label-status-pending",
+     "data-atlas-label-status-verified",
+     "data-atlas-label-status-failed",
+     "data-atlas-conditional",
+     "aria-label",
+     "aria-busy",
+     "aria-disabled",
      "disabled"
     ],
     "properties": [
@@ -17496,11 +17514,19 @@ window.ATLAS_DATA = {
     },
     {
      "title": "No WebAuthn: the fallback, as a server can render it",
-     "html": "<atlas-passkey-button data-atlas-state=\"unsupported\">\n  <button type=\"button\" class=\"atlas-button atlas-passkey-button__action\" data-variant=\"primary\">Sign in with a passkey</button>\n</atlas-passkey-button>"
+     "html": "<atlas-passkey-button data-atlas-state=\"unsupported\">\n  <button type=\"button\" class=\"atlas-button atlas-passkey-button__action\" data-variant=\"primary\">Sign in with a passkey</button>\n  <p class=\"atlas-passkey-button__fallback\">This browser cannot use a passkey. <a href=\"#code\">Sign in with a one-time code</a>.</p>\n</atlas-passkey-button>"
     },
     {
      "title": "Pending and verified, set by the page as the ceremony moves",
      "html": "<div class=\"atlas-stack\" data-gap=\"2\">\n  <atlas-passkey-button data-atlas-state=\"pending\">\n    <button type=\"button\" class=\"atlas-button atlas-passkey-button__action\" data-variant=\"primary\">Sign in with a passkey</button>\n  </atlas-passkey-button>\n  <atlas-passkey-button data-atlas-state=\"verified\">\n    <button type=\"button\" class=\"atlas-button atlas-passkey-button__action\" data-variant=\"primary\">Sign in with a passkey</button>\n  </atlas-passkey-button>\n  <p class=\"atlas-type-body-sm atlas-color-secondary\">A page sets the state: pending while the sheet is open, verified when the server confirms the signature, failed and reset() after a dismissal.</p>\n</div>"
+    },
+    {
+     "title": "Failed, try again",
+     "html": "<atlas-passkey-button data-atlas-state=\"failed\">\n  <button type=\"button\" class=\"atlas-button atlas-passkey-button__action\" data-variant=\"primary\">Sign in with a passkey</button>\n</atlas-passkey-button>"
+    },
+    {
+     "title": "Translated labels",
+     "html": "<atlas-passkey-button lang=\"es\" data-atlas-label-action=\"Inicia sesion con una llave de acceso\" data-atlas-label-fallback=\"Este navegador no puede usar una llave de acceso. Inicia sesion con un codigo de un solo uso.\" data-atlas-label-status-pending=\"Esperando tu llave de acceso…\" data-atlas-label-status-verified=\"Verificado\" data-atlas-label-status-failed=\"No funciono. Intentalo de nuevo o usa un codigo de un solo uso.\">\n  <button type=\"button\" class=\"atlas-button atlas-passkey-button__action\" data-variant=\"primary\">Inicia sesion con una llave de acceso</button>\n</atlas-passkey-button>"
     }
    ],
    "doDont": {
@@ -17517,8 +17543,8 @@ window.ATLAS_DATA = {
    },
    "related": [
     "button",
-    "pin-input",
-    "alert-dialog"
+    "password-field",
+    "pin-input"
    ],
    "ai": {
     "whenToUse": "Signing in, unlocking an app, or approving a transaction with a passkey or the device's own biometric.",
@@ -17526,7 +17552,9 @@ window.ATLAS_DATA = {
     "usageHints": [
      "The component asks the browser two questions on load and nothing else: WebAuthn present, and conditional mediation available.",
      "It dispatches atlas:passkey and stops; navigator.credentials.get() is the page's call with the server's challenge.",
-     "data-atlas-state in the markup skips the check: a server that already knows can render the answer."
+     "data-atlas-state in the markup skips the check: a server that already knows can render the answer; an authored state wins over detection.",
+     "data-atlas-label-action names the button the script creates; an authored button keeps its own text.",
+     "Add the fallback paragraph to the markup so the no-JavaScript case still shows it."
     ]
    }
   },
@@ -17582,49 +17610,55 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "checked",
-     "how": ":checked"
+     "how": ":checked: the checked radio shows a filled primary dot inside a primary ring (a shape change, not colour alone)"
     },
     {
      "name": "invalid",
-     "how": "[aria-invalid=\"true\"]"
+     "how": "aria-invalid=\"true\" on the input, or :user-invalid: a danger ring on every unchecked radio; choosing one clears it"
     },
     {
      "name": "disabled",
-     "how": ":disabled"
+     "how": ":disabled: the radio and its label dim and cannot be changed"
+    },
+    {
+     "name": "hover",
+     "how": ".atlas-radio-group__item:hover .atlas-radio-group__input:not(:checked, :disabled, [aria-invalid=\"true\"], :user-invalid): a stronger ring on an unchecked, enabled radio"
+    },
+    {
+     "name": "focus",
+     "how": ":focus-visible on the input: the shared focus ring"
     }
    ],
    "tokens": [
     "--atlas-border-emphasis",
     "--atlas-border-none",
-    "--atlas-color-action-danger-bg",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-bg-disabled",
-    "--atlas-color-border-input",
-    "--atlas-color-border-strong",
-    "--atlas-color-border-subtle",
     "--atlas-color-text-disabled",
     "--atlas-color-text-primary",
     "--atlas-component-radio-group-input-bg",
-    "--atlas-component-radio-group-input-text",
+    "--atlas-component-radio-group-input-bg-disabled",
+    "--atlas-component-radio-group-input-border",
+    "--atlas-component-radio-group-input-border-checked",
+    "--atlas-component-radio-group-input-border-disabled",
+    "--atlas-component-radio-group-input-border-hover",
+    "--atlas-component-radio-group-input-border-invalid",
+    "--atlas-component-radio-group-input-dot-disabled",
     "--atlas-component-radio-group-legend-text",
     "--atlas-density-gap-control",
     "--atlas-density-gap-stack",
-    "--atlas-density-space-px2",
     "--atlas-density-space-px24",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-decelerate",
     "--atlas-radius-pill",
-    "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
+    "--atlas-size-target-min",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
-    "--atlas-typography-label-medium-tracking",
-    "--atlas-typography-quote-leading"
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "Native radio group",
@@ -17632,20 +17666,34 @@ window.ATLAS_DATA = {
      "radio",
      "group"
     ],
+    "aria": [
+     "aria-describedby",
+     "aria-invalid"
+    ],
     "wcag": [
      "1.3.1",
+     "1.4.1",
      "1.4.11",
      "2.1.1",
+     "2.4.7",
      "2.5.8",
      "3.3.2",
      "4.1.2"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-     "Do not add role=radiogroup on the fieldset."
+     "Do not add role=radiogroup on the fieldset.",
+     "The group's name is the <legend>, which must be the first child of the fieldset; each radio's name is the text of its own <label>.",
+     "All radios in one group share a name attribute; without it every radio is its own tab stop and arrow keys do not move between them.",
+     "One radio is a tab stop (the checked one, or the first when none is checked); arrow keys move and select inside the group.",
+     "Put aria-invalid=\"true\" on every radio in the group (the CSS follows [aria-invalid=\"true\"] and :user-invalid on the input), and link the error message with aria-describedby on the fieldset pointing at the .atlas-field__error paragraph."
     ]
    },
    "keyboard": [
+    {
+     "keys": "Tab / Shift+Tab",
+     "action": "Move into the group to the checked radio (or the first when none is checked), and out again"
+    },
     {
      "keys": "Arrow keys",
      "action": "Move and select (native)"
@@ -17662,32 +17710,35 @@ window.ATLAS_DATA = {
      "html": "<fieldset class=\"atlas-radio-group\">\n  <legend class=\"atlas-radio-group__legend\">Plan</legend>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"plan\" value=\"a\" checked><span class=\"atlas-radio-group__label\">Basic</span></label>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"plan\" value=\"b\"><span class=\"atlas-radio-group__label\">Pro</span></label>\n</fieldset>"
     },
     {
-     "title": "Vertical",
-     "html": "<div class=\"atlas-stack\">\n  <fieldset class=\"atlas-radio-group\" >\n    <legend class=\"atlas-radio-group__legend\">Plan</legend><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"r1\" value=\"a\" checked><span class=\"atlas-radio-group__label\">Basic</span></label><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"r1\" value=\"b\" ><span class=\"atlas-radio-group__label\">Pro</span></label><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"r1\" value=\"c\" ><span class=\"atlas-radio-group__label\">Team</span></label></fieldset>\n</div>"
+     "title": "With a hint",
+     "html": "<p class=\"atlas-field__hint\" id=\"plan-hint\">You can change plan at any time.</p>\n<fieldset class=\"atlas-radio-group\" aria-describedby=\"plan-hint\">\n  <legend class=\"atlas-radio-group__legend\">Plan</legend>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"plan-hint\" value=\"a\" checked><span class=\"atlas-radio-group__label\">Basic</span></label>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"plan-hint\" value=\"b\"><span class=\"atlas-radio-group__label\">Pro</span></label>\n</fieldset>"
     },
     {
      "title": "Horizontal",
-     "html": "<div class=\"atlas-stack\">\n  <fieldset class=\"atlas-radio-group\" data-orientation=\"horizontal\" >\n    <legend class=\"atlas-radio-group__legend\">Subscribe?</legend><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"r2\" value=\"y\" checked><span class=\"atlas-radio-group__label\">Yes</span></label><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"r2\" value=\"n\" ><span class=\"atlas-radio-group__label\">No</span></label></fieldset>\n</div>"
+     "html": "<fieldset class=\"atlas-radio-group\" data-orientation=\"horizontal\">\n  <legend class=\"atlas-radio-group__legend\">Subscribe?</legend>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"subscribe\" value=\"y\" checked><span class=\"atlas-radio-group__label\">Yes</span></label>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"subscribe\" value=\"n\"><span class=\"atlas-radio-group__label\">No</span></label>\n</fieldset>"
     },
     {
      "title": "States",
-     "html": "<div class=\"atlas-stack\">\n  <fieldset class=\"atlas-radio-group\" >\n    <legend class=\"atlas-radio-group__legend\">Disabled</legend><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"r3\" value=\"a\" disabled><span class=\"atlas-radio-group__label\">Option A</span></label><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"r3\" value=\"b\" disabled checked><span class=\"atlas-radio-group__label\">Option B (disabled, checked)</span></label></fieldset>\n  <fieldset class=\"atlas-radio-group\" >\n    <legend class=\"atlas-radio-group__legend\">Invalid, choose one</legend><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"r4\" value=\"a\" aria-invalid=\"true\" required><span class=\"atlas-radio-group__label\">Option A</span></label><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"r4\" value=\"b\" aria-invalid=\"true\"><span class=\"atlas-radio-group__label\">Option B</span></label></fieldset>\n</div>"
+     "html": "<div class=\"atlas-stack\" data-gap=\"3\">\n  <fieldset class=\"atlas-radio-group\">\n    <legend class=\"atlas-radio-group__legend\">Disabled</legend>\n    <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rg-state-disabled\" value=\"a\" disabled><span class=\"atlas-radio-group__label\">Option A</span></label>\n    <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rg-state-disabled\" value=\"b\" disabled checked><span class=\"atlas-radio-group__label\">Option B (disabled, checked)</span></label>\n  </fieldset>\n  <fieldset class=\"atlas-radio-group\">\n    <legend class=\"atlas-radio-group__legend\">Invalid, choose one</legend>\n    <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rg-state-invalid\" value=\"a\" aria-invalid=\"true\" required><span class=\"atlas-radio-group__label\">Option A</span></label>\n    <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rg-state-invalid\" value=\"b\" aria-invalid=\"true\" required><span class=\"atlas-radio-group__label\">Option B</span></label>\n  </fieldset>\n</div>"
     },
     {
      "title": "Invalid with a message",
-     "html": "<fieldset class=\"atlas-radio-group\" aria-describedby=\"rg-i-err\">\n  <legend class=\"atlas-radio-group__legend\">Contact me by</legend><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rgi\" value=\"e\" aria-invalid=\"true\" required><span class=\"atlas-radio-group__label\">Email</span></label><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rgi\" value=\"p\" aria-invalid=\"true\"><span class=\"atlas-radio-group__label\">Phone</span></label>\n  <p class=\"atlas-field__error\" id=\"rg-i-err\">Choose a contact method.</p></fieldset>"
+     "html": "<fieldset class=\"atlas-radio-group\" aria-describedby=\"rg-i-err\">\n  <legend class=\"atlas-radio-group__legend\">Contact me by</legend>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rgi\" value=\"e\" aria-invalid=\"true\" required><span class=\"atlas-radio-group__label\">Email</span></label>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rgi\" value=\"p\" aria-invalid=\"true\" required><span class=\"atlas-radio-group__label\">Phone</span></label>\n  <p class=\"atlas-field__error\" id=\"rg-i-err\">Choose a contact method.</p>\n</fieldset>"
     },
     {
-     "title": "Hover, active and focus",
-     "html": "<p class=\"atlas-field__hint\">Hovering an option darkens its ring. Tab to the sample to see the keyboard focus ring.</p>\n<fieldset class=\"atlas-radio-group\">\n  <legend class=\"atlas-radio-group__legend\">Plan</legend><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rgh\" value=\"a\" checked><span class=\"atlas-radio-group__label\">Basic</span></label><label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rgh\" value=\"b\"><span class=\"atlas-radio-group__label\">Pro</span></label></fieldset>"
+     "title": "Hover and focus",
+     "html": "<fieldset class=\"atlas-radio-group\">\n  <legend class=\"atlas-radio-group__legend\">Plan</legend>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rgh\" value=\"a\" checked><span class=\"atlas-radio-group__label\">Basic</span></label>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"rgh\" value=\"b\"><span class=\"atlas-radio-group__label\">Pro</span></label>\n</fieldset>"
     }
    ],
    "doDont": {
     "do": [
-     "Preselect a safe default when one exists"
+     "Put each radio's input and its label text inside one <label> so the text names the option and the whole row is clickable",
+     "Wrap the group in a fieldset whose legend names the choice, and preselect a safe default when one exists"
     ],
     "dont": [
-     "Use for more than 7 options (select)"
+     "Use for more than 7 options (select)",
+     "Use for an instant on/off setting (switch)",
+     "Give the radios in one group different name values: a group submits one value"
     ]
    },
    "related": [
@@ -17699,6 +17750,11 @@ window.ATLAS_DATA = {
     "usageHints": [
      "All radios share one name",
      "Legend is the group label",
+     "Every radio in a group shares one name; only the checked radio's value is submitted",
+     "required on a radio makes the whole group required",
+     "Without a checked radio nothing is submitted for the group",
+     "Without data-orientation the group is a column; data-orientation=\"horizontal\" lays the items in a wrapping row",
+     "Attach an error line with aria-describedby on the fieldset pointing at the .atlas-field__error paragraph.",
      "Choosing (How should they choose?): One of 2 to 7 options, all worth seeing? → Radio group (<fieldset class=\"atlas-radio-group\">)."
     ],
     "whenToUse": "Choose one of 2 to 7.",
@@ -35710,7 +35766,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 379,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 473,
+   "componentTokens": 480,
    "contracts": 116
   }
  },
@@ -36192,6 +36248,11 @@ window.ATLAS_DATA = {
    "version": "1.70.0",
    "date": "2026-12-26",
    "summary": "Atlas Design 1.70.0: component review fixes for masked-input, number-field, password-field and pin-input, plus systemic contract fixes. Field-rooted components get label-based accessible names and labelRequired (input, textarea, select roots; plus the four reviewed fields), the native platform contracts now carry labelRequired and recommendedAttrs, and api.attributes lists the native attributes the four components use, so their contracts and docs include them. The four components' WCAG, state, keyboard, Do/Don't and token descriptions are corrected, the RTL wording lost from three strings is restored, and the CSS fixes land: password-field invalid border uses the border-danger role, the 24px target uses the target-minimum role, the coarse-pointer input padding clears the 44px toggle, the dead hover rule is gone and a script-created toggle follows a disabled input; pin-input accepts only the styled lengths, falls back on a bad pattern, sets data-atlas-complete from the script, fills split boxes from the pasted box and clears trailing boxes, uses the component tokens on split digits, tracks focus on the cell frame with the focus border and uses border-danger; number-field hover skips a disabled field and the generated step buttons carry no dead aria-label."
+  },
+  {
+   "version": "1.71.0",
+   "date": "2026-12-26",
+   "summary": "Atlas Design 1.71.0: component review fixes for passkey-button (30) and radio-group (31), plus the error-summary radio group fix. Passkey button: an authored data-atlas-state wins over detection, reset() returns to checking before detection resolves, and clicks are ignored while checking; the failed status uses the status danger text token; the roles are button and status, with the fallback line as the status live region and unsupported no longer repeating its sentence; the API documents aria-label, aria-busy, aria-disabled, the four status label hooks and data-atlas-conditional; disabled on the host reflects to the button, the type guard works on an authored button without type, and teardown removes script-created nodes and the conditional attribute; WCAG list, min target, states, related list and notes corrected, and examples add the fallback markup in the no-WebAuthn example, a failed example and translated labels. Radio group: the hover ring no longer overrides checked or invalid rings; the item and input use the body-base typography, the target-minimum role and logical margins; the dot inset uses the border-emphasis width; the ring states move to eight component tokens (border, hover, checked, invalid, disabled fill, ring and dot) with the invalid ring on border-danger; aria, WCAG and notes cover naming, shared name and error wiring; states, keyboard, examples (a hint example, cleaned markup, required on every radio), Do's and Don'ts and hints rewritten. Error summary: a required radio group reports one row named by its fieldset legend, linking to the first radio, instead of one row per radio."
   }
  ],
  "colorPalettes": {

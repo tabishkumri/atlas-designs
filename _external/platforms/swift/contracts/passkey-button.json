@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "passkey-button",
- "atlas": "1.70.0",
+ "atlas": "1.71.0",
  "status": "stable",
  "root": {
   "selector": "atlas-passkey-button",
@@ -13,11 +13,19 @@
  },
  "role": [
   {
+   "source": "button",
+   "native": ".isButton (accessibilityAddTraits)"
+  },
+  {
    "source": "status",
    "native": "AccessibilityNotification.Announcement"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-label": ".accessibilityLabel",
+  "aria-busy": ".accessibilityValue(\"Loading\")",
+  "aria-disabled": ".disabled(true) plus .accessibilityValue(\"Disabled\")"
+ },
  "variants": {
   "data-atlas-state": [
    "checking",
@@ -49,29 +57,60 @@
    "attr": "data-atlas-label-fallback",
    "type": "string"
   },
+  "data-atlas-label-status-pending": {
+   "attr": "data-atlas-label-status-pending",
+   "type": "string"
+  },
+  "data-atlas-label-status-verified": {
+   "attr": "data-atlas-label-status-verified",
+   "type": "string"
+  },
+  "data-atlas-label-status-failed": {
+   "attr": "data-atlas-label-status-failed",
+   "type": "string"
+  },
+  "data-atlas-conditional": {
+   "attr": "data-atlas-conditional",
+   "type": "string"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  },
   "disabled": {
    "attr": "disabled",
    "type": "boolean"
   }
  },
  "states": {
+  "checking": {
+   "selector": "[data-atlas-state=\"checking\"]: the default before detection resolves; the button is shown and waits"
+  },
   "supported": {
-   "selector": "[data-atlas-state=\"supported\"]"
+   "selector": "[data-atlas-state=\"supported\"]: the browser has WebAuthn and the button is offered"
   },
   "unsupported": {
-   "selector": "[data-atlas-state=\"unsupported\"]"
+   "selector": "[data-atlas-state=\"unsupported\"]: the button is hidden and the fallback line takes its place"
   },
   "pending": {
-   "selector": "[data-atlas-state=\"pending\"]"
+   "selector": "[data-atlas-state=\"pending\"]: the button keeps focus with aria-busy and aria-disabled, the .atlas-button spinner shows and the status reads Waiting for your passkey…"
   },
   "verified": {
-   "selector": "[data-atlas-state=\"verified\"]"
+   "selector": "[data-atlas-state=\"verified\"]: the status line reads Verified in the success colour"
   },
   "failed": {
-   "selector": "[data-atlas-state=\"failed\"]"
+   "selector": "[data-atlas-state=\"failed\"]: the status line shows the error message in the danger colour"
   },
   "disabled": {
-   "selector": ".atlas-passkey-button__action[disabled]"
+   "selector": ".atlas-passkey-button__action[disabled] or disabled on the host: the button's disabled look; it cannot be pressed"
   }
  },
  "slots": {
@@ -105,7 +144,10 @@
   }
  },
  "a11y": {
-  "role": "status",
+  "role": [
+   "button",
+   "status"
+  ],
   "name": {
    "from": [
     "text",
@@ -125,17 +167,23 @@
   ],
   "wcag": [
    "1.3.1",
+   "1.4.1",
+   "1.4.11",
    "2.1.1",
    "2.4.7",
+   "2.5.3",
+   "2.5.8",
    "3.3.1",
+   "4.1.2",
    "4.1.3"
   ],
-  "minTarget": "44px",
+  "minTarget": "24px floor (40px at md, 32px sm, 48px lg; 44px on coarse pointers)",
   "notes": [
    "The button is a real button: Enter and Space activate it, it takes the ordinary focus ring, and it carries the button's own 44px target on a coarse pointer.",
-   "Where the browser has no WebAuthn the button is not offered: the fallback sentence takes its place and names the way in that works, so nobody presses a control that cannot work.",
-   "The status line is a polite live region and is empty until there is something to say, so the page does not announce anything on load.",
+   "Where the browser has no WebAuthn the button is not offered: the fallback sentence takes its place, is the live region that announces the state, and names the way in that works, so nobody presses a control that cannot work.",
+   "The status line is a polite live region and is empty until there is something to say, so the page does not announce anything on load. The fallback line (.atlas-passkey-button__fallback) carries role=status for the unsupported state, not the root.",
    "Pending sets aria-busy and aria-disabled on the button rather than removing it, so focus stays where the person put it.",
+   "An authored data-atlas-state in the markup wins over detection; detection only fills in the default when none is set or the state is checking.",
    "The browser draws its own passkey sheet: do not put a password or a code field behind this button as a substitute."
   ]
  },
@@ -154,6 +202,11 @@
    "ref": "--atlas-component-passkey-button-status-text-verified",
    "semantic": "color.status.success.text",
    "token": "colorStatusSuccessText"
+  },
+  {
+   "ref": "--atlas-component-passkey-button-status-text-failed",
+   "semantic": "color.status.danger.text",
+   "token": "colorStatusDangerText"
   }
  ]
 }

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "radio-group",
   "version": "1.0.0",
-  "atlas": "1.70.0",
+  "atlas": "1.71.0",
   "status": "stable",
   "description": "Native fieldset of radios with custom paint. Native arrow-key roving.",
   "root": {
@@ -64,13 +64,19 @@
   },
   "states": {
     "checked": {
-      "selector": ":checked"
+      "selector": ":checked: the checked radio shows a filled primary dot inside a primary ring (a shape change, not colour alone)"
     },
     "invalid": {
-      "selector": "[aria-invalid=\"true\"]"
+      "selector": "aria-invalid=\"true\" on the input, or :user-invalid: a danger ring on every unchecked radio; choosing one clears it"
     },
     "disabled": {
-      "selector": ":disabled"
+      "selector": ":disabled: the radio and its label dim and cannot be changed"
+    },
+    "hover": {
+      "selector": ".atlas-radio-group__item:hover .atlas-radio-group__input:not(:checked, :disabled, [aria-invalid=\"true\"], :user-invalid): a stronger ring on an unchecked, enabled radio"
+    },
+    "focus": {
+      "selector": ":focus-visible on the input: the shared focus ring"
     }
   },
   "a11y": {
@@ -86,6 +92,10 @@
     "requiredAttrs": [],
     "keyboard": [
       {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move into the group to the checked radio (or the first when none is checked), and out again"
+      },
+      {
         "keys": "Arrow keys",
         "action": "Move and select (native)"
       },
@@ -96,27 +106,44 @@
     ],
     "wcag": [
       "1.3.1",
+      "1.4.1",
       "1.4.11",
       "2.1.1",
+      "2.4.7",
       "2.5.8",
       "3.3.2",
       "4.1.2"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
-      "Do not add role=radiogroup on the fieldset."
+      "Do not add role=radiogroup on the fieldset.",
+      "The group's name is the <legend>, which must be the first child of the fieldset; each radio's name is the text of its own <label>.",
+      "All radios in one group share a name attribute; without it every radio is its own tab stop and arrow keys do not move between them.",
+      "One radio is a tab stop (the checked one, or the first when none is checked); arrow keys move and select inside the group.",
+      "Put aria-invalid=\"true\" on every radio in the group (the CSS follows [aria-invalid=\"true\"] and :user-invalid on the input), and link the error message with aria-describedby on the fieldset pointing at the .atlas-field__error paragraph."
     ]
   },
   "events": [],
   "tokens": [
     "--atlas-component-radio-group-input-bg",
-    "--atlas-component-radio-group-input-text",
+    "--atlas-component-radio-group-input-border",
+    "--atlas-component-radio-group-input-border-hover",
+    "--atlas-component-radio-group-input-border-checked",
+    "--atlas-component-radio-group-input-border-invalid",
+    "--atlas-component-radio-group-input-bg-disabled",
+    "--atlas-component-radio-group-input-border-disabled",
+    "--atlas-component-radio-group-input-dot-disabled",
     "--atlas-component-radio-group-legend-text"
   ],
   "ai": {
     "usageHints": [
       "All radios share one name",
       "Legend is the group label",
+      "Every radio in a group shares one name; only the checked radio's value is submitted",
+      "required on a radio makes the whole group required",
+      "Without a checked radio nothing is submitted for the group",
+      "Without data-orientation the group is a column; data-orientation=\"horizontal\" lays the items in a wrapping row",
+      "Attach an error line with aria-describedby on the fieldset pointing at the .atlas-field__error paragraph.",
       "Choosing (How should they choose?): One of 2 to 7 options, all worth seeing? → Radio group (<fieldset class=\"atlas-radio-group\">)."
     ],
     "whenToUse": "Choose one of 2 to 7.",

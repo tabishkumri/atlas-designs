@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "radio-group",
- "atlas": "1.70.0",
+ "atlas": "1.71.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-radio-group",
@@ -46,13 +46,19 @@
  },
  "states": {
   "checked": {
-   "selector": ":checked"
+   "selector": ":checked: the checked radio shows a filled primary dot inside a primary ring (a shape change, not colour alone)"
   },
   "invalid": {
-   "selector": "[aria-invalid=\"true\"]"
+   "selector": "aria-invalid=\"true\" on the input, or :user-invalid: a danger ring on every unchecked radio; choosing one clears it"
   },
   "disabled": {
-   "selector": ":disabled"
+   "selector": ":disabled: the radio and its label dim and cannot be changed"
+  },
+  "hover": {
+   "selector": ".atlas-radio-group__item:hover .atlas-radio-group__input:not(:checked, :disabled, [aria-invalid=\"true\"], :user-invalid): a stronger ring on an unchecked, enabled radio"
+  },
+  "focus": {
+   "selector": ":focus-visible on the input: the shared focus ring"
   }
  },
  "slots": {
@@ -105,6 +111,10 @@
   "requiredAttrs": [],
   "keyboard": [
    {
+    "keys": "Tab / Shift+Tab",
+    "action": "Move into the group to the checked radio (or the first when none is checked), and out again"
+   },
+   {
     "keys": "Arrow keys",
     "action": "Move and select (native)"
    },
@@ -115,15 +125,21 @@
   ],
   "wcag": [
    "1.3.1",
+   "1.4.1",
    "1.4.11",
    "2.1.1",
+   "2.4.7",
    "2.5.8",
    "3.3.2",
    "4.1.2"
   ],
   "minTarget": "24px (44px on coarse pointers)",
   "notes": [
-   "Do not add role=radiogroup on the fieldset."
+   "Do not add role=radiogroup on the fieldset.",
+   "The group's name is the <legend>, which must be the first child of the fieldset; each radio's name is the text of its own <label>.",
+   "All radios in one group share a name attribute; without it every radio is its own tab stop and arrow keys do not move between them.",
+   "One radio is a tab stop (the checked one, or the first when none is checked); arrow keys move and select inside the group.",
+   "Put aria-invalid=\"true\" on every radio in the group (the CSS follows [aria-invalid=\"true\"] and :user-invalid on the input), and link the error message with aria-describedby on the fieldset pointing at the .atlas-field__error paragraph."
   ]
  },
  "tokens": [
@@ -133,9 +149,39 @@
    "token": "colorBgSurface"
   },
   {
-   "ref": "--atlas-component-radio-group-input-text",
+   "ref": "--atlas-component-radio-group-input-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-radio-group-input-border-hover",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-radio-group-input-border-checked",
    "semantic": "color.action.primary.bg",
    "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-radio-group-input-border-invalid",
+   "semantic": "color.border.danger",
+   "token": "colorBorderDanger"
+  },
+  {
+   "ref": "--atlas-component-radio-group-input-bg-disabled",
+   "semantic": "color.bg.disabled",
+   "token": "colorBgDisabled"
+  },
+  {
+   "ref": "--atlas-component-radio-group-input-border-disabled",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-radio-group-input-dot-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
   },
   {
    "ref": "--atlas-component-radio-group-legend-text",

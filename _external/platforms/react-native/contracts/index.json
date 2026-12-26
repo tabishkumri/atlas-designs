@@ -1,7 +1,7 @@
 {
  "$contract": "atlas.native-contract-index/1",
  "platform": "react-native",
- "atlas": "1.70.0",
+ "atlas": "1.71.0",
  "count": 116,
  "tokens": "_external/platforms/react-native/atlas-tokens.ts",
  "schema": "_external/platforms/react-native/contracts/schema.json",
@@ -191,7 +191,7 @@
   {
    "name": "passkey-button",
    "root": "atlas-passkey-button",
-   "role": "status",
+   "role": "button | status",
    "file": "_external/platforms/react-native/contracts/passkey-button.json"
   },
   {
