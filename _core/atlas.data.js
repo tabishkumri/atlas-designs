@@ -29989,7 +29989,15 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "overflow",
-     "how": "data-max with more members than the limit"
+     "how": "with data-max and more members than the limit, the extra items take hidden (leaving layout and the accessibility tree) and the count stands in as real text with a visually hidden noun"
+    },
+    {
+     "name": "sizes",
+     "how": "data-size sm, md, lg or xl on the group sets one size for every avatar and the overflow count together"
+    },
+    {
+     "name": "overlap",
+     "how": "data-overlap none spaces the avatars apart with the root gap; lg overlaps by a share of the avatar size; the default keeps the small overlap from the avatar section"
     }
    ],
    "a11y": {
@@ -30007,7 +30015,8 @@ window.ATLAS_DATA = {
      "1.3.1",
      "1.4.11",
      "4.1.2",
-     "4.1.3"
+     "4.1.3",
+     "1.4.3"
     ],
     "notes": [
      "The list has an aria-label naming the group; each avatar is role=img with the person's name.",
@@ -30085,9 +30094,12 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-2xl",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-xl",
-    "--atlas-typography-body-small-size",
-    "--atlas-typography-heading-h5-size",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ]
   },
   {
@@ -37509,6 +37521,11 @@ window.ATLAS_DATA = {
    "version": "2.26",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.26: component review fixes for avatar (87 of 116). Two new component tokens cover the group ring and the overflow count fill (the count ink reads the avatar text token); the initials drop the display-large leading (they centre in the grid) and the overflow count takes the body-small leading; states read as prose and cover static, sizes and shapes and the group."
+  },
+  {
+   "version": "2.27",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.27: component review fixes for avatar-group (88 of 116). The lg and xl overflow count sizes move from heading roles to body-base and body-large with their leadings (the sm size gains the body-small leading too); states read as prose and cover overflow, sizes and overlap; the WCAG list gains 1.4.3."
   }
  ],
  "colorPalettes": {

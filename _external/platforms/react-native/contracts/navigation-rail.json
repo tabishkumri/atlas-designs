@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "navigation-rail",
- "atlas": "2.26",
+ "atlas": "2.27",
  "status": "stable",
  "root": {
   "selector": ".atlas-nav-rail",

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "avatar-group",
- "atlas": "2.26",
+ "atlas": "2.27",
  "status": "stable",
  "root": {
   "selector": ".atlas-avatar-group",
@@ -74,7 +74,13 @@
  },
  "states": {
   "overflow": {
-   "selector": "data-max with more members than the limit"
+   "selector": "with data-max and more members than the limit, the extra items take hidden (leaving layout and the accessibility tree) and the count stands in as real text with a visually hidden noun"
+  },
+  "sizes": {
+   "selector": "data-size sm, md, lg or xl on the group sets one size for every avatar and the overflow count together"
+  },
+  "overlap": {
+   "selector": "data-overlap none spaces the avatars apart with the root gap; lg overlaps by a share of the avatar size; the default keeps the small overlap from the avatar section"
   }
  },
  "slots": {
@@ -117,7 +123,8 @@
    "1.3.1",
    "1.4.11",
    "4.1.2",
-   "4.1.3"
+   "4.1.3",
+   "1.4.3"
   ],
   "minTarget": "n/a, not interactive: the group holds no controls",
   "notes": [

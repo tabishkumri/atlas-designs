@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.26: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.27: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -10979,9 +10979,9 @@
   .atlas-avatar-group[data-size="lg"] { --_more-size: var(--atlas-size-icon-2xl); }
   .atlas-avatar-group[data-size="xl"] { --_more-size: var(--atlas-density-space-px64); }
   .atlas-avatar-group[data-size] .atlas-avatar { --_size: var(--_more-size); }
-  .atlas-avatar-group[data-size="sm"] .atlas-avatar-group__more { font-size: var(--atlas-typography-body-small-size); }
-  .atlas-avatar-group[data-size="lg"] .atlas-avatar-group__more { font-size: var(--atlas-typography-heading-h6-size); }
-  .atlas-avatar-group[data-size="xl"] .atlas-avatar-group__more { font-size: var(--atlas-typography-heading-h5-size); }
+  .atlas-avatar-group[data-size="sm"] .atlas-avatar-group__more { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .atlas-avatar-group[data-size="lg"] .atlas-avatar-group__more { font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
+  .atlas-avatar-group[data-size="xl"] .atlas-avatar-group__more { font-size: var(--atlas-typography-body-large-size); line-height: var(--atlas-typography-body-large-leading); }
 
   /* Overlap: a share of the avatar size, so the stack scales with data-size. Default keeps the small overlap from the avatar section. */
   .atlas-avatar-group[data-overlap="none"] > li + li { margin-inline-start: var(--atlas-component-avatar-group-root-margin); }
