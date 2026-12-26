@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "stat",
   "version": "1.0.0",
-  "atlas": "2.45",
+  "atlas": "2.46",
   "status": "stable",
   "description": "KPI with label, value and an optional delta that is always written out in words.",
   "root": {
@@ -68,6 +68,15 @@
   "states": {
     "none": {
       "selector": "static: trend and tone are set by attributes, not by interaction"
+    },
+    "variant": {
+      "selector": "data-variant plain drops the card outline, fill and padding"
+    },
+    "tone": {
+      "selector": "data-tone success, danger or warning colours the delta icon; the words carry the meaning"
+    },
+    "trend": {
+      "selector": "data-trend up, down or flat turns the delta icon; the text beside it states the change"
     }
   },
   "a11y": {
@@ -100,7 +109,11 @@
   "tokens": [
     "--atlas-component-stat-root-bg",
     "--atlas-component-stat-root-border",
-    "--atlas-component-stat-label-text"
+    "--atlas-component-stat-label-text",
+    "--atlas-component-stat-value-text",
+    "--atlas-component-stat-icon-success",
+    "--atlas-component-stat-icon-danger",
+    "--atlas-component-stat-icon-warning"
   ],
   "ai": {
     "usageHints": [

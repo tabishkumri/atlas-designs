@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "popover",
   "version": "1.0.0",
-  "atlas": "2.45",
+  "atlas": "2.46",
   "status": "stable",
   "description": "Anchored panel on native popover: Esc and light dismiss for free, JS positioner with flip and .",
   "root": {

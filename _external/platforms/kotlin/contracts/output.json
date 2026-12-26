@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "output",
- "atlas": "2.45",
+ "atlas": "2.46",
  "status": "stable",
  "root": {
   "selector": ".atlas-output",

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "stat",
- "atlas": "2.45",
+ "atlas": "2.46",
  "status": "stable",
  "root": {
   "selector": ".atlas-stat",
@@ -64,6 +64,15 @@
  "states": {
   "none": {
    "selector": "static: trend and tone are set by attributes, not by interaction"
+  },
+  "variant": {
+   "selector": "data-variant plain drops the card outline, fill and padding"
+  },
+  "tone": {
+   "selector": "data-tone success, danger or warning colours the delta icon; the words carry the meaning"
+  },
+  "trend": {
+   "selector": "data-trend up, down or flat turns the delta icon; the text beside it states the change"
   }
  },
  "slots": {
@@ -133,6 +142,26 @@
    "ref": "--atlas-component-stat-label-text",
    "semantic": "color.text.secondary",
    "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-stat-value-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-stat-icon-success",
+   "semantic": "color.status.success.icon",
+   "token": "colorStatusSuccessIcon"
+  },
+  {
+   "ref": "--atlas-component-stat-icon-danger",
+   "semantic": "color.status.danger.icon",
+   "token": "colorStatusDangerIcon"
+  },
+  {
+   "ref": "--atlas-component-stat-icon-warning",
+   "semantic": "color.status.warning.icon",
+   "token": "colorStatusWarningIcon"
   }
  ]
 }

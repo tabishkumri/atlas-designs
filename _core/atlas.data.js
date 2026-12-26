@@ -34110,24 +34110,24 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-status-danger-icon",
-    "--atlas-color-status-success-icon",
-    "--atlas-color-status-warning-icon",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-stat-icon-danger",
+    "--atlas-component-stat-icon-success",
+    "--atlas-component-stat-icon-warning",
     "--atlas-component-stat-label-text",
     "--atlas-component-stat-root-bg",
     "--atlas-component-stat-root-border",
+    "--atlas-component-stat-value-text",
     "--atlas-density-space-px16",
     "--atlas-density-space-px4",
     "--atlas-radius-surface",
     "--atlas-size-icon-xs",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h2-leading",
     "--atlas-typography-heading-h2-size",
-    "--atlas-typography-heading-h2-tracking",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-heading-h2-tracking"
    ],
    "a11y": {
     "pattern": "Description list KPI",
@@ -34177,6 +34177,18 @@ window.ATLAS_DATA = {
     {
      "name": "none",
      "how": "static: trend and tone are set by attributes, not by interaction"
+    },
+    {
+     "name": "variant",
+     "how": "data-variant plain drops the card outline, fill and padding"
+    },
+    {
+     "name": "tone",
+     "how": "data-tone success, danger or warning colours the delta icon; the words carry the meaning"
+    },
+    {
+     "name": "trend",
+     "how": "data-trend up, down or flat turns the delta icon; the text beside it states the change"
     }
    ]
   },
@@ -36967,7 +36979,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 854,
+   "componentTokens": 858,
    "contracts": 116
   }
  },
@@ -37824,6 +37836,11 @@ window.ATLAS_DATA = {
    "version": "2.45",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.45: component review fixes for split-pane (106 of 116). Three new component tokens cover the bordered outline and disabled line, the active separator line and the focus ring (the grip reads the frame fill token); the description no longer carries the clipped phrase and now reads right-to-left safe; states read as prose and cover collapsed, dragging, disabled, not collapsible and orientation; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.46",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.46: component review fixes for stat (107 of 116). Four new component tokens cover the value ink and the success, danger and warning delta icons (the unit and delta read the label ink token); the unit moves from heading-h6 to body-base with its leading; states read as prose and cover static, variant, tone and trend."
   }
  ],
  "colorPalettes": {

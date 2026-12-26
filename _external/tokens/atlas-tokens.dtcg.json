@@ -18063,6 +18063,46 @@
       }
      }
     }
+   },
+   "value-text": {
+    "$type": "color",
+    "$value": "{color.text.primary}",
+    "$description": "Stat value ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-stat-value-text"
+     }
+    }
+   },
+   "icon-success": {
+    "$type": "color",
+    "$value": "{color.status.success.icon}",
+    "$description": "Delta icon ink for success.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-stat-icon-success"
+     }
+    }
+   },
+   "icon-danger": {
+    "$type": "color",
+    "$value": "{color.status.danger.icon}",
+    "$description": "Delta icon ink for danger.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-stat-icon-danger"
+     }
+    }
+   },
+   "icon-warning": {
+    "$type": "color",
+    "$value": "{color.status.warning.icon}",
+    "$description": "Delta icon ink for warning.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-stat-icon-warning"
+     }
+    }
    }
   },
   "table": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "checkbox",
- "atlas": "2.45",
+ "atlas": "2.46",
  "status": "stable",
  "root": {
   "selector": ".atlas-checkbox",
