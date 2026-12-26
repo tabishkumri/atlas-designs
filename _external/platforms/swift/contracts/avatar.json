@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "avatar",
- "atlas": "2.25",
+ "atlas": "2.26",
  "status": "stable",
  "root": {
   "selector": ".atlas-avatar",
@@ -70,7 +70,13 @@
  },
  "states": {
   "none": {
-   "selector": "static: no state of its own; size and shape come from data-size and data-shape"
+   "selector": "static: no state of its own"
+  },
+  "sizes and shapes": {
+   "selector": "data-size sm, md (default), lg or xl sets the square; data-shape circle (default) or square the corner; initials scale with the square but never drop below the small body size"
+  },
+  "group": {
+   "selector": "in a group the avatars overlap by 4px and each takes a surface ring; the overflow count sits on the sunken fill with its own ring"
   }
  },
  "slots": {
@@ -132,6 +138,16 @@
    "ref": "--atlas-component-avatar-root-border",
    "semantic": "color.border.strong",
    "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-avatar-group-border",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-avatar-more-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
   }
  ]
 }

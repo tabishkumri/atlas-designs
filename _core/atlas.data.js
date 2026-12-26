@@ -29851,9 +29851,8 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-color-bg-surface",
-    "--atlas-color-bg-surface-sunken",
-    "--atlas-color-text-primary",
+    "--atlas-component-avatar-group-border",
+    "--atlas-component-avatar-more-bg",
     "--atlas-component-avatar-root-bg",
     "--atlas-component-avatar-root-border",
     "--atlas-component-avatar-root-text",
@@ -29865,9 +29864,9 @@ window.ATLAS_DATA = {
     "--atlas-size-avatar-md",
     "--atlas-size-avatar-sm",
     "--atlas-size-avatar-xl",
+    "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
-    "--atlas-typography-body-small-weight",
-    "--atlas-typography-display-large-leading"
+    "--atlas-typography-body-small-weight"
    ],
    "a11y": {
     "pattern": "Decorative or labelled image",
@@ -29921,7 +29920,15 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "none",
-     "how": "static: no state of its own; size and shape come from data-size and data-shape"
+     "how": "static: no state of its own"
+    },
+    {
+     "name": "sizes and shapes",
+     "how": "data-size sm, md (default), lg or xl sets the square; data-shape circle (default) or square the corner; initials scale with the square but never drop below the small body size"
+    },
+    {
+     "name": "group",
+     "how": "in a group the avatars overlap by 4px and each takes a surface ring; the overflow count sits on the sunken fill with its own ring"
     }
    ]
   },
@@ -36740,7 +36747,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 778,
+   "componentTokens": 780,
    "contracts": 116
   }
  },
@@ -37497,6 +37504,11 @@ window.ATLAS_DATA = {
    "version": "2.25",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.25: component review fixes for tree-view (86 of 116). Two new component tokens cover the selected row fill and the row focus ring; the tree text moves from the heading-h6 role to body-base; the description now says right-to-left aware arrows instead of the clipped dash-aware phrase; states read as prose and cover expanded, selected, hover, focus and the leaf marker; the WCAG list gains 1.4.3."
+  },
+  {
+   "version": "2.26",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.26: component review fixes for avatar (87 of 116). Two new component tokens cover the group ring and the overflow count fill (the count ink reads the avatar text token); the initials drop the display-large leading (they centre in the grid) and the overflow count takes the body-small leading; states read as prose and cover static, sizes and shapes and the group."
   }
  ],
  "colorPalettes": {

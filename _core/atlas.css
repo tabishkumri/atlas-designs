@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.25: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.26: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -1966,6 +1966,8 @@
     --atlas-component-avatar-root-bg: var(--atlas-color-bg-brand-subtle);
     --atlas-component-avatar-root-text: var(--atlas-color-text-primary);
     --atlas-component-avatar-root-border: var(--atlas-color-border-strong);
+    --atlas-component-avatar-group-border: var(--atlas-color-bg-surface);
+    --atlas-component-avatar-more-bg: var(--atlas-color-bg-surface-sunken);
     --atlas-component-avatar-group-root-margin: var(--atlas-density-space-px4);
     --atlas-component-carousel-button-bg: var(--atlas-color-action-secondary-bg);
     --atlas-component-carousel-button-text: var(--atlas-color-action-secondary-text);
@@ -8668,7 +8670,6 @@
     border: var(--atlas-border-default) solid var(--atlas-component-avatar-root-border);
     /* Initials scale with the avatar but never drop below the small body size, so they stay legible at size sm. */
     font-size: max(calc(var(--_size) * 0.4), var(--atlas-typography-body-small-size));
-    line-height: var(--atlas-typography-display-large-leading);
     font-weight: var(--atlas-typography-body-small-weight);
     vertical-align: middle;
     text-transform: uppercase;
@@ -8688,7 +8689,7 @@
   .atlas-avatar-group:has(.atlas-avatar[data-size="xl"]) { --_more-size: var(--atlas-size-avatar-xl); }
   /* A small overlap keeps the second initial of every avatar readable. */
   .atlas-avatar-group > * + * { margin-inline-start: calc(var(--atlas-density-space-px4) * -1); }
-  .atlas-avatar-group .atlas-avatar { border: var(--atlas-border-emphasis) solid var(--atlas-color-bg-surface); }
+  .atlas-avatar-group .atlas-avatar { border: var(--atlas-border-emphasis) solid var(--atlas-component-avatar-group-border); }
   .atlas-avatar-group__more {
     display: inline-grid;
     place-items: center;
@@ -8696,11 +8697,11 @@
     block-size: var(--_more-size);
     padding-inline: var(--atlas-density-space-px6);
     border-radius: var(--atlas-radius-pill);
-    border: var(--atlas-border-emphasis) solid var(--atlas-color-bg-surface);
-    background: var(--atlas-color-bg-surface-sunken);
-    color: var(--atlas-color-text-primary);
+    border: var(--atlas-border-emphasis) solid var(--atlas-component-avatar-group-border);
+    background: var(--atlas-component-avatar-more-bg);
+    color: var(--atlas-component-avatar-root-text);
     font-size: var(--atlas-typography-body-small-size);
-    line-height: var(--atlas-typography-display-large-leading);
+    line-height: var(--atlas-typography-body-small-leading);
     font-variant-numeric: tabular-nums;
   }
 

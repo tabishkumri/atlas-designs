@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "output",
- "atlas": "2.25",
+ "atlas": "2.26",
  "status": "stable",
  "root": {
   "selector": ".atlas-output",

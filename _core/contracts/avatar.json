@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "avatar",
   "version": "1.0.0",
-  "atlas": "2.25",
+  "atlas": "2.26",
   "status": "stable",
   "description": "Person or entity image or initials. Initials are hidden; the adjacent name is the text.",
   "root": {
@@ -58,7 +58,13 @@
   },
   "states": {
     "none": {
-      "selector": "static: no state of its own; size and shape come from data-size and data-shape"
+      "selector": "static: no state of its own"
+    },
+    "sizes and shapes": {
+      "selector": "data-size sm, md (default), lg or xl sets the square; data-shape circle (default) or square the corner; initials scale with the square but never drop below the small body size"
+    },
+    "group": {
+      "selector": "in a group the avatars overlap by 4px and each takes a surface ring; the overflow count sits on the sunken fill with its own ring"
     }
   },
   "a11y": {
@@ -95,7 +101,9 @@
   "tokens": [
     "--atlas-component-avatar-root-bg",
     "--atlas-component-avatar-root-text",
-    "--atlas-component-avatar-root-border"
+    "--atlas-component-avatar-root-border",
+    "--atlas-component-avatar-group-border",
+    "--atlas-component-avatar-more-bg"
   ],
   "ai": {
     "usageHints": [

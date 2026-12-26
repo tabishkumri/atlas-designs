@@ -16677,6 +16677,26 @@
       }
      }
     }
+   },
+   "group-border": {
+    "$type": "color",
+    "$value": "{color.bg.surface}",
+    "$description": "Ring that separates overlapping avatars.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-avatar-group-border"
+     }
+    }
+   },
+   "more-bg": {
+    "$type": "color",
+    "$value": "{color.bg.surface-sunken}",
+    "$description": "Overflow count fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-avatar-more-bg"
+     }
+    }
    }
   },
   "avatar-group": {
