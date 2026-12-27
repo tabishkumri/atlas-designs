@@ -1401,6 +1401,48 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   const want = ['atlas_info', 'atlas_search', 'atlas_list_components', 'atlas_get_component', 'atlas_list_tokens', 'atlas_get_token', 'atlas_get_foundation', 'atlas_get_rules', 'atlas_scaffold_page', 'atlas_validate_html'];
   if (!m297.sec || m297.rows.length !== want.length || m297.rows.join(',') !== want.join(',') || m297.tools.join(',') !== want.join(',') || m297.empties || !m297.prompts || m297.promptsData.length !== 2 || m297.typed) { failures += 1; console.log('FAIL mcp-page-297: ' + JSON.stringify(m297)); }
 }
+// 2.98: the Live components stage shows the markup it mounts, and it follows every pick and group switch.
+{
+  await page.setViewportSize({ width: 1280, height: 950 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(320);
+  const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
+  const read = async (id) => {
+    await page.evaluate((cid) => {
+      const groups = [...document.querySelectorAll('[data-tray-group]')].map((b) => b.dataset.trayGroup);
+      for (const g of groups) {
+        document.querySelector('[data-tray-group="' + g + '"]').click();
+        const b = document.querySelector('[data-tray="' + cid + '"]');
+        if (b) { b.click(); return; }
+      }
+    }, id);
+    await page.waitForTimeout(160);
+    return page.evaluate(() => {
+      const d = document.getElementById('ds-tray-code'), code = d && d.querySelector('code');
+      const D = window.ATLAS_DATA, st = document.getElementById('ds-tray-stage');
+      return { has: !!d, summary: d ? d.querySelector('summary').textContent.trim() : '', text: code ? code.textContent : '', stage: st.children.length, link: document.getElementById('ds-tray-link').getAttribute('href') };
+    });
+  };
+  const cases = [['button', 'button'], ['text-field', 'text-field'], ['card', 'card'], ['dialog', 'dialog']];
+  for (const [id, spec] of cases) {
+    const r = await read(id);
+    const exp = await page.evaluate((name) => { const D = window.ATLAS_DATA; const sp = D.specs.find((x) => x.name === name); const ex = sp.examples[0] ? sp.examples[0].html : ''; return ex.replace(/\s+/g, ' ').trim(); }, spec);
+    const got = norm(r.text);
+    if (!r.has || r.summary !== 'Markup' || !got || got !== exp || !r.stage || r.link !== '#c/' + spec) { failures += 1; console.log('FAIL tray-markup-298: ' + id + ' ' + JSON.stringify({ has: r.has, summary: r.summary, same: got === exp, gotLen: got.length, expLen: exp.length, stage: r.stage, link: r.link })); break; }
+  }
+  // the disclosure opens and the copy button sits inside it
+  const filled = await page.evaluate(() => {
+    const d = document.getElementById('ds-tray-code');
+    if (!d) return { ok: false };
+    d.open = true;
+    const pre = d.querySelector('pre'), btn = d.querySelector('[data-copyblock]');
+    const r = pre.getBoundingClientRect();
+    return { ok: true, open: d.open, h: Math.round(r.height), btn: !!btn, label: btn ? btn.textContent.trim() : '', overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  if (!filled.ok || !filled.open || filled.h < 20 || !filled.btn || filled.label !== 'Copy' || filled.overflow > 0) { failures += 1; console.log('FAIL tray-markup-open-298: ' + JSON.stringify(filled)); }
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

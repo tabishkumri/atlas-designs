@@ -38275,6 +38275,11 @@ window.ATLAS_DATA = {
    "version": "2.97",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.97: the MCP story on the page is generated, not typed. The build now publishes the MCP surface (server name, the ten tools with a one-line description each, the two prompts) into the data file, and the Build with AI agents section renders it as a table, so the site and the server cannot drift apart; a smoke check compares the rendered table with the manifest. No component, token, contract or stylesheet change."
+  },
+  {
+   "version": "2.98",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.98: the Live components playground shows the code. A Markup disclosure under the stage prints the exact example that is mounted, for the current component, group and example, with a Copy button; it follows every pick, group switch and density or theme change, so what people see is what they can take away. No component, token, contract or product stylesheet change."
   }
  ],
  "colorPalettes": {

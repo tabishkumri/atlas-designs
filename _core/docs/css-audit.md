@@ -1,4 +1,6 @@
-# Atlas Design 2.97 CSS3 audit
+# Atlas Design 2.98 CSS3 audit
+
+**2.98:** site Live components only: a Markup disclosure under the stage shows and copies the mounted example; no component or token stylesheet change.
 
 **2.97:** site MCP section only: tool table generated from the MCP server; no stylesheet change.
 
