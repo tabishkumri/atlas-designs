@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "transfer-list",
   "version": "1.0.0",
-  "atlas": "2.67",
+  "atlas": "2.68",
   "status": "stable",
   "description": "Two multi-select listboxes with buttons that move items between them. Select with Space or click, move with Enter, Alt+Arrow or the buttons.",
   "root": {
@@ -292,7 +292,8 @@
       "Put aria-invalid on the chosen list and link the error message with aria-describedby",
       "Translate the counts, hint, empty message, button names and announcements with the data-atlas-label-* keys on the root; {selected}, {total}, {list}, {item} and {count} are filled in",
       "data-layout=\"stacked\" forces the stacked layout; otherwise the enhancer stacks the panels below 28rem and mirrors the arrows in right-to-left pages",
-      "The enhancer mirrors the chosen values on the root as data-atlas-value, comma separated; only data-atlas-name posts one hidden field per chosen value"
+      "The enhancer mirrors the chosen values on the root as data-atlas-value, comma separated; only data-atlas-name posts one hidden field per chosen value",
+      "The selected tick is the same small brand check mark as the Select option checkmark (16px, inline end)"
     ],
     "whenToUse": "Picking a subset from a moderate list when seeing both the pool and the result matters, such as assigning roles.",
     "whenNotToUse": "Choosing one value, or very long lists (use a combobox, tag input or data grid).",

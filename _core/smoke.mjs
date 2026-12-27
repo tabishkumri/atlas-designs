@@ -390,7 +390,7 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
         const lab = pv.querySelector('.atlas-field__label');
         const ctl = pv.querySelector('input:not([type="hidden"]), textarea');
         if (!lab || !ctl) return null;
-        const l = lab.getBoundingClientRect(), c = ctl.getBoundingClientRect();
+        const l = lab.getBoundingClientRect(), c = (ctl.closest('.atlas-affix') || ctl).getBoundingClientRect();
         return { label: lab.textContent.trim(), above: l.bottom <= c.top + 0.5, aligned: Math.abs(l.left - c.left) <= 1.5 };
       };
       const bad = [];
@@ -615,6 +615,116 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
     };
   });
   if (bg267.count < 9 || !bg267.joined || !bg267.split || !bg267.toolbar || !bg267.segmented || !bg267.vertical) { failures += 1; console.log('FAIL button-group-scenarios-267: ' + JSON.stringify(bg267)); }
+}
+// 2.68: second review batch: icon-button outline, calendar and tray widths at Spacious, date-range
+// Apply, listbox/transfer-list tick like Select, segmented indicator flush, inline-edit pencil at rest,
+// captcha and pin-input density, affix country-code as a Text field example.
+{
+  await page.goto(`${base}#c/icon-button`, { waitUntil: 'load' });
+  await page.waitForTimeout(180);
+  const ib268 = await page.evaluate(() => {
+    const btn = document.querySelector('.ds-preview .atlas-icon-button');
+    const ghost = [...document.querySelectorAll('.ds-preview .atlas-icon-button')].find((b) => b.getAttribute('data-variant') === 'ghost');
+    if (!btn) return { missing: true };
+    const cs = getComputedStyle(btn);
+    const rgb = (s) => (s.match(/\d+/g) || []).slice(0, 3).map(Number);
+    const lum = (c) => { const a = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; };
+    const cr = (a, b) => { const l1 = lum(rgb(a)), l2 = lum(rgb(b)); return Math.round(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)) * 100) / 100; };
+    const host = document.querySelector('.ds-preview');
+    const hb = host ? getComputedStyle(host).backgroundColor : '';
+    const bodyBg = getComputedStyle(document.body).backgroundColor;
+    const base = hb && !/rgba\(0, 0, 0, 0\)/.test(hb) ? hb : (bodyBg && !/rgba\(0, 0, 0, 0\)/.test(bodyBg) ? bodyBg : 'rgb(255, 255, 255)');
+    return { width: cs.borderTopWidth, color: cs.borderTopColor, contrast: cr(cs.borderTopColor, base), ghostBorder: ghost ? getComputedStyle(ghost).borderTopColor : null };
+  });
+  if (ib268.missing || ib268.width !== '1px' || /rgba\(0, 0, 0, 0\)/.test(ib268.color) || ib268.contrast < 3 || (ib268.ghostBorder && !/rgba\(0, 0, 0, 0\)/.test(ib268.ghostBorder))) { failures += 1; console.log('FAIL icon-button-border-268: ' + JSON.stringify(ib268)); }
+  await page.goto(`${base}#c/calendar`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const cal268 = await page.evaluate(() => { const c = document.querySelector('.ds-preview .atlas-calendar'); const day = c && c.querySelector('.atlas-calendar__day'); return { w: c ? Math.round(c.getBoundingClientRect().width) : 0, day: day ? Math.round(day.getBoundingClientRect().width) : 0 }; });
+  if (cal268.w < 380 || cal268.day < 44) { failures += 1; console.log('FAIL calendar-spacious-268: ' + JSON.stringify(cal268)); }
+  await page.goto(`${base}#overview`, { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const trayW = async (id, sel) => { await page.click(`[data-tray="${id}"]`); await page.waitForTimeout(260); return page.evaluate((sel) => { const st = document.getElementById('ds-tray-stage'); const el = st.querySelector(sel); return { size: st.dataset.traySize, w: el ? Math.round(el.getBoundingClientRect().width) : 0 }; }, sel); };
+  const trayCal = await trayW('calendar', '.atlas-calendar');
+  const trayPin = await trayW('pin-input', '.atlas-pin-input');
+  const trayCap = await trayW('captcha', '.atlas-captcha');
+  const trayCp = await trayW('color-picker', '.atlas-color-picker');
+  if (trayCal.size !== 'auto' || trayCal.w < 380 || trayPin.size !== 'auto' || trayPin.w < 400 || trayCap.size !== 'auto' || trayCap.w < 300 || trayCp.size !== 'auto' || trayCp.w < 380) { failures += 1; console.log('FAIL tray-natural-268: ' + JSON.stringify({ trayCal, trayPin, trayCap, trayCp })); }
+  await page.goto(`${base}#c/date-range`, { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const drState = () => page.evaluate(() => {
+    const rg = [...document.querySelectorAll('.atlas-date-range')].find((x) => x.hasAttribute('data-atlas-presets'));
+    if (!rg) return { missing: true };
+    const ap = rg.querySelector('.atlas-date-range__apply');
+    const hs = [...rg.querySelectorAll('input[type="hidden"]')];
+    return { hasApply: !!ap, disabled: ap ? ap.disabled : null, hs: hs.map((h) => h.value), val: rg.getAttribute('data-atlas-value') || '', picking: rg.hasAttribute('data-atlas-picking') };
+  });
+  const dr0 = await drState();
+  if (dr0.missing || !dr0.hasApply || dr0.disabled !== true) { failures += 1; console.log('FAIL date-range-apply-init-268: ' + JSON.stringify(dr0)); }
+  const drClick = async (idx) => {
+    await page.evaluate((idx) => {
+      const rg = [...document.querySelectorAll('.atlas-date-range')].find((x) => x.hasAttribute('data-atlas-presets'));
+      const days = rg.querySelector('.atlas-calendar__month').querySelectorAll('.atlas-calendar__day:not([aria-disabled="true"])');
+      days[idx].click();
+    }, idx);
+    await page.waitForTimeout(90);
+  };
+  await drClick(2);
+  const dr1 = await drState();
+  await drClick(5);
+  const dr2 = await drState();
+  if (dr1.disabled !== true || dr2.disabled !== false || dr2.hs[0] !== '' || dr2.hs[1] !== '') { failures += 1; console.log('FAIL date-range-draft-268: ' + JSON.stringify({ dr1, dr2 })); }
+  await page.evaluate(() => { const rg = [...document.querySelectorAll('.atlas-date-range')].find((x) => x.hasAttribute('data-atlas-presets')); rg.querySelector('.atlas-date-range__apply').click(); });
+  await page.waitForTimeout(120);
+  const dr3 = await drState();
+  if (!dr3.hs[0] || !dr3.hs[1] || !dr3.val) { failures += 1; console.log('FAIL date-range-apply-commit-268: ' + JSON.stringify(dr3)); }
+  await page.goto(`${base}#c/listbox`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const tick268 = await page.evaluate(() => {
+    const o = document.querySelector('.ds-preview .atlas-listbox__option[aria-selected="true"]');
+    if (!o) return { missing: true };
+    const cs = getComputedStyle(o, '::after');
+    const m = cs.webkitMaskImage || cs.maskImage || '';
+    const probe = document.createElement('div'); document.body.appendChild(probe); probe.style.background = 'var(--atlas-color-text-brand)'; const want = getComputedStyle(probe).backgroundColor; probe.remove();
+    return { mask: /svg\+xml/.test(m) && /2000\/svg/.test(m), w: cs.inlineSize || cs.width, bg: cs.backgroundColor, want };
+  });
+  if (tick268.missing || !tick268.mask || !/16px/.test(tick268.w) || tick268.bg !== tick268.want) { failures += 1; console.log('FAIL tick-listbox-268: ' + JSON.stringify(tick268)); }
+  await page.goto(`${base}#c/transfer-list`, { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const tickT = await page.evaluate(() => {
+    let o = document.querySelector('.ds-preview .atlas-transfer-list__option[aria-selected="true"]');
+    if (!o) { const first = document.querySelector('.ds-preview .atlas-transfer-list__option'); first.click(); o = first; }
+    const cs = getComputedStyle(o, '::after');
+    const m = cs.webkitMaskImage || cs.maskImage || '';
+    return { mask: /svg\+xml/.test(m) && /2000\/svg/.test(m), w: cs.inlineSize || cs.width, bg: cs.backgroundColor };
+  });
+  if (!tickT.mask || !/16px/.test(tickT.w)) { failures += 1; console.log('FAIL tick-transfer-268: ' + JSON.stringify(tickT)); }
+  await page.goto(`${base}#c/segmented-control`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const seg268 = await page.evaluate(() => {
+    const seg = document.querySelector('.ds-preview .atlas-segmented');
+    const lab = seg.querySelector('.atlas-segmented__input:checked + .atlas-segmented__label');
+    const item = lab.closest('.atlas-segmented__item');
+    const cs = getComputedStyle(lab), af = getComputedStyle(lab, '::after');
+    const b = lab.getBoundingClientRect(), it = item.getBoundingClientRect();
+    return { shadow: cs.boxShadow, content: af.content, bg: af.backgroundColor, flushBox: Math.abs(b.width - it.width) < 0.6 && Math.abs(b.height - it.height) < 0.6, color: cs.color };
+  });
+  if (seg268.shadow !== 'none' || !seg268.content || seg268.content === 'none' || seg268.bg !== seg268.color || !seg268.flushBox) { failures += 1; console.log('FAIL segmented-indicator-268: ' + JSON.stringify(seg268)); }
+  await page.goto(`${base}#c/inline-edit`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const ie268 = await page.evaluate(() => { const ic = document.querySelector('.ds-preview .atlas-inline-edit__icon'); return { found: !!ic, opacity: ic ? getComputedStyle(ic).opacity : null }; });
+  if (!ie268.found || ie268.opacity !== '1') { failures += 1; console.log('FAIL inline-edit-pencil-268: ' + JSON.stringify(ie268)); }
+  await page.goto(`${base}#c/captcha`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const cap268 = await page.evaluate(() => { const c = document.querySelector('.ds-preview .atlas-captcha'); const ch = c.querySelector('.atlas-captcha__challenge'); return { pad: parseFloat(getComputedStyle(c).paddingTop), ch: Math.round(ch.getBoundingClientRect().height) }; });
+  if (cap268.pad < 20 || cap268.ch < 40) { failures += 1; console.log('FAIL captcha-spacious-268: ' + JSON.stringify(cap268)); }
+  await page.goto(`${base}#c/pin-input`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const pin268 = await page.evaluate(() => { const cells = document.querySelectorAll('.ds-preview .atlas-pin-input__cell'); if (cells.length < 2) return { gap: 0 }; return { gap: Math.round(cells[1].getBoundingClientRect().left - cells[0].getBoundingClientRect().right), w: Math.round(cells[0].getBoundingClientRect().width) }; });
+  if (pin268.gap < 14 || pin268.w < 55) { failures += 1; console.log('FAIL pin-input-spacious-268: ' + JSON.stringify(pin268)); }
+  await page.goto(`${base}#c/text-field`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const tf268 = await page.evaluate(() => { const pvs = [...document.querySelectorAll('.ds-preview')]; const hit = pvs.some((pv) => pv.querySelector('.atlas-field .atlas-affix .atlas-affix__item') && pv.querySelector('.atlas-text-field.atlas-affix__control')); return { hit, count: pvs.length }; });
+  if (!tf268.hit) { failures += 1; console.log('FAIL text-field-affix-268: ' + JSON.stringify(tf268)); }
 }
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);

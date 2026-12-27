@@ -6254,7 +6254,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-gap-control",
    "l": "semantic",
    "t": "dimension",
-   "d": "Gap between adjacent controls in a row, such as buttons or inline fields. Used by alert, alert-dialog, banner, bottom-sheet, button, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour.",
+   "d": "Gap between adjacent controls in a row, such as buttons or inline fields. Used by alert, alert-dialog, banner, bottom-sheet, button, captcha, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour.",
    "m": {
     "base": [
      "",
@@ -6290,7 +6290,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-gap-field",
    "l": "semantic",
    "t": "dimension",
-   "d": "Gap between form fields, and padding inside cards and panels. Used by color-picker and field.",
+   "d": "Gap between form fields, and padding inside cards and panels. Used by captcha, color-picker and field.",
    "m": {
     "base": [
      "",
@@ -8320,7 +8320,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-control-sm",
    "l": "semantic",
    "t": "dimension",
-   "d": "Height role for small controls such as compact buttons and fields; its own control dimension value with compact and spacious steps. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
+   "d": "Height role for small controls such as compact buttons and fields; its own control dimension value with compact and spacious steps. Used by bottom-sheet, button, calendar, captcha, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
    "m": {
     "density:comfortable": [
      "",
@@ -8380,7 +8380,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-sm",
    "l": "semantic",
    "t": "dimension",
-   "d": "16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view.",
+   "d": "16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, listbox, menu, navigation-rail, number-field, pagination, passkey-button, password-field, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip, transfer-list and tree-view.",
    "m": {
     "base": [
      "",
@@ -8404,7 +8404,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, toast, toc, toggletip, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, toast, toc, toggletip, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
@@ -9654,6 +9654,11 @@ window.ATLAS_DATA = {
     "fg": "color.action.primary.text",
     "bg": "color.border.input",
     "min": 4.5
+   },
+   {
+    "fg": "color.action.secondary.border",
+    "bg": "color.bg.surface-sunken",
+    "min": 3
    }
   ],
   "pages": {
@@ -11716,19 +11721,22 @@ window.ATLAS_DATA = {
     "--atlas-component-captcha-challenge-bg",
     "--atlas-component-captcha-root-bg",
     "--atlas-component-captcha-root-border",
+    "--atlas-density-gap-control",
+    "--atlas-density-gap-field",
     "--atlas-density-space-px12",
     "--atlas-density-space-px8",
+    "--atlas-density-space-px96",
     "--atlas-focus-ring-offset",
     "--atlas-radius-control",
     "--atlas-radius-tiny",
-    "--atlas-size-icon-lg",
+    "--atlas-size-control-sm",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
    ],
    "group": "forms",
    "cssSection": "captcha",
    "native": "div + native checkbox",
-   "description": "The slot for a provider's challenge: a labelled box, the challenge, a refresh control and a status line that states the outcome in words.",
+   "description": "The slot for a provider's challenge: a labelled box, the challenge, a refresh control and a status line that states the outcome in words. Padding, gaps and targets follow the density steps.",
    "anatomy": [
     {
      "part": "root",
@@ -11887,7 +11895,7 @@ window.ATLAS_DATA = {
    "group": "forms",
    "cssSection": "affix",
    "native": "span + input",
-   "description": "A text control with a fixed start or end part: a currency code, a unit, a domain. The input keeps .atlas-text-field; the parts are spans.",
+   "description": "Supporting slot inside a Text field composition: a fixed start or end part (a country code, currency, unit or domain) beside an .atlas-text-field control. The Text field keeps the label, value and states; the affix is the part beside it.",
    "anatomy": [
     {
      "part": "root",
@@ -11982,7 +11990,8 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "Wrap the input in .atlas-affix and give the spans .atlas-affix__item"
+     "Wrap the input in .atlas-affix and give the spans .atlas-affix__item",
+     "A phone number with a country code is a Text field composition: wrap it in .atlas-field and use .atlas-affix with a country-code span, as in the Text field examples"
     ],
     "whenToUse": "When a unit or prefix is fixed and would otherwise be retyped.",
     "whenNotToUse": "For an editable prefix (two fields) or a button inside the field (icon-button)."
@@ -12693,6 +12702,7 @@ window.ATLAS_DATA = {
     "--atlas-component-calendar-root-text",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-px12",
+    "--atlas-density-space-px128",
     "--atlas-density-space-px16",
     "--atlas-density-space-px2",
     "--atlas-density-space-px24",
@@ -13333,7 +13343,6 @@ window.ATLAS_DATA = {
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
     "--atlas-border-none",
-    "--atlas-chevron-rotate",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -13346,6 +13355,7 @@ window.ATLAS_DATA = {
     "--atlas-color-border-input",
     "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
+    "--atlas-color-text-brand",
     "--atlas-color-text-disabled",
     "--atlas-color-text-placeholder",
     "--atlas-color-text-primary",
@@ -13354,12 +13364,10 @@ window.ATLAS_DATA = {
     "--atlas-component-combobox-control-bg",
     "--atlas-component-combobox-listbox-bg",
     "--atlas-density-control-padding-x",
-    "--atlas-density-space-px12",
     "--atlas-density-space-px128",
     "--atlas-density-space-px2",
     "--atlas-density-space-px32",
     "--atlas-density-space-px4",
-    "--atlas-density-space-px6",
     "--atlas-density-space-px8",
     "--atlas-density-space-px96",
     "--atlas-elevation-3",
@@ -13378,7 +13386,6 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-sm",
     "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
-    "--atlas-space-inline-loose",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-leading",
@@ -14091,7 +14098,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "date-range",
    "jsEnhancer": "date-range",
-   "description": "Inline range calendar with one or two months, optional presets, hover and keyboard preview and a live summary. Start and end submit as two values.",
+   "description": "Inline range calendar with one or two months, optional presets, hover and keyboard preview, a live summary and an Apply action. Pick the start and the end, then Apply commits both values to the form; Clear empties them.",
    "native": "two input type=date (fallback)",
    "js": "progressive",
    "anatomy": [
@@ -14190,10 +14197,11 @@ window.ATLAS_DATA = {
     "dragAlternative": "Click or press Enter for the start, then for the end; no dragging",
     "minTarget": "24px floor at compact density, 44px on coarse pointers",
     "notes": [
-     "The summary is a polite live region: it reads the range after each change and prompts for the end while one is pending.",
+     "The summary is a polite live region: it reads the picked range and prompts for the end while one is pending. Apply is disabled until a complete start and end are picked.",
      "Escape cancels a half-made range and restores the previous one.",
      "The range band is more than colour: start and end cells are filled and shaped.",
-     "Without JavaScript two native date inputs are shown."
+     "Without JavaScript two native date inputs are shown.",
+     "Picking the end date stages the range; Apply commits it, and Escape restores the committed range."
     ]
    },
    "keyboard": [
@@ -14216,6 +14224,10 @@ window.ATLAS_DATA = {
     {
      "keys": "Escape",
      "action": "Cancel a pending range"
+    },
+    {
+     "keys": "Apply",
+     "action": "Commits the picked start and end to the form value; disabled until both dates are chosen"
     }
    ],
    "events": [
@@ -14315,8 +14327,10 @@ window.ATLAS_DATA = {
     "--atlas-component-date-range-root-text",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-px12",
+    "--atlas-density-space-px128",
     "--atlas-density-space-px16",
     "--atlas-density-space-px4",
+    "--atlas-density-space-px8",
     "--atlas-radius-control",
     "--atlas-radius-surface",
     "--atlas-size-control-lg",
@@ -15608,7 +15622,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "icon-button",
    "jsEnhancer": null,
-   "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks.",
+   "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks. The default button carries the same visible outline as the secondary button; data-variant=\"ghost\" stays borderless.",
    "native": "button",
    "js": "none",
    "anatomy": [
@@ -15866,7 +15880,8 @@ window.ATLAS_DATA = {
      "aria-label is required",
      "Icon svg gets aria-hidden=\"true\"",
      "Always set type=\"button\" unless the button submits a form",
-     "Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class=\"atlas-icon-button\" type=\"button\" aria-label=\"...\">)."
+     "Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class=\"atlas-icon-button\" type=\"button\" aria-label=\"...\">).",
+     "The default icon button has the secondary button outline; add data-variant=\"ghost\" for a borderless toolbar or overlay icon button"
     ],
     "whenToUse": "Compact toolbars and row actions.",
     "whenNotToUse": "Actions that need a visible text label.",
@@ -15883,7 +15898,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "inline-edit",
    "jsEnhancer": "inline-edit",
-   "description": "Text that becomes an input in place. Enter or F2 starts editing, Enter saves, Escape cancels, focus returns to the text and the result is announced.",
+   "description": "Text that becomes an input in place. Enter or F2 starts editing, Enter saves, Escape cancels, focus returns to the text and the result is announced. A pencil icon is visible at rest so the text reads as editable.",
    "native": "input or textarea (an always-editable field until JavaScript runs)",
    "js": "progressive",
    "anatomy": [
@@ -16264,15 +16279,15 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-border-heavy",
-    "--atlas-chevron-rotate",
-    "--atlas-color-border-danger",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-input-readonly",
     "--atlas-color-bg-selected",
+    "--atlas-color-border-danger",
     "--atlas-color-border-default",
     "--atlas-color-border-focus",
     "--atlas-color-border-subtle",
+    "--atlas-color-text-brand",
     "--atlas-color-text-disabled",
     "--atlas-color-text-secondary",
     "--atlas-component-listbox-root-bg",
@@ -16283,7 +16298,6 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px2",
     "--atlas-density-space-px32",
     "--atlas-density-space-px4",
-    "--atlas-density-space-px6",
     "--atlas-density-space-px8",
     "--atlas-motion-duration-ambient",
     "--atlas-motion-easing-linear",
@@ -16291,9 +16305,10 @@ window.ATLAS_DATA = {
     "--atlas-radius-inner",
     "--atlas-radius-pill",
     "--atlas-size-control-md",
-    "--atlas-size-target-min",
+    "--atlas-size-icon-sm",
     "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
+    "--atlas-size-target-min",
     "--atlas-space-inline-loose",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
@@ -16450,7 +16465,8 @@ window.ATLAS_DATA = {
     "usageHints": [
      "One tab stop; options are not focusable; the enhancer sets role=listbox and tabindex=0 on the root and fills in missing role=option, ids and aria-selected=false",
      "data-value on an option is the value submitted in the hidden inputs and reported in the events; without it the option's text is used",
-     "data-atlas-name posts one hidden input per selected value (data-name still works)"
+     "data-atlas-name posts one hidden input per selected value (data-name still works)",
+     "The selected tick is the same small brand check mark as the Select option checkmark (16px, inline end)"
     ],
     "whenToUse": "Visible lists that stay on the page, one selection or several.",
     "whenNotToUse": "Compact dropdowns (select) or navigation (tabs, links)."
@@ -17236,10 +17252,10 @@ window.ATLAS_DATA = {
     "--atlas-component-pin-input-cell-bg",
     "--atlas-component-pin-input-cell-border",
     "--atlas-component-pin-input-input-text",
+    "--atlas-density-space-px12",
     "--atlas-density-space-px4",
     "--atlas-density-space-px40",
     "--atlas-density-space-px48",
-    "--atlas-density-space-px8",
     "--atlas-layer-base",
     "--atlas-radius-control",
     "--atlas-size-control-lg",
@@ -20474,6 +20490,10 @@ window.ATLAS_DATA = {
     {
      "title": "Appearances in invalid, disabled and read-only states",
      "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-fill-inv\">Filled, invalid</label>\n    <input class=\"atlas-text-field\" id=\"tf-fill-inv\" type=\"text\" data-appearance=\"filled\" value=\"ana at example\" aria-invalid=\"true\" aria-describedby=\"tf-fill-err\">\n    <p class=\"atlas-field__error\" id=\"tf-fill-err\">Enter a valid email address.</p>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-fill-dis\">Filled, disabled</label>\n    <input class=\"atlas-text-field\" id=\"tf-fill-dis\" type=\"text\" data-appearance=\"filled\" value=\"Not editable\" disabled>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-flush-ro\">Flush, read only</label>\n    <input class=\"atlas-text-field\" id=\"tf-flush-ro\" type=\"text\" data-appearance=\"flush\" value=\"Reference only\" readonly>\n  </div>\n</div>"
+    },
+    {
+     "title": "Phone number with a country code",
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"tf-phone\">Phone number</label>\n  <div class=\"atlas-affix\">\n    <span class=\"atlas-affix__item\">+91</span>\n    <input class=\"atlas-text-field atlas-affix__control\" id=\"tf-phone\" name=\"phone\" type=\"tel\" autocomplete=\"tel\" inputmode=\"tel\" placeholder=\"98765 43210\">\n  </div>\n  <p class=\"atlas-field__hint\">The country code uses the Affix slot; the input stays a standard Text field.</p>\n</div>"
     }
    ],
    "doDont": {
@@ -21618,7 +21638,8 @@ window.ATLAS_DATA = {
      "Put aria-invalid on the chosen list and link the error message with aria-describedby",
      "Translate the counts, hint, empty message, button names and announcements with the data-atlas-label-* keys on the root; {selected}, {total}, {list}, {item} and {count} are filled in",
      "data-layout=\"stacked\" forces the stacked layout; otherwise the enhancer stacks the panels below 28rem and mirrors the arrows in right-to-left pages",
-     "The enhancer mirrors the chosen values on the root as data-atlas-value, comma separated; only data-atlas-name posts one hidden field per chosen value"
+     "The enhancer mirrors the chosen values on the root as data-atlas-value, comma separated; only data-atlas-name posts one hidden field per chosen value",
+     "The selected tick is the same small brand check mark as the Select option checkmark (16px, inline end)"
     ],
     "whenToUse": "Picking a subset from a moderate list when seeing both the pool and the result matters, such as assigning roles.",
     "whenNotToUse": "Choosing one value, or very long lists (use a combobox, tag input or data grid).",
@@ -21630,9 +21651,8 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-heavy",
-    "--atlas-chevron-rotate",
     "--atlas-color-border-focus",
+    "--atlas-color-text-brand",
     "--atlas-component-transfer-list-count-text",
     "--atlas-component-transfer-list-list-bg",
     "--atlas-component-transfer-list-list-bg-disabled",
@@ -21649,7 +21669,6 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px2",
     "--atlas-density-space-px32",
     "--atlas-density-space-px4",
-    "--atlas-density-space-px6",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
     "--atlas-radius-control",
@@ -21657,9 +21676,9 @@ window.ATLAS_DATA = {
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
+    "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
     "--atlas-size-target-min",
-    "--atlas-space-inline-loose",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-leading",
@@ -38041,6 +38060,11 @@ window.ATLAS_DATA = {
    "version": "2.67",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.67: component fixes from the owner review. Rating: the two star SVG masks had a corrupted xmlns value, so the stars never rendered; the data URLs are repaired and the stars show in both themes. Switch: the off track is now a solid neutral fill with the inverse thumb ink, so off reads as an active control and stays distinct from disabled in light, dark and high contrast (contrast pairs added to the build proof). Checkbox and radio-group scale with density (sm 16 / md 20 / lg 24 at Comfortable times the density scale) and the checkbox outline drops to the 1px border of the text field. Number field, password field and date picker clip their stepper, eye and toggle hover fills so the control outline stays visible. Slider and range-slider share one circular thumb at every density and size step, and slider gains data-size sm/md/lg. Datetime: the time field opens the Atlas time list (time-picker listbox) with typed entry kept, and the time-picker examples (canonical, sizes, disabled, invalid) use the Atlas list instead of the native dropdown; the calendar day and time option colours come from the new calendar component tokens (hover, selected, today, disabled), with a visible hover on the raised popup in dark and a token focus ring in the dialog. The Overview header drops the Atlas Design wordmark while keeping the centred menu and the search icon. Button group examples become real scenarios: joined primary and secondary actions, split action, toolbar group, segmented icon and label group, vertical group, full-width form actions, disabled and loading members, and hover/focus states, with updated guidance. Smoke proofs cover each fix."
+  },
+  {
+   "version": "2.68",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.68: second owner review batch. Icon button: the default presentation now shows the secondary button outline (contrast pairs added to the build proof), while ghost stays borderless. Calendar and date-range widths follow density (Spacious is 1.25x wider) and the Live components tray mounts calendar, color picker, pin input and captcha at their natural width instead of the 16rem field width, so they are no longer squeezed. Date range gains an Apply action (primary small button, disabled until a complete start and end are staged) beside Clear; picking the end stages the range, Apply commits the form values, Escape restores the committed range. Listbox, combobox and transfer-list selected ticks become the same small brand check mark as the Select option checkmark. Segmented control: the selected indicator is a pseudo-element flush with the selected segment bounds and corner radius. Inline edit shows its pencil icon at rest. Captcha padding, gaps and targets follow the density steps; the pin input uses the roomier density gap. Affix is documented as the supporting slot inside a Text field composition and the country-code phone example joins the Text field examples."
   }
  ],
  "colorPalettes": {
@@ -38527,6 +38551,8 @@ window.ATLAS_DATA = {
   "atlas-date-picker__title",
   "atlas-date-picker__toggle",
   "atlas-date-range",
+  "atlas-date-range__actions",
+  "atlas-date-range__apply",
   "atlas-date-range__body",
   "atlas-date-range__calendars",
   "atlas-date-range__clear",

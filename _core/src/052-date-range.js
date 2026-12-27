@@ -38,6 +38,7 @@ function init$u(root = document) {
     let end = parseIso(parts[1] || '');
     if (start && end && end < start) [start, end] = [end, start];
     let committed = [start, end];
+    let draft = [start, end];
     let pending = false; // start chosen, waiting for the end
     let hover = null;
 
@@ -62,11 +63,20 @@ function init$u(root = document) {
     output.className = 'atlas-date-range__output';
     output.setAttribute('role', 'status');
     output.setAttribute('aria-live', 'polite');
+    const actions = document.createElement('div');
+    actions.className = 'atlas-date-range__actions';
     const clear = document.createElement('button');
     clear.type = 'button';
     clear.className = 'atlas-date-range__clear';
     clear.textContent = label$2(el, 'clear', 'Clear');
-    summary.append(output, clear);
+    const apply = document.createElement('button');
+    apply.type = 'button';
+    apply.className = 'atlas-button atlas-date-range__apply';
+    apply.dataset.variant = 'primary';
+    apply.dataset.size = 'sm';
+    apply.textContent = label$2(el, 'apply', 'Apply');
+    actions.append(clear, apply);
+    summary.append(output, actions);
     const existingPresets = el.querySelector('.atlas-date-range__presets');
     let presets = existingPresets;
     const want = (a('presets') || '').split(/\s+/).filter((k) => PRESETS[k]);
@@ -88,17 +98,20 @@ function init$u(root = document) {
     body.append(cals);
     el.append(body, summary, ...hiddens);
 
+    const dirty = () => !!(draft[0] && draft[1] && !(committed[0] && committed[1] && iso(draft[0]) === iso(committed[0]) && iso(draft[1]) === iso(committed[1])));
     const sync = () => {
       hiddens[0].value = committed[0] ? iso(committed[0]) : '';
       hiddens[1].value = committed[1] ? iso(committed[1]) : '';
       hiddens.forEach((h) => { h.disabled = disabledAll(); });
-      const both = committed[0] && committed[1];
+      const both = draft[0] && draft[1];
       if (pending) output.textContent = label$2(el, 'pick-end', '{start}, choose the end date', { start: fmtDate(start) });
-      else if (both) output.textContent = sameDay(committed[0], committed[1]) ? fmtDate(committed[0]) : label$2(el, 'summary', '{start} to {end}', { start: fmtDate(committed[0]), end: fmtDate(committed[1]) });
+      else if (both) output.textContent = sameDay(draft[0], draft[1]) ? fmtDate(draft[0]) : label$2(el, 'summary', '{start} to {end}', { start: fmtDate(draft[0]), end: fmtDate(draft[1]) });
       else output.textContent = label$2(el, 'none', 'No dates selected');
-      clear.hidden = !(committed[0] || pending);
+      clear.hidden = !(committed[0] || pending || draft[0]);
       clear.disabled = locked();
+      apply.disabled = locked() || pending || !both;
       el.toggleAttribute('data-atlas-picking', pending);
+      el.toggleAttribute('data-atlas-draft', dirty());
     };
 
     const cell = (d) => {
@@ -112,7 +125,7 @@ function init$u(root = document) {
         if (sameDay(d, hover)) return { preview: fwd ? 'end' : 'start' };
         return {};
       }
-      const [x, y] = committed;
+      const [x, y] = draft;
       if (!x || !y) return { selected: !!x && sameDay(d, x), range: x && sameDay(d, x) ? 'single' : null };
       if (sameDay(x, y)) return { selected: sameDay(d, x), range: sameDay(d, x) ? 'single' : null };
       if (sameDay(d, x)) return { selected: true, range: 'start' };
@@ -141,6 +154,7 @@ function init$u(root = document) {
 
     const commit = (x, y, source) => {
       committed = [x, y];
+      draft = [x, y];
       start = x; end = y; pending = false; hover = null;
       if (x) el.setAttribute('data-atlas-value', `${iso(x)}/${y ? iso(y) : ''}`); else el.removeAttribute('data-atlas-value');
       sync();
@@ -152,20 +166,22 @@ function init$u(root = document) {
     function activate(d) {
       if (locked() || !ok(d)) return;
       if (!pending) {
-        start = d; end = null; pending = true; hover = d;
+        start = d; end = null; pending = true; hover = d; draft = [null, null];
         sync();
         engine.paint();
         emit(el, 'select', { date: iso(d), value: iso(d), phase: 'start' });
         return;
       }
       const [x, y] = d < start ? [d, start] : [start, d];
+      start = x; end = y; draft = [x, y]; pending = false; hover = null;
+      sync();
+      engine.paint();
       emit(el, 'select', { date: iso(d), value: iso(d), phase: 'end' });
-      commit(x, y, 'grid');
       announce(output.textContent);
     }
 
-    const cancel = () => { start = committed[0]; end = committed[1]; pending = false; hover = null; sync(); engine.paint(); };
-    const onKey = (e) => { if (e.key === 'Escape' && pending) { e.preventDefault(); e.stopPropagation(); cancel(); } };
+    const cancel = () => { start = committed[0]; end = committed[1]; draft = [committed[0], committed[1]]; pending = false; hover = null; sync(); engine.paint(); };
+    const onKey = (e) => { if (e.key === 'Escape' && (pending || dirty())) { e.preventDefault(); e.stopPropagation(); cancel(); } };
     el.addEventListener('keydown', onKey);
 
     const onClick = (e) => {
@@ -183,6 +199,12 @@ function init$u(root = document) {
         announce(output.textContent);
         return;
       }
+      if (e.target.closest('.atlas-date-range__apply')) {
+        if (apply.disabled || pending || !(draft[0] && draft[1])) return;
+        commit(draft[0], draft[1], 'apply');
+        announce(output.textContent);
+        return;
+      }
       if (e.target.closest('.atlas-date-range__clear')) { commit(null, null, 'clear'); const f = el.querySelector('.atlas-calendar__day[tabindex="0"]'); if (f) f.focus(); }
     };
     el.addEventListener('click', onClick);
@@ -194,7 +216,7 @@ function init$u(root = document) {
         const p = raw.split('/');
         let x = parseIso(p[0] || ''); let y = parseIso(p[1] || '');
         if (x && y && y < x) [x, y] = [y, x];
-        committed = [x, y]; start = x; end = y; pending = false; hover = null;
+        committed = [x, y]; draft = [x, y]; start = x; end = y; pending = false; hover = null;
       }
       sync();
       engine.rebuild();
@@ -206,7 +228,7 @@ function init$u(root = document) {
     });
     mo.observe(el, { attributes: true, attributeFilter: WATCH });
     const form = el.closest('form');
-    const onReset = () => setTimeout(() => { const p = String(initial || '').split('/'); committed = [parseIso(p[0] || ''), parseIso(p[1] || '')]; start = committed[0]; end = committed[1]; pending = false; sync(); engine.rebuild(); });
+    const onReset = () => setTimeout(() => { const p = String(initial || '').split('/'); committed = [parseIso(p[0] || ''), parseIso(p[1] || '')]; draft = [committed[0], committed[1]]; start = committed[0]; end = committed[1]; pending = false; sync(); engine.rebuild(); });
     if (form) form.addEventListener('reset', onReset);
     sync();
     if (committed[0]) engine.setFocus(committed[0], { move: false, announce: false });

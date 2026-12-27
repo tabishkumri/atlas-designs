@@ -2761,7 +2761,7 @@
   "control-sm": {
    "$type": "dimension",
    "$value": "{dimension/control/sm}",
-   "$description": "Height role for small controls such as compact buttons and fields; its own control dimension value with compact and spacious steps. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Height role for small controls such as compact buttons and fields; its own control dimension value with compact and spacious steps. Used by bottom-sheet, button, calendar, captcha, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   },
   "control-md": {
    "$type": "dimension",
@@ -2776,7 +2776,7 @@
   "icon-sm": {
    "$type": "dimension",
    "$value": "{dimension/icon/sm}",
-   "$description": "16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view."
+   "$description": "16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, listbox, menu, navigation-rail, number-field, pagination, passkey-button, password-field, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip, transfer-list and tree-view."
   },
   "icon-md": {
    "$type": "dimension",
@@ -2786,7 +2786,7 @@
   "icon-lg": {
    "$type": "dimension",
    "$value": "{dimension/icon/lg}",
-   "$description": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, toast, toc, toggletip, tree-view and utility-bar."
+   "$description": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, toast, toc, toggletip, tree-view and utility-bar."
   },
   "avatar-sm": {
    "$type": "dimension",

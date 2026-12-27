@@ -1428,6 +1428,7 @@ PLAT.manifest = NATIVE.manifest;
 
 // ---------------------------------------------------------------- 7. stylesheet checks
 {
+  if (/personal-link/.test(css)) fail('_core/atlas.css: a data URL contains a corrupted link marker; restore the original URL.');
   const important = (cssNoComments.match(/!important/g) || []).length;
   if (important !== 1) fail(`_core/atlas.css: ${important} !important found; only the one in Reset (the hidden attribute) is allowed.`);
   if (/!important/.test(customCss.replace(/\/\*[\s\S]*?\*\//g, ''))) fail('_core/brands.css: do not use !important; your rules already win through @layer atlas.overrides.');

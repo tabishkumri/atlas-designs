@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "2.67",
+  "atlas": "2.68",
   "count": 116,
   "contracts": [
     {
@@ -92,7 +92,7 @@
         ]
       },
       "file": "_core/contracts/captcha.json",
-      "description": "The slot for a provider's challenge: a labelled box, the challenge, a refresh control and a status line that states the outcome in words."
+      "description": "The slot for a provider's challenge: a labelled box, the challenge, a refresh control and a status line that states the outcome in words. Padding, gaps and targets follow the density steps."
     },
     {
       "name": "affix",
@@ -105,7 +105,7 @@
         ]
       },
       "file": "_core/contracts/affix.json",
-      "description": "A text control with a fixed start or end part: a currency code, a unit, a domain. The input keeps .atlas-text-field; the parts are spans."
+      "description": "Supporting slot inside a Text field composition: a fixed start or end part (a country code, currency, unit or domain) beside an .atlas-text-field control. The Text field keeps the label, value and states; the affix is the part beside it."
     },
     {
       "name": "button",
@@ -223,7 +223,7 @@
         ]
       },
       "file": "_core/contracts/date-range.json",
-      "description": "Inline range calendar with one or two months, optional presets, hover and keyboard preview and a live summary. Start and end submit as two values."
+      "description": "Inline range calendar with one or two months, optional presets, hover and keyboard preview, a live summary and an Apply action. Pick the start and the end, then Apply commits both values to the form; Clear empties them."
     },
     {
       "name": "error-summary",
@@ -302,7 +302,7 @@
         ]
       },
       "file": "_core/contracts/icon-button.json",
-      "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks."
+      "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks. The default button carries the same visible outline as the secondary button; data-variant=\"ghost\" stays borderless."
     },
     {
       "name": "inline-edit",
@@ -315,7 +315,7 @@
         ]
       },
       "file": "_core/contracts/inline-edit.json",
-      "description": "Text that becomes an input in place. Enter or F2 starts editing, Enter saves, Escape cancels, focus returns to the text and the result is announced."
+      "description": "Text that becomes an input in place. Enter or F2 starts editing, Enter saves, Escape cancels, focus returns to the text and the result is announced. A pencil icon is visible at rest so the text reads as editable."
     },
     {
       "name": "listbox",

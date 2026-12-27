@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "listbox",
   "version": "1.0.0",
-  "atlas": "2.67",
+  "atlas": "2.68",
   "status": "stable",
   "description": "Always-visible listbox, single or multiple, with one tab stop and aria-activedescendant.",
   "root": {
@@ -189,7 +189,8 @@
     "usageHints": [
       "One tab stop; options are not focusable; the enhancer sets role=listbox and tabindex=0 on the root and fills in missing role=option, ids and aria-selected=false",
       "data-value on an option is the value submitted in the hidden inputs and reported in the events; without it the option's text is used",
-      "data-atlas-name posts one hidden input per selected value (data-name still works)"
+      "data-atlas-name posts one hidden input per selected value (data-name still works)",
+      "The selected tick is the same small brand check mark as the Select option checkmark (16px, inline end)"
     ],
     "whenToUse": "Visible lists that stay on the page, one selection or several.",
     "whenNotToUse": "Compact dropdowns (select) or navigation (tabs, links)."

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.67: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.68: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -4467,13 +4467,15 @@
 
 /* Atlas icon-button. Square <button> with aria-label. Hit area expands to 44px on coarse pointers. */
 @layer atlas.components {
-  .atlas-icon-button { --_h: var(--atlas-size-control-md); --_bg: transparent; --_bg-hover: var(--atlas-component-icon-button-root-bg-hover); --_bg-active: var(--atlas-component-icon-button-root-bg-active); --_fg: var(--atlas-component-icon-button-root-text); --_bd: transparent; position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: none; inline-size: var(--_h); block-size: var(--_h); min-inline-size: var(--atlas-size-target-min); min-block-size: var(--atlas-size-target-min); padding: 0; border: var(--atlas-border-default) solid var(--_bd); border-radius: var(--atlas-radius-control); background: var(--_bg); color: var(--_fg); font: inherit; font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); cursor: pointer; transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard),
+  .atlas-icon-button { --_h: var(--atlas-size-control-md); --_bg: transparent; --_bg-hover: var(--atlas-component-icon-button-root-bg-hover); --_bg-active: var(--atlas-component-icon-button-root-bg-active); --_fg: var(--atlas-component-icon-button-root-text); --_bd: var(--atlas-component-icon-button-soft-border); position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: none; inline-size: var(--_h); block-size: var(--_h); min-inline-size: var(--atlas-size-target-min); min-block-size: var(--atlas-size-target-min); padding: 0; border: var(--atlas-border-default) solid var(--_bd); border-radius: var(--atlas-radius-control); background: var(--_bg); color: var(--_fg); font: inherit; font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); cursor: pointer; transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard),
       outline-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
   .atlas-icon-button[data-size="sm"] { --_h: var(--atlas-size-control-sm); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .atlas-icon-button[data-size="lg"] { --_h: var(--atlas-size-control-lg); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
   /* A zero-width text box gives the icon-only button a real text baseline, so it lines up with text fields and buttons in a row. */
   .atlas-icon-button::after { content: "\200b"; flex: none; order: -1; inline-size: 0; }
 
+  /* 2.68: the default presentation carries the same visible outline as the secondary button; ghost stays borderless. */
+  .atlas-icon-button[data-variant="ghost"] { --_bd: transparent; }
   .atlas-icon-button[data-variant="primary"] {
     --_bg: var(--atlas-color-action-primary-bg);
     --_bg-hover: var(--atlas-color-action-primary-bg-hover);
@@ -4533,9 +4535,7 @@
     cursor: not-allowed;
   }
   .atlas-icon-button[data-variant="ghost"]:disabled,
-  .atlas-icon-button[data-variant="ghost"][aria-disabled="true"],
-  .atlas-icon-button:not([data-variant]):not([data-appearance]):disabled,
-  .atlas-icon-button:not([data-variant]):not([data-appearance])[aria-disabled="true"] {
+  .atlas-icon-button[data-variant="ghost"][aria-disabled="true"] {
     background: transparent;
     border-color: transparent;
   }
@@ -5637,15 +5637,15 @@
   .atlas-combobox__option[aria-selected="true"]::after {
     content: "";
     position: absolute;
-    inset-inline-end: var(--atlas-space-inline-loose);
+    inset-inline-end: var(--atlas-density-space-px8);
     inset-block-start: 50%;
-    box-sizing: border-box;
-    inline-size: var(--atlas-density-space-px6);
-    block-size: var(--atlas-density-space-px12);
-    margin-block-start: calc(var(--atlas-density-space-px8) * -1);
-    border-inline-end: var(--atlas-border-heavy) solid currentColor;
-    border-block-end: var(--atlas-border-heavy) solid currentColor;
-    transform: rotate(var(--atlas-chevron-rotate, 45deg));
+    inline-size: var(--atlas-size-icon-sm);
+    block-size: var(--atlas-size-icon-sm);
+    translate: 0 -50%;
+    background: var(--atlas-color-text-brand);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    pointer-events: none;
   }
   /* Active descendant: ring drawn inside the scrolling popup so it is not clipped. */
   .atlas-combobox__option[data-active] {
@@ -5718,15 +5718,15 @@
   .atlas-listbox__option[aria-selected="true"]::after {
     content: "";
     position: absolute;
-    inset-inline-end: var(--atlas-space-inline-loose);
+    inset-inline-end: var(--atlas-density-space-px8);
     inset-block-start: 50%;
-    box-sizing: border-box;
-    inline-size: var(--atlas-density-space-px6);
-    block-size: var(--atlas-density-space-px12);
-    margin-block-start: calc(var(--atlas-density-space-px8) * -1);
-    border-inline-end: var(--atlas-border-heavy) solid currentColor;
-    border-block-end: var(--atlas-border-heavy) solid currentColor;
-    transform: rotate(var(--atlas-chevron-rotate, 45deg));
+    inline-size: var(--atlas-size-icon-sm);
+    block-size: var(--atlas-size-icon-sm);
+    translate: 0 -50%;
+    background: var(--atlas-color-text-brand);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    pointer-events: none;
   }
   /* Keyboard focus ring drawn inside: the container scrolls and clips an outer ring. */
   .atlas-listbox__option:focus-visible,
@@ -6159,6 +6159,7 @@
     font-size: var(--atlas-typography-body-small-size);
     line-height: var(--atlas-typography-body-small-leading);
     text-align: center;
+    position: relative;
     transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard);
   }
   .atlas-segmented__item:hover .atlas-segmented__input:not(:checked, :disabled) + .atlas-segmented__label { background: var(--atlas-color-bg-hover); }
@@ -6168,7 +6169,18 @@
     background: var(--atlas-color-action-primary-bg);
     color: var(--atlas-color-action-primary-text);
     border-color: var(--atlas-color-action-primary-bg);
-    box-shadow: inset 0 calc(var(--atlas-border-heavy) * -1) 0 0 var(--atlas-color-action-primary-text);
+  }
+  /* Selection bar flush with the segment's own bounds and radius (2.68: was an inset shadow that stopped 1px short). */
+  .atlas-segmented__input:checked + .atlas-segmented__label::after {
+    content: "";
+    position: absolute;
+    inset-inline: calc(var(--atlas-border-default) * -1);
+    inset-block-end: calc(var(--atlas-border-default) * -1);
+    block-size: var(--atlas-border-heavy);
+    background: currentColor;
+    border-end-start-radius: var(--atlas-radius-inner);
+    border-end-end-radius: var(--atlas-radius-inner);
+    pointer-events: none;
   }
   /* Own focus ring on the label: the track is tight, so draw it inside the label edge. */
   .atlas-segmented__input:focus-visible + .atlas-segmented__label {
@@ -6477,7 +6489,7 @@
     --_h: var(--atlas-size-control-lg);
     --_n: 6;
     --_cell: var(--atlas-density-space-px48);
-    --_gap: var(--atlas-density-space-px8);
+    --_gap: var(--atlas-density-space-px12);
     position: relative;
     display: inline-block;
     /* Shrink to the cells: inside a stretching field column the frame would otherwise spread the cells across the full width. */
@@ -9876,7 +9888,7 @@
     --_fs: var(--atlas-typography-body-small-size);
     box-sizing: border-box;
     inline-size: 100%;
-    max-inline-size: 20rem;
+    max-inline-size: calc(var(--atlas-density-space-px128) * 2.5);
     min-inline-size: 0;
     padding: var(--atlas-density-space-px12);
     border: var(--atlas-border-default) solid var(--atlas-component-calendar-root-border);
@@ -9993,19 +10005,19 @@
 /* Atlas date-range. Inline range calendar: optional presets, one or two months, summary line.
    Markup: <div class="atlas-date-range" data-atlas-date-range data-atlas-months="2"> ... JS builds the rest (the month grid lives in the calendar section of atlas.css). */
 @layer atlas.components {
-  .atlas-date-range { box-sizing: border-box; inline-size: min(100%, 40rem); max-inline-size: 100%; min-inline-size: 0; padding: var(--atlas-density-space-px12); border: var(--atlas-border-default) solid var(--atlas-component-date-range-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-date-range-root-bg); color: var(--atlas-component-date-range-root-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
-  .atlas-date-range:has(.atlas-date-range__presets) { inline-size: min(100%, 52rem); }
+  .atlas-date-range { box-sizing: border-box; inline-size: min(100%, calc(var(--atlas-density-space-px128) * 5)); max-inline-size: 100%; min-inline-size: 0; padding: var(--atlas-density-space-px12); border: var(--atlas-border-default) solid var(--atlas-component-date-range-root-border); border-radius: var(--atlas-radius-surface); background: var(--atlas-component-date-range-root-bg); color: var(--atlas-component-date-range-root-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--atlas-typography-heading-h6-leading); }
+  .atlas-date-range:has(.atlas-date-range__presets) { inline-size: min(100%, calc(var(--atlas-density-space-px128) * 6.5)); }
   .atlas-date-range[data-atlas-months="1"] { inline-size: fit-content; }
   .atlas-date-range[data-size="sm"] .atlas-calendar { --_day: var(--atlas-size-control-sm); --_fs: var(--atlas-typography-body-small-size); }
   .atlas-date-range[data-size="lg"] .atlas-calendar { --_day: var(--atlas-size-control-lg); --_fs: var(--atlas-typography-body-small-size); }
   .atlas-date-range[aria-disabled="true"] { color: var(--atlas-color-text-disabled); background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); }
 
   .atlas-date-range__body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--atlas-density-space-px16); }
-  .atlas-date-range[data-atlas-months="2"] { inline-size: min(100%, 40rem); }
-  .atlas-date-range:has(.atlas-date-range__presets)[data-atlas-months="2"] { inline-size: min(100%, 52rem); }
+  .atlas-date-range[data-atlas-months="2"] { inline-size: min(100%, calc(var(--atlas-density-space-px128) * 5)); }
+  .atlas-date-range:has(.atlas-date-range__presets)[data-atlas-months="2"] { inline-size: min(100%, calc(var(--atlas-density-space-px128) * 6.5)); }
   .atlas-date-range__calendars { min-inline-size: 0; }
   .atlas-date-range__grids { flex: 1 1 14rem; inline-size: auto; min-inline-size: 0; }
-  .atlas-date-range__grids .atlas-calendar__month { flex: 1 1 14rem; max-inline-size: 20rem; }
+  .atlas-date-range__grids .atlas-calendar__month { flex: 1 1 calc(var(--atlas-density-space-px128) * 1.75); max-inline-size: calc(var(--atlas-density-space-px128) * 2.5); }
 
   .atlas-date-range__presets { display: flex; flex-direction: column; gap: var(--atlas-density-space-px4); flex: 0 0 auto; min-inline-size: 9rem; padding-inline-end: var(--atlas-density-space-px16); border-inline-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
   .atlas-date-range__preset {
@@ -10026,7 +10038,8 @@
     .atlas-date-range__presets { flex-direction: row; flex-wrap: wrap; inline-size: 100%; min-inline-size: 0; padding-inline-end: 0; padding-block-end: var(--atlas-density-space-px12); border-inline-end: 0; border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
   }
 
-  .atlas-date-range__summary { display: flex; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-px12); margin-block-start: var(--atlas-density-space-px12); padding-block-start: var(--atlas-density-space-px12); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .atlas-date-range__summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px12); margin-block-start: var(--atlas-density-space-px12); padding-block-start: var(--atlas-density-space-px12); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .atlas-date-range__actions { display: flex; align-items: center; gap: var(--atlas-density-space-px8); margin-inline-start: auto; }
   .atlas-date-range__output { margin: 0; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); font-variant-numeric: tabular-nums; }
   .atlas-date-range[data-atlas-picking] .atlas-date-range__output { color: var(--atlas-color-text-primary); }
   .atlas-date-range__clear { flex: none; box-sizing: border-box; min-block-size: max(var(--atlas-size-control-sm), var(--atlas-size-icon-lg)); padding-inline: var(--atlas-density-control-padding-x); border: var(--atlas-border-none); border-radius: var(--atlas-radius-control); background: transparent; color: var(--atlas-color-action-ghost-text); font: inherit; font-size: var(--atlas-typography-body-small-size); cursor: pointer; }
@@ -11815,15 +11828,15 @@
   .atlas-transfer-list__option[aria-selected="true"]::after {
     content: "";
     position: absolute;
-    inset-inline-end: var(--atlas-space-inline-loose);
+    inset-inline-end: var(--atlas-density-space-px8);
     inset-block-start: 50%;
-    box-sizing: border-box;
-    inline-size: var(--atlas-density-space-px6);
-    block-size: var(--atlas-density-space-px12);
-    margin-block-start: calc(var(--atlas-density-space-px8) * -1);
-    border-inline-end: var(--atlas-border-heavy) solid currentColor;
-    border-block-end: var(--atlas-border-heavy) solid currentColor;
-    transform: rotate(var(--atlas-chevron-rotate, 45deg));
+    inline-size: var(--atlas-size-icon-sm);
+    block-size: var(--atlas-size-icon-sm);
+    translate: 0 -50%;
+    background: var(--atlas-color-text-brand);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    pointer-events: none;
   }
   /* Keyboard focus drawn inside: the list scrolls and would clip an outer ring. */
   .atlas-transfer-list__list:focus-visible > .atlas-transfer-list__option[data-active] {
@@ -11924,14 +11937,12 @@
   button.atlas-inline-edit__display:hover:not(:disabled) { background: var(--atlas-color-bg-hover); border-color: var(--atlas-color-border-subtle); }
   button.atlas-inline-edit__display:active:not(:disabled) { background: var(--atlas-color-bg-active); }
   button.atlas-inline-edit__display:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
-  .atlas-inline-edit__icon { display: inline-grid; flex: none; place-items: center; color: var(--atlas-component-inline-edit-label-text); opacity: 0; transition: opacity var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
+  .atlas-inline-edit__icon { display: inline-grid; flex: none; place-items: center; color: var(--atlas-component-inline-edit-label-text); opacity: 1; transition: opacity var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
   .atlas-inline-edit__icon > svg { inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); fill: none; stroke: currentColor; }
-  button.atlas-inline-edit__display:is(:hover, :focus-visible) > .atlas-inline-edit__icon { opacity: 1; }
-  @media (hover: none) { .atlas-inline-edit__icon { opacity: 1; } }
 
   .atlas-inline-edit[data-variant="outlined"] .atlas-inline-edit__display { border-color: var(--atlas-color-border-input); background: var(--atlas-color-bg-surface); inline-size: 100%; }
   .atlas-inline-edit[data-variant="outlined"][data-readonly] .atlas-inline-edit__display { background: var(--atlas-color-bg-surface-sunken); border-color: var(--atlas-color-border-default); }
-  .atlas-inline-edit[data-variant="outlined"] .atlas-inline-edit__icon { opacity: 1; margin-inline-start: auto; }
+  .atlas-inline-edit[data-variant="outlined"] .atlas-inline-edit__icon { margin-inline-start: auto; }
   .atlas-inline-edit[data-variant="outlined"] button.atlas-inline-edit__display:hover:not(:disabled) { border-color: var(--atlas-color-border-strong); }
 
   /* Editor */
@@ -12713,22 +12724,22 @@
 @layer atlas.components {
   .atlas-captcha {
     display: grid;
-    gap: var(--atlas-density-space-px8);
+    gap: var(--atlas-density-gap-control);
     inline-size: fit-content;
     max-inline-size: 100%;
-    padding: var(--atlas-density-space-px12);
+    padding: var(--atlas-density-gap-field);
     border: var(--atlas-border-default) solid var(--atlas-component-captcha-root-border);
     border-radius: var(--atlas-radius-control);
     background: var(--atlas-component-captcha-root-bg);
   }
-  .atlas-captcha__row { display: flex; align-items: center; gap: var(--atlas-density-space-px12); }
+  .atlas-captcha__row { display: flex; align-items: center; gap: var(--atlas-density-gap-control); }
   .atlas-captcha__challenge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-inline-size: 6rem;
-    min-block-size: var(--atlas-size-icon-lg);
-    padding-inline: var(--atlas-density-space-px8);
+    min-inline-size: var(--atlas-density-space-px96);
+    min-block-size: var(--atlas-size-control-sm);
+    padding-inline: var(--atlas-density-space-px12);
     border-radius: var(--atlas-radius-tiny);
     background: var(--atlas-component-captcha-challenge-bg);
     color: var(--atlas-color-text-primary);
@@ -12739,15 +12750,15 @@
     display: inline-flex;
     align-items: center;
     gap: var(--atlas-density-space-px8);
-    min-block-size: var(--atlas-size-icon-lg);
+    min-block-size: var(--atlas-size-control-sm);
     color: var(--atlas-color-text-primary);
   }
   .atlas-captcha__refresh {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-inline-size: var(--atlas-size-icon-lg);
-    min-block-size: var(--atlas-size-icon-lg);
+    min-inline-size: var(--atlas-size-control-sm);
+    min-block-size: var(--atlas-size-control-sm);
     border: var(--atlas-border-default) solid var(--atlas-color-border-default);
     border-radius: var(--atlas-radius-tiny);
     background: var(--atlas-color-bg-surface);

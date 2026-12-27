@@ -10,7 +10,7 @@
   "control-sm": {
    "$type": "dimension",
    "$value": "{dimension/control/sm-spacious}",
-   "$description": "Height role for small controls such as compact buttons and fields; its own control dimension value with compact and spacious steps. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Height role for small controls such as compact buttons and fields; its own control dimension value with compact and spacious steps. Used by bottom-sheet, button, calendar, captcha, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   },
   "control-md": {
    "$type": "dimension",

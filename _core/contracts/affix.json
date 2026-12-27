@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "affix",
   "version": "1.0.0",
-  "atlas": "2.67",
+  "atlas": "2.68",
   "status": "stable",
-  "description": "A text control with a fixed start or end part: a currency code, a unit, a domain. The input keeps .atlas-text-field; the parts are spans.",
+  "description": "Supporting slot inside a Text field composition: a fixed start or end part (a country code, currency, unit or domain) beside an .atlas-text-field control. The Text field keeps the label, value and states; the affix is the part beside it.",
   "root": {
     "selector": ".atlas-affix",
     "el": [
@@ -78,7 +78,8 @@
   ],
   "ai": {
     "usageHints": [
-      "Wrap the input in .atlas-affix and give the spans .atlas-affix__item"
+      "Wrap the input in .atlas-affix and give the spans .atlas-affix__item",
+      "A phone number with a country code is a Text field composition: wrap it in .atlas-field and use .atlas-affix with a country-code span, as in the Text field examples"
     ],
     "whenToUse": "When a unit or prefix is fixed and would otherwise be retyped.",
     "whenNotToUse": "For an editable prefix (two fields) or a button inside the field (icon-button)."

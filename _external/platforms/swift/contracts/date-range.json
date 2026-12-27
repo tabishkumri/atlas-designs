@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "date-range",
- "atlas": "2.67",
+ "atlas": "2.68",
  "status": "stable",
  "root": {
   "selector": ".atlas-date-range",
@@ -205,6 +205,10 @@
    {
     "keys": "Escape",
     "action": "Cancel a pending range"
+   },
+   {
+    "keys": "Apply",
+    "action": "Commits the picked start and end to the form value; disabled until both dates are chosen"
    }
   ],
   "wcag": [
@@ -219,10 +223,11 @@
   ],
   "minTarget": "24px floor at compact density, 44px on coarse pointers",
   "notes": [
-   "The summary is a polite live region: it reads the range after each change and prompts for the end while one is pending.",
+   "The summary is a polite live region: it reads the picked range and prompts for the end while one is pending. Apply is disabled until a complete start and end are picked.",
    "Escape cancels a half-made range and restores the previous one.",
    "The range band is more than colour: start and end cells are filled and shaped.",
-   "Without JavaScript two native date inputs are shown."
+   "Without JavaScript two native date inputs are shown.",
+   "Picking the end date stages the range; Apply commits it, and Escape restores the committed range."
   ]
  },
  "tokens": [
