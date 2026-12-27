@@ -1,4 +1,6 @@
-# Atlas Design 2.86 CSS3 audit
+# Atlas Design 2.87 CSS3 audit
+
+**2.87:** visual proof coverage only: no stylesheet change.
 
 **2.86:** repo audit only: _external/figma removed; no stylesheet change.
 

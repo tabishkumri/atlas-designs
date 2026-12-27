@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "media",
   "version": "1.0.0",
-  "atlas": "2.86",
+  "atlas": "2.87",
   "status": "stable",
   "description": "Video, audio and embedded content in a consistent frame, with captions, transcripts and a fallback for every format. Media examples use placeholder URLs; bring your own files.",
   "root": {

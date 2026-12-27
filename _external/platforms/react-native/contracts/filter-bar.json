@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "filter-bar",
- "atlas": "2.86",
+ "atlas": "2.87",
  "status": "stable",
  "root": {
   "selector": ".atlas-filter-bar",

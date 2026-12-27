@@ -38220,6 +38220,11 @@ window.ATLAS_DATA = {
    "version": "2.86",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.86: the _external folder audited file by file. Kept: _external/tokens/atlas-tokens.dtcg.json (the pure DTCG 2025.10 export, validated in build and CI) and _external/platforms/ (the generated Swift, Kotlin, Dart and React Native token files and per-component native contracts, email CSS and value tables, embedded palette, voice tokens and MANIFEST.json). Removed: _external/figma/ (seven generated Figma variable JSON files with no consumer, not in the kit or linked from the site or MCP; the folder guide line that mentioned it now describes the DTCG export). The build no longer emits Figma files. Smoke proofs external-audit-286."
+  },
+  {
+   "version": "2.87",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.87: visual coverage for the whole system. The Playwright visual suite now captures every one of the 116 components plus the four key pages (Overview, Foundations, Components, Accessibility) at desktop 1280 and mobile 390, in light and dark, spacious density, as 480 baselines: component-1280-light.png, -1280-dark.png, -390-light.png and -390-dark.png. A full run refreshes stale baselines, --routes still narrows to a list, and every release compares the full set. No component, token, contract or stylesheet change."
   }
  ],
  "colorPalettes": {
