@@ -1,7 +1,7 @@
 // ==========================================================================
 // Atlas Design platform exports. The build calls buildPlatforms() with the resolved DTCG
 // tokens and writes generated files for: Swift (SwiftUI / UIKit), Kotlin (Jetpack Compose),
-// Dart (Flutter), TypeScript (React Native), email (static CSS and value tables), embedded /
+// Dart (Flutter), TypeScript (React Native), email (static CSS), embedded /
 // automotive (palette and guidance), conversational / voice (semantic prompt tokens) and a
 // resolved JSON for any other surface. Every value is resolved here, and every file is parsed
 // back and compared with the sources before the build accepts it.

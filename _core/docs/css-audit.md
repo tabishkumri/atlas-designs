@@ -1,4 +1,6 @@
-# Atlas Design 2.95 CSS3 audit
+# Atlas Design 2.96 CSS3 audit
+
+**2.96:** doc text correction only: email export is CSS only, no value table; no stylesheet change.
 
 **2.95:** doc text corrections only (kit and README visual wording, platform README claim); no stylesheet change.
 

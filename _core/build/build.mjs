@@ -491,7 +491,7 @@ const highOverrides = new Map();
 
 // ---------------------------------------------------------------- 2e. platform exports
 const PLAT = buildPlatforms({ version, tokens: tokens.filter((t) => !t.cue), byPath, resolve, rawIn, highOverrides });
-PLAT.line = `Generated in this build: Swift (${PLAT.counts.colors} semantic colours, light and dark, plus scales, density, type and motion), Kotlin, Dart, React Native, email CSS and value table, the embedded and automotive palette with guidance, voice prompt tokens and the resolved JSON. The build parses every file back and fails on any missing, duplicated or drifted value.`;
+PLAT.line = `Generated in this build: Swift (${PLAT.counts.colors} semantic colours, light and dark, plus scales, density, type and motion), Kotlin, Dart, React Native, email CSS, the embedded and automotive palette with guidance, voice prompt tokens and the resolved JSON. The build parses every file back and fails on any missing, duplicated or drifted value.`;
 for (const e of PLAT.errors) fail(e);
 for (const w of PLAT.warnings) warnings.push(w);
 {

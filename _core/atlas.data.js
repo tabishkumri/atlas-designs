@@ -10086,7 +10086,7 @@ window.ATLAS_DATA = {
    },
    {
     "path": "_external/platforms/",
-    "what": "Generated platform exports: Swift, Kotlin, Dart and React Native token files plus a native contract for every component (one JSON per component and an index) and six starter primitives per native platform, email static CSS and value tables, the embedded/automotive palette, voice prompt tokens, and MANIFEST.json which lists them all.",
+    "what": "Generated platform exports: Swift, Kotlin, Dart and React Native token files plus a native contract for every component (one JSON per component and an index) and six starter primitives per native platform, email static CSS, the embedded/automotive palette, voice prompt tokens, and MANIFEST.json which lists them all.",
     "app": false
    }
   ],
@@ -38265,6 +38265,11 @@ window.ATLAS_DATA = {
    "version": "2.95",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.95: documentation accuracy. The kit README no longer claims a per-platform README that the platform folders do not ship, and both README and kit describe the visual suite as 480 baselines covering all 116 components plus the four key pages instead of \"key routes\". No component, token, contract or stylesheet change."
+  },
+  {
+   "version": "2.96",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.96: one more doc accuracy fix. The email platform export is a single static CSS file, not a CSS file plus value tables; the kit README, build summary line, platform comment and folder guide now say so. No component, token, contract or stylesheet change."
   }
  ],
  "colorPalettes": {

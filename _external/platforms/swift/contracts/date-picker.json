@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "date-picker",
- "atlas": "2.95",
+ "atlas": "2.96",
  "status": "stable",
  "root": {
   "selector": "atlas-date-picker",
