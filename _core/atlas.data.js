@@ -38370,6 +38370,11 @@ window.ATLAS_DATA = {
    "version": "3.04",
    "date": "2026-12-28",
    "summary": "Atlas Design 3.04: the Overview header now blends with the page exactly like Foundations and Components. The Overview-only opaque canvas fill is removed, so every route shares the same transparent header over the ambient page light; the wordmark stays hidden on Overview and the header layout and spacing are unchanged. The smoke suite now compares the header across Overview, Foundations and Components at 390, 768 and 1280 in light and dark."
+  },
+  {
+   "version": "3.05",
+   "date": "2026-12-28",
+   "summary": "Atlas Design 3.05: the Dialog page no longer has an open preview dialog floating over the sections below it. The 'Tones and flat appearance' example shows two dialogs open, and an open non-modal dialog is positioned absolutely, so they painted over the Anatomy heading and table. A docs-only rule now keeps a dialog shown open inside an example preview in the preview's own flow: the example grows to hold both dialogs and nothing overlaps in light, dark or on phones. The smoke suite checks every route for an open dialog that paints outside its example, and the Dialog example's geometry at 1280 and 390."
   }
  ],
  "colorPalettes": {

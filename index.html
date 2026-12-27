@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.04">
+<meta name="atlas-version" content="3.05">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.04",
+  "version": "3.05",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.04"
+  "version": "3.05"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.04: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.05: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -204,6 +204,7 @@
   .ds-ex-num::before { content: counter(ds-ex, decimal-leading-zero) / ""; }
   .ds-preview { padding: var(--ds-s4) var(--ds-s3); background: var(--atlas-color-bg-canvas); border: 0; border-radius: 0; overflow: auto; }
   .ds-preview:has(> .atlas-skip-link) { position: relative; contain: layout; } /* keeps the fixed skip link inside its preview */
+  .ds-preview :is(dialog.atlas-dialog[open]:not(:modal)) { position: static; margin: 0; max-block-size: none; } /* a dialog shown open as a static preview sits in the preview flow, never over the page below */
   .ds-codebar { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-s1); padding: var(--ds-s1) var(--ds-s2); border: 0; border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: 0; background: var(--atlas-color-bg-surface-sunken); }
   .ds-codebar details { flex: 1; min-width: 0; }
   .ds-codebar summary { cursor: pointer; color: var(--atlas-color-text-link); font-size: var(--ds-t-meta); padding: var(--ds-half) 0; }
@@ -529,7 +530,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.04.zip" data-kit download="atlas-design-3.04.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.05.zip" data-kit download="atlas-design-3.05.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>

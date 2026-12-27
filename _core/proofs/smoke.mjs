@@ -150,10 +150,14 @@ for (const route of routes) {
       .filter((el) => !el.closest('#ds-tray-stage'))
       .filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.height; })
       .map((el) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]}=${el.getAttribute('data-density')}`);
-    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked };
+    const escaped = [...main.querySelectorAll('.ds-preview dialog[open]:not(:modal)')]
+      .filter((el) => { const b = el.getBoundingClientRect(), p = el.closest('.ds-preview').getBoundingClientRect(); return b.width && b.height && (b.bottom > p.bottom + 2 || b.right > p.right + 2 || b.left < p.left - 2); })
+      .slice(0, 3).map((el) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]}`);
+    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked, escaped };
   });
   if (fit.over > 1) notes.push({ kind: 'overflow', text: `the page scrolls ${fit.over}px sideways at ${width}px` });
   if (fit.small.length) notes.push({ kind: 'target', text: `under 24px at ${width}px: ${fit.small.join(', ')}` });
+  if (fit.escaped.length) notes.push({ kind: 'escape', text: `an open dialog paints outside its example at ${width}px: ${fit.escaped.join(', ')}` });
   if (fit.density !== 'spacious' || fit.scale !== '1.25' || fit.font !== 'abeezee' || fit.leaked.length) notes.push({ kind: 'density', text: JSON.stringify({ density: fit.density, scale: fit.scale, font: fit.font, leaked: fit.leaked.slice(0, 4) }) });
   if (notes.length) {
     failures += 1;
@@ -1588,6 +1592,40 @@ await page.setViewportSize({ width: 1280, height: 900 });
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   if (blend.length) { failures += 1; console.log('FAIL header-blend-304: ' + blend.join(' | ')); }
+}
+
+// 3.05: a dialog shown open as a static preview sits inside its example, not floating over the page below.
+{
+  const problems = [];
+  for (const w of [1280, 390]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto('about:blank');
+    await page.goto(base + '#c/dialog', { waitUntil: 'load' });
+    await page.waitForTimeout(180);
+    const r = await page.evaluate(() => {
+      const ex = [...document.querySelectorAll('.ds-example')].find((e) => /shown open for preview/i.test(e.querySelector('.ds-ex-head h3')?.textContent || ''));
+      if (!ex) return { missing: true };
+      const prev = ex.querySelector('.ds-preview');
+      const pr = prev.getBoundingClientRect(), er = ex.getBoundingClientRect();
+      const dialogs = [...prev.querySelectorAll('dialog.atlas-dialog[open]')].map((d) => {
+        const b = d.getBoundingClientRect(), cs = getComputedStyle(d);
+        return { pos: cs.position, modal: d.matches(':modal'), insideB: b.bottom <= pr.bottom + 1, insideR: b.right <= pr.right + 1, insideL: b.left >= pr.left - 1, h: Math.round(b.height), w: Math.round(b.width), bottom: Math.round(b.bottom) };
+      });
+      const next = ex.nextElementSibling, nr = next ? next.getBoundingClientRect() : null;
+      return { count: dialogs.length, dialogs, prevH: Math.round(pr.height), exBottom: Math.round(er.bottom), nextTag: next ? next.tagName : '', nextTop: nr ? Math.round(nr.top) : null };
+    });
+    if (r.missing) problems.push(w + ': the shown-open preview example is missing');
+    else {
+      if (r.count < 2) problems.push(w + ': expected two open preview dialogs, saw ' + r.count);
+      for (const d of r.dialogs) {
+        if (d.modal || d.pos !== 'static' || !d.insideB || !d.insideR || !d.insideL || d.h < 60 || d.w < 200) problems.push(w + ': dialog ' + JSON.stringify(d));
+        if (d.bottom > r.exBottom + 1) problems.push(w + ': dialog paints past its example (' + d.bottom + ' > ' + r.exBottom + ')');
+      }
+      if (r.nextTag !== 'H2' || r.nextTop == null || r.exBottom > r.nextTop) problems.push(w + ': example overlaps the next block (' + r.exBottom + ' > ' + r.nextTop + ')');
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  if (problems.length) { failures += 1; console.log('FAIL dialog-open-preview-305: ' + problems.join(' | ')); }
 }
 await browser.close();
 server.close();
