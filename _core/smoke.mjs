@@ -752,15 +752,15 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   await page.waitForTimeout(260);
   const d271 = await page.evaluate(() => {
     const q = (s) => { const el = document.querySelector(s); return el ? el.getBoundingClientRect() : null; };
-    const bar = q('.ds-tray-bar'), heading = q('.ds-tray-heading'), groups = q('.ds-tray-groups'), density = q('.ds-tray-density'), sep = q('.ds-tray-sep'), theme = q('.ds-tray-bar > .ds-tray-controls .ds-tray-theme[aria-label="Preview theme"]');
+    const bar = q('.ds-tray-bar'), heading = q('.ds-tray-heading'), groups = q('.ds-tray-groups'), head = q('.ds-tray-head'), density = q('.ds-tray-head .ds-tray-density'), sep = q('.ds-tray-head .ds-tray-sep'), theme = q('.ds-tray-head .ds-tray-controls .ds-tray-theme[aria-label="Preview theme"]');
     const hero = q('.ds-hero');
     const cs = (s) => { const el = document.querySelector(s); return el ? parseFloat(getComputedStyle(el).fontSize) : 0; };
     const toc = document.querySelector('.ds-toc');
     return {
-      left: !!(bar && heading && groups && density && theme && groups.left >= heading.right - 1 && groups.right <= density.left && density.right <= sep.left && sep.right <= theme.left + 1 && Math.abs((groups.top + groups.bottom) / 2 - (density.top + density.bottom) / 2) <= 2),
+      left: !!(bar && heading && groups && groups.left >= heading.right - 1 && Math.abs((groups.top + groups.bottom) / 2 - (heading.top + heading.bottom) / 2) <= 3 && head && density && sep && theme && density.right <= sep.left && sep.right <= theme.left + 1), 
       heroTop: !!(bar && hero && hero.top < bar.top),
       gap8: (() => { const cs = getComputedStyle(document.querySelector('.ds-main')); const v = (n) => parseFloat(cs.getPropertyValue(n)); return v('--ds-s1') === 8 && v('--ds-s2') === 16 && v('--ds-s3') === 24 && v('--ds-s4') === 32 && v('--ds-s6') === 48 && v('--ds-s8') === 64 && v('--ds-s10') === 80; })(),
-      right: !!(bar && theme && Math.abs(theme.right - (bar.right - parseFloat(getComputedStyle(document.querySelector('.ds-tray-bar')).paddingRight))) <= 2),
+      right: !!(head && theme && Math.abs(theme.right - (head.right - parseFloat(getComputedStyle(document.querySelector('.ds-tray-head')).paddingRight))) <= 2),
       heroBleed: !!(hero && hero.left <= 0.5 && hero.right >= window.innerWidth - 0.5),
       sizes: { h1: cs('.ds-hero h1'), title: cs('.ds-main > h2'), lead: cs('.ds-hero .ds-lead'), meta: cs('.ds-toc-link') },
       tocSticky: !!toc && getComputedStyle(toc).position === 'sticky',
@@ -1285,6 +1285,48 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
     return { fig: fig.status, dtcg: dtcg.status, dtcgOk, man: man.status, manOk, swift: swift.status, swiftLen: swift.text.length, figInData: figGuide, tokInData: data.text.includes('_external/tokens/') };
   });
   if (x286.fig === 200 || x286.dtcg !== 200 || !x286.dtcgOk || x286.man !== 200 || !x286.manOk || x286.swift !== 200 || x286.swiftLen < 100 || x286.figInData || !x286.tokInData) { failures += 1; console.log('FAIL external-audit-286: ' + JSON.stringify(x286)); }
+}
+// 2.88: two-pane Live components: grouped list left, stage with density/theme header right; dropdown under 900px.
+{
+  await page.setViewportSize({ width: 1280, height: 950 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(350);
+  const t288 = await page.evaluate(() => {
+    const tray = document.querySelector('.ds-tray');
+    const body = tray.querySelector('.ds-tray-body');
+    const side = tray.querySelector('.ds-tray-side').getBoundingClientRect();
+    const main = tray.querySelector('.ds-tray-main').getBoundingClientRect();
+    const picks = tray.querySelector('.ds-tray-picks');
+    const sel = document.getElementById('ds-tray-select');
+    const head = tray.querySelector('.ds-tray-head');
+    const stage = document.getElementById('ds-tray-stage');
+    const sep = tray.querySelector('.ds-tray-sep'), theme = tray.querySelector('.ds-tray-theme[aria-label="Preview theme"]');
+    const scrolled = window.scrollY;
+    return { grid: getComputedStyle(body).display, sideRight: Math.round(side.right), mainLeft: Math.round(main.left), mainW: Math.round(main.width), sideW: Math.round(side.width),
+      col: getComputedStyle(picks).flexDirection, pickW: Math.round(picks.querySelector('.ds-tray-pick').getBoundingClientRect().width), picksW: Math.round(picks.clientWidth),
+      scrollable: picks.scrollHeight > picks.clientHeight, selDisplay: getComputedStyle(sel.closest('.ds-tray-pickwrap')).display, options: sel.options.length,
+      headControls: head.contains(sep) && head.contains(theme), sepBefore: !!(sep && theme && (sep.compareDocumentPosition(theme) & Node.DOCUMENT_POSITION_FOLLOWING)), stageInMain: tray.querySelector('.ds-tray-main').contains(stage),
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, scrolled };
+  });
+  if (t288.grid !== 'grid' || t288.sideRight > t288.mainLeft + 2 || t288.mainW <= t288.sideW || t288.col !== 'column' || Math.abs(t288.pickW - t288.picksW) > 26 || !t288.scrollable || t288.selDisplay !== 'none' || t288.options !== 116 || !t288.headControls || !t288.sepBefore || !t288.stageInMain || t288.overflow > 0 || t288.scrolled > 0) { failures += 1; console.log('FAIL tray-two-pane-288: ' + JSON.stringify(t288)); }
+  await page.click('[data-tray-group="display"]');
+  await page.waitForTimeout(140);
+  const g288 = await page.evaluate(() => ({ v: document.getElementById('ds-tray-select').value, grp: document.querySelector('.ds-tray-picks').dataset.group }));
+  if (!g288.v || g288.grp !== 'display') { failures += 1; console.log('FAIL tray-pane-group-288: ' + JSON.stringify(g288)); }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(180);
+  const n288 = await page.evaluate(() => ({ wrap: getComputedStyle(document.querySelector('.ds-tray-pickwrap')).display, picks: getComputedStyle(document.querySelector('.ds-tray-picks')).display, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+  await page.selectOption('#ds-tray-select', 'card');
+  await page.waitForTimeout(220);
+  const c288 = await page.evaluate(() => { const st = document.getElementById('ds-tray-stage'); return { size: st.dataset.traySize, mounted: st.children.length > 0, link: document.getElementById('ds-tray-link').getAttribute('href'), meta: document.getElementById('ds-tray-meta').textContent, grp: document.querySelector('.ds-tray-picks').dataset.group, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+  if (n288.wrap === 'none' || n288.picks !== 'none' || n288.overflow > 0 || c288.size !== 'wide' || !c288.mounted || c288.link !== '#c/card' || c288.grp !== 'display' || !/Card/.test(c288.meta) || c288.overflow > 0) { failures += 1; console.log('FAIL tray-pane-narrow-288: ' + JSON.stringify({ n288, c288 })); }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.waitForTimeout(120);
+  await page.evaluate(() => { document.querySelector('[data-tray-group="forms"]').click(); });
+  await page.waitForTimeout(140);
+  await page.evaluate(() => { const b = document.querySelector('[data-tray="button"]'); if (b) b.click(); });
+  await page.waitForTimeout(100);
 }
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);

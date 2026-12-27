@@ -38225,6 +38225,11 @@ window.ATLAS_DATA = {
    "version": "2.87",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.87: visual coverage for the whole system. The Playwright visual suite now captures every one of the 116 components plus the four key pages (Overview, Foundations, Components, Accessibility) at desktop 1280 and mobile 390, in light and dark, spacious density, as 480 baselines: component-1280-light.png, -1280-dark.png, -390-light.png and -390-dark.png. A full run refreshes stale baselines, --routes still narrows to a list, and every release compares the full set. No component, token, contract or stylesheet change."
+  },
+  {
+   "version": "2.88",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.88: the Live components tray is a two-pane playground. Left: the group switch and a compact scrollable list of the active group's components (no more 116-pill cloud). Right: the live stage with its own header holding the component summary, Compact/Comfortable/Spacious density, separator and Light/Dark. On screens under 900px the list collapses to a labelled component dropdown above the stage. Overview visual baselines refreshed for the new layout."
   }
  ],
  "colorPalettes": {

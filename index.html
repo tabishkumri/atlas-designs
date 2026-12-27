@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="2.87">
+<meta name="atlas-version" content="2.88">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.87",
+  "version": "2.88",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "2.87"
+  "version": "2.88"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 2.87: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 2.88: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -100,15 +100,15 @@
   /* Top bar: one sticky row on a flat canvas, hairline underneath, a pill nav switch and the controls. */
   /* 1.62.0 shell rule, kept in 2.57: the header sits on the page canvas: no sticky bar, no surface colour, no border or shadow band. */
   .ds-top { position: static; background: transparent; color: var(--atlas-color-text-primary); }
-  /* 2.87: the Overview header sits on the plain canvas - no ambient background image behind it. */
+  /* 2.88: the Overview header sits on the plain canvas - no ambient background image behind it. */
   html[data-route="overview"] .ds-top { background-color: var(--atlas-color-bg-canvas); background-image: none; }
   .ds-top-inner { max-inline-size: 84rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--ds-s2); padding: var(--ds-s3) var(--ds-s4) var(--ds-s2); }
   .ds-brand { display: inline-flex; align-items: baseline; gap: var(--ds-s1); min-block-size: var(--atlas-size-icon-xl); justify-self: start; color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-top a.ds-brand, .ds-top a.ds-brand:visited, .ds-top a.ds-brand:hover { color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-brand b { font-family: var(--atlas-typography-display-large-family); font-weight: 400; font-size: calc(var(--atlas-typography-body-large-size) + 2px); line-height: var(--atlas-typography-body-large-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); }
-  /* 2.87: the Overview header drops the wordmark; the grid keeps the nav centred and the search icon at the end. */
+  /* 2.88: the Overview header drops the wordmark; the grid keeps the nav centred and the search icon at the end. */
   html[data-route="overview"] .ds-brand { visibility: hidden; }
-  /* 2.87: the 2.78 plain header is rolled back to the pill nav and circular search button. */
+  /* 2.88: the 2.78 plain header is rolled back to the pill nav and circular search button. */
   .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-half); padding: var(--ds-half); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); min-inline-size: 0; justify-self: center; }
   .ds-nav-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--ds-s2); border-radius: var(--atlas-radius-pill); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); font-weight: var(--atlas-typography-label-medium-weight); white-space: nowrap; }
   .ds-nav-link:hover { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-hover); }
@@ -136,7 +136,7 @@
   /* Page column. */
   .ds-main { flex: 1 1 auto; inline-size: 100%; max-inline-size: 84rem; margin-inline: auto; padding: var(--ds-s5) var(--ds-s4) var(--ds-s10); min-inline-size: 0; box-sizing: border-box; counter-reset: ds-ex; }
   .ds-main:focus { outline: none; }
-  /* 2.87: on Overview the main column starts at the header and the hero begins at the top of main, so no blank band sits between the header and the page title. */
+  /* 2.88: on Overview the main column starts at the header and the hero begins at the top of main, so no blank band sits between the header and the page title. */
   html[data-route="overview"] .ds-main { padding-block-start: 0; }
   .ds-main :where(p, li, dd, dt, td, th, figcaption) { overflow-wrap: anywhere; }
   .ds-main h1 { margin: 0 0 var(--ds-s1); }
@@ -165,7 +165,7 @@
   .ds-toc-list { display: flex; flex-wrap: wrap; gap: var(--ds-half) var(--ds-s2); margin: 0; padding: 0; list-style: none; }
   .ds-toc-link { min-inline-size: var(--atlas-size-icon-lg); display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); border: 0; background: none; padding: 0; font: inherit; font-size: var(--ds-t-meta); color: var(--atlas-color-text-secondary); cursor: pointer; text-align: start; }
   .ds-toc-link:hover { color: var(--atlas-color-text-link); }
-  /* 2.87: the section currently on screen is marked in bold with aria-current. */
+  /* 2.88: the section currently on screen is marked in bold with aria-current. */
   .ds-toc-link[aria-current] { color: var(--atlas-color-text-primary); font-weight: 600; }
   .ds-toc-link:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-default) * -1); }
 
@@ -317,10 +317,17 @@
 
   /* Live tray: pick a component, flip the theme, read the real markup. */
   .ds-tray { margin-block: var(--ds-s1) 0; border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-overlay); background: var(--atlas-color-bg-surface); overflow: hidden; }
-  .ds-tray-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-s1) var(--ds-s2); padding: var(--ds-s2) var(--ds-s2) var(--ds-s1); }
+  .ds-tray-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-s1) var(--ds-s2); padding: var(--ds-s1) var(--ds-s2); }
   .ds-tray-heading { margin: 0; margin-inline-end: auto; font-family: var(--atlas-typography-overline-family); font-size: var(--ds-t-meta); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); font-weight: var(--atlas-typography-overline-weight); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
   .ds-tray-groups { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-half); }
-  .ds-tray-picks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-half); padding: 0 var(--ds-s2) var(--ds-s2); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-tray-body { display: grid; grid-template-columns: minmax(10.5rem, 14rem) minmax(0, 1fr); align-items: stretch; }
+  .ds-tray-side { display: flex; flex-direction: column; min-inline-size: 0; border-inline-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
+  .ds-tray-picks { display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-half); padding: var(--ds-s1) var(--ds-s1) var(--ds-s2); overflow-y: auto; max-block-size: 26rem; scrollbar-width: thin; }
+  .ds-tray-pickwrap { display: none; }
+  .ds-tray-picklabel { font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-color-text-secondary); }
+  .ds-tray-select { min-block-size: var(--atlas-size-control-md); inline-size: 100%; padding-inline: var(--ds-s1); border: var(--atlas-border-default) solid var(--atlas-color-border-input); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); font: inherit; font-size: var(--ds-t-meta); }
+  .ds-tray-main { display: flex; flex-direction: column; min-inline-size: 0; }
+  .ds-tray-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-s1) var(--ds-s2); padding: var(--ds-s1) var(--ds-s2); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
   .ds-tray-theme { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-half); }
   .ds-tray-group { min-block-size: var(--atlas-size-control-sm); padding-inline: var(--ds-s1); border: var(--atlas-border-default) solid transparent; border-radius: var(--atlas-radius-control); background: transparent; color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); cursor: pointer; }
   .ds-tray-group:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
@@ -330,6 +337,7 @@
   .ds-tray-pick:hover, .ds-tray-theme-btn:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
   .ds-tray-pick[aria-pressed="true"], .ds-tray-theme-btn[aria-pressed="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-selected); }
   .ds-tray-pick:focus-visible, .ds-tray-theme-btn:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--ds-half); }
+  .ds-tray-pick { inline-size: 100%; justify-content: flex-start; text-align: start; border-radius: var(--atlas-radius-control); }
   .ds-tray-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-s2); min-block-size: 9rem; max-block-size: 40rem; padding: var(--ds-s4) var(--ds-s3); background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); overflow: auto; }
   /* No max-inline-size override here: site CSS is unlayered and would beat a component's own max width in atlas.css. */
   .ds-tray-stage > * { min-inline-size: 0; }
@@ -410,7 +418,7 @@
     .ds-stats .atlas-stat { padding: var(--ds-s2) var(--ds-s2); }
   }
 
-  /* 2.87 site direction: four-size type scale, 8-point spacing rhythm, full-bleed hero, layered glass, ambient light, sticky on-page nav, tray groups at the left. */
+  /* 2.88 site direction: four-size type scale, 8-point spacing rhythm, full-bleed hero, layered glass, ambient light, sticky on-page nav, tray groups at the left. */
   :root {
     --ds-u: 8px;
     --ds-half: 4px;
@@ -460,6 +468,12 @@
     .ds-top-inner { padding: var(--ds-s2) var(--ds-s2) var(--ds-s1); }
     .ds-toc { padding-inline: 0; }
   }
+  @media (max-width: 900px) {
+    .ds-tray-body { grid-template-columns: minmax(0, 1fr); }
+    .ds-tray-side { border-inline-end: 0; border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+    .ds-tray-picks { display: none; }
+    .ds-tray-pickwrap { display: flex; flex-direction: column; gap: var(--ds-half); padding: var(--ds-s1) var(--ds-s2) var(--ds-s2); }
+  }
 </style>
 </head>
 <body>
@@ -496,7 +510,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-2.87.zip" data-kit download="atlas-design-2.87.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-2.88.zip" data-kit download="atlas-design-2.88.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>
@@ -751,24 +765,33 @@
       <div class="ds-tray-bar">
         <h2 class="ds-tray-heading" id="ds-tray-heading">Live components</h2>
         <div class="ds-tray-groups" role="group" aria-label="Component group">${TRAY_GROUPS.map(([g, l], i) => `<button type="button" class="ds-tray-group" data-tray-group="${g}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('')}</div>
-        <div class="ds-tray-controls">
-          <div class="ds-tray-theme ds-tray-density" role="group" aria-label="Preview density">
-            <button type="button" class="ds-tray-theme-btn" data-tray-density="compact" aria-pressed="false">Compact</button>
-            <button type="button" class="ds-tray-theme-btn" data-tray-density="comfortable" aria-pressed="false">Comfortable</button>
-            <button type="button" class="ds-tray-theme-btn" data-tray-density="spacious" aria-pressed="true">Spacious</button>
+      </div>
+      <div class="ds-tray-body">
+        <div class="ds-tray-side">
+          <label class="ds-tray-pickwrap" for="ds-tray-select"><span class="ds-tray-picklabel">Component</span><select class="ds-tray-select" id="ds-tray-select">${TRAY_GROUPS.map(([g, l]) => `<optgroup label="${esc(l)}">${TRAY.filter((x) => x.group === g).map((x) => `<option value="${esc(x.id)}"${x.id === 'button' ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+          <div class="ds-tray-picks" data-group="forms" role="group" aria-label="Pick a component">${trayPicksHtml('forms', 'button')}</div>
+        </div>
+        <div class="ds-tray-main">
+          <div class="ds-tray-head">
+            <p class="ds-tray-meta" id="ds-tray-meta" aria-live="polite"></p>
+            <div class="ds-tray-controls">
+              <div class="ds-tray-theme ds-tray-density" role="group" aria-label="Preview density">
+                <button type="button" class="ds-tray-theme-btn" data-tray-density="compact" aria-pressed="false">Compact</button>
+                <button type="button" class="ds-tray-theme-btn" data-tray-density="comfortable" aria-pressed="false">Comfortable</button>
+                <button type="button" class="ds-tray-theme-btn" data-tray-density="spacious" aria-pressed="true">Spacious</button>
+              </div>
+              <div class="ds-tray-sep" aria-hidden="true"></div>
+              <div class="ds-tray-theme" role="group" aria-label="Preview theme">
+                <button type="button" class="ds-tray-theme-btn" data-tray-theme="light" aria-pressed="true">Light</button>
+                <button type="button" class="ds-tray-theme-btn" data-tray-theme="dark" aria-pressed="false">Dark</button>
+              </div>
+            </div>
           </div>
-          <div class="ds-tray-sep" aria-hidden="true"></div>
-          <div class="ds-tray-theme" role="group" aria-label="Preview theme">
-            <button type="button" class="ds-tray-theme-btn" data-tray-theme="light" aria-pressed="true">Light</button>
-            <button type="button" class="ds-tray-theme-btn" data-tray-theme="dark" aria-pressed="false">Dark</button>
+          <div class="ds-tray-stage" data-theme="light" data-density="spacious" data-tray-size="half" id="ds-tray-stage"></div>
+          <div class="ds-tray-foot">
+            <a class="ds-tray-link" id="ds-tray-link" href="#c/button">Open Button specs</a>
           </div>
         </div>
-      </div>
-      <div class="ds-tray-picks" data-group="forms" role="group" aria-label="Pick a component">${trayPicksHtml('forms', 'button')}</div>
-      <div class="ds-tray-stage" data-theme="light" data-density="spacious" data-tray-size="half" id="ds-tray-stage"></div>
-      <div class="ds-tray-foot">
-        <p class="ds-tray-meta" id="ds-tray-meta" aria-live="polite"></p>
-        <a class="ds-tray-link" id="ds-tray-link" href="#c/button">Open Button specs</a>
       </div>
     </section>
     <h2>What you get</h2>
@@ -1009,6 +1032,9 @@
     const picks = document.querySelector('.ds-tray-picks');
     if (picks && picks.dataset.group !== trayState.group) { picks.dataset.group = trayState.group; picks.innerHTML = trayPicksHtml(trayState.group, trayState.id); }
     else if (picks) picks.querySelectorAll('[data-tray]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tray === trayState.id)));
+    if (picks) { const act = picks.querySelector('.ds-tray-pick[aria-pressed="true"]'); if (act && picks.scrollHeight > picks.clientHeight) { const r = act.getBoundingClientRect(), pr = picks.getBoundingClientRect(); if (r.top < pr.top) picks.scrollTop -= pr.top - r.top; else if (r.bottom > pr.bottom) picks.scrollTop += r.bottom - pr.bottom; } }
+    const sel = document.getElementById('ds-tray-select');
+    if (sel && sel.value !== trayState.id) sel.value = trayState.id;
     document.querySelectorAll('[data-tray-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayTheme === trayState.theme)));
     document.querySelectorAll('[data-tray-density]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayDensity === trayState.density)));
     const meta = document.getElementById('ds-tray-meta');
@@ -1037,6 +1063,8 @@
       const bd = e.target.closest('[data-tray-density]');
       if (bd) { trayState.density = bd.dataset.trayDensity; renderTray(); }
     });
+    const sel = document.getElementById('ds-tray-select');
+    if (sel) sel.addEventListener('change', () => { const it = TRAY.find((x) => x.id === sel.value); if (!it) return; trayState.memo[it.group] = it.id; trayState.group = it.group; trayState.id = it.id; renderTray(); });
     renderTray();
   };
   const afterPage = (id) => {
