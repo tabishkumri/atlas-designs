@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "3.01",
+  "atlas": "3.02",
   "count": 116,
   "contracts": [
     {
@@ -145,7 +145,7 @@
         ]
       },
       "file": "_core/contracts/calendar.json",
-      "description": "Inline month grid for picking one date. Native date input as fallback, APG grid keyboard, min, max, disabled dates, week start and ."
+      "description": "Inline month grid for picking one date. Native date input as fallback, APG grid keyboard, min, max, disabled dates, week start and RTL."
     },
     {
       "name": "checkbox",
@@ -681,7 +681,7 @@
         ]
       },
       "file": "_core/contracts/breadcrumb.json",
-      "description": "Location trail in a nav landmark. Last item is the current page. Separators are decorative CSS and mirror in ."
+      "description": "Location trail in a nav landmark. Last item is the current page. Separators are decorative CSS and mirror in RTL."
     },
     {
       "name": "command-palette",
@@ -878,7 +878,7 @@
         ]
       },
       "file": "_core/contracts/popover.json",
-      "description": "Anchored panel on native popover: Esc and light dismiss for free, JS positioner with flip and ."
+      "description": "Anchored panel on native popover: Esc and light dismiss for free, JS positioner with flip and RTL."
     },
     {
       "name": "progress",

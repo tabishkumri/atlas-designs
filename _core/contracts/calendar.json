@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "calendar",
   "version": "1.0.0",
-  "atlas": "3.01",
+  "atlas": "3.02",
   "status": "stable",
-  "description": "Inline month grid for picking one date. Native date input as fallback, APG grid keyboard, min, max, disabled dates, week start and .",
+  "description": "Inline month grid for picking one date. Native date input as fallback, APG grid keyboard, min, max, disabled dates, week start and RTL.",
   "root": {
     "selector": ".atlas-calendar",
     "el": [

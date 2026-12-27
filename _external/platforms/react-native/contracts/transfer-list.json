@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "transfer-list",
- "atlas": "3.01",
+ "atlas": "3.02",
  "status": "stable",
  "root": {
   "selector": ".atlas-transfer-list",

@@ -12457,7 +12457,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "calendar",
    "jsEnhancer": "calendar",
-   "description": "Inline month grid for picking one date. Native date input as fallback, APG grid keyboard, min, max, disabled dates, week start and .",
+   "description": "Inline month grid for picking one date. Native date input as fallback, APG grid keyboard, min, max, disabled dates, week start and RTL.",
    "native": "input type=date (fallback)",
    "js": "progressive",
    "anatomy": [
@@ -23106,7 +23106,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "breadcrumb",
    "jsEnhancer": null,
-   "description": "Location trail in a nav landmark. Last item is the current page. Separators are decorative CSS and mirror in .",
+   "description": "Location trail in a nav landmark. Last item is the current page. Separators are decorative CSS and mirror in RTL.",
    "native": "nav[aria-label=Breadcrumb] > ol",
    "js": "none",
    "anatomy": [
@@ -24467,7 +24467,7 @@ window.ATLAS_DATA = {
    ],
    "doDont": {
     "do": [
-     "Use data-side=\"start|end\" so  mirrors",
+     "Use data-side=\"start|end\" so RTL mirrors",
      "Use the dialog form when the page behind must be inert"
     ],
     "dont": [
@@ -26730,7 +26730,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "popover",
    "jsEnhancer": "popover",
-   "description": "Anchored panel on native popover: Esc and light dismiss for free, JS positioner with flip and .",
+   "description": "Anchored panel on native popover: Esc and light dismiss for free, JS positioner with flip and RTL.",
    "native": "popover=\"auto\" + popovertarget",
    "js": "progressive",
    "anatomy": [
@@ -36761,7 +36761,7 @@ window.ATLAS_DATA = {
    "keyboard": [
     {
      "keys": "Arrow keys",
-     "action": "Move and select the next / previous card (native radio,  aware)"
+     "action": "Move and select the next / previous card (native radio, RTL aware)"
     },
     {
      "keys": "Tab",
@@ -38295,6 +38295,11 @@ window.ATLAS_DATA = {
    "version": "3.01",
    "date": "2026-12-27",
    "summary": "Atlas Design 3.01: the desktop Live components stage header now sits on one row at 1280: the Example selector caps at 14rem and the control group tightens to the 16px gap, so the summary, Example picker, density and Light/Dark share one line instead of wrapping into two. Phone layout unchanged. No component, token, contract or product stylesheet change."
+  },
+  {
+   "version": "3.02",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 3.02: five component descriptions that had lost their RTL wording are restored (calendar week start, breadcrumb separators, drawer side, popover positioner, choice-card keyboard), and the build now fails on a doubled space or a space before punctuation in spec prose so a lost word cannot ship again. No token, style or script change."
   }
  ],
  "colorPalettes": {

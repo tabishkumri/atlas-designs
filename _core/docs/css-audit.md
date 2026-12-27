@@ -1,4 +1,6 @@
-# Atlas Design 3.01 CSS3 audit
+# Atlas Design 3.02 CSS3 audit
+
+**3.02:** content correction only: five component descriptions regain their lost RTL wording (calendar, breadcrumb, drawer, popover, choice-card) and the build rejects doubled spaces or a space before punctuation in spec prose; no component or token stylesheet change.
 
 **3.01:** site Live components desktop header polish: the stage header fits on one row at 1280 (Example select max 14rem, control gap s2); no component or token stylesheet change.
 

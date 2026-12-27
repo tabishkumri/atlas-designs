@@ -918,6 +918,22 @@ for (const s of specs) {
 }
 if (specs.some((s) => s.type === 'template')) fail('_core/atlas.data.js: template specs are removed; type must be component or foundation.');
 if (scaffolded.size) warn(`Inline styles that size or place a preview (not part of the component) in examples of: ${[...scaffolded].join(', ')}.`);
+// Spec prose must be whole sentences: no doubled spaces and no space before punctuation, which is what a lost word leaves ("and .").
+{
+  const prose = [];
+  for (const s of specs) {
+    if (typeof s.description === 'string') prose.push([`${s.name} description`, s.description]);
+    for (const k of ['do', 'dont']) for (const [i, t] of (((s.doDont || {})[k]) || []).entries()) prose.push([`${s.name} doDont.${k}[${i}]`, t]);
+    for (const [i, k] of (s.keyboard || []).entries()) if (k && typeof k.action === 'string') prose.push([`${s.name} keyboard[${i}].action`, k.action]);
+    for (const [i, t] of (((s.a11y || {}).notes) || []).entries()) prose.push([`${s.name} a11y.notes[${i}]`, t]);
+    for (const [i, t] of (((s.ai || {}).usageHints) || []).entries()) prose.push([`${s.name} ai.usageHints[${i}]`, t]);
+  }
+  for (const [where, text] of prose) {
+    if (/\s{2,}/.test(text)) fail(`_core/atlas.data.js ${where}: doubled space in "${text.slice(0, 80)}".`);
+    const m = text.match(/\s[.,;:](?=\s|$)/);
+    if (m) fail(`_core/atlas.data.js ${where}: space before "${m[0].trim()}" in "${text.slice(0, 80)}" (a word may be missing).`);
+  }
+}
 
 // Canonical field examples and the combobox country data.
 // The canonical examples of text-field and textarea are what the overview tray, the kit gallery and the

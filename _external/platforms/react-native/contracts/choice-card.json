@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "choice-card",
- "atlas": "3.01",
+ "atlas": "3.02",
  "status": "stable",
  "root": {
   "selector": ".atlas-choice-group",
@@ -124,7 +124,7 @@
   "keyboard": [
    {
     "keys": "Arrow keys",
-    "action": "Move and select the next / previous card (native radio,  aware)"
+    "action": "Move and select the next / previous card (native radio, RTL aware)"
    },
    {
     "keys": "Tab",
