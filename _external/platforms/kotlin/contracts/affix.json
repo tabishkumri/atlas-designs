@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "affix",
- "atlas": "2.54",
+ "atlas": "2.55",
  "status": "stable",
  "root": {
   "selector": ".atlas-affix",

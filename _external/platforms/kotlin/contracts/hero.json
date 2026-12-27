@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "hero",
- "atlas": "2.54",
+ "atlas": "2.55",
  "status": "stable",
  "root": {
   "selector": ".atlas-hero",
@@ -18,6 +18,7 @@
   }
  ],
  "aria": {
+  "aria-label": "Modifier.semantics { contentDescription = ... }",
   "aria-labelledby": "contentDescription from the label node"
  },
  "variants": {
@@ -33,6 +34,10 @@
     "inverse"
    ]
   },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
   "aria-labelledby": {
    "attr": "aria-labelledby",
    "type": "string"
@@ -40,7 +45,7 @@
  },
  "states": {
   "none": {
-   "selector": "static: the hero never changes; the actions inside keep their own states"
+   "selector": "static: the hero never changes; the actions inside keep their own states, and a keyboard focus inside draws the focus ring in the surface's ink (brand on the default surface, inverse on the inverse surface)"
   }
  },
  "slots": {
@@ -126,7 +131,8 @@
   "role": "region (section with aria-labelledby)",
   "name": {
    "from": [
-    "text"
+    "aria-label",
+    "aria-labelledby"
    ]
   },
   "requiredAttrs": [],
@@ -146,6 +152,7 @@
    "1.4.10",
    "1.4.11",
    "2.4.6",
+   "2.4.7",
    "2.5.8"
   ],
   "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
@@ -153,7 +160,8 @@
    "One h1 per page: the hero title is the page heading",
    "The overline is supporting text above the title, not a heading",
    "Metrics are text labels and values, not images",
-   "The inverse surface uses inverse and ghost-inverse button variants"
+   "The inverse surface uses inverse and ghost-inverse button variants",
+   "Name the section with aria-labelledby pointing at the hero title (aria-label works too); the section is a region landmark, not named by its text"
   ]
  },
  "tokens": [
@@ -171,6 +179,51 @@
    "ref": "--atlas-component-hero-overline-text",
    "semantic": "color.text.brand",
    "token": "colorTextBrand"
+  },
+  {
+   "ref": "--atlas-component-hero-inverse-bg",
+   "semantic": "color.bg.inverse",
+   "token": "colorBgInverse"
+  },
+  {
+   "ref": "--atlas-component-hero-inverse-text",
+   "semantic": "color.text.inverse",
+   "token": "colorTextInverse"
+  },
+  {
+   "ref": "--atlas-component-hero-inverse-overline-text",
+   "semantic": "color.text.link-inverse",
+   "token": "colorTextLinkInverse"
+  },
+  {
+   "ref": "--atlas-component-hero-inverse-lead-text",
+   "semantic": "color.text.inverse-secondary",
+   "token": "colorTextInverseSecondary"
+  },
+  {
+   "ref": "--atlas-component-hero-inverse-rule",
+   "semantic": "color.border.inverse-muted",
+   "token": "colorBorderInverseMuted"
+  },
+  {
+   "ref": "--atlas-component-hero-lead-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-hero-rule",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-hero-focus-ring",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  },
+  {
+   "ref": "--atlas-component-hero-focus-ring-inverse",
+   "semantic": "color.border.focus-on-inverse",
+   "token": "colorBorderFocusOnInverse"
   }
  ]
 }

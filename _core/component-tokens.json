@@ -9779,7 +9779,7 @@
    "text": {
     "$type": "color",
     "$value": "{color.text.primary}",
-    "$description": "Hero text and icon ink.",
+    "$description": "Hero root, title and metric value ink.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-hero-root-text"
@@ -9796,6 +9796,98 @@
      "atlas": {
       "cssVar": "--atlas-component-hero-overline-text"
      }
+    }
+   }
+  },
+  "inverse": {
+   "bg": {
+    "$type": "color",
+    "$value": "{color.bg.inverse}",
+    "$description": "Inverse hero fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-hero-inverse-bg"
+     }
+    }
+   },
+   "text": {
+    "$type": "color",
+    "$value": "{color.text.inverse}",
+    "$description": "Inverse hero title and metric value ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-hero-inverse-text"
+     }
+    }
+   },
+   "overline-text": {
+    "$type": "color",
+    "$value": "{color.text.link-inverse}",
+    "$description": "Inverse hero overline ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-hero-inverse-overline-text"
+     }
+    }
+   },
+   "lead-text": {
+    "$type": "color",
+    "$value": "{color.text.inverse-secondary}",
+    "$description": "Inverse hero lead and metric label ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-hero-inverse-lead-text"
+     }
+    }
+   },
+   "rule": {
+    "$type": "color",
+    "$value": "{color.border.inverse-muted}",
+    "$description": "Divider above the metrics on the inverse hero.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-hero-inverse-rule"
+     }
+    }
+   }
+  },
+  "lead-text": {
+   "$type": "color",
+   "$value": "{color.text.secondary}",
+   "$description": "Hero lead and metric label ink.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-hero-lead-text"
+    }
+   }
+  },
+  "rule": {
+   "$type": "color",
+   "$value": "{color.border.subtle}",
+   "$description": "Divider above the hero metrics.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-hero-rule"
+    }
+   }
+  },
+  "focus-ring": {
+   "$type": "color",
+   "$value": "{color.border.focus}",
+   "$description": "Hero focus ring on the default surface.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-hero-focus-ring"
+    }
+   }
+  },
+  "focus-ring-inverse": {
+   "$type": "color",
+   "$value": "{color.border.focus-on-inverse}",
+   "$description": "Hero focus ring on the inverse surface.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-component-hero-focus-ring-inverse"
     }
    }
   }

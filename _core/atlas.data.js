@@ -36129,24 +36129,23 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "none",
-     "how": "static: the hero never changes; the actions inside keep their own states"
+     "how": "static: the hero never changes; the actions inside keep their own states, and a keyboard focus inside draws the focus ring in the surface's ink (brand on the default surface, inverse on the inverse surface)"
     }
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-color-bg-inverse",
-    "--atlas-color-border-focus",
-    "--atlas-color-border-focus-on-inverse",
-    "--atlas-color-border-inverse-muted",
-    "--atlas-color-border-subtle",
-    "--atlas-color-text-inverse",
-    "--atlas-color-text-inverse-secondary",
-    "--atlas-color-text-link-inverse",
-    "--atlas-color-text-primary",
-    "--atlas-color-text-secondary",
+    "--atlas-component-hero-focus-ring",
+    "--atlas-component-hero-focus-ring-inverse",
+    "--atlas-component-hero-inverse-bg",
+    "--atlas-component-hero-inverse-lead-text",
+    "--atlas-component-hero-inverse-overline-text",
+    "--atlas-component-hero-inverse-rule",
+    "--atlas-component-hero-inverse-text",
+    "--atlas-component-hero-lead-text",
     "--atlas-component-hero-overline-text",
     "--atlas-component-hero-root-bg",
     "--atlas-component-hero-root-text",
+    "--atlas-component-hero-rule",
     "--atlas-container-2xl",
     "--atlas-container-prose",
     "--atlas-container-sm",
@@ -36156,6 +36155,8 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px2",
     "--atlas-density-space-px32",
     "--atlas-density-space-px48",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-display-large-family",
@@ -36166,8 +36167,6 @@ window.ATLAS_DATA = {
     "--atlas-typography-heading-h2-leading",
     "--atlas-typography-heading-h2-size",
     "--atlas-typography-heading-h2-tracking",
-    "--atlas-typography-heading-h5-leading",
-    "--atlas-typography-heading-h5-size",
     "--atlas-typography-overline-family",
     "--atlas-typography-overline-leading",
     "--atlas-typography-overline-size",
@@ -36179,6 +36178,7 @@ window.ATLAS_DATA = {
      "region (section with aria-labelledby)"
     ],
     "aria": [
+     "aria-label",
      "aria-labelledby"
     ],
     "wcag": [
@@ -36187,6 +36187,7 @@ window.ATLAS_DATA = {
      "1.4.10",
      "1.4.11",
      "2.4.6",
+     "2.4.7",
      "2.5.8"
     ],
     "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
@@ -36194,7 +36195,12 @@ window.ATLAS_DATA = {
      "One h1 per page: the hero title is the page heading",
      "The overline is supporting text above the title, not a heading",
      "Metrics are text labels and values, not images",
-     "The inverse surface uses inverse and ghost-inverse button variants"
+     "The inverse surface uses inverse and ghost-inverse button variants",
+     "Name the section with aria-labelledby pointing at the hero title (aria-label works too); the section is a region landmark, not named by its text"
+    ],
+    "nameFrom": [
+     "aria-label",
+     "aria-labelledby"
     ]
    },
    "keyboard": [
@@ -36216,13 +36222,18 @@ window.ATLAS_DATA = {
     {
      "title": "Lead without metrics",
      "html": "<section class=\"atlas-hero\" aria-labelledby=\"hero-lead-title\">\n  <div class=\"atlas-hero__inner\">\n    <div class=\"atlas-hero__content\">\n      <p class=\"atlas-hero__overline\">For product teams</p>\n      <h1 class=\"atlas-hero__title\" id=\"hero-lead-title\">Build product pages faster</h1>\n      <p class=\"atlas-hero__lead\">One system for every screen, with the controls your team needs from day one.</p>\n      <div class=\"atlas-hero__actions\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Get started</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Book a demo</button>\n      </div>\n    </div>\n  </div>\n</section>"
+    },
+    {
+     "title": "Inverse surface",
+     "html": "<section class=\"atlas-hero\" data-surface=\"inverse\" aria-labelledby=\"hero-inverse-title\">\n  <div class=\"atlas-hero__inner\">\n    <div class=\"atlas-hero__content\">\n      <p class=\"atlas-hero__overline\">For product teams</p>\n      <h1 class=\"atlas-hero__title\" id=\"hero-inverse-title\">Build product pages faster</h1>\n      <p class=\"atlas-hero__lead\">One system for every screen, with the controls your team needs from day one.</p>\n      <div class=\"atlas-hero__actions\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Get started</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Book a demo</button>\n      </div>\n    </div>\n    <div class=\"atlas-hero__metrics\">\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">2.4M</span>\n        <span class=\"atlas-hero__metric-label\">Teams served</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">99.99%</span>\n        <span class=\"atlas-hero__metric-label\">Service uptime</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">24/7</span>\n        <span class=\"atlas-hero__metric-label\">Support hours</span>\n      </div>\n    </div>\n  </div>\n</section>"
     }
    ],
    "doDont": {
     "do": [
      "Use one h1 in the hero",
      "Keep the lead to one or two sentences",
-     "Use the metrics slot for two to four numbers"
+     "Use the metrics slot for two to four numbers",
+     "Match the actions to the surface: primary and secondary on the default hero, inverse and ghost-inverse on data-surface=\"inverse\""
     ],
     "dont": [
      "Use the overline as the heading",
@@ -36238,10 +36249,17 @@ window.ATLAS_DATA = {
    "ai": {
     "usageHints": [
      "The hero title is the page h1",
-     "data-surface=\"inverse\" flips the hero to the inverse surface; use inverse button variants there"
+     "data-surface=\"inverse\" flips the hero to the inverse surface; use the inverse and ghost-inverse button variants there",
+     "Name the section with aria-labelledby pointing at the hero title"
     ],
     "whenToUse": "The top of a marketing page.",
     "whenNotToUse": "Inside an app screen: use page-header."
+   },
+   "api": {
+    "attributes": [
+     "aria-label",
+     "aria-labelledby"
+    ]
    }
   },
   {
@@ -36981,7 +36999,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 921,
+   "componentTokens": 930,
    "contracts": 116
   }
  },
@@ -37883,6 +37901,11 @@ window.ATLAS_DATA = {
    "version": "2.54",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.54: component review fixes for cta-band (115 of 116). One new component token covers the focus ring on the inverse band and the title reads the root text token; the line of text moves from heading-h5 to body-large with its leading; states read as prose and the WCAG list gains 2.4.7."
+  },
+  {
+   "version": "2.55",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.55: component review fixes for hero (116 of 116). Nine new component tokens replace every role read on the default and inverse surfaces (the inverse fill, text, overline, lead and rule, plus the lead ink, the metrics rule and both focus rings); the title and metric values read the root text token; the lead paragraph moves from heading-h5 to body-large with its leading; states read as prose and name the surface focus ring; the WCAG list gains 2.4.7; the section is named by aria-label or aria-labelledby with both seeded as props; an inverse-surface example is added."
   }
  ],
  "colorPalettes": {
