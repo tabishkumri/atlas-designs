@@ -1,4 +1,6 @@
-# Atlas Design 2.82 CSS3 audit
+# Atlas Design 2.83 CSS3 audit
+
+**2.83:** Overview drops the 48px top padding of the main column and tightens the hero top padding (24px desktop, 16px phone) so the hero starts at the header and no blank band sits between header and page title; the On this page link for the section on screen is bold with aria-current.
 
 **2.82:** script-only change: icon-only buttons get tooltips automatically; no stylesheet change.
 

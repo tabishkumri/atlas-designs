@@ -30,6 +30,7 @@ const KEY_ROUTES = [
   'banner', 'tabs', 'badge', 'table', 'data-grid', 'calendar', 'date-picker', 'dialog', 'toast',
   'menu', 'command-palette', 'navbar', 'chart-frame', 'segmented-control',
 ];
+const EXTRA_VIEWS = [{ route: 'overview', width: 390, height: 844, name: 'overview-390' }, { route: 'overview', width: 768, height: 900, name: 'overview-768' }];
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : def; };
 const browserName = ['chromium', 'firefox', 'webkit'].includes(arg('--browser', 'chromium')) ? arg('--browser', 'chromium') : 'chromium';
 const update = process.argv.includes('--update');
@@ -149,37 +150,39 @@ if (update) fs.mkdirSync(dir, { recursive: true });
 const browser = await playwright[browserName].launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
 const page = await ctx.newPage();
+const jobs = [...chosen.map((r) => ({ route: r, width: 1280, height: 900, name: r })), ...(chosen.includes('overview') ? EXTRA_VIEWS : [])];
 const failures = [];
-for (const route of chosen) {
-  await page.goto(`${base}${hashFor(route)}`, { waitUntil: 'load' });
+for (const job of jobs) {
+  await page.setViewportSize({ width: job.width, height: job.height });
+  await page.goto(`${base}${hashFor(job.route)}`, { waitUntil: 'load' });
   await page.waitForTimeout(150);
   await page.evaluate(() => document.fonts && document.fonts.ready);
   await page.waitForTimeout(120);
   const shot = await page.screenshot({ type: 'png', animations: 'disabled', caret: 'hide', fullPage: false });
-  const file = path.join(dir, `${route}.png`);
+  const file = path.join(dir, `${job.name}.png`);
   if (update) {
     fs.writeFileSync(file, shot);
-    console.log(`updated visual-baselines/${route}.png`);
+    console.log(`updated visual-baselines/${job.name}.png`);
     continue;
   }
   if (!fs.existsSync(file)) {
-    failures.push(`${route}: missing baseline visual-baselines/${route}.png (run node _core/visual.mjs --update)`);
+    failures.push(`${job.name}: missing baseline visual-baselines/${job.name}.png (run node _core/visual.mjs --update)`);
     continue;
   }
   const res = comparePng(shot, fs.readFileSync(file));
-  if (res.sizeDiff) failures.push(`${route}: screenshot size differs from baseline`);
-  else if (res.mismatch > threshold) failures.push(`${route}: ${(res.mismatch * 100).toFixed(2)}% of blocks differ (${res.diff}/${res.blocks}), threshold ${(threshold * 100).toFixed(2)}%`);
-  else console.log(`ok ${route} (${(res.mismatch * 100).toFixed(2)}% diff)`);
+  if (res.sizeDiff) failures.push(`${job.name}: screenshot size differs from baseline`);
+  else if (res.mismatch > threshold) failures.push(`${job.name}: ${(res.mismatch * 100).toFixed(2)}% of blocks differ (${res.diff}/${res.blocks}), threshold ${(threshold * 100).toFixed(2)}%`);
+  else console.log(`ok ${job.name} (${(res.mismatch * 100).toFixed(2)}% diff)`);
 }
 await browser.close();
 server.close();
 if (update) {
-  console.log(`\nWrote ${chosen.length} baseline(s) to visual-baselines/.`);
+  console.log(`\nWrote ${jobs.length} baseline(s) to visual-baselines/.`);
   process.exit(0);
 }
 if (failures.length) {
   for (const f of failures) console.log(`FAIL ${f}`);
-  console.log(`\n${failures.length} of ${chosen.length} route(s) differ from the visual baseline.`);
+  console.log(`\n${failures.length} of ${jobs.length} route(s) differ from the visual baseline.`);
   process.exit(1);
 }
-console.log(`\n${chosen.length} key routes match their visual baselines.`);
+console.log(`\n${jobs.length} key routes match their visual baselines.`);

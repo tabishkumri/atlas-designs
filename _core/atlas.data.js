@@ -38200,6 +38200,11 @@ window.ATLAS_DATA = {
    "version": "2.82",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.82: tooltip composition audit. Every icon-only control now gets a Tooltip automatically: .atlas-icon-button and icon-only .atlas-toolbar__button read aria-label (data-atlas-tip overrides the text), opt out with data-atlas-tooltip-off or wire a tooltip of your own; controls created later by enhancers (transfer list, inline edit, copy) are picked up too. Navigation rail icon-only items, FABs and the collapsed side navigation already add their own tooltips and are now covered by the same proof. New examples: icon-button with an automatic tooltip and a data-atlas-tip override; an icon-only toolbar. Smoke proofs tooltip-cover-282, tooltip-show-282, tooltip-esc-282 across icon-button, toolbar, navigation-rail, sidenav, fab, transfer-list and inline-edit."
+  },
+  {
+   "version": "2.83",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.83: the blank band between the header and the Overview title is gone: on Overview the main column starts at the header (no top padding) and the hero begins at the top of main with a tighter top padding (24px, 16px on phones), so the title sits directly under the header. The On this page list now marks the section on screen in bold with aria-current=location and updates as the reader scrolls (and immediately on click). Playwright now guards both: the overview geometry check (main and hero start at the header, nothing between header and title) and the visual suite adds overview screenshots at 390 and 768 as well as 1280. Smoke proofs overview-band-283, toc-active-283."
   }
  ],
  "colorPalettes": {

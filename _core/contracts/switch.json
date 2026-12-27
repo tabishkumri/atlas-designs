@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "switch",
   "version": "1.0.0",
-  "atlas": "2.82",
+  "atlas": "2.83",
   "status": "stable",
   "description": "On/off setting that applies immediately. Native checkbox with role=switch. The off track is a solid neutral fill with the inverse thumb ink, so off reads as an active control and stays distinct from disabled. data-tone sets the checked colour: brand (default), neutral, success or danger.",
   "root": {

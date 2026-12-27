@@ -1179,6 +1179,41 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   const h2 = await hoverShow('#c/icon-button', 'tip');
   if (!h2.ok || h2.pt.want !== 'Copy link to this page') { failures += 1; console.log('FAIL tooltip-tip-282 icon-button: ' + JSON.stringify(h2)); }
 }
+// 2.83: no blank band between header and Overview title; On this page marks the active section in bold.
+{
+  for (const w283 of [390, 768, 1280]) {
+    await page.setViewportSize({ width: w283, height: w283 === 390 ? 844 : 900 });
+    await page.goto('about:blank');
+    await page.goto(base + '#overview', { waitUntil: 'load' });
+    await page.waitForTimeout(500);
+    const g = await page.evaluate(() => {
+      const top = document.querySelector('header.ds-top').getBoundingClientRect();
+      const main = document.getElementById('ds-main');
+      const mr = main.getBoundingClientRect();
+      const first = main.firstElementChild;
+      const fr = first && first.getBoundingClientRect();
+      const h1 = main.querySelector('h1'); const hr = h1 && h1.getBoundingClientRect();
+      const between = [...document.body.children].filter((e) => { const r = e.getBoundingClientRect(); return r.height > 2 && r.top >= top.bottom - 1 && r.bottom <= (fr ? fr.top : mr.top) + 1 && !e.contains(main) && e !== main; }).map((e) => e.tagName + '.' + (e.className || '').slice(0, 20));
+      return { hb: Math.round(top.bottom), mt: Math.round(mr.top), firstCls: first && first.className, ft: fr && Math.round(fr.top), hbGap: hr && Math.round(hr.top - top.bottom), between };
+    });
+    const maxGap = w283 === 1280 ? 120 : 110;
+    if (Math.abs(g.mt - g.hb) > 1 || !g.firstCls.includes('ds-hero') || Math.abs(g.ft - g.hb) > 1 || g.hbGap > maxGap || g.between.length) { failures += 1; console.log('FAIL overview-band-283 ' + w283 + ': ' + JSON.stringify(g)); }
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(600);
+  const t0 = await page.evaluate(() => { const toc = document.querySelector('.ds-toc'); if (!toc) return null; const links = [...toc.querySelectorAll('.ds-toc-link')]; const cur = links.filter((b) => b.hasAttribute('aria-current')); const act = cur[0]; const cs = act && getComputedStyle(act); const other = links.find((b) => !b.hasAttribute('aria-current')); return { n: links.length, curCount: cur.length, idx: act ? links.indexOf(act) : -1, fw: cs && cs.fontWeight, color: cs && cs.color, otherFw: other && getComputedStyle(other).fontWeight, otherColor: other && getComputedStyle(other).color, cur: act && act.getAttribute('aria-current') }; });
+  if (!t0 || t0.curCount !== 1 || t0.idx !== 0 || t0.cur !== 'location' || Number(t0.fw) < 600 || t0.fw === t0.otherFw || t0.color === t0.otherColor) { failures += 1; console.log('FAIL toc-active-283 start: ' + JSON.stringify(t0)); }
+  await page.evaluate(() => { const h = document.querySelectorAll('#ds-main > h2')[2]; const y = window.scrollY + h.getBoundingClientRect().top - 80; window.scrollTo({ top: y, behavior: 'instant' }); });
+  await page.waitForTimeout(350);
+  const t1 = await page.evaluate(() => { const toc = document.querySelector('.ds-toc'); const links = [...toc.querySelectorAll('.ds-toc-link')]; const cur = links.filter((b) => b.hasAttribute('aria-current')); return { idx: cur.length === 1 ? links.indexOf(cur[0]) : -1, n: cur.length, text: cur[0] && cur[0].textContent.trim(), fw: cur[0] && getComputedStyle(cur[0]).fontWeight }; });
+  if (t1.n !== 1 || t1.idx !== 2 || Number(t1.fw) < 600) { failures += 1; console.log('FAIL toc-active-283 scroll: ' + JSON.stringify(t1)); }
+  await page.evaluate(() => { const h = document.querySelectorAll('#ds-main > h2')[3]; const y = window.scrollY + h.getBoundingClientRect().top - 80; window.scrollTo({ top: y, behavior: 'instant' }); });
+  await page.waitForTimeout(350);
+  const t2 = await page.evaluate(() => { const toc = document.querySelector('.ds-toc'); const links = [...toc.querySelectorAll('.ds-toc-link')]; const cur = links.filter((b) => b.hasAttribute('aria-current')); return { idx: cur.length === 1 ? links.indexOf(cur[0]) : -1, n: cur.length }; });
+  if (t2.n !== 1 || t2.idx !== 3) { failures += 1; console.log('FAIL toc-active-283 deep: ' + JSON.stringify(t2)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

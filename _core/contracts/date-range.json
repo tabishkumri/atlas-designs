@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "date-range",
   "version": "1.0.0",
-  "atlas": "2.82",
+  "atlas": "2.83",
   "status": "stable",
   "description": "Inline range calendar with one or two months, optional presets, hover and keyboard preview, a live summary and an Apply action. Pick the start and the end, then Apply commits both values to the form; Clear empties them.",
   "root": {
