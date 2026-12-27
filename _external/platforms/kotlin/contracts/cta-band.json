@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "cta-band",
- "atlas": "2.53",
+ "atlas": "2.54",
  "status": "stable",
  "root": {
   "selector": ".atlas-cta-band",
@@ -29,7 +29,7 @@
  },
  "states": {
   "none": {
-   "selector": "static: the band never changes; the buttons inside keep their own states"
+   "selector": "static: the band never changes; the buttons inside keep their own states, and a keyboard focus inside draws the inverse focus ring"
   }
  },
  "slots": {
@@ -96,9 +96,10 @@
   ],
   "wcag": [
    "1.3.1",
-   "1.4.3",
    "1.4.11",
+   "1.4.3",
    "2.4.3",
+   "2.4.7",
    "2.5.8"
   ],
   "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
@@ -123,6 +124,11 @@
    "ref": "--atlas-component-cta-band-text-text",
    "semantic": "color.text.inverse-secondary",
    "token": "colorTextInverseSecondary"
+  },
+  {
+   "ref": "--atlas-component-cta-band-focus-ring",
+   "semantic": "color.border.focus-on-inverse",
+   "token": "colorBorderFocusOnInverse"
   }
  ]
 }

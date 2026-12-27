@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.53: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.54: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2189,6 +2189,7 @@
     --atlas-component-cta-band-root-bg: var(--atlas-color-bg-inverse);
     --atlas-component-cta-band-root-text: var(--atlas-color-text-inverse);
     --atlas-component-cta-band-text-text: var(--atlas-color-text-inverse-secondary);
+    --atlas-component-cta-band-focus-ring: var(--atlas-color-border-focus-on-inverse);
     --atlas-component-hero-root-bg: var(--atlas-color-bg-surface);
     --atlas-component-hero-root-text: var(--atlas-color-text-primary);
     --atlas-component-hero-overline-text: var(--atlas-color-text-brand);
@@ -13063,7 +13064,7 @@
     background: var(--atlas-component-cta-band-root-bg);
     color: var(--atlas-component-cta-band-root-text);
   }
-  .atlas-cta-band :focus-visible { outline-color: var(--atlas-color-border-focus-on-inverse); }
+  .atlas-cta-band :focus-visible { outline-color: var(--atlas-component-cta-band-focus-ring); }
   .atlas-cta-band__inner {
     display: flex;
     flex-wrap: wrap;
@@ -13079,8 +13080,8 @@
     gap: var(--atlas-density-space-px8);
     max-inline-size: var(--atlas-container-prose);
   }
-  .atlas-cta-band__title { margin: 0; color: var(--atlas-color-text-inverse); font-family: var(--atlas-typography-heading-h2-family); font-size: var(--atlas-typography-heading-h2-size); line-height: var(--atlas-typography-heading-h2-leading); letter-spacing: var(--atlas-typography-heading-h2-tracking); text-wrap: balance; }
-  .atlas-cta-band__text { margin: 0; color: var(--atlas-component-cta-band-text-text); font-size: var(--atlas-typography-heading-h5-size); line-height: var(--atlas-typography-heading-h5-leading); }
+  .atlas-cta-band__title { margin: 0; color: var(--atlas-component-cta-band-root-text); font-family: var(--atlas-typography-heading-h2-family); font-size: var(--atlas-typography-heading-h2-size); line-height: var(--atlas-typography-heading-h2-leading); letter-spacing: var(--atlas-typography-heading-h2-tracking); text-wrap: balance; }
+  .atlas-cta-band__text { margin: 0; color: var(--atlas-component-cta-band-text-text); font-size: var(--atlas-typography-body-large-size); line-height: var(--atlas-typography-body-large-leading); }
   .atlas-cta-band__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-gap-control); }
 }
 

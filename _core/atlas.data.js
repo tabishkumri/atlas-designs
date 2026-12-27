@@ -35952,12 +35952,11 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "none",
-     "how": "static: the band never changes; the buttons inside keep their own states"
+     "how": "static: the band never changes; the buttons inside keep their own states, and a keyboard focus inside draws the inverse focus ring"
     }
    ],
    "tokens": [
-    "--atlas-color-border-focus-on-inverse",
-    "--atlas-color-text-inverse",
+    "--atlas-component-cta-band-focus-ring",
     "--atlas-component-cta-band-root-bg",
     "--atlas-component-cta-band-root-text",
     "--atlas-component-cta-band-text-text",
@@ -35968,12 +35967,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px24",
     "--atlas-density-space-px48",
     "--atlas-density-space-px8",
+    "--atlas-typography-body-large-leading",
+    "--atlas-typography-body-large-size",
     "--atlas-typography-heading-h2-family",
     "--atlas-typography-heading-h2-leading",
     "--atlas-typography-heading-h2-size",
-    "--atlas-typography-heading-h2-tracking",
-    "--atlas-typography-heading-h5-leading",
-    "--atlas-typography-heading-h5-size"
+    "--atlas-typography-heading-h2-tracking"
    ],
    "a11y": {
     "pattern": "Section with a heading and actions",
@@ -35985,9 +35984,10 @@ window.ATLAS_DATA = {
     ],
     "wcag": [
      "1.3.1",
-     "1.4.3",
      "1.4.11",
+     "1.4.3",
      "2.4.3",
+     "2.4.7",
      "2.5.8"
     ],
     "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
@@ -36981,7 +36981,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 920,
+   "componentTokens": 921,
    "contracts": 116
   }
  },
@@ -37878,6 +37878,11 @@ window.ATLAS_DATA = {
    "version": "2.53",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.53: component review fixes for utility-bar (114 of 116). One new component token covers the focus ring on the inverse strip; the links read the root text token and hover reads the note ink token; states read as prose and cover link hover and focus; the WCAG list gains 2.1.1."
+  },
+  {
+   "version": "2.54",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.54: component review fixes for cta-band (115 of 116). One new component token covers the focus ring on the inverse band and the title reads the root text token; the line of text moves from heading-h5 to body-large with its leading; states read as prose and the WCAG list gains 2.4.7."
   }
  ],
  "colorPalettes": {

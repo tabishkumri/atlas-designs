@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "export-menu",
- "atlas": "2.53",
+ "atlas": "2.54",
  "status": "stable",
  "root": {
   "selector": ".atlas-export-menu",

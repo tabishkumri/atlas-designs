@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "cta-band",
   "version": "1.0.0",
-  "atlas": "2.53",
+  "atlas": "2.54",
   "status": "stable",
   "description": "Full-width call-to-action band with a heading, one line of text and two actions on the inverse surface.",
   "root": {
@@ -63,7 +63,7 @@
   },
   "states": {
     "none": {
-      "selector": "static: the band never changes; the buttons inside keep their own states"
+      "selector": "static: the band never changes; the buttons inside keep their own states, and a keyboard focus inside draws the inverse focus ring"
     }
   },
   "a11y": {
@@ -86,9 +86,10 @@
     ],
     "wcag": [
       "1.3.1",
-      "1.4.3",
       "1.4.11",
+      "1.4.3",
       "2.4.3",
+      "2.4.7",
       "2.5.8"
     ],
     "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
@@ -102,7 +103,8 @@
   "tokens": [
     "--atlas-component-cta-band-root-bg",
     "--atlas-component-cta-band-root-text",
-    "--atlas-component-cta-band-text-text"
+    "--atlas-component-cta-band-text-text",
+    "--atlas-component-cta-band-focus-ring"
   ],
   "ai": {
     "usageHints": [

@@ -19059,6 +19059,16 @@
       }
      }
     }
+   },
+   "focus-ring": {
+    "$type": "color",
+    "$value": "{color.border.focus-on-inverse}",
+    "$description": "Focus ring on the inverse band.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-cta-band-focus-ring"
+     }
+    }
    }
   },
   "hero": {

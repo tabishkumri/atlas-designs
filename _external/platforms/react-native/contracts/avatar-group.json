@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "avatar-group",
- "atlas": "2.53",
+ "atlas": "2.54",
  "status": "stable",
  "root": {
   "selector": ".atlas-avatar-group",
