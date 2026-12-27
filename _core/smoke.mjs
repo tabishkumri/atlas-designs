@@ -1328,6 +1328,20 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   await page.evaluate(() => { const b = document.querySelector('[data-tray="button"]'); if (b) b.click(); });
   await page.waitForTimeout(100);
 }
+// 2.89: Node tooling lives in _core; root keeps robots.txt and sitemap.xml for crawlers.
+{
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(250);
+  const r289 = await page.evaluate(async () => {
+    const st = async (u) => { try { const r = await fetch(u, { cache: 'no-store' }); return { ok: r.ok, status: r.status, text: r.ok ? await r.text() : '' }; } catch (e) { return { ok: false, status: 0, text: '' }; } };
+    const pkgRoot = await st('package.json'); const pkgCore = await st('_core/package.json'); const lockCore = await st('_core/package-lock.json');
+    const robots = await st('robots.txt'); const sitemap = await st('sitemap.xml');
+    let pj = null; try { pj = JSON.parse(pkgCore.text); } catch (e) {}
+    return { root: pkgRoot.status, core: pkgCore.status, lock: lockCore.status, dev: pj && pj.devDependencies ? Object.keys(pj.devDependencies).sort().join(',') : '', robots: robots.status, robotsSitemap: robots.text.includes('Sitemap:'), sitemap: sitemap.status, sitemapLocs: (sitemap.text.match(/<loc>/g) || []).length };
+  });
+  if (r289.root === 200 || r289.core !== 200 || r289.lock !== 200 || r289.dev !== 'axe-core,playwright' || r289.robots !== 200 || !r289.robotsSitemap || r289.sitemap !== 200 || r289.sitemapLocs < 130) { failures += 1; console.log('FAIL root-tooling-289: ' + JSON.stringify(r289)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

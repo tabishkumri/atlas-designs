@@ -44,6 +44,7 @@ jobs:
       - name: MCP server proof (stdio JSON-RPC)
         run: node _core/mcp-proof.mjs
       - name: Install Playwright and three browsers
+        working-directory: _core
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium firefox webkit
@@ -72,6 +73,7 @@ jobs:
         with:
           node-version: 22
       - name: Install Playwright Chromium
+        working-directory: _core
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium

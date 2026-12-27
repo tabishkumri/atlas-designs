@@ -17,9 +17,9 @@ jobs:
       - name: MCP server proof (stdio JSON-RPC)
         run: node _core/mcp-proof.mjs
       - name: Install a browser for the smoke test
+        working-directory: _core
         run: |
-          npm init -y >/dev/null
-          npm i -D playwright >/dev/null
+          npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Every specification loads, at seven widths
         run: node _core/smoke.mjs --widths

@@ -1,4 +1,6 @@
-# Atlas Design 2.88 CSS3 audit
+# Atlas Design 2.89 CSS3 audit
+
+**2.89:** tooling reorganisation only: no stylesheet change.
 
 **2.88:** site overview only: Live components becomes a two-pane playground (grouped list left, stage with density/theme header right, dropdown on narrow screens); no component or token stylesheet change.
 

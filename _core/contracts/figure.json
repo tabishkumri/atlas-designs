@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "figure",
   "version": "1.0.0",
-  "atlas": "2.88",
+  "atlas": "2.89",
   "status": "stable",
   "description": "Figure with figcaption and fixed aspect ratio. Alt text is required.",
   "root": {

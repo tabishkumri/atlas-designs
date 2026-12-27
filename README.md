@@ -23,10 +23,11 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 | `_core/mcp/` | The Atlas MCP server (`server.mjs`, `core.mjs`, `manifest.json`) for AI tools and agents: stdio JSON-RPC with tools, resources and prompts for components, tokens, contracts, rules and HTML validation. Proof: `_core/mcp-proof.mjs`. |
 | `_core/smoke.mjs`, `_core/a11y.mjs`, `_core/visual.mjs`, `_core/headless-proof.mjs`, `_core/crawl.mjs`, `_core/validate.mjs` | Proof scripts: route and width smoke, axe-core accessibility, screenshot comparison, headless primitives, live-site crawl and the HTML/contract validator. |
 | `_core/platforms.mjs`, `_core/platforms-native.mjs`, `_core/kit.mjs`, `_core/docs-content.mjs` | Generators for the platform exports and the docs. |
-| `_external/` | Generated platform exports: tokens for Swift, Kotlin, Flutter, React Native, email, embedded, voice, Figma and a pure DTCG file, plus native contracts and starter primitives, all parsed back by the build. |
-| `media/`, `_core/data/` | Sample media and CSV report files the Media and report component examples point at (video, captions, audio, CSV), shipped in the kit so every example works offline. The build fails if any example references a local file that does not exist. |
+| `_external/` | Generated exports: the pure DTCG 2025.10 token file in `_external/tokens/` and platform exports in `_external/platforms/` (Swift, Kotlin, Dart, React Native tokens with a contract per component and starter primitives, email CSS, embedded palette, voice tokens, MANIFEST), all parsed back by the build. |
+| `_core/data/` | Sample JSON data the examples draw from: all 195 countries for the combobox (`countries.json`) and the two report datasets (`payments-trend.json`, `transactions-by-hour.json`). Shipped in the kit. |
 | `dist/` | The components kit: one file, `atlas-design-<version>.zip` for the current release. Older zips are removed on each kit build. |
-| `visual-baselines/` | 22 screenshot baselines for `_core/visual.mjs`. |
+| `_core/package.json`, `_core/package-lock.json` | Dev tooling only (Playwright and axe-core for the proof scripts); the kit ships zero runtime dependencies. Root `robots.txt` and `sitemap.xml` stay at the root because crawlers fetch them there. |
+| `visual-baselines/` | 480 screenshot baselines for `_core/visual.mjs`: every component and the four key pages at desktop 1280 and mobile 390, light and dark. |
 | `.github/workflows/` | `ci.yml` (build check, DTCG, lifecycle, syntax, validator, smoke in three browsers, seven widths, axe, headless proof) and `atlas.yml` (build check and width smoke on every push). |
 
 ## Build and proof

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "page-header",
   "version": "1.0.0",
-  "atlas": "2.88",
+  "atlas": "2.89",
   "status": "stable",
   "description": "Header at the top of main: breadcrumb, optional eyebrow, the page h1, description and actions, with a display size for marketing pages.",
   "root": {

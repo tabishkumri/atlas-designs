@@ -38230,6 +38230,11 @@ window.ATLAS_DATA = {
    "version": "2.88",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.88: the Live components tray is a two-pane playground. Left: the group switch and a compact scrollable list of the active group's components (no more 116-pill cloud). Right: the live stage with its own header holding the component summary, Compact/Comfortable/Spacious density, separator and Light/Dark. On screens under 900px the list collapses to a labelled component dropdown above the stage. Overview visual baselines refreshed for the new layout."
+  },
+  {
+   "version": "2.89",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.89: repo root cleanup. Node tooling moved under _core: package.json and package-lock.json now live in _core/ with Playwright and axe-core as dev-only dependencies, and CI installs from that folder; the kit still ships zero runtime dependencies. README updated (no stale media folder, 480 visual baselines, _external audit). Root robots.txt and sitemap.xml stay at the root because crawlers fetch them there; the AI docs already live under ai/. No component, token, contract or stylesheet change."
   }
  ],
  "colorPalettes": {
