@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "slider",
   "version": "1.0.0",
-  "atlas": "2.66",
+  "atlas": "2.67",
   "status": "stable",
-  "description": "Native range input with fill, output and a dual-thumb variant with numeric alternatives.",
+  "description": "Native range input with fill, output and a dual-thumb variant with numeric alternatives. The circular thumb is the same size as range-slider at every density and size step.",
   "root": {
     "selector": ".atlas-slider",
     "el": [
@@ -12,6 +12,15 @@
     ]
   },
   "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
     "data-range": {
       "attr": "data-range",
       "type": "boolean"

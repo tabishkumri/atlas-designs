@@ -1,7 +1,7 @@
 <!-- Source file, not generated: node _core/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Semantic token audit
 
-Audit of all 380 semantic tokens (370 in `_core/semantics.json` plus 10 feedback cue tokens in `_core/feedback.json`) for Atlas Design 2.66 (27 December 2026). Every token was checked one by one for resolved value in every mode, primitive references, component use in `_core/atlas.css` and `_core/atlas.js`, duplicate value/purpose, purpose, name, definition and inheritance into components.
+Audit of all 380 semantic tokens (370 in `_core/semantics.json` plus 10 feedback cue tokens in `_core/feedback.json`) for Atlas Design 2.67 (27 December 2026). Every token was checked one by one for resolved value in every mode, primitive references, component use in `_core/atlas.css` and `_core/atlas.js`, duplicate value/purpose, purpose, name, definition and inheritance into components.
 
 **Counts:** 380 audited = **357 stable** + **0 experimental** + **23 deprecated**. Stable tokens are inherited by at least one component or foundation section, or are a semantic role consumed by another token, a density expression or the contrast matrix; deprecated tokens are old names kept as working aliases to their replacement. No token carries the experimental status any more.
 

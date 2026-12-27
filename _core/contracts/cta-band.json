@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "cta-band",
   "version": "1.0.0",
-  "atlas": "2.66",
+  "atlas": "2.67",
   "status": "stable",
   "description": "Full-width call-to-action band with a heading, one line of text and two actions on the inverse surface.",
   "root": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "slider",
- "atlas": "2.66",
+ "atlas": "2.67",
  "status": "stable",
  "root": {
   "selector": ".atlas-slider",
@@ -18,8 +18,23 @@
   }
  ],
  "aria": {},
- "variants": {},
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
  "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
   "data-range": {
    "attr": "data-range",
    "type": "boolean"

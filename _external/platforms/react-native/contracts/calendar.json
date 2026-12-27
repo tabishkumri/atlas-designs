@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "calendar",
- "atlas": "2.66",
+ "atlas": "2.67",
  "status": "stable",
  "root": {
   "selector": ".atlas-calendar",
@@ -246,6 +246,31 @@
    "ref": "--atlas-component-calendar-root-border",
    "semantic": "color.border.default",
    "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-calendar-day-bg-hover",
+   "semantic": "color.bg.active",
+   "token": "colorBgActive"
+  },
+  {
+   "ref": "--atlas-component-calendar-day-bg-selected",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-calendar-day-text-selected",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-calendar-day-border-today",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-calendar-day-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
   }
  ]
 }

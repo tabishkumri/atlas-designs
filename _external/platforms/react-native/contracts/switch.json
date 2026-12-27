@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "switch",
- "atlas": "2.66",
+ "atlas": "2.67",
  "status": "stable",
  "root": {
   "selector": ".atlas-switch",
@@ -67,7 +67,7 @@
  },
  "states": {
   "checked": {
-   "selector": "default: no checked state shows a thumb at the inline start on the surface fill; :checked slides the thumb to the inline end and fills the track"
+   "selector": "default: no checked state shows the inverse thumb at the inline start on the solid neutral off track; :checked slides the thumb to the inline end and fills the track with the primary action colour"
   },
   "disabled": {
    "selector": ":disabled: the track and thumb flatten to the disabled fill and outline and the label dims; the switch cannot be changed"
@@ -79,7 +79,7 @@
    "selector": "aria-invalid=\"true\" on the input, or :user-invalid: the track outline turns to the danger colour; pair it with an error message"
   },
   "hover": {
-   "selector": ".atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid=\"true\"]): a stronger outline and thumb on an unchecked, enabled switch"
+   "selector": ".atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid=\"true\"]): a deeper track fill on an unchecked, enabled switch"
   },
   "focus": {
    "selector": ":focus-visible on the input: the shared focus ring"
@@ -152,18 +152,18 @@
  "tokens": [
   {
    "ref": "--atlas-component-switch-control-bg",
-   "semantic": "color.bg.surface",
-   "token": "colorBgSurface"
-  },
-  {
-   "ref": "--atlas-component-switch-control-border",
    "semantic": "color.border.input",
    "token": "colorBorderInput"
   },
   {
-   "ref": "--atlas-component-switch-control-border-hover",
+   "ref": "--atlas-component-switch-control-border",
    "semantic": "color.border.strong",
    "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-switch-control-border-hover",
+   "semantic": "color.border.input-hover",
+   "token": "colorBorderInputHover"
   },
   {
    "ref": "--atlas-component-switch-control-invalid",

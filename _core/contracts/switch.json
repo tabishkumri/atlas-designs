@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "switch",
   "version": "1.0.0",
-  "atlas": "2.66",
+  "atlas": "2.67",
   "status": "stable",
-  "description": "On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger.",
+  "description": "On/off setting that applies immediately. Native checkbox with role=switch. The off track is a solid neutral fill with the inverse thumb ink, so off reads as an active control and stays distinct from disabled. data-tone sets the checked colour: brand (default), neutral, success or danger.",
   "root": {
     "selector": ".atlas-switch",
     "el": [
@@ -73,7 +73,7 @@
   },
   "states": {
     "checked": {
-      "selector": "default: no checked state shows a thumb at the inline start on the surface fill; :checked slides the thumb to the inline end and fills the track"
+      "selector": "default: no checked state shows the inverse thumb at the inline start on the solid neutral off track; :checked slides the thumb to the inline end and fills the track with the primary action colour"
     },
     "disabled": {
       "selector": ":disabled: the track and thumb flatten to the disabled fill and outline and the label dims; the switch cannot be changed"
@@ -85,7 +85,7 @@
       "selector": "aria-invalid=\"true\" on the input, or :user-invalid: the track outline turns to the danger colour; pair it with an error message"
     },
     "hover": {
-      "selector": ".atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid=\"true\"]): a stronger outline and thumb on an unchecked, enabled switch"
+      "selector": ".atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid=\"true\"]): a deeper track fill on an unchecked, enabled switch"
     },
     "focus": {
       "selector": ":focus-visible on the input: the shared focus ring"

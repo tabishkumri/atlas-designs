@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "time-picker",
- "atlas": "2.66",
+ "atlas": "2.67",
  "status": "stable",
  "root": {
   "selector": ".atlas-time-picker",
@@ -189,10 +189,10 @@
    "selector": "[readonly] on the input shows the sunken fill and blocks the list while the typed value stays readable"
   },
   "active option": {
-   "selector": "[data-active] on an option draws the hover fill and the strong outline; the enhancer keeps it on the option named by aria-activedescendant"
+   "selector": "[data-active] on an option draws the active fill and the strong outline on the raised popup in light and dark; the enhancer keeps it on the option named by aria-activedescendant"
   },
   "selected option": {
-   "selector": "[aria-selected=\"true\"] on an option fills it with the selected background and draws a check mark at the inline end"
+   "selector": "[aria-selected=\"true\"] on an option fills it with the calendar selected fill (primary action background and text) and draws a check mark at the inline end"
   }
  },
  "slots": {
@@ -292,7 +292,7 @@
    "Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood; on a phone the numeric keypad enters digits, so pick a 12-hour time from the list.",
    "DOM focus stays in the input; the highlighted option is exposed with aria-activedescendant.",
    "The value is submitted as HH:MM (24 hour) whatever the display format.",
-   "The native variant follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en.",
+   "The Atlas time list (data-variant=\"listbox\") is the standard presentation; the native variant (data-variant=\"native\", no JavaScript) follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en.",
    "The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model.",
    "The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor.",
    "The enhancer writes its own message paragraph (.atlas-time-picker__error with the .atlas-field__error styling) directly after the component and links it with aria-describedby; an authored .atlas-field__error is never overwritten, and a picker outside .atlas-field still shows the message.",
@@ -372,13 +372,18 @@
   },
   {
    "ref": "--atlas-component-time-picker-option-bg-active",
-   "semantic": "color.bg.hover",
-   "token": "colorBgHover"
+   "semantic": "color.bg.active",
+   "token": "colorBgActive"
   },
   {
    "ref": "--atlas-component-time-picker-option-bg-selected",
-   "semantic": "color.bg.selected",
-   "token": "colorBgSelected"
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-time-picker-option-text-selected",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
   }
  ]
 }

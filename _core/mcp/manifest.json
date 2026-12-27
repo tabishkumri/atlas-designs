@@ -1,7 +1,7 @@
 {
   "name": "atlas-design",
   "title": "Atlas Design MCP server",
-  "version": "2.66",
+  "version": "2.67",
   "description": "A Model Context Protocol server (stdio, zero dependencies) that lets AI tools and agents read and use Atlas Design: components, tokens, contracts, examples, do's and don'ts, usage rules and HTML validation.",
   "protocol": "Model Context Protocol",
   "protocolVersions": ["2025-06-18", "2025-03-26", "2024-11-05"],

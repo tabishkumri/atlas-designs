@@ -1536,8 +1536,8 @@
   "control": {
    "bg": {
     "$type": "color",
-    "$value": "{color.bg.surface}",
-    "$description": "Switch track fill when off.",
+    "$value": "{color.border.input}",
+    "$description": "Switch track fill when off: a solid neutral fill so the off switch reads as an active control, not a disabled one (meets 3:1 against the surface in both themes).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-switch-control-bg"
@@ -1546,8 +1546,8 @@
    },
    "border": {
     "$type": "color",
-    "$value": "{color.border.input}",
-    "$description": "Switch track outline when off.",
+    "$value": "{color.border.strong}",
+    "$description": "Switch track outline when off; matches the off fill.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-switch-control-border"
@@ -1556,8 +1556,8 @@
    },
    "border-hover": {
     "$type": "color",
-    "$value": "{color.border.strong}",
-    "$description": "Switch track outline and thumb ink on hover when off.",
+    "$value": "{color.border.input-hover}",
+    "$description": "Switch track fill and outline on hover when off.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-switch-control-border-hover"
@@ -1627,7 +1627,7 @@
    "thumb": {
     "$type": "color",
     "$value": "{color.action.primary.text}",
-    "$description": "Switch thumb ink in the on state.",
+    "$description": "Switch thumb ink in both states: inverse ink on the checked fill and on the neutral off track (meets 4.5:1 on both in light, dark and high contrast).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-switch-control-thumb"
@@ -2119,6 +2119,58 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-calendar-root-border"
+     }
+    }
+   }
+  },
+  "day": {
+   "bg-hover": {
+    "$type": "color",
+    "$value": "{color.bg.active}",
+    "$description": "Calendar day hover fill; also used inside the date-picker dialog so both read the same.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-calendar-day-bg-hover"
+     }
+    }
+   },
+   "bg-selected": {
+    "$type": "color",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Selected day and option fill.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-calendar-day-bg-selected"
+     }
+    }
+   },
+   "text-selected": {
+    "$type": "color",
+    "$value": "{color.action.primary.text}",
+    "$description": "Selected day text and check ink.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-calendar-day-text-selected"
+     }
+    }
+   },
+   "border-today": {
+    "$type": "color",
+    "$value": "{color.border.strong}",
+    "$description": "Outline on today’s day cell.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-calendar-day-border-today"
+     }
+    }
+   },
+   "text-disabled": {
+    "$type": "color",
+    "$value": "{color.text.disabled}",
+    "$description": "Disabled day text.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-calendar-day-text-disabled"
      }
     }
    }
@@ -3794,8 +3846,8 @@
   "option": {
    "bg-active": {
     "$type": "color",
-    "$value": "{color.bg.hover}",
-    "$description": "Highlighted option fill.",
+    "$value": "{color.bg.active}",
+    "$description": "Highlighted (hovered or active) option fill; visible on the raised popup in dark and high contrast.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-time-picker-option-bg-active"
@@ -3804,11 +3856,21 @@
    },
    "bg-selected": {
     "$type": "color",
-    "$value": "{color.bg.selected}",
-    "$description": "Selected option fill.",
+    "$value": "{color.action.primary.bg}",
+    "$description": "Selected option fill, matching the calendar day.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-component-time-picker-option-bg-selected"
+     }
+    }
+   },
+   "text-selected": {
+    "$type": "color",
+    "$value": "{color.action.primary.text}",
+    "$description": "Selected option text and check ink, matching the calendar day.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-component-time-picker-option-text-selected"
      }
     }
    }

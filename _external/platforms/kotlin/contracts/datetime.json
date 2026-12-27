@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "datetime",
- "atlas": "2.66",
+ "atlas": "2.67",
  "status": "stable",
  "root": {
   "selector": ".atlas-datetime",
@@ -73,7 +73,7 @@
    },
    {
     "keys": "Typing",
-    "action": "Type the date in the date field; the time field keeps native editing"
+    "action": "Type the date in the date field, or a time in the time field (the time field also opens the Atlas time list)"
    },
    {
     "keys": "Alt+ArrowDown",
@@ -106,8 +106,8 @@
   "notes": [
    "Each input keeps its own label, so a screen reader hears date and time separately",
    "Name the zone in the zone line, never only in a placeholder",
-   "The date field opens the Atlas calendar dialog built on the date-picker component; the time field keeps the native picker",
-   "Without JavaScript the date input stays the native date field"
+   "The date field opens the Atlas calendar dialog built on the date-picker component; the time field opens the Atlas time list built on the time-picker listbox variant, with typed entry kept",
+   "Without JavaScript the date and time inputs stay the native date and time fields"
   ]
  },
  "tokens": [

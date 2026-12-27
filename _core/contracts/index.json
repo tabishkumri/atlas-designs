@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "2.66",
+  "atlas": "2.67",
   "count": 116,
   "contracts": [
     {
@@ -40,7 +40,7 @@
         ]
       },
       "file": "_core/contracts/datetime.json",
-      "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. The date field opens the Atlas calendar dialog instead of the browser's native popup."
+      "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. The date field opens the Atlas calendar dialog and the time field opens the Atlas time list instead of the browser's native popups."
     },
     {
       "name": "count",
@@ -132,7 +132,7 @@
         ]
       },
       "file": "_core/contracts/button-group.json",
-      "description": "Group of related buttons with one label. Not a toolbar: each button stays a tab stop."
+      "description": "Group of related buttons with one label for joined actions, split actions, toolbars and segmented toggles; data-attached collapses borders and radii into one control. Every button stays a tab stop."
     },
     {
       "name": "calendar",
@@ -158,7 +158,7 @@
         ]
       },
       "file": "_core/contracts/checkbox.json",
-      "description": "Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all."
+      "description": "Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg) that follow density, a 1px outline matching the text field, indeterminate and select-all."
     },
     {
       "name": "color-picker",
@@ -420,7 +420,7 @@
         ]
       },
       "file": "_core/contracts/range-slider.json",
-      "description": "One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimum gap, ticks, vertical, form values from native range inputs."
+      "description": "One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimum gap, ticks, vertical, form values from native range inputs. The circular thumb matches slider at every density and size step."
     },
     {
       "name": "rating",
@@ -486,7 +486,7 @@
         ]
       },
       "file": "_core/contracts/slider.json",
-      "description": "Native range input with fill, output and a dual-thumb variant with numeric alternatives."
+      "description": "Native range input with fill, output and a dual-thumb variant with numeric alternatives. The circular thumb is the same size as range-slider at every density and size step."
     },
     {
       "name": "split-button",
@@ -512,7 +512,7 @@
         ]
       },
       "file": "_core/contracts/switch.json",
-      "description": "On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger."
+      "description": "On/off setting that applies immediately. Native checkbox with role=switch. The off track is a solid neutral fill with the inverse thumb ink, so off reads as an active control and stays distinct from disabled. data-tone sets the checked colour: brand (default), neutral, success or danger."
     },
     {
       "name": "tag-input",
@@ -564,7 +564,7 @@
         ]
       },
       "file": "_core/contracts/time-picker.json",
-      "description": "Time field in the text-field frame: native time input (default), or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max."
+      "description": "Time field in the text-field frame. The Atlas time list: a scrollable list of times in an Atlas-styled popup with typed entry, 12 or 24 hour display, step, min and max. Without JavaScript the native time input is the fallback."
     },
     {
       "name": "toggle-button",

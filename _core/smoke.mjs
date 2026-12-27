@@ -450,6 +450,172 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   await page.waitForTimeout(60);
 }
 
+// 2.67: owner review fixes: rating stars render; switch off reads active; checkbox and radio follow
+// density and the checkbox outline matches the text field; number, password and date-picker hover
+// fills stay inside the outline; slider and range-slider share one thumb size; time picker and
+// datetime open the Atlas time list; the datetime dialog uses the calendar day tokens; the
+// Overview header hides the wordmark; button group shows real scenarios.
+{
+  await page.goto(`${base}#overview`, { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const brand267 = await page.evaluate(() => {
+    const b = document.querySelector('header .ds-brand'), cs = getComputedStyle(b);
+    const nav = document.querySelector('#ds-nav').getBoundingClientRect();
+    const t = document.getElementById('ds-search-toggle').getBoundingClientRect();
+    return { hidden: cs.visibility === 'hidden' || cs.display === 'none', navCentre: Math.round((nav.left + nav.right) / 2), mid: Math.round(window.innerWidth / 2), search: t.width >= 24 && t.height >= 24, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  if (!brand267.hidden || Math.abs(brand267.navCentre - brand267.mid) > 3 || !brand267.search || brand267.overflow > 0) { failures += 1; console.log('FAIL brand-overview-267: ' + JSON.stringify(brand267)); }
+  await page.goto(`${base}#c/button`, { waitUntil: 'load' });
+  await page.waitForTimeout(180);
+  const brandComp = await page.evaluate(() => getComputedStyle(document.querySelector('header .ds-brand')).visibility);
+  if (brandComp !== 'visible') { failures += 1; console.log('FAIL brand-component-267: ' + brandComp); }
+  await page.goto(`${base}#overview`, { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  await page.click('[data-tray="rating"]');
+  await page.waitForTimeout(250);
+  const rate267 = await page.evaluate(() => {
+    const g = document.querySelector('#ds-tray-stage .atlas-rating__glyph');
+    if (!g) return { missing: true };
+    const m1 = getComputedStyle(g, '::before').webkitMaskImage || getComputedStyle(g, '::before').maskImage || '';
+    const solid = document.querySelector('#ds-tray-stage .atlas-rating__solid');
+    const m2 = solid ? (getComputedStyle(solid).webkitMaskImage || getComputedStyle(solid).maskImage || '') : '';
+    const ok = (m) => /svg\+xml/.test(m) && /2000\/svg/.test(m) && !/personal-link/.test(m);
+    return { glyph: g.getBoundingClientRect().width, empty: ok(m1), solid: ok(m2), count: document.querySelectorAll('#ds-tray-stage .atlas-rating__item').length };
+  });
+  if (rate267.missing || rate267.count !== 5 || rate267.glyph < 16 || !rate267.empty || !rate267.solid) { failures += 1; console.log('FAIL rating-stars-267: ' + JSON.stringify(rate267)); }
+  await page.click('[data-tray="switch"]');
+  await page.waitForTimeout(220);
+  const sw267 = await page.evaluate(() => {
+    const i = document.querySelector('#ds-tray-stage .atlas-switch__input');
+    const cs = getComputedStyle(i), th = getComputedStyle(i, '::before');
+    const rgb = (s) => (s.match(/\d+/g) || []).slice(0, 3).map(Number);
+    const lum = (c) => { const a = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; };
+    const cr = (a, b) => { const l1 = lum(rgb(a)), l2 = lum(rgb(b)); return Math.round(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)) * 100) / 100; };
+    return { bg: cs.backgroundColor, border: cs.borderTopColor, thumb: th.backgroundColor, contrast: cr(th.backgroundColor, cs.backgroundColor), trackVsSurface: cr(cs.backgroundColor, getComputedStyle(document.getElementById('ds-tray-stage')).backgroundColor) };
+  });
+  if (sw267.bg === 'rgba(0, 0, 0, 0)' || sw267.contrast < 4.5 || sw267.trackVsSurface < 3) { failures += 1; console.log('FAIL switch-off-267: ' + JSON.stringify(sw267)); }
+  await page.goto(`${base}#c/switch`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const swDis = await page.evaluate(() => {
+    const off = [...document.querySelectorAll('.atlas-switch__input:not(:checked)')].find((i) => !i.disabled && !i.hasAttribute('aria-invalid'));
+    const dis = document.querySelector('.atlas-switch__input:disabled');
+    if (!off || !dis) return { missing: true };
+    return { offBg: getComputedStyle(off).backgroundColor, disBg: getComputedStyle(dis).backgroundColor, offThumb: getComputedStyle(off, '::before').backgroundColor, disThumb: getComputedStyle(dis, '::before').backgroundColor };
+  });
+  if (swDis.missing || swDis.offBg === swDis.disBg || swDis.offThumb === swDis.disThumb) { failures += 1; console.log('FAIL switch-disabled-distinct-267: ' + JSON.stringify(swDis)); }
+  await page.goto(`${base}#overview`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  await page.click('[data-tray="checkbox"]');
+  await page.waitForTimeout(200);
+  const cbSizes = {};
+  for (const d of ['spacious', 'comfortable', 'compact']) {
+    await page.click('[data-tray-density="' + d + '"]');
+    await page.waitForTimeout(140);
+    cbSizes[d] = await page.evaluate(() => { const i = document.querySelector('#ds-tray-stage .atlas-checkbox__input'); return { w: Math.round(i.getBoundingClientRect().width), border: getComputedStyle(i).borderTopWidth }; });
+  }
+  await page.click('[data-tray-density="spacious"]');
+  await page.waitForTimeout(140);
+  if (!(cbSizes.spacious.w > cbSizes.comfortable.w && cbSizes.comfortable.w > cbSizes.compact.w) || cbSizes.spacious.border !== '1px' || cbSizes.compact.border !== '1px') { failures += 1; console.log('FAIL checkbox-density-267: ' + JSON.stringify(cbSizes)); }
+  await page.click('[data-tray="radio-group"]');
+  await page.waitForTimeout(200);
+  const rd267 = await page.evaluate(() => Math.round(document.querySelector('#ds-tray-stage .atlas-radio-group__input').getBoundingClientRect().width));
+  if (!(rd267 >= cbSizes.spacious.w)) { failures += 1; console.log('FAIL radio-spacious-267: ' + rd267 + ' vs checkbox ' + cbSizes.spacious.w); }
+  await page.click('[data-tray="number-field"]');
+  await page.waitForTimeout(200);
+  const nf267 = await page.evaluate(() => { const w = document.querySelector('#ds-tray-stage .atlas-number-field'); const st = w.querySelector('.atlas-number-field__step'); return { overflow: getComputedStyle(w).overflow, clip: getComputedStyle(st).backgroundClip }; });
+  if (nf267.overflow !== 'hidden' || nf267.clip !== 'padding-box') { failures += 1; console.log('FAIL number-clip-267: ' + JSON.stringify(nf267)); }
+  await page.click('[data-tray="password-field"]');
+  await page.waitForTimeout(200);
+  const pw267 = await page.evaluate(() => { const w = document.querySelector('#ds-tray-stage .atlas-password-field'); const inp = w.querySelector('.atlas-password-field__input').getBoundingClientRect(); const t = w.querySelector('.atlas-password-field__toggle').getBoundingClientRect(); return { top: Math.round((t.top - inp.top) * 10) / 10, bottom: Math.round((inp.bottom - t.bottom) * 10) / 10, border: parseFloat(getComputedStyle(w.querySelector('.atlas-password-field__input')).borderTopWidth) }; });
+  if (Math.abs(pw267.top - pw267.border) > 0.6 || Math.abs(pw267.bottom - pw267.border) > 0.6) { failures += 1; console.log('FAIL password-clip-267: ' + JSON.stringify(pw267)); }
+  const thumbPair = async (density) => {
+    if (density) { await page.click('[data-tray-density="' + density + '"]'); await page.waitForTimeout(140); }
+    await page.click('[data-tray="slider"]');
+    await page.waitForTimeout(180);
+    const s = await page.evaluate(() => {
+      const el = document.querySelector('#ds-tray-stage .atlas-slider');
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;inline-size:var(--_thumb);block-size:var(--_thumb)';
+      el.appendChild(probe); const w = Math.round(probe.getBoundingClientRect().width); probe.remove(); return w;
+    });
+    await page.click('[data-tray="range-slider"]');
+    await page.waitForTimeout(180);
+    const r = await page.evaluate(() => Math.round(document.querySelector('#ds-tray-stage .atlas-range-slider__thumb').getBoundingClientRect().width));
+    return { slider: s, range: r };
+  };
+  const tpSpacious = await thumbPair(null);
+  const tpCompact = await thumbPair('compact');
+  await page.click('[data-tray-density="spacious"]');
+  await page.waitForTimeout(140);
+  if (tpSpacious.slider !== tpSpacious.range || tpCompact.slider !== tpCompact.range || !(tpSpacious.slider > tpCompact.slider)) { failures += 1; console.log('FAIL slider-thumbs-267: ' + JSON.stringify({ tpSpacious, tpCompact })); }
+  await page.click('[data-tray="time-picker"]');
+  await page.waitForTimeout(300);
+  const tp267 = await page.evaluate(() => { const st = document.getElementById('ds-tray-stage'); const t = st.querySelector('.atlas-time-picker'); const i = st.querySelector('input'); return { variant: t && t.getAttribute('data-variant'), ready: !!(t && t.hasAttribute('data-atlas-ready')), role: i && i.getAttribute('role'), type: i && i.type }; });
+  if (tp267.variant !== 'listbox' || !tp267.ready || tp267.role !== 'combobox' || tp267.type !== 'text') { failures += 1; console.log('FAIL time-listbox-267: ' + JSON.stringify(tp267)); }
+  await page.click('#ds-tray-stage .atlas-time-picker__toggle');
+  await page.waitForTimeout(220);
+  const tpList = await page.evaluate(() => {
+    const l = document.querySelector('#ds-tray-stage .atlas-time-picker__list');
+    const sel = l.querySelector('[aria-selected="true"]');
+    const probe = document.createElement('div'); document.body.appendChild(probe);
+    probe.style.background = 'var(--atlas-color-action-primary-bg)'; const want = getComputedStyle(probe).backgroundColor; probe.remove();
+    return { hidden: l.hidden, options: l.querySelectorAll('[role="option"]').length, selBg: sel ? getComputedStyle(sel).backgroundColor : null, want };
+  });
+  if (tpList.hidden || tpList.options < 24 || tpList.selBg !== tpList.want) { failures += 1; console.log('FAIL time-list-style-267: ' + JSON.stringify(tpList)); }
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(120);
+  await page.click('[data-tray="datetime"]');
+  await page.waitForTimeout(320);
+  const dt267 = await page.evaluate(() => { const st = document.getElementById('ds-tray-stage'); const ti = st.querySelector('.atlas-time-picker input'); return { date: st.querySelectorAll('atlas-date-picker').length, timeList: st.querySelectorAll('.atlas-time-picker[data-variant="listbox"][data-atlas-ready]').length, timeRole: ti ? ti.getAttribute('role') : null }; });
+  if (dt267.date !== 1 || dt267.timeList !== 1 || dt267.timeRole !== 'combobox') { failures += 1; console.log('FAIL datetime-pickers-267: ' + JSON.stringify(dt267)); }
+  await page.click('#ds-tray-stage .atlas-time-picker__toggle');
+  await page.waitForTimeout(220);
+  const dtTime = await page.evaluate(() => { const l = document.querySelector('#ds-tray-stage .atlas-time-picker__list'); return { hidden: l.hidden, options: l.querySelectorAll('[role="option"]').length }; });
+  if (dtTime.hidden || dtTime.options < 24) { failures += 1; console.log('FAIL datetime-time-list-267: ' + JSON.stringify(dtTime)); }
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(120);
+  await page.click('#ds-tray-stage .atlas-date-picker__toggle');
+  await page.waitForTimeout(250);
+  const hoverDay = page.locator('#ds-tray-stage .atlas-date-picker__popup:not([hidden]) .atlas-date-picker__day').nth(9);
+  await hoverDay.hover();
+  await page.waitForTimeout(120);
+  const dtHover = await page.evaluate(() => {
+    const pop = document.querySelector('#ds-tray-stage .atlas-date-picker__popup:not([hidden])');
+    const d = pop && pop.querySelector('.atlas-date-picker__day:hover');
+    const probe = document.createElement('div'); document.body.appendChild(probe);
+    probe.style.background = 'var(--atlas-color-bg-active)'; const want = getComputedStyle(probe).backgroundColor; probe.remove();
+    return { popupBg: pop && getComputedStyle(pop).backgroundColor, hoverBg: d && getComputedStyle(d).backgroundColor, want };
+  });
+  if (!dtHover.hoverBg || dtHover.hoverBg !== dtHover.want || dtHover.hoverBg === dtHover.popupBg) { failures += 1; console.log('FAIL datetime-dialog-hover-267: ' + JSON.stringify(dtHover)); }
+  await hoverDay.click();
+  await page.waitForTimeout(200);
+  await page.click('#ds-tray-stage .atlas-date-picker__toggle');
+  await page.waitForTimeout(250);
+  const dtSel = await page.evaluate(() => {
+    const pop = document.querySelector('#ds-tray-stage .atlas-date-picker__popup:not([hidden])');
+    const sel = pop && pop.querySelector('td[aria-selected="true"] .atlas-date-picker__day');
+    const probe = document.createElement('div'); document.body.appendChild(probe);
+    probe.style.background = 'var(--atlas-color-action-primary-bg)'; const want = getComputedStyle(probe).backgroundColor; probe.remove();
+    return { selBg: sel ? getComputedStyle(sel).backgroundColor : null, want };
+  });
+  if (!dtSel.selBg || dtSel.selBg !== dtSel.want) { failures += 1; console.log('FAIL datetime-dialog-selected-267: ' + JSON.stringify(dtSel)); }
+  await page.keyboard.press('Escape');
+  await page.goto(`${base}#c/button-group`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const bg267 = await page.evaluate(() => {
+    const pvs = [...document.querySelectorAll('.ds-preview')];
+    const has = (fn) => pvs.some((fn));
+    return {
+      count: pvs.length,
+      joined: has((pv) => !!pv.querySelector('[data-attached] .atlas-button[data-variant="primary"]') && !!pv.querySelector('[data-attached] .atlas-button[data-variant="secondary"]')),
+      split: has((pv) => !!pv.querySelector('[data-attached] .atlas-button[data-variant="primary"]') && !!pv.querySelector('[data-attached] .atlas-icon-button')),
+      toolbar: has((pv) => pv.querySelectorAll('[data-attached] .atlas-icon-button').length >= 2),
+      segmented: has((pv) => !!pv.querySelector('[data-attached] .atlas-toggle-button[aria-pressed="true"] .atlas-toggle-button__icon')),
+      vertical: has((pv) => !!pv.querySelector('[data-attached][data-orientation="vertical"]')),
+    };
+  });
+  if (bg267.count < 9 || !bg267.joined || !bg267.split || !bg267.toolbar || !bg267.segmented || !bg267.vertical) { failures += 1; console.log('FAIL button-group-scenarios-267: ' + JSON.stringify(bg267)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

@@ -8380,7 +8380,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-sm",
    "l": "semantic",
    "t": "dimension",
-   "d": "16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view.",
+   "d": "16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view.",
    "m": {
     "base": [
      "",
@@ -8392,7 +8392,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-md",
    "l": "semantic",
    "t": "dimension",
-   "d": "20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, tag and toolbar.",
+   "d": "20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, radio-group, rating, sidenav, tag and toolbar.",
    "m": {
     "base": [
      "",
@@ -9649,6 +9649,11 @@ window.ATLAS_DATA = {
     "fg": "color.action.secondary.border",
     "bg": "color.bg.canvas",
     "min": 3
+   },
+   {
+    "fg": "color.action.primary.text",
+    "bg": "color.border.input",
+    "min": 4.5
    }
   ],
   "pages": {
@@ -11156,7 +11161,7 @@ window.ATLAS_DATA = {
    "group": "forms",
    "cssSection": "datetime",
    "native": "input type=date + input type=time",
-   "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. The date field opens the Atlas calendar dialog instead of the browser's native popup.",
+   "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. The date field opens the Atlas calendar dialog and the time field opens the Atlas time list instead of the browser's native popups.",
    "anatomy": [
     {
      "part": "root",
@@ -11196,7 +11201,7 @@ window.ATLAS_DATA = {
     }
    ],
    "a11y": {
-    "pattern": "Group: Atlas date picker dialog (calendar grid) and a native time input",
+    "pattern": "Group: Atlas date picker dialog (calendar grid) and Atlas time picker list (listbox)",
     "roles": [
      "group"
     ],
@@ -11212,8 +11217,8 @@ window.ATLAS_DATA = {
     "notes": [
      "Each input keeps its own label, so a screen reader hears date and time separately",
      "Name the zone in the zone line, never only in a placeholder",
-     "The date field opens the Atlas calendar dialog built on the date-picker component; the time field keeps the native picker",
-     "Without JavaScript the date input stays the native date field"
+     "The date field opens the Atlas calendar dialog built on the date-picker component; the time field opens the Atlas time list built on the time-picker listbox variant, with typed entry kept",
+     "Without JavaScript the date and time inputs stay the native date and time fields"
     ],
     "minTarget": "24px from the control height (44px on coarse pointers)"
    },
@@ -11224,7 +11229,7 @@ window.ATLAS_DATA = {
     },
     {
      "keys": "Typing",
-     "action": "Type the date in the date field; the time field keeps native editing"
+     "action": "Type the date in the date field, or a time in the time field (the time field also opens the Atlas time list)"
     },
     {
      "keys": "Alt+ArrowDown",
@@ -12287,7 +12292,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "button-group",
    "jsEnhancer": null,
-   "description": "Group of related buttons with one label. Not a toolbar: each button stays a tab stop.",
+   "description": "Group of related buttons with one label for joined actions, split actions, toolbars and segmented toggles; data-attached collapses borders and radii into one control. Every button stays a tab stop.",
    "native": "div[role=group]",
    "js": "none",
    "anatomy": [
@@ -12368,24 +12373,28 @@ window.ATLAS_DATA = {
    "events": [],
    "examples": [
     {
-     "title": "Canonical",
-     "html": "<div class=\"atlas-button-group\" role=\"group\" aria-label=\"Document actions\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Edit</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Share</button>\n</div>"
+     "title": "Joined primary and secondary actions",
+     "html": "<div class=\"atlas-button-group\" data-attached role=\"group\" aria-label=\"Document actions\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Publish</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Save draft</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Discard</button>\n</div>"
     },
     {
-     "title": "Separate",
-     "html": "<div class=\"atlas-button-group\" role=\"group\" aria-label=\"Document actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Edit</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Share</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Archive</button></div>"
+     "title": "Split action",
+     "html": "<p class=\"atlas-field__hint\">A primary action joined to an icon button for its options.</p>\n<div class=\"atlas-button-group\" data-attached role=\"group\" aria-label=\"Export report\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Export report</button>\n  <button type=\"button\" class=\"atlas-icon-button\" data-variant=\"primary\" aria-label=\"More export options\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M6 9l6 6 6-6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n</div>"
+    },
+    {
+     "title": "Toolbar group",
+     "html": "<p class=\"atlas-field__hint\">Attached icon buttons for a formatting toolbar; every button is a tab stop, so use toolbar with roving focus for a long command bar.</p>\n<div class=\"atlas-button-group\" data-attached role=\"group\" aria-label=\"Text formatting\">\n  <button type=\"button\" class=\"atlas-icon-button\" data-variant=\"secondary\" aria-label=\"Bold\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M7 5h6a4 4 0 0 1 0 8H7zM7 13h7a4 4 0 0 1 0 8H7z\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg></button>\n  <button type=\"button\" class=\"atlas-icon-button\" data-variant=\"secondary\" aria-label=\"Italic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M10 5h8M6 19h8M14 5l-4 14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n  <button type=\"button\" class=\"atlas-icon-button\" data-variant=\"secondary\" aria-label=\"Underline\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M7 4v7a5 5 0 0 0 10 0V4M5 20h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n</div>"
+    },
+    {
+     "title": "Segmented icon and label group",
+     "html": "<p class=\"atlas-field__hint\">Attached toggle buttons with icons and labels; the selected member is the one with aria-pressed=\"true\".</p>\n<div class=\"atlas-button-group\" data-attached role=\"group\" aria-label=\"Board view\">\n  <button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"true\"><svg class=\"atlas-toggle-button__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>List</button>\n  <button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\"><svg class=\"atlas-toggle-button__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M4 5h5v14H4zM10 5h4v9h-4zM15 5h5v11h-5z\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>Board</button>\n  <button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\"><svg class=\"atlas-toggle-button__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>Grid</button>\n</div>"
+    },
+    {
+     "title": "Vertical group",
+     "html": "<div class=\"atlas-button-group\" data-orientation=\"vertical\" data-attached role=\"group\" aria-label=\"Zoom\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Zoom in</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Zoom out</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Fit to screen</button>\n</div>"
     },
     {
      "title": "Attached",
      "html": "<div class=\"atlas-button-group\" data-attached role=\"group\" aria-label=\"Page navigation\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Previous</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Next</button></div>"
-    },
-    {
-     "title": "Attached toggles",
-     "html": "<div class=\"atlas-button-group\" data-attached role=\"group\" aria-label=\"Text style\"><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"true\">Bold</button><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\">Italic</button><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\">Underline</button></div>"
-    },
-    {
-     "title": "Vertical",
-     "html": "<div class=\"atlas-button-group\" data-orientation=\"vertical\" data-attached role=\"group\" aria-label=\"Zoom\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Zoom in</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Zoom out</button></div>"
     },
     {
      "title": "Aligned end, full width",
@@ -12393,19 +12402,22 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Disabled and loading members",
-     "html": "<div class=\"atlas-button-group\" role=\"group\" aria-label=\"Export\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">CSV</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" disabled>PDF</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" aria-busy=\"true\" aria-disabled=\"true\">Excel</button></div>"
+     "html": "<div class=\"atlas-button-group\" data-attached role=\"group\" aria-label=\"Export\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">CSV</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" disabled>PDF</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" aria-busy=\"true\" aria-disabled=\"true\">Excel</button></div>"
     },
     {
      "title": "Hover, active and focus",
-     "html": "<p class=\"atlas-field__hint\">Each member keeps its own hover and focus look; in an attached group the hovered or focused member is lifted so its whole border shows. Tab to the sample to see the keyboard focus ring.</p>\n<div class=\"atlas-button-group\" data-attached role=\"group\" aria-label=\"View\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Day</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Week</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Month</button></div>"
+     "html": "<p class=\"atlas-field__hint\">Each member keeps its own hover and focus look; in an attached group the hovered or focused member is lifted so its whole border shows. Tab to the sample to see the keyboard focus ring.</p>\n<div class=\"atlas-button-group\" data-attached role=\"group\" aria-label=\"Time range\"><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"true\">Day</button><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\">Week</button><button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\">Month</button></div>"
     }
    ],
    "doDont": {
     "do": [
-     "Label the group"
+     "Label the group",
+     "Join one task’s next steps with the primary action first and secondary members after it",
+     "Use data-attached for a toolbar, split action or segmented toggle group so the radii and borders read as one control"
     ],
     "dont": [
-     "Use role=toolbar without roving tabindex"
+     "Use role=toolbar without roving tabindex",
+     "Mix unrelated actions into one attached group"
     ]
    },
    "related": [
@@ -12415,7 +12427,12 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "data-attached joins borders"
+     "data-attached joins borders and collapses radii into one control: primary action first, then secondary members",
+     "data-orientation=\"vertical\" stacks an attached group",
+     "Toolbar group: attach icon-buttons; each stays a tab stop, so a long command bar is toolbar",
+     "Segmented toggle group: attach toggle-buttons with __icon and a label; aria-pressed marks the selected member",
+     "Split action: a primary button attached to an icon-button holding its options",
+     "data-block with data-align=\"end\" fills a form row with the primary action last"
     ],
     "whenToUse": "Related actions side by side.",
     "whenNotToUse": "Single choice among options (segmented-control)."
@@ -12655,8 +12672,6 @@ window.ATLAS_DATA = {
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-action-primary-text",
     "--atlas-color-bg-active",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
@@ -12668,6 +12683,11 @@ window.ATLAS_DATA = {
     "--atlas-color-text-disabled",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
+    "--atlas-component-calendar-day-bg-hover",
+    "--atlas-component-calendar-day-bg-selected",
+    "--atlas-component-calendar-day-border-today",
+    "--atlas-component-calendar-day-text-disabled",
+    "--atlas-component-calendar-day-text-selected",
     "--atlas-component-calendar-root-bg",
     "--atlas-component-calendar-root-border",
     "--atlas-component-calendar-root-text",
@@ -12706,7 +12726,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "checkbox",
    "jsEnhancer": "checkbox",
-   "description": "Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all.",
+   "description": "Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg) that follow density, a 1px outline matching the text field, indeterminate and select-all.",
    "native": "input[type=checkbox]",
    "js": "progressive",
    "anatomy": [
@@ -12770,7 +12790,6 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-heavy",
     "--atlas-color-bg-disabled",
     "--atlas-color-border-focus",
     "--atlas-color-border-strong",
@@ -12783,6 +12802,7 @@ window.ATLAS_DATA = {
     "--atlas-component-checkbox-control-check",
     "--atlas-component-checkbox-control-checked-bg",
     "--atlas-component-checkbox-control-invalid",
+    "--atlas-density-scale",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
@@ -12867,7 +12887,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Sizes: sm, md and lg",
-     "html": "<p class=\"atlas-field__hint\">data-size sets the box: sm 16px, md 20px, lg 24px.</p>\n<div class=\"atlas-stack\" data-gap=\"2\">\n  <label class=\"atlas-checkbox\" data-size=\"sm\"><input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"cb-sm\" checked><span class=\"atlas-checkbox__label\">Small</span></label>\n  <label class=\"atlas-checkbox\" data-size=\"md\"><input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"cb-md\" checked><span class=\"atlas-checkbox__label\">Medium</span></label>\n  <label class=\"atlas-checkbox\" data-size=\"lg\"><input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"cb-lg\" checked><span class=\"atlas-checkbox__label\">Large</span></label>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">data-size sets the box at Comfortable density: sm 16px, md 20px (default), lg 24px. Every box scales with density (Compact 0.75x, Spacious 1.25x).</p>\n<div class=\"atlas-stack\" data-gap=\"2\">\n  <label class=\"atlas-checkbox\" data-size=\"sm\"><input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"cb-sm\" checked><span class=\"atlas-checkbox__label\">Small</span></label>\n  <label class=\"atlas-checkbox\" data-size=\"md\"><input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"cb-md\" checked><span class=\"atlas-checkbox__label\">Medium</span></label>\n  <label class=\"atlas-checkbox\" data-size=\"lg\"><input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"cb-lg\" checked><span class=\"atlas-checkbox__label\">Large</span></label>\n</div>"
     }
    ],
    "doDont": {
@@ -13842,10 +13862,7 @@ window.ATLAS_DATA = {
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
-    "--atlas-color-action-primary-bg",
-    "--atlas-color-action-primary-text",
     "--atlas-color-bg-disabled",
-    "--atlas-color-bg-hover",
     "--atlas-color-bg-input-readonly",
     "--atlas-color-bg-selected",
     "--atlas-color-border-default",
@@ -13857,6 +13874,11 @@ window.ATLAS_DATA = {
     "--atlas-color-text-placeholder",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
+    "--atlas-component-calendar-day-bg-hover",
+    "--atlas-component-calendar-day-bg-selected",
+    "--atlas-component-calendar-day-border-today",
+    "--atlas-component-calendar-day-text-disabled",
+    "--atlas-component-calendar-day-text-selected",
     "--atlas-component-date-picker-control-bg",
     "--atlas-component-date-picker-control-text",
     "--atlas-component-date-picker-popup-bg",
@@ -13871,6 +13893,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px96",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
+    "--atlas-layer-base",
     "--atlas-radius-control",
     "--atlas-radius-inner",
     "--atlas-radius-surface",
@@ -16975,7 +16998,6 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
     "--atlas-size-target-min",
-    "--atlas-space-inline-tight",
     "--atlas-typography-body-base-family",
     "--atlas-typography-body-base-leading",
     "--atlas-typography-body-base-size",
@@ -17700,13 +17722,14 @@ window.ATLAS_DATA = {
     "--atlas-component-radio-group-legend-text",
     "--atlas-density-gap-control",
     "--atlas-density-gap-stack",
+    "--atlas-density-scale",
     "--atlas-density-space-px24",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-decelerate",
     "--atlas-radius-pill",
-    "--atlas-size-icon-sm",
+    "--atlas-size-icon-md",
     "--atlas-size-tap-target",
     "--atlas-size-target-min",
     "--atlas-typography-body-base-leading",
@@ -17825,7 +17848,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "range-slider",
    "jsEnhancer": "range-slider",
-   "description": "One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimum gap, ticks, vertical, form values from native range inputs.",
+   "description": "One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimum gap, ticks, vertical, form values from native range inputs. The circular thumb matches slider at every density and size step.",
    "native": "input type=range (hidden once enhanced)",
    "js": "progressive",
    "anatomy": [
@@ -19216,7 +19239,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "slider",
    "jsEnhancer": "slider",
-   "description": "Native range input with fill, output and a dual-thumb variant with numeric alternatives.",
+   "description": "Native range input with fill, output and a dual-thumb variant with numeric alternatives. The circular thumb is the same size as range-slider at every density and size step.",
    "native": "input[type=range]",
    "js": "progressive",
    "anatomy": [
@@ -19279,6 +19302,11 @@ window.ATLAS_DATA = {
     }
    ],
    "variants": {
+    "data-size": [
+     "sm",
+     "md",
+     "lg"
+    ],
     "data-range": [
      "(present)"
     ]
@@ -19321,6 +19349,8 @@ window.ATLAS_DATA = {
     "--atlas-component-slider-output-text",
     "--atlas-density-space-px12",
     "--atlas-density-space-px2",
+    "--atlas-density-space-px28",
+    "--atlas-density-space-px32",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-density-space-px96",
@@ -19457,7 +19487,12 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Approximate values in a range.",
     "whenNotToUse": "Exact numbers (number-field)."
-   }
+   },
+   "sizes": [
+    "sm",
+    "md",
+    "lg"
+   ]
   },
   {
    "name": "split-button",
@@ -19677,7 +19712,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "switch",
    "jsEnhancer": null,
-   "description": "On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger.",
+   "description": "On/off setting that applies immediately. Native checkbox with role=switch. The off track is a solid neutral fill with the inverse thumb ink, so off reads as an active control and stays distinct from disabled. data-tone sets the checked colour: brand (default), neutral, success or danger.",
    "native": "input[type=checkbox][role=switch]",
    "js": "none",
    "anatomy": [
@@ -19731,7 +19766,7 @@ window.ATLAS_DATA = {
    "states": [
     {
      "name": "checked",
-     "how": "default: no checked state shows a thumb at the inline start on the surface fill; :checked slides the thumb to the inline end and fills the track"
+     "how": "default: no checked state shows the inverse thumb at the inline start on the solid neutral off track; :checked slides the thumb to the inline end and fills the track with the primary action colour"
     },
     {
      "name": "disabled",
@@ -19747,7 +19782,7 @@ window.ATLAS_DATA = {
     },
     {
      "name": "hover",
-     "how": ".atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid=\"true\"]): a stronger outline and thumb on an unchecked, enabled switch"
+     "how": ".atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid=\"true\"]): a deeper track fill on an unchecked, enabled switch"
     },
     {
      "name": "focus",
@@ -20771,7 +20806,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "time-picker",
    "jsEnhancer": "time-picker",
-   "description": "Time field in the text-field frame: native time input (default), or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max.",
+   "description": "Time field in the text-field frame. The Atlas time list: a scrollable list of times in an Atlas-styled popup with typed entry, 12 or 24 hour display, step, min and max. Without JavaScript the native time input is the fallback.",
    "native": "input type=time",
    "js": "progressive",
    "anatomy": [
@@ -20841,15 +20876,15 @@ window.ATLAS_DATA = {
     },
     {
      "name": "active option",
-     "how": "[data-active] on an option draws the hover fill and the strong outline; the enhancer keeps it on the option named by aria-activedescendant"
+     "how": "[data-active] on an option draws the active fill and the strong outline on the raised popup in light and dark; the enhancer keeps it on the option named by aria-activedescendant"
     },
     {
      "name": "selected option",
-     "how": "[aria-selected=\"true\"] on an option fills it with the selected background and draws a check mark at the inline end"
+     "how": "[aria-selected=\"true\"] on an option fills it with the calendar selected fill (primary action background and text) and draws a check mark at the inline end"
     }
    ],
    "a11y": {
-    "pattern": "Native time input; APG editable combobox with listbox popup",
+    "pattern": "APG editable combobox with listbox popup; native time input without JavaScript",
     "roles": [
      "combobox",
      "listbox",
@@ -20887,7 +20922,7 @@ window.ATLAS_DATA = {
      "Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood; on a phone the numeric keypad enters digits, so pick a 12-hour time from the list.",
      "DOM focus stays in the input; the highlighted option is exposed with aria-activedescendant.",
      "The value is submitted as HH:MM (24 hour) whatever the display format.",
-     "The native variant follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en.",
+     "The Atlas time list (data-variant=\"listbox\") is the standard presentation; the native variant (data-variant=\"native\", no JavaScript) follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en.",
      "The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model.",
      "The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor.",
      "The enhancer writes its own message paragraph (.atlas-time-picker__error with the .atlas-field__error styling) directly after the component and links it with aria-describedby; an authored .atlas-field__error is never overwritten, and a picker outside .atlas-field still shows the message.",
@@ -20975,8 +21010,8 @@ window.ATLAS_DATA = {
    },
    "examples": [
     {
-     "title": "Canonical (native)",
-     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"t1\">Start time</label>\n  <div class=\"atlas-time-picker\" data-variant=\"native\">\n    <input class=\"atlas-time-picker__input\" type=\"time\" id=\"t1\" name=\"start\" value=\"09:30\">\n  </div>\n</div>"
+     "title": "Canonical (Atlas time list)",
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"t1\">Start time</label>\n  <div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-atlas-step=\"30\" data-atlas-name=\"start\" data-atlas-value=\"09:30\">\n    <input class=\"atlas-time-picker__input\" id=\"t1\">\n  </div>\n</div>"
     },
     {
      "title": "Listbox, 12 hour, 30 minute step",
@@ -20988,15 +21023,15 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Sizes",
-     "html": "<p class=\"atlas-field__hint\">Small, medium (default) and large share the control heights of the other fields.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tps-sm\">Start (sm)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"native\" data-size=\"sm\">\n      <input class=\"atlas-time-picker__input\" type=\"time\" id=\"tps-sm\" name=\"tps-sm\" value=\"08:00\">\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tps-md\">Start (md)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"native\">\n      <input class=\"atlas-time-picker__input\" type=\"time\" id=\"tps-md\" name=\"tps-md\" value=\"09:30\">\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tps-lg\">Start (lg)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"native\" data-size=\"lg\">\n      <input class=\"atlas-time-picker__input\" type=\"time\" id=\"tps-lg\" name=\"tps-lg\" value=\"11:00\">\n    </div>\n  </div>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">Small, medium (default) and large share the control heights of the other fields.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tps-sm\">Start (sm)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-size=\"sm\" data-atlas-step=\"30\" data-atlas-name=\"tps-sm\" data-atlas-value=\"08:00\">\n      <input class=\"atlas-time-picker__input\" id=\"tps-sm\">\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tps-md\">Start (md)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-atlas-step=\"30\" data-atlas-name=\"tps-md\" data-atlas-value=\"09:30\">\n      <input class=\"atlas-time-picker__input\" id=\"tps-md\">\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tps-lg\">Start (lg)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-size=\"lg\" data-atlas-step=\"30\" data-atlas-name=\"tps-lg\" data-atlas-value=\"11:00\">\n      <input class=\"atlas-time-picker__input\" id=\"tps-lg\">\n    </div>\n  </div>\n</div>"
     },
     {
      "title": "Disabled and read-only",
-     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tpd\">Pick-up (disabled)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"native\">\n      <input class=\"atlas-time-picker__input\" type=\"time\" id=\"tpd\" name=\"tpd\" value=\"09:30\" disabled>\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tpr\">Drop-off (read-only)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-atlas-hour-cycle=\"24\" data-atlas-value=\"17:00\" data-atlas-name=\"tpr\">\n      <input class=\"atlas-time-picker__input\" id=\"tpr\" readonly>\n    </div>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tpd\">Pick-up (disabled)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-atlas-step=\"30\" data-atlas-name=\"tpd\" data-atlas-value=\"09:30\">\n      <input class=\"atlas-time-picker__input\" id=\"tpd\" disabled>\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tpr\">Drop-off (read-only)</label>\n    <div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-atlas-hour-cycle=\"24\" data-atlas-value=\"17:00\" data-atlas-name=\"tpr\">\n      <input class=\"atlas-time-picker__input\" id=\"tpr\" readonly>\n    </div>\n  </div>\n</div>"
     },
     {
      "title": "Invalid with error message",
-     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"tpi\">Appointment time</label>\n  <p class=\"atlas-field__hint\" id=\"tpi-hint\">Office hours are 08:00 to 18:00.</p>\n  <div class=\"atlas-time-picker\" data-variant=\"native\">\n    <input class=\"atlas-time-picker__input\" type=\"time\" id=\"tpi\" name=\"tpi\" value=\"19:00\" aria-invalid=\"true\" aria-describedby=\"tpi-hint tpi-err\" min=\"08:00\" max=\"18:00\">\n  </div>\n  <p class=\"atlas-field__error\" id=\"tpi-err\">Choose a time between 08:00 and 18:00.</p>\n</div>"
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"tpi\">Appointment time</label>\n  <p class=\"atlas-field__hint\" id=\"tpi-hint\">Office hours are 08:00 to 18:00.</p>\n  <div class=\"atlas-time-picker\" data-variant=\"listbox\" data-atlas-time-picker data-atlas-hour-cycle=\"24\" data-atlas-min=\"08:00\" data-atlas-max=\"18:00\" data-atlas-step=\"30\" data-atlas-name=\"tpi\" data-atlas-value=\"19:00\">\n    <input class=\"atlas-time-picker__input\" id=\"tpi\" aria-invalid=\"true\" aria-describedby=\"tpi-hint tpi-err\">\n  </div>\n  <p class=\"atlas-field__error\" id=\"tpi-err\">Choose a time between 08:00 and 18:00.</p>\n</div>"
     },
     {
      "title": "Locale and translated labels",
@@ -21050,6 +21085,7 @@ window.ATLAS_DATA = {
     "--atlas-component-time-picker-control-text-disabled",
     "--atlas-component-time-picker-option-bg-active",
     "--atlas-component-time-picker-option-bg-selected",
+    "--atlas-component-time-picker-option-text-selected",
     "--atlas-component-time-picker-popup-bg",
     "--atlas-component-time-picker-root-bg",
     "--atlas-component-time-picker-root-border",
@@ -37038,7 +37074,7 @@ window.ATLAS_DATA = {
    "semanticTokens": 380,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
-   "componentTokens": 930,
+   "componentTokens": 936,
    "contracts": 116
   }
  },
@@ -38000,6 +38036,11 @@ window.ATLAS_DATA = {
    "version": "2.66",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.66: the Text field and Textarea canonical examples (docs, overview tray, kit gallery and contracts) put a visible label above the control in .atlas-field, matching Select. The Combobox country examples carry the complete list of all 195 countries from the JSON data list at _core/data/countries.json as inline <datalist> options (ISO 3166-1 alpha-2 value, English name label), replacing the short sample lists, and remain filterable and keyboard selectable. The build checks the label placement and that every country datalist matches the JSON list exactly, and the smoke proof measures the label geometry in the tray and examples and exercises filtering, Arrow keys and Enter against the 195-country combobox. No component stylesheet rule or token changed."
+  },
+  {
+   "version": "2.67",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.67: component fixes from the owner review. Rating: the two star SVG masks had a corrupted xmlns value, so the stars never rendered; the data URLs are repaired and the stars show in both themes. Switch: the off track is now a solid neutral fill with the inverse thumb ink, so off reads as an active control and stays distinct from disabled in light, dark and high contrast (contrast pairs added to the build proof). Checkbox and radio-group scale with density (sm 16 / md 20 / lg 24 at Comfortable times the density scale) and the checkbox outline drops to the 1px border of the text field. Number field, password field and date picker clip their stepper, eye and toggle hover fills so the control outline stays visible. Slider and range-slider share one circular thumb at every density and size step, and slider gains data-size sm/md/lg. Datetime: the time field opens the Atlas time list (time-picker listbox) with typed entry kept, and the time-picker examples (canonical, sizes, disabled, invalid) use the Atlas list instead of the native dropdown; the calendar day and time option colours come from the new calendar component tokens (hover, selected, today, disabled), with a visible hover on the raised popup in dark and a token focus ring in the dialog. The Overview header drops the Atlas Design wordmark while keeping the centred menu and the search icon. Button group examples become real scenarios: joined primary and secondary actions, split action, toolbar group, segmented icon and label group, vertical group, full-width form actions, disabled and loading members, and hover/focus states, with updated guidance. Smoke proofs cover each fix."
   }
  ],
  "colorPalettes": {

@@ -1,6 +1,6 @@
-# Atlas Design 2.66, full documentation
+# Atlas Design 2.67, full documentation
 
-# Atlas Design 2.66: Overview
+# Atlas Design 2.67: Overview
 
 What Atlas is and how it is built.
 
@@ -18,10 +18,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 930 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 936 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 304 primitive, 380 semantic and 930 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 304 primitive, 380 semantic and 936 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -151,7 +151,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '2.66'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '2.67'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -210,7 +210,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 2.66: Components
+# Atlas Design 2.67: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -296,7 +296,7 @@ Each specification has a **type**: `component` (a reusable UI element, 116) or `
 
 #### datetime
 
-A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. The date field opens the Atlas calendar dialog instead of the browser's native popup. [See it live](index.html#c/datetime).
+A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. The date field opens the Atlas calendar dialog and the time field opens the Atlas time list instead of the browser's native popups. [See it live](index.html#c/datetime).
 
 - **Use for:** A moment that needs a date and a time together: pickup, appointment, cutoff.
 - **Not for:** When only a date (date-picker) or only a time (time-picker) is needed.
@@ -304,8 +304,8 @@ A date field and a time field presented as one labelled group, with the time zon
 - **Anatomy:** `.atlas-datetime`, `.atlas-datetime__label`, `.atlas-datetime__fields`, `.atlas-datetime__field`, `.atlas-datetime__zone` (optional)
 - **Variants:** `data-stack` present
 - **States:** focus (`.atlas-datetime__field:focus-visible`)
-- **Keyboard:** Tab: Moves from the date field to the time field; Typing: Type the date in the date field; the time field keeps native editing; Alt+ArrowDown: Open the calendar dialog from the date field; Arrow keys, Home, End: Move by day or week in the calendar grid; PageUp, PageDown: Previous or next month in the calendar grid; Enter, Space: Pick the focused day; Escape: Close the calendar and return focus to the toggle
-- **Accessibility:** Group: Atlas date picker dialog (calendar grid) and a native time input; roles group; min target 24px from the control height (44px on coarse pointers). Each input keeps its own label, so a screen reader hears date and time separately Name the zone in the zone line, never only in a placeholder The date field opens the Atlas calendar dialog built on the date-picker component; the time field keeps the native picker Without JavaScript the date input stays the native date field
+- **Keyboard:** Tab: Moves from the date field to the time field; Typing: Type the date in the date field, or a time in the time field (the time field also opens the Atlas time list); Alt+ArrowDown: Open the calendar dialog from the date field; Arrow keys, Home, End: Move by day or week in the calendar grid; PageUp, PageDown: Previous or next month in the calendar grid; Enter, Space: Pick the focused day; Escape: Close the calendar and return focus to the toggle
+- **Accessibility:** Group: Atlas date picker dialog (calendar grid) and Atlas time picker list (listbox); roles group; min target 24px from the control height (44px on coarse pointers). Each input keeps its own label, so a screen reader hears date and time separately Name the zone in the zone line, never only in a placeholder The date field opens the Atlas calendar dialog built on the date-picker component; the time field opens the Atlas time list built on the time-picker listbox variant, with typed entry kept Without JavaScript the date and time inputs stay the native date and time fields
 - **Events:** `atlas:open`, `atlas:close`, `atlas:select`, `atlas:change`
 - **Do:** Say the time zone in words under the fields
 - **Don't:** Put the zone only in the placeholder; Split the pair across two screens
@@ -409,7 +409,7 @@ Canonical:
 
 #### button-group
 
-Group of related buttons with one label. Not a toolbar: each button stays a tab stop. [See it live](index.html#c/button-group).
+Group of related buttons with one label for joined actions, split actions, toolbars and segmented toggles; data-attached collapses borders and radii into one control. Every button stays a tab stop. [See it live](index.html#c/button-group).
 
 - **Use for:** Related actions side by side.
 - **Not for:** Single choice among options (segmented-control).
@@ -419,17 +419,18 @@ Group of related buttons with one label. Not a toolbar: each button stays a tab 
 - **States:** attached hover (`data-attached: :hover on a child lifts it above its neighbours`), attached focus (`data-attached: :focus-visible on a child`), attached pressed (`data-attached: [aria-pressed="true"] on a child`)
 - **Keyboard:** Tab: Move between buttons
 - **Accessibility:** Group; roles group; min target 24px from the buttons inside (44px coarse pointer); the group adds no target of its own. Use toolbar (arrow-key roving) only for 3 or more controls that need it.
-- **Do:** Label the group
-- **Don't:** Use role=toolbar without roving tabindex
-- **Notes:** data-attached joins borders.
+- **Do:** Label the group; Join one task’s next steps with the primary action first and secondary members after it; Use data-attached for a toolbar, split action or segmented toggle group so the radii and borders read as one control
+- **Don't:** Use role=toolbar without roving tabindex; Mix unrelated actions into one attached group
+- **Notes:** data-attached joins borders and collapses radii into one control: primary action first, then secondary members. data-orientation="vertical" stacks an attached group. Toolbar group: attach icon-buttons; each stays a tab stop, so a long command bar is toolbar. Segmented toggle group: attach toggle-buttons with __icon and a label; aria-pressed marks the selected member. Split action: a primary button attached to an icon-button holding its options. data-block with data-align="end" fills a form row with the primary action last.
 - **Related:** button, toggle-button, segmented-control
 
-Canonical:
+Joined primary and secondary actions:
 
 ```html
-<div class="atlas-button-group" role="group" aria-label="Document actions">
-  <button type="button" class="atlas-button" data-variant="secondary">Edit</button>
-  <button type="button" class="atlas-button" data-variant="secondary">Share</button>
+<div class="atlas-button-group" data-attached role="group" aria-label="Document actions">
+  <button type="button" class="atlas-button" data-variant="primary">Publish</button>
+  <button type="button" class="atlas-button" data-variant="secondary">Save draft</button>
+  <button type="button" class="atlas-button" data-variant="secondary">Discard</button>
 </div>
 ```
 
@@ -462,7 +463,7 @@ Canonical:
 
 #### checkbox
 
-Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all. [See it live](index.html#c/checkbox).
+Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg) that follow density, a 1px outline matching the text field, indeterminate and select-all. [See it live](index.html#c/checkbox).
 
 - **Use for:** Pick any of several; consent.
 - **Not for:** Settings that apply immediately.
@@ -1261,7 +1262,7 @@ Canonical:
 
 #### range-slider
 
-One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimum gap, ticks, vertical, form values from native range inputs. [See it live](index.html#c/range-slider).
+One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimum gap, ticks, vertical, form values from native range inputs. The circular thumb matches slider at every density and size step. [See it live](index.html#c/range-slider).
 
 - **Use for:** Choosing a value or an interval on a bounded scale where approximate is fine (price, volume, date window).
 - **Not for:** Exact entry (number-field) or a single native range without extras (slider).
@@ -1437,13 +1438,13 @@ Canonical:
 
 #### slider
 
-Native range input with fill, output and a dual-thumb variant with numeric alternatives. [See it live](index.html#c/slider).
+Native range input with fill, output and a dual-thumb variant with numeric alternatives. The circular thumb is the same size as range-slider at every density and size step. [See it live](index.html#c/slider).
 
 - **Use for:** Approximate values in a range.
 - **Not for:** Exact numbers (number-field).
 - **Type:** component. **CSS section:** `slider`. **JS enhancer:** `slider`. **Native base:** input[type=range]. **Status:** stable.
 - **Anatomy:** `.atlas-slider`, `.atlas-slider__label`, `.atlas-slider__header`, `.atlas-slider__output` (optional), `.atlas-slider__control`, `.atlas-slider__input`, `.atlas-slider__rail` (optional), `.atlas-slider__number` (optional), `.atlas-slider__numbers` (optional)
-- **Variants:** `data-range` (present)
+- **Variants:** `data-size` sm / md / lg; `data-range` (present)
 - **States:** invalid (`[aria-invalid="true"] or :user-invalid: the thumb takes the danger fill; pair it with the message through aria-describedby`), disabled (`:disabled: disabled fill and thumb, not-allowed cursor`), focus (`:focus-visible: the focus ring around the input`), hover (`:hover on the input: the thumb steps to the hover fill`), active (`:active on the input: the thumb steps to the pressed fill`)
 - **Keyboard:** Tab: Moves between the two thumbs in a dual slider; Arrow keys: Step; PageUp, PageDown: Big step; Home, End: Min, max
 - **Accessibility:** Native range; APG Slider (multi-thumb); roles slider; min target 24px (thumb 24px; 44px track box on coarse pointers). Dual thumb: name the group with role=group and aria-labelledby, and give each range input its own aria-label or label; each thumb is one tab stop aria-valuetext and the output take their unit from data-atlas-unit The number inputs [data-atlas-slider-number] are the non-drag alternative for 2.5.7 Invalid shows on the thumb: pair it with a message through aria-describedby Arrow Left and Right follow the reading direction on a horizontal slider; Up always increases
@@ -1500,14 +1501,14 @@ Canonical:
 
 #### switch
 
-On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger. [See it live](index.html#c/switch).
+On/off setting that applies immediately. Native checkbox with role=switch. The off track is a solid neutral fill with the inverse thumb ink, so off reads as an active control and stays distinct from disabled. data-tone sets the checked colour: brand (default), neutral, success or danger. [See it live](index.html#c/switch).
 
 - **Use for:** Instant settings.
 - **Not for:** Form values submitted later.
 - **Type:** component. **CSS section:** `switch`. **JS enhancer:** none (CSS-only or native). **Native base:** input[type=checkbox][role=switch]. **Status:** stable.
 - **Anatomy:** `.atlas-switch`, `.atlas-switch__input`, `.atlas-switch__label`, `.atlas-switch__state` (optional)
 - **Variants:** `data-size` sm / md / lg; `data-label-position` end (default) / start; `data-tone` brand / neutral / success / danger
-- **States:** checked (`default: no checked state shows a thumb at the inline start on the surface fill; :checked slides the thumb to the inline end and fills the track`), disabled (`:disabled: the track and thumb flatten to the disabled fill and outline and the label dims; the switch cannot be changed`), loading (`[aria-busy="true"]: the thumb dims to half opacity and the cursor turns to progress`), invalid (`aria-invalid="true" on the input, or :user-invalid: the track outline turns to the danger colour; pair it with an error message`), hover (`.atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid="true"]): a stronger outline and thumb on an unchecked, enabled switch`), focus (`:focus-visible on the input: the shared focus ring`)
+- **States:** checked (`default: no checked state shows the inverse thumb at the inline start on the solid neutral off track; :checked slides the thumb to the inline end and fills the track with the primary action colour`), disabled (`:disabled: the track and thumb flatten to the disabled fill and outline and the label dims; the switch cannot be changed`), loading (`[aria-busy="true"]: the thumb dims to half opacity and the cursor turns to progress`), invalid (`aria-invalid="true" on the input, or :user-invalid: the track outline turns to the danger colour; pair it with an error message`), hover (`.atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid="true"]): a deeper track fill on an unchecked, enabled switch`), focus (`:focus-visible on the input: the shared focus ring`)
 - **Keyboard:** Space: Toggle
 - **Accessibility:** APG Switch; roles switch; min target 24px (44px on coarse pointers). Label names the setting, not the state. Optional .atlas-switch__state shows On/Off text. Mark the state word aria-hidden="true" so the accessible name does not change on toggle Pair aria-invalid with a .atlas-field__error message linked by aria-describedby: the danger outline alone is not a message Space toggles a native checkbox; Enter does nothing (unlike a button)
 - **Do:** Label the setting, not the state: the role announces on and off; Put the input and its label text inside one <label> so the text and the track are a single click target; Use for a setting that applies the moment it changes
@@ -1612,16 +1613,16 @@ Canonical:
 
 #### time-picker
 
-Time field in the text-field frame: native time input (default), or a listbox variant with a typed entry, 12 or 24 hour display, step, min and max. [See it live](index.html#c/time-picker).
+Time field in the text-field frame. The Atlas time list: a scrollable list of times in an Atlas-styled popup with typed entry, 12 or 24 hour display, step, min and max. Without JavaScript the native time input is the fallback. [See it live](index.html#c/time-picker).
 
 - **Use for:** Picking a time of day with a known step, such as appointments.
 - **Not for:** Durations or free-form timestamps; a date and time together (pair with date-picker).
 - **Type:** component. **CSS section:** `time-picker`. **JS enhancer:** `time-picker`. **Native base:** input type=time. **Status:** stable.
 - **Anatomy:** `.atlas-time-picker`, `.atlas-time-picker__input`, `.atlas-time-picker__toggle` (optional), `.atlas-time-picker__list` (optional), `.atlas-time-picker__option` (optional)
 - **Variants:** `data-variant` native (default) / listbox; `data-size` sm / md (default) / lg
-- **States:** open (`the input has aria-expanded="true" and the listbox popup is shown under the field`), invalid (`[aria-invalid="true"] on the input, or native :user-invalid, draws the danger outline and inner ring on an editable field; pair it with an error message linked by aria-describedby`), disabled (`:disabled on the input dims the fill, outline, text and toggle; the value cannot be changed`), read only (`[readonly] on the input shows the sunken fill and blocks the list while the typed value stays readable`), active option (`[data-active] on an option draws the hover fill and the strong outline; the enhancer keeps it on the option named by aria-activedescendant`), selected option (`[aria-selected="true"] on an option fills it with the selected background and draws a check mark at the inline end`)
+- **States:** open (`the input has aria-expanded="true" and the listbox popup is shown under the field`), invalid (`[aria-invalid="true"] on the input, or native :user-invalid, draws the danger outline and inner ring on an editable field; pair it with an error message linked by aria-describedby`), disabled (`:disabled on the input dims the fill, outline, text and toggle; the value cannot be changed`), read only (`[readonly] on the input shows the sunken fill and blocks the list while the typed value stays readable`), active option (`[data-active] on an option draws the active fill and the strong outline on the raised popup in light and dark; the enhancer keeps it on the option named by aria-activedescendant`), selected option (`[aria-selected="true"] on an option fills it with the calendar selected fill (primary action background and text) and draws a check mark at the inline end`)
 - **Keyboard:** ArrowDown, ArrowUp: Open the list, then move the highlight; PageDown, PageUp: Move the highlight by six options; Enter: Choose the highlighted option, or commit the typed time; Escape: Close the list, or restore the last value; Tab: Close the list and commit the typed time; Ctrl/Cmd+A: Select all in the input; Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z: Undo and redo typing
-- **Accessibility:** Native time input; APG editable combobox with listbox popup; roles combobox, listbox, option; min target 24px (44px on coarse pointers). Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood; on a phone the numeric keypad enters digits, so pick a 12-hour time from the list. DOM focus stays in the input; the highlighted option is exposed with aria-activedescendant. The value is submitted as HH:MM (24 hour) whatever the display format. The native variant follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en. The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model. The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor. The enhancer writes its own message paragraph (.atlas-time-picker__error with the .atlas-field__error styling) directly after the component and links it with aria-describedby; an authored .atlas-field__error is never overwritten, and a picker outside .atlas-field still shows the message. A picker with no .atlas-field wrapper keeps its message under the control; only the field-level hint and counter belong to .atlas-field.
+- **Accessibility:** APG editable combobox with listbox popup; native time input without JavaScript; roles combobox, listbox, option; min target 24px (44px on coarse pointers). Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood; on a phone the numeric keypad enters digits, so pick a 12-hour time from the list. DOM focus stays in the input; the highlighted option is exposed with aria-activedescendant. The value is submitted as HH:MM (24 hour) whatever the display format. The Atlas time list (data-variant="listbox") is the standard presentation; the native variant (data-variant="native", no JavaScript) follows the browser locale for 12 or 24 hour display; the listbox variant follows data-atlas-locale, then the enclosing lang, else en. The toggle button is a pointer convenience outside the tab order; the input carries the combobox keyboard model. The listbox messages come from data-atlas-label-choose-time, -times, -invalid and -out-of-range on the component or an ancestor. The enhancer writes its own message paragraph (.atlas-time-picker__error with the .atlas-field__error styling) directly after the component and links it with aria-describedby; an authored .atlas-field__error is never overwritten, and a picker outside .atlas-field still shows the message. A picker with no .atlas-field wrapper keeps its message under the control; only the field-level hint and counter belong to .atlas-field.
 - **Events:** `atlas:change`, `atlas:open`, `atlas:close`
 - **API:** attributes `data-atlas-time-picker`, `data-atlas-hour-cycle`, `data-atlas-step`, `data-atlas-min`, `data-atlas-max`, `data-atlas-value`, `data-atlas-name`, `data-atlas-locale`, `data-atlas-label-choose-time`, `data-atlas-label-times`, `data-atlas-label-invalid`, `data-atlas-label-out-of-range`, `type`, `name`, `value`, `placeholder`, `min`, `max`, `step`, `disabled`, `readonly`, `required`, `autocomplete`, `inputmode`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`; properties `atlasTimePicker.value`
 - **Do:** Use the native variant when the browser's own picker is enough; Give the input a label and a name; Show the expected format through the listbox placeholder; the enhancer fills one when none is set
@@ -1629,13 +1630,13 @@ Time field in the text-field frame: native time input (default), or a listbox va
 - **Notes:** Native: put input type=time inside .atlas-time-picker, no JS. Listbox: add data-variant="listbox" data-atlas-time-picker. Submitted value is HH:MM 24 hour. data-label-position works through .atlas-field; floating needs placeholder=" " on the listbox input. The listbox enhancer fills the placeholder with the expected format when none is set; input type=time ignores placeholder. Name the input with a <label for> or aria-label/aria-labelledby; the four messages can be translated with data-atlas-label-choose-time, -times, -invalid and -out-of-range. atlasTimePicker.value takes HH:MM; an empty string clears it, and a malformed or out-of-range time clears the value and shows the matching error. data-atlas-value and data-atlas-name are observed: changing either resets the value or the submitted name; changing data-atlas-min or -max re-checks the value and clears it with the out-of-range message. The error text is the component's own paragraph after the wrapper, linked by aria-describedby; leave the authored .atlas-field__error for your own field message.
 - **Related:** date-picker, text-field, field, combobox
 
-Canonical (native):
+Canonical (Atlas time list):
 
 ```html
 <div class="atlas-field">
   <label class="atlas-field__label" for="t1">Start time</label>
-  <div class="atlas-time-picker" data-variant="native">
-    <input class="atlas-time-picker__input" type="time" id="t1" name="start" value="09:30">
+  <div class="atlas-time-picker" data-variant="listbox" data-atlas-time-picker data-atlas-step="30" data-atlas-name="start" data-atlas-value="09:30">
+    <input class="atlas-time-picker__input" id="t1">
   </div>
 </div>
 ```
@@ -4329,7 +4330,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 2.66: Tokens
+# Atlas Design 2.67: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5657,8 +5658,8 @@ Control heights have one canonical semantic namespace: `size.control-sm`, `size.
 | `--atlas-size-control-sm` | `2rem` | `--atlas-dimension-control-sm` | Height role for small controls such as compact buttons and fields; its own control dimension value with compact and spacious steps. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 | `--atlas-size-control-md` | `2.5rem` | `--atlas-dimension-control-md` | Height role for default buttons, fields and other controls; its own control dimension value with compact and spacious steps. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view. |  |
 | `--atlas-size-control-lg` | `3rem` | `--atlas-dimension-control-lg` | Height role for large and touch-first controls; its own control dimension value with compact and spacious steps. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
-| `--atlas-size-icon-sm` | `1rem` | `--atlas-dimension-icon-sm` | 16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
-| `--atlas-size-icon-md` | `1.25rem` | `--atlas-dimension-icon-md` | 20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, tag and toolbar. |  |
+| `--atlas-size-icon-sm` | `1rem` | `--atlas-dimension-icon-sm` | 16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
+| `--atlas-size-icon-md` | `1.25rem` | `--atlas-dimension-icon-md` | 20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, radio-group, rating, sidenav, tag and toolbar. |  |
 | `--atlas-size-icon-lg` | `1.5rem` | `--atlas-dimension-icon-lg` | 24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, fab, field, file-upload, filter-pills, footer, icon-button, kbd, media, menubar, navbar, number-field, page-header, pagination, rating, search-field, show-more, sparkline, spinner, split-pane, stepper, table, tabs, tag, toast, toc, toggletip, tree-view and utility-bar. |  |
 | `--atlas-size-avatar-sm` | `1.5rem` | `--atlas-dimension-avatar-sm` | Small avatar size role (24px). Used by avatar. |  |
 | `--atlas-size-avatar-md` | `2rem` | `--atlas-dimension-avatar-md` | Default avatar size role (32px). Used by avatar. |  |
@@ -5817,7 +5818,7 @@ Every token carries one of three statuses: **stable** (unmarked), **experimental
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 930 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 936 tokens across 116 components.
 
 ### button
 
@@ -6019,16 +6020,16 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 
 | Component token | Refers to | Resolved value (default mode) | Use |
 |---|---|---|---|
-| `--atlas-component-switch-control-bg` | `--atlas-color-bg-surface` | `#ffffff` | Switch track fill when off. |
-| `--atlas-component-switch-control-border` | `--atlas-color-border-input` | `#70757b` | Switch track outline when off. |
-| `--atlas-component-switch-control-border-hover` | `--atlas-color-border-strong` | `#70757b` | Switch track outline and thumb ink on hover when off. |
+| `--atlas-component-switch-control-bg` | `--atlas-color-border-input` | `#70757b` | Switch track fill when off: a solid neutral fill so the off switch reads as an active control, not a disabled one (meets 3:1 against the surface in both themes). |
+| `--atlas-component-switch-control-border` | `--atlas-color-border-strong` | `#70757b` | Switch track outline when off; matches the off fill. |
+| `--atlas-component-switch-control-border-hover` | `--atlas-color-border-input-hover` | `#565b61` | Switch track fill and outline on hover when off. |
 | `--atlas-component-switch-control-invalid` | `--atlas-color-border-danger` | `#d5322f` | Switch track outline when invalid. |
 | `--atlas-component-switch-control-bg-disabled` | `--atlas-color-bg-disabled` | `#ebedef` | Switch track fill when disabled. |
 | `--atlas-component-switch-control-border-disabled` | `--atlas-color-border-subtle` | `#ebedef` | Switch track outline when disabled. |
 | `--atlas-component-switch-control-thumb-disabled` | `--atlas-color-text-disabled` | `#41464a` | Switch thumb ink when disabled. |
 | `--atlas-component-switch-control-checked-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Switch track fill when on. |
 | `--atlas-component-switch-control-checked-bg-hover` | `--atlas-color-action-primary-bg-hover` | `#00446e` | Switch track fill on hover when on. |
-| `--atlas-component-switch-control-thumb` | `--atlas-color-action-primary-text` | `#ffffff` | Switch thumb ink in the on state. |
+| `--atlas-component-switch-control-thumb` | `--atlas-color-action-primary-text` | `#ffffff` | Switch thumb ink in both states: inverse ink on the checked fill and on the neutral off track (meets 4.5:1 on both in light, dark and high contrast). |
 | `--atlas-component-switch-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Switch label text. |
 | `--atlas-component-switch-state-text` | `--atlas-color-text-secondary` | `#2d3135` | Switch state word text. |
 | `--atlas-component-switch-neutral-bg` | `--atlas-color-bg-inverse` | `#1a1d20` | Switch checked track fill (neutral tone). |
@@ -6126,6 +6127,11 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-calendar-root-bg` | `--atlas-color-bg-surface` | `#ffffff` | Calendar fill. |
 | `--atlas-component-calendar-root-text` | `--atlas-color-text-primary` | `#1a1d20` | Calendar text and icon ink. |
 | `--atlas-component-calendar-root-border` | `--atlas-color-border-default` | `#dbdee1` | Calendar outline colour. |
+| `--atlas-component-calendar-day-bg-hover` | `--atlas-color-bg-active` | `#dbdee1` | Calendar day hover fill; also used inside the date-picker dialog so both read the same. |
+| `--atlas-component-calendar-day-bg-selected` | `--atlas-color-action-primary-bg` | `#05588c` | Selected day and option fill. |
+| `--atlas-component-calendar-day-text-selected` | `--atlas-color-action-primary-text` | `#ffffff` | Selected day text and check ink. |
+| `--atlas-component-calendar-day-border-today` | `--atlas-color-border-strong` | `#70757b` | Outline on today’s day cell. |
+| `--atlas-component-calendar-day-text-disabled` | `--atlas-color-text-disabled` | `#41464a` | Disabled day text. |
 
 ### color-picker
 
@@ -6407,8 +6413,9 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-time-picker-toggle-text` | `--atlas-color-action-ghost-text` | `#00446e` | Toggle button icon ink. |
 | `--atlas-component-time-picker-toggle-bg-hover` | `--atlas-color-action-ghost-bg-hover` | `#f0f8ff` | Toggle button fill on hover. |
 | `--atlas-component-time-picker-popup-bg` | `--atlas-color-bg-surface-raised` | `#ffffff` | Listbox popup fill. |
-| `--atlas-component-time-picker-option-bg-active` | `--atlas-color-bg-hover` | `#ebedef` | Highlighted option fill. |
-| `--atlas-component-time-picker-option-bg-selected` | `--atlas-color-bg-selected` | `#dff0ff` | Selected option fill. |
+| `--atlas-component-time-picker-option-bg-active` | `--atlas-color-bg-active` | `#dbdee1` | Highlighted (hovered or active) option fill; visible on the raised popup in dark and high contrast. |
+| `--atlas-component-time-picker-option-bg-selected` | `--atlas-color-action-primary-bg` | `#05588c` | Selected option fill, matching the calendar day. |
+| `--atlas-component-time-picker-option-text-selected` | `--atlas-color-action-primary-text` | `#ffffff` | Selected option text and check ink, matching the calendar day. |
 
 ### toggle-button
 
@@ -7342,7 +7349,7 @@ Atlas has three mode axes on the root element, and any of them can be overridden
 
 ### High contrast
 
-`data-contrast="high"` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS `prefers-contrast: more` setting turns it on automatically unless `data-contrast="standard"` pins standard. The build measures 226 high-contrast pairs across light and dark: the lowest text pair is 7.75:1 against a 7:1 AAA target, and the lowest UI pair is 4.52:1 against the 3:1 target. The AAA claim applies to those tested text pairs, not to every colour role: high contrast overrides 146 of 151 semantic colour tokens, and the rest inherit their standard values.
+`data-contrast="high"` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS `prefers-contrast: more` setting turns it on automatically unless `data-contrast="standard"` pins standard. The build measures 228 high-contrast pairs across light and dark: the lowest text pair is 7.75:1 against a 7:1 AAA target, and the lowest UI pair is 4.52:1 against the 3:1 target. The AAA claim applies to those tested text pairs, not to every colour role: high contrast overrides 146 of 151 semantic colour tokens, and the rest inherit their standard values.
 
 The contrast coverage matrix checks 298 generated pairs across 9 categories (core, icons, syntax, status, interactive, disabled, inverse, focus, dataviz) in light, dark, high and high-dark for the default brand and the sample brand override: 2384 checks in all. The data-visualisation check keeps the 6 chart series at least 0.08 apart in OKLab under normal, protan and deutan simulation (Machado matrices), with a measured minimum of 0.126 (dark, protan, series 1-6).
 
@@ -7512,7 +7519,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 2.66: Accessibility
+# Atlas Design 2.67: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7650,6 +7657,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | `--atlas-color-bg-skeleton` | `--atlas-color-bg-canvas` | 4.33:1 | 4.24:1 | 4.65:1 | 4.52:1 | 3:1 |
 | `--atlas-color-action-secondary-border` | `--atlas-color-bg-surface` | 5.37:1 | 6.51:1 | 19.70:1 | 21.00:1 | 3:1 |
 | `--atlas-color-action-secondary-border` | `--atlas-color-bg-canvas` | 5.01:1 | 7.58:1 | 19.70:1 | 21.00:1 | 3:1 |
+| `--atlas-color-action-primary-text` | `--atlas-color-border-input` | 4.65:1 | 11.25:1 | 16.93:1 | 16.78:1 | 4.5:1 |
 
 ### WCAG 2.2 success criteria by component
 
@@ -7712,7 +7720,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 |---|---|
 | [show-more](index.html#c/show-more) | Tab: Moves to the summary; Enter, Space: Opens and closes the block |
 | [load-more](index.html#c/load-more) | Tab: Moves to the button; Enter, Space: Appends the next page |
-| [datetime](index.html#c/datetime) | Tab: Moves from the date field to the time field; Typing: Type the date in the date field; the time field keeps native editing; Alt+ArrowDown: Open the calendar dialog from the date field; Arrow keys, Home, End: Move by day or week in the calendar grid; PageUp, PageDown: Previous or next month in the calendar grid; Enter, Space: Pick the focused day; Escape: Close the calendar and return focus to the toggle |
+| [datetime](index.html#c/datetime) | Tab: Moves from the date field to the time field; Typing: Type the date in the date field, or a time in the time field (the time field also opens the Atlas time list); Alt+ArrowDown: Open the calendar dialog from the date field; Arrow keys, Home, End: Move by day or week in the calendar grid; PageUp, PageDown: Previous or next month in the calendar grid; Enter, Space: Pick the focused day; Escape: Close the calendar and return focus to the toggle |
 | [count](index.html#c/count) | None: Not interactive, focus passes through |
 | [footer](index.html#c/footer) | Tab: Moves through the links in order |
 | [coachmark](index.html#c/coachmark) | Tab: Moves to the card's actions; Enter, Space: Activates the focused action; Escape: Dismisses it, wherever focus is |
@@ -7831,7 +7839,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 2.66: Governance
+# Atlas Design 2.67: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7839,7 +7847,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.66 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.67 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7907,7 +7915,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 2.66: Platforms
+# Atlas Design 2.67: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7915,7 +7923,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 2.66, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 2.67, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 
