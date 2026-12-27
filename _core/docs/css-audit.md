@@ -1,4 +1,6 @@
-# Atlas Design 2.64 CSS3 audit
+# Atlas Design 2.65 CSS3 audit
+
+**2.65:** no component stylesheet rule changed. The Live components tray in `index.html` adds a group switch and pick rows for all 116 components, with site-only tray group, pick and wide-width rules; the header drops the version chip (the version lives in the footer) and the Build with AI agents section becomes a three-step MCP walkthrough (connect, ask, paste) with site-only stacked-step and caption spacing; `_core/atlas.css`, `_core/atlas.js`, the tokens, the components and the contracts are unchanged from 2.64.
 
 **2.64:** no component stylesheet rule changed. The docs site hero in `index.html` becomes two columns with the statistics row on the right, pulling the Live components tray up; `_core/atlas.css`, the tokens, the components and the contracts are unchanged from 2.63.
 

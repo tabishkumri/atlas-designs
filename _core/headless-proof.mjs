@@ -107,7 +107,7 @@ for (const engine of engines) {
   let checks = 0;
   const check = (cond, msg) => { checks += 1; if (!cond) fails.push(msg); };
   const errors = [];
-  const browser = await playwright[engine].launch();
+  const browser = await playwright[engine].launch(process.env.ATLAS_PW_CHANNEL ? { channel: process.env.ATLAS_PW_CHANNEL } : {});
   const page = await browser.newPage();
   page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + String((e && e.message) || e)));

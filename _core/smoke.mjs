@@ -86,7 +86,7 @@ const base = `http://127.0.0.1:${server.address().port}/index.html`;
 // sideways and on an interactive control smaller than the 24px minimum target.
 const widths = process.argv.includes('--widths') ? [320, 375, 414, 768, 1024, 1440, 2560] : [1280];
 
-const browser = await playwright[browserName].launch();
+const browser = await playwright[browserName].launch(process.env.ATLAS_PW_CHANNEL ? { channel: process.env.ATLAS_PW_CHANNEL } : {});
 const page = await browser.newPage();
 let failures = 0;
 const notes = [];
@@ -261,7 +261,7 @@ const head259 = await page.evaluate(() => {
   const nav = h.querySelector('#ds-nav').getBoundingClientRect();
   const sep = document.querySelector('.ds-tray-sep'), th = document.querySelector('.ds-tray-theme[aria-label="Preview theme"]');
   return {
-    logo: !!h.querySelector('.ds-brand-mark'), family: st.fontFamily, size: st.fontSize,
+    logo: !!h.querySelector('.ds-brand-mark'), versionChip: !!h.querySelector('.ds-brand small, #ds-version'), family: st.fontFamily, size: st.fontSize,
     navCentre: Math.round((nav.left + nav.right) / 2), mid: Math.round(window.innerWidth / 2),
     prefs: h.querySelectorAll('[data-pref="theme"], [data-pref="density"], [data-pref="font"]').length,
     searchHidden: document.getElementById('ds-search').hidden, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded'),
@@ -270,12 +270,12 @@ const head259 = await page.evaluate(() => {
     picks: document.querySelectorAll('.ds-tray-pick').length,
     sepBeforeTheme: !!(sep && th && (sep.compareDocumentPosition(th) & Node.DOCUMENT_POSITION_FOLLOWING)),
     densities: document.querySelectorAll('[data-tray-density]').length,
-    mcp: !!(document.getElementById('ds-mcp') && document.querySelector('#ds-mcp ~ .ds-codeblock [data-copyblock]')),
+    mcp: (() => { const hm = document.getElementById('ds-mcp'); if (!hm) return null; const ol = document.querySelector('.ds-mcp-steps'); const steps = ol && ol.classList.contains('ds-steps') ? ol.querySelectorAll(':scope > li').length : 0; const blocks = ol ? ol.querySelectorAll('.ds-codeblock').length : 0; const copies = ol ? ol.querySelectorAll('[data-copyblock]').length : 0; const sec = hm.parentElement ? hm.parentElement.textContent : ''; return { steps, blocks, copies, claude: /Claude Desktop/.test(sec) && /Claude Code/.test(sec) && /Cursor/.test(sec), stdio: /stdio/.test(sec), prompt: /Get me the Atlas button component with its classes and examples/.test(sec), paste: /Paste it into your app/.test(sec) }; })(),
     hero: (() => { const hero = document.querySelector('.ds-hero'); const copy = hero && hero.querySelector('.ds-hero-copy'); const stats = hero && hero.querySelector('.ds-stats'); if (!copy || !stats) return null; const c = copy.getBoundingClientRect(), st = stats.getBoundingClientRect(); return { right: st.left >= c.right - 1 && st.top < c.bottom, count: stats.children.length }; })(),
     store: localStorage.getItem('atlas:prefs') || '',
   };
 });
-if (head259.logo || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3 || !head259.mcp || !head259.hero || !head259.hero.right || head259.hero.count !== 4 || /density|font/.test(head259.store)) {
+if (head259.logo || head259.versionChip || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3 || !head259.mcp || head259.mcp.steps !== 3 || head259.mcp.blocks !== 4 || head259.mcp.copies !== 4 || !head259.mcp.claude || !head259.mcp.stdio || !head259.mcp.prompt || !head259.mcp.paste || !head259.hero || !head259.hero.right || head259.hero.count !== 4 || /density|font/.test(head259.store)) {
   failures += 1;
   console.log('FAIL header-259: ' + JSON.stringify(head259));
 }
@@ -287,13 +287,42 @@ await page.click('#ds-search-toggle');
 await page.waitForTimeout(60);
 const closed = await page.evaluate(() => ({ hidden: document.getElementById('ds-search').hidden, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded'), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
 if (!closed.hidden || closed.expanded !== 'false' || closed.overflow > 0) { failures += 1; console.log('FAIL search-toggle-close: ' + JSON.stringify(closed)); }
-const trayIds = await page.evaluate(() => [...document.querySelectorAll('[data-tray]')].map((b) => b.dataset.tray));
-for (const tid of trayIds) {
-  await page.click(`[data-tray="${tid}"]`);
-  await page.waitForTimeout(60);
-  const mounted = await page.evaluate(() => document.getElementById('ds-tray-stage').children.length);
-  if (!mounted) { failures += 1; console.log('FAIL tray-mount: ' + tid); }
+// 2.65: all 116 components are in the tray, grouped into Forms, Display, Overlays, Navigation and Feedback.
+notes.length = 0;
+const trayGroups = await page.evaluate(() => [...document.querySelectorAll('[data-tray-group]')].map((b) => ({ id: b.dataset.trayGroup, label: b.textContent.trim(), pressed: b.getAttribute('aria-pressed') })));
+if (trayGroups.map((x) => x.id).join(',') !== 'forms,display,overlays,navigation,feedback' || trayGroups.map((x) => x.label).join(',') !== 'Forms,Display,Overlays,Navigation,Feedback' || trayGroups[0].pressed !== 'true') {
+  failures += 1; console.log('FAIL tray-groups: ' + JSON.stringify(trayGroups));
 }
+const traySeen = [];
+const traySizes = {};
+for (const grp of trayGroups) {
+  await page.click(`[data-tray-group="${grp.id}"]`);
+  await page.waitForTimeout(80);
+  const picks = await page.evaluate(() => ({ group: document.querySelector('.ds-tray-picks').dataset.group, ids: [...document.querySelectorAll('.ds-tray-pick')].map((b) => b.dataset.tray), pressed: (document.querySelector('.ds-tray-group[aria-pressed="true"]') || {}).dataset }));
+  if (picks.group !== grp.id || !picks.pressed || picks.pressed.trayGroup !== grp.id || !picks.ids.length) { failures += 1; console.log('FAIL tray-group-switch: ' + grp.id + ' ' + JSON.stringify(picks)); }
+  for (const tid of picks.ids) {
+    await page.click(`[data-tray="${tid}"]`);
+    await page.waitForTimeout(50);
+    const state = await page.evaluate(() => { const st = document.getElementById('ds-tray-stage'); const rects = [...st.children].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0); const w = rects.length ? Math.round(Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left))) : 0; const h = rects.length ? Math.round(Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top))) : 0; return { mounted: st.children.length, w, h, size: st.dataset.traySize, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, link: document.getElementById('ds-tray-link').getAttribute('href') }; });
+    if (!state.mounted || state.w < 1 || state.h < 1 || state.overflow > 0 || state.link !== '#c/' + tid) { failures += 1; console.log('FAIL tray-mount: ' + tid + ' ' + JSON.stringify(state)); }
+    traySizes[tid] = state.size;
+    traySeen.push(tid);
+  }
+}
+const trayComps = D.specs.filter((s) => s.type === 'component').map((s) => s.name);
+const trayMissing = trayComps.filter((n) => !traySeen.includes(n));
+const trayExtra = traySeen.filter((n) => !trayComps.includes(n));
+if (traySeen.length !== trayComps.length || trayMissing.length || trayExtra.length) { failures += 1; console.log(`FAIL tray-all: ${traySeen.length} of ${trayComps.length}; missing ${trayMissing.join(',')}; extra ${trayExtra.join(',')}`); }
+if (traySizes['text-field'] !== 'field' || traySizes.select !== 'field' || traySizes.button !== 'half' || traySizes.switch !== 'switch' || traySizes.card !== 'wide' || traySizes.badge !== 'wide') { failures += 1; console.log('FAIL tray-sizes: ' + JSON.stringify({ tf: traySizes['text-field'], sel: traySizes.select, btn: traySizes.button, sw: traySizes.switch, card: traySizes.card, badge: traySizes.badge })); }
+if (notes.length) { failures += 1; console.log('FAIL tray-console: ' + notes.slice(0, 3).map((n) => n.kind + ': ' + n.text.split('\n')[0].slice(0, 160)).join(' | ')); }
+await page.click('[data-tray-group="display"]');
+await page.waitForTimeout(80);
+await page.click('[data-tray="card"]');
+await page.waitForTimeout(120);
+const wideCard = await page.evaluate(() => { const st = document.getElementById('ds-tray-stage'); const r = st.firstElementChild.getBoundingClientRect(); return { size: st.dataset.traySize, w: Math.round(r.width), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+if (wideCard.size !== 'wide' || Math.abs(wideCard.w - 768) > 2 || wideCard.overflow > 0) { failures += 1; console.log('FAIL tray-wide: ' + JSON.stringify(wideCard)); }
+await page.click('[data-tray-group="forms"]');
+await page.waitForTimeout(80);
 await page.click('[data-tray="text-field"]');
 await page.waitForTimeout(120);
 const tw = await page.evaluate(() => { const st = document.getElementById('ds-tray-stage'); return { size: st.dataset.traySize, w: Math.round(st.firstElementChild.getBoundingClientRect().width), density: st.dataset.density }; });

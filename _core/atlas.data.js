@@ -37990,6 +37990,11 @@ window.ATLAS_DATA = {
    "version": "2.64",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.64: the Overview hero is a two-column layout, with the statistics row (Components, Foundations, Primitive tokens, Semantic tokens) moved to the right of the hero copy so the Live components tray sits straight below and upfront. The stats form a tidy 2x2 grid on the right above 900px and drop back under the copy in one column on narrow screens. The smoke proof measures both layouts and the build checks the section; no component, token, contract or component stylesheet rule changed."
+  },
+  {
+   "version": "2.65",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.65: the Live components tray covers all 116 components, grouped into Forms, Display, Overlays, Navigation and Feedback. A group switch in the tray bar swaps the pick row for the chosen group and remembers the last pick per group, and every pick mounts the component's first live example with its width rule (16rem fields and pickers, 8rem buttons and toggle buttons, the 4rem switch track, up to 48rem for wide surfaces such as tables, cards, navigation, alerts and dialogs, natural width for compact items), beside the density control and the Light/Dark preview. The smoke proof walks every group and every component (all 116 mount, no page overflow, no console errors), checks the group order and the width classes, and the docs text describes the full tray. The version chip is removed from the header top-left (the wordmark stays; the version lives in the footer), and the Build with AI agents section now walks through connecting the server in Claude Desktop, Claude Code, Cursor or any stdio client, an example prompt, and pasting the returned HTML, classes and tokens into an app. No component, token, contract or component stylesheet rule changed."
   }
  ],
  "colorPalettes": {

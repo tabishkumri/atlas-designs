@@ -111,7 +111,7 @@ if (only) {
 const playwright = await import('playwright').catch(() => null);
 if (!playwright) { console.error(`Playwright is not installed. Run: npm i -D playwright && npx playwright install ${browserName}`); process.exit(2); }
 
-const browser = await playwright[browserName].launch();
+const browser = await playwright[browserName].launch(process.env.ATLAS_PW_CHANNEL ? { channel: process.env.ATLAS_PW_CHANNEL } : {});
 const links = new Map(); // http url -> { from, demo, hashRoutes }
 const assets = new Map(); // http url -> from
 const titles = new Map();

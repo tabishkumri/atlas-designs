@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="2.64">
+<meta name="atlas-version" content="2.65">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.64",
+  "version": "2.65",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "2.64"
+  "version": "2.65"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 2.64: flat canvas, hairline structure, one accent, header and Live components refined.
+  /* Atlas Design site, release 2.65: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -104,7 +104,6 @@
   .ds-brand { display: inline-flex; align-items: baseline; gap: var(--atlas-density-space-px8); min-block-size: var(--atlas-size-icon-xl); justify-self: start; color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-top a.ds-brand, .ds-top a.ds-brand:visited, .ds-top a.ds-brand:hover { color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-brand b { font-family: var(--atlas-typography-display-large-family); font-weight: 400; font-size: calc(var(--atlas-typography-body-large-size) + 2px); line-height: var(--atlas-typography-body-large-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); }
-  .ds-brand small { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); font-variant-numeric: tabular-nums; }
   .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--atlas-density-space-px2); padding: var(--atlas-density-space-px2); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); min-inline-size: 0; justify-self: center; }
   .ds-nav-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-pill); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); font-weight: var(--atlas-typography-label-medium-weight); white-space: nowrap; }
   .ds-nav-link:hover { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-hover); }
@@ -309,17 +308,24 @@
 
   /* Live tray: pick a component, flip the theme, read the real markup. */
   .ds-tray { margin-block: var(--atlas-density-space-px8) 0; border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-overlay); background: var(--atlas-color-bg-surface); overflow: hidden; }
-  .ds-tray-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px12); padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-tray-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px12); padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16) var(--atlas-density-space-px8); }
   .ds-tray-heading { margin: 0; margin-inline-end: auto; font-family: var(--atlas-typography-overline-family); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); font-weight: var(--atlas-typography-overline-weight); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
-  .ds-tray-picks, .ds-tray-theme { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4); }
+  .ds-tray-groups { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px2); }
+  .ds-tray-picks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4); padding: 0 var(--atlas-density-space-px16) var(--atlas-density-space-px12); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-tray-theme { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4); }
+  .ds-tray-group { min-block-size: var(--atlas-size-control-sm); padding-inline: var(--atlas-density-space-px8); border: var(--atlas-border-default) solid transparent; border-radius: var(--atlas-radius-control); background: transparent; color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); cursor: pointer; }
+  .ds-tray-group:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
+  .ds-tray-group[aria-pressed="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-selected); }
+  .ds-tray-group:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-density-space-px2); }
   .ds-tray-pick, .ds-tray-theme-btn { min-block-size: var(--atlas-size-control-md); padding-inline: var(--atlas-density-space-px12); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); cursor: pointer; }
   .ds-tray-pick:hover, .ds-tray-theme-btn:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
   .ds-tray-pick[aria-pressed="true"], .ds-tray-theme-btn[aria-pressed="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-selected); }
   .ds-tray-pick:focus-visible, .ds-tray-theme-btn:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-density-space-px2); }
-  .ds-tray-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--atlas-density-space-px16); min-block-size: 9rem; padding: var(--atlas-density-space-px32) var(--atlas-density-space-px24); background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); overflow: auto; }
+  .ds-tray-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--atlas-density-space-px16); min-block-size: 9rem; max-block-size: 40rem; padding: var(--atlas-density-space-px32) var(--atlas-density-space-px24); background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); overflow: auto; }
   .ds-tray-stage > * { max-inline-size: 100%; min-inline-size: 0; }
   .ds-tray-stage[data-tray-size="field"] > * { inline-size: min(100%, 16rem); }
   .ds-tray-stage[data-tray-size="half"] > * { inline-size: min(100%, 8rem); }
+  .ds-tray-stage[data-tray-size="wide"] > * { inline-size: min(100%, 48rem); }
   .ds-tray-stage[data-tray-size="switch"] > .atlas-switch .atlas-switch__input { --_w: 4rem; }
   .ds-tray-sep { inline-size: var(--atlas-border-default); min-block-size: var(--atlas-size-icon-lg); align-self: center; background: var(--atlas-color-border-default); }
   .ds-tray-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px16); padding: var(--atlas-density-space-px8) var(--atlas-density-space-px16); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface-sunken); }
@@ -335,6 +341,7 @@
 
   /* Two steps. */
   .ds-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--atlas-density-space-px16); margin: var(--atlas-density-space-px16) 0; padding: 0; list-style: none; }
+  .ds-mcp-steps { grid-template-columns: minmax(0, 1fr); }
   .ds-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--atlas-density-space-px8); align-content: start; min-inline-size: 0; padding: var(--atlas-density-space-px20); }
   .ds-step > * { min-inline-size: 0; max-inline-size: 100%; }
   .ds-step h3, .ds-step p { margin: 0; }
@@ -357,11 +364,11 @@
   @keyframes ds-page-in { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: no-preference) {
     .ds-main[data-enter] { animation: ds-page-in var(--atlas-motion-duration-base) var(--atlas-motion-easing-decelerate); }
-    .ds-nav-link, .ds-search-item, .ds-tray-pick, .ds-tray-theme-btn, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard), color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard), border-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
+    .ds-nav-link, .ds-search-item, .ds-tray-group, .ds-tray-pick, .ds-tray-theme-btn, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard), color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard), border-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
   }
   @media (prefers-reduced-motion: reduce) {
     .ds-main[data-enter] { animation: none; }
-    .ds-nav-link, .ds-search-item, .ds-tray-pick, .ds-tray-theme-btn, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: none; }
+    .ds-nav-link, .ds-search-item, .ds-tray-group, .ds-tray-pick, .ds-tray-theme-btn, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: none; }
   }
 
   @media (max-width: 900px) {
@@ -388,7 +395,7 @@
     .ds-ex-head { padding-inline: var(--atlas-density-space-px12); }
     .ds-codebar { padding-inline: var(--atlas-density-space-px12); }
     .ds-tray-stage { padding: var(--atlas-density-space-px24) var(--atlas-density-space-px16); }
-    .ds-tray-bar { padding-inline: var(--atlas-density-space-px12); }
+    .ds-tray-bar, .ds-tray-picks { padding-inline: var(--atlas-density-space-px12); }
     .ds-stats .atlas-stat { padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); }
   }
 </style>
@@ -398,7 +405,7 @@
 <a class="atlas-skip-link" href="#ds-main">Skip to main content</a>
 <header class="ds-top">
   <div class="ds-top-inner">
-    <a class="ds-brand" href="#overview"><b>Atlas Design</b><small id="ds-version"></small></a>
+    <a class="ds-brand" href="#overview"><b>Atlas Design</b></a>
     <nav class="ds-nav" id="ds-nav" aria-label="Primary">
       <a class="ds-nav-link" href="#overview">Overview</a>
       <a class="ds-nav-link" href="#foundations">Foundations</a>
@@ -444,7 +451,6 @@
 (function () {
   const D = window.ATLAS_DATA;
   D.version = (window.Atlas && Atlas.version) || '';  // one version, kept in _core/atlas.js
-  document.getElementById('ds-version').textContent = D.version ? 'v' + D.version : '';
   const SITE = 'https://atlas-designs.tabish-kumri.workers.dev';
   {
     const fv = document.getElementById('ds-foot-version'), fd = document.getElementById('ds-foot-date');
@@ -643,8 +649,19 @@
   const modeTable = (list, modes, labels, opts) => table(['Token', ...labels, 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td>${modes.map((m) => `<td>${valCell(t, m)}</td>`).join('')}<td>${esc(t.d)}</td></tr>`), undefined, opts);
 
   const P = {};
-  const TRAY = [['button', 'Button'], ['text-field', 'Text field'], ['textarea', 'Textarea'], ['select', 'Select'], ['combobox', 'Combobox'], ['checkbox', 'Checkbox'], ['radio-group', 'Radio group'], ['switch', 'Switch'], ['number-field', 'Number field'], ['password-field', 'Password'], ['search-field', 'Search'], ['datetime', 'Datetime'], ['time-picker', 'Time'], ['date-picker', 'Date'], ['toggle-button', 'Toggle button'], ['rating', 'Rating'], ['range-slider', 'Range slider'], ['slider', 'Slider'], ['file-upload', 'File upload'], ['tag-input', 'Tag input']];
-  const TRAY_SIZE = { button: 'half', 'toggle-button': 'half', switch: 'switch' };
+  const TRAY_GROUPS = [['forms', 'Forms'], ['display', 'Display'], ['overlays', 'Overlays'], ['navigation', 'Navigation'], ['feedback', 'Feedback']];
+  const TRAY_LABEL = { 'password-field': 'Password', 'search-field': 'Search', 'time-picker': 'Time', 'date-picker': 'Date' };
+  const TRAY_GROUP = {
+    forms: ['button', 'text-field', 'textarea', 'select', 'combobox', 'checkbox', 'radio-group', 'switch', 'number-field', 'password-field', 'search-field', 'datetime', 'time-picker', 'date-picker', 'toggle-button', 'rating', 'range-slider', 'slider', 'file-upload', 'tag-input', 'button-group', 'icon-button', 'split-button', 'fab', 'calendar', 'date-range', 'color-picker', 'pin-input', 'masked-input', 'listbox', 'transfer-list', 'filter-bar', 'filter-pills', 'segmented-control', 'choice-card', 'field', 'error-summary', 'inline-edit', 'passkey-button', 'copy-button', 'affix', 'captcha', 'output'],
+    display: ['show-more', 'load-more', 'count', 'avatar', 'avatar-group', 'badge', 'card', 'carousel', 'chart-frame', 'code-block', 'data-grid', 'description-list', 'divider', 'figure', 'kbd', 'list', 'media', 'page-header', 'prose', 'quote', 'sparkline', 'split-pane', 'stat', 'table', 'tag', 'timeline', 'cta-band', 'hero', 'copy-value'],
+    overlays: ['dialog', 'alert-dialog', 'drawer', 'bottom-sheet', 'popover', 'hover-card', 'tooltip', 'toggletip', 'context-menu', 'menu', 'menubar', 'command-palette', 'lightbox', 'coachmark', 'tour'],
+    navigation: ['navbar', 'sidenav', 'navigation-rail', 'bottom-navigation', 'breadcrumb', 'tabs', 'pagination', 'link', 'skip-link', 'toc', 'tree-view', 'accordion', 'disclosure', 'toolbar', 'utility-bar', 'footer', 'stepper', 'export-menu', 'row-actions'],
+    feedback: ['alert', 'banner', 'toast', 'progress', 'progress-circle', 'meter', 'skeleton', 'spinner', 'empty-state', 'notification-row']
+  };
+  const TRAY_SIZE = { button: 'half', 'toggle-button': 'half', switch: 'switch', 'text-field': 'field', textarea: 'field', select: 'field', combobox: 'field', 'number-field': 'field', 'password-field': 'field', 'search-field': 'field', datetime: 'field', 'time-picker': 'field', 'date-picker': 'field', 'range-slider': 'field', slider: 'field', 'file-upload': 'field', 'tag-input': 'field', calendar: 'field', 'color-picker': 'field', 'pin-input': 'field', 'masked-input': 'field', listbox: 'field', field: 'field', 'inline-edit': 'field', 'copy-button': 'field', affix: 'field', captcha: 'field', output: 'field', 'date-range': 'wide', 'transfer-list': 'wide', 'filter-bar': 'wide', 'choice-card': 'wide', 'error-summary': 'wide', 'show-more': 'wide', badge: 'wide', card: 'wide', carousel: 'wide', 'chart-frame': 'wide', 'code-block': 'wide', 'data-grid': 'wide', 'description-list': 'wide', divider: 'wide', figure: 'wide', list: 'wide', media: 'wide', 'page-header': 'wide', prose: 'wide', quote: 'wide', 'split-pane': 'wide', table: 'wide', timeline: 'wide', 'cta-band': 'wide', hero: 'wide', 'copy-value': 'wide', 'context-menu': 'wide', lightbox: 'wide', tour: 'wide', navbar: 'wide', 'bottom-navigation': 'wide', tabs: 'wide', link: 'wide', 'skip-link': 'wide', accordion: 'wide', 'utility-bar': 'wide', footer: 'wide', stepper: 'wide', 'row-actions': 'wide', alert: 'wide', banner: 'wide', 'empty-state': 'wide', 'notification-row': 'wide', sidenav: 'field', toc: 'field', 'tree-view': 'field', disclosure: 'field', sparkline: 'field', progress: 'field', meter: 'field', skeleton: 'field' };
+  const TRAY_EXAMPLE = { 'error-summary': 1 };
+  const TRAY = TRAY_GROUPS.flatMap(([g]) => TRAY_GROUP[g].map((id) => ({ id, label: TRAY_LABEL[id] || title(id), group: g })));
+  const trayPicksHtml = (group, active) => TRAY.filter((x) => x.group === group).map((x) => `<button type="button" class="ds-tray-pick" data-tray="${esc(x.id)}" aria-pressed="${x.id === active}">${esc(x.label)}</button>`).join('');
   P.overview = () => {
     const prim = T.filter((t) => t.l === 'primitive').length, sem = T.filter((t) => t.l === 'semantic').length;
     const n = (k) => S.filter((s) => s.type === k).length;
@@ -672,7 +689,7 @@
     <section class="ds-tray" aria-labelledby="ds-tray-heading">
       <div class="ds-tray-bar">
         <h2 class="ds-tray-heading" id="ds-tray-heading">Live components</h2>
-        <div class="ds-tray-picks" role="group" aria-label="Pick a component">${TRAY.map(([id, l], i) => `<button type="button" class="ds-tray-pick" data-tray="${id}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('')}</div>
+        <div class="ds-tray-groups" role="group" aria-label="Component group">${TRAY_GROUPS.map(([g, l], i) => `<button type="button" class="ds-tray-group" data-tray-group="${g}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('')}</div>
         <div class="ds-tray-theme" role="group" aria-label="Preview density">
           <button type="button" class="ds-tray-theme-btn" data-tray-density="compact" aria-pressed="false">Compact</button>
           <button type="button" class="ds-tray-theme-btn" data-tray-density="comfortable" aria-pressed="false">Comfortable</button>
@@ -684,7 +701,8 @@
           <button type="button" class="ds-tray-theme-btn" data-tray-theme="dark" aria-pressed="false">Dark</button>
         </div>
       </div>
-      <div class="ds-tray-stage" data-theme="light" data-density="spacious" data-tray-size="field" id="ds-tray-stage"></div>
+      <div class="ds-tray-picks" data-group="forms" role="group" aria-label="Pick a component">${trayPicksHtml('forms', 'button')}</div>
+      <div class="ds-tray-stage" data-theme="light" data-density="spacious" data-tray-size="half" id="ds-tray-stage"></div>
       <div class="ds-tray-foot">
         <p class="ds-tray-meta" id="ds-tray-meta" aria-live="polite"></p>
         <a class="ds-tray-link" id="ds-tray-link" href="#c/button">Open Button specs</a>
@@ -716,8 +734,29 @@
     <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Headless primitives example"><code dir="ltr">${esc('const tabs = Atlas.headless.tabs(document.querySelector("[role=tablist]"))\ntabs.select(1)\n\nconst dialog = Atlas.headless.dialog(el, { trigger: "#open" })\ndialog.open()')}</code></pre></div>
     <p class="ds-sec-sub">Atlas.headless: <code>dialog</code>, <code>menu</code>, <code>tabs</code>, <code>listbox</code>, <code>combobox</code>, <code>toggle</code>, <code>tooltip</code> and <code>focusTrap</code>. Each returns <code>{ state, destroy() }</code>; the Headless primitives section of the docs has the reference; the kit's <code>README.md</code> lists the files.</p>
     <h2 id="ds-mcp">Build with AI agents</h2>
-    <p class="ds-sec-sub">Atlas ships a Model Context Protocol server at <code>_core/mcp/server.mjs</code> (stdio, zero dependencies). Point an AI tool or agent at it and it can search components and tokens, read contracts, examples, do's and don'ts and rules, and validate its HTML.</p>
-    <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="MCP client configuration"><code dir="ltr">${esc(JSON.stringify({ mcpServers: { 'atlas-design': { command: 'node', args: ['_core/mcp/server.mjs'] } } }, null, 2))}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
+    <p class="ds-sec-sub">Atlas ships a Model Context Protocol (MCP) server at <code>_core/mcp/server.mjs</code> (stdio, zero dependencies). Point Claude Desktop, Claude Code, Cursor or any stdio-capable MCP client at it, and your AI tool can pull real components, examples, tokens and rules into whatever you are building.</p>
+    <ol class="ds-steps ds-mcp-steps">
+      <li class="ds-card ds-step">
+        <p class="atlas-type-overline atlas-color-tertiary">1</p>
+        <h3 class="atlas-type-h6">Connect your AI tool</h3>
+        <p class="atlas-type-body-sm atlas-color-secondary">Add the server to the client you use. The stdio command is <code>node</code> with one argument, the path to <code>_core/mcp/server.mjs</code> inside your Atlas folder; replace <code>/path/to/atlas-designs</code> with where you keep it.</p>
+        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Claude Desktop and Cursor configuration"><code dir="ltr">${esc(JSON.stringify({ mcpServers: { 'atlas-design': { command: 'node', args: ['/path/to/atlas-designs/_core/mcp/server.mjs'] } } }, null, 2))}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
+        <p class="atlas-type-caption atlas-color-tertiary">Claude Desktop: <code>claude_desktop_config.json</code> · Cursor: <code>.cursor/mcp.json</code> · Claude Code, from a terminal:</p>
+        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Claude Code MCP command"><code dir="ltr">${esc('claude mcp add atlas-design -- node /path/to/atlas-designs/_core/mcp/server.mjs')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
+      </li>
+      <li class="ds-card ds-step">
+        <p class="atlas-type-overline atlas-color-tertiary">2</p>
+        <h3 class="atlas-type-h6">Ask for what you need</h3>
+        <p class="atlas-type-body-sm atlas-color-secondary">Ask in plain words, in any MCP client or agent you build. Example prompts:</p>
+        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Example prompts"><code dir="ltr">${esc('Get me the Atlas button component with its classes and examples.\nWhich tokens does an alert use in dark mode?\nCheck this HTML against the Atlas rules.')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
+      </li>
+      <li class="ds-card ds-step">
+        <p class="atlas-type-overline atlas-color-tertiary">3</p>
+        <h3 class="atlas-type-h6">Paste it into your app</h3>
+        <p class="atlas-type-body-sm atlas-color-secondary">The answer comes back as ready-to-use HTML with the classes it needs and the tokens it reads (<code>--atlas-*</code> CSS custom properties). Paste the markup into your page, link Atlas once in the head, and keep the tokens as they are: no build step.</p>
+        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Use the returned component in your app"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css">\n<script src="_core/atlas.js"><\/script>\n\n<button class="atlas-button" data-variant="primary">Continue</button>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
+      </li>
+    </ol>
     <p class="ds-sec-sub">Nine tools: <code>atlas_info</code>, <code>atlas_search</code>, <code>atlas_list_components</code>, <code>atlas_get_component</code>, <code>atlas_list_tokens</code>, <code>atlas_get_token</code>, <code>atlas_get_foundation</code>, <code>atlas_get_rules</code> and <code>atlas_validate_html</code>; resources for the docs, tokens and contracts; manifest at <a class="atlas-link" href="_core/mcp/manifest.json"><code>_core/mcp/manifest.json</code></a>.</p>`;
   };
   const classTable = (rows) => table(['Class', 'Attributes', 'What it does'], rows.map((u) => `<tr><td><code>${esc(u.classes)}</code></td><td>${esc(u.attributes)}</td><td>${esc(u.what)}</td></tr>`));
@@ -886,23 +925,27 @@
     if (window.Atlas && Atlas.init) Atlas.init($main);
     $main.querySelectorAll('[data-copyex]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copyex].html.trim(), b)));
   };
-  // Overview live tray: mount the first real example of a component, flip light and dark in place.
-  const trayState = { id: TRAY[0][0], theme: 'light', density: 'spacious' };
+  // Overview live tray: one pick per component, grouped; mounts the first real example, flips theme and density in place.
+  const trayState = { id: 'button', group: 'forms', theme: 'light', density: 'spacious', memo: {} };
   const renderTray = () => {
     const stage = document.getElementById('ds-tray-stage');
     if (!stage) return;
     const sp = S.find((x) => x.name === trayState.id);
     if (!sp) return;
     const list = sp.examples || [];
-    const html = list.length ? list[0].html : '';
+    const pickEx = list[TRAY_EXAMPLE[trayState.id] || 0] || list[0];
+    const html = pickEx ? pickEx.html : '';
     stage.setAttribute('data-theme', trayState.theme);
     stage.setAttribute('data-density', trayState.density);
-    stage.setAttribute('data-tray-size', TRAY_SIZE[trayState.id] || 'field');
+    stage.setAttribute('data-tray-size', TRAY_SIZE[trayState.id] || 'auto');
     stage.innerHTML = html;
     demotePreviewHeadings(stage, 3);
     runScripts(stage, html);
     if (window.Atlas && Atlas.init) Atlas.init(stage);
-    document.querySelectorAll('[data-tray]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tray === trayState.id)));
+    document.querySelectorAll('[data-tray-group]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayGroup === trayState.group)));
+    const picks = document.querySelector('.ds-tray-picks');
+    if (picks && picks.dataset.group !== trayState.group) { picks.dataset.group = trayState.group; picks.innerHTML = trayPicksHtml(trayState.group, trayState.id); }
+    else if (picks) picks.querySelectorAll('[data-tray]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tray === trayState.id)));
     document.querySelectorAll('[data-tray-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayTheme === trayState.theme)));
     document.querySelectorAll('[data-tray-density]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayDensity === trayState.density)));
     const meta = document.getElementById('ds-tray-meta');
@@ -911,20 +954,26 @@
     if (link) { link.setAttribute('href', '#c/' + sp.name); link.textContent = 'Open ' + title(sp.name) + ' specs'; }
   };
   const initTray = () => {
-    const picks = document.querySelector('.ds-tray-picks');
-    if (!picks) return;
-    picks.addEventListener('click', (e) => {
+    const tray = document.querySelector('.ds-tray');
+    if (!tray) return;
+    tray.addEventListener('click', (e) => {
+      const grp = e.target.closest('[data-tray-group]');
+      if (grp) {
+        if (grp.dataset.trayGroup === trayState.group) return;
+        trayState.memo[trayState.group] = trayState.id;
+        trayState.group = grp.dataset.trayGroup;
+        const first = TRAY.find((x) => x.group === trayState.group) || {};
+        trayState.id = trayState.memo[trayState.group] || first.id;
+        renderTray();
+        return;
+      }
       const b = e.target.closest('[data-tray]');
-      if (!b) return;
-      trayState.id = b.dataset.tray;
-      renderTray();
-    });
-    document.querySelectorAll('.ds-tray-theme').forEach((group) => group.addEventListener('click', (e) => {
+      if (b) { trayState.id = b.dataset.tray; renderTray(); return; }
       const bt = e.target.closest('[data-tray-theme]');
       if (bt) { trayState.theme = bt.dataset.trayTheme; renderTray(); return; }
       const bd = e.target.closest('[data-tray-density]');
       if (bd) { trayState.density = bd.dataset.trayDensity; renderTray(); }
-    }));
+    });
     renderTray();
   };
   const afterPage = (id) => {
