@@ -1,4 +1,6 @@
-# Atlas Design 2.77 CSS3 audit
+# Atlas Design 2.78 CSS3 audit
+
+**2.78:** cta-band now paints an ambient inverse surface (inverse fill plus two brand radial glows and a glass top edge, all color-mix from semantic tokens) instead of a flat inverse colour; the timeline connector is now a segment per item that stops a 4px gap below each marker and above the next, with the marker raised above the line; the site header drops the pill nav and search circle and tightens its top and bottom padding to 8px (4px on phones).
 
 **2.77:** no stylesheet change: atlas_scaffold_page now builds its page with the Atlas layout primitives (atlas-container, a stack at data-gap 6 holding an atlas-page-header with the h1 and one data-gap-3 stack per component section).
 

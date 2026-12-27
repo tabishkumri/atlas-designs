@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="2.77">
+<meta name="atlas-version" content="2.78">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.77",
+  "version": "2.78",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "2.77"
+  "version": "2.78"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 2.77: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 2.78: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -100,23 +100,25 @@
   /* Top bar: one sticky row on a flat canvas, hairline underneath, a pill nav switch and the controls. */
   /* 1.62.0 shell rule, kept in 2.57: the header sits on the page canvas: no sticky bar, no surface colour, no border or shadow band. */
   .ds-top { position: static; background: transparent; color: var(--atlas-color-text-primary); }
-  .ds-top-inner { max-inline-size: 84rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--ds-s2); padding: var(--ds-s3) var(--ds-s4) var(--ds-s2); }
+  .ds-top-inner { max-inline-size: 84rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--ds-s2); padding: var(--ds-s1) var(--ds-s4); }
   .ds-brand { display: inline-flex; align-items: baseline; gap: var(--ds-s1); min-block-size: var(--atlas-size-icon-xl); justify-self: start; color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-top a.ds-brand, .ds-top a.ds-brand:visited, .ds-top a.ds-brand:hover { color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-brand b { font-family: var(--atlas-typography-display-large-family); font-weight: 400; font-size: calc(var(--atlas-typography-body-large-size) + 2px); line-height: var(--atlas-typography-body-large-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); }
-  /* 2.77: the Overview header drops the wordmark; the grid keeps the nav centred and the search icon at the end. */
+  /* 2.78: the Overview header drops the wordmark; the grid keeps the nav centred and the search icon at the end. */
   html[data-route="overview"] .ds-brand { visibility: hidden; }
-  .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-half); padding: var(--ds-half); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); min-inline-size: 0; justify-self: center; }
-  .ds-nav-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--ds-s2); border-radius: var(--atlas-radius-pill); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); font-weight: var(--atlas-typography-label-medium-weight); white-space: nowrap; }
-  .ds-nav-link:hover { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-hover); }
-  .ds-nav-link[aria-current="page"] { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-selected); }
+  /* 2.78: the header blends into the page - plain centred links with a rule on the current page, no pill, no search circle. */
+  .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-s1); padding: 0; border: 0; border-radius: 0; background: transparent; min-inline-size: 0; justify-self: center; }
+  .ds-nav-link { position: relative; display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--ds-s1); border-radius: var(--atlas-radius-inner); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); font-weight: var(--atlas-typography-label-medium-weight); white-space: nowrap; }
+  .ds-nav-link:hover { color: var(--atlas-color-text-primary); background: transparent; }
+  .ds-nav-link[aria-current="page"] { color: var(--atlas-color-text-primary); background: transparent; }
+  .ds-nav-link[aria-current="page"]::after { content: ""; position: absolute; inset-inline: var(--ds-s1); inset-block-end: 0; block-size: var(--atlas-border-emphasis); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); }
   .ds-top a:focus-visible, .ds-top button:focus-visible, .ds-prefs :focus-visible, .ds-search :focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--ds-half); border-radius: var(--atlas-radius-inner); }
   .ds-top-actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--ds-s1); justify-self: end; min-inline-size: 0; }
   .ds-search { position: relative; inline-size: min(16rem, 55vw); }
   .ds-search[hidden] { display: none; }
-  .ds-search-toggle { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); padding: 0; border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); cursor: pointer; }
-  .ds-search-toggle:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
-  .ds-search-toggle[aria-expanded="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-selected); }
+  .ds-search-toggle { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); padding: 0; border: 0; border-radius: var(--atlas-radius-inner); background: transparent; color: var(--atlas-color-text-secondary); cursor: pointer; }
+  .ds-search-toggle:hover { color: var(--atlas-color-text-primary); background: transparent; }
+  .ds-search-toggle[aria-expanded="true"] { background: transparent; color: var(--atlas-color-text-primary); }
   .ds-search-toggle svg { display: block; }
   .ds-search .atlas-text-field { inline-size: 100%; box-sizing: border-box; }
   .ds-search-results { position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--ds-half)); z-index: var(--atlas-layer-dropdown); max-block-size: min(24rem, 60vh); overflow: auto; padding: var(--ds-s1); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); box-shadow: var(--atlas-elevation-3); }
@@ -393,8 +395,8 @@
     .ds-brand { order: 1; flex: 1 1 100%; }
     .ds-top-actions { order: 2; flex: 1 1 100%; }
     .ds-search { flex: 1 1 auto; inline-size: auto; min-inline-size: 0; }
-    .ds-nav { order: 3; flex: 1 1 100%; border-radius: var(--atlas-radius-surface); }
-    .ds-nav-link { border-radius: var(--atlas-radius-control); padding-inline: var(--ds-s1); }
+    .ds-nav { order: 3; flex: 1 1 100%; gap: var(--ds-half); }
+    .ds-nav-link { padding-inline: var(--ds-half); }
     .ds-preview { padding: var(--ds-s3) var(--ds-s2); }
     .ds-ex-head { padding-inline: var(--ds-s2); }
     .ds-codebar { padding-inline: var(--ds-s2); }
@@ -403,7 +405,7 @@
     .ds-stats .atlas-stat { padding: var(--ds-s2) var(--ds-s2); }
   }
 
-  /* 2.77 site direction: four-size type scale, 8-point spacing rhythm, full-bleed hero, layered glass, ambient light, sticky on-page nav, tray groups at the left. */
+  /* 2.78 site direction: four-size type scale, 8-point spacing rhythm, full-bleed hero, layered glass, ambient light, sticky on-page nav, tray groups at the left. */
   :root {
     --ds-u: 8px;
     --ds-half: 4px;
@@ -435,8 +437,8 @@
   .ds-page-head { padding-block: var(--ds-s2) var(--ds-s1); }
   .ds-page-head h1 { font-size: var(--ds-t-display); line-height: 1.1; }
   .ds-lead { font-size: var(--ds-t-body); }
-  .ds-top-inner { padding: var(--ds-s3) var(--ds-s4) var(--ds-s2); }
-  .ds-nav, .ds-search-toggle, .ds-tray { background: var(--ds-glass-bg); border-color: var(--ds-glass-line); backdrop-filter: blur(16px) saturate(1.12); -webkit-backdrop-filter: blur(16px) saturate(1.12); }
+  .ds-top-inner { padding: var(--ds-s1) var(--ds-s4); }
+  .ds-tray { background: var(--ds-glass-bg); border-color: var(--ds-glass-line); backdrop-filter: blur(16px) saturate(1.12); -webkit-backdrop-filter: blur(16px) saturate(1.12); }
   .ds-tray { box-shadow: 0 1px 0 var(--ds-glass-line), 0 24px 48px -32px color-mix(in oklab, var(--atlas-color-text-primary) 30%, transparent); }
   .ds-tray-heading { margin: 0; margin-inline-end: 0; }
   .ds-tray-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--ds-s1) var(--ds-s3); margin-inline-start: auto; }
@@ -448,7 +450,7 @@
   .ds-foot-inner { padding-block: var(--ds-s4); }
   @media (max-width: 900px) {
     .ds-hero { --ds-hero-pad: max(var(--ds-s2), calc(50vw - 40rem)); padding-block: var(--ds-s4) var(--ds-s3); margin-block-end: var(--ds-s4); }
-    .ds-top-inner { padding: var(--ds-s2) var(--ds-s2) var(--ds-s1); }
+    .ds-top-inner { padding: var(--ds-s1) var(--ds-s2); }
     .ds-toc { padding-inline: 0; }
   }
 </style>

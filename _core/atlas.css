@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.77: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.78: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -9545,7 +9545,7 @@
 
 /* Atlas timeline. <ol> in chronological order; markers are decorative (aria-hidden). */
 @layer atlas.components {
-  .atlas-timeline { --_marker: var(--atlas-size-icon-sm); margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .atlas-timeline { --_marker: var(--atlas-size-icon-sm); --_line-gap: var(--atlas-density-space-px4); margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
   .atlas-timeline__item {
     position: relative;
     display: grid;
@@ -9554,12 +9554,12 @@
     padding-block-end: var(--atlas-density-space-px20);
   }
   .atlas-timeline__item:last-child { padding-block-end: 0; }
-  /* Connector line runs between markers; ends at the last item. */
+  /* Connector segments run from below each marker to above the next with a clear gap, so the line never paints behind a marker or its ring; the last item has none. */
   .atlas-timeline__item:not(:last-child)::before {
     content: "";
     position: absolute;
-    /* From the bottom of this marker (it sits space-0-5 down) to the top of the next one, so the line touches both and never paints over a filled marker. */
-    inset-block: calc(var(--_marker) + var(--atlas-density-space-px2)) calc(var(--atlas-density-space-px2) * -1);
+    /* Segment from _line-gap below this marker to _line-gap above the next marker; stops at the circle edges. */
+    inset-block: calc(var(--_marker) + var(--atlas-density-space-px2) + var(--_line-gap)) calc(var(--_line-gap) - var(--atlas-density-space-px2));
     inset-inline-start: calc(var(--_marker) / 2);
     inline-size: 0;
     border-inline-start: var(--atlas-border-emphasis) solid var(--atlas-component-timeline-line);
@@ -9567,6 +9567,8 @@
   }
 
   .atlas-timeline__marker {
+    position: relative;
+    z-index: var(--atlas-layer-base);
     inline-size: var(--_marker);
     block-size: var(--_marker);
     border-radius: var(--atlas-radius-pill);
@@ -13094,12 +13096,14 @@
    118. Component: cta-band (Data display and layout)
    ========================================================================== */
 
-/* Atlas cta-band. A full-width call-to-action band on the inverse surface, with one heading, one line and two actions. */
+/* Atlas cta-band. A full-width call-to-action band on an ambient inverse surface (inverse fill, brand glow and a glass top edge), with one heading, one line and two actions. */
 @layer atlas.components {
   .atlas-cta-band {
     box-sizing: border-box;
     padding-block: var(--atlas-density-space-px48);
-    background: var(--atlas-component-cta-band-root-bg);
+    background-color: var(--atlas-component-cta-band-root-bg);
+    background-image: radial-gradient(56rem 22rem at 88% -12%, color-mix(in oklab, var(--atlas-color-action-primary-bg) 42%, transparent), transparent 62%), radial-gradient(40rem 20rem at -6% 112%, color-mix(in oklab, var(--atlas-color-action-primary-bg) 22%, transparent), transparent 58%), linear-gradient(135deg, transparent 35%, color-mix(in oklab, var(--atlas-color-bg-inverse-subtle) 14%, transparent));
+    box-shadow: inset 0 1px 0 0 color-mix(in oklab, var(--atlas-color-border-inverse) 16%, transparent);
     color: var(--atlas-component-cta-band-root-text);
   }
   .atlas-cta-band :focus-visible { outline-color: var(--atlas-component-cta-band-focus-ring); }

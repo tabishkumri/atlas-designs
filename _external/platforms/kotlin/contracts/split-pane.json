@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "split-pane",
- "atlas": "2.77",
+ "atlas": "2.78",
  "status": "stable",
  "root": {
   "selector": ".atlas-split-pane",

@@ -35236,6 +35236,8 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px12",
     "--atlas-density-space-px2",
     "--atlas-density-space-px20",
+    "--atlas-density-space-px4",
+    "--atlas-layer-base",
     "--atlas-radius-pill",
     "--atlas-size-icon-sm",
     "--atlas-typography-body-small-leading",
@@ -36086,6 +36088,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-color-action-primary-bg",
+    "--atlas-color-bg-inverse-subtle",
+    "--atlas-color-border-inverse",
     "--atlas-component-cta-band-focus-ring",
     "--atlas-component-cta-band-root-bg",
     "--atlas-component-cta-band-root-text",
@@ -38146,6 +38151,11 @@ window.ATLAS_DATA = {
    "version": "2.77",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.77: the MCP scaffolder uses the Atlas layout system in the pages it builds. atlas_scaffold_page wraps the page in the atlas-container page width, spaces the page-header and the component sections with the atlas-stack primitive at data-gap 6 and 3, and titles the page with the atlas-page-header component (its h1 title and header landmark) instead of a bare heading. The proof checks the shell and that the whole generated page still validates against all 116 contracts. No component, token or contract change."
+  },
+  {
+   "version": "2.78",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.78: three fixes from the owner review. The site header blends into the page: the glass pill nav and circular search button are gone, links sit plain with a brand rule on the current page, and the header is shorter (8px top/bottom on desktop, 4px on phones). The CTA band no longer renders as flat black: it is an ambient inverse surface with brand glows and a glass top edge, with contrast proven in both themes (text stays over 12:1 on every gradient stop). The Timeline connector is segmented: each line stops a clear gap below its marker and above the next, so it never paints behind a marker or its ring. Smoke proof added for all three (header-blend-278, cta-band-278, timeline-278) in light and dark and across widths."
   }
  ],
  "colorPalettes": {

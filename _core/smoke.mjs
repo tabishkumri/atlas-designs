@@ -873,6 +873,72 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   const okScale = sp275.scale.half === 4 && sp275.scale.s1 === 8 && sp275.scale.s2 === 16 && sp275.scale.s3 === 24 && sp275.scale.s4 === 32 && sp275.scale.s6 === 48 && sp275.scale.s8 === 64 && sp275.scale.s10 === 80;
   if (!okScale || sp275.bad.length || sp275.offGrid) { failures += 1; console.log('FAIL spacing-grid-275: ' + JSON.stringify(sp275)); }
 }
+// 2.78: header blends into the page and is shorter; CTA band ambient, not flat black; timeline line segments clear of markers.
+{
+  const hdr278 = [];
+  for (const w of [390, 768, 1280]) {
+    await page.setViewportSize({ width: w, height: 844 });
+    for (const th of ['light', 'dark']) {
+      await page.goto(base + '#overview', { waitUntil: 'load' });
+      await page.waitForTimeout(120);
+      const r = await page.evaluate((theme) => {
+        document.documentElement.setAttribute('data-theme', theme);
+        const top = document.querySelector('header.ds-top');
+        const nav = document.getElementById('ds-nav');
+        const tog = document.getElementById('ds-search-toggle');
+        const cur = document.querySelector('.ds-nav-link[aria-current="page"]');
+        const cs = getComputedStyle(top), cn = getComputedStyle(nav), ct = getComputedStyle(tog), cc = getComputedStyle(cur);
+        const links = [...nav.querySelectorAll('.ds-nav-link')];
+        return { bg: cs.backgroundColor, navBg: cn.backgroundColor, navBorder: parseFloat(cn.borderTopWidth), navRadius: cn.borderTopLeftRadius, togBg: ct.backgroundColor, togBorder: parseFloat(ct.borderTopWidth), curBg: cc.backgroundColor, h: Math.round(top.getBoundingClientRect().height), vis: links.filter(a => { const b = a.getBoundingClientRect(); return b.width > 0 && b.height >= 24; }).length, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      }, th);
+      const clear = (v) => v === 'rgba(0, 0, 0, 0)' || v === 'transparent';
+      const maxH = w === 1280 ? 56 : 96;
+      if (!clear(r.bg) || !clear(r.navBg) || r.navBorder !== 0 || parseFloat(r.navRadius) !== 0 || !clear(r.togBg) || r.togBorder !== 0 || !clear(r.curBg) || r.h > maxH || r.vis !== 4 || r.overflow > 0) hdr278.push(w + '/' + th + ':' + JSON.stringify(r));
+    }
+  }
+  if (hdr278.length) { failures += 1; console.log('FAIL header-blend-278: ' + hdr278.join(' | ')); }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const th of ['light', 'dark']) {
+    await page.goto(base + '#c/cta-band', { waitUntil: 'load' });
+    await page.waitForTimeout(150);
+    const r = await page.evaluate((theme) => {
+      document.documentElement.setAttribute('data-theme', theme);
+      const el = document.querySelector('.atlas-cta-band');
+      const cs = getComputedStyle(el);
+      const norm = (s, prop) => { const d = document.createElement('span'); d.style.display = 'none'; d.style[prop] = s; document.body.appendChild(d); const c = getComputedStyle(d)[prop]; d.remove(); return c; };
+      const parse = (c) => { const m = c.match(/[\d.]+/g) || []; return m.slice(0, 3).map(Number); };
+      const base = parse(norm(cs.getPropertyValue('--atlas-component-cta-band-root-bg'), 'backgroundColor'));
+      const glow = parse(norm(cs.getPropertyValue('--atlas-color-action-primary-bg'), 'backgroundColor'));
+      const text = parse(norm(cs.getPropertyValue('--atlas-component-cta-band-root-text'), 'backgroundColor'));
+      const lum = (rgb) => { const s = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * s[0] + 0.7152 * s[1] + 0.0722 * s[2]; };
+      const ratio = (a, b) => { const la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
+      const mix = (a, b, t) => a.map((v, i) => Math.round(v * t + b[i] * (1 - t)));
+      return { image: cs.backgroundImage, bg: parse(cs.backgroundColor), baseRatio: +ratio(base, text).toFixed(2), glowRatio: +ratio(mix(glow, base, 0.42), text).toFixed(2), glow2Ratio: +ratio(mix(glow, base, 0.22), text).toFixed(2) };
+    }, th);
+    if (!/radial-gradient/.test(r.image) || !/linear-gradient/.test(r.image) || (r.bg[0] === 0 && r.bg[1] === 0 && r.bg[2] === 0) || r.baseRatio < 4.5 || r.glowRatio < 4.5 || r.glow2Ratio < 4.5) { failures += 1; console.log('FAIL cta-band-278 ' + th + ': ' + JSON.stringify(r)); }
+  }
+  for (const th of ['light', 'dark']) {
+    await page.goto(base + '#c/timeline', { waitUntil: 'load' });
+    await page.waitForTimeout(150);
+    const r = await page.evaluate((theme) => {
+      document.documentElement.setAttribute('data-theme', theme);
+      const lists = [...document.querySelectorAll('.atlas-timeline')];
+      let n = 0; const bad = [];
+      for (const list of lists) { const items = [...list.children].filter((x) => x.classList.contains('atlas-timeline__item')); n += items.length; for (let i = 0; i < items.length - 1; i++) {
+        const item = items[i], next = items[i + 1];
+        const m = item.querySelector('.atlas-timeline__marker').getBoundingClientRect();
+        const nm = next.querySelector('.atlas-timeline__marker').getBoundingClientRect();
+        const b = getComputedStyle(item, '::before');
+        const top = parseFloat(b.top), h = parseFloat(b.height);
+        const ir = item.getBoundingClientRect();
+        const lineTop = ir.top + top, lineBottom = lineTop + h;
+        if (!(lineTop >= m.bottom + 2 && lineBottom <= nm.top - 2)) bad.push({ i, gapTop: +(lineTop - m.bottom).toFixed(1), gapBottom: +(nm.top - lineBottom).toFixed(1) });
+      } }
+      return { bad, n };
+    }, th);
+    if (r.n < 2 || r.bad.length) { failures += 1; console.log('FAIL timeline-278 ' + th + ': ' + JSON.stringify(r)); }
+  }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');
