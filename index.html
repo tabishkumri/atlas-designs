@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="2.91">
+<meta name="atlas-version" content="2.92">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.91",
+  "version": "2.92",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "2.91"
+  "version": "2.92"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 2.91: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 2.92: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -100,15 +100,15 @@
   /* Top bar: one sticky row on a flat canvas, hairline underneath, a pill nav switch and the controls. */
   /* 1.62.0 shell rule, kept in 2.57: the header sits on the page canvas: no sticky bar, no surface colour, no border or shadow band. */
   .ds-top { position: static; background: transparent; color: var(--atlas-color-text-primary); }
-  /* 2.91: the Overview header sits on the plain canvas - no ambient background image behind it. */
+  /* 2.92: the Overview header sits on the plain canvas - no ambient background image behind it. */
   html[data-route="overview"] .ds-top { background-color: var(--atlas-color-bg-canvas); background-image: none; }
   .ds-top-inner { max-inline-size: 84rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--ds-s2); padding: var(--ds-s3) var(--ds-s4) var(--ds-s2); }
   .ds-brand { display: inline-flex; align-items: baseline; gap: var(--ds-s1); min-block-size: var(--atlas-size-icon-xl); justify-self: start; color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-top a.ds-brand, .ds-top a.ds-brand:visited, .ds-top a.ds-brand:hover { color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-brand b { font-family: var(--atlas-typography-display-large-family); font-weight: 400; font-size: calc(var(--atlas-typography-body-large-size) + 2px); line-height: var(--atlas-typography-body-large-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); }
-  /* 2.91: the Overview header drops the wordmark; the grid keeps the nav centred and the search icon at the end. */
+  /* 2.92: the Overview header drops the wordmark; the grid keeps the nav centred and the search icon at the end. */
   html[data-route="overview"] .ds-brand { visibility: hidden; }
-  /* 2.91: the 2.78 plain header is rolled back to the pill nav and circular search button. */
+  /* 2.92: the 2.78 plain header is rolled back to the pill nav and circular search button. */
   .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-half); padding: var(--ds-half); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); min-inline-size: 0; justify-self: center; }
   .ds-nav-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--ds-s2); border-radius: var(--atlas-radius-pill); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); font-weight: var(--atlas-typography-label-medium-weight); white-space: nowrap; }
   .ds-nav-link:hover { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-hover); }
@@ -136,7 +136,7 @@
   /* Page column. */
   .ds-main { flex: 1 1 auto; inline-size: 100%; max-inline-size: 84rem; margin-inline: auto; padding: var(--ds-s5) var(--ds-s4) var(--ds-s10); min-inline-size: 0; box-sizing: border-box; counter-reset: ds-ex; }
   .ds-main:focus { outline: none; }
-  /* 2.91: on Overview the main column starts at the header and the hero begins at the top of main, so no blank band sits between the header and the page title. */
+  /* 2.92: on Overview the main column starts at the header and the hero begins at the top of main, so no blank band sits between the header and the page title. */
   html[data-route="overview"] .ds-main { padding-block-start: 0; }
   .ds-main :where(p, li, dd, dt, td, th, figcaption) { overflow-wrap: anywhere; }
   .ds-main h1 { margin: 0 0 var(--ds-s1); }
@@ -165,7 +165,7 @@
   .ds-toc-list { display: flex; flex-wrap: wrap; gap: var(--ds-half) var(--ds-s2); margin: 0; padding: 0; list-style: none; }
   .ds-toc-link { min-inline-size: var(--atlas-size-icon-lg); display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); border: 0; background: none; padding: 0; font: inherit; font-size: var(--ds-t-meta); color: var(--atlas-color-text-secondary); cursor: pointer; text-align: start; }
   .ds-toc-link:hover { color: var(--atlas-color-text-link); }
-  /* 2.91: the section currently on screen is marked in bold with aria-current. */
+  /* 2.92: the section currently on screen is marked in bold with aria-current. */
   .ds-toc-link[aria-current] { color: var(--atlas-color-text-primary); font-weight: 600; }
   .ds-toc-link:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-default) * -1); }
 
@@ -418,7 +418,7 @@
     .ds-stats .atlas-stat { padding: var(--ds-s2) var(--ds-s2); }
   }
 
-  /* 2.91 site direction: four-size type scale, 8-point spacing rhythm, full-bleed hero, layered glass, ambient light, sticky on-page nav, tray groups at the left. */
+  /* 2.92 site direction: four-size type scale, 8-point spacing rhythm, full-bleed hero, layered glass, ambient light, sticky on-page nav, tray groups at the left. */
   :root {
     --ds-u: 8px;
     --ds-half: 4px;
@@ -510,7 +510,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-2.91.zip" data-kit download="atlas-design-2.91.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-2.92.zip" data-kit download="atlas-design-2.92.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>

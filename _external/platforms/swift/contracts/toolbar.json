@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "toolbar",
- "atlas": "2.91",
+ "atlas": "2.92",
  "status": "stable",
  "root": {
   "selector": ".atlas-toolbar",

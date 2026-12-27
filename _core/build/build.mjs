@@ -1897,6 +1897,27 @@ const breakpointConsumers = new Set();
   warnings.push('live-site crawl checked: _core/proofs/crawl.mjs present and named in README.md');
 }
 
+// ------------------------------------------- 7d2. CI workflow paths resolve
+{
+  const wfDir = '.github/workflows';
+  const wfFiles = fs.readdirSync(wfDir).filter((n) => /\.ya?ml$/.test(n));
+  let refs = 0;
+  for (const name of wfFiles) {
+    const src = fs.readFileSync(path.join(wfDir, name), 'utf8');
+    for (const m of src.matchAll(/(?:^|[\s"'`(=])((?:\.github|_core|_external|ai|dist)\/[A-Za-z0-9_./*-]+\.(?:mjs|json|js|css|html|ya?ml|txt))(?![A-Za-z0-9])/g)) {
+      const ref = m[1];
+      refs += 1;
+      if (ref.includes('*')) {
+        const dir = path.dirname(ref);
+        const base = path.basename(ref).replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+        const re = new RegExp('^' + base + '$');
+        if (!fs.existsSync(dir) || !fs.readdirSync(dir).some((n) => re.test(n))) fail(`.github/workflows/${name} references ${ref}, which matches no file.`);
+      } else if (!fs.existsSync(ref)) fail(`.github/workflows/${name} references ${ref}, which does not exist.`);
+    }
+  }
+  warnings.push(`CI workflows checked: ${refs} path references in ${wfFiles.length} workflow files resolve`);
+}
+
 // ---------------------------------------------------------------- 7e. architectural enforcement and consumer report
 // Every product reference consumes a semantic or component token. Direct primitive references are
 // prohibited unless the build lists them here with a reason; the allowlist is empty in 1.65.0.

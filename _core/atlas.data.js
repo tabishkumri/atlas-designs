@@ -38245,6 +38245,11 @@ window.ATLAS_DATA = {
    "version": "2.91",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.91: proof path fix after the _core tooling move. The accessibility check now reads axe-core from _core/node_modules (falling back to the old root location), so axe-core WCAG A/AA runs again in CI and locally. No component, token, contract or stylesheet change."
+  },
+  {
+   "version": "2.92",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.92: CI syntax check fixed after the _core tooling move. The step still looped over _core/*.mjs, which matches no files now that the scripts live in _core/build and _core/proofs, so node --check failed on the literal glob; it now checks _core/build/*.mjs, _core/proofs/*.mjs, _core/mcp/*.mjs and _core/atlas.js. The build now verifies that every path a workflow references exists (or its glob matches a file), so a moved script fails the build check instead of CI, and the verification checklist text names the new folders. No component, token, contract or stylesheet change."
   }
  ],
  "colorPalettes": {

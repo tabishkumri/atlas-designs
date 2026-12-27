@@ -1,4 +1,6 @@
-# Atlas Design 2.91 CSS3 audit
+# Atlas Design 2.92 CSS3 audit
+
+**2.92:** CI syntax path fix only: the syntax step checks _core/build, _core/proofs and _core/mcp after the tooling move; no stylesheet change.
 
 **2.91:** proof path fix only: accessibility check reads axe-core from _core/node_modules after the tooling move; no stylesheet change.
 

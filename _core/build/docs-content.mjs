@@ -130,7 +130,7 @@ export function rfcTemplate() {
     '## Verification',
     '',
     '- [ ] `node _core/build/build.mjs --check`',
-    '- [ ] `node --check` on every `_core/*.mjs` and `_core/atlas.js`',
+    '- [ ] `node --check` on every `_core/build/*.mjs`, `_core/proofs/*.mjs`, `_core/mcp/*.mjs` and `_core/atlas.js`',
     '- [ ] `node _core/build/validate.mjs` good fixture passes, bad fixture fails',
     '- [ ] `node _core/proofs/smoke.mjs --harness`',
     '- [ ] `node _core/proofs/smoke.mjs --browser chromium`, `--browser firefox`, `--browser webkit`',
