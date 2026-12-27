@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "sparkline",
- "atlas": "2.96",
+ "atlas": "2.97",
  "status": "stable",
  "root": {
   "selector": ".atlas-sparkline",

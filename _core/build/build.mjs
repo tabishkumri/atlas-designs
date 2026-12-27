@@ -871,6 +871,11 @@ D.tokens = tokens.map((t) => {
 D.scaleDesc = {};
 for (const k of Object.keys(PRIM['~color'] || {}).map(K).filter((x) => !x.startsWith('$'))) D.scaleDesc[k] = groupDesc.get(`color.${k}`) || (byPath.get(`color.${k}`) || {}).description || '';
 D.brands = ['default', ...brandNames.filter((n) => n !== 'default' && brandOverrides[n].size)];
+D.mcp = {
+  server: MCP_SERVER_NAME,
+  tools: MCP_TOOLS.map((t) => ({ name: t.name, about: String(t.description || '').split(/(?<=\.)\s/)[0] })),
+  prompts: MCP_PROMPTS.map((p) => ({ name: p.name, about: String(p.description || '') })),
+};
 D.colorPalettes = {};
 for (const k of Object.keys(PRIM['~color'] || {}).map(K).filter((x) => !x.startsWith('$'))) { const g = PRIM['~color']['~' + k]; if (g && g['~$palette']) D.colorPalettes[k] = g['~$palette']; }
 

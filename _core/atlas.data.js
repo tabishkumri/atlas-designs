@@ -38270,6 +38270,11 @@ window.ATLAS_DATA = {
    "version": "2.96",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.96: one more doc accuracy fix. The email platform export is a single static CSS file, not a CSS file plus value tables; the kit README, build summary line, platform comment and folder guide now say so. No component, token, contract or stylesheet change."
+  },
+  {
+   "version": "2.97",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.97: the MCP story on the page is generated, not typed. The build now publishes the MCP surface (server name, the ten tools with a one-line description each, the two prompts) into the data file, and the Build with AI agents section renders it as a table, so the site and the server cannot drift apart; a smoke check compares the rendered table with the manifest. No component, token, contract or stylesheet change."
   }
  ],
  "colorPalettes": {
@@ -39346,5 +39351,60 @@ window.ATLAS_DATA = {
   "atlas-writing-vertical",
   "atlas-z-overlay",
   "atlas-z-tooltip"
- ]
+ ],
+ "mcp": {
+  "server": "atlas-design",
+  "tools": [
+   {
+    "name": "atlas_info",
+    "about": "Atlas Design at a glance: version, counts, files, asset URLs and the recommended workflow for building UI with Atlas."
+   },
+   {
+    "name": "atlas_search",
+    "about": "Search Atlas Design components, tokens, rules and guides by words."
+   },
+   {
+    "name": "atlas_list_components",
+    "about": "List Atlas components and foundations (name, group, status, summary, when to use)."
+   },
+   {
+    "name": "atlas_get_component",
+    "about": "Read one Atlas component in full: description, do's and don'ts, AI usage hints, anatomy, variants, states, accessibility, keyboard, events, tokens, every example and the full machine contract."
+   },
+   {
+    "name": "atlas_list_tokens",
+    "about": "List Atlas tokens (primitive, semantic and component) with CSS variable, type, description and default value."
+   },
+   {
+    "name": "atlas_get_token",
+    "about": "Read one Atlas token: CSS variable or DTCG path, description, resolved value in the default and every defined mode (dark, compact, spacious, reduced), alias target and the components that use it."
+   },
+   {
+    "name": "atlas_get_foundation",
+    "about": "Read a foundation or guide page: colours, typography, spacing, density, radius, borders, elevation, layers, motion, feedback, layout, sizes, accessibility or overview, with its tokens."
+   },
+   {
+    "name": "atlas_get_rules",
+    "about": "Read the Atlas usage rules, accessibility guidance, browser floor and the step-by-step workflow for producing valid Atlas markup."
+   },
+   {
+    "name": "atlas_scaffold_page",
+    "about": "Return a complete, contract-valid Atlas page for a list of components: the exact head tags, the html attributes, each component canonical example markup with stable ids, the tokens it uses, its accessibility notes and the validation result for the whole page."
+   },
+   {
+    "name": "atlas_validate_html",
+    "about": "Validate HTML against the Atlas component contracts and stylesheet classes."
+   }
+  ],
+  "prompts": [
+   {
+    "name": "use_atlas",
+    "about": "Workflow prompt: build UI with Atlas Design using the Atlas MCP tools."
+   },
+   {
+    "name": "atlas_component_reference",
+    "about": "Workflow prompt: get a component, its rules and examples before writing its markup."
+   }
+  ]
+ }
 };

@@ -1,4 +1,6 @@
-# Atlas Design 2.96 CSS3 audit
+# Atlas Design 2.97 CSS3 audit
+
+**2.97:** site MCP section only: tool table generated from the MCP server; no stylesheet change.
 
 **2.96:** doc text correction only: email export is CSS only, no value table; no stylesheet change.
 

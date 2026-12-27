@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "tag-input",
- "atlas": "2.96",
+ "atlas": "2.97",
  "status": "stable",
  "root": {
   "selector": ".atlas-tag-input",

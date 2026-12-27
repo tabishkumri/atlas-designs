@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "split-pane",
- "atlas": "2.96",
+ "atlas": "2.97",
  "status": "stable",
  "root": {
   "selector": ".atlas-split-pane",

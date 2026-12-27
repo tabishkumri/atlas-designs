@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "affix",
   "version": "1.0.0",
-  "atlas": "2.96",
+  "atlas": "2.97",
   "status": "stable",
   "description": "Supporting slot inside a Text field composition: a fixed start or end part (a country code, currency, unit or domain) beside an .atlas-text-field control. The Text field keeps the label, value and states; the affix is the part beside it.",
   "root": {

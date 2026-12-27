@@ -1384,6 +1384,23 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   });
   if (c294.aiR !== 200 || c294.aiS !== 200 || c294.red !== 200 || !c294.redRules || c294.rootR !== 200 || !c294.rootRText || c294.rootS !== 200 || c294.rootSLocs < 130 || !c294.same) { failures += 1; console.log('FAIL crawler-ai-294: ' + JSON.stringify(c294)); }
 }
+// 2.97: the Build with AI agents section lists the MCP tools from the server manifest, never a typed sentence.
+{
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(300);
+  const m297 = await page.evaluate(() => {
+    const sec = document.getElementById('ds-mcp');
+    if (!sec) return { sec: false };
+    const table = sec.parentElement.querySelector('table');
+    const rows = table ? [...table.querySelectorAll('tbody tr')].map((tr) => tr.querySelector('td code').textContent.trim()) : [];
+    const labels = table ? [...table.querySelectorAll('tbody tr')].map((tr) => tr.querySelectorAll('td')[1].textContent.trim().length) : [];
+    const txt = sec.parentElement.textContent;
+    return { sec: true, rows, empties: labels.filter((n) => n < 15).length, prompts: /Prompts:/.test(txt), tools: (window.ATLAS_DATA.mcp || {}).tools.map((t) => t.name), promptsData: (window.ATLAS_DATA.mcp || {}).prompts.map((p) => p.name), typed: /Ten tools:/.test(txt) };
+  });
+  const want = ['atlas_info', 'atlas_search', 'atlas_list_components', 'atlas_get_component', 'atlas_list_tokens', 'atlas_get_token', 'atlas_get_foundation', 'atlas_get_rules', 'atlas_scaffold_page', 'atlas_validate_html'];
+  if (!m297.sec || m297.rows.length !== want.length || m297.rows.join(',') !== want.join(',') || m297.tools.join(',') !== want.join(',') || m297.empties || !m297.prompts || m297.promptsData.length !== 2 || m297.typed) { failures += 1; console.log('FAIL mcp-page-297: ' + JSON.stringify(m297)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');
