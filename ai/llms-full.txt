@@ -1,10 +1,10 @@
-# Atlas Design 2.83, full documentation
+# Atlas Design 2.84, full documentation
 
-# Atlas Design 2.83: Overview
+# Atlas Design 2.84: Overview
 
 What Atlas is and how it is built.
 
-Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
+Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live browser](index.html)
 
 ## Contents
 1. Overview
@@ -22,7 +22,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
 - **Tokens, one value each.** 304 primitive, 380 semantic and 936 component tokens across light, dark, high contrast, density and motion.
-- **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
+- **Readable by AI agents.** `ai/llms.txt`, `ai/llms-full.txt` and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
 - **Free and self-contained.** No framework, no build step, no dependency.
@@ -152,7 +152,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '2.83'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '2.84'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -211,11 +211,11 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 2.83: Components
+# Atlas Design 2.84: Components
 
 The rules, which component to use, and every component with its markup.
 
-Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
+Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live browser](index.html)
 
 ## Contents
 1. Rules
@@ -350,7 +350,7 @@ Unchecked:
   <div class="atlas-captcha__row">
     <label class="atlas-captcha__label"><input type="checkbox"> I am not a robot</label>
     <span class="atlas-captcha__challenge" aria-hidden="true">7 + 4</span>
-    <button type="button" class="atlas-captcha__refresh" aria-label="New challenge">↻</button>
+    <button type="button" class="atlas-captcha__refresh" aria-label="New challenge">cycle</button>
   </div>
   <p class="atlas-captcha__status" aria-live="polite">Tick the box to continue.</p>
 </div>
@@ -399,7 +399,7 @@ Action button with data-variant looks (primary, secondary, ghost, danger, link, 
 - **Accessibility:** Native button; roles button; min target 24px (44px on coarse pointers). Always set type. aria-busy keeps focus; also set aria-disabled and ignore clicks in your handler. inverse and ghost-inverse are for inverse surfaces; their focus ring uses the inverse focus token
 - **Do:** Set type="button" or "submit" explicitly; One primary button per view; Use aria-disabled when a disabled button must stay focusable
 - **Don't:** Use a link styled as a button for actions; Drop the visible label on text buttons; Change the label to show loading, use aria-busy; Use input type=submit, reset, button or image: use button, which can hold an icon and rich text; Offer a reset button on long forms without a way back: people lose their work; Put values the user must not change in visible read-only fields: use input type=hidden, and never trust it on the server
-- **Notes:** data-appearance solid|soft|outline|ghost with data-tone brand|neutral|info|success|warning|danger composes a look; data-variant keeps the original named looks. data-variant picks the look, data-size picks sm|md|lg. Loading: aria-busy="true" plus aria-disabled="true". No modifier classes, only data attributes. On an inverse surface use data-variant="inverse" and "ghost-inverse". Choosing (Which button?): Is it the one main action of the view? → Primary button (one per view) (data-variant="primary"). Choosing (Which button?): Is it a quiet action in a toolbar, card or table row? → Ghost button (data-variant="ghost"). Choosing (Which button?): Otherwise → Secondary button (data-variant="secondary").
+- **Notes:** data-appearance solid|soft|outline|ghost with data-tone brand|neutral|info|success|warning|danger composes a look; data-variant keeps the original named looks. data-variant picks the look, data-size picks sm|md|lg. Loading: aria-busy="true" plus aria-disabled="true". No modifier classes, only data attributes. On an inverse surface use data-variant="inverse" and "ghost-inverse". Choosing (Which button?): Is it the one main action of the view? -> Primary button (one per view) (data-variant="primary"). Choosing (Which button?): Is it a quiet action in a toolbar, card or table row? -> Ghost button (data-variant="ghost"). Choosing (Which button?): Otherwise -> Secondary button (data-variant="secondary").
 - **Related:** icon-button, button-group, toggle-button
 
 Canonical:
@@ -420,7 +420,7 @@ Group of related buttons with one label for joined actions, split actions, toolb
 - **States:** attached hover (`data-attached: :hover on a child lifts it above its neighbours`), attached focus (`data-attached: :focus-visible on a child`), attached pressed (`data-attached: [aria-pressed="true"] on a child`)
 - **Keyboard:** Tab: Move between buttons
 - **Accessibility:** Group; roles group; min target 24px from the buttons inside (44px coarse pointer); the group adds no target of its own. Use toolbar (arrow-key roving) only for 3 or more controls that need it.
-- **Do:** Label the group; Join one task’s next steps with the primary action first and secondary members after it; Use data-attached for a toolbar, split action or segmented toggle group so the radii and borders read as one control
+- **Do:** Label the group; Join one task's next steps with the primary action first and secondary members after it; Use data-attached for a toolbar, split action or segmented toggle group so the radii and borders read as one control
 - **Don't:** Use role=toolbar without roving tabindex; Mix unrelated actions into one attached group
 - **Notes:** data-attached joins borders and collapses radii into one control: primary action first, then secondary members. data-orientation="vertical" stacks an attached group. Toolbar group: attach icon-buttons; each stays a tab stop, so a long command bar is toolbar. Segmented toggle group: attach toggle-buttons with __icon and a label; aria-pressed marks the selected member. Split action: a primary button attached to an icon-button holding its options. data-block with data-align="end" fills a form row with the primary action last.
 - **Related:** button, toggle-button, segmented-control
@@ -478,7 +478,7 @@ Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg) t
 - **API:** attributes `data-atlas-indeterminate`, `data-atlas-all`, `data-indeterminate (deprecated, use data-atlas-indeterminate)`, `data-all (deprecated, use data-atlas-all)`
 - **Do:** Wrap in label
 - **Don't:** Use for instant settings (switch)
-- **Notes:** data-atlas-indeterminate sets the mixed state. data-atlas-scope on a wrapping element bounds the data-atlas-all select-all group; without it the nearest form or fieldset is the scope. data-atlas-all="selector" makes a select-all parent. Use __description inside __label for a consent or statement that runs to two lines; __hint is the short helper line below it. Choosing (How should they choose?): Can they pick several from a short list? → Checkboxes (<label class="atlas-checkbox"><input class="atlas-checkbox__input" type="checkbox">).
+- **Notes:** data-atlas-indeterminate sets the mixed state. data-atlas-scope on a wrapping element bounds the data-atlas-all select-all group; without it the nearest form or fieldset is the scope. data-atlas-all="selector" makes a select-all parent. Use __description inside __label for a consent or statement that runs to two lines; __hint is the short helper line below it. Choosing (How should they choose?): Can they pick several from a short list? -> Checkboxes (<label class="atlas-checkbox"><input class="atlas-checkbox__input" type="checkbox">).
 - **Related:** radio-group, switch
 
 Canonical:
@@ -534,7 +534,7 @@ Editable combobox with filtered listbox, select-only variant, async options and 
 - **API:** attributes `name`, `value`, `multiple`, `select-only`, `autocomplete`, `allow-custom`, `filter`, `wrap`, `disabled`; properties `value`, `options`, `loading`, `open`; methods `setOptions(list)`, `clear()`; cssHooks `--_x --_y --_w set by JS on the popup`
 - **Do:** Call Atlas.forms.define() once before use; Use setOptions + loading for async
 - **Don't:** Use for fewer than 5 fixed options (select)
-- **Notes:** Value is submitted through a hidden input. Listen to atlas:change or native change. Use filter="none" when the server filters. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form. Choosing (How should they choose?): Otherwise → Combobox, for long or searchable lists (<atlas-combobox>).
+- **Notes:** Value is submitted through a hidden input. Listen to atlas:change or native change. Use filter="none" when the server filters. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form. Choosing (How should they choose?): Otherwise -> Combobox, for long or searchable lists (<atlas-combobox>).
 - **Related:** select, listbox, field
 
 Canonical:
@@ -916,7 +916,7 @@ Wrapper that joins label, hint, control, error and counter and wires them with a
 - **API:** attributes `data-atlas-validate`, `data-atlas-error-message`, `data-disabled`, `data-filled`, `data-validate (deprecated, use data-atlas-validate)`, `data-error-message (deprecated, use data-atlas-error-message)`
 - **Do:** Show the visible label always; Say "(required)" in text
 - **Don't:** Use placeholder as the label; Use role=alert on page load errors; Put the counter inside the label
-- **Notes:** JS wires ids; markup works without it. data-atlas-validate shows the native validation message on blur, or the data-atlas-error-message text; it creates the .atlas-field__error paragraph when missing and announces the message politely. The counter is a sibling after the control, never inside the label: <p class="atlas-field__counter" aria-hidden="true">0 / 2000</p>. With data-label-position="floating", set data-filled on the .atlas-field to keep the label floated for a control whose value CSS cannot read (a custom widget, or a value set without :placeholder-shown). For a group of checkboxes or radios use fieldset.atlas-field with .atlas-field__group inside; add data-orientation="horizontal" on the group to lay it in a row. Choosing (How do I tell the user something?): Is it about one form field? → Field error, plus an error summary when a form has more than one (<p class="atlas-field__error">).
+- **Notes:** JS wires ids; markup works without it. data-atlas-validate shows the native validation message on blur, or the data-atlas-error-message text; it creates the .atlas-field__error paragraph when missing and announces the message politely. The counter is a sibling after the control, never inside the label: <p class="atlas-field__counter" aria-hidden="true">0 / 2000</p>. With data-label-position="floating", set data-filled on the .atlas-field to keep the label floated for a control whose value CSS cannot read (a custom widget, or a value set without :placeholder-shown). For a group of checkboxes or radios use fieldset.atlas-field with .atlas-field__group inside; add data-orientation="horizontal" on the group to lay it in a row. Choosing (How do I tell the user something?): Is it about one form field? -> Field error, plus an error summary when a form has more than one (<p class="atlas-field__error">).
 - **Related:** text-field, error-summary
 
 Canonical:
@@ -1016,7 +1016,7 @@ Icon-only button: one click action on an icon. The script adds a Tooltip to ever
 - **Accessibility:** Native button with accessible name; roles button; min target 24px (44px on coarse pointers). Always set type="button" unless the button submits a form. aria-label or aria-labelledby names the button; a tooltip is extra help, never the name. aria-busy keeps focus; pair it with aria-disabled so the click guard ignores activation.
 - **Do:** Give every icon button an aria-label; Set type="button" unless the button submits a form; Mirror directional icons (arrows, chevrons) in right-to-left pages with transform: scaleX(-1) on the svg; Use aria-disabled when a disabled icon button must stay focusable
 - **Don't:** Rely on title or a tooltip as the name; Shrink below 24px; Use it for an action that needs a visible text label (use button)
-- **Notes:** data-appearance solid|soft|outline|ghost with data-tone composes a look; data-variant keeps the original named looks. aria-label is required. Icon svg gets aria-hidden="true". Always set type="button" unless the button submits a form. Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class="atlas-icon-button" type="button" aria-label="...">). The default icon button has the secondary button outline; add data-variant="ghost" for a borderless toolbar or overlay icon button. Icon-only buttons get a Tooltip automatically from aria-label (data-atlas-tip overrides the text); opt out with data-atlas-tooltip-off or wire your own with aria-describedby. The tooltip describes, it never names: keep aria-label as the accessible name.
+- **Notes:** data-appearance solid|soft|outline|ghost with data-tone composes a look; data-variant keeps the original named looks. aria-label is required. Icon svg gets aria-hidden="true". Always set type="button" unless the button submits a form. Choosing (Which button?): Is there room only for an icon? -> Icon button with an aria-label (<button class="atlas-icon-button" type="button" aria-label="...">). The default icon button has the secondary button outline; add data-variant="ghost" for a borderless toolbar or overlay icon button. Icon-only buttons get a Tooltip automatically from aria-label (data-atlas-tip overrides the text); opt out with data-atlas-tooltip-off or wire your own with aria-describedby. The tooltip describes, it never names: keep aria-label as the accessible name.
 - **Related:** button, toggle-button, copy-button
 
 Canonical:
@@ -1156,7 +1156,7 @@ Password input with a show/hide toggle. Paste and password managers always work.
 - **Accessibility:** Native input with toggle button; min target 24px. Toggle label is static "Show password"; aria-pressed is the state. Visible password reverts to hidden on submit. Autocomplete is required for 3.3.8: current-password for sign-in, new-password for sign-up.
 - **Events:** `atlas:toggle`
 - **API:** attributes `type`, `name`, `value`, `placeholder`, `autocomplete`, `required`, `readonly`, `disabled`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-pressed`, `data-atlas-label-show-password`
-- **Do:** Use current-password or new-password; Include the toggle button (type="button", aria-label="Show password", aria-pressed) — the script adds it when omitted
+- **Do:** Use current-password or new-password; Include the toggle button (type="button", aria-label="Show password", aria-pressed) - the script adds it when omitted
 - **Don't:** Block paste; Change the toggle label with state; Put aria-pressed on the input (it belongs on the button)
 - **Notes:** autocomplete is required for 3.3.8. Toggle needs aria-label and aria-pressed. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form. The toggle button must be type="button" with aria-label="Show password" and aria-pressed; the script adds it when the markup omits it. data-atlas-label-show-password="..." on the field or an ancestor replaces the generated English label.
 - **Related:** text-field, pin-input
@@ -1213,7 +1213,7 @@ A real button for signing in with a passkey, with the states the ceremony goes t
 - **Type:** component. **CSS section:** `passkey-button`. **JS enhancer:** `passkey-button`. **Native base:** button. **Status:** stable.
 - **Anatomy:** `atlas-passkey-button`, `.atlas-passkey-button__action`, `.atlas-passkey-button__icon` (optional), `.atlas-passkey-button__status` (optional), `.atlas-passkey-button__fallback` (optional)
 - **Variants:** `data-atlas-state: set in the markup, it skips the check, for a page that already knows` checking / supported / unsupported / pending / verified / failed; `disabled (present): the button cannot be pressed, and stays readable` (present)
-- **States:** checking (`[data-atlas-state="checking"]: the default before detection resolves; the button is shown and waits`), supported (`[data-atlas-state="supported"]: the browser has WebAuthn and the button is offered`), unsupported (`[data-atlas-state="unsupported"]: the button is hidden and the fallback line takes its place`), pending (`[data-atlas-state="pending"]: the button keeps focus with aria-busy and aria-disabled, the .atlas-button spinner shows and the status reads Waiting for your passkey…`), verified (`[data-atlas-state="verified"]: the status line reads Verified in the success colour`), failed (`[data-atlas-state="failed"]: the status line shows the error message in the danger colour`), disabled (`.atlas-passkey-button__action[disabled] or disabled on the host: the button's disabled look; it cannot be pressed`)
+- **States:** checking (`[data-atlas-state="checking"]: the default before detection resolves; the button is shown and waits`), supported (`[data-atlas-state="supported"]: the browser has WebAuthn and the button is offered`), unsupported (`[data-atlas-state="unsupported"]: the button is hidden and the fallback line takes its place`), pending (`[data-atlas-state="pending"]: the button keeps focus with aria-busy and aria-disabled, the .atlas-button spinner shows and the status reads Waiting for your passkey...`), verified (`[data-atlas-state="verified"]: the status line reads Verified in the success colour`), failed (`[data-atlas-state="failed"]: the status line shows the error message in the danger colour`), disabled (`.atlas-passkey-button__action[disabled] or disabled on the host: the button's disabled look; it cannot be pressed`)
 - **Keyboard:** Enter, Space: Start the passkey ceremony; Tab: Reach the button; it is one stop
 - **Accessibility:** Button with a polite live-region status message; the ceremony is the browser's, the states are the page's; roles button, status; min target 24px floor (40px at md, 32px sm, 48px lg; 44px on coarse pointers). The button is a real button: Enter and Space activate it, it takes the ordinary focus ring, and it carries the button's own 44px target on a coarse pointer. Where the browser has no WebAuthn the button is not offered: the fallback sentence takes its place, is the live region that announces the state, and names the way in that works, so nobody presses a control that cannot work. The status line is a polite live region and is empty until there is something to say, so the page does not announce anything on load. The fallback line (.atlas-passkey-button__fallback) carries role=status for the unsupported state, not the root. Pending sets aria-busy and aria-disabled on the button rather than removing it, so focus stays where the person put it. An authored data-atlas-state in the markup wins over detection; detection only fills in the default when none is set or the state is checking. The browser draws its own passkey sheet: do not put a password or a code field behind this button as a substitute.
 - **Events:** `atlas:passkey`, `atlas:support`
@@ -1248,7 +1248,7 @@ Native fieldset of radios with custom paint. Native arrow-key roving. [See it li
 - **Accessibility:** Native radio group; roles radio, group; min target 24px (44px on coarse pointers). Do not add role=radiogroup on the fieldset. The group's name is the <legend>, which must be the first child of the fieldset; each radio's name is the text of its own <label>. All radios in one group share a name attribute; without it every radio is its own tab stop and arrow keys do not move between them. One radio is a tab stop (the checked one, or the first when none is checked); arrow keys move and select inside the group. Put aria-invalid="true" on every radio in the group (the CSS follows [aria-invalid="true"] and :user-invalid on the input), and link the error message with aria-describedby on the fieldset pointing at the .atlas-field__error paragraph.
 - **Do:** Put each radio's input and its label text inside one <label> so the text names the option and the whole row is clickable; Wrap the group in a fieldset whose legend names the choice, and preselect a safe default when one exists
 - **Don't:** Use for more than 7 options (select); Use for an instant on/off setting (switch); Give the radios in one group different name values: a group submits one value
-- **Notes:** All radios share one name. Legend is the group label. Every radio in a group shares one name; only the checked radio's value is submitted. required on a radio makes the whole group required. Without a checked radio nothing is submitted for the group. Without data-orientation the group is a column; data-orientation="horizontal" lays the items in a wrapping row. Attach an error line with aria-describedby on the fieldset pointing at the .atlas-field__error paragraph. Choosing (How should they choose?): One of 2 to 7 options, all worth seeing? → Radio group (<fieldset class="atlas-radio-group">).
+- **Notes:** All radios share one name. Legend is the group label. Every radio in a group shares one name; only the checked radio's value is submitted. required on a radio makes the whole group required. Without a checked radio nothing is submitted for the group. Without data-orientation the group is a column; data-orientation="horizontal" lays the items in a wrapping row. Attach an error line with aria-describedby on the fieldset pointing at the .atlas-field__error paragraph. Choosing (How should they choose?): One of 2 to 7 options, all worth seeing? -> Radio group (<fieldset class="atlas-radio-group">).
 - **Related:** segmented-control, checkbox, select
 
 Canonical:
@@ -1309,7 +1309,7 @@ Star rating as a native radio group: arrow keys, form value, optional half stars
 - **Accessibility:** Native radio group in a fieldset (APG radio group); roles radio, radiogroup, group, img; min target 24px minimum; whole-star items are 44px on coarse pointers; half-star cells stay 24px. Each radio has a text name (1 star, 2 stars, 3.5 stars) in a visually hidden label; the stars are decorative. The static display form is role=img with a text alternative and carries a fractional value through --atlas-rating-value. Filled versus empty is shape and fill, not colour alone, and each empty star keeps a 3:1 outline. data-invalid is colour only: pair it with a visible error message linked by aria-describedby and set aria-invalid on the group and the radios. A div role=radiogroup must carry aria-labelledby or aria-label; the aria-label attribute belongs on the group (or the role=img root for the static display), never on the bare interactive root. aria-disabled="true" on the root looks and behaves disabled while keeping the radios focusable; a disabled fieldset does the same natively. The static display has one item per star, each with its own glyph, and supports up to 10 stars; the interactive form takes any count. Read only keeps the radios in the form but blocks changes; use the static form for pure display.
 - **Events:** `atlas:change`
 - **API:** attributes `data-atlas-rating`, `data-size`, `data-atlas-clearable`, `data-allow-half`, `data-readonly`, `data-invalid`, `data-half`, `aria-readonly`, `aria-invalid`, `aria-disabled`, `aria-describedby`; properties `atlasRating.value`; cssHooks `--atlas-rating-value`
-- **Do:** Give the group a visible label (legend); Show the numeric value or count next to a display rating; Name every star in words inside its label (1 star, 2 stars …); Pair data-invalid with visible error text and aria-invalid
+- **Do:** Give the group a visible label (legend); Show the numeric value or count next to a display rating; Name every star in words inside its label (1 star, 2 stars ...); Pair data-invalid with visible error text and aria-invalid
 - **Don't:** Use a rating for a required yes or no answer; Show a fractional display rating with the interactive form; Leave a star without its visually hidden text, so screen readers hear only the group
 - **Notes:** Keep DOM order 1 to N; the fill logic uses :has(). Half stars: two radios per item, the first with data-half and value n-0.5; one glyph per item sits outside the labels. Click the selected star again (or press Delete/Backspace with data-atlas-clearable) to clear; the form then submits no value. Static display: span or div role=img with --atlas-rating-value, one item per star, up to 10 stars. Label position start needs div role=radiogroup with aria-label or aria-labelledby (a fieldset legend cannot be a grid cell).
 - **Related:** radio-group, field, slider
@@ -1392,7 +1392,7 @@ Radio group painted as one joined control for choosing one option. [See it live]
 - **API:** attributes `data-size`, `data-block`, `type`, `name`, `value`, `checked`, `disabled`, `aria-invalid`, `aria-describedby`, `aria-label`, `aria-labelledby`
 - **Do:** Use for 2 to 5 short options; Name the group with a legend that says what is being chosen
 - **Don't:** Use for multiple selection (button-group + toggle-button); Use for more than 5 options or long labels (select, radio-group); Use for switching panels or pages (tabs; tabs data-appearance="segmented" is tab navigation, segmented-control is a form radio group that submits its value)
-- **Notes:** Single choice only. Legend can be visually hidden. Root class is the short .atlas-segmented (component name segmented-control). Choosing (How should they choose?): Are they switching between views of the same content? → Segmented control (<fieldset class="atlas-segmented">). tabs with data-appearance="segmented" switch panels; segmented-control is a form radio group that submits its value.
+- **Notes:** Single choice only. Legend can be visually hidden. Root class is the short .atlas-segmented (component name segmented-control). Choosing (How should they choose?): Are they switching between views of the same content? -> Segmented control (<fieldset class="atlas-segmented">). tabs with data-appearance="segmented" switch panels; segmented-control is a form radio group that submits its value.
 - **Related:** radio-group, button-group, tabs
 
 Canonical:
@@ -1416,11 +1416,11 @@ Native select with a CSS chevron. data-appearance picks outline (default), fille
 - **Variants:** `data-size` sm / md / lg; `data-appearance` outline / filled / flush
 - **States:** invalid (`[aria-invalid="true"] or :user-invalid: outline turns the invalid colour and doubles; pair it with the message through aria-describedby`), disabled (`:disabled: disabled fill and ink, not-allowed cursor`), loading (`.atlas-field__control[aria-busy="true"]: the field spinner takes the chevron's place; aria-busy on the select itself shows a progress cursor`), hover (`:hover on a select that is not disabled: outline moves to the hover border`), open (`.atlas-select:open: outline takes the focus colour and the chevron flips; styled list in Chrome and Edge`)
 - **Keyboard:** Tab / Shift+Tab: Move focus to and from the select; Space: Open or close the option list; Alt+ArrowDown: Open the option list; ArrowUp / ArrowDown: Move to the previous or next option; Home / End: First / last option in the open list; A letter or digit: Jump to the next option that starts with it (type-ahead); Enter: Choose the highlighted option and close the list; Escape: Close the list without changing the value; Ctrl/Shift+Arrow: Extend the selection in the list box (multiple or size greater than 1); Ctrl+A: Select every option in the list box (multiple or size greater than 1)
-- **Accessibility:** Native select; roles combobox, listbox; min target 24px (44px on coarse pointers). Never navigate or submit on change (3.2.2). Native select has no readonly: use disabled with a stated reason, or show the value as text. The component ships no script: the open list, its type-ahead and its keys are the browser’s. While loading, aria-busy on the .atlas-field__control wrapper shows the spinner in the chevron's place; aria-busy on the select itself changes the cursor to progress.
+- **Accessibility:** Native select; roles combobox, listbox; min target 24px (44px on coarse pointers). Never navigate or submit on change (3.2.2). Native select has no readonly: use disabled with a stated reason, or show the value as text. The component ships no script: the open list, its type-ahead and its keys are the browser's. While loading, aria-busy on the .atlas-field__control wrapper shows the spinner in the chevron's place; aria-busy on the select itself changes the cursor to progress.
 - **API:** attributes `name`, `value`, `disabled`, `required`, `multiple`, `size`, `selected`, `autocomplete`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-busy`
 - **Do:** Wrap every single select in .atlas-select-wrap: it draws the chevron and the open-state flip; Give the select a visible label in .atlas-field__label (or aria-label where no label shows)
 - **Don't:** Change page on change; Use select for more than about 15 options or a searchable list (combobox)
-- **Notes:** Short fixed lists use select. Long or searchable lists use combobox. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form. Group related options with optgroup; the grouped example shows it. Choosing (How should they choose?): One of about 5 to 15 options? → Select (<div class="atlas-select-wrap"><select class="atlas-select">). The option hover and chosen fills style only the styled open list in Chrome and Edge 135+; the native list is drawn by the OS.
+- **Notes:** Short fixed lists use select. Long or searchable lists use combobox. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form. Group related options with optgroup; the grouped example shows it. Choosing (How should they choose?): One of about 5 to 15 options? -> Select (<div class="atlas-select-wrap"><select class="atlas-select">). The option hover and chosen fills style only the styled open list in Chrome and Edge 135+; the native list is drawn by the OS.
 - **Related:** combobox, listbox, radio-group
 
 Canonical:
@@ -1542,7 +1542,7 @@ Input that turns entries into removable chips. Add with Enter or comma, remove w
 - **API:** attributes `data-atlas-tag-input`, `data-atlas-name`, `data-atlas-value`, `data-atlas-type=text\|email`, `data-atlas-pattern`, `data-atlas-max (number)`, `data-atlas-max-length (number)`, `data-atlas-duplicates=reject\|ignore\|allow (default reject)`, `data-atlas-suggestions`, `data-atlas-allow-custom`, `data-atlas-add-on-blur`, `data-atlas-delimiters (default ",")`, `data-size=sm\|md\|lg (on the wrapper)`, `data-atlas-label-<key> (on the control or an ancestor)`; properties `atlasTagInput.values`; methods `atlasTagInput.add(value)`, `atlasTagInput.remove(value)`, `atlasTagInput.clear()`
 - **Do:** Say in a hint which key adds a value (Enter or the delimiter); Keep the per-chip remove button and name it (the component does this for you); Show a message when a value is refused and link it with aria-describedby; Use data-atlas-allow-custom="false" with data-atlas-suggestions for a closed list of several values
 - **Don't:** Use it for a single choice (select, combobox) or a handful of binary options (checkbox group); Hide the error: it is how the user knows a value was refused; Silently accept values the system cannot store
-- **Notes:** Initial chips: data-atlas-value="a, b" or a comma list in the input value; the input needs name and value for the no-JS fallback. Validate with data-atlas-type="email" or data-atlas-pattern. data-atlas-duplicates: reject (default), ignore, allow. One hidden input per chip is submitted under data-atlas-name. data-size (sm, md, lg) goes on the .atlas-tag-input wrapper. Every visible string can be overridden with data-atlas-label-<key> on the control or an ancestor. data-atlas-max, -max-length, -pattern and -type validate before a chip is added; a refusal fires atlas:invalid and sets the error text. Paste text with a delimiter, newline or semicolon and it splits into chips. Read or change values with el.atlasTagInput.values, .add(v), .remove(v) (case-insensitive), .clear(). Choosing (How should they choose?): Free-form values such as recipients or keywords? → Tag input (<div class="atlas-tag-input" data-atlas-tag-input>).
+- **Notes:** Initial chips: data-atlas-value="a, b" or a comma list in the input value; the input needs name and value for the no-JS fallback. Validate with data-atlas-type="email" or data-atlas-pattern. data-atlas-duplicates: reject (default), ignore, allow. One hidden input per chip is submitted under data-atlas-name. data-size (sm, md, lg) goes on the .atlas-tag-input wrapper. Every visible string can be overridden with data-atlas-label-<key> on the control or an ancestor. data-atlas-max, -max-length, -pattern and -type validate before a chip is added; a refusal fires atlas:invalid and sets the error text. Paste text with a delimiter, newline or semicolon and it splits into chips. Read or change values with el.atlasTagInput.values, .add(v), .remove(v) (case-insensitive), .clear(). Choosing (How should they choose?): Free-form values such as recipients or keywords? -> Tag input (<div class="atlas-tag-input" data-atlas-tag-input>).
 - **Related:** tag, combobox, text-field, field
 
 Canonical:
@@ -1596,7 +1596,7 @@ Multi-line text input with optional auto-grow and a threshold-announced counter.
 - **Variants:** `data-size` sm / md (default) / lg; `data-resize` none / auto / vertical (default)
 - **States:** invalid (`aria-invalid="true" on the textarea (or native :user-invalid after interaction) turns the outline to the danger colour and thickens it; pair it with a .atlas-field__error linked through aria-describedby; not shown on disabled or read-only fields`), disabled (`disabled fills the field with the disabled surface, greys text and placeholder, blocks edits and sets a not-allowed cursor`), read only (`readonly fills the field with the read-only surface, keeps the value focusable and selectable, and blocks edits`), loading (`aria-busy="true" on the textarea sets the progress cursor; on the surrounding .atlas-field__control it shows the field spinner (see the Loading example)`), focus (`:focus-visible draws the shared 2px focus ring outside the border`), hover (`.atlas-textarea:hover:not(:disabled, [readonly], [aria-invalid="true"], :user-invalid) moves the outline to the hover border colour on an enabled, valid, editable field`), at the limit (`the counter reaches the maximum: its count turns to the secondary ink; past the limit it turns to the danger ink (data-state over)`)
 - **Keyboard:** Tab / Shift+Tab: Move focus into and out of the textarea; Tab never inserts a tab character; Enter: Insert a newline; it never submits the form; ArrowUp / ArrowDown, Home / End: Move the caret through the text; Ctrl/Cmd+A: Select all the text; Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z: Undo and redo typing
-- **Accessibility:** Native textarea; roles textbox; min target 24px (44px on coarse pointers). Give every textarea a visible label linked with for/id, or aria-label. The counter text is aria-hidden; the live region announces the remaining count when the text crosses 80, 90 and 100 percent, not on every key. Set aria-invalid="true" on the textarea and link the .atlas-field__error with aria-describedby; never rely on the outline colour alone. For loading put aria-busy="true" on the input and on the surrounding .atlas-field__control for the field spinner. On coarse pointers the field is at least 110px tall, the 2.5× control height for its size. data-max is a soft limit: without maxlength the script sets aria-invalid when the count passes it; the error message stays the author's to write. Tab moves focus out of the field; it never inserts a tab character.
+- **Accessibility:** Native textarea; roles textbox; min target 24px (44px on coarse pointers). Give every textarea a visible label linked with for/id, or aria-label. The counter text is aria-hidden; the live region announces the remaining count when the text crosses 80, 90 and 100 percent, not on every key. Set aria-invalid="true" on the textarea and link the .atlas-field__error with aria-describedby; never rely on the outline colour alone. For loading put aria-busy="true" on the input and on the surrounding .atlas-field__control for the field spinner. On coarse pointers the field is at least 110px tall, the 2.5x control height for its size. data-max is a soft limit: without maxlength the script sets aria-invalid when the count passes it; the error message stays the author's to write. Tab moves focus out of the field; it never inserts a tab character.
 - **API:** attributes `data-size=sm\|md\|lg (default md)`, `data-resize=none\|auto\|vertical (default vertical)`, `data-max (number)`, `data-atlas-label-remaining`, `rows`, `cols`, `name`, `id`, `placeholder`, `autocomplete`, `minlength`, `maxlength`, `wrap`, `dir`, `spellcheck`, `form`, `required`, `readonly`, `disabled`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-busy`
 - **Do:** Give every textarea a visible label (a <label for> in .atlas-field); the placeholder is an example, never the label; Set maxlength for a hard limit, or data-max for a soft one; put the counter in .atlas-field__counter inside the same .atlas-field; Use data-resize="auto" with rows for a field that grows with content; Link the hint and the error with aria-describedby and set aria-invalid="true"
 - **Don't:** Use the placeholder as the only label; Use a textarea for a single-line answer (text-field); Wrap a textarea in .atlas-field__control unless it is loading; the spinner is the only thing that needs it; Rely on the red outline alone: always pair aria-invalid with an error message
@@ -1843,7 +1843,7 @@ Links and legal line:
       <a href="#accessibility">Accessibility</a>
       <a href="#contact">Contact</a>
     </nav>
-    <p class="atlas-footer__legal">© 2026 Atlas Design</p>
+    <p class="atlas-footer__legal">(c) 2026 Atlas Design</p>
   </div>
 </footer>
 ```
@@ -1930,7 +1930,7 @@ Inline message with a tone, icon and text. Tone via data-tone (info, success, wa
 - **API:** attributes `data-tone`, `data-atlas-dismiss (on the dismiss button)`
 - **Do:** Pair the tone with an icon and a text title; Say what to do next, in the action link or the text; Add role=status or role=alert only when the alert is inserted after load; Give the dismiss button an aria-label
 - **Don't:** Use for transient confirmations (toast) or site-wide notices (banner); Stack more than two on a page; Rely on the tone colour alone; the icon and title carry it; Put role=alert on a static alert that was in the page at load
-- **Notes:** Tone via data-tone only: info, success, warning, danger, neutral, brand. Appearance via data-appearance: surface (default), soft, solid or outline. Add role=status or role=alert only if the alert is inserted after load. The dismiss button needs data-atlas-dismiss and an aria-label. Machine contract: data-tone names the tone and the title and text are real text; role=status or role=alert tells an agent whether the message interrupts. Choosing (How do I tell the user something?): Otherwise → Alert inside the page or section (<div class="atlas-alert" data-tone="info">).
+- **Notes:** Tone via data-tone only: info, success, warning, danger, neutral, brand. Appearance via data-appearance: surface (default), soft, solid or outline. Add role=status or role=alert only if the alert is inserted after load. The dismiss button needs data-atlas-dismiss and an aria-label. Machine contract: data-tone names the tone and the title and text are real text; role=status or role=alert tells an agent whether the message interrupts. Choosing (How do I tell the user something?): Otherwise -> Alert inside the page or section (<div class="atlas-alert" data-tone="info">).
 - **Related:** banner, toast
 
 Basic:
@@ -1963,7 +1963,7 @@ Modal alertdialog for confirmations. Focus starts on the least destructive actio
 - **API:** attributes `data-tone`, `data-atlas-escape`, `data-atlas-initial-focus`; cssHooks `--atlas-alert-dialog-max-inline-size`
 - **Do:** Name the object and the consequence in the title; Label buttons with verbs ("Delete project"), not "OK"; Put the safe action first and mark data-atlas-initial-focus on it; Write the description so it explains what happens next
 - **Don't:** Use for non-critical info or for a form (dialog); Focus the destructive action first; Use generic OK and Cancel labels; Block Escape on anything that can be undone
-- **Notes:** Always include aria-labelledby and aria-describedby text. Put the safe action first and mark data-atlas-initial-focus. Tone via data-tone: info (default), success, warning or danger. Open it with a button carrying command="show-modal" and commandfor pointing at the dialog id. Choosing (Which button?): Does it delete something or can it not be undone? → Danger button, confirmed with an alert dialog (data-variant="danger"). Choosing (How do I tell the user something?): Must they decide before anything else happens? → Alert dialog (<dialog class="atlas-alert-dialog">).
+- **Notes:** Always include aria-labelledby and aria-describedby text. Put the safe action first and mark data-atlas-initial-focus. Tone via data-tone: info (default), success, warning or danger. Open it with a button carrying command="show-modal" and commandfor pointing at the dialog id. Choosing (Which button?): Does it delete something or can it not be undone? -> Danger button, confirmed with an alert dialog (data-variant="danger"). Choosing (How do I tell the user something?): Must they decide before anything else happens? -> Alert dialog (<dialog class="atlas-alert-dialog">).
 - **Related:** dialog, toast
 
 Basic:
@@ -1997,7 +1997,7 @@ Persistent page-level notice across the width of a page or section. Tone via dat
 - **API:** attributes `data-tone`, `data-atlas-dismiss`
 - **Do:** Give the section an aria-label naming the notice; Link to detail instead of long text; Say what to do next, in the action link or the text; Give the dismiss button an aria-label
 - **Don't:** Use role=banner; Show several at once; Rely on the tone colour alone; the icon and text carry it; Make it sticky without scroll padding for keyboard focus
-- **Notes:** section with aria-label, not role=banner. Tone via data-tone: brand (default), neutral, info, success, warning or danger. Appearance via data-appearance: surface (default), soft or solid. The dismiss button needs data-atlas-dismiss and an aria-label; listen for atlas:dismiss to persist the close. Machine contract: data-tone names the tone, the message is real text inside the labelled region, and aria-label says what the banner is about. Choosing (How do I tell the user something?): Does it affect the whole product or session? → Banner (<section class="atlas-banner">).
+- **Notes:** section with aria-label, not role=banner. Tone via data-tone: brand (default), neutral, info, success, warning or danger. Appearance via data-appearance: surface (default), soft or solid. The dismiss button needs data-atlas-dismiss and an aria-label; listen for atlas:dismiss to persist the close. Machine contract: data-tone names the tone, the message is real text inside the labelled region, and aria-label says what the banner is about. Choosing (How do I tell the user something?): Does it affect the whole product or session? -> Banner (<section class="atlas-banner">).
 - **Related:** alert, toast
 
 Basic:
@@ -2027,7 +2027,7 @@ Bottom navigation bar of 3 to 5 top-level destinations for small screens: active
 - **API:** attributes `data-position="fixed"`, `data-contain`, `data-hide-at="sm\|md\|lg"`, `data-atlas-current="auto"`, `data-atlas-select="off"`, `data-atlas-value (item)`; cssHooks `--atlas-bottom-nav-offset (set on :root while a fixed bar is visible; fab reads it)`
 - **Do:** Use 3 to 5 top-level destinations of equal importance; Keep every label visible and short; Set aria-current="page" on the current destination; Give the nav an aria-label and a badge a text alternative
 - **Don't:** Use it for actions (use a FAB or toolbar); Put more than 5 items in it (use a sidenav or More page); Use a badge with no text alternative; Use it as a tablist or for page-level tabs
-- **Notes:** <nav class="atlas-bottom-nav" aria-label="Primary"> with ul.atlas-bottom-nav__list. Item: a.atlas-bottom-nav__item > .__icon (svg, aria-hidden) + .__label. Current: aria-current="page" on the item. Pin to the screen: data-position="fixed" (data-contain inside a frame); hide on desktop: data-hide-at="md". Nav surface: data-variant="nav"; dot badge: data-variant="dot" on .__badge. Choosing (Which navigation?): Main navigation on a phone, 3 to 5 places? → Bottom navigation (<nav class="atlas-bottom-nav">).
+- **Notes:** <nav class="atlas-bottom-nav" aria-label="Primary"> with ul.atlas-bottom-nav__list. Item: a.atlas-bottom-nav__item > .__icon (svg, aria-hidden) + .__label. Current: aria-current="page" on the item. Pin to the screen: data-position="fixed" (data-contain inside a frame); hide on desktop: data-hide-at="md". Nav surface: data-variant="nav"; dot badge: data-variant="dot" on .__badge. Choosing (Which navigation?): Main navigation on a phone, 3 to 5 places? -> Bottom navigation (<nav class="atlas-bottom-nav">).
 - **Related:** navbar, sidenav, tabs, fab
 
 Four destinations (contained preview):
@@ -2099,7 +2099,7 @@ Location trail in a nav landmark. Last item is the current page. Separators are 
 - **API:** attributes `role="list" (ol)`, `aria-label (nav, names the trail)`, `aria-current="page" (last item)`
 - **Do:** Mirror the real hierarchy; Mark the current page with aria-current="page"; Keep labels short and let the list wrap on narrow screens; Name the nav with an aria-label
 - **Don't:** Use as primary navigation; Add separator characters in HTML; Make the current page a link that goes nowhere (the item is not clickable); Use it on a flat site with one level
-- **Notes:** Separators come from CSS; never put / or > in the markup. <nav class="atlas-breadcrumb" aria-label="Breadcrumb"> with ol.atlas-breadcrumb__list role="list". Each link is a.atlas-breadcrumb__link; the last one carries aria-current="page". Choosing (Which navigation?): Do they need to see where they are in a deep hierarchy? → Breadcrumb (<nav class="atlas-breadcrumb">).
+- **Notes:** Separators come from CSS; never put / or > in the markup. <nav class="atlas-breadcrumb" aria-label="Breadcrumb"> with ol.atlas-breadcrumb__list role="list". Each link is a.atlas-breadcrumb__link; the last one carries aria-current="page". Choosing (Which navigation?): Do they need to see where they are in a deep hierarchy? -> Breadcrumb (<nav class="atlas-breadcrumb">).
 - **Related:** link, pagination
 
 Basic:
@@ -2208,7 +2208,7 @@ Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to 
 - **API:** attributes `data-size`, `closedby`, `data-atlas-close`, `data-atlas-initial-focus`; methods `openDialog(dialog, opener)`, `closeDialog(dialog, reason)`, `requestClose(dialog, reason)`; cssHooks `--atlas-dialog-max-inline-size`
 - **Do:** Give every dialog a visible title wired with aria-labelledby; Keep one primary action in the footer; Use form method=dialog for footer buttons
 - **Don't:** Nest dialogs more than one level; Use it for status messages (use toast or alert); Remove the close button on long forms
-- **Notes:** Open with command="show-modal" commandfor=id; JS falls back automatically. Native Esc handling: do not add a keydown handler. Light dismiss only with closedby="any". Choosing (Which overlay?): Is it a task the user must finish or cancel? → Dialog (<dialog class="atlas-dialog">). data-backdrop="blur" on the dialog blurs the page behind it; it turns off when the user prefers reduced transparency.
+- **Notes:** Open with command="show-modal" commandfor=id; JS falls back automatically. Native Esc handling: do not add a keydown handler. Light dismiss only with closedby="any". Choosing (Which overlay?): Is it a task the user must finish or cancel? -> Dialog (<dialog class="atlas-dialog">). data-backdrop="blur" on the dialog blurs the page behind it; it turns off when the user prefers reduced transparency.
 - **Related:** alert-dialog, drawer, popover
 
 Basic:
@@ -2246,7 +2246,7 @@ Single show/hide control: <details> or a button with aria-expanded controlling a
 - **API:** attributes `open (details)`, `aria-expanded (button)`
 - **Do:** Prefer details when no JS control is needed; Use hidden="until-found" on long collapsed content so find-in-page and links to a fragment can open it; Keep the label the same in both states
 - **Don't:** Change the label to "Show less"; Use a disclosure for a group of sections (accordion); Hide required information the user needs before acting behind it
-- **Notes:** details first, button form when state must be controlled. <details class="atlas-disclosure"><summary class="atlas-disclosure__summary">…</summary><div class="atlas-disclosure__content">…</div></details>. Button form: button.atlas-disclosure__trigger[aria-expanded][aria-controls] and a content div. Collapsed long content: hidden="until-found".
+- **Notes:** details first, button form when state must be controlled. <details class="atlas-disclosure"><summary class="atlas-disclosure__summary">...</summary><div class="atlas-disclosure__content">...</div></details>. Button form: button.atlas-disclosure__trigger[aria-expanded][aria-controls] and a content div. Collapsed long content: hidden="until-found".
 - **Related:** accordion
 
 Basic:
@@ -2274,7 +2274,7 @@ Side or bottom panel. Modal variant is a <dialog>; non-modal variant is a popove
 - **API:** attributes `data-side`, `data-size`; cssHooks `--atlas-drawer-inline-size`
 - **Do:** Use data-side="start|end" so  mirrors; Use the dialog form when the page behind must be inert
 - **Don't:** Use a non-modal drawer over the content users still need to tab through; Add a drag handle without buttons (2.5.7)
-- **Notes:** Modal: <dialog class="atlas-drawer">. Non-modal: <aside popover class="atlas-drawer">. Never write left/right, use data-side. Choosing (Which overlay?): Is it a side task that should keep the page in view, such as filters or details? → Drawer (bottom sheet on phones) (<dialog class="atlas-drawer">).
+- **Notes:** Modal: <dialog class="atlas-drawer">. Non-modal: <aside popover class="atlas-drawer">. Never write left/right, use data-side. Choosing (Which overlay?): Is it a side task that should keep the page in view, such as filters or details? -> Drawer (bottom sheet on phones) (<dialog class="atlas-drawer">).
 - **Related:** dialog, popover
 
 Basic:
@@ -2392,7 +2392,7 @@ Text link with a retained underline, hover and visited options, subtle and inver
 - **API:** attributes `data-variant`, `data-visited`
 - **Do:** Use descriptive text ("View statement"); Warn about new tabs with the icon and the hidden text; Keep data-visited for long lists of visited links
 - **Don't:** Use "click here"; Remove the underline; Use a link for an action
-- **Notes:** Apply class only where global a styling is not enough. Choosing (Which button?): Does it go to another page or location? → Link (<a class="atlas-link" href="...">).
+- **Notes:** Apply class only where global a styling is not enough. Choosing (Which button?): Does it go to another page or location? -> Link (<a class="atlas-link" href="...">).
 - **Related:** button, breadcrumb
 
 Basic:
@@ -2418,7 +2418,7 @@ Action menu (menu button) on popover with roving focus, typeahead, submenus and 
 - **API:** attributes `data-atlas-value (item)`, `data-atlas-keep-open (item)`, `data-atlas-placement`; cssHooks `--atlas-menu-min-inline-size`, `--atlas-menu-max-inline-size`
 - **Do:** Use for commands that act on something; Use verbs for labels; Nest submenus inside their parent menu element
 - **Don't:** Use for navigation (use navbar disclosure); Put form fields inside; Nest more than two levels
-- **Notes:** Trigger: aria-haspopup=menu aria-controls=id popovertarget=id. Items: <button role=menuitem class=atlas-menu__item>. Listen for atlas:select. Choosing (Which overlay?): Is it a short list of actions on one object? → Menu (<div class="atlas-menu" role="menu" popover="auto">).
+- **Notes:** Trigger: aria-haspopup=menu aria-controls=id popovertarget=id. Items: <button role=menuitem class=atlas-menu__item>. Listen for atlas:select. Choosing (Which overlay?): Is it a short list of actions on one object? -> Menu (<div class="atlas-menu" role="menu" popover="auto">).
 - **Related:** popover, toolbar, navbar
 
 Basic:
@@ -2526,7 +2526,7 @@ Site header with links, per-item disclosure submenus, a megamenu panel and a mob
 - **API:** attributes `data-sticky`; cssHooks `--atlas-layout-sticky-offset (set by JS on <html>; the CSS turns it into scroll-padding-block-start)`
 - **Do:** Mark the current page with aria-current; Keep the Help slot in the same place on every page
 - **Don't:** Use role=menu or menubar; Nest submenus deeper than one level
-- **Notes:** Sub-lists use button aria-expanded + aria-controls. Nav links are <a href>. Megamenu trigger: button.atlas-navbar__link with aria-expanded and aria-controls pointing at the megamenu panel id. Mobile drawer: toggle aria-controls points at the drawer id; nested groups use button.atlas-navbar__drawer-trigger with aria-controls. Choosing (Which navigation?): Otherwise → Navbar, for a few top-level sections (<header class="atlas-navbar">).
+- **Notes:** Sub-lists use button aria-expanded + aria-controls. Nav links are <a href>. Megamenu trigger: button.atlas-navbar__link with aria-expanded and aria-controls pointing at the megamenu panel id. Mobile drawer: toggle aria-controls points at the drawer id; nested groups use button.atlas-navbar__drawer-trigger with aria-controls. Choosing (Which navigation?): Otherwise -> Navbar, for a few top-level sections (<header class="atlas-navbar">).
 - **Related:** sidenav, skip-link, menu
 
 Basic:
@@ -2605,7 +2605,7 @@ Page navigation of links or buttons with aria-current on the current page. Optio
 - **API:** attributes `data-atlas-page (button)`, `data-atlas-total (root)`, `data-atlas-nav (prev/next buttons)`
 - **Do:** Use real links for server paging; Label prev and next
 - **Don't:** Use infinite scroll as the only option; Show every page number of a long set
-- **Notes:** aria-current=page on current. Machine contract: the current page carries aria-current="page", every page control has a name ("Page 2"), and data-atlas-total gives the page count when the component pages client-side. Choosing (Which navigation?): Are they paging through results? → Pagination (<nav class="atlas-pagination">).
+- **Notes:** aria-current=page on current. Machine contract: the current page carries aria-current="page", every page control has a name ("Page 2"), and data-atlas-total gives the page count when the component pages client-side. Choosing (Which navigation?): Are they paging through results? -> Pagination (<nav class="atlas-pagination">).
 - **Related:** breadcrumb, link
 
 Basic:
@@ -2640,7 +2640,7 @@ Anchored panel on native popover: Esc and light dismiss for free, JS positioner 
 - **API:** attributes `data-atlas-placement`, `data-atlas-align`, `data-atlas-match-width`, `data-atlas-focus="first"`, `data-atlas-positioning`, `data-atlas-close`; cssHooks `--atlas-popover-max-inline-size`, `--atlas-popover-padding`
 - **Do:** Put interactive content here (links, buttons, small forms); Keep it short
 - **Don't:** Use for hover-only hints (tooltip); Use for blocking decisions (dialog)
-- **Notes:** Needs an id and a trigger with popovertarget. Do not set position/top/left yourself. Choosing (Which overlay?): Does it hold interactive content anchored to a control? → Popover (<div class="atlas-popover" popover="auto">).
+- **Notes:** Needs an id and a trigger with popovertarget. Do not set position/top/left yourself. Choosing (Which overlay?): Does it hold interactive content anchored to a control? -> Popover (<div class="atlas-popover" popover="auto">).
 - **Related:** tooltip, toggletip, menu, dialog
 
 Basic:
@@ -2671,7 +2671,7 @@ Progress bar: native <progress> when determinate, role=progressbar div when inde
 - **API:** attributes `data-size`, `data-tone`; cssHooks `--atlas-progress-value (div form)`
 - **Do:** Always show a text label; Use determinate when you know the percentage
 - **Don't:** Rely on colour to show state; Announce every percent change
-- **Notes:** Use native <progress> for determinate. Indeterminate uses the div form. Machine contract: native <progress> or role=progressbar with aria-valuenow (omitted when indeterminate); the percentage is also text. Choosing (How do I tell the user something?): Is something loading or running? → Skeleton for known layout, spinner for short waits, progress for long ones (<div class="atlas-progress">).
+- **Notes:** Use native <progress> for determinate. Indeterminate uses the div form. Machine contract: native <progress> or role=progressbar with aria-valuenow (omitted when indeterminate); the percentage is also text. Choosing (How do I tell the user something?): Is something loading or running? -> Skeleton for known layout, spinner for short waits, progress for long ones (<div class="atlas-progress">).
 - **Related:** spinner, skeleton
 
 Basic:
@@ -2730,7 +2730,7 @@ Vertical navigation of links with collapsible groups and an optional icon rail. 
 - **API:** attributes `data-state`, `data-sticky`; cssHooks `--atlas-sidenav-inline-size`
 - **Do:** Keep labels short; Use one level of grouping
 - **Don't:** Hide labels without a tooltip or accessible text; Use role=menu
-- **Notes:** Wrap label text in .atlas-sidenav__label so the rail can hide it. Choosing (Which navigation?): Main navigation in an app with many sections? → Side navigation (<nav class="atlas-sidenav">).
+- **Notes:** Wrap label text in .atlas-sidenav__label so the rail can hide it. Choosing (Which navigation?): Main navigation in an app with many sections? -> Side navigation (<nav class="atlas-sidenav">).
 - **Related:** navbar, tabs, tree-view
 
 Basic:
@@ -2855,7 +2855,7 @@ Wizard progress as an ordered list. State uses marker shape and text, not colour
 - **API:** attributes `data-orientation`, `data-state`, `data-variant`, `data-atlas-value (step button)`, `aria-current`, `aria-controls`; properties `atlasStepper.step`; methods `atlasStepper.goTo(indexOrValue)`; cssHooks `--atlas-stepper-bg`
 - **Do:** Prefill data from earlier steps; Let users go back to completed steps; Use a button in each step with aria-controls pointing at its panel, and hidden on the others
 - **Don't:** Use colour as the only state cue; Use for tab-like content; Put role="tablist" or role="tab" on the stepper; Use a stepper for peer views (use tabs)
-- **Notes:** aria-current="step" on the active li; data-state is complete, current or upcoming. Wizard variant: data-variant="wizard" on the ol, buttons with class atlas-stepper__link, id and aria-controls; panels are .atlas-stepper__panel with hidden on inactive ones. The JS enhancer switches panels on click and arrow keys, updates aria-current and data-state, and announces the step. Choosing (Which navigation?): Are they moving through steps in order? → Stepper (<ol class="atlas-stepper">).
+- **Notes:** aria-current="step" on the active li; data-state is complete, current or upcoming. Wizard variant: data-variant="wizard" on the ol, buttons with class atlas-stepper__link, id and aria-controls; panels are .atlas-stepper__panel with hidden on inactive ones. The JS enhancer switches panels on click and arrow keys, updates aria-current and data-state, and announces the step. Choosing (Which navigation?): Are they moving through steps in order? -> Stepper (<ol class="atlas-stepper">).
 - **Related:** tabs, breadcrumb
 
 Basic:
@@ -2884,7 +2884,7 @@ Tabs (APG): roving focus, automatic or manual activation, arrow keys, vertical o
 - **API:** attributes `data-atlas-activation`, `data-atlas-value (tab)`, `data-atlas-closable (tab)`
 - **Do:** Keep labels short and unique; Use for peer views of the same object
 - **Don't:** Use for step flows (stepper); Use for site navigation (links)
-- **Notes:** Tablist needs aria-label. Hide inactive panels with the hidden attribute. Choosing (Which navigation?): Are they switching panels on the same page? → Tabs (<div class="atlas-tabs">).
+- **Notes:** Tablist needs aria-label. Hide inactive panels with the hidden attribute. Choosing (Which navigation?): Are they switching panels on the same page? -> Tabs (<div class="atlas-tabs">).
 - **Related:** accordion, stepper, sidenav
 
 Basic:
@@ -2918,7 +2918,7 @@ Transient status message. Announced via live regions, pauses on hover and focus,
 - **API:** attributes `data-position`, `data-atlas-label-dismiss`, `data-atlas-label-toast-region`; methods `toast(message, {tone, title, duration, action, dismissible, id}) -> {el, dismiss}`; cssHooks `--atlas-toast-max-inline-size`
 - **Do:** Use for confirmation of something the user just did; Keep messages under two lines
 - **Don't:** Use for errors users must fix (alert or error-summary); Put the only copy of an action in a toast
-- **Notes:** Call toast(message, {tone}); do not build markup by hand. Messages are text only (no HTML). Choosing (How do I tell the user something?): Is it a short confirmation that needs no action? → Toast (Atlas.toast('Saved.', { tone: 'success' })).
+- **Notes:** Call toast(message, {tone}); do not build markup by hand. Messages are text only (no HTML). Choosing (How do I tell the user something?): Is it a short confirmation that needs no action? -> Toast (Atlas.toast('Saved.', { tone: 'success' })).
 - **Related:** alert, banner
 
 Basic:
@@ -2985,7 +2985,7 @@ Info button that opens a short status message. Works for touch, keyboard and scr
 - **API:** attributes `data-atlas-placement`; cssHooks `--atlas-toggletip-max-inline-size`
 - **Do:** Keep to one or two sentences; Label the trigger with its subject
 - **Don't:** Put forms or long content inside (popover); Use for hover-only hints (tooltip)
-- **Notes:** Trigger needs a descriptive aria-label. Content is plain text only. Choosing (Which overlay?): Is it help text that must also work on touch? → Toggletip (<span class="atlas-toggletip">).
+- **Notes:** Trigger needs a descriptive aria-label. Content is plain text only. Choosing (Which overlay?): Is it help text that must also work on touch? -> Toggletip (<span class="atlas-toggletip">).
 - **Related:** tooltip, popover
 
 Basic:
@@ -3043,7 +3043,7 @@ Short text description for a control on hover and keyboard focus. Dismissible, h
 - **API:** attributes `data-atlas-placement`, `data-atlas-align`, `data-atlas-tooltip (alternative to aria-describedby)`; cssHooks `--atlas-tooltip-max-inline-size`
 - **Do:** Keep to a short phrase or one sentence; Make the same text available elsewhere if it is essential
 - **Don't:** Put links or buttons inside; Rely on it for essential instructions
-- **Notes:** Trigger gets aria-describedby=tooltip id. Tooltip needs role=tooltip and popover="manual". Choosing (Which overlay?): Otherwise → Tooltip, for a hint on an icon button or truncated text only (<div class="atlas-tooltip" role="tooltip" popover="manual">).
+- **Notes:** Trigger gets aria-describedby=tooltip id. Tooltip needs role=tooltip and popover="manual". Choosing (Which overlay?): Otherwise -> Tooltip, for a hint on an icon button or truncated text only (<div class="atlas-tooltip" role="tooltip" popover="manual">).
 - **Related:** toggletip, popover
 
 Basic:
@@ -3465,7 +3465,7 @@ Surface that groups related content with at most one primary action. Variants ou
 - **Accessibility:** Article with heading; stretched link; roles article; min target 24px: the title link's hit area is the whole card; controls in __actions keep their own. Only the title link stretches (single tab stop) Other controls go in __actions (positioned above the link) Link focus ring is drawn on the card Exposed to machines: <time datetime> in the meta row, and the title heading names the card.
 - **Do:** Put the meta row in the header for a date, author or read time; Set data-interactive only when the whole card opens one destination through one link or button; Keep any second control in __actions so it stays separately clickable above the stretched target; Use data-variant="inverse" for one featured card on a light page, and pair its actions with data-variant="inverse" buttons
 - **Don't:** Make the whole card an <a> or add role=link or a click handler to the article; Nest several competing links or put role=tablist anywhere on a card; Use inverse on every card in a grid; use a section with data-surface="inverse" for a whole dark band
-- **Notes:** Title link carries the primary action; add data-interactive when the whole surface should open it. Without data-interactive a card is a static surface and a title link stays a normal inline link. data-interactive with no title control stretches the only link or button in __actions. The meta row sits inside the header above or below the title: date, author, read time. Inverse is the emphasis variant on a dark surface in a light page; text and focus tokens flip with the theme. Machine contract: dates in the meta row sit in <time datetime>, and the title is a real heading so an agent reads the card as a titled block. Choosing (How do I show records?): Are items visual, with images or rich summaries? → Cards in a grid (<div class="atlas-grid" data-cols="3">).
+- **Notes:** Title link carries the primary action; add data-interactive when the whole surface should open it. Without data-interactive a card is a static surface and a title link stays a normal inline link. data-interactive with no title control stretches the only link or button in __actions. The meta row sits inside the header above or below the title: date, author, read time. Inverse is the emphasis variant on a dark surface in a light page; text and focus tokens flip with the theme. Machine contract: dates in the meta row sit in <time datetime>, and the title is a real heading so an agent reads the card as a titled block. Choosing (How do I show records?): Are items visual, with images or rich summaries? -> Cards in a grid (<div class="atlas-grid" data-cols="3">).
 - **Related:** list, stat
 
 Outlined, raised and filled variants:
@@ -3619,7 +3619,7 @@ Interactive grid: roving focus, sort, selection, inline edit and keyboard-access
 - **API:** attributes `selectable=none\|single\|multiple`, `page-size`, `resizable`, `resize-step`, `sort=manual`, `data-atlas-sortable`, `data-atlas-editable`, `data-atlas-resizable`, `data-atlas-key`, `data-atlas-width`, `data-atlas-id`; properties `selectable`, `pageSize`, `selectedRows`; methods `focusCell(row,col)`, `sort(key,direction)`, `refresh()`; cssHooks `--atlas-data-grid-max-block-size`, `--atlas-data-grid-min-col`
 - **Do:** Start from a valid <table> with caption or aria-label; Give row checkboxes their own labels
 - **Don't:** Use for read-only data (use table); Stack grid cells into cards on mobile
-- **Notes:** Register with Atlas.define() or initDataGrid(). th[data-atlas-sortable] sorts; sort=manual for server-side. td[data-atlas-editable] enables inline edit. Machine contract: cells hold their text, sortable columns carry data-atlas-key with aria-sort on the sorted header, and dates use <time datetime>. Choosing (How do I show records?): Do people edit cells or move through them like a spreadsheet? → Data grid (<atlas-data-grid>).
+- **Notes:** Register with Atlas.define() or initDataGrid(). th[data-atlas-sortable] sorts; sort=manual for server-side. td[data-atlas-editable] enables inline edit. Machine contract: cells hold their text, sortable columns carry data-atlas-key with aria-sort on the sorted header, and dates use <time datetime>. Choosing (How do I show records?): Do people edit cells or move through them like a spreadsheet? -> Data grid (<atlas-data-grid>).
 - **Related:** table, checkbox
 
 Selectable, sortable, editable and resizable (rows from datasets/team.json):
@@ -3681,7 +3681,7 @@ Term and description pairs. Side by side when the container is wide, stacked whe
 - **Accessibility:** Description list; min target exempt when inline in text: a link inside a description is text; the list adds no target. Groups are <div> wrappers inside <dl> Mark LTR values (Account, phone) with dir=ltr Exposed to machines: term and definition pairs from dt and dd, and <time datetime> for dates.
 - **Do:** Wrap each dt/dd in a div group
 - **Don't:** Use for form layout
-- **Notes:** Container query switches layout at 30rem. data-layout=stacked forces stacking. Machine contract: every label is a <dt> and its value the <dd> after it, and dates are <time datetime>. Choosing (How do I show records?): Is it the details of one record? → Description list (<dl class="atlas-description-list">).
+- **Notes:** Container query switches layout at 30rem. data-layout=stacked forces stacking. Machine contract: every label is a <dt> and its value the <dd> after it, and dates are <time datetime>. Choosing (How do I show records?): Is it the details of one record? -> Description list (<dl class="atlas-description-list">).
 - **Related:** list, stat
 
 Details that sit side by side when there is room and stack when there is not:
@@ -3740,7 +3740,7 @@ Heading, short reason and one primary action for a blank area. [See it live](ind
 - **Accessibility:** Labelled section; min target 24px on the action link (min-block-size); a button action keeps its own 24px (44px coarse). Illustration is decorative (alt="" / aria-hidden) aria-labelledby title
 - **Do:** Explain why it is empty and what to do
 - **Don't:** Offer more than one primary action
-- **Notes:** Heading level fits the page outline. One primary action only. Choosing (How do I tell the user something?): Is a list empty or a search without results? → Empty state (<section class="atlas-empty-state">).
+- **Notes:** Heading level fits the page outline. One primary action only. Choosing (How do I tell the user something?): Is a list empty or a search without results? -> Empty state (<section class="atlas-empty-state">).
 - **Related:** card, table
 
 Default: icon, heading, reason and one primary action:
@@ -3826,7 +3826,7 @@ Plain, divided or bordered list. Interactive rows are links or buttons that fill
 - **API:** attributes `aria-label`, `aria-labelledby`
 - **Do:** Add role=list on the ul: Safari and VoiceOver drop list semantics when list-style is none; Put one link or button per row so the whole row is a single target; Mark the current page or selected row with aria-current; Use data-variant divided or bordered when rows need separation; Keep the title and meta in separate spans so long titles wrap without pushing the trailing value out
 - **Don't:** Put several buttons inside a row link; Nest interactive controls inside a row link or button; Use a list for tabular data with columns; Rely on colour alone for the current row: keep aria-current and the start bar
-- **Notes:** Always put role="list" on the ul; Safari drops list semantics without it. Default (no data-variant) is an undivided padded list; plain drops the inline padding, divided adds rules, bordered adds an outline and fill. For interactive rows make the a or button the row link class atlas-list__link so the row is one target; aria-current marks the current page or selected row. Choosing (How do I show records?): Otherwise → List (<ul class="atlas-list" role="list">).
+- **Notes:** Always put role="list" on the ul; Safari drops list semantics without it. Default (no data-variant) is an undivided padded list; plain drops the inline padding, divided adds rules, bordered adds an outline and fill. For interactive rows make the a or button the row link class atlas-list__link so the row is one target; aria-current marks the current page or selected row. Choosing (How do I show records?): Otherwise -> List (<ul class="atlas-list" role="list">).
 - **Related:** table, description-list
 
 Plain list:
@@ -3850,7 +3850,7 @@ Video, audio and embedded content in a consistent frame, with captions, transcri
 - **Variants:** `data-ratio` 16-9 / 4-3 / 1-1 / 9-16 / a4
 - **States:** none (`static: the frame has no state of its own; the player inside keeps the browser controls`), ratio (`data-ratio 4-3, 1-1, 9-16 or a4 sets the frame shape; unset is 16 by 9`), audio (`an audio element inside the figure takes the full width without the ratio frame`), transcript (`the transcript is a native details element; open shows the text under the summary at the prose measure`)
 - **Keyboard:** Tab: Move to the player controls; Space: Play or pause (native controls)
-- **Accessibility:** Native media elements; roles figure, group; min target n/a, no Atlas control: the player uses the browser’s own controls. Native controls are keyboard and screen-reader accessible Captions for prerecorded video (1.2.2), transcript for audio (1.2.1) No autoplaying sound (1.4.2) iframe title names the embedded content (4.1.2)
+- **Accessibility:** Native media elements; roles figure, group; min target n/a, no Atlas control: the player uses the browser's own controls. Native controls are keyboard and screen-reader accessible Captions for prerecorded video (1.2.2), transcript for audio (1.2.1) No autoplaying sound (1.4.2) iframe title names the embedded content (4.1.2)
 - **Do:** Keep native controls; Add captions (track kind=captions) to every video with speech; Offer a transcript for audio and video; Give every iframe a title; Use preload="none" for media that may not be played
 - **Don't:** Autoplay with sound; Use object or embed when an iframe or img will do; Use image maps (map, area) for navigation: use links or buttons over the image; Use canvas for text, controls or anything a person must read or click: use HTML; Use param or keygen: both are obsolete. Pass settings in the URL or data attributes
 - **Notes:** Ratio applies to the frame (video, iframe, object, embed). Audio sits outside the frame. List several source elements: the browser plays the first it supports. Image maps: every area needs its own alt text, and coordinates match the rendered image size.
@@ -4095,7 +4095,7 @@ Semantic <table> with caption, scope headers, optional sort, sticky header and r
 - **API:** attributes `data-atlas-sort="manual"`, `data-atlas-sort-value (td)`, `data-atlas-key (th)`; cssHooks `--atlas-table-max-block-size`
 - **Do:** Give every table a caption; Use th[scope] for headers
 - **Don't:** Layout with tables; Put sort state on the button instead of th
-- **Notes:** aria-sort goes on th, button inside. data-atlas-sort-value makes sorting locale-safe. data-align=end on numeric cells. Machine contract: dates sit in <time datetime> with an ISO 8601 value, sortable headers carry aria-sort, and every number keeps its currency or unit in the header or the cell text. Choosing (How do I show records?): Do they compare many records across columns? → Table (<table class="atlas-table">).
+- **Notes:** aria-sort goes on th, button inside. data-atlas-sort-value makes sorting locale-safe. data-align=end on numeric cells. Machine contract: dates sit in <time datetime> with an ISO 8601 value, sortable headers carry aria-sort, and every number keeps its currency or unit in the header or the cell text. Choosing (How do I show records?): Do they compare many records across columns? -> Table (<table class="atlas-table">).
 - **Related:** data-grid, list, pagination
 
 Sortable columns, numbers end-aligned:
@@ -4159,7 +4159,7 @@ Chronological ordered list with decorative markers and <time> values. [See it li
 - **Accessibility:** Ordered list; roles list; min target n/a, not interactive. Marker is aria-hidden; state must also be in text aria-current=step Exposed to machines: <time datetime> per event and the status word as text.
 - **Do:** Keep DOM in chronological order; Use <time datetime>
 - **Don't:** Convey state by marker colour only
-- **Notes:** aria-current="step" marks the current item. Machine contract: each event carries <time datetime> for its date and its status word as text; the tone attribute names the meaning. Choosing (How do I show records?): Is it events over time? → Timeline (<ol class="atlas-timeline" role="list">).
+- **Notes:** aria-current="step" marks the current item. Machine contract: each event carries <time datetime> for its date and its status word as text; the tone attribute names the meaning. Choosing (How do I show records?): Is it events over time? -> Timeline (<ol class="atlas-timeline" role="list">).
 - **Related:** list, stepper
 
 Order history with tones and a current step (events from datasets/events.json):
@@ -4347,11 +4347,11 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 2.83: Tokens
+# Atlas Design 2.84: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
-Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
+Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live browser](index.html)
 
 ## Contents
 1. Primitive colours
@@ -4912,7 +4912,7 @@ Each role is a composite of `family`, `size`, `weight`, `leading` and `tracking`
 
 | Class | Attributes | What it does |
 |---|---|---|
-| `atlas-type-display, atlas-type-display-2xl, atlas-type-display-xl, atlas-type-display-md, atlas-type-body-xl, atlas-type-h1, atlas-type-h2, atlas-type-h3, atlas-type-h4, atlas-type-h5, atlas-type-h6, atlas-type-body, atlas-type-body-lg, atlas-type-body-sm, atlas-type-label, atlas-type-label-lg, atlas-type-caption, atlas-type-overline, atlas-type-code, atlas-type-code-lg, atlas-type-button, atlas-type-button-sm, atlas-type-input, atlas-type-helper, atlas-type-link, atlas-type-tab, atlas-type-tooltip, atlas-type-badge, atlas-type-stat, atlas-type-quote, atlas-type-legal` |  | Text size, line height and tracking: display (fluid), display-2xl, display-xl, display-md, body-xl, h1–h6 (h5 and h6 Inter 600), body, body-sm, label, label-lg, caption, overline, code, code-lg, button, button-sm, input, helper, link, tab, tooltip, badge, stat, quote, legal. |
+| `atlas-type-display, atlas-type-display-2xl, atlas-type-display-xl, atlas-type-display-md, atlas-type-body-xl, atlas-type-h1, atlas-type-h2, atlas-type-h3, atlas-type-h4, atlas-type-h5, atlas-type-h6, atlas-type-body, atlas-type-body-lg, atlas-type-body-sm, atlas-type-label, atlas-type-label-lg, atlas-type-caption, atlas-type-overline, atlas-type-code, atlas-type-code-lg, atlas-type-button, atlas-type-button-sm, atlas-type-input, atlas-type-helper, atlas-type-link, atlas-type-tab, atlas-type-tooltip, atlas-type-badge, atlas-type-stat, atlas-type-quote, atlas-type-legal` |  | Text size, line height and tracking: display (fluid), display-2xl, display-xl, display-md, body-xl, h1-h6 (h5 and h6 Inter 600), body, body-sm, label, label-lg, caption, overline, code, code-lg, button, button-sm, input, helper, link, tab, tooltip, badge, stat, quote, legal. |
 | `atlas-balance, atlas-pretty, atlas-break-word, atlas-small-caps` |  | Line wrapping and letterforms. |
 | `atlas-writing-vertical, atlas-text-upright` |  | Vertical text for East Asian copy or narrow headers. |
 | `atlas-hidden, atlas-truncate, atlas-clamp-2, atlas-clamp-3, atlas-nowrap, atlas-tabular, atlas-text-start, atlas-text-center, atlas-text-end` |  | Visibility, truncation, tabular numbers and text alignment helpers. |
@@ -4995,18 +4995,18 @@ In your own CSS use `--atlas-density-space-*` for padding, margin and gap, so yo
 | Token | Compact | Comfortable | Spacious | Use | Status |
 |---|---|---|---|---|---|
 | `--atlas-density-scale` | `0.75` | `1` | `1.25` | Density multiplier: 0.75 compact, 1 comfortable, 1.25 spacious; every density-space token multiplies a spacing step by it. |  |
-| `--atlas-density-gap-control` | `0.5rem × density scale` (Atlas calc expression: {space.px8} * {density.scale}) | `0.5rem × density scale` (Atlas calc expression: {space.px8} * {density.scale}) | `0.5rem × density scale` (Atlas calc expression: {space.px8} * {density.scale}) | Gap between adjacent controls in a row, such as buttons or inline fields. Used by alert, alert-dialog, banner, bottom-sheet, button, captcha, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour. |  |
-| `--atlas-density-control-padding-x` | `0.75rem × density scale` (Atlas calc expression: {space.px12} * {density.scale}) | `0.75rem × density scale` (Atlas calc expression: {space.px12} * {density.scale}) | `0.75rem × density scale` (Atlas calc expression: {space.px12} * {density.scale}) | Inline padding inside buttons, fields and other controls; scales their horizontal breathing room with density. Used by button, calendar, code-block, combobox, context-menu, data-grid, date-picker, date-range, divider, field, file-upload, filter-pills, list, menu, menubar, navigation-rail, number-field, password-field, search-field, segmented-control, select, sidenav, table, tabs, tag-input, text-field, textarea, time-picker and toggle-button. |  |
-| `--atlas-density-gap-stack` | `0.75rem × density scale` (Atlas calc expression: {space.px12} * {density.scale}) | `0.75rem × density scale` (Atlas calc expression: {space.px12} * {density.scale}) | `0.75rem × density scale` (Atlas calc expression: {space.px12} * {density.scale}) | Gap between stacked blocks, and padding inside compact containers such as menu items and tags. Used by color-picker, description-list, field, file-upload and radio-group. |  |
-| `--atlas-density-gap-field` | `1rem × density scale` (Atlas calc expression: {space.px16} * {density.scale}) | `1rem × density scale` (Atlas calc expression: {space.px16} * {density.scale}) | `1rem × density scale` (Atlas calc expression: {space.px16} * {density.scale}) | Gap between form fields, and padding inside cards and panels. Used by captcha, color-picker and field. |  |
-| `--atlas-density-gap-section` | `2rem × density scale` (Atlas calc expression: {space.px32} * {density.scale}) | `2rem × density scale` (Atlas calc expression: {space.px32} * {density.scale}) | `2rem × density scale` (Atlas calc expression: {space.px32} * {density.scale}) | Gap between page sections and major regions. Used by layout primitives and page-header. |  |
-| `--atlas-density-row-height` | `2.75rem × density scale` (Atlas calc expression: {space.px44} * {density.scale}) | `2.75rem × density scale` (Atlas calc expression: {space.px44} * {density.scale}) | `2.75rem × density scale` (Atlas calc expression: {space.px44} * {density.scale}) | Block size of a table, data-grid or list row. Used by data-grid, file-upload, list and table. |  |
+| `--atlas-density-gap-control` | `0.5rem x density scale` (Atlas calc expression: {space.px8} * {density.scale}) | `0.5rem x density scale` (Atlas calc expression: {space.px8} * {density.scale}) | `0.5rem x density scale` (Atlas calc expression: {space.px8} * {density.scale}) | Gap between adjacent controls in a row, such as buttons or inline fields. Used by alert, alert-dialog, banner, bottom-sheet, button, captcha, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour. |  |
+| `--atlas-density-control-padding-x` | `0.75rem x density scale` (Atlas calc expression: {space.px12} * {density.scale}) | `0.75rem x density scale` (Atlas calc expression: {space.px12} * {density.scale}) | `0.75rem x density scale` (Atlas calc expression: {space.px12} * {density.scale}) | Inline padding inside buttons, fields and other controls; scales their horizontal breathing room with density. Used by button, calendar, code-block, combobox, context-menu, data-grid, date-picker, date-range, divider, field, file-upload, filter-pills, list, menu, menubar, navigation-rail, number-field, password-field, search-field, segmented-control, select, sidenav, table, tabs, tag-input, text-field, textarea, time-picker and toggle-button. |  |
+| `--atlas-density-gap-stack` | `0.75rem x density scale` (Atlas calc expression: {space.px12} * {density.scale}) | `0.75rem x density scale` (Atlas calc expression: {space.px12} * {density.scale}) | `0.75rem x density scale` (Atlas calc expression: {space.px12} * {density.scale}) | Gap between stacked blocks, and padding inside compact containers such as menu items and tags. Used by color-picker, description-list, field, file-upload and radio-group. |  |
+| `--atlas-density-gap-field` | `1rem x density scale` (Atlas calc expression: {space.px16} * {density.scale}) | `1rem x density scale` (Atlas calc expression: {space.px16} * {density.scale}) | `1rem x density scale` (Atlas calc expression: {space.px16} * {density.scale}) | Gap between form fields, and padding inside cards and panels. Used by captcha, color-picker and field. |  |
+| `--atlas-density-gap-section` | `2rem x density scale` (Atlas calc expression: {space.px32} * {density.scale}) | `2rem x density scale` (Atlas calc expression: {space.px32} * {density.scale}) | `2rem x density scale` (Atlas calc expression: {space.px32} * {density.scale}) | Gap between page sections and major regions. Used by layout primitives and page-header. |  |
+| `--atlas-density-row-height` | `2.75rem x density scale` (Atlas calc expression: {space.px44} * {density.scale}) | `2.75rem x density scale` (Atlas calc expression: {space.px44} * {density.scale}) | `2.75rem x density scale` (Atlas calc expression: {space.px44} * {density.scale}) | Block size of a table, data-grid or list row. Used by data-grid, file-upload, list and table. |  |
 
 Density spacing steps (`--atlas-density-space-*`):
 
 | Token | Value | Refers to | Use | Status |
 |---|---|---|---|---|
-| `--atlas-density-space-0` | `0px × density scale` | Atlas calc expression (`{space.0} * {density.scale}`) | 0 spacing step scaled by density: Zero spacing step: no padding, margin or gap. |  |
+| `--atlas-density-space-0` | `0px x density scale` | Atlas calc expression (`{space.0} * {density.scale}`) | 0 spacing step scaled by density: Zero spacing step: no padding, margin or gap. |  |
 | `--atlas-density-space-1` | `0.25rem * 1` | `--atlas-density-space-px4` | Deprecated alias of density.space.px4. Use density.space.px4. | Deprecated |
 | `--atlas-density-space-2` | `0.5rem * 1` | `--atlas-density-space-px8` | Deprecated alias of density.space.px8. Use density.space.px8. | Deprecated |
 | `--atlas-density-space-3` | `0.75rem * 1` | `--atlas-density-space-px12` | Deprecated alias of density.space.px12. Use density.space.px12. | Deprecated |
@@ -5022,24 +5022,24 @@ Density spacing steps (`--atlas-density-space-*`):
 | `--atlas-density-space-20` | `5rem * 1` | `--atlas-density-space-px80` | Deprecated alias of density.space.px80. Use density.space.px80. | Deprecated |
 | `--atlas-density-space-24` | `6rem * 1` | `--atlas-density-space-px96` | Deprecated alias of density.space.px96. Use density.space.px96. | Deprecated |
 | `--atlas-density-space-32` | `8rem * 1` | `--atlas-density-space-px128` | Deprecated alias of density.space.px128. Use density.space.px128. | Deprecated |
-| `--atlas-density-space-px4` | `0.25rem × density scale` | Atlas calc expression (`{space.px4} * {density.scale}`) | 0.25rem spacing step scaled by density: Tight inline gaps and small inner padding. |  |
-| `--atlas-density-space-px8` | `0.5rem × density scale` | Atlas calc expression (`{space.px8} * {density.scale}`) | 0.5rem spacing step scaled by density: Standard small gaps and control padding. |  |
-| `--atlas-density-space-px12` | `0.75rem × density scale` | Atlas calc expression (`{space.px12} * {density.scale}`) | 0.75rem spacing step scaled by density: Medium gaps inside panels and forms. |  |
-| `--atlas-density-space-px16` | `1rem × density scale` | Atlas calc expression (`{space.px16} * {density.scale}`) | 1rem spacing step scaled by density: Default padding and block gaps. |  |
-| `--atlas-density-space-px20` | `1.25rem × density scale` | Atlas calc expression (`{space.px20} * {density.scale}`) | 1.25rem spacing step scaled by density: Roomy panel padding and gaps. |  |
-| `--atlas-density-space-px24` | `1.5rem × density scale` | Atlas calc expression (`{space.px24} * {density.scale}`) | 1.5rem spacing step scaled by density: Large padding and section gaps. |  |
-| `--atlas-density-space-px28` | `1.75rem × density scale` | Atlas calc expression (`{space.px28} * {density.scale}`) | 1.75rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet. |  |
-| `--atlas-density-space-px32` | `2rem × density scale` | Atlas calc expression (`{space.px32} * {density.scale}`) | 2rem spacing step scaled by density: Large layout gaps and section spacing. |  |
-| `--atlas-density-space-px40` | `2.5rem × density scale` | Atlas calc expression (`{space.px40} * {density.scale}`) | 2.5rem spacing step scaled by density: Layout shell padding and large gaps. |  |
-| `--atlas-density-space-px48` | `3rem × density scale` | Atlas calc expression (`{space.px48} * {density.scale}`) | 3rem spacing step scaled by density: Section and banner spacing. |  |
-| `--atlas-density-space-px56` | `3.5rem × density scale` | Atlas calc expression (`{space.px56} * {density.scale}`) | 3.5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet. |  |
-| `--atlas-density-space-px64` | `4rem × density scale` | Atlas calc expression (`{space.px64} * {density.scale}`) | 4rem spacing step scaled by density: Large layout spacing and empty-state padding. |  |
-| `--atlas-density-space-px80` | `5rem × density scale` | Atlas calc expression (`{space.px80} * {density.scale}`) | 5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet. |  |
-| `--atlas-density-space-px96` | `6rem × density scale` | Atlas calc expression (`{space.px96} * {density.scale}`) | 6rem spacing step scaled by density: Floating action button clearance. |  |
-| `--atlas-density-space-px128` | `8rem × density scale` | Atlas calc expression (`{space.px128} * {density.scale}`) | 8rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet. |  |
-| `--atlas-density-space-px2` | `0.125rem × density scale` | Atlas calc expression (`{space.px2} * {density.scale}`) | 0.125rem spacing step scaled by density: Hairline gaps and field inner offsets. |  |
-| `--atlas-density-space-px6` | `0.375rem × density scale` | Atlas calc expression (`{space.px6} * {density.scale}`) | 0.375rem spacing step scaled by density: Icon-to-label gaps and compact padding. |  |
-| `--atlas-density-space-px10` | `0.625rem × density scale` | Atlas calc expression (`{space.px10} * {density.scale}`) | 0.625rem spacing step scaled by density: Compact badges and menu item padding. |  |
+| `--atlas-density-space-px4` | `0.25rem x density scale` | Atlas calc expression (`{space.px4} * {density.scale}`) | 0.25rem spacing step scaled by density: Tight inline gaps and small inner padding. |  |
+| `--atlas-density-space-px8` | `0.5rem x density scale` | Atlas calc expression (`{space.px8} * {density.scale}`) | 0.5rem spacing step scaled by density: Standard small gaps and control padding. |  |
+| `--atlas-density-space-px12` | `0.75rem x density scale` | Atlas calc expression (`{space.px12} * {density.scale}`) | 0.75rem spacing step scaled by density: Medium gaps inside panels and forms. |  |
+| `--atlas-density-space-px16` | `1rem x density scale` | Atlas calc expression (`{space.px16} * {density.scale}`) | 1rem spacing step scaled by density: Default padding and block gaps. |  |
+| `--atlas-density-space-px20` | `1.25rem x density scale` | Atlas calc expression (`{space.px20} * {density.scale}`) | 1.25rem spacing step scaled by density: Roomy panel padding and gaps. |  |
+| `--atlas-density-space-px24` | `1.5rem x density scale` | Atlas calc expression (`{space.px24} * {density.scale}`) | 1.5rem spacing step scaled by density: Large padding and section gaps. |  |
+| `--atlas-density-space-px28` | `1.75rem x density scale` | Atlas calc expression (`{space.px28} * {density.scale}`) | 1.75rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet. |  |
+| `--atlas-density-space-px32` | `2rem x density scale` | Atlas calc expression (`{space.px32} * {density.scale}`) | 2rem spacing step scaled by density: Large layout gaps and section spacing. |  |
+| `--atlas-density-space-px40` | `2.5rem x density scale` | Atlas calc expression (`{space.px40} * {density.scale}`) | 2.5rem spacing step scaled by density: Layout shell padding and large gaps. |  |
+| `--atlas-density-space-px48` | `3rem x density scale` | Atlas calc expression (`{space.px48} * {density.scale}`) | 3rem spacing step scaled by density: Section and banner spacing. |  |
+| `--atlas-density-space-px56` | `3.5rem x density scale` | Atlas calc expression (`{space.px56} * {density.scale}`) | 3.5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet. |  |
+| `--atlas-density-space-px64` | `4rem x density scale` | Atlas calc expression (`{space.px64} * {density.scale}`) | 4rem spacing step scaled by density: Large layout spacing and empty-state padding. |  |
+| `--atlas-density-space-px80` | `5rem x density scale` | Atlas calc expression (`{space.px80} * {density.scale}`) | 5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet. |  |
+| `--atlas-density-space-px96` | `6rem x density scale` | Atlas calc expression (`{space.px96} * {density.scale}`) | 6rem spacing step scaled by density: Floating action button clearance. |  |
+| `--atlas-density-space-px128` | `8rem x density scale` | Atlas calc expression (`{space.px128} * {density.scale}`) | 8rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet. |  |
+| `--atlas-density-space-px2` | `0.125rem x density scale` | Atlas calc expression (`{space.px2} * {density.scale}`) | 0.125rem spacing step scaled by density: Hairline gaps and field inner offsets. |  |
+| `--atlas-density-space-px6` | `0.375rem x density scale` | Atlas calc expression (`{space.px6} * {density.scale}`) | 0.375rem spacing step scaled by density: Icon-to-label gaps and compact padding. |  |
+| `--atlas-density-space-px10` | `0.625rem x density scale` | Atlas calc expression (`{space.px10} * {density.scale}`) | 0.625rem spacing step scaled by density: Compact badges and menu item padding. |  |
 | `--atlas-density-space-0-5` | `0.125rem * 1` | `--atlas-density-space-px2` | Deprecated alias of density.space.px2. Use density.space.px2. | Deprecated |
 | `--atlas-density-space-1-5` | `0.375rem * 1` | `--atlas-density-space-px6` | Deprecated alias of density.space.px6. Use density.space.px6. | Deprecated |
 | `--atlas-density-space-2-5` | `0.625rem * 1` | `--atlas-density-space-px10` | Deprecated alias of density.space.px10. Use density.space.px10. | Deprecated |
@@ -5094,9 +5094,9 @@ Border widths:
 
 ```html
 <div class="atlas-grid" data-cols="3" data-gap="4">
-  <div class="atlas-stack" data-gap="2"><div class="atlas-box" data-pad="4" style="border: var(--atlas-border-default) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-control)"></div><span class="atlas-type-caption atlas-color-secondary">thin · <code>--atlas-border-default</code></span></div>
-  <div class="atlas-stack" data-gap="2"><div class="atlas-box" data-pad="4" style="border: var(--atlas-border-emphasis) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-control)"></div><span class="atlas-type-caption atlas-color-secondary">medium · <code>--atlas-border-emphasis</code></span></div>
-  <div class="atlas-stack" data-gap="2"><div class="atlas-box" data-pad="4" style="border: var(--atlas-border-heavy) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-control)"></div><span class="atlas-type-caption atlas-color-secondary">thick · <code>--atlas-border-heavy</code></span></div>
+  <div class="atlas-stack" data-gap="2"><div class="atlas-box" data-pad="4" style="border: var(--atlas-border-default) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-control)"></div><span class="atlas-type-caption atlas-color-secondary">thin - <code>--atlas-border-default</code></span></div>
+  <div class="atlas-stack" data-gap="2"><div class="atlas-box" data-pad="4" style="border: var(--atlas-border-emphasis) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-control)"></div><span class="atlas-type-caption atlas-color-secondary">medium - <code>--atlas-border-emphasis</code></span></div>
+  <div class="atlas-stack" data-gap="2"><div class="atlas-box" data-pad="4" style="border: var(--atlas-border-heavy) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-control)"></div><span class="atlas-type-caption atlas-color-secondary">thick - <code>--atlas-border-heavy</code></span></div>
 </div>
 ```
 
@@ -5298,11 +5298,11 @@ Durations: press Play:
 ```html
 <div class="atlas-stack" data-gap="3" data-fx-motion>
 <div><button type="button" class="atlas-button" data-variant="secondary" data-fx-play aria-pressed="false">Play</button></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Instant · <code>--atlas-motion-duration-instant</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-instant) var(--atlas-motion-easing-standard)"></span></div></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Quick · <code>--atlas-motion-duration-fast</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard)"></span></div></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Normal · <code>--atlas-motion-duration-base</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard)"></span></div></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Gentle · <code>--atlas-motion-duration-base</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard)"></span></div></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Expressive · <code>--atlas-motion-duration-slow</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-slow) var(--atlas-motion-easing-standard)"></span></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Instant - <code>--atlas-motion-duration-instant</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-instant) var(--atlas-motion-easing-standard)"></span></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Quick - <code>--atlas-motion-duration-fast</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard)"></span></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Normal - <code>--atlas-motion-duration-base</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard)"></span></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Gentle - <code>--atlas-motion-duration-base</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard)"></span></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Expressive - <code>--atlas-motion-duration-slow</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-slow) var(--atlas-motion-easing-standard)"></span></div></div>
 </div>
 <script>
   document.querySelectorAll("[data-fx-play]:not([data-fx-bound])").forEach((b) => b.setAttribute("data-fx-bound", "") || b.addEventListener("click", () => {
@@ -5321,9 +5321,9 @@ Easing: the same duration, different curves:
 ```html
 <div class="atlas-stack" data-gap="3" data-fx-motion>
 <div><button type="button" class="atlas-button" data-variant="secondary" data-fx-play aria-pressed="false">Play</button></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Enter: arrives fast, settles · <code>--atlas-motion-easing-decelerate</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-decelerate)"></span></div></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Move: on-screen changes · <code>--atlas-motion-easing-standard</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard)"></span></div></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Linear: progress only · <code>--atlas-motion-easing-linear</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-linear)"></span></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Enter: arrives fast, settles - <code>--atlas-motion-easing-decelerate</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-decelerate)"></span></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Move: on-screen changes - <code>--atlas-motion-easing-standard</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard)"></span></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Linear: progress only - <code>--atlas-motion-easing-linear</code></span><div data-fx-track style="position: relative; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)"><span data-fx-dot style="position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-base) var(--atlas-motion-easing-linear)"></span></div></div>
 </div>
 <script>
   document.querySelectorAll("[data-fx-play]:not([data-fx-bound])").forEach((b) => b.setAttribute("data-fx-bound", "") || b.addEventListener("click", () => {
@@ -5514,25 +5514,25 @@ Container widths (wider ones are cut at this preview's edge):
 
 ```html
 <div class="atlas-stack" data-gap="3">
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Prose · <code>--atlas-container-prose</code></span><div style="inline-size: var(--atlas-container-prose); max-inline-size: 100%; block-size: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)"></div></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Narrow · <code>--atlas-container-md</code></span><div style="inline-size: var(--atlas-container-md); max-inline-size: 100%; block-size: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)"></div></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Form · <code>--atlas-container-sm</code></span><div style="inline-size: var(--atlas-container-sm); max-inline-size: 100%; block-size: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)"></div></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Content · <code>--atlas-container-lg</code></span><div style="inline-size: var(--atlas-container-lg); max-inline-size: 100%; block-size: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)"></div></div>
-  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Page · <code>--atlas-container-xl</code></span><div style="inline-size: var(--atlas-container-xl); max-inline-size: 100%; block-size: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)"></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Prose - <code>--atlas-container-prose</code></span><div style="inline-size: var(--atlas-container-prose); max-inline-size: 100%; block-size: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)"></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Narrow - <code>--atlas-container-md</code></span><div style="inline-size: var(--atlas-container-md); max-inline-size: 100%; block-size: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)"></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Form - <code>--atlas-container-sm</code></span><div style="inline-size: var(--atlas-container-sm); max-inline-size: 100%; block-size: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)"></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Content - <code>--atlas-container-lg</code></span><div style="inline-size: var(--atlas-container-lg); max-inline-size: 100%; block-size: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)"></div></div>
+  <div class="atlas-stack" data-gap="1"><span class="atlas-type-caption atlas-color-secondary">Page - <code>--atlas-container-xl</code></span><div style="inline-size: var(--atlas-container-xl); max-inline-size: 100%; block-size: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)"></div></div>
 </div>
 ```
 
 Breakpoints: resize the window:
 
 ```html
-<p>This window is <span class="atlas-type-label" data-fx-vw>…</span> wide: <span class="atlas-badge" data-tone="brand" data-fx-bp>…</span></p>
+<p>This window is <span class="atlas-type-label" data-fx-vw>...</span> wide: <span class="atlas-badge" data-tone="brand" data-fx-bp>...</span></p>
 <ol class="atlas-list" role="list" data-fx-bps></ol>
 <script>
   (() => {
     const cs = getComputedStyle(document.documentElement);
     const names = ["sm", "md", "lg", "xl", "2xl"], rows = names.map((n) => [n, parseFloat(cs.getPropertyValue("--atlas-container-" + n)) * 16]);
     const list = document.querySelector("[data-fx-bps]");
-    list.innerHTML = rows.map(([n, v]) => `<li class="atlas-list__item" data-bp="${n}"><span class="atlas-list__main"><span class="atlas-list__title">${v}px</span><span class="atlas-list__meta">breakpoint.${n} · ${v / 16}rem and wider · --atlas-container-${n}</span></span></li>`).join("");
+    list.innerHTML = rows.map(([n, v]) => `<li class="atlas-list__item" data-bp="${n}"><span class="atlas-list__main"><span class="atlas-list__title">${v}px</span><span class="atlas-list__meta">breakpoint.${n} - ${v / 16}rem and wider - --atlas-container-${n}</span></span></li>`).join("");
     const show = () => {
       if (!list.isConnected) { removeEventListener("resize", show); return; }
       const w = innerWidth, cur = rows.filter(([, v]) => w >= v).pop();
@@ -5617,7 +5617,7 @@ Balanced columns for a long list:
 | `atlas-grid` | data-cols 1, 2, 3, 4, 6, 8, 12; data-gap | Responsive grid: auto-fit columns, or fixed columns from 1 to 12. |
 | `atlas-sidebar-layout, atlas-switcher, atlas-center, atlas-cover, atlas-frame, atlas-box` | data-gap, data-pad | Further layout primitives. |
 | `atlas-columns` | data-count 2, 3, 4; data-rule; data-gap | Long lists flow into balanced columns; headings and data-span="all" cross all columns. |
-| `atlas-grid children` | data-span 2–12, full; data-row-span 2; grid data-flow="dense", data-rows="equal" | Span columns or rows and pack small items into gaps; a span wider than the row folds to full width. |
+| `atlas-grid children` | data-span 2-12, full; data-row-span 2; grid data-flow="dense", data-rows="equal" | Span columns or rows and pack small items into gaps; a span wider than the row folds to full width. |
 | `atlas-isolate` |  | Keeps z-index values inside the element. |
 | `atlas-object-cover, atlas-object-contain, atlas-object-top, atlas-object-bottom` |  | How an image or video fills a fixed box. |
 | `atlas-scroll-fade` | data-axis="block" | Fades the edges of a scrolling row or column. |
@@ -5649,8 +5649,8 @@ Target sizes:
 
 ```html
 <div class="atlas-cluster" data-gap="6" data-align="end">
-  <div class="atlas-stack" data-gap="2"><div style="inline-size: var(--atlas-size-icon-lg); block-size: var(--atlas-size-icon-lg); border: var(--atlas-border-emphasis) dashed var(--atlas-color-border-brand); border-radius: var(--atlas-radius-inner)"></div><span class="atlas-type-caption atlas-color-secondary">Minimum, 24px · <code>--atlas-size-icon-lg</code></span></div>
-  <div class="atlas-stack" data-gap="2"><div style="inline-size: var(--atlas-size-tap-target); block-size: var(--atlas-size-tap-target); border: var(--atlas-border-emphasis) dashed var(--atlas-color-border-brand); border-radius: var(--atlas-radius-inner)"></div><span class="atlas-type-caption atlas-color-secondary">Touch, 44px · <code>--atlas-size-tap-target</code></span></div>
+  <div class="atlas-stack" data-gap="2"><div style="inline-size: var(--atlas-size-icon-lg); block-size: var(--atlas-size-icon-lg); border: var(--atlas-border-emphasis) dashed var(--atlas-color-border-brand); border-radius: var(--atlas-radius-inner)"></div><span class="atlas-type-caption atlas-color-secondary">Minimum, 24px - <code>--atlas-size-icon-lg</code></span></div>
+  <div class="atlas-stack" data-gap="2"><div style="inline-size: var(--atlas-size-tap-target); block-size: var(--atlas-size-tap-target); border: var(--atlas-border-emphasis) dashed var(--atlas-color-border-brand); border-radius: var(--atlas-radius-inner)"></div><span class="atlas-type-caption atlas-color-secondary">Touch, 44px - <code>--atlas-size-tap-target</code></span></div>
 </div>
 <p class="atlas-type-body-sm atlas-color-secondary">Every control is at least the minimum; on a touch screen, controls grow to the touch size.</p>
 ```
@@ -5660,7 +5660,7 @@ Opacity:
 ```html
 <div class="atlas-grid" data-cols="2" data-gap="4">
   <div class="atlas-stack" data-gap="2"><div style="block-size: var(--atlas-density-space-px48); border-radius: var(--atlas-radius-control); background: var(--atlas-color-action-primary-bg)"></div><span class="atlas-type-caption atlas-color-secondary">Full, for comparison</span></div>
-  <div class="atlas-stack" data-gap="2"><div style="block-size: var(--atlas-density-space-px48); border-radius: var(--atlas-radius-control); background: var(--atlas-color-action-primary-bg); opacity: var(--atlas-state-disabled)"></div><span class="atlas-type-caption atlas-color-secondary">disabled · <code>--atlas-state-disabled</code></span></div>
+  <div class="atlas-stack" data-gap="2"><div style="block-size: var(--atlas-density-space-px48); border-radius: var(--atlas-radius-control); background: var(--atlas-color-action-primary-bg); opacity: var(--atlas-state-disabled)"></div><span class="atlas-type-caption atlas-color-secondary">disabled - <code>--atlas-state-disabled</code></span></div>
 </div>
 ```
 
@@ -6147,7 +6147,7 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-calendar-day-bg-hover` | `--atlas-color-bg-active` | `#dbdee1` | Calendar day hover fill; also used inside the date-picker dialog so both read the same. |
 | `--atlas-component-calendar-day-bg-selected` | `--atlas-color-action-primary-bg` | `#05588c` | Selected day and option fill. |
 | `--atlas-component-calendar-day-text-selected` | `--atlas-color-action-primary-text` | `#ffffff` | Selected day text and check ink. |
-| `--atlas-component-calendar-day-border-today` | `--atlas-color-border-strong` | `#70757b` | Outline on today’s day cell. |
+| `--atlas-component-calendar-day-border-today` | `--atlas-color-border-strong` | `#70757b` | Outline on today's day cell. |
 | `--atlas-component-calendar-day-text-disabled` | `--atlas-color-text-disabled` | `#41464a` | Disabled day text. |
 
 ### color-picker
@@ -7536,11 +7536,11 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 2.83: Accessibility
+# Atlas Design 2.84: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
-Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
+Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live browser](index.html)
 
 ## Accessibility
 
@@ -7857,15 +7857,15 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 2.83: Governance
+# Atlas Design 2.84: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
-Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
+Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live browser](index.html)
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.83 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.84 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7933,15 +7933,15 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 2.83: Platforms
+# Atlas Design 2.84: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
-Overview · Components · Tokens · Accessibility · Governance · Platforms · [Live browser](index.html)
+Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live browser](index.html)
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 2.83, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 2.84, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

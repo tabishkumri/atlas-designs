@@ -8,8 +8,8 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 
 | Path | What it is |
 |---|---|
-| `index.html`, `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml` | Generated docs site and machine-readable surface. The build writes no Markdown files; the documents are rendered in memory for `llms-full.txt` only. |
-| `_core/build.mjs` | The build: regenerates tokens, stylesheet, script, data, contracts, platform exports, docs HTML and llms files, then runs every check. Fails on stale output or a broken rule. |
+| `index.html`, `ai/llms.txt`, `ai/llms-full.txt`, `robots.txt`, `sitemap.xml` | Generated docs site and machine-readable surface. The build writes no Markdown files; the documents are rendered in memory for `llms-full.txt` only. |
+| `_core/build.mjs` | The build: regenerates tokens, stylesheet, script, data, contracts, platform exports, docs HTML and the ai/ llms files, then runs every check. Fails on stale output or a broken rule. |
 | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js` | The product: stylesheet, script (assembled from `_core/src/*.js` in filename order) and component specs, examples and guides. |
 | `_core/primitives.json`, `_core/semantics.json`, `_core/component-tokens.json`, `_core/contrast-high.json` | Three-tier tokens in DTCG 2025.10 typed format, high-contrast overrides, all build-checked. |
 | `_core/agent-interaction.json`, `_core/feedback.json` | Agent interaction patterns (`atlas.agent/1`) and feedback cue tokens (`atlas.feedback/1`). |
@@ -18,7 +18,7 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 | `_core/contracts/` | One generated contract per component, `index.json`, `schema.json` and validator fixtures. |
 | `_core/schemas/`, `_core/dtcg-schema.mjs` | Vendored DTCG 2025.10 JSON Schema with source and SHA-256 in `_core/schemas/README.md`, its validator and good/bad fixtures. |
 | `_core/fixtures/lifecycle/`, `_core/lifecycle.mjs`, `_core/lifecycle-proof.mjs` | Token lifecycle fixtures and enforcement proof. |
-| `_core/docs/` | The three build-enforced audit records: `css-audit.md`, `primitive-audit.md`, `semantic-audit.md` (also included in `llms-full.txt`). |
+| `_core/docs/` | The three build-enforced audit records: `css-audit.md`, `primitive-audit.md`, `semantic-audit.md` (also included in `ai/llms-full.txt`). |
 | `_core/src/`, `_core/assets/fonts/` | Script sections and the bundled ABeeZee and Inter font files with their licences. |
 | `_core/mcp/` | The Atlas MCP server (`server.mjs`, `core.mjs`, `manifest.json`) for AI tools and agents: stdio JSON-RPC with tools, resources and prompts for components, tokens, contracts, rules and HTML validation. Proof: `_core/mcp-proof.mjs`. |
 | `_core/smoke.mjs`, `_core/a11y.mjs`, `_core/visual.mjs`, `_core/headless-proof.mjs`, `_core/crawl.mjs`, `_core/validate.mjs` | Proof scripts: route and width smoke, axe-core accessibility, screenshot comparison, headless primitives, live-site crawl and the HTML/contract validator. |

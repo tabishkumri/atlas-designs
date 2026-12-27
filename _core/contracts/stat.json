@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "stat",
   "version": "1.0.0",
-  "atlas": "2.83",
+  "atlas": "2.84",
   "status": "stable",
   "description": "KPI with label, value and an optional delta that is always written out in words.",
   "root": {

@@ -38205,6 +38205,11 @@ window.ATLAS_DATA = {
    "version": "2.83",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.83: the blank band between the header and the Overview title is gone: on Overview the main column starts at the header (no top padding) and the hero begins at the top of main with a tighter top padding (24px, 16px on phones), so the title sits directly under the header. The On this page list now marks the section on screen in bold with aria-current=location and updates as the reader scrolls (and immediately on click). Playwright now guards both: the overview geometry check (main and hero start at the header, nothing between header and title) and the visual suite adds overview screenshots at 390 and 768 as well as 1280. Smoke proofs overview-band-283, toc-active-283."
+  },
+  {
+   "version": "2.84",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.84: the AI docs move into their own ai/ folder. llms.txt and llms-full.txt are now generated at ai/llms.txt and ai/llms-full.txt, out of the human footer and off the site root; the footer links are removed, the meta description, feature list, README, kit README and kit contents, the MCP docs resources and the crawl version read-back all point at ai/. Both files are normalised to plain punctuation and a build guard fails on control, bidi or replacement characters, so junk cannot ship. Smoke proofs footer-ai-284, ai-llms-284, ai-full-284, root-llms-284."
   }
  ],
  "colorPalettes": {

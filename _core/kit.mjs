@@ -89,7 +89,7 @@ const index = `<!doctype html>
 <body>
 <h1>Atlas Design, v${version}</h1>
 <p>Start with <a href="README.md">README.md</a>: what each file is, the asset links, the class rules, tokens and quick examples. The portable kit carries the stylesheet, the script, the specs and the tokens, with every component rendered in <a href="components.html">components.html</a> in numbered order. Open it directly, no server needed.</p>
-<p>For an AI agent: <code>llms.txt</code> is a short index of the system and <code>llms-full.txt</code> carries the documentation in full. <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a></p>
+<p>For an AI agent: <code>ai/llms.txt</code> is a short index of the system and <code>ai/llms-full.txt</code> carries the documentation in full. <a href="ai/llms.txt">ai/llms.txt</a> · <a href="ai/llms-full.txt">ai/llms-full.txt</a></p>
 <h2>${flat.length} components</h2>
 <ol>${flat.map(({ n, p }) => `<li><a href="components.html#c${n}">${p.name}</a></li>`).join('')}</ol>
 </body>
@@ -124,8 +124,8 @@ The offline copy of Atlas Design: the stylesheet, the script, the data and the t
 - \`_core/visual.mjs\`: Playwright screenshot check of key routes against a visual-baselines folder (run with \`--update\` to create or refresh baselines; not needed to use Atlas).
 - \`_core/headless-proof.mjs\`: Playwright proof of the headless primitives in Chromium, Firefox and WebKit: keyboard, ARIA, state, events, idempotency and teardown per controller with reduced motion emulated (not needed to use Atlas).
 - \`_external/platforms/\`: generated token exports for the other surfaces: \`_external/platforms/swift/AtlasTokens.swift\` (SwiftUI and UIKit), \`_external/platforms/kotlin/AtlasTokens.kt\` (Jetpack Compose), \`_external/platforms/flutter/atlas_tokens.dart\`, \`_external/platforms/react-native/atlas-tokens.ts\`, \`_external/platforms/email/atlas-email.css\` with its value table, \`_external/platforms/embedded/atlas-embedded-palette.json\` and \`_external/platforms/voice/atlas-voice-tokens.json\`, the resolved \`_external/platforms/atlas-tokens.resolved.json\` and \`_external/platforms/MANIFEST.json\`. Each native platform folder carries a compact contract for all 116 components under \`contracts/\` (with \`index.json\` and \`schema.json\`), six starter primitives under \`primitives/\` (Button, TextField, Card, Alert, Badge, Switch per platform) and a \`README.md\`; the platform matrix is in \`llms-full.txt\`. Native contract files to open: _external/platforms/swift/contracts/index.json, _external/platforms/swift/contracts/schema.json, _external/platforms/swift/primitives/AtlasButton.swift, _external/platforms/kotlin/contracts/button.json, _external/platforms/voice/atlas-voice-tokens.json, _external/platforms/embedded/atlas-embedded-palette.json.
-- \`llms.txt\`: a short index of the documentation for an AI assistant.
-- \`llms-full.txt\`: the full documentation in one file: rules, tokens, every component and foundation, accessibility, the AI contract and branding.
+- \`ai/llms.txt\`: a short index of the documentation for an AI assistant.
+- \`ai/llms-full.txt\`: the full documentation in one file: rules, tokens, every component and foundation, accessibility, the AI contract and branding.
 - \`_core/assets/fonts/\`: ABeeZee (display and headings, weight 400) and Inter (body and UI, variable 400 to 700), each with its SIL Open Font License.
 
 ## Use Atlas on a page
@@ -172,12 +172,12 @@ A minimal page:
 
 - Use only Atlas classes, \`data-*\` attributes and \`--atlas-*\` tokens that exist in \`_core/atlas.css\`. Never invent a class or add another framework (Tailwind, Bootstrap, or any other CSS or UI library).
 - Variants and sizes are \`data-*\` attributes (\`data-variant\`, \`data-size\`, \`data-tone\`). State is ARIA or native: \`aria-pressed\`, \`aria-expanded\`, \`aria-invalid="true"\`, \`disabled\`.
-- Copy a component's canonical markup from \`components.html\` or \`llms-full.txt\` and change only text, values, ids and links.
+- Copy a component's canonical markup from \`components.html\` or \`ai/llms-full.txt\` and change only text, values, ids and links.
 - Style with semantic tokens only; never hard-code a colour, space, radius, shadow or font, and never add an inline \`style\` or \`!important\`.
 - Project CSS belongs in \`_core/brands.css\` inside \`@layer atlas.overrides\`, using semantic tokens only, and never restyles a component class.
 - Every page has one \`h1\`, \`header\`, \`main\` and \`footer\` landmarks, a skip link, a label on every field, and headings in order.
 
-The full rules, and the checks to run before returning markup, are in \`llms-full.txt\`.
+The full rules, and the checks to run before returning markup, are in \`ai/llms-full.txt\`.
 
 ## Tokens
 
@@ -185,7 +185,7 @@ The full rules, and the checks to run before returning markup, are in \`llms-ful
 
 ## Going further
 
-\`_core/data/countries.json\` holds all 195 countries the combobox examples draw from. \`llms-full.txt\` is the full documentation in one file and \`llms.txt\` is the short index that links to it, to the documents, the contracts and the live site.
+\`_core/data/countries.json\` holds all 195 countries the combobox examples draw from. \`ai/llms-full.txt\` is the full documentation in one file and \`ai/llms.txt\` is the short index that links to it, to the documents, the contracts and the live site.
 
 ## MCP server
 
@@ -242,8 +242,8 @@ const files = [
   ...contractFiles,
   ...platformFiles,
   ...assetExtras,
-  ['llms.txt', fs.readFileSync(path.join(root, 'llms.txt'), 'utf8')],
-  ['llms-full.txt', fs.readFileSync(path.join(root, 'llms-full.txt'), 'utf8')],
+  ['ai/llms.txt', fs.readFileSync(path.join(root, 'ai/llms.txt'), 'utf8')],
+  ['ai/llms-full.txt', fs.readFileSync(path.join(root, 'ai/llms-full.txt'), 'utf8')],
   ...fontFiles,
 ];
 
@@ -255,7 +255,7 @@ const files = [
   if (!map.has('README.md')) problems.push('README.md is missing from the kit');
   else {
     const rd = String(map.get('README.md'));
-    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'llms.txt', 'llms-full.txt', '_core/component-tokens.json', '_core/agent-interaction.json', '_core/feedback.json', '_core/schemas/dtcg-2025.10.json', '_core/dtcg-schema.mjs', '_core/contracts/index.json', '_core/validate.mjs', '_core/a11y.mjs', '_core/visual.mjs', '_core/headless-proof.mjs', '_core/mcp/server.mjs', '_core/mcp/manifest.json', '_external/platforms/MANIFEST.json', '_external/platforms/swift/AtlasTokens.swift', '_external/platforms/swift/contracts/index.json', '_external/platforms/swift/contracts/schema.json', '_external/platforms/swift/primitives/AtlasButton.swift', '_external/platforms/kotlin/contracts/button.json', '_external/platforms/voice/atlas-voice-tokens.json', '_external/platforms/embedded/atlas-embedded-palette.json', '_external/platforms/email/atlas-email.css']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
+    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'ai/llms.txt', 'ai/llms-full.txt', '_core/component-tokens.json', '_core/agent-interaction.json', '_core/feedback.json', '_core/schemas/dtcg-2025.10.json', '_core/dtcg-schema.mjs', '_core/contracts/index.json', '_core/validate.mjs', '_core/a11y.mjs', '_core/visual.mjs', '_core/headless-proof.mjs', '_core/mcp/server.mjs', '_core/mcp/manifest.json', '_external/platforms/MANIFEST.json', '_external/platforms/swift/AtlasTokens.swift', '_external/platforms/swift/contracts/index.json', '_external/platforms/swift/contracts/schema.json', '_external/platforms/swift/primitives/AtlasButton.swift', '_external/platforms/kotlin/contracts/button.json', '_external/platforms/voice/atlas-voice-tokens.json', '_external/platforms/embedded/atlas-embedded-palette.json', '_external/platforms/email/atlas-email.css']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
   }
   for (const f of fontFiles) if (!f[1] || !f[1].length) problems.push(`empty font file ${f[0]}`);
   if (!fontFiles.length) problems.push('the kit has no font files');

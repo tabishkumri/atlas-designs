@@ -9,7 +9,7 @@
  *   - every internal link and asset URL answers 2xx; internal hash links point at a real route
  *   - every JSON-LD block parses and carries @context and @type, and the route breadcrumb exists
  *   - exactly one h1 per route, and every route has a unique, non-empty meta title
- *   - version read-back: llms.txt, the index atlas-version meta and atlas.js carry the released version
+ *   - version read-back: ai/llms.txt, the index atlas-version meta and atlas.js carry the released version
  *
  *   node _core/crawl.mjs
  *   node _core/crawl.mjs --url https://atlas-designs.tabish-kumri.workers.dev
@@ -57,14 +57,14 @@ const get = async (url) => {
   }
 };
 
-// --- version read-back: llms.txt, index atlas-version meta, atlas.js const version
-const [llms, index, jsFile] = await Promise.all([get(`${BASE}/llms.txt`), get(`${BASE}/`), get(`${BASE}/_core/atlas.js`)]);
+// --- version read-back: ai/llms.txt, index atlas-version meta, atlas.js const version
+const [llms, index, jsFile] = await Promise.all([get(`${BASE}/ai/llms.txt`), get(`${BASE}/`), get(`${BASE}/_core/atlas.js`)]);
 const versionRead = [];
-if (!llms.ok) fail('version', 'llms.txt', `HTTP ${llms.status || llms.error}`);
+if (!llms.ok) fail('version', 'ai/llms.txt', `HTTP ${llms.status || llms.error}`);
 else {
   const m = llms.text.match(/^Version (\d+\.\d+(?:\.\d+)?)/m);
-  if (!m) fail('version', 'llms.txt', 'no "Version X.Y.Z" line');
-  else { versionRead.push('llms.txt ' + m[1]); if (m[1] !== expectVersion) fail('version', 'llms.txt', `reads ${m[1]}, expected ${expectVersion}`); }
+  if (!m) fail('version', 'ai/llms.txt', 'no "Version X.Y.Z" line');
+  else { versionRead.push('ai/llms.txt ' + m[1]); if (m[1] !== expectVersion) fail('version', 'ai/llms.txt', `reads ${m[1]}, expected ${expectVersion}`); }
 }
 if (!index.ok) fail('version', 'index', `HTTP ${index.status || index.error}`);
 else {

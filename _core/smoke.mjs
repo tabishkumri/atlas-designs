@@ -1214,6 +1214,27 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   const t2 = await page.evaluate(() => { const toc = document.querySelector('.ds-toc'); const links = [...toc.querySelectorAll('.ds-toc-link')]; const cur = links.filter((b) => b.hasAttribute('aria-current')); return { idx: cur.length === 1 ? links.indexOf(cur[0]) : -1, n: cur.length }; });
   if (t2.n !== 1 || t2.idx !== 3) { failures += 1; console.log('FAIL toc-active-283 deep: ' + JSON.stringify(t2)); }
 }
+// 2.84: AI docs live in ai/ (llms.txt, llms-full.txt), out of the human footer and the root, clean text.
+{
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(400);
+  const f284 = await page.evaluate(() => ({ llmsLinks: [...document.querySelectorAll('.ds-foot a')].filter((a) => /llms/i.test(a.getAttribute('href') || '')).map((a) => a.getAttribute('href')), links: [...document.querySelectorAll('.ds-foot a')].map((a) => a.getAttribute('href')), meta: (document.querySelector('meta[name="description"]') || {}).content || '' }));
+  if (f284.llmsLinks.length || f284.links.length < 2 || !/ai\/llms\.txt/.test(f284.meta)) { failures += 1; console.log('FAIL footer-ai-284: ' + JSON.stringify(f284)); }
+  const files284 = await page.evaluate(async () => {
+    const out = {};
+    for (const u of ['ai/llms.txt', 'ai/llms-full.txt', 'llms.txt', 'llms-full.txt']) {
+      try { const r = await fetch(u, { cache: 'no-store' }); const t = r.ok ? await r.text() : ''; out[u] = { ok: r.ok, status: r.status, len: t.length, head: t.slice(0, 15), hasFull: t.includes('ai/llms-full.txt'), hasMcp: t.includes('_core/mcp/server.mjs'), bad: /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\ufffd]/.test(t) || /[\u202a-\u202e\u2066-\u2069]/.test(t), moji: /[\u00c3\u00c2][\u0080-\u00bf]|â€|ï¿½/.test(t), nonAscii: [...t].filter((c) => c.codePointAt(0) > 126).length }; } catch (e) { out[u] = { ok: false, err: String(e) }; }
+    }
+    return out;
+  });
+  const a1 = files284['ai/llms.txt'], a2 = files284['ai/llms-full.txt'];
+  if (!a1 || !a1.ok || !a1.head.startsWith('# Atlas Design') || !a1.hasFull || !a1.hasMcp || a1.bad || a1.moji || a1.nonAscii !== 0 || a1.len < 2000) { failures += 1; console.log('FAIL ai-llms-284: ' + JSON.stringify(a1)); }
+  if (!a2 || !a2.ok || !a2.head.startsWith('# Atlas Design') || !a2.hasMcp || a2.bad || a2.moji || a2.len < 100000) { failures += 1; console.log('FAIL ai-full-284: ' + JSON.stringify(a2)); }
+  if (files284['llms.txt'] && files284['llms.txt'].ok) { failures += 1; console.log('FAIL root-llms-284: root llms.txt still served'); }
+  if (files284['llms-full.txt'] && files284['llms-full.txt'].ok) { failures += 1; console.log('FAIL root-full-284: root llms-full.txt still served'); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

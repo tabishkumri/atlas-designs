@@ -1,4 +1,6 @@
-# Atlas Design 2.83 CSS3 audit
+# Atlas Design 2.84 CSS3 audit
+
+**2.84:** site footer drops the two llms links; no stylesheet change.
 
 **2.83:** Overview drops the 48px top padding of the main column and tightens the hero top padding (24px desktop, 16px phone) so the hero starts at the header and no blank band sits between header and page title; the On this page link for the section on screen is bold with aria-current.
 

@@ -646,8 +646,8 @@ NaN
 
   function resourceRead(uri) {
     const u = String(uri || '');
-    if (u === 'atlas://docs/llms.txt') return { contents: [{ uri: u, mimeType: 'text/plain', text: readText(root, 'llms.txt') }] };
-    if (u === 'atlas://docs/llms-full.txt') return { contents: [{ uri: u, mimeType: 'text/plain', text: readText(root, 'llms-full.txt') }] };
+    if (u === 'atlas://docs/llms.txt') return { contents: [{ uri: u, mimeType: 'text/plain', text: readText(root, 'ai/llms.txt') }] };
+    if (u === 'atlas://docs/llms-full.txt') return { contents: [{ uri: u, mimeType: 'text/plain', text: readText(root, 'ai/llms-full.txt') }] };
     if (u === 'atlas://data/components') return { contents: [{ uri: u, mimeType: 'application/json', text: JSON.stringify(listComponents({}), null, 1) }] };
     if (u === 'atlas://data/rules') return { contents: [{ uri: u, mimeType: 'application/json', text: JSON.stringify({ rules: D.guides.rules || [], accessibility: D.guides.accessibility || [], browsers: D.guides.browsers || {} }, null, 1) }] };
     if (u === 'atlas://data/tokens') return { contents: [{ uri: u, mimeType: 'application/json', text: JSON.stringify({ total: allTokens.length, tokens: allTokens.map(tokenSummary) }, null, 1) }] };

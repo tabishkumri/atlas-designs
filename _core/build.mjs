@@ -25,7 +25,7 @@
 //   _core/atlas.data.js  "tokens", "scaleDesc", "brands" and "registry.counts"
 //   _core/brands.css   the block between the atlas:brands markers
 //   _core/contracts/<name>.json and index.json   component contracts generated from the specs
-//   llms.txt, llms-full.txt, sitemap.xml, robots.txt   the machine-readable docs surface (no Markdown files)
+//   ai/llms.txt, ai/llms-full.txt, sitemap.xml, robots.txt   the machine-readable docs surface (no Markdown files)
 //   _external/*   Figma and platform token exports (JSON, CSS and platform code)
 // ==========================================================================
 import fs from 'node:fs';
@@ -2329,7 +2329,12 @@ function checkMachineContract(out) {
     };
     for (const sp of specs) for (const ex of sp.examples || []) checkMachine(`spec ${sp.name} / ${ex.title}`, ex.html);
     for (const pg of PAGE_EX) for (const ex of pg.examples || []) checkMachine(`page ${pg.id} / ${ex.title}`, ex.html);
-    for (const f of ['llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml']) if (!Object.prototype.hasOwnProperty.call(out, f)) fail(`the build does not generate ${f}.`);
+    for (const f of ['ai/llms.txt', 'ai/llms-full.txt', 'robots.txt', 'sitemap.xml']) if (!Object.prototype.hasOwnProperty.call(out, f)) fail(`the build does not generate ${f}.`);
+    for (const f of ['ai/llms.txt', 'ai/llms-full.txt']) {
+      if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\ufffd]/.test(out[f] || '') || /[\u202a-\u202e\u2066-\u2069]/.test(out[f] || '')) fail(`${f}: contains a control, bidi or replacement character; the llms files stay clean plain text.`);
+      if (out[f].includes('\uFFFD')) fail(`${f}: contains a replacement character.`);
+    }
+    for (const old of ['llms.txt', 'llms-full.txt']) if (exists(old)) fail(`${old} still sits at the repo root; the AI docs live in ai/.`);
     if (out['robots.txt'] && !out['robots.txt'].includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) fail('robots.txt: the Sitemap line is missing.');
     for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot']) if (out['robots.txt'] && !out['robots.txt'].includes(`User-agent: ${bot}\nAllow: /`)) fail(`robots.txt: ${bot} is not allowed.`);
     if (out['sitemap.xml']) {
@@ -2340,11 +2345,11 @@ function checkMachineContract(out) {
       for (const id of ['foundations', 'components']) if (!locs.includes(`${SITE_URL}/#${id}`)) fail(`sitemap.xml is missing #${id}.`);
       if (!out['sitemap.xml'].startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail('sitemap.xml: XML declaration missing.');
     }
-    if (out['llms.txt']) {
-      if (!out['llms.txt'].includes('llms-full.txt')) fail('llms.txt: no reference to llms-full.txt.');
-      if (/\.md\b/.test(out['llms.txt'])) fail('llms.txt references a Markdown file; the build emits no Markdown files.');
-      if (!out['llms.txt'].startsWith('# Atlas Design\n\n> ')) fail('llms.txt: expected an H1 and a blockquote summary.');
-      if (!out['llms.txt'].includes('_core/mcp/server.mjs')) fail('llms.txt: the MCP server is not listed.');
+    if (out['ai/llms.txt']) {
+      if (!out['ai/llms.txt'].includes('ai/llms-full.txt')) fail('ai/llms.txt: no reference to ai/llms-full.txt.');
+      if (/\.md\b/.test(out['ai/llms.txt'])) fail('ai/llms.txt references a Markdown file; the build emits no Markdown files.');
+      if (!out['ai/llms.txt'].startsWith('# Atlas Design\n\n> ')) fail('ai/llms.txt: expected an H1 and a blockquote summary.');
+      if (!out['ai/llms.txt'].includes('_core/mcp/server.mjs')) fail('ai/llms.txt: the MCP server is not listed.');
     }
     // Atlas MCP server: the manifest matches the server's tools, prompts and release version.
     {
@@ -2356,7 +2361,7 @@ function checkMachineContract(out) {
       if (mf.entry !== '_core/mcp/server.mjs' || mf.command !== 'node' || !Array.isArray(mf.args) || mf.args[0] !== '_core/mcp/server.mjs') fail('_core/mcp/manifest.json: command, args and entry must run node _core/mcp/server.mjs.');
       for (const f of ['_core/mcp/server.mjs', '_core/mcp/core.mjs', '_core/mcp/manifest.json', '_core/mcp-proof.mjs']) if (!exists(f)) fail(`${f} is missing.`);
       for (const t of MCP_TOOLS) if (!t.description || !t.inputSchema || t.inputSchema.type !== 'object') fail(`_core/mcp/core.mjs tool ${t.name}: description and an object inputSchema are required.`);
-      if (out['llms-full.txt'] && !out['llms-full.txt'].includes('node _core/mcp/server.mjs')) fail('llms-full.txt: the MCP server section is missing.');
+      if (out['ai/llms-full.txt'] && !out['ai/llms-full.txt'].includes('node _core/mcp/server.mjs')) fail('ai/llms-full.txt: the MCP server section is missing.');
       warnings.push(`MCP server checked: ${MCP_TOOLS.length} tools, ${MCP_PROMPTS.length} prompts, manifest matches ${MCP_SERVER_NAME} ${version}`);
     }
     warnings.push(`machine contract checked: ${timesChecked} time elements, ${blocks.length} JSON-LD blocks in index.html`);
@@ -2475,7 +2480,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
 - **Tokens, one value each.** ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens across light, dark, high contrast, density and motion.
-- **Readable by AI agents.** \`llms.txt\`, \`llms-full.txt\` and a machine-readable contract for every component (\`_core/contracts/\`), validated by a zero-dependency validator.
+- **Readable by AI agents.** \`ai/llms.txt\`, \`ai/llms-full.txt\` and a machine-readable contract for every component (\`_core/contracts/\`), validated by a zero-dependency validator.
 - **Headless primitives.** \`Atlas.headless\` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
 - **Free and self-contained.** No framework, no build step, no dependency.
@@ -3017,18 +3022,23 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       const first = list[0];
       return first ? `- [${label}](${SITE}/#c/${first.name}): ${list.length} components` : '';
     }).filter(Boolean).join('\n');
-    out['llms.txt'] = [
+    const asciiLlms = (s) => String(s)
+      .replace(/\u2026/g, '...').replace(/[\u2014\u2013]/g, '-').replace(/\u00b7/g, '-')
+      .replace(/\u2192/g, '->').replace(/\u00d7/g, 'x').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')
+      .replace(/\u21bb/g, 'cycle').replace(/\u00a9/g, '(c)').replace(/\u2264/g, '<=').replace(/\u2265/g, '>=')
+      .replace(/\u00a0/g, ' ').replace(/[\u200b-\u200d\ufeff]/g, '');
+    out['ai/llms.txt'] = asciiLlms([
       '# Atlas Design',
       '',
       `> A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations), rules, examples and contracts.`,
       '',
       `Version ${version}, released ${day}. Live at ${SITE}/.`,
       '',
-      'Read `llms-full.txt` for every document in one file: overview and rules, components, tokens, accessibility, governance and platforms. Pages use Atlas classes only.',
+      'Read `ai/llms-full.txt` for every document in one file: overview and rules, components, tokens, accessibility, governance and platforms. Pages use Atlas classes only.',
       'Tokens use DTCG 2025.10 typed values pinned to version 2025.10. The pure export `_external/tokens/atlas-tokens.dtcg.json` is validated against the vendored official DTCG 2025.10 schema (`_core/schemas/dtcg-2025.10.json`) by the zero-dependency validator `_core/dtcg-schema.mjs` in the build and CI; the build also enforces that no stable semantic or component token depends on an experimental or deprecated primitive in any mode, contrast-high or brand context.',
       '',
       '## Docs',
-      `- [llms-full.txt](${SITE}/llms-full.txt): every document in one file: overview and rules, components, tokens, accessibility, governance and platforms.`,
+      `- [ai/llms-full.txt](${SITE}/ai/llms-full.txt): every document in one file: overview and rules, components, tokens, accessibility, governance and platforms.`,
       `- [Overview](${SITE}/): what Atlas is, how it is built and the rules.`,
       `- [Foundations](${SITE}/#foundations): the foundations with their markup and notes.`,
       `- [Components](${SITE}/#components): every component with its markup, anatomy and notes, and the headless primitives.`,
@@ -3066,9 +3076,9 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '',
       groupLines,
       '',
-    ].join('\n');
+    ].join('\n'));
     const FULL = ['overview', 'components', 'tokens', 'accessibility', 'governance', 'platforms'];
-    out['llms-full.txt'] = tidy(`# Atlas Design ${version}, full documentation\n\n${FULL.map((f) => (docsOut[f] || '').replace(/^<!--[^\n]*-->\n/, '').trim()).join('\n\n---\n\n')}\n`);
+    out['ai/llms-full.txt'] = asciiLlms(tidy(`# Atlas Design ${version}, full documentation\n\n${FULL.map((f) => (docsOut[f] || '').replace(/^<!--[^\n]*-->\n/, '').trim()).join('\n\n---\n\n')}\n`));
     out['robots.txt'] = [
       '# Atlas Design documentation: every page is public and AI crawlers are welcome.',
       'User-agent: *',
