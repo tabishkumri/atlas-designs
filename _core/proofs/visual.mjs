@@ -7,10 +7,10 @@
  * averages 4x4 pixel blocks first so platform font antialiasing does not raise false alarms, then
  * fails a route whose blocks differ beyond the threshold. Baselines are updated only with --update.
  *
- *   node _core/visual.mjs                 # compare against visual-baselines/
- *   node _core/visual.mjs --update        # rewrite the baselines
- *   node _core/visual.mjs --browser chromium --routes button,card
- *   node _core/visual.mjs --threshold 0.02
+ *   node _core/proofs/visual.mjs                 # compare against visual-baselines/
+ *   node _core/proofs/visual.mjs --update        # rewrite the baselines
+ *   node _core/proofs/visual.mjs --browser chromium --routes button,card
+ *   node _core/proofs/visual.mjs --threshold 0.02
  *
  * Exit codes: 0 clean, 1 visual difference or missing baseline, 2 Playwright missing.
  */
@@ -20,7 +20,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const data = fs.readFileSync(path.join(root, '_core/atlas.data.js'), 'utf8');
 const D = JSON.parse(data.slice(data.indexOf('window.ATLAS_DATA = ') + 19, data.lastIndexOf(';')));
 const specNames = new Set(D.specs.map((s) => s.name));
@@ -169,7 +169,7 @@ for (const route of chosen) {
     const name = route + '-' + view.key;
     const file = path.join(dir, name + '.png');
     if (update) { fs.writeFileSync(file, shot); continue; }
-    if (!fs.existsSync(file)) { failures.push(`${name}: missing baseline visual-baselines/${name}.png (run node _core/visual.mjs --update)`); continue; }
+    if (!fs.existsSync(file)) { failures.push(`${name}: missing baseline visual-baselines/${name}.png (run node _core/proofs/visual.mjs --update)`); continue; }
     const res = comparePng(shot, fs.readFileSync(file));
     if (res.sizeDiff) failures.push(`${name}: screenshot size differs from baseline`);
     else if (res.mismatch > threshold) failures.push(`${name}: ${(res.mismatch * 100).toFixed(2)}% of blocks differ (${res.diff}/${res.blocks}), threshold ${(threshold * 100).toFixed(2)}%`);

@@ -1,5 +1,5 @@
 {
- "$description": "Atlas Design primitive tokens: the raw palette and scales in DTCG 2025.10 typed values (colors {colorSpace, components, alpha?}, dimensions {value, unit}, durations {value, unit}, numbers as JSON numbers). The build validates the pure export against the vendored official DTCG 2025.10 schema (_core/schemas/dtcg-2025.10.json). Source of truth: edit here, then run node _core/build.mjs, which writes section 3 of _core/atlas.css and the token list in _core/atlas.data.js. Product code uses semantic tokens, not these.",
+ "$description": "Atlas Design primitive tokens: the raw palette and scales in DTCG 2025.10 typed values (colors {colorSpace, components, alpha?}, dimensions {value, unit}, durations {value, unit}, numbers as JSON numbers). The build validates the pure export against the vendored official DTCG 2025.10 schema (_core/schemas/dtcg-2025.10.json). Source of truth: edit here, then run node _core/build/build.mjs, which writes section 3 of _core/atlas.css and the token list in _core/atlas.data.js. Product code uses semantic tokens, not these.",
  "border": {
   "width": {
    "none": {

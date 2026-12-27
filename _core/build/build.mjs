@@ -2,8 +2,8 @@
 // ==========================================================================
 // Atlas Design build. One small script, no dependencies (Node 22 LTS or later).
 //
-//   node _core/build.mjs           rebuild every generated part, then check the whole system
-//   node _core/build.mjs --check   change nothing; exit 1 if a generated part is stale or a check fails
+//   node _core/build/build.mjs           rebuild every generated part, then check the whole system
+//   node _core/build/build.mjs --check   change nothing; exit 1 if a generated part is stale or a check fails
 //
 // Sources you edit (one place for each fact):
 //   _core/primitives.json, _core/semantics.json   every token (DTCG 2025.10 typed values)
@@ -34,14 +34,14 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { validateHtml } from './validate.mjs';
 import { validateDTCG, SCHEMA_SHA256 } from './dtcg-schema.mjs';
-import { MCP_TOOLS, MCP_PROMPTS, SERVER_NAME as MCP_SERVER_NAME } from './mcp/core.mjs';
+import { MCP_TOOLS, MCP_PROMPTS, SERVER_NAME as MCP_SERVER_NAME } from '../mcp/core.mjs';
 import { checkLifecycle } from './lifecycle.mjs';
 import { buildPlatforms } from './platforms.mjs';
 import { buildNativePlatforms } from './platforms-native.mjs';
 import { governanceDoc, platformsDoc } from './docs-content.mjs';
 
 const CORE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.dirname(CORE);
+const ROOT = path.resolve(CORE, '..', '..');
 const CHECK = process.argv.includes('--check');
 const errors = [];
 const warnings = [];
@@ -56,7 +56,7 @@ function write(p, text) {
   const full = path.join(ROOT, p);
   const old = fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : null;
   if (old === text) return;
-  if (CHECK) { fail(`${p} is out of date. Run: node _core/build.mjs`); return; }
+  if (CHECK) { fail(`${p} is out of date. Run: node _core/build/build.mjs`); return; }
   pending.push([full, text, p]); // written only if every check passes
 }
 // JSON objects put integer-like keys ("0", "50") before the others, which would reorder scales such as
@@ -613,7 +613,7 @@ function tokenSection() {
   const dspace = inSet('densitySpace');
   const motion = inSet('motion');
   const P2 = '    ', P3 = '      ';
-  return `/* Generated from _core/primitives.json, _core/semantics.json and _core/feedback.json by node _core/build.mjs. Edit those files, not this section. */
+  return `/* Generated from _core/primitives.json, _core/semantics.json and _core/feedback.json by node _core/build/build.mjs. Edit those files, not this section. */
 /* Primitives (raw values), semantics (meaning, switched by data-theme), density (data-density) and motion (OS setting). */
 @layer atlas.tokens {
   /* Primitives */
@@ -789,8 +789,8 @@ for (const name of brandNames) {
   const active = brandNames.filter((n) => brandOverrides[n].size);
   const body = active.length
     ? `@layer atlas.overrides {\n${active.map((n) => `  [data-brand="${n}"] {\n${[...brandOverrides[n]].map(([v, raw]) => `    ${v}: ${toCss(raw)};`).join('\n')}\n  }`).join('\n\n')}\n}`
-    : '/* No brand overrides yet. Add one to _core/brands.json (copy "_template"), then run node _core/build.mjs. */';
-  const block = `/* Brands: generated from _core/brands.json by node _core/build.mjs. Do not edit between the markers. */\n${START}\n${body}\n${END}\n`;
+    : '/* No brand overrides yet. Add one to _core/brands.json (copy "_template"), then run node _core/build/build.mjs. */';
+  const block = `/* Brands: generated from _core/brands.json by node _core/build/build.mjs. Do not edit between the markers. */\n${START}\n${body}\n${END}\n`;
   let next;
   if (customCss.includes(START) && customCss.includes(END)) {
     const a = customCss.indexOf(START), z = customCss.indexOf(END) + END.length;
@@ -1525,7 +1525,7 @@ const breakpointConsumers = new Set();
     });
     if (rebuilt !== prelude) edits.push([m.index, m.index + m[0].length, `@media${rebuilt}{`]);
   }
-  if (substituted && CHECK) fail(`_core/atlas.css: ${substituted} @media width(s) disagree with their breakpoint primitive and need substituting. Run: node _core/build.mjs`);
+  if (substituted && CHECK) fail(`_core/atlas.css: ${substituted} @media width(s) disagree with their breakpoint primitive and need substituting. Run: node _core/build/build.mjs`);
   for (const [s, e, rep] of edits.reverse()) css = css.slice(0, s) + rep + css.slice(e);
   // Verify after substitution: every @media width equals a breakpoint value (min-width) or one pixel under it (max-width).
   let stray = 0;
@@ -1751,7 +1751,7 @@ const breakpointConsumers = new Set();
         if (/^(https?:|data:|#|mailto:|tel:|\$\{)/.test(u) || u.startsWith('/')) continue;
         const local = u.split('#')[0].split('?')[0];
         if (!local || ALLOW.has(local)) continue;
-        if (/^dist\/atlas-design-\d+\.\d+\.zip$/.test(local)) continue; // the kit zip itself, built by _core/kit.mjs after the build
+        if (/^dist\/atlas-design-\d+\.\d+\.zip$/.test(local)) continue; // the kit zip itself, built by _core/build/kit.mjs after the build
         checked += 1;
         if (!exists(local) && !exists(path.join('_core', local))) missing.push(local + ' (in ' + where + ')');
       }
@@ -1884,17 +1884,17 @@ const breakpointConsumers = new Set();
   for (const name of hlNames) if (!new RegExp('\\b' + name + ':').test(hlSrc)) fail('_core/src/085g-headless.js: headless.' + name + ' is missing.');
   if (/\bclassName\b|\bclassList\b|\.style\b|setAttribute\(\s*['"]class['"]|setAttribute\(\s*['"]style['"]/.test(hlSrc)) fail('_core/src/085g-headless.js: headless primitives must not set a class or a style.');
   if (!/exports\.headless = headless;/.test(js)) fail('_core/src/086-entry.js: Atlas.headless is not exported.');
-  if (!exists('_core/headless-proof.mjs')) fail('_core/headless-proof.mjs is missing.');
-  if (!/headless-proof\.mjs/.test(read('.github/workflows/ci.yml'))) fail('.github/workflows/ci.yml does not run _core/headless-proof.mjs.');
-  if (!/headless-proof\.mjs/.test(read('README.md'))) fail('README.md does not list _core/headless-proof.mjs.');
+  if (!exists('_core/proofs/headless-proof.mjs')) fail('_core/proofs/headless-proof.mjs is missing.');
+  if (!/headless-proof\.mjs/.test(read('.github/workflows/ci.yml'))) fail('.github/workflows/ci.yml does not run _core/proofs/headless-proof.mjs.');
+  if (!/headless-proof\.mjs/.test(read('README.md'))) fail('README.md does not list _core/proofs/headless-proof.mjs.');
   warnings.push('headless primitives checked: ' + hlNames.length + ' controllers, no styling, proof script and CI wired');
 }
 
 // ------------------------------------------- 7d. live-site crawl
 {
-  if (!exists('_core/crawl.mjs')) fail('_core/crawl.mjs is missing.');
-  if (!/crawl\.mjs/.test(read('README.md'))) fail('README.md does not list _core/crawl.mjs.');
-  warnings.push('live-site crawl checked: _core/crawl.mjs present and named in README.md');
+  if (!exists('_core/proofs/crawl.mjs')) fail('_core/proofs/crawl.mjs is missing.');
+  if (!/crawl\.mjs/.test(read('README.md'))) fail('README.md does not list _core/proofs/crawl.mjs.');
+  warnings.push('live-site crawl checked: _core/proofs/crawl.mjs present and named in README.md');
 }
 
 // ---------------------------------------------------------------- 7e. architectural enforcement and consumer report
@@ -2360,7 +2360,7 @@ function checkMachineContract(out) {
       if (JSON.stringify(mf.tools) !== JSON.stringify(MCP_TOOLS.map((t) => t.name))) fail('_core/mcp/manifest.json: tools do not match MCP_TOOLS in _core/mcp/core.mjs.');
       if (JSON.stringify(mf.prompts) !== JSON.stringify(MCP_PROMPTS.map((p) => p.name))) fail('_core/mcp/manifest.json: prompts do not match MCP_PROMPTS in _core/mcp/core.mjs.');
       if (mf.entry !== '_core/mcp/server.mjs' || mf.command !== 'node' || !Array.isArray(mf.args) || mf.args[0] !== '_core/mcp/server.mjs') fail('_core/mcp/manifest.json: command, args and entry must run node _core/mcp/server.mjs.');
-      for (const f of ['_core/mcp/server.mjs', '_core/mcp/core.mjs', '_core/mcp/manifest.json', '_core/mcp-proof.mjs']) if (!exists(f)) fail(`${f} is missing.`);
+      for (const f of ['_core/mcp/server.mjs', '_core/mcp/core.mjs', '_core/mcp/manifest.json', '_core/proofs/mcp-proof.mjs']) if (!exists(f)) fail(`${f} is missing.`);
       for (const t of MCP_TOOLS) if (!t.description || !t.inputSchema || t.inputSchema.type !== 'object') fail(`_core/mcp/core.mjs tool ${t.name}: description and an object inputSchema are required.`);
       if (out['ai/llms-full.txt'] && !out['ai/llms-full.txt'].includes('node _core/mcp/server.mjs')) fail('ai/llms-full.txt: the MCP server section is missing.');
       warnings.push(`MCP server checked: ${MCP_TOOLS.length} tools, ${MCP_PROMPTS.length} prompts, manifest matches ${MCP_SERVER_NAME} ${version}`);
@@ -2676,7 +2676,7 @@ Total ${consumerReport.total} tokens.
     const calcN = tokens.filter((t) => t.expression && t.expression.type === 'calc').length;
     const clampN = tokens.filter((t) => t.expression && t.expression.type === 'clamp').length;
     const emN = tokens.filter((t) => t.expression && t.expression.type === 'em').length;
-    return `Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $value is a typed 2025.10 value: colours \`{ colorSpace: "srgb", components: [r, g, b], alpha? }\`, dimensions \`{ value, unit: "px" | "rem" }\`, durations \`{ value, unit: "ms" | "s" }\`, numbers and font weights as JSON numbers, cubic-bezier and font-family arrays, and shadow objects; a plain single reference such as \`{space.px16}\` stays a standard DTCG alias string. Atlas metadata lives under \`$extensions.atlas\` (\`cssVar\`, \`modes\`, \`status\`, \`expression\`, \`pattern\`), and every deprecated token also carries the standard \`"$deprecated": true\` beside its Atlas status.\n\nAn Atlas expression such as \`{space.px16} * {density.scale}\`, the clamp on \`font.size.fluid-32-40\`, or the em formula on the tracking primitives is not a 2025.10 $value: it is declared in \`$extensions.atlas.expression { type, formula }\` against a typed fallback in \`$value\` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, compares the emitted CSS declaration of every clamp token with its expression formula so a fluid token cannot be flattened, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under \`$extensions.atlas.modes\` are an Atlas extension: standard DTCG has no modes.\n\nThe interop-safe artifact is \`_external/tokens/atlas-tokens.dtcg.json\`: every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example \`0.75rem\` in compact mode), no expression extension, aliases preserved, and \`$deprecated: true\` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (\`_core/schemas/dtcg-2025.10.json\`, with source and SHA-256 in \`_core/schemas/README.md\`) with the zero-dependency validator \`_core/dtcg-schema.mjs\`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas expression (${calcN} calc, ${clampN} clamp, ${emN} em).`;
+    return `Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $value is a typed 2025.10 value: colours \`{ colorSpace: "srgb", components: [r, g, b], alpha? }\`, dimensions \`{ value, unit: "px" | "rem" }\`, durations \`{ value, unit: "ms" | "s" }\`, numbers and font weights as JSON numbers, cubic-bezier and font-family arrays, and shadow objects; a plain single reference such as \`{space.px16}\` stays a standard DTCG alias string. Atlas metadata lives under \`$extensions.atlas\` (\`cssVar\`, \`modes\`, \`status\`, \`expression\`, \`pattern\`), and every deprecated token also carries the standard \`"$deprecated": true\` beside its Atlas status.\n\nAn Atlas expression such as \`{space.px16} * {density.scale}\`, the clamp on \`font.size.fluid-32-40\`, or the em formula on the tracking primitives is not a 2025.10 $value: it is declared in \`$extensions.atlas.expression { type, formula }\` against a typed fallback in \`$value\` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, compares the emitted CSS declaration of every clamp token with its expression formula so a fluid token cannot be flattened, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under \`$extensions.atlas.modes\` are an Atlas extension: standard DTCG has no modes.\n\nThe interop-safe artifact is \`_external/tokens/atlas-tokens.dtcg.json\`: every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example \`0.75rem\` in compact mode), no expression extension, aliases preserved, and \`$deprecated: true\` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (\`_core/schemas/dtcg-2025.10.json\`, with source and SHA-256 in \`_core/schemas/README.md\`) with the zero-dependency validator \`_core/build/dtcg-schema.mjs\`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas expression (${calcN} calc, ${clampN} clamp, ${emN} em).`;
   };
   S.deprecatedAliases = () => {
     const dep = tokens.filter((t) => t.status === 'deprecated');
@@ -2744,12 +2744,12 @@ ${rows}`;
 | \`_core/contracts/index.json\` | The contract index: name, version, status, root and file for every component. |
 | \`_core/contracts/schema.json\` | JSON Schema 2020-12 for \`atlas.component/1\`. |
 | \`_core/component-tokens.json\` | Tier-3 component tokens for all ${new Set(componentTokens.map((t) => t.component)).size} component specs: plain single-reference DTCG 2025.10 aliases to semantic tokens. |
-| \`_core/schemas/dtcg-2025.10.json\`, \`_core/dtcg-schema.mjs\` | Vendored official DTCG 2025.10 JSON Schema (source and SHA-256 in \`_core/schemas/README.md\`) and the zero-dependency validator: \`node _core/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json\`. The build and CI validate the export and the good and bad fixtures. |
+| \`_core/schemas/dtcg-2025.10.json\`, \`_core/build/dtcg-schema.mjs\` | Vendored official DTCG 2025.10 JSON Schema (source and SHA-256 in \`_core/schemas/README.md\`) and the zero-dependency validator: \`node _core/build/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json\`. The build and CI validate the export and the good and bad fixtures. |
 | \`_external/tokens/atlas-tokens.dtcg.json\` | Pure DTCG 2025.10 interop export of every token: typed values, all Atlas expressions pre-resolved, no expression extension, standard aliases preserved, \`$deprecated: true\` on deprecated tokens; validated against the official schema in build and CI. |
 | \`_core/contrast-high.json\` | High-contrast semantic overrides in light and dark. |
 | \`_core/agent-interaction.json\` | The agent interaction pattern set (\`atlas.agent/1\`). |
-| \`_core/validate.mjs\` | Zero-dependency validator: \`node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
-| \`_core/mcp/server.mjs\`, \`_core/mcp/core.mjs\`, \`_core/mcp/manifest.json\` | The Atlas MCP server (Model Context Protocol, stdio, zero dependencies): tools that read components, contracts, tokens, rules and examples and validate HTML, resources for the docs, data and contracts, and prompts for the Atlas workflow. Run \`node _core/mcp/server.mjs\`; proof \`node _core/mcp-proof.mjs\`. |
+| \`_core/build/validate.mjs\` | Zero-dependency validator: \`node _core/build/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
+| \`_core/mcp/server.mjs\`, \`_core/mcp/core.mjs\`, \`_core/mcp/manifest.json\` | The Atlas MCP server (Model Context Protocol, stdio, zero dependencies): tools that read components, contracts, tokens, rules and examples and validate HTML, resources for the docs, data and contracts, and prompts for the Atlas workflow. Run \`node _core/mcp/server.mjs\`; proof \`node _core/proofs/mcp-proof.mjs\`. |
 | \`_external/platforms/\` | Generated platform exports: Swift, Kotlin, Dart and React Native tokens, plus a compact native contract for every component, index, schema and six starter primitives per native platform (\`{swift,kotlin,flutter,react-native}/contracts/\` and \`primitives/\`, with a README each); email static CSS and tables, embedded palette and notes, voice prompt tokens and patterns, desktop guidance and the resolved JSON; \`MANIFEST.json\` lists each. |
 
 The build regenerates the contracts from \`_core/atlas.data.js\`, runs the drift check (contract fields must match their specs), validates every spec example against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured \`code\`, \`component\`, \`part\`, \`expected\` and \`got\` fields). The JSON output of \`--json\` is a stable consumer shape: \`{ validator, contracts, files, ok, errors }\`.
@@ -2798,7 +2798,7 @@ ${MCP_TOOLS.map((t) => `| \`${t.name}\` | ${cell(t.description)} |`).join('\n')}
 | \`atlas://data/components\`, \`atlas://data/rules\`, \`atlas://data/tokens\` | Component summaries, usage rules and accessibility guidance, and every token. |
 | \`atlas://contracts/index\`, \`atlas://contracts/<name>\` | The contract index and each component's machine contract. |
 
-Prompts: \`use_atlas\` and \`atlas_component_reference\`. The manifest is \`_core/mcp/manifest.json\`; \`node _core/mcp-proof.mjs\` drives the server over stdio and checks the handshake, every tool, resources, prompts, validation and protocol errors.`;
+Prompts: \`use_atlas\` and \`atlas_component_reference\`. The manifest is \`_core/mcp/manifest.json\`; \`node _core/proofs/mcp-proof.mjs\` drives the server over stdio and checks the handshake, every tool, resources, prompts, validation and protocol errors.`;
 
   S.headless = () => {
     const rows = [
@@ -2824,7 +2824,7 @@ tabs.state             // { selected, count }
 tabs.destroy()
 \`\`\`
 
-Every controller emits Atlas events (\`atlas:<name>\`, \`CustomEvent\`, bubbling and composed) from the element it controls. The proof is \`_core/headless-proof.mjs\`, run in Chromium, Firefox and WebKit with reduced motion emulated.`;
+Every controller emits Atlas events (\`atlas:<name>\`, \`CustomEvent\`, bubbling and composed) from the element it controls. The proof is \`_core/proofs/headless-proof.mjs\`, run in Chromium, Firefox and WebKit with reduced motion emulated.`;
   };
 
   S.components = (L) => {
@@ -2862,7 +2862,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
 
 
   // ---------------------------------------------------------------- assemble
-  const GEN = `<!-- Generated by node _core/build.mjs from _core/primitives.json, _core/semantics.json, _core/atlas.data.js and _core/brands.json. Edit those, not this file. -->`;
+  const GEN = `<!-- Generated by node _core/build/build.mjs from _core/primitives.json, _core/semantics.json, _core/atlas.data.js and _core/brands.json. Edit those, not this file. -->`;
   const tidy = (t) => t.replace(/\n{3,}/g, '\n\n').replace(/\s*$/, '\n');
   const out = {};
 
@@ -2932,7 +2932,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `Version ${version}, released ${day}. Live at ${SITE}/.`,
       '',
       'Read `ai/llms-full.txt` for every document in one file: overview and rules, components, tokens, accessibility, governance and platforms. Pages use Atlas classes only.',
-      'Tokens use DTCG 2025.10 typed values pinned to version 2025.10. The pure export `_external/tokens/atlas-tokens.dtcg.json` is validated against the vendored official DTCG 2025.10 schema (`_core/schemas/dtcg-2025.10.json`) by the zero-dependency validator `_core/dtcg-schema.mjs` in the build and CI; the build also enforces that no stable semantic or component token depends on an experimental or deprecated primitive in any mode, contrast-high or brand context.',
+      'Tokens use DTCG 2025.10 typed values pinned to version 2025.10. The pure export `_external/tokens/atlas-tokens.dtcg.json` is validated against the vendored official DTCG 2025.10 schema (`_core/schemas/dtcg-2025.10.json`) by the zero-dependency validator `_core/build/dtcg-schema.mjs` in the build and CI; the build also enforces that no stable semantic or component token depends on an experimental or deprecated primitive in any mode, contrast-high or brand context.',
       '',
       '## Docs',
       `- [ai/llms-full.txt](${SITE}/ai/llms-full.txt): every document in one file: overview and rules, components, tokens, accessibility, governance and platforms.`,
@@ -2949,11 +2949,11 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Component contracts index](${SITE}/_core/contracts/index.json): one machine-readable contract per component (${Object.keys(contracts).length}), with schema at _core/contracts/schema.json.`,
       `- [Component tokens](${SITE}/_core/component-tokens.json): tier-3 component tokens.`,
       `- [Pure DTCG 2025.10 tokens](${SITE}/_external/tokens/atlas-tokens.dtcg.json): interop-safe typed DTCG 2025.10 export, expressions pre-resolved, validated against the official schema in build and CI.`,
-      `- [DTCG 2025.10 schema](${SITE}/_core/schemas/dtcg-2025.10.json) and [validator](${SITE}/_core/dtcg-schema.mjs): the vendored official schema and zero-dependency validator.`,
+      `- [DTCG 2025.10 schema](${SITE}/_core/schemas/dtcg-2025.10.json) and [validator](${SITE}/_core/build/dtcg-schema.mjs): the vendored official schema and zero-dependency validator.`,
       `- [High-contrast overrides](${SITE}/_core/contrast-high.json): data-contrast="high" values in light and dark.`,
       `- [Agent interaction patterns](${SITE}/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.`,
       `- [Platform exports](${SITE}/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, 116 native component contracts and six starter primitives per native platform, desktop guidance, embedded notes, voice patterns and the resolved JSON; the manifest names every file.`,
-      `- [Validator](${SITE}/_core/validate.mjs): zero-dependency contract validator CLI and export.`,
+      `- [Validator](${SITE}/_core/build/validate.mjs): zero-dependency contract validator CLI and export.`,
       `- [MCP server](${SITE}/_core/mcp/server.mjs) and [manifest](${SITE}/_core/mcp/manifest.json): Model Context Protocol server (stdio, zero dependencies) with tools, resources and prompts for components, tokens, contracts, rules and HTML validation; run node _core/mcp/server.mjs.`,
       `- [Components kit](${SITE}/dist/atlas-design-${version}.zip): offline copy with every component rendered.`,
       `- [Feedback cues](${SITE}/_core/feedback.json): haptic patterns and opt-in audio cues (atlas.feedback/1).`,

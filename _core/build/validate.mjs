@@ -2,7 +2,7 @@
 // Atlas contract validator (zero dependencies, shared by the build and the CLI).
 // Validates generated or authored HTML against _core/contracts/*.json.
 //
-// CLI: node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>
+// CLI: node _core/build/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>
 // API: import { loadContracts, validateHtml } from './validate.mjs'
 // Exit code 1 when any error is reported.
 
@@ -379,7 +379,7 @@ async function main() {
     else if (!a.startsWith('--')) files.push(a);
   }
   if (!files.length) {
-    console.error('Usage: node _core/validate.mjs [--contracts dir] [--css atlas.css] [--json] <html files...>');
+    console.error('Usage: node _core/build/validate.mjs [--contracts dir] [--css atlas.css] [--json] <html files...>');
     process.exit(2);
   }
   const contracts = await loadContracts(contractsDir);

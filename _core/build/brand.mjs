@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Atlas brand helper. Add, remove or list brands in _core/brands.json.
 //
-//   node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] [--name "Display name"]
-//   node _core/brand.mjs remove <name>
-//   node _core/brand.mjs list
+//   node _core/build/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] [--name "Display name"]
+//   node _core/build/brand.mjs remove <name>
+//   node _core/build/brand.mjs list
 //
 // add builds both ramps (steps 50 to 950) from the two colours: the hue and chroma come from the
 // colour you give, the lightness ladder is the one Brand and Accent already use, so every brand
@@ -14,7 +14,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const file = path.join(root, '_core', 'brands.json');
 const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 const LADDER = [0.975, 0.947, 0.892, 0.806, 0.704, 0.612, 0.524, 0.445, 0.373, 0.302, 0.232];
@@ -69,7 +69,7 @@ const cmd = args[0];
 const name = args[1];
 const opt = (k) => { const i = args.indexOf('--' + k); return i > -1 ? args[i + 1] : null; };
 const brands = JSON.parse(fs.readFileSync(file, 'utf8'));
-const runBuild = () => execFileSync(process.execPath, [path.join(root, '_core', 'build.mjs')], { cwd: root, stdio: 'pipe' }).toString();
+const runBuild = () => execFileSync(process.execPath, [path.join(root, '_core', 'build', 'build.mjs')], { cwd: root, stdio: 'pipe' }).toString();
 const valid = (n) => n && /^[a-z][a-z0-9-]*$/.test(n);
 
 if (cmd === 'list') {
@@ -81,7 +81,7 @@ if (cmd === 'list') {
   if (name === 'default' || Object.prototype.hasOwnProperty.call(brands, name)) { console.error(`A brand named ${name} already exists.`); process.exit(1); }
   if (!hexOk(brand)) { console.error('Give the brand colour: --brand #rrggbb (the colour of your primary button).'); process.exit(1); }
   if (accent && !hexOk(accent)) { console.error('Give the accent colour as --accent #rrggbb, or leave it out to keep the default structure.'); process.exit(1); }
-  const entry = { name: (opt('name') || name.charAt(0).toUpperCase() + name.slice(1)), $description: `${name}: added with node _core/brand.mjs on ${new Date().toISOString().slice(0, 10)}.`, color: { brand: ramp(brand, 7) } };
+  const entry = { name: (opt('name') || name.charAt(0).toUpperCase() + name.slice(1)), $description: `${name}: added with node _core/build/brand.mjs on ${new Date().toISOString().slice(0, 10)}.`, color: { brand: ramp(brand, 7) } };
   if (accent) entry.color.accent = ramp(accent, 9);
   const before = fs.readFileSync(file, 'utf8');
   const next = { ...brands, [name]: entry };
@@ -89,7 +89,7 @@ if (cmd === 'list') {
   try { runBuild(); console.log(`Added brand ${name}: brand from ${brand}${accent ? ', accent from ' + accent : ''}. Set data-brand="${name}" beside data-theme.`); }
   catch (e) { fs.writeFileSync(file, before); console.error('Not added: the build rejected it.'); console.error((e.stderr || e.stdout || '').toString().trim().split('\n').filter((l) => l.startsWith('error')).join('\n') || e.message); process.exit(1); }
 } else if (cmd === 'remove') {
-  if (!valid(name) || !Object.prototype.hasOwnProperty.call(brands, name)) { console.error('Name the brand to remove: node _core/brand.mjs remove <name>'); process.exit(1); }
+  if (!valid(name) || !Object.prototype.hasOwnProperty.call(brands, name)) { console.error('Name the brand to remove: node _core/build/brand.mjs remove <name>'); process.exit(1); }
   if (name === 'default') { console.error('The default brand cannot be removed.'); process.exit(1); }
   const before = fs.readFileSync(file, 'utf8');
   delete brands[name];
@@ -97,5 +97,5 @@ if (cmd === 'list') {
   try { runBuild(); console.log(`Removed brand ${name} and rebuilt.`); }
   catch (e) { fs.writeFileSync(file, before); console.error('Not removed: the build failed afterwards.'); process.exit(1); }
 } else {
-  console.log('node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb]\nnode _core/brand.mjs remove <name>\nnode _core/brand.mjs list');
+  console.log('node _core/build/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb]\nnode _core/build/brand.mjs remove <name>\nnode _core/build/brand.mjs list');
 }

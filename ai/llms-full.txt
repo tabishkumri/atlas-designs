@@ -1,6 +1,6 @@
-# Atlas Design 2.89, full documentation
+# Atlas Design 2.90, full documentation
 
-# Atlas Design 2.89: Overview
+# Atlas Design 2.90: Overview
 
 What Atlas is and how it is built.
 
@@ -46,12 +46,12 @@ The docs browser has a header blended into the page canvas: no sticky bar, no se
 | `_core/contracts/index.json` | The contract index: name, version, status, root and file for every component. |
 | `_core/contracts/schema.json` | JSON Schema 2020-12 for `atlas.component/1`. |
 | `_core/component-tokens.json` | Tier-3 component tokens for all 116 component specs: plain single-reference DTCG 2025.10 aliases to semantic tokens. |
-| `_core/schemas/dtcg-2025.10.json`, `_core/dtcg-schema.mjs` | Vendored official DTCG 2025.10 JSON Schema (source and SHA-256 in `_core/schemas/README.md`) and the zero-dependency validator: `node _core/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json`. The build and CI validate the export and the good and bad fixtures. |
+| `_core/schemas/dtcg-2025.10.json`, `_core/build/dtcg-schema.mjs` | Vendored official DTCG 2025.10 JSON Schema (source and SHA-256 in `_core/schemas/README.md`) and the zero-dependency validator: `node _core/build/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json`. The build and CI validate the export and the good and bad fixtures. |
 | `_external/tokens/atlas-tokens.dtcg.json` | Pure DTCG 2025.10 interop export of every token: typed values, all Atlas expressions pre-resolved, no expression extension, standard aliases preserved, `$deprecated: true` on deprecated tokens; validated against the official schema in build and CI. |
 | `_core/contrast-high.json` | High-contrast semantic overrides in light and dark. |
 | `_core/agent-interaction.json` | The agent interaction pattern set (`atlas.agent/1`). |
-| `_core/validate.mjs` | Zero-dependency validator: `node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>`; exits 1 on errors. |
-| `_core/mcp/server.mjs`, `_core/mcp/core.mjs`, `_core/mcp/manifest.json` | The Atlas MCP server (Model Context Protocol, stdio, zero dependencies): tools that read components, contracts, tokens, rules and examples and validate HTML, resources for the docs, data and contracts, and prompts for the Atlas workflow. Run `node _core/mcp/server.mjs`; proof `node _core/mcp-proof.mjs`. |
+| `_core/build/validate.mjs` | Zero-dependency validator: `node _core/build/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>`; exits 1 on errors. |
+| `_core/mcp/server.mjs`, `_core/mcp/core.mjs`, `_core/mcp/manifest.json` | The Atlas MCP server (Model Context Protocol, stdio, zero dependencies): tools that read components, contracts, tokens, rules and examples and validate HTML, resources for the docs, data and contracts, and prompts for the Atlas workflow. Run `node _core/mcp/server.mjs`; proof `node _core/proofs/mcp-proof.mjs`. |
 | `_external/platforms/` | Generated platform exports: Swift, Kotlin, Dart and React Native tokens, plus a compact native contract for every component, index, schema and six starter primitives per native platform (`{swift,kotlin,flutter,react-native}/contracts/` and `primitives/`, with a README each); email static CSS and tables, embedded palette and notes, voice prompt tokens and patterns, desktop guidance and the resolved JSON; `MANIFEST.json` lists each. |
 
 The build regenerates the contracts from `_core/atlas.data.js`, runs the drift check (contract fields must match their specs), validates every spec example against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured `code`, `component`, `part`, `expected` and `got` fields). The JSON output of `--json` is a stable consumer shape: `{ validator, contracts, files, ok, errors }`.
@@ -123,7 +123,7 @@ Start it as a stdio server with `node _core/mcp/server.mjs` (protocol versions 2
 | `atlas://data/components`, `atlas://data/rules`, `atlas://data/tokens` | Component summaries, usage rules and accessibility guidance, and every token. |
 | `atlas://contracts/index`, `atlas://contracts/<name>` | The contract index and each component's machine contract. |
 
-Prompts: `use_atlas` and `atlas_component_reference`. The manifest is `_core/mcp/manifest.json`; `node _core/mcp-proof.mjs` drives the server over stdio and checks the handshake, every tool, resources, prompts, validation and protocol errors.
+Prompts: `use_atlas` and `atlas_component_reference`. The manifest is `_core/mcp/manifest.json`; `node _core/proofs/mcp-proof.mjs` drives the server over stdio and checks the handshake, every tool, resources, prompts, validation and protocol errors.
 
 ## Load Atlas, API and folder
 
@@ -152,7 +152,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '2.89'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '2.90'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -196,7 +196,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 | `_core/assets/fonts/` | ABeeZee, with its SIL Open Font License. | Yes |
 | `_core/atlas.data.js` | The documentation source: component specs, examples and guides as JSON in `window.ATLAS_DATA`. `index.html` renders it live, and the build checks it. | No |
 | `_core/primitives.json`, `_core/semantics.json` | Every token, in W3C Design Tokens (DTCG) format. The token source. | No |
-| `_core/build.mjs` | Generates the token CSS, the token list, the brand CSS and the machine files, and checks the system. | No |
+| `_core/build/build.mjs` | Generates the token CSS, the token list, the brand CSS and the machine files, and checks the system. | No |
 | `_core/docs/` | Hand-written audit records (primitive, semantic, CSS3) and component review notes. | No |
 | `_core/brands.css` | Brand overrides, loaded after Atlas so they win. Its brand block is generated from _core/brands.json. | Yes |
 | `_core/brands.json` | Your brands. | No |
@@ -206,12 +206,12 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 | `_core/contrast-high.json` | High-contrast semantic overrides for data-contrast="high", in light and dark, checked for AAA text contrast. | No |
 | `_core/agent-interaction.json` | Agent interaction pattern set: generating, streaming, human-in-the-loop confirmation, provenance and empty, loading and error states. | No |
 | `_core/feedback.json` | Feedback cue tokens in W3C Design Tokens format (`atlas.feedback/1`): six haptic patterns with duration and intensity, four opt-in audio cues with duration and tone. | No |
-| `_core/validate.mjs` | Zero-dependency contract validator, CLI and exported validateHtml; run by the build, the CLI and CI. | No |
+| `_core/build/validate.mjs` | Zero-dependency contract validator, CLI and exported validateHtml; run by the build, the CLI and CI. | No |
 | `_external/platforms/` | Generated platform exports: Swift, Kotlin, Dart and React Native token files plus a native contract for every component (one JSON per component and an index) and six starter primitives per native platform, email static CSS and value tables, the embedded/automotive palette, voice prompt tokens, and MANIFEST.json which lists them all. | No |
 
 ---
 
-# Atlas Design 2.89: Components
+# Atlas Design 2.90: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -285,7 +285,7 @@ tabs.state             // { selected, count }
 tabs.destroy()
 ```
 
-Every controller emits Atlas events (`atlas:<name>`, `CustomEvent`, bubbling and composed) from the element it controls. The proof is `_core/headless-proof.mjs`, run in Chromium, Firefox and WebKit with reduced motion emulated.
+Every controller emits Atlas events (`atlas:<name>`, `CustomEvent`, bubbling and composed) from the element it controls. The proof is `_core/proofs/headless-proof.mjs`, run in Chromium, Firefox and WebKit with reduced motion emulated.
 
 ## Components and foundations (118)
 
@@ -4347,7 +4347,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 2.89: Tokens
+# Atlas Design 2.90: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -5751,7 +5751,7 @@ Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $v
 
 An Atlas expression such as `{space.px16} * {density.scale}`, the clamp on `font.size.fluid-32-40`, or the em formula on the tracking primitives is not a 2025.10 $value: it is declared in `$extensions.atlas.expression { type, formula }` against a typed fallback in `$value` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, compares the emitted CSS declaration of every clamp token with its expression formula so a fluid token cannot be flattened, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under `$extensions.atlas.modes` are an Atlas extension: standard DTCG has no modes.
 
-The interop-safe artifact is `_external/tokens/atlas-tokens.dtcg.json`: every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example `0.75rem` in compact mode), no expression extension, aliases preserved, and `$deprecated: true` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (`_core/schemas/dtcg-2025.10.json`, with source and SHA-256 in `_core/schemas/README.md`) with the zero-dependency validator `_core/dtcg-schema.mjs`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at `_external/platforms/atlas-tokens.resolved.json` also carries no expressions and includes the resolved typography roles. 30 tokens carry an Atlas expression (25 calc, 1 clamp, 4 em).
+The interop-safe artifact is `_external/tokens/atlas-tokens.dtcg.json`: every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example `0.75rem` in compact mode), no expression extension, aliases preserved, and `$deprecated: true` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (`_core/schemas/dtcg-2025.10.json`, with source and SHA-256 in `_core/schemas/README.md`) with the zero-dependency validator `_core/build/dtcg-schema.mjs`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at `_external/platforms/atlas-tokens.resolved.json` also carries no expressions and includes the resolved typography roles. 30 tokens carry an Atlas expression (25 calc, 1 clamp, 4 em).
 
 ## Deprecated aliases
 
@@ -7536,7 +7536,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 2.89: Accessibility
+# Atlas Design 2.90: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7547,7 +7547,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 Built to WCAG 2.2 AA. These are the rules every component follows; each component page lists its pattern, roles, keyboard and criteria.
 
 - **Target: WCAG 2.2 AA.** Every component lists its pattern and, where it has any, its roles and ARIA, plus its keyboard support, its minimum target (or that it has none, and why) and the success criteria it was built against. A component built on a native element carries no role of its own, because the element already has one. Assistive-technology testing is done by the testing team.
-- **Contrast is checked by the build.** `node _core/build.mjs` measures text pairs at 4.5:1 and borders, icons and focus at 3:1 in light and dark, for every brand, and fails if one drops below.
+- **Contrast is checked by the build.** `node _core/build/build.mjs` measures text pairs at 4.5:1 and borders, icons and focus at 3:1 in light and dark, for every brand, and fails if one drops below.
 - **Keyboard first.** Everything works with a keyboard. Focus is always visible: a 2px ring in `--atlas-color-border-focus` with a 2px offset. Dialog, alert dialog, drawer (its `<dialog>` form), lightbox, command palette, bottom sheet (its `<dialog>` form) and tour are modal: they keep focus inside and return it to the opener. Popover, tooltip, toggletip, hover card, menu, menubar and context menu are non-modal: focus moves freely, Escape closes them and focus stays on or returns to the trigger, and the popover closes when focus leaves it.
 - **Targets.** Every component states its pointer target: 24px where it has controls (WCAG 2.5.8), 44px on coarse pointers, `n/a, not interactive` where it has none, and the stated exemption for links inline in text and for native media controls.
 - **Native first.** Atlas starts from native elements (button, dialog, details, progress, input). ARIA is added only where HTML has no element for the pattern.
@@ -7857,7 +7857,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 2.89: Governance
+# Atlas Design 2.90: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7865,7 +7865,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.89 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.90 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7910,7 +7910,7 @@ Every token carries one of three statuses: stable (unmarked), experimental or de
 
 ## Accessibility: axe is part of the bar
 
-- axe-core is an allowed devDependency and the build runs it. `node _core/a11y.mjs` runs axe-core WCAG 2.0/2.1/2.2 A and AA rules across every route (specs, overview, foundations and components) in Chromium with reduced motion, and fails on any serious or critical violation. CI runs the same gate, and `node _core/a11y.mjs` is listed in the RFC verification block.
+- axe-core is an allowed devDependency and the build runs it. `node _core/proofs/a11y.mjs` runs axe-core WCAG 2.0/2.1/2.2 A and AA rules across every route (specs, overview, foundations and components) in Chromium with reduced motion, and fails on any serious or critical violation. CI runs the same gate, and `node _core/proofs/a11y.mjs` is listed in the RFC verification block.
 - A release ships with zero serious or critical axe violations. A finding is fixed or the change is not merged: it is not waived.
 - Contrast is measured by the build in light, dark, high-contrast light and high-contrast dark; text targets 4.5:1, large text and UI 3:1, high-contrast text 7:1. The documented pairs are supplemented by a generated coverage matrix across core text, icons, status, interactive states, disabled and read-only, inverse and navigation, focus indicators and the 6 dataviz series, checked for the default brand and a sample brand override, plus an OKLab separation check for the 6 chart series under normal, protan and deutan simulation (target 0.08). The same gate covers keyboard focus, target size and reduced motion.
 - An RFC that adds a component or state names its keyboard map and focus behaviour.
@@ -7925,15 +7925,15 @@ The platform matrix is decided by the owner and recorded in the Platforms docume
 
 ## Releases
 
-A release is: bump the version in `_core/src/086-entry.js`, add the release entry to `_core/atlas.data.js`, run `node _core/build.mjs` (writes the generated files), pass every gate: `build --check`, `node --check`, the contract validator fixtures, smoke harness, three-engine smoke, seven-width smoke, `a11y.mjs`, `visual.mjs` and the kit. Then commit, push, and confirm the live site serves the version.
+A release is: bump the version in `_core/src/086-entry.js`, add the release entry to `_core/atlas.data.js`, run `node _core/build/build.mjs` (writes the generated files), pass every gate: `build --check`, `node --check`, the contract validator fixtures, smoke harness, three-engine smoke, seven-width smoke, `a11y.mjs`, `visual.mjs` and the kit. Then commit, push, and confirm the live site serves the version.
 
 ## Changing this charter
 
-This charter changes only through an RFC pull request approved by the owner. After a change, `node _core/build.mjs` rewrites this document so it cannot drift.
+This charter changes only through an RFC pull request approved by the owner. After a change, `node _core/build/build.mjs` rewrites this document so it cannot drift.
 
 ---
 
-# Atlas Design 2.89: Platforms
+# Atlas Design 2.90: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7941,13 +7941,13 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 2.89, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 2.90, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 
 | Platform | Status | Generated files | What it is |
 |---|---|---|---|
-| Web (plain HTML) | shipped | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js`, `_core/contracts/`, `_core/validate.mjs` | The primary target: one stylesheet, one script, one data file. No other JS framework. |
+| Web (plain HTML) | shipped | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js`, `_core/contracts/`, `_core/build/validate.mjs` | The primary target: one stylesheet, one script, one data file. No other JS framework. |
 | iOS (SwiftUI, UIKit) | tokens, contracts and primitives exported | `_external/platforms/swift/AtlasTokens.swift`, `_external/platforms/swift/contracts/`, `_external/platforms/swift/primitives/` | Semantic tokens, 116 native component contracts with schema and index, and six SwiftUI starter primitives. |
 | Android (Jetpack Compose) | tokens, contracts and primitives exported | `_external/platforms/kotlin/AtlasTokens.kt`, `_external/platforms/kotlin/contracts/`, `_external/platforms/kotlin/primitives/` | Semantic tokens, 116 native component contracts with schema and index, and six Compose starter primitives. |
 | Flutter | tokens, contracts and primitives exported | `_external/platforms/flutter/atlas_tokens.dart`, `_external/platforms/flutter/contracts/`, `_external/platforms/flutter/primitives/` | Semantic tokens, 116 native component contracts with schema and index, and six Flutter starter primitives. |
@@ -7993,7 +7993,7 @@ Generated in this build: Swift (151 semantic colours, light and dark, plus scale
 
 ## Native contracts and starter primitives
 
-Every native platform carries a compact contract for each of the 116 components plus 6 starter primitives, generated from the web contracts by `_core/platforms-native.mjs` and validated by the build.
+Every native platform carries a compact contract for each of the 116 components plus 6 starter primitives, generated from the web contracts by `_core/build/platforms-native.mjs` and validated by the build.
 
 | Platform | Contracts | Schema and index | Starter primitives |
 |---|---|---|---|
@@ -8008,7 +8008,7 @@ The starter primitives (Button, TextField, Card, Alert, Badge, Switch per platfo
 
 The build checks that every contract token reference resolves to an identifier in the platform token export, every code file has balanced brackets, every generated file is listed in its index or the manifest, and `MANIFEST.json` carries the native section (`atlas.native/1`).
 
-All values are resolved from `_core/primitives.json` and `_core/semantics.json` (W3C Design Tokens format) by `node _core/build.mjs`; the contrast values come from `_core/contrast-high.json`. The build parses every generated file back and fails if a value is missing, duplicated or differs from the source. Never hand-edit a file under `_external/platforms/`.
+All values are resolved from `_core/primitives.json` and `_core/semantics.json` (W3C Design Tokens format) by `node _core/build/build.mjs`; the contrast values come from `_core/contrast-high.json`. The build parses every generated file back and fails if a value is missing, duplicated or differs from the source. Never hand-edit a file under `_external/platforms/`.
 
 ## Rules for every platform
 
@@ -8018,11 +8018,11 @@ All values are resolved from `_core/primitives.json` and `_core/semantics.json` 
 - Accessibility: WCAG 2.2 AA on every surface, text 4.5:1 and UI 3:1; high-contrast text 7:1. Touch and pointer targets are at least 48 dp on embedded and automotive surfaces and the CSS floor of 24 px on web.
 - Motion: use the duration tokens; the reduced-motion value of each duration is the one to use when the OS asks for reduced motion.
 - Telemetry: none. Exports send nothing.
-- Adding, removing or moving a platform is an RFC (MINOR when adding, MAJOR when removing) and updates `_core/platforms.mjs`, the manifest and this document together.
+- Adding, removing or moving a platform is an RFC (MINOR when adding, MAJOR when removing) and updates `_core/build/platforms.mjs`, the manifest and this document together.
 
 ## Regenerate and verify
 
 ```sh
-node _core/build.mjs           # regenerates every export, then checks every value
-node _core/build.mjs --check   # fails if an export is stale or a value drifted
+node _core/build/build.mjs           # regenerates every export, then checks every value
+node _core/build/build.mjs --check   # fails if an export is stale or a value drifted
 ```

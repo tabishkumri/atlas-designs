@@ -3,9 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkLifecycle } from './lifecycle.mjs';
+import { checkLifecycle } from '../build/lifecycle.mjs';
 
-const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'lifecycle');
+const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'fixtures', 'lifecycle');
 const cases = [
   ['good.json', null, null],
   ['bad-default.json', 'color.beta', 'default'],

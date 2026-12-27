@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "icon-button",
   "version": "1.0.0",
-  "atlas": "2.89",
+  "atlas": "2.90",
   "status": "stable",
   "description": "Icon-only button: one click action on an icon. The script adds a Tooltip to every icon-only button automatically, from aria-label or data-atlas-tip.",
   "root": {

@@ -6,15 +6,15 @@
  * every engine to show the controllers do not depend on animation. Any console or page error fails
  * the engine.
  *
- *   node _core/headless-proof.mjs
- *   node _core/headless-proof.mjs --browser webkit
+ *   node _core/proofs/headless-proof.mjs
+ *   node _core/proofs/headless-proof.mjs --browser webkit
  */
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const playwright = await import('playwright').catch(() => null);
 if (!playwright) { console.error('Playwright is not installed.'); process.exit(2); }
 

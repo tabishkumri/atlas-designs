@@ -261,6 +261,6 @@
     "_core/agent-interaction.json",
     "_core/component-tokens.json",
     "_core/contracts/index.json",
-    "_core/validate.mjs"
+    "_core/build/validate.mjs"
   ]
 }

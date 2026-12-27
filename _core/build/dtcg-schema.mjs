@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Zero-dependency JSON Schema validator for the vendored official DTCG 2025.10 schema.
-// Usage: node _core/dtcg-schema.mjs [--schema path] <tokens.json>
+// Usage: node _core/build/dtcg-schema.mjs [--schema path] <tokens.json>
 // Exit codes: 0 valid, 1 invalid, 2 usage/file error.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const SCHEMA_PATH = path.join(HERE, 'schemas', 'dtcg-2025.10.json');
+export const SCHEMA_PATH = path.join(HERE, '..', 'schemas', 'dtcg-2025.10.json');
 export const SCHEMA_SHA256 = '32e93b780e4e4bca778d0780cb797a560deedc470c608af16576223f7e42915f';
 export function loadSchema(p = SCHEMA_PATH) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
 
@@ -139,7 +139,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (args[i] === '--schema') schemaPath = args[++i];
     else if (!args[i].startsWith('--')) file = args[i];
   }
-  if (!file) { console.error('usage: node _core/dtcg-schema.mjs [--schema path] <tokens.json>'); process.exit(2); }
+  if (!file) { console.error('usage: node _core/build/dtcg-schema.mjs [--schema path] <tokens.json>'); process.exit(2); }
   try {
     const schema = loadSchema(schemaPath);
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));

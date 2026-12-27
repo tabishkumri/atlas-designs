@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Atlas Design 2.89: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.90: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
    Project changes go in _core/brands.css (loaded after this file), never here.
-   Section 3 (Tokens) is generated from _core/primitives.json and _core/semantics.json: edit those, then run node _core/build.mjs.
+   Section 3 (Tokens) is generated from _core/primitives.json and _core/semantics.json: edit those, then run node _core/build/build.mjs.
 
    116 component sections cover 116 components: every component has its own section, and the two
    foundations (text, layout) live in Base and Layout primitives. A template owns no section of its own:
@@ -214,7 +214,7 @@
    3. Tokens
    ========================================================================== */
 
-/* Generated from _core/primitives.json, _core/semantics.json and _core/feedback.json by node _core/build.mjs. Edit those files, not this section. */
+/* Generated from _core/primitives.json, _core/semantics.json and _core/feedback.json by node _core/build/build.mjs. Edit those files, not this section. */
 /* Primitives (raw values), semantics (meaning, switched by data-theme), density (data-density) and motion (OS setting). */
 @layer atlas.tokens {
   /* Primitives */

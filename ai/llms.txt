@@ -2,10 +2,10 @@
 
 > A general, industry-agnostic design system: one stylesheet, one script and one data file. 304 primitive, 380 semantic and 936 component tokens, 118 specifications (116 components, 2 foundations), rules, examples and contracts.
 
-Version 2.89, released 27 Dec 2026. Live at https://atlas-designs.tabish-kumri.workers.dev/.
+Version 2.90, released 27 Dec 2026. Live at https://atlas-designs.tabish-kumri.workers.dev/.
 
 Read `ai/llms-full.txt` for every document in one file: overview and rules, components, tokens, accessibility, governance and platforms. Pages use Atlas classes only.
-Tokens use DTCG 2025.10 typed values pinned to version 2025.10. The pure export `_external/tokens/atlas-tokens.dtcg.json` is validated against the vendored official DTCG 2025.10 schema (`_core/schemas/dtcg-2025.10.json`) by the zero-dependency validator `_core/dtcg-schema.mjs` in the build and CI; the build also enforces that no stable semantic or component token depends on an experimental or deprecated primitive in any mode, contrast-high or brand context.
+Tokens use DTCG 2025.10 typed values pinned to version 2025.10. The pure export `_external/tokens/atlas-tokens.dtcg.json` is validated against the vendored official DTCG 2025.10 schema (`_core/schemas/dtcg-2025.10.json`) by the zero-dependency validator `_core/build/dtcg-schema.mjs` in the build and CI; the build also enforces that no stable semantic or component token depends on an experimental or deprecated primitive in any mode, contrast-high or brand context.
 
 ## Docs
 - [ai/llms-full.txt](https://atlas-designs.tabish-kumri.workers.dev/ai/llms-full.txt): every document in one file: overview and rules, components, tokens, accessibility, governance and platforms.
@@ -22,13 +22,13 @@ Tokens use DTCG 2025.10 typed values pinned to version 2025.10. The pure export 
 - [Component contracts index](https://atlas-designs.tabish-kumri.workers.dev/_core/contracts/index.json): one machine-readable contract per component (116), with schema at _core/contracts/schema.json.
 - [Component tokens](https://atlas-designs.tabish-kumri.workers.dev/_core/component-tokens.json): tier-3 component tokens.
 - [Pure DTCG 2025.10 tokens](https://atlas-designs.tabish-kumri.workers.dev/_external/tokens/atlas-tokens.dtcg.json): interop-safe typed DTCG 2025.10 export, expressions pre-resolved, validated against the official schema in build and CI.
-- [DTCG 2025.10 schema](https://atlas-designs.tabish-kumri.workers.dev/_core/schemas/dtcg-2025.10.json) and [validator](https://atlas-designs.tabish-kumri.workers.dev/_core/dtcg-schema.mjs): the vendored official schema and zero-dependency validator.
+- [DTCG 2025.10 schema](https://atlas-designs.tabish-kumri.workers.dev/_core/schemas/dtcg-2025.10.json) and [validator](https://atlas-designs.tabish-kumri.workers.dev/_core/build/dtcg-schema.mjs): the vendored official schema and zero-dependency validator.
 - [High-contrast overrides](https://atlas-designs.tabish-kumri.workers.dev/_core/contrast-high.json): data-contrast="high" values in light and dark.
 - [Agent interaction patterns](https://atlas-designs.tabish-kumri.workers.dev/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.
 - [Platform exports](https://atlas-designs.tabish-kumri.workers.dev/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, 116 native component contracts and six starter primitives per native platform, desktop guidance, embedded notes, voice patterns and the resolved JSON; the manifest names every file.
-- [Validator](https://atlas-designs.tabish-kumri.workers.dev/_core/validate.mjs): zero-dependency contract validator CLI and export.
+- [Validator](https://atlas-designs.tabish-kumri.workers.dev/_core/build/validate.mjs): zero-dependency contract validator CLI and export.
 - [MCP server](https://atlas-designs.tabish-kumri.workers.dev/_core/mcp/server.mjs) and [manifest](https://atlas-designs.tabish-kumri.workers.dev/_core/mcp/manifest.json): Model Context Protocol server (stdio, zero dependencies) with tools, resources and prompts for components, tokens, contracts, rules and HTML validation; run node _core/mcp/server.mjs.
-- [Components kit](https://atlas-designs.tabish-kumri.workers.dev/dist/atlas-design-2.89.zip): offline copy with every component rendered.
+- [Components kit](https://atlas-designs.tabish-kumri.workers.dev/dist/atlas-design-2.90.zip): offline copy with every component rendered.
 - [Feedback cues](https://atlas-designs.tabish-kumri.workers.dev/_core/feedback.json): haptic patterns and opt-in audio cues (atlas.feedback/1).
 - [Sitemap](https://atlas-designs.tabish-kumri.workers.dev/sitemap.xml) and [robots.txt](https://atlas-designs.tabish-kumri.workers.dev/robots.txt)
 

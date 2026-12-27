@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Proof of the Atlas Design MCP server (stdio JSON-RPC): handshake, tools, resources, prompts
 // and the HTML validator, driven over a real child process. Zero dependencies, no browser.
-//   node _core/mcp-proof.mjs
+//   node _core/proofs/mcp-proof.mjs
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, '_core/mcp/manifest.json'), 'utf8'));
 const child = spawn(process.execPath, [path.join(root, '_core/mcp/server.mjs')], { cwd: root, stdio: ['pipe', 'pipe', 'pipe'] });
 let stderr = '';

@@ -7,9 +7,9 @@
  * serious or critical violation; moderate and minor findings are reported as counts for follow-up.
  *
  *   npm i -D axe-core && npx playwright install chromium
- *   node _core/a11y.mjs
- *   node _core/a11y.mjs --browser chromium|firefox|webkit
- *   node _core/a11y.mjs --route button --verbose
+ *   node _core/proofs/a11y.mjs
+ *   node _core/proofs/a11y.mjs --browser chromium|firefox|webkit
+ *   node _core/proofs/a11y.mjs --route button --verbose
  *
  * Exit codes: 0 clean, 1 serious/critical violations found, 2 axe-core or Playwright missing.
  */
@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const data = fs.readFileSync(path.join(root, '_core/atlas.data.js'), 'utf8');
 const D = JSON.parse(data.slice(data.indexOf('window.ATLAS_DATA = ') + 19, data.lastIndexOf(';')));
 

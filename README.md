@@ -9,45 +9,45 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 | Path | What it is |
 |---|---|
 | `index.html`, `ai/llms.txt`, `ai/llms-full.txt`, `robots.txt`, `sitemap.xml` | Generated docs site and machine-readable surface. The build writes no Markdown files; the documents are rendered in memory for `llms-full.txt` only. |
-| `_core/build.mjs` | The build: regenerates tokens, stylesheet, script, data, contracts, platform exports, docs HTML and the ai/ llms files, then runs every check. Fails on stale output or a broken rule. |
+| `_core/build/build.mjs` | The build: regenerates tokens, stylesheet, script, data, contracts, platform exports, docs HTML and the ai/ llms files, then runs every check. Fails on stale output or a broken rule. |
 | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js` | The product: stylesheet, script (assembled from `_core/src/*.js` in filename order) and component specs, examples and guides. |
 | `_core/primitives.json`, `_core/semantics.json`, `_core/component-tokens.json`, `_core/contrast-high.json` | Three-tier tokens in DTCG 2025.10 typed format, high-contrast overrides, all build-checked. |
 | `_core/agent-interaction.json`, `_core/feedback.json` | Agent interaction patterns (`atlas.agent/1`) and feedback cue tokens (`atlas.feedback/1`). |
 | `_core/data/countries.json` | All 195 countries with ISO 3166-1 alpha-2 codes, the data list the combobox country examples draw from. |
-| `_core/brands.json`, `_core/brands.css`, `_core/brand.mjs` | Brand overrides and the helper that adds, removes and lists them. |
+| `_core/brands.json`, `_core/brands.css`, `_core/build/brand.mjs` | Brand overrides and the helper that adds, removes and lists them. |
 | `_core/contracts/` | One generated contract per component, `index.json`, `schema.json` and validator fixtures. |
-| `_core/schemas/`, `_core/dtcg-schema.mjs` | Vendored DTCG 2025.10 JSON Schema with source and SHA-256 in `_core/schemas/README.md`, its validator and good/bad fixtures. |
-| `_core/fixtures/lifecycle/`, `_core/lifecycle.mjs`, `_core/lifecycle-proof.mjs` | Token lifecycle fixtures and enforcement proof. |
+| `_core/schemas/`, `_core/build/dtcg-schema.mjs` | Vendored DTCG 2025.10 JSON Schema with source and SHA-256 in `_core/schemas/README.md`, its validator and good/bad fixtures. |
+| `_core/fixtures/lifecycle/`, `_core/build/lifecycle.mjs`, `_core/proofs/lifecycle-proof.mjs` | Token lifecycle fixtures and enforcement proof. |
 | `_core/docs/` | The three build-enforced audit records: `css-audit.md`, `primitive-audit.md`, `semantic-audit.md` (also included in `ai/llms-full.txt`). |
 | `_core/src/`, `_core/assets/fonts/` | Script sections and the bundled ABeeZee and Inter font files with their licences. |
-| `_core/mcp/` | The Atlas MCP server (`server.mjs`, `core.mjs`, `manifest.json`) for AI tools and agents: stdio JSON-RPC with tools, resources and prompts for components, tokens, contracts, rules and HTML validation. Proof: `_core/mcp-proof.mjs`. |
-| `_core/smoke.mjs`, `_core/a11y.mjs`, `_core/visual.mjs`, `_core/headless-proof.mjs`, `_core/crawl.mjs`, `_core/validate.mjs` | Proof scripts: route and width smoke, axe-core accessibility, screenshot comparison, headless primitives, live-site crawl and the HTML/contract validator. |
-| `_core/platforms.mjs`, `_core/platforms-native.mjs`, `_core/kit.mjs`, `_core/docs-content.mjs` | Generators for the platform exports and the docs. |
+| `_core/mcp/` | The Atlas MCP server (`server.mjs`, `core.mjs`, `manifest.json`) for AI tools and agents: stdio JSON-RPC with tools, resources and prompts for components, tokens, contracts, rules and HTML validation. Proof: `_core/proofs/mcp-proof.mjs`. |
+| `_core/proofs/smoke.mjs`, `_core/proofs/a11y.mjs`, `_core/proofs/visual.mjs`, `_core/proofs/headless-proof.mjs`, `_core/proofs/crawl.mjs`, `_core/build/validate.mjs` | Proof scripts: route and width smoke, axe-core accessibility, screenshot comparison, headless primitives, live-site crawl and the HTML/contract validator. |
+| `_core/build/platforms.mjs`, `_core/build/platforms-native.mjs`, `_core/build/kit.mjs`, `_core/build/docs-content.mjs` | Generators for the platform exports and the docs. |
 | `_external/` | Generated exports: the pure DTCG 2025.10 token file in `_external/tokens/` and platform exports in `_external/platforms/` (Swift, Kotlin, Dart, React Native tokens with a contract per component and starter primitives, email CSS, embedded palette, voice tokens, MANIFEST), all parsed back by the build. |
 | `_core/data/` | Sample JSON data the examples draw from: all 195 countries for the combobox (`countries.json`) and the two report datasets (`payments-trend.json`, `transactions-by-hour.json`). Shipped in the kit. |
 | `dist/` | The components kit: one file, `atlas-design-<version>.zip` for the current release. Older zips are removed on each kit build. |
 | `_core/package.json`, `_core/package-lock.json` | Dev tooling only (Playwright and axe-core for the proof scripts); the kit ships zero runtime dependencies. Root `robots.txt` and `sitemap.xml` stay at the root because crawlers fetch them there. |
-| `visual-baselines/` | 480 screenshot baselines for `_core/visual.mjs`: every component and the four key pages at desktop 1280 and mobile 390, light and dark. |
+| `visual-baselines/` | 480 screenshot baselines for `_core/proofs/visual.mjs`: every component and the four key pages at desktop 1280 and mobile 390, light and dark. |
 | `.github/workflows/` | `ci.yml` (build check, DTCG, lifecycle, syntax, validator, smoke in three browsers, seven widths, axe, headless proof) and `atlas.yml` (build check and width smoke on every push). |
 
 ## Build and proof
 
 ```sh
-node _core/build.mjs            # regenerate every generated part; run every check
-node _core/build.mjs --check    # fail if any generated part is stale or any check fails
-node _core/kit.mjs              # build dist/atlas-design-<version>.zip
-node _core/dtcg-schema.mjs _core/schemas/fixtures/dtcg-good.json    # DTCG 2025.10 schema: valid
-node _core/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json  # pure export: valid
-node _core/lifecycle-proof.mjs    # lifecycle enforcement: clean graph passes, violations fail
-node _core/validate.mjs --contracts _core/contracts --css _core/atlas.css _core/contracts/fixtures/good.html
-node _core/smoke.mjs --harness    # no browser
-node _core/smoke.mjs --browser chromium   # firefox, webkit
-node _core/smoke.mjs --widths --browser chromium
-node _core/a11y.mjs --browser chromium
-node _core/visual.mjs             # compare key routes with visual-baselines/ (--update rewrites them)
-node _core/headless-proof.mjs     # headless controllers in chromium, firefox and webkit
-node _core/mcp-proof.mjs          # MCP server over stdio: handshake, tools, resources, prompts, validation
-node _core/crawl.mjs              # live crawl of the deployed site; exits nonzero on any issue
+node _core/build/build.mjs            # regenerate every generated part; run every check
+node _core/build/build.mjs --check    # fail if any generated part is stale or any check fails
+node _core/build/kit.mjs              # build dist/atlas-design-<version>.zip
+node _core/build/dtcg-schema.mjs _core/schemas/fixtures/dtcg-good.json    # DTCG 2025.10 schema: valid
+node _core/build/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json  # pure export: valid
+node _core/proofs/lifecycle-proof.mjs    # lifecycle enforcement: clean graph passes, violations fail
+node _core/build/validate.mjs --contracts _core/contracts --css _core/atlas.css _core/contracts/fixtures/good.html
+node _core/proofs/smoke.mjs --harness    # no browser
+node _core/proofs/smoke.mjs --browser chromium   # firefox, webkit
+node _core/proofs/smoke.mjs --widths --browser chromium
+node _core/proofs/a11y.mjs --browser chromium
+node _core/proofs/visual.mjs             # compare key routes with visual-baselines/ (--update rewrites them)
+node _core/proofs/headless-proof.mjs     # headless controllers in chromium, firefox and webkit
+node _core/proofs/mcp-proof.mjs          # MCP server over stdio: handshake, tools, resources, prompts, validation
+node _core/proofs/crawl.mjs              # live crawl of the deployed site; exits nonzero on any issue
 ```
 
 ## Modes and tokens
@@ -56,4 +56,4 @@ Set on `<html>` or any container subtree: `data-theme` (`light`, `dark`, `auto`)
 
 ## Telemetry
 
-Atlas makes no network calls and ships no analytics by default. `Atlas.telemetry` in `_core/atlas.js` is the one opt-in channel and is off until a product calls `Atlas.telemetry.enable(endpoint, { intervalMs })` with its own http(s) endpoint. When enabled it queues only six aggregate events with flat scalar props and no personal data; `flush()` posts them and `disable()` stops it. `_core/smoke.mjs` checks nothing is sent while off.
+Atlas makes no network calls and ships no analytics by default. `Atlas.telemetry` in `_core/atlas.js` is the one opt-in channel and is off until a product calls `Atlas.telemetry.enable(endpoint, { intervalMs })` with its own http(s) endpoint. When enabled it queues only six aggregate events with flat scalar props and no personal data; `flush()` posts them and `disable()` stops it. `_core/proofs/smoke.mjs` checks nothing is sent while off.

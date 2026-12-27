@@ -14,52 +14,52 @@ jobs:
         with:
           node-version: 22
       - name: Build is up to date and every build check passes
-        run: node _core/build.mjs --check
+        run: node _core/build/build.mjs --check
       - name: DTCG 2025.10 schema validation (good fixture, pure export, bad fixture fails)
         run: |
-          node _core/dtcg-schema.mjs _core/schemas/fixtures/dtcg-good.json
-          node _core/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json
+          node _core/build/dtcg-schema.mjs _core/schemas/fixtures/dtcg-good.json
+          node _core/build/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json
           set +e
-          node _core/dtcg-schema.mjs _core/schemas/fixtures/dtcg-bad.json > /tmp/dtcg-bad.log 2>&1
+          node _core/build/dtcg-schema.mjs _core/schemas/fixtures/dtcg-bad.json > /tmp/dtcg-bad.log 2>&1
           code=$?
           cat /tmp/dtcg-bad.log
           test "$code" -eq 1
       - name: Lifecycle enforcement proof
-        run: node _core/lifecycle-proof.mjs
+        run: node _core/proofs/lifecycle-proof.mjs
       - name: Syntax check
         run: |
           for f in _core/*.mjs; do node --check "$f"; done
           node --check _core/atlas.js
       - name: Validator positive fixture
-        run: node _core/validate.mjs --contracts _core/contracts --css _core/atlas.css _core/contracts/fixtures/good.html
+        run: node _core/build/validate.mjs --contracts _core/contracts --css _core/atlas.css _core/contracts/fixtures/good.html
       - name: Validator negative fixture fails with exit 1
         run: |
           set +e
-          node _core/validate.mjs --contracts _core/contracts --css _core/atlas.css --json _core/contracts/fixtures/bad.html > /tmp/validator-bad.json 2>&1
+          node _core/build/validate.mjs --contracts _core/contracts --css _core/atlas.css --json _core/contracts/fixtures/bad.html > /tmp/validator-bad.json 2>&1
           code=$?
           cat /tmp/validator-bad.json
           test "$code" -eq 1
       - name: Smoke harness (no browser)
-        run: node _core/smoke.mjs --harness
+        run: node _core/proofs/smoke.mjs --harness
       - name: MCP server proof (stdio JSON-RPC)
-        run: node _core/mcp-proof.mjs
+        run: node _core/proofs/mcp-proof.mjs
       - name: Install Playwright and three browsers
         working-directory: _core
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium firefox webkit
       - name: Smoke in Chromium
-        run: node _core/smoke.mjs --browser chromium
+        run: node _core/proofs/smoke.mjs --browser chromium
       - name: Smoke in Firefox
-        run: node _core/smoke.mjs --browser firefox
+        run: node _core/proofs/smoke.mjs --browser firefox
       - name: Smoke in WebKit
-        run: node _core/smoke.mjs --browser webkit
+        run: node _core/proofs/smoke.mjs --browser webkit
       - name: Every specification at seven widths
-        run: node _core/smoke.mjs --widths --browser chromium
+        run: node _core/proofs/smoke.mjs --widths --browser chromium
       - name: Accessibility check (axe-core WCAG A/AA across every route)
-        run: node _core/a11y.mjs --browser chromium
+        run: node _core/proofs/a11y.mjs --browser chromium
       - name: Headless primitives proof in Chromium, Firefox and WebKit
-        run: node _core/headless-proof.mjs
+        run: node _core/proofs/headless-proof.mjs
 
   # Visual baselines were captured on macOS; GitHub's macOS runners are not available on this
   # plan (the job is cancelled with no runner), so the comparison runs on Ubuntu as an
@@ -78,4 +78,4 @@ jobs:
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Visual snapshot comparison against visual-baselines (informational on Linux)
-        run: node _core/visual.mjs --browser chromium
+        run: node _core/proofs/visual.mjs --browser chromium

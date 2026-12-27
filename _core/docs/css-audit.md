@@ -1,4 +1,6 @@
-# Atlas Design 2.89 CSS3 audit
+# Atlas Design 2.90 CSS3 audit
+
+**2.90:** repo reorganisation only: scripts grouped into _core/build and _core/proofs; no stylesheet change.
 
 **2.89:** tooling reorganisation only: no stylesheet change.
 

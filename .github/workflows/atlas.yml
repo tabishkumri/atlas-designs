@@ -13,13 +13,13 @@ jobs:
         with:
           node-version: 22
       - name: Build is up to date
-        run: node _core/build.mjs --check
+        run: node _core/build/build.mjs --check
       - name: MCP server proof (stdio JSON-RPC)
-        run: node _core/mcp-proof.mjs
+        run: node _core/proofs/mcp-proof.mjs
       - name: Install a browser for the smoke test
         working-directory: _core
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Every specification loads, at seven widths
-        run: node _core/smoke.mjs --widths
+        run: node _core/proofs/smoke.mjs --widths

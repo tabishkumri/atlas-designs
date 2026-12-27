@@ -6,9 +6,9 @@
  * uncaught page error, which is what a broken component usually shows first.
  *
  *   npm i -D playwright && npx playwright install chromium
- *   node _core/smoke.mjs
- *   node _core/smoke.mjs --browser webkit   (chromium, firefox or webkit)
- *   node _core/smoke.mjs --harness          (no browser: proves the server and the route list)
+ *   node _core/proofs/smoke.mjs
+ *   node _core/proofs/smoke.mjs --browser webkit   (chromium, firefox or webkit)
+ *   node _core/proofs/smoke.mjs --harness          (no browser: proves the server and the route list)
  *
  * Exit codes: 0 clean, 1 problems found, 2 Playwright is not installed.
  */
@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 // The specifications, read from the same data the browser reads: no second list to keep in step.
 const data = fs.readFileSync(path.join(root, '_core/atlas.data.js'), 'utf8');
@@ -1341,6 +1341,24 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
     return { root: pkgRoot.status, core: pkgCore.status, lock: lockCore.status, dev: pj && pj.devDependencies ? Object.keys(pj.devDependencies).sort().join(',') : '', robots: robots.status, robotsSitemap: robots.text.includes('Sitemap:'), sitemap: sitemap.status, sitemapLocs: (sitemap.text.match(/<loc>/g) || []).length };
   });
   if (r289.root === 200 || r289.core !== 200 || r289.lock !== 200 || r289.dev !== 'axe-core,playwright' || r289.robots !== 200 || !r289.robotsSitemap || r289.sitemap !== 200 || r289.sitemapLocs < 130) { failures += 1; console.log('FAIL root-tooling-289: ' + JSON.stringify(r289)); }
+}
+// 2.90: _core regrouped - build and proof scripts live in _core/build and _core/proofs; old root paths are gone.
+{
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const g290 = await page.evaluate(async () => {
+    const st = async (u) => { try { const r = await fetch(u, { cache: 'no-store' }); return r.status; } catch (e) { return 0; } };
+    const paths = ['_core/build/build.mjs', '_core/build/kit.mjs', '_core/build/validate.mjs', '_core/build/dtcg-schema.mjs', '_core/proofs/smoke.mjs', '_core/proofs/visual.mjs', '_core/proofs/mcp-proof.mjs'];
+    const gone = ['_core/build.mjs', '_core/smoke.mjs', '_core/visual.mjs', '_core/validate.mjs', '_core/kit.mjs'];
+    const out = { newOk: 0, oldOk: 0, newCount: paths.length, oldCount: gone.length };
+    for (const p of paths) if (await st(p) === 200) out.newOk += 1;
+    for (const p of gone) if (await st(p) === 200) out.oldOk += 1;
+    const data = await (await fetch('_core/atlas.data.js', { cache: 'no-store' })).text();
+    out.oldRef = data.includes('_core/smoke.mjs') || data.includes('_core/build.mjs') || data.includes('_core/visual.mjs');
+    return out;
+  });
+  if (g290.newOk !== g290.newCount || g290.oldOk !== 0 || g290.oldRef) { failures += 1; console.log('FAIL scripts-regroup-290: ' + JSON.stringify(g290)); }
 }
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);

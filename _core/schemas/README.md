@@ -7,6 +7,6 @@
 - SHA-256: 32e93b780e4e4bca778d0780cb797a560deedc470c608af16576223f7e42915f
 - Copyright: W3C Design Tokens Community Group contributors, W3C Software and Document License
 
-Do not edit the schema. `_core/dtcg-schema.mjs` is a zero-dependency validator for the JSON Schema draft-07 keywords the schema uses; the build validates `_external/tokens/atlas-tokens.dtcg.json` against this file and fails on any error, and fails if this file's SHA-256 no longer matches the value above.
+Do not edit the schema. `_core/build/dtcg-schema.mjs` is a zero-dependency validator for the JSON Schema draft-07 keywords the schema uses; the build validates `_external/tokens/atlas-tokens.dtcg.json` against this file and fails on any error, and fails if this file's SHA-256 no longer matches the value above.
 
-`fixtures/dtcg-good.json` must validate and `fixtures/dtcg-bad.json` must fail; `node _core/build.mjs` and CI check both.
+`fixtures/dtcg-good.json` must validate and `fixtures/dtcg-bad.json` must fail; `node _core/build/build.mjs` and CI check both.

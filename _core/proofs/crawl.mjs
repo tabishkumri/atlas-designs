@@ -11,11 +11,11 @@
  *   - exactly one h1 per route, and every route has a unique, non-empty meta title
  *   - version read-back: ai/llms.txt, the index atlas-version meta and atlas.js carry the released version
  *
- *   node _core/crawl.mjs
- *   node _core/crawl.mjs --url https://atlas-designs.tabish-kumri.workers.dev
- *   node _core/crawl.mjs --browser webkit          (chromium, firefox or webkit)
- *   node _core/crawl.mjs --route button            (one route; name, or a guide id)
- *   node _core/crawl.mjs --expect-version 1.59.0
+ *   node _core/proofs/crawl.mjs
+ *   node _core/proofs/crawl.mjs --url https://atlas-designs.tabish-kumri.workers.dev
+ *   node _core/proofs/crawl.mjs --browser webkit          (chromium, firefox or webkit)
+ *   node _core/proofs/crawl.mjs --route button            (one route; name, or a guide id)
+ *   node _core/proofs/crawl.mjs --expect-version 1.59.0
  *
  * Exit codes: 0 clean, 1 issues found, 2 Playwright not installed or bad arguments.
  */
@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : def; };
 const BASE = arg('--url', 'https://atlas-designs.tabish-kumri.workers.dev').replace(/\/+$/, '');
 const ORIGIN = new URL(BASE).origin;
