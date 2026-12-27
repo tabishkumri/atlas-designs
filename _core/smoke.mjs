@@ -239,6 +239,70 @@ await page.goto(`${base}#c/button`, { waitUntil: 'load' });
 await page.waitForTimeout(120);
 const curComp = await page.evaluate(() => { const c = document.querySelector('header .ds-nav-link[aria-current="page"]'); return c && c.textContent.trim(); });
 if (curComp !== 'Components') { failures += 1; console.log('FAIL header-current: ' + curComp); }
+// 2.59: no logo, larger ABeeZee wordmark, centred menu, icon search opening the field, theme auto and density spacious defaults, footer theme switcher, wider Live components tray with width rules and separator.
+await page.goto(`${base}#overview`, { waitUntil: 'load' });
+await page.waitForTimeout(200);
+const head259 = await page.evaluate(() => {
+  const html = document.documentElement, h = document.querySelector('header.ds-top');
+  const b = h.querySelector('.ds-brand b'), st = getComputedStyle(b);
+  const nav = h.querySelector('#ds-nav').getBoundingClientRect();
+  const sep = document.querySelector('.ds-tray-sep'), th = document.querySelector('.ds-tray-theme[aria-label="Preview theme"]');
+  return {
+    logo: !!h.querySelector('.ds-brand-mark'), family: st.fontFamily, size: st.fontSize,
+    navCentre: Math.round((nav.left + nav.right) / 2), mid: Math.round(window.innerWidth / 2),
+    prefs: h.querySelectorAll('[data-pref="theme"], [data-pref="density"], [data-pref="font"]').length,
+    searchHidden: document.getElementById('ds-search').hidden, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded'),
+    theme: html.getAttribute('data-theme'), density: html.getAttribute('data-density'),
+    foot: [...document.querySelectorAll('.ds-foot [data-site-theme]')].map((x) => x.dataset.siteTheme + ':' + x.getAttribute('aria-pressed')).join(','),
+    picks: document.querySelectorAll('.ds-tray-pick').length,
+    sepBeforeTheme: !!(sep && th && (sep.compareDocumentPosition(th) & Node.DOCUMENT_POSITION_FOLLOWING)),
+    densities: document.querySelectorAll('[data-tray-density]').length,
+  };
+});
+if (head259.logo || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3) {
+  failures += 1;
+  console.log('FAIL header-259: ' + JSON.stringify(head259));
+}
+await page.click('#ds-search-toggle');
+await page.waitForTimeout(80);
+const opened = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, focus: document.activeElement && document.activeElement.id, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded') }));
+if (!opened.open || opened.focus !== 'ds-filter' || opened.expanded !== 'true') { failures += 1; console.log('FAIL search-toggle-open: ' + JSON.stringify(opened)); }
+await page.click('#ds-search-toggle');
+await page.waitForTimeout(60);
+const closed = await page.evaluate(() => ({ hidden: document.getElementById('ds-search').hidden, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded'), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+if (!closed.hidden || closed.expanded !== 'false' || closed.overflow > 0) { failures += 1; console.log('FAIL search-toggle-close: ' + JSON.stringify(closed)); }
+const trayIds = await page.evaluate(() => [...document.querySelectorAll('[data-tray]')].map((b) => b.dataset.tray));
+for (const tid of trayIds) {
+  await page.click(`[data-tray="${tid}"]`);
+  await page.waitForTimeout(60);
+  const mounted = await page.evaluate(() => document.getElementById('ds-tray-stage').children.length);
+  if (!mounted) { failures += 1; console.log('FAIL tray-mount: ' + tid); }
+}
+await page.click('[data-tray="text-field"]');
+await page.waitForTimeout(120);
+const tw = await page.evaluate(() => { const st = document.getElementById('ds-tray-stage'); return { size: st.dataset.traySize, w: Math.round(st.firstElementChild.getBoundingClientRect().width), density: st.dataset.density }; });
+if (tw.size !== 'field' || Math.abs(tw.w - 256) > 2 || tw.density !== 'spacious') { failures += 1; console.log('FAIL tray-text-field: ' + JSON.stringify(tw)); }
+await page.click('[data-tray="select"]');
+await page.waitForTimeout(120);
+const selw = await page.evaluate(() => Math.round(document.getElementById('ds-tray-stage').firstElementChild.getBoundingClientRect().width));
+if (Math.abs(selw - 256) > 2) { failures += 1; console.log('FAIL tray-select-width: ' + selw); }
+await page.click('[data-tray="button"]');
+await page.waitForTimeout(120);
+const bw = await page.evaluate(() => Math.round(document.getElementById('ds-tray-stage').firstElementChild.getBoundingClientRect().width));
+if (Math.abs(bw - 128) > 2) { failures += 1; console.log('FAIL tray-button-width: ' + bw); }
+await page.click('[data-tray="switch"]');
+await page.waitForTimeout(120);
+const sw = await page.evaluate(() => { const st = document.getElementById('ds-tray-stage'); const i = st.querySelector('.atlas-switch__input'); return { size: st.dataset.traySize, w: i ? Math.round(i.getBoundingClientRect().width) : 0 }; });
+if (sw.size !== 'switch' || Math.abs(sw.w - 64) > 2) { failures += 1; console.log('FAIL tray-switch: ' + JSON.stringify(sw)); }
+await page.click('[data-tray-density="compact"]');
+await page.waitForTimeout(120);
+const dens = await page.evaluate(() => ({ density: document.getElementById('ds-tray-stage').getAttribute('data-density'), pressed: document.querySelector('[data-tray-density="compact"]').getAttribute('aria-pressed') }));
+if (dens.density !== 'compact' || dens.pressed !== 'true') { failures += 1; console.log('FAIL tray-density: ' + JSON.stringify(dens)); }
+await page.click('[data-tray-density="spacious"]');
+await page.waitForTimeout(120);
+await page.click('[data-tray="button"]');
+await page.waitForTimeout(120);
+
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');
@@ -267,9 +331,14 @@ await page.waitForTimeout(120);
 const narrow = await page.evaluate(() => {
   const h = document.querySelector('header.ds-top');
   const links = [...h.querySelectorAll('.ds-nav-link')];
-  return { count: links.length, visible: links.filter((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height >= 24; }).length, search: document.getElementById('ds-filter').getBoundingClientRect().width, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  const t = document.getElementById('ds-search-toggle').getBoundingClientRect();
+  return { count: links.length, visible: links.filter((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height >= 24; }).length, toggle: t.width >= 24 && t.height >= 24, closed: document.getElementById('ds-search').hidden, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
 });
-if (narrow.count !== 4 || narrow.visible !== 4 || narrow.search < 100 || narrow.overflow > 0) { failures += 1; console.log('FAIL header-narrow: ' + JSON.stringify(narrow)); }
+if (narrow.count !== 4 || narrow.visible !== 4 || !narrow.toggle || !narrow.closed || narrow.overflow > 0) { failures += 1; console.log('FAIL header-narrow: ' + JSON.stringify(narrow)); }
+await page.click('#ds-search-toggle');
+await page.waitForTimeout(80);
+const narrowOpen = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, search: document.getElementById('ds-filter').getBoundingClientRect().width, focus: document.activeElement && document.activeElement.id, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+if (!narrowOpen.open || narrowOpen.search < 100 || narrowOpen.focus !== 'ds-filter' || narrowOpen.overflow > 0) { failures += 1; console.log('FAIL header-narrow-search: ' + JSON.stringify(narrowOpen)); }
 await page.setViewportSize({ width: 1280, height: 900 });
 
 await browser.close();

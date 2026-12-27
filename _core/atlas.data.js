@@ -37960,6 +37960,11 @@ window.ATLAS_DATA = {
    "version": "2.58",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.58: the Datetime component opens the Atlas calendar dialog instead of the browser's native date popup. A new datetime enhancer wraps the date field in the date-picker (typed entry, Atlas calendar grid dialog, keyboard and events), the time field stays native, and the spec records the enhancer, keyboard map and events. Tokens, styles and contracts are otherwise unchanged."
+  },
+  {
+   "version": "2.59",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.59: the docs site header and Live components tray are refined. The header drops the logo, sets the Atlas Design wordmark 2px larger in ABeeZee, centres the menu and collapses Search to an icon that opens the text field on click (the / key still opens it); the theme, density and Font selectors leave the header, with theme auto and density Spacious as the page defaults and the theme switcher moved to the footer. The Live components tray now covers most form components (button, text field, textarea, select, combobox, checkbox, radio group, switch, number field, password, search, datetime, time, date, toggle button, rating, range slider, slider, file upload, tag input) with a density control and a separator before the Light/Dark preview; the text field and pickers share a 16rem compact width, buttons take half that and the switch track half a button. Tokens, styles and contracts are otherwise unchanged."
   }
  ],
  "colorPalettes": {

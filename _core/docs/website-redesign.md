@@ -2,6 +2,14 @@
 
 Owner direction (27 December 2026): fresh 2027 aesthetic, no outdated styles; lean and interactive, not verbose; unique, not a copy of a trend; a stranger knows what the site is within five seconds; html/css/js/json/mjs only, no Markdown, no rule engines. Keep the 134 routes and the tests green, then audit the folder, then build the Atlas MCP server.
 
+## 2.59 — header, theme and Live components
+
+Done in 2.59:
+- Header: the logo mark is removed from the homepage header; the **Atlas Design** wordmark is 2px larger in ABeeZee; the four menu links are centred; Search is an icon button that opens the text field on click (the `/` key opens it too) and closes on Escape or an outside click.
+- Preferences: the theme, density and Font selectors are removed from the header. Theme auto and density Spacious are the page defaults. A theme switcher (Auto, Light, Dark) sits by the footer. Density is controlled only inside the Live components tray. The Font selector is gone; the docs chrome stays in ABeeZee.
+- Live components: the tray picks now cover most form components (button, text field, textarea, select, combobox, checkbox, radio group, switch, number field, password, search, datetime, time, date, toggle button, rating, range slider, slider, file upload, tag input), each mounted from its real example with scripts. The control row adds a density group and a separator before the Light/Dark preview theme. Widths: the text field and pickers share a 16rem compact width, buttons and the toggle button 8rem, the switch track 4rem.
+- Verified: build and build --check green; DTCG schema, lifecycle proof, syntax, validator fixtures and smoke harness green; smoke 134 routes clean in Chromium; 135-route axe check clean; visual baselines refreshed; kit rebuilt.
+
 ## 2.57 — one host and the rest of the chrome
 
 Done in 2.57:
@@ -13,7 +21,7 @@ Done in 2.57:
 - Verified: build and build --check green; DTCG schema, lifecycle proof, syntax, validator fixtures and smoke harness green; smoke 134 routes clean in Chromium, Firefox and WebKit; 134 routes x 7 widths clean in Chromium (no console errors, no sideways scroll, no target under 24px); axe WCAG A/AA across 135 routes 0 serious, 0 critical, 0 moderate, 0 minor; visual baselines unchanged on 22 key routes.
 
 Next:
-- Datetime: shipped in 2.58 (the date field is wrapped in atlas-date-picker on init, so the Atlas calendar dialog opens instead of the native date popup, while the time field stays native). Next: the owner's header/theme redesign (no logo, wordmark +2px ABeeZee, centred menu, Search as an icon, theme auto default with the theme design by the footer), density Spacious default with its control only in Live components, Font selector removed, the Live components form coverage and width rules (text field and dropdown/combobox at a standard compact width, buttons half that, switch half the button) with a separator before Light/Dark, then the folder audit, then the Atlas MCP server.
+- 2.59: header, theme and Live components (see the 2.59 section below). Remaining: the folder audit, then the Atlas MCP server.
 
 ## 2.56 — live surface: chrome and Overview
 

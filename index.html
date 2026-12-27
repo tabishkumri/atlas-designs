@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="light" data-brand="default" data-density="comfortable" data-font="abeezee">
+<html lang="en" dir="ltr" data-theme="auto" data-brand="default" data-density="spacious" data-font="abeezee">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="2.58">
+<meta name="atlas-version" content="2.59">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.58",
+  "version": "2.59",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "2.58"
+  "version": "2.59"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 2.58 "live surface": flat canvas, hairline structure, one accent.
+  /* Atlas Design site, release 2.59: flat canvas, hairline structure, one accent, header and Live components refined.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -100,19 +100,23 @@
   /* Top bar: one sticky row on a flat canvas, hairline underneath, a pill nav switch and the controls. */
   /* 1.62.0 shell rule, kept in 2.57: the header sits on the page canvas: no sticky bar, no surface colour, no border or shadow band. */
   .ds-top { position: static; background: transparent; color: var(--atlas-color-text-primary); }
-  .ds-top-inner { max-inline-size: 84rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px12); padding: var(--atlas-density-space-px20) var(--atlas-density-space-px32) var(--atlas-density-space-px12); }
-  .ds-brand { display: inline-flex; align-items: center; gap: var(--atlas-density-space-px8); min-block-size: var(--atlas-size-icon-xl); color: var(--atlas-color-text-primary); text-decoration: none; }
+  .ds-top-inner { max-inline-size: 84rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--atlas-density-space-px12); padding: var(--atlas-density-space-px20) var(--atlas-density-space-px32) var(--atlas-density-space-px12); }
+  .ds-brand { display: inline-flex; align-items: baseline; gap: var(--atlas-density-space-px8); min-block-size: var(--atlas-size-icon-xl); justify-self: start; color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-top a.ds-brand, .ds-top a.ds-brand:visited, .ds-top a.ds-brand:hover { color: var(--atlas-color-text-primary); text-decoration: none; }
-  .ds-brand-mark { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); border-radius: var(--atlas-radius-control); background: var(--atlas-color-action-primary-bg); color: var(--atlas-color-action-primary-text); }
-  .ds-brand-mark svg { display: block; }
-  .ds-brand b { font-family: var(--atlas-typography-body-large-family); font-weight: var(--atlas-typography-heading-h6-weight); font-size: var(--atlas-typography-body-large-size); line-height: var(--atlas-typography-body-large-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); }
+  .ds-brand b { font-family: var(--atlas-typography-display-large-family); font-weight: 400; font-size: calc(var(--atlas-typography-body-large-size) + 2px); line-height: var(--atlas-typography-body-large-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); }
   .ds-brand small { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); font-variant-numeric: tabular-nums; }
-  .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px2); padding: var(--atlas-density-space-px2); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); min-inline-size: 0; }
+  .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--atlas-density-space-px2); padding: var(--atlas-density-space-px2); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); min-inline-size: 0; justify-self: center; }
   .ds-nav-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-pill); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); font-weight: var(--atlas-typography-label-medium-weight); white-space: nowrap; }
   .ds-nav-link:hover { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-hover); }
   .ds-nav-link[aria-current="page"] { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-selected); }
   .ds-top a:focus-visible, .ds-top button:focus-visible, .ds-prefs :focus-visible, .ds-search :focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-density-space-px2); border-radius: var(--atlas-radius-inner); }
-  .ds-search { position: relative; flex: 1 1 10rem; min-inline-size: 7rem; max-inline-size: 18rem; margin-inline-start: auto; }
+  .ds-top-actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--atlas-density-space-px8); justify-self: end; min-inline-size: 0; }
+  .ds-search { position: relative; inline-size: min(16rem, 55vw); }
+  .ds-search[hidden] { display: none; }
+  .ds-search-toggle { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); padding: 0; border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); cursor: pointer; }
+  .ds-search-toggle:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
+  .ds-search-toggle[aria-expanded="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-selected); }
+  .ds-search-toggle svg { display: block; }
   .ds-search .atlas-text-field { inline-size: 100%; box-sizing: border-box; }
   .ds-search-results { position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--atlas-density-space-px4)); z-index: var(--atlas-layer-dropdown); max-block-size: min(24rem, 60vh); overflow: auto; padding: var(--atlas-density-space-px8); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); box-shadow: var(--atlas-elevation-3); }
   .ds-search-results[hidden] { display: none; }
@@ -312,6 +316,10 @@
   .ds-tray-pick:focus-visible, .ds-tray-theme-btn:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-density-space-px2); }
   .ds-tray-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--atlas-density-space-px16); min-block-size: 9rem; padding: var(--atlas-density-space-px32) var(--atlas-density-space-px24); background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); overflow: auto; }
   .ds-tray-stage > * { max-inline-size: 100%; min-inline-size: 0; }
+  .ds-tray-stage[data-tray-size="field"] > * { inline-size: min(100%, 16rem); }
+  .ds-tray-stage[data-tray-size="half"] > * { inline-size: min(100%, 8rem); }
+  .ds-tray-stage[data-tray-size="switch"] > .atlas-switch .atlas-switch__input { --_w: 4rem; }
+  .ds-tray-sep { inline-size: var(--atlas-border-default); min-block-size: var(--atlas-size-icon-lg); align-self: center; background: var(--atlas-color-border-default); }
   .ds-tray-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px16); padding: var(--atlas-density-space-px8) var(--atlas-density-space-px16); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface-sunken); }
   .ds-tray-meta { margin: 0; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .ds-tray-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); font-size: var(--atlas-typography-body-small-size); color: var(--atlas-color-text-link); }
@@ -340,6 +348,8 @@
   .ds-foot-links a { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); color: var(--atlas-color-text-link); text-decoration: none; border-radius: var(--atlas-radius-inner); }
   .ds-foot-links a:hover { color: var(--atlas-color-text-link-hover); text-decoration: underline; }
   .ds-foot-links a:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-default) * -1); }
+  .ds-theme { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px8); flex: 1 1 100%; justify-content: flex-end; }
+  .ds-theme-label { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
 
   /* Motion: a short page settle only; reduced motion removes it. */
   @keyframes ds-page-in { from { opacity: 0; } to { opacity: 1; } }
@@ -352,11 +362,11 @@
     .ds-nav-link, .ds-search-item, .ds-tray-pick, .ds-tray-theme-btn, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: none; }
   }
 
-  @media (max-width: 1100px) {
-    .ds-prefs { order: 3; margin-inline-start: auto; }
-    .ds-search { order: 4; flex: 1 1 100%; max-inline-size: none; margin-inline-start: 0; }
-  }
   @media (max-width: 900px) {
+    .ds-top-inner { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--atlas-density-space-px8); }
+    .ds-brand { order: 1; }
+    .ds-top-actions { order: 2; margin-inline-start: auto; }
+    .ds-nav { order: 3; flex: 1 1 100%; }
     .ds-top-inner, .ds-foot-inner { padding-inline: var(--atlas-density-space-px16); }
     .ds-main { padding: var(--atlas-density-space-px24) var(--atlas-density-space-px16) var(--atlas-density-space-px48); }
     .ds-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -367,10 +377,10 @@
   }
   @media (max-width: 640px) {
     .ds-brand { order: 1; flex: 1 1 100%; }
-    .ds-nav { order: 2; flex: 1 1 100%; border-radius: var(--atlas-radius-surface); }
+    .ds-top-actions { order: 2; flex: 1 1 100%; }
+    .ds-search { flex: 1 1 auto; inline-size: auto; min-inline-size: 0; }
+    .ds-nav { order: 3; flex: 1 1 100%; border-radius: var(--atlas-radius-surface); }
     .ds-nav-link { border-radius: var(--atlas-radius-control); padding-inline: var(--atlas-density-space-px8); }
-    .ds-prefs { order: 3; flex: 1 1 100%; margin-inline-start: 0; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px8); }
-    .ds-search { order: 4; }
     .ds-preview { padding: var(--atlas-density-space-px20) var(--atlas-density-space-px16); }
     .ds-ex-head { padding-inline: var(--atlas-density-space-px12); }
     .ds-codebar { padding-inline: var(--atlas-density-space-px12); }
@@ -385,27 +395,27 @@
 <a class="atlas-skip-link" href="#ds-main">Skip to main content</a>
 <header class="ds-top">
   <div class="ds-top-inner">
-    <a class="ds-brand" href="#overview"><span class="ds-brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" focusable="false"><path d="M3 3h14v14H3z M3 8h14 M8 8v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><b>Atlas Design</b><small id="ds-version"></small></a>
+    <a class="ds-brand" href="#overview"><b>Atlas Design</b><small id="ds-version"></small></a>
     <nav class="ds-nav" id="ds-nav" aria-label="Primary">
       <a class="ds-nav-link" href="#overview">Overview</a>
       <a class="ds-nav-link" href="#foundations">Foundations</a>
       <a class="ds-nav-link" href="#components">Components</a>
       <a class="ds-nav-link" href="#accessibility">Accessibility</a>
     </nav>
-    <form class="ds-search" role="search" aria-label="Search Atlas Design" onsubmit="return false">
-      <label class="atlas-sr-only" for="ds-filter">Search pages and components</label>
-      <input class="atlas-text-field" data-size="sm" id="ds-filter" type="search" placeholder="Search pages and components" autocomplete="off" aria-controls="ds-search-results">
-      <div class="ds-search-results" id="ds-search-results" hidden>
-        <p class="ds-filter-status" id="ds-filter-status" role="status" aria-live="polite"></p>
-        <div id="ds-search-body"></div>
-      </div>
-    </form>
-    <form class="ds-prefs" aria-label="Preview settings" onsubmit="return false">
-      <label>Theme <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="theme"><option>light</option><option>dark</option><option>auto</option></select></span></label>
-      <label>Density <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="density"><option>compact</option><option selected>comfortable</option><option>spacious</option></select></span></label>
-      <label>Font <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="font"><option value="abeezee">ABeeZee</option><option value="inter">Inter</option></select></span></label>
-      <label id="ds-brand-pick" hidden>Brand <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="brand"></select></span></label>
-    </form>
+    <div class="ds-top-actions">
+      <form class="ds-search" id="ds-search" role="search" aria-label="Search Atlas Design" onsubmit="return false" hidden>
+        <label class="atlas-sr-only" for="ds-filter">Search pages and components</label>
+        <input class="atlas-text-field" data-size="sm" id="ds-filter" type="search" placeholder="Search pages and components" autocomplete="off" aria-controls="ds-search-results">
+        <div class="ds-search-results" id="ds-search-results" hidden>
+          <p class="ds-filter-status" id="ds-filter-status" role="status" aria-live="polite"></p>
+          <div id="ds-search-body"></div>
+        </div>
+      </form>
+      <button type="button" class="ds-search-toggle" id="ds-search-toggle" aria-label="Search" aria-expanded="false" aria-controls="ds-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <form class="ds-prefs" aria-label="Preview settings" onsubmit="return false">
+        <label id="ds-brand-pick" hidden>Brand <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="brand"></select></span></label>
+      </form>
+    </div>
   </div>
 </header>
 <main class="ds-main" id="ds-main" tabindex="-1"></main>
@@ -418,6 +428,12 @@
       <a href="llms.txt">llms.txt</a>
       <a href="llms-full.txt">llms-full.txt</a>
     </nav>
+    <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
+      <span class="ds-theme-label" id="ds-theme-label">Theme</span>
+      <button type="button" class="ds-tray-theme-btn" data-site-theme="auto" aria-pressed="true">Auto</button>
+      <button type="button" class="ds-tray-theme-btn" data-site-theme="light" aria-pressed="false">Light</button>
+      <button type="button" class="ds-tray-theme-btn" data-site-theme="dark" aria-pressed="false">Dark</button>
+    </div>
   </div>
 </footer>
 <div class="ds-toast" id="ds-toast" role="status" aria-live="polite"></div>
@@ -518,6 +534,21 @@
       route();
     });
   });
+  // The theme switcher sits by the footer; the page default is auto.
+  const syncTheme = () => {
+    const cur = html.getAttribute('data-theme') || 'auto';
+    document.querySelectorAll('[data-site-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.siteTheme === cur)));
+  };
+  document.querySelectorAll('[data-site-theme]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const t = b.dataset.siteTheme;
+      if (window.Atlas && Atlas.prefs) Atlas.prefs.set({ theme: t }); else html.setAttribute('data-theme', t);
+      syncTheme();
+      route();
+    });
+  });
+  document.addEventListener('prefschange', syncTheme);
+  syncTheme();
 
   // ---------------------------------------------------------------- navigation (visible links and inline search)
   const GUIDE = [...G.pages.guides, ...INDEX_PAGES].map((x) => [x.id, x.title]);
@@ -534,6 +565,24 @@
     searchResults.hidden = true;
     if (restore) searchInput.focus();
   };
+  const searchForm = document.getElementById('ds-search');
+  const searchToggle = document.getElementById('ds-search-toggle');
+  const showSearch = () => {
+    if (!searchForm || !searchForm.hidden) return;
+    searchForm.hidden = false;
+    if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
+  };
+  const hideSearch = () => {
+    if (!searchForm) return;
+    searchForm.hidden = true;
+    if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+    closeSearch();
+    if (searchInput) searchInput.value = '';
+    searchHits = [];
+    if (searchBody) searchBody.innerHTML = '';
+    if (searchStatus) searchStatus.textContent = '';
+  };
+  if (searchToggle) searchToggle.addEventListener('click', () => { if (searchForm.hidden) { showSearch(); searchInput.focus(); } else hideSearch(); });
   const renderSearch = (q) => {
     const raw = (q || '').trim();
     if (!raw) { searchHits = []; searchBody.innerHTML = ''; searchStatus.textContent = ''; closeSearch(); return; }
@@ -569,10 +618,9 @@
   });
   searchBody.addEventListener('click', (e) => { if (e.target.closest('a')) closeSearch(); });
   document.addEventListener('click', (e) => {
-    if (!searchResults || searchResults.hidden) return;
     const t = e.target;
-    if (t && t.closest && t.closest('.ds-search')) return;
-    closeSearch();
+    if (t && t.closest && (t.closest('.ds-search') || t.closest('#ds-search-toggle'))) return;
+    if (searchForm && !searchForm.hidden) hideSearch();
   });
   const markNav = (href) => {
     const cur = href || currentHref;
@@ -592,7 +640,8 @@
   const modeTable = (list, modes, labels, opts) => table(['Token', ...labels, 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td>${modes.map((m) => `<td>${valCell(t, m)}</td>`).join('')}<td>${esc(t.d)}</td></tr>`), undefined, opts);
 
   const P = {};
-  const TRAY = [['button', 'Button'], ['text-field', 'Text field'], ['select', 'Select'], ['switch', 'Switch'], ['tabs', 'Tabs']];
+  const TRAY = [['button', 'Button'], ['text-field', 'Text field'], ['textarea', 'Textarea'], ['select', 'Select'], ['combobox', 'Combobox'], ['checkbox', 'Checkbox'], ['radio-group', 'Radio group'], ['switch', 'Switch'], ['number-field', 'Number field'], ['password-field', 'Password'], ['search-field', 'Search'], ['datetime', 'Datetime'], ['time-picker', 'Time'], ['date-picker', 'Date'], ['toggle-button', 'Toggle button'], ['rating', 'Rating'], ['range-slider', 'Range slider'], ['slider', 'Slider'], ['file-upload', 'File upload'], ['tag-input', 'Tag input']];
+  const TRAY_SIZE = { button: 'half', 'toggle-button': 'half', switch: 'switch' };
   P.overview = () => {
     const prim = T.filter((t) => t.l === 'primitive').length, sem = T.filter((t) => t.l === 'semantic').length;
     const n = (k) => S.filter((s) => s.type === k).length;
@@ -619,12 +668,18 @@
       <div class="ds-tray-bar">
         <h2 class="ds-tray-heading" id="ds-tray-heading">Live components</h2>
         <div class="ds-tray-picks" role="group" aria-label="Pick a component">${TRAY.map(([id, l], i) => `<button type="button" class="ds-tray-pick" data-tray="${id}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('')}</div>
+        <div class="ds-tray-theme" role="group" aria-label="Preview density">
+          <button type="button" class="ds-tray-theme-btn" data-tray-density="compact" aria-pressed="false">Compact</button>
+          <button type="button" class="ds-tray-theme-btn" data-tray-density="comfortable" aria-pressed="false">Comfortable</button>
+          <button type="button" class="ds-tray-theme-btn" data-tray-density="spacious" aria-pressed="true">Spacious</button>
+        </div>
+        <div class="ds-tray-sep" aria-hidden="true"></div>
         <div class="ds-tray-theme" role="group" aria-label="Preview theme">
           <button type="button" class="ds-tray-theme-btn" data-tray-theme="light" aria-pressed="true">Light</button>
           <button type="button" class="ds-tray-theme-btn" data-tray-theme="dark" aria-pressed="false">Dark</button>
         </div>
       </div>
-      <div class="ds-tray-stage" data-theme="light" id="ds-tray-stage"></div>
+      <div class="ds-tray-stage" data-theme="light" data-density="spacious" data-tray-size="field" id="ds-tray-stage"></div>
       <div class="ds-tray-foot">
         <p class="ds-tray-meta" id="ds-tray-meta" aria-live="polite"></p>
         <a class="ds-tray-link" id="ds-tray-link" href="#c/button">Open Button specs</a>
@@ -693,7 +748,7 @@
     const roleRows = Object.entries(tyMap).map(([role, p]) => `<tr><td><code>${esc(role)}</code></td><td>${esc(famLabel(p.family.v))}</td><td>${valCell(p.size, 'base')}</td><td>${valCell(p.weight, 'base')}</td><td>${valCell(p.leading, 'base')}</td><td>${valCell(p.tracking, 'base')}</td></tr>`);
     return `${head('type')}` +
       `<p class="atlas-type-body-sm atlas-color-secondary">The fonts are self-hosted in <code>_core/assets/fonts/</code> under the SIL Open Font License 1.1: <b>ABeeZee</b> for display and headings and <b>Inter</b> for body and UI, plus the system monospace stack for code.</p>` +
-      `<h2 class="atlas-type-h4">Typography strategy</h2><p>ABeeZee carries display and heading roles at weight 400 with synthetic bold disabled; Inter carries body, label, caption, overline, stat, quote and legal roles with real weights 400, 500, 600 and 700. No text size below 12px. The Font switch in this site's header changes the body and UI family on the site only; the exported token default stays Inter.</p>` +
+      `<h2 class="atlas-type-h4">Typography strategy</h2><p>ABeeZee carries display and heading roles at weight 400 with synthetic bold disabled; Inter carries body, label, caption, overline, stat, quote and legal roles with real weights 400, 500, 600 and 700. No text size below 12px. This site's docs chrome sets its body and UI text in ABeeZee through data-font on the html element; the exported token default stays Inter.</p>` +
       `<h2 class="atlas-type-h4">Type styles</h2>` +
       table(['Style', 'Sample', 'Size', 'Leading', 'Tracking', 'Family'], (D.typeStyles || []).map((g) => {
         const roles = g.roles.map((r) => `<code>${esc(r)}</code>`).join(', ');
@@ -823,7 +878,7 @@
     $main.querySelectorAll('[data-copyex]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copyex].html.trim(), b)));
   };
   // Overview live tray: mount the first real example of a component, flip light and dark in place.
-  const trayState = { id: TRAY[0][0], theme: 'light' };
+  const trayState = { id: TRAY[0][0], theme: 'light', density: 'spacious' };
   const renderTray = () => {
     const stage = document.getElementById('ds-tray-stage');
     if (!stage) return;
@@ -832,12 +887,15 @@
     const list = sp.examples || [];
     const html = list.length ? list[0].html : '';
     stage.setAttribute('data-theme', trayState.theme);
+    stage.setAttribute('data-density', trayState.density);
+    stage.setAttribute('data-tray-size', TRAY_SIZE[trayState.id] || 'field');
     stage.innerHTML = html;
     demotePreviewHeadings(stage, 3);
     runScripts(stage, html);
     if (window.Atlas && Atlas.init) Atlas.init(stage);
     document.querySelectorAll('[data-tray]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tray === trayState.id)));
     document.querySelectorAll('[data-tray-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayTheme === trayState.theme)));
+    document.querySelectorAll('[data-tray-density]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayDensity === trayState.density)));
     const meta = document.getElementById('ds-tray-meta');
     if (meta) meta.textContent = `${title(sp.name)} · ${list.length} live ${list.length === 1 ? 'example' : 'examples'}`;
     const link = document.getElementById('ds-tray-link');
@@ -852,13 +910,12 @@
       trayState.id = b.dataset.tray;
       renderTray();
     });
-    const themes = document.querySelector('.ds-tray-theme');
-    if (themes) themes.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-tray-theme]');
-      if (!b) return;
-      trayState.theme = b.dataset.trayTheme;
-      renderTray();
-    });
+    document.querySelectorAll('.ds-tray-theme').forEach((group) => group.addEventListener('click', (e) => {
+      const bt = e.target.closest('[data-tray-theme]');
+      if (bt) { trayState.theme = bt.dataset.trayTheme; renderTray(); return; }
+      const bd = e.target.closest('[data-tray-density]');
+      if (bd) { trayState.density = bd.dataset.trayDensity; renderTray(); }
+    }));
     renderTray();
   };
   const afterPage = (id) => {
@@ -990,7 +1047,7 @@
       if (target) { if (!target.hasAttribute('tabindex') && !target.matches('a, button, input, select, textarea')) target.setAttribute('tabindex', '-1'); target.focus(); }
     }
   });
-  window.addEventListener('hashchange', () => { closeSearch(); route(); if (decodeURIComponent(location.hash.slice(1)) === 'motion-gallery') return; $main.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', () => { hideSearch(); route(); if (decodeURIComponent(location.hash.slice(1)) === 'motion-gallery') return; $main.focus({ preventScroll: true }); window.scrollTo(0, 0); });
   const skipLink = document.querySelector('.atlas-skip-link');
   if (skipLink) skipLink.addEventListener('click', (e) => { e.preventDefault(); $main.focus(); $main.scrollIntoView({ block: 'start' }); });
   document.addEventListener('keydown', (e) => {
@@ -998,7 +1055,7 @@
     if (e.defaultPrevented) return;
     const t = e.target;
     const typing = t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]');
-    if (e.key === '/' && !typing) { e.preventDefault(); searchInput.focus(); searchInput.select(); }
+    if (e.key === '/' && !typing) { e.preventDefault(); showSearch(); searchInput.focus(); searchInput.select(); }
   });
   route();
 })();

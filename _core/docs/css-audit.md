@@ -1,5 +1,6 @@
-# Atlas Design 2.58 CSS3 audit
+# Atlas Design 2.59 CSS3 audit
 
+**2.59:** no stylesheet rule changed. The docs site header and Live components tray in `index.html` are refined (logo removed, wordmark 2px larger in ABeeZee, centred menu, Search as an icon, theme auto and density Spacious defaults, the theme switcher moved to the footer, most form components in the tray with compact widths and a separator before Light/Dark); `_core/atlas.css`, `_core/atlas.js` rules, the tokens, the components and the contracts are unchanged from 2.58.
 **2.58:** no stylesheet rule changed. The datetime component gains a progressive enhancer that wraps its date input in the existing date-picker element, so the Atlas calendar dialog opens instead of the native date popup; `_core/atlas.css`, `_core/atlas.js` rules and the components are unchanged from 2.57.
 **2.57:** no stylesheet rule changed. The docs site moves onto the live-surface chrome and one workers.dev host (`atlas-designs.tabish-kumri.workers.dev`); `_core/atlas.css`, `_core/atlas.js`, the components and the contracts are unchanged from 2.56.
 **2.56:** no stylesheet rule changed. The docs site in `index.html` is redesigned (a sticky flat top bar, a live component tray on the Overview, hairline sections, flat example stages) while `_core/atlas.css`, `_core/atlas.js`, the components and the contracts are unchanged from 2.55.

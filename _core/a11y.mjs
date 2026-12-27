@@ -115,6 +115,8 @@ for (const route of list) {
 if (!only || only === 'overview') {
   await page.goto(`${base}#overview`, { waitUntil: 'load' });
   await page.waitForTimeout(150);
+  // 2.59: the search field lives behind the header's search icon until it is opened.
+  if (await page.evaluate(() => document.getElementById('ds-search').hidden)) await page.click('#ds-search-toggle');
   await page.fill('#ds-filter', 'calendar');
   await page.waitForTimeout(150);
   tally('search (open)', await runAxe());
