@@ -1,4 +1,6 @@
-# Atlas Design 2.99 CSS3 audit
+# Atlas Design 3.00 CSS3 audit
+
+**3.00:** site Live components polish: Copy sits above the Markup code instead of over it; phone controls stack cleanly without an orphaned separator; no component or token stylesheet change.
 
 **2.99:** site Live components only: example selector in the stage header; no component or token stylesheet change.
 

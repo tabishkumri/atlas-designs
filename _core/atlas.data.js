@@ -38285,6 +38285,11 @@ window.ATLAS_DATA = {
    "version": "2.99",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.99: the Live components playground can walk every example. When a component has more than one example, an Example dropdown appears in the stage header listing them by number and title; picking one mounts it, updates the Markup code and Copy target, and the choice is remembered per component while you browse. Single-example components hide the control. No component, token, contract or product stylesheet change."
+  },
+  {
+   "version": "3.00",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 3.00: polish from a visual review of the live site. In the Live components Markup panel the Copy button now sits above the code instead of overlapping long lines on phones, and under 900px the stage header stacks cleanly: summary, Example selector full width, then density and Light/Dark without an orphaned separator. No component, token, contract or product stylesheet change."
   }
  ],
  "colorPalettes": {

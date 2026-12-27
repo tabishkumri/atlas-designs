@@ -1471,6 +1471,29 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   if (c.hidden || !/example 1 of 2/.test(c.meta) || d.hidden || d.value !== '3' || !/example 4 of 9/.test(d.meta)) { failures += 1; console.log('FAIL example-memory-299: ' + JSON.stringify({ c, d })); }
   await page.setViewportSize({ width: 1280, height: 900 });
 }
+// 3.00: phone tray layout and the Markup Copy above the code (not over it).
+{
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(350);
+  await page.selectOption('#ds-tray-select', 'card');
+  await page.waitForTimeout(240);
+  await page.evaluate(() => { const d = document.getElementById('ds-tray-code'); if (d) d.open = true; });
+  await page.waitForTimeout(200);
+  const m300 = await page.evaluate(() => {
+    const tray = document.querySelector('.ds-tray');
+    const sel = document.getElementById('ds-tray-example');
+    const sep = tray.querySelector('.ds-tray-sep');
+    const controls = tray.querySelector('.ds-tray-controls');
+    const btn = tray.querySelector('.ds-tray-code .ds-codeblock-copy');
+    const pre = tray.querySelector('.ds-tray-code pre');
+    const br = btn.getBoundingClientRect(), pr = pre.getBoundingClientRect();
+    const sr = sel.getBoundingClientRect(); return { sep: sep ? getComputedStyle(sep).display : 'missing', just: getComputedStyle(controls).justifyContent, selW: Math.round(sr.width), selRight: Math.round(sr.right), above: br.bottom <= pr.top + 1, overlap: Math.max(0, br.bottom - pr.top), preH: Math.round(pr.height), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  if (m300.sep !== 'none' || !/start/.test(m300.just) || m300.selW < 160 || m300.selRight > 382 || !m300.above || m300.preH < 30 || m300.overflow > 0) { failures += 1; console.log('FAIL tray-mobile-300: ' + JSON.stringify(m300)); }
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');
