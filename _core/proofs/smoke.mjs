@@ -1494,6 +1494,20 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   if (m300.sep !== 'none' || !/start/.test(m300.just) || m300.selW < 160 || m300.selRight > 382 || !m300.above || m300.preH < 30 || m300.overflow > 0) { failures += 1; console.log('FAIL tray-mobile-300: ' + JSON.stringify(m300)); }
   await page.setViewportSize({ width: 1280, height: 900 });
 }
+// 3.01: at 1280 the stage header (summary, Example picker, density, Light/Dark) sits on one row.
+{
+  await page.setViewportSize({ width: 1280, height: 950 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(320);
+  const h301 = await page.evaluate(() => {
+    const info = document.querySelector('.ds-tray-info'), ctr = document.querySelector('.ds-tray-controls'), head = document.querySelector('.ds-tray-head'), sel = document.getElementById('ds-tray-example');
+    const a = info.getBoundingClientRect(), b = ctr.getBoundingClientRect(), h = head.getBoundingClientRect(), sr = sel.getBoundingClientRect();
+    return { centreDiff: Math.round(Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2)), headH: Math.round(h.height), selW: Math.round(sr.width), infoRight: Math.round(a.right), ctrLeft: Math.round(b.left), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  if (h301.centreDiff > 8 || h301.headH > 86 || h301.selW > 232 || h301.infoRight > h301.ctrLeft + 2 || h301.overflow > 0) { failures += 1; console.log('FAIL tray-head-row-301: ' + JSON.stringify(h301)); }
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

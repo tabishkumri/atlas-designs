@@ -1,4 +1,6 @@
-# Atlas Design 3.00 CSS3 audit
+# Atlas Design 3.01 CSS3 audit
+
+**3.01:** site Live components desktop header polish: the stage header fits on one row at 1280 (Example select max 14rem, control gap s2); no component or token stylesheet change.
 
 **3.00:** site Live components polish: Copy sits above the Markup code instead of over it; phone controls stack cleanly without an orphaned separator; no component or token stylesheet change.
 

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "chart-frame",
- "atlas": "3.00",
+ "atlas": "3.01",
  "status": "stable",
  "root": {
   "selector": ".atlas-chart-frame",

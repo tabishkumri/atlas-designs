@@ -38290,6 +38290,11 @@ window.ATLAS_DATA = {
    "version": "3.00",
    "date": "2026-12-27",
    "summary": "Atlas Design 3.00: polish from a visual review of the live site. In the Live components Markup panel the Copy button now sits above the code instead of overlapping long lines on phones, and under 900px the stage header stacks cleanly: summary, Example selector full width, then density and Light/Dark without an orphaned separator. No component, token, contract or product stylesheet change."
+  },
+  {
+   "version": "3.01",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 3.01: the desktop Live components stage header now sits on one row at 1280: the Example selector caps at 14rem and the control group tightens to the 16px gap, so the summary, Example picker, density and Light/Dark share one line instead of wrapping into two. Phone layout unchanged. No component, token, contract or product stylesheet change."
   }
  ],
  "colorPalettes": {
