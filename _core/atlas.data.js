@@ -38255,6 +38255,11 @@ window.ATLAS_DATA = {
    "version": "2.93",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.93: repository hygiene. Remove the stray _core/proofs/smoke.local.mjs helper that slipped into 2.92, and add a build check that fails on any stray .local, .bak, .orig, .old or backup file under _core. No component, token, contract or stylesheet change."
+  },
+  {
+   "version": "2.94",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.94: crawler files moved under ai/. robots.txt and sitemap.xml now generate to ai/robots.txt and ai/sitemap.xml, and a generated _redirects file proxies the root URLs /robots.txt and /sitemap.xml to them with 200 rewrites on Cloudflare Workers static assets, so crawlers keep the standard URLs while the repo root loses two files. The build checks both rules and the new paths, the smoke server honors rewrite rules, and README/meta text updated."
   }
  ],
  "colorPalettes": {

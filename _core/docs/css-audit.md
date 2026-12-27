@@ -1,4 +1,6 @@
-# Atlas Design 2.93 CSS3 audit
+# Atlas Design 2.94 CSS3 audit
+
+**2.94:** routing and docs only: robots.txt and sitemap.xml move under ai/ and are served at the root by _redirects; no stylesheet change.
 
 **2.93:** cleanup only: remove a stray local smoke copy and guard _core against local/backup files; no stylesheet change.
 

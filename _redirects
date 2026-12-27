@@ -1,0 +1,3 @@
+# Atlas Design: AI and crawler files live under ai/ and stay served at the root URLs crawlers fetch.
+/robots.txt /ai/robots.txt 200
+/sitemap.xml /ai/sitemap.xml 200

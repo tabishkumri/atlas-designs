@@ -41,6 +41,16 @@ const TYPES = {
   '.md': 'text/markdown; charset=utf-8',
 };
 
+const rewrites = (() => {
+  try {
+    const map = {};
+    for (const line of fs.readFileSync(path.join(root, '_redirects'), 'utf8').split(/\r?\n/)) {
+      const m = line.trim().match(/^(\/\S+)\s+(\/\S+)\s+200$/);
+      if (m) map[m[1]] = m[2];
+    }
+    return map;
+  } catch (e) { return {}; }
+})();
 const telemetryHits = [];
 const server = http.createServer((req, res) => {
   if (req.method === 'POST' && decodeURIComponent((req.url || '/').split('?')[0]) === '/__telemetry') {
@@ -49,7 +59,8 @@ const server = http.createServer((req, res) => {
     req.on('end', () => { try { telemetryHits.push(JSON.parse(body)); } catch (e) { telemetryHits.push({ raw: body }); } res.writeHead(204); res.end(); });
     return;
   }
-  const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (rewrites[rel]) rel = rewrites[rel];
   const file = path.join(root, rel === '/' ? 'index.html' : rel);
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     res.writeHead(404, { 'content-type': 'text/plain' }); res.end('not found'); return;
@@ -1359,6 +1370,19 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
     return out;
   });
   if (g290.newOk !== g290.newCount || g290.oldOk !== 0 || g290.oldRef) { failures += 1; console.log('FAIL scripts-regroup-290: ' + JSON.stringify(g290)); }
+}
+// 2.94: robots.txt and sitemap.xml live under ai/ and are served at the root URLs by _redirects.
+{
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const c294 = await page.evaluate(async () => {
+    const st = async (u) => { try { const r = await fetch(u, { cache: 'no-store' }); return { ok: r.ok, status: r.status, text: r.ok ? await r.text() : '' }; } catch (e) { return { ok: false, status: 0, text: '' }; } };
+    const rAi = await st('ai/robots.txt'); const sAi = await st('ai/sitemap.xml'); const red = await st('_redirects');
+    const rRoot = await st('robots.txt'); const sRoot = await st('sitemap.xml');
+    return { aiR: rAi.status, aiS: sAi.status, red: red.status, redRules: red.text.includes('/robots.txt /ai/robots.txt 200') && red.text.includes('/sitemap.xml /ai/sitemap.xml 200'), rootR: rRoot.status, rootRText: rRoot.text.includes('Sitemap:'), rootS: sRoot.status, rootSLocs: (sRoot.text.match(/<loc>/g) || []).length, same: rRoot.text === rAi.text && sRoot.text === sAi.text };
+  });
+  if (c294.aiR !== 200 || c294.aiS !== 200 || c294.red !== 200 || !c294.redRules || c294.rootR !== 200 || !c294.rootRText || c294.rootS !== 200 || c294.rootSLocs < 130 || !c294.same) { failures += 1; console.log('FAIL crawler-ai-294: ' + JSON.stringify(c294)); }
 }
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);

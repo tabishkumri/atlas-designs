@@ -8,7 +8,7 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 
 | Path | What it is |
 |---|---|
-| `index.html`, `ai/llms.txt`, `ai/llms-full.txt`, `robots.txt`, `sitemap.xml` | Generated docs site and machine-readable surface. The build writes no Markdown files; the documents are rendered in memory for `llms-full.txt` only. |
+| `index.html`, `ai/llms.txt`, `ai/llms-full.txt`, `ai/robots.txt`, `ai/sitemap.xml`, `_redirects` | Generated docs site and machine-readable surface: the AI and crawler files live under `ai/`, and `_redirects` serves them at the standard root URLs `/robots.txt` and `/sitemap.xml`. The build writes no Markdown files; the documents are rendered in memory for `llms-full.txt` only. |
 | `_core/build/build.mjs` | The build: regenerates tokens, stylesheet, script, data, contracts, platform exports, docs HTML and the ai/ llms files, then runs every check. Fails on stale output or a broken rule. |
 | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js` | The product: stylesheet, script (assembled from `_core/src/*.js` in filename order) and component specs, examples and guides. |
 | `_core/primitives.json`, `_core/semantics.json`, `_core/component-tokens.json`, `_core/contrast-high.json` | Three-tier tokens in DTCG 2025.10 typed format, high-contrast overrides, all build-checked. |
@@ -26,7 +26,7 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 | `_external/` | Generated exports: the pure DTCG 2025.10 token file in `_external/tokens/` and platform exports in `_external/platforms/` (Swift, Kotlin, Dart, React Native tokens with a contract per component and starter primitives, email CSS, embedded palette, voice tokens, MANIFEST), all parsed back by the build. |
 | `_core/data/` | Sample JSON data the examples draw from: all 195 countries for the combobox (`countries.json`) and the two report datasets (`payments-trend.json`, `transactions-by-hour.json`). Shipped in the kit. |
 | `dist/` | The components kit: one file, `atlas-design-<version>.zip` for the current release. Older zips are removed on each kit build. |
-| `_core/package.json`, `_core/package-lock.json` | Dev tooling only (Playwright and axe-core for the proof scripts); the kit ships zero runtime dependencies. Root `robots.txt` and `sitemap.xml` stay at the root because crawlers fetch them there. |
+| `_core/package.json`, `_core/package-lock.json` | Dev tooling only (Playwright and axe-core for the proof scripts); the kit ships zero runtime dependencies. Crawler files live under `ai/` and are served at the root URLs by the generated `_redirects` rules. |
 | `visual-baselines/` | 480 screenshot baselines for `_core/proofs/visual.mjs`: every component and the four key pages at desktop 1280 and mobile 390, light and dark. |
 | `.github/workflows/` | `ci.yml` (build check, DTCG, lifecycle, syntax, validator, smoke in three browsers, seven widths, axe, headless proof) and `atlas.yml` (build check and width smoke on every push). |
 

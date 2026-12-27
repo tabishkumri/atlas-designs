@@ -25,7 +25,7 @@
 //   _core/atlas.data.js  "tokens", "scaleDesc", "brands" and "registry.counts"
 //   _core/brands.css   the block between the atlas:brands markers
 //   _core/contracts/<name>.json and index.json   component contracts generated from the specs
-//   ai/llms.txt, ai/llms-full.txt, sitemap.xml, robots.txt   the machine-readable docs surface (no Markdown files)
+//   ai/llms.txt, ai/llms-full.txt, ai/sitemap.xml, ai/robots.txt (+ root _redirects)   the machine-readable docs surface
 //   _external/*   the pure DTCG token export and platform token exports (JSON, CSS and platform code)
 // ==========================================================================
 import fs from 'node:fs';
@@ -2367,21 +2367,22 @@ function checkMachineContract(out) {
     };
     for (const sp of specs) for (const ex of sp.examples || []) checkMachine(`spec ${sp.name} / ${ex.title}`, ex.html);
     for (const pg of PAGE_EX) for (const ex of pg.examples || []) checkMachine(`page ${pg.id} / ${ex.title}`, ex.html);
-    for (const f of ['ai/llms.txt', 'ai/llms-full.txt', 'robots.txt', 'sitemap.xml']) if (!Object.prototype.hasOwnProperty.call(out, f)) fail(`the build does not generate ${f}.`);
+    for (const f of ['ai/llms.txt', 'ai/llms-full.txt', 'ai/robots.txt', 'ai/sitemap.xml', '_redirects']) if (!Object.prototype.hasOwnProperty.call(out, f)) fail(`the build does not generate ${f}.`);
     for (const f of ['ai/llms.txt', 'ai/llms-full.txt']) {
       if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\ufffd]/.test(out[f] || '') || /[\u202a-\u202e\u2066-\u2069]/.test(out[f] || '')) fail(`${f}: contains a control, bidi or replacement character; the llms files stay clean plain text.`);
       if (out[f].includes('\uFFFD')) fail(`${f}: contains a replacement character.`);
     }
     for (const old of ['llms.txt', 'llms-full.txt']) if (exists(old)) fail(`${old} still sits at the repo root; the AI docs live in ai/.`);
-    if (out['robots.txt'] && !out['robots.txt'].includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) fail('robots.txt: the Sitemap line is missing.');
-    for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot']) if (out['robots.txt'] && !out['robots.txt'].includes(`User-agent: ${bot}\nAllow: /`)) fail(`robots.txt: ${bot} is not allowed.`);
-    if (out['sitemap.xml']) {
-      const locs = [...out['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    if (out['ai/robots.txt'] && !out['ai/robots.txt'].includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) fail('ai/robots.txt: the Sitemap line is missing.');
+    if (out['_redirects']) { for (const rule of ['/robots.txt /ai/robots.txt 200', '/sitemap.xml /ai/sitemap.xml 200']) if (!out['_redirects'].includes(rule)) fail(`_redirects: missing rule ${rule}.`); }
+    for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot']) if (out['ai/robots.txt'] && !out['ai/robots.txt'].includes(`User-agent: ${bot}\nAllow: /`)) fail(`robots.txt: ${bot} is not allowed.`);
+    if (out['ai/sitemap.xml']) {
+      const locs = [...out['ai/sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
       const expectedCount = 1 + G.pages.guides.length - 1 + G.pages.foundations.length + specs.length + 2;
       if (locs.length !== expectedCount) fail(`sitemap.xml lists ${locs.length} routes, expected ${expectedCount}.`);
       for (const s of specs) if (!locs.includes(`${SITE_URL}/#c/${s.name}`)) fail(`sitemap.xml is missing #c/${s.name}.`);
       for (const id of ['foundations', 'components']) if (!locs.includes(`${SITE_URL}/#${id}`)) fail(`sitemap.xml is missing #${id}.`);
-      if (!out['sitemap.xml'].startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail('sitemap.xml: XML declaration missing.');
+      if (!out['ai/sitemap.xml'].startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail('ai/sitemap.xml: XML declaration missing.');
     }
     if (out['ai/llms.txt']) {
       if (!out['ai/llms.txt'].includes('ai/llms-full.txt')) fail('ai/llms.txt: no reference to ai/llms-full.txt.');
@@ -2941,7 +2942,8 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
   // ---------------------------------------------------------------- machine-readable root files
   // The site's own discovery surface, generated from the same data the pages render: llms.txt (a
   // concise index with links), llms-full.txt (the documents concatenated), robots.txt (AI crawlers
-  // welcome, sitemap named) and sitemap.xml (every route). Written to the repo root, which the
+  // welcome, sitemap named) and sitemap.xml (every route). Written under ai/ and served at the
+  // root /robots.txt and /sitemap.xml by the _redirects rewrite rules, which the
   // static site serves as its root.
   {
     const SITE = SITE_URL;
@@ -3013,7 +3015,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     ].join('\n'));
     const FULL = ['overview', 'components', 'tokens', 'accessibility', 'governance', 'platforms'];
     out['ai/llms-full.txt'] = asciiLlms(tidy(`# Atlas Design ${version}, full documentation\n\n${FULL.map((f) => (docsOut[f] || '').replace(/^<!--[^\n]*-->\n/, '').trim()).join('\n\n---\n\n')}\n`));
-    out['robots.txt'] = [
+    out['ai/robots.txt'] = [
       '# Atlas Design documentation: every page is public and AI crawlers are welcome.',
       'User-agent: *',
       'Allow: /',
@@ -3025,7 +3027,13 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     ].join('\n');
     const route = (u) => `  <url><loc>${xml(u)}</loc><lastmod>${latest.date}</lastmod></url>`;
     const urls = [SITE + '/', ...['foundations', 'components'].map((id) => `${SITE}/#${id}`), ...G.pages.guides.filter((p) => p.id !== 'overview').map((p) => `${SITE}/#${p.id}`), ...G.pages.foundations.map((p) => `${SITE}/#${p.id}`), ...specs.map((s) => `${SITE}/#c/${s.name}`)];
-    out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(route).join('\n')}\n</urlset>\n`;
+    out['ai/sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(route).join('\n')}\n</urlset>\n`;
+    out['_redirects'] = [
+      '# Atlas Design: AI and crawler files live under ai/ and stay served at the root URLs crawlers fetch.',
+      '/robots.txt /ai/robots.txt 200',
+      '/sitemap.xml /ai/sitemap.xml 200',
+      '',
+    ].join('\n');
   }
 
   {
