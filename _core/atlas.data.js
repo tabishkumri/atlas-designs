@@ -38365,6 +38365,11 @@ window.ATLAS_DATA = {
    "version": "3.03",
    "date": "2026-12-28",
    "summary": "Atlas Design 3.03: the folder guide in the AI docs now matches the repository: 30 rows covering the product files, token sources, script source, component data, contracts, schemas, fixtures, MCP server, build, proofs, audit docs, package tooling, platform exports, AI docs, redirects, kit, baselines, CI workflows and README, and the removed component review notes are no longer claimed. The build now fails if any path in the folder guide is missing on disk. No component, token, style or script change."
+  },
+  {
+   "version": "3.04",
+   "date": "2026-12-28",
+   "summary": "Atlas Design 3.04: the Overview header now blends with the page exactly like Foundations and Components. The Overview-only opaque canvas fill is removed, so every route shares the same transparent header over the ambient page light; the wordmark stays hidden on Overview and the header layout and spacing are unchanged. The smoke suite now compares the header across Overview, Foundations and Components at 390, 768 and 1280 in light and dark."
   }
  ],
  "colorPalettes": {

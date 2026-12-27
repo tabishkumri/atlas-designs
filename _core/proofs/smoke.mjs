@@ -905,7 +905,7 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
       const clear = (v) => v === 'rgba(0, 0, 0, 0)' || v === 'transparent';
       const maxH = w === 1280 ? 88 : 148;
       const minRadius = w < 640 ? 8 : 20;
-      if (clear(r.bg) || r.bg !== r.bodyBg || r.bgImg !== 'none' || clear(r.navBg) || r.navBorder < 1 || r.navRadius < minRadius || r.navPad < 2 || clear(r.togBg) || r.togBorder < 1 || r.togRadius < 20 || clear(r.curBg) || r.h > maxH || r.vis !== 4 || r.overflow > 0) hdr278.push(w + '/' + th + ':' + JSON.stringify(r));
+      if (!clear(r.bg) || r.bgImg !== 'none' || clear(r.navBg) || r.navBorder < 1 || r.navRadius < minRadius || r.navPad < 2 || clear(r.togBg) || r.togBorder < 1 || r.togRadius < 20 || clear(r.curBg) || r.h > maxH || r.vis !== 4 || r.overflow > 0) hdr278.push(w + '/' + th + ':' + JSON.stringify(r));
     }
   }
   if (hdr278.length) { failures += 1; console.log('FAIL header-rollback-280: ' + hdr278.join(' | ')); }
@@ -1547,6 +1547,48 @@ const narrowOpen = await page.evaluate(() => ({ open: !document.getElementById('
 if (!narrowOpen.open || narrowOpen.search < 100 || narrowOpen.focus !== 'ds-filter' || narrowOpen.overflow > 0) { failures += 1; console.log('FAIL header-narrow-search: ' + JSON.stringify(narrowOpen)); }
 await page.setViewportSize({ width: 1280, height: 900 });
 
+// 3.04: the Overview header blends with the page like Foundations and Components: one shared transparent header on every route.
+{
+  const snapHeader = () => page.evaluate(() => {
+    const top = document.querySelector('header.ds-top'), cs = getComputedStyle(top), tr = top.getBoundingClientRect();
+    const inner = document.querySelector('.ds-top-inner'), ci = getComputedStyle(inner);
+    const nav = document.getElementById('ds-nav'), cn = getComputedStyle(nav), nr = nav.getBoundingClientRect();
+    const tog = document.getElementById('ds-search-toggle'), ct = getComputedStyle(tog);
+    return {
+      bg: cs.backgroundColor, bgImg: cs.backgroundImage, border: cs.borderBottomWidth, shadow: cs.boxShadow,
+      h: Math.round(tr.height), pad: ci.padding, navBg: cn.backgroundColor, navBorder: cn.borderTopWidth, navRadius: cn.borderTopLeftRadius, navPad: cn.paddingTop, navH: Math.round(nr.height),
+      togBg: ct.backgroundColor, togBorder: ct.borderTopWidth, togRadius: ct.borderTopLeftRadius,
+      headBottom: Math.round(tr.bottom), mainTop: Math.round(document.getElementById('ds-main').getBoundingClientRect().top),
+    };
+  });
+  const clearC = (v) => v === 'rgba(0, 0, 0, 0)' || v === 'transparent';
+  const blend = [];
+  for (const w of [390, 768, 1280]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    for (const th of ['light', 'dark']) {
+      const shots = {};
+      for (const route of ['overview', 'foundations', 'components']) {
+        await page.goto('about:blank');
+        await page.goto(base + '#' + route, { waitUntil: 'load' });
+        await page.waitForTimeout(180);
+        await page.evaluate((theme) => document.documentElement.setAttribute('data-theme', theme), th);
+        await page.waitForTimeout(80);
+        shots[route] = await snapHeader();
+      }
+      const ref = shots.foundations;
+      const styleKeys = ['bg', 'bgImg', 'border', 'shadow', 'pad', 'navBg', 'navBorder', 'navRadius', 'navPad', 'navH', 'togBg', 'togBorder', 'togRadius'];
+      for (const route of ['overview', 'foundations', 'components']) {
+        const s = shots[route];
+        const sameStyle = styleKeys.every((k) => s[k] === ref[k]);
+        // At 390 the Overview wordmark is hidden (display none), so its header is one wordmark row shorter on phones; everywhere else the heights match.
+        const hOk = route === 'overview' ? (w === 390 ? s.h < ref.h : s.h === ref.h) : s.h === ref.h;
+        if (!clearC(s.bg) || s.bgImg !== 'none' || s.border !== '0px' || s.shadow !== 'none' || s.headBottom !== s.mainTop || !sameStyle || !hOk) blend.push(w + '/' + th + '/' + route + ':' + JSON.stringify(s));
+      }
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  if (blend.length) { failures += 1; console.log('FAIL header-blend-304: ' + blend.join(' | ')); }
+}
 await browser.close();
 server.close();
 
