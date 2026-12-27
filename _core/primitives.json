@@ -271,8 +271,8 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.976471,
-      0.960784,
+      0.941176,
+      0.972549,
       1
      ]
     },
@@ -288,9 +288,9 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.937255,
-      0.921569,
-      0.984314
+      0.87451,
+      0.941176,
+      1
      ]
     },
     "$extensions": {
@@ -305,9 +305,9 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.882353,
-      0.839216,
-      0.984314
+      0.745098,
+      0.878431,
+      0.996078
      ]
     },
     "$extensions": {
@@ -322,9 +322,9 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.788235,
-      0.713725,
-      0.937255
+      0.517647,
+      0.780392,
+      1
      ]
     },
     "$extensions": {
@@ -339,9 +339,9 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.678431,
-      0.580392,
-      0.854902
+      0.301961,
+      0.654902,
+      0.933333
      ]
     },
     "$extensions": {
@@ -356,9 +356,9 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.478431,
-      0.34902,
-      0.682353
+      0.023529,
+      0.435294,
+      0.690196
      ]
     },
     "$extensions": {
@@ -373,9 +373,9 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.380392,
-      0.270588,
-      0.552941
+      0.019608,
+      0.345098,
+      0.54902
      ]
     },
     "$extensions": {
@@ -390,9 +390,9 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.294118,
-      0.211765,
-      0.423529
+      0,
+      0.266667,
+      0.431373
      ]
     },
     "$extensions": {
@@ -407,9 +407,9 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.207843,
-      0.152941,
-      0.298039
+      0.003922,
+      0.192157,
+      0.317647
      ]
     },
     "$extensions": {
@@ -424,9 +424,9 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.12549,
-      0.101961,
-      0.172549
+      0.011765,
+      0.121569,
+      0.207843
      ]
     },
     "$extensions": {
@@ -1381,9 +1381,9 @@
      "$value": {
       "colorSpace": "srgb",
       "components": [
-       0.458824,
-       0.156863,
-       0.439216
+       0,
+       0.411765,
+       0.360784
       ]
      },
      "$description": "Categorical chart series 1 of 6 (light), used in order with a label, marker or pattern.",
@@ -1571,9 +1571,9 @@
      "$value": {
       "colorSpace": "srgb",
       "components": [
-       0.709804,
-       0.223529,
-       0.537255
+       0.239216,
+       0.862745,
+       0.517647
       ]
      },
      "$description": "Categorical chart series 6 of 6 (dark), used in order with a label, marker or pattern.",

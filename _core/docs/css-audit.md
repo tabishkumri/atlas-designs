@@ -1,4 +1,6 @@
-# Atlas Design 2.70 CSS3 audit
+# Atlas Design 2.71 CSS3 audit
+
+**2.71:** purple removed from the design system and the site direction applied. The accent primitive ramp now carries the brand blue family and the two purple/magenta dataviz primitives (light 1 and dark 6) moved to teal and green, so no purple hex remains in the generated tokens, the stylesheet, the site or the examples (contrast matrix and dataviz OKLab separation still pass). Site chrome only (no component CSS changed): four-size type scale (`--ds-t-display`, `--ds-t-title`, `--ds-t-body`, `--ds-t-meta`), 8-point spacing variables, a full-bleed hero with ambient light, layered glass surfaces on the nav, search toggle, tray and sticky on-page nav, the Live components group switch moved to the left (density and theme right), and the On this page nav now sticks to the top of the viewport below the Live components section.
 
 **2.70:** audit hardening: no stylesheet rule, example, asset or token changed. The build now enforces the spec-completeness rules the audit checked by hand: every component carries a description, an accessibility pattern with at least one WCAG criterion, a Do and a Don't, and an example using data-size for every size set it documents.
 

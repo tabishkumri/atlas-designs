@@ -746,6 +746,61 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   const badAss = Object.entries(ass).filter(([, st]) => st !== 200);
   if (!Object.keys(ass).length || badAss.length) { failures += 1; console.log('FAIL media-assets-269: ' + JSON.stringify(ass)); }
 }
+// 2.71: design direction - groups left and controls right in the tray bar, full-bleed hero and 4-size site type scale, sticky On this page nav, and no purple in tokens or CSS.
+{
+  await page.goto(`${base}#overview`, { waitUntil: 'load' });
+  await page.waitForTimeout(260);
+  const d271 = await page.evaluate(() => {
+    const q = (s) => { const el = document.querySelector(s); return el ? el.getBoundingClientRect() : null; };
+    const bar = q('.ds-tray-bar'), heading = q('.ds-tray-heading'), groups = q('.ds-tray-groups'), density = q('.ds-tray-density'), sep = q('.ds-tray-sep'), theme = q('.ds-tray-bar > .ds-tray-controls .ds-tray-theme[aria-label="Preview theme"]');
+    const hero = q('.ds-hero');
+    const cs = (s) => { const el = document.querySelector(s); return el ? parseFloat(getComputedStyle(el).fontSize) : 0; };
+    const toc = document.querySelector('.ds-toc');
+    return {
+      left: !!(bar && heading && groups && density && theme && groups.left >= heading.right - 1 && groups.right <= density.left && density.right <= sep.left && sep.right <= theme.left + 1 && Math.abs((groups.top + groups.bottom) / 2 - (density.top + density.bottom) / 2) <= 2),
+      heroTop: !!(bar && hero && hero.top < bar.top),
+      gap8: (() => { const cs = getComputedStyle(document.querySelector('.ds-main')); const v = (n) => parseFloat(cs.getPropertyValue(n)); return v('--ds-s1') === 8 && v('--ds-s2') === 16 && v('--ds-s3') === 24 && v('--ds-s4') === 32 && v('--ds-s6') === 48 && v('--ds-s8') === 64 && v('--ds-s10') === 80; })(),
+      right: !!(bar && theme && Math.abs(theme.right - (bar.right - parseFloat(getComputedStyle(document.querySelector('.ds-tray-bar')).paddingRight))) <= 2),
+      heroBleed: !!(hero && hero.left <= 0.5 && hero.right >= window.innerWidth - 0.5),
+      sizes: { h1: cs('.ds-hero h1'), title: cs('.ds-main > h2'), lead: cs('.ds-hero .ds-lead'), meta: cs('.ds-toc-link') },
+      tocSticky: !!toc && getComputedStyle(toc).position === 'sticky',
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+  if (!d271.left || !d271.right || !d271.heroBleed || !d271.tocSticky || !d271.heroTop || !d271.gap8 || d271.overflow > 0 || !(d271.sizes.h1 > d271.sizes.title && d271.sizes.title >= 24 && d271.sizes.lead === d271.sizes.title && d271.sizes.meta <= 14)) {
+    failures += 1; console.log('FAIL direction-271: ' + JSON.stringify(d271));
+  }
+  const st271 = await page.evaluate(async () => {
+    const toc = document.querySelector('.ds-toc');
+    if (!toc) return { ok: false, reason: 'no toc' };
+    const y0 = toc.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: y0 + 200, behavior: 'instant' });
+    await new Promise((r) => setTimeout(r, 220));
+    const r1 = toc.getBoundingClientRect();
+    const btn = toc.querySelector('[data-toc="1"]');
+    if (btn) btn.click();
+    await new Promise((r) => setTimeout(r, 700));
+    const heads = [...document.querySelectorAll('.ds-main > h2')];
+    const target = heads[1];
+    const rt = target ? target.getBoundingClientRect() : null;
+    const tr = toc.getBoundingClientRect();
+    const res = { stuckAtTop: Math.abs(r1.top) <= 1 && r1.height > 20, targetBelowToc: !!(rt && rt.top >= tr.bottom - 2), focused: !!(target && document.activeElement === target) };
+    window.scrollTo(0, 0);
+    return res;
+  });
+  if (!st271.stuckAtTop || !st271.targetBelowToc || !st271.focused) { failures += 1; console.log('FAIL sticky-toc-271: ' + JSON.stringify(st271)); }
+  const css271 = await page.evaluate(async () => { const t = await (await fetch('_core/atlas.css')).text(); const site = await (await fetch('index.html')).text(); return t + site; });
+  const purple271 = [];
+  for (const m of css271.matchAll(/#([0-9a-fA-F]{6})\b/g)) {
+    const h = m[1].toLowerCase(); const r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+    const mx = Math.max(r,g,b), mn = Math.min(r,g,b), d = mx - mn; if (!d) continue;
+    let hue = mx === r ? ((g-b)/d) % 6 : mx === g ? (b-r)/d + 2 : (r-g)/d + 4; hue *= 60; if (hue < 0) hue += 360;
+    if (hue >= 255 && hue <= 320 && d / mx > 0.18) purple271.push('#' + h);
+  }
+  if (purple271.length) { failures += 1; console.log('FAIL purple-271: ' + [...new Set(purple271)].join(',')); }
+  const accent271 = await page.evaluate(() => { const cs = getComputedStyle(document.documentElement); const a = cs.getPropertyValue('--atlas-p-color-accent-700').trim(), b = cs.getPropertyValue('--atlas-p-color-brand-700').trim(); return { a, b, same: a.toLowerCase() === b.toLowerCase() }; });
+  if (!accent271.same) { failures += 1; console.log('FAIL accent-blue-271: ' + JSON.stringify(accent271)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

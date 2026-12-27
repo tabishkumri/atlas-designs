@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.70: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.71: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -235,16 +235,16 @@
     --atlas-p-color-brand-800: #00446e;
     --atlas-p-color-brand-900: #013151;
     --atlas-p-color-brand-950: #031f35;
-    --atlas-p-color-accent-50: #f9f5ff;
-    --atlas-p-color-accent-100: #efebfb;
-    --atlas-p-color-accent-200: #e1d6fb;
-    --atlas-p-color-accent-300: #c9b6ef;
-    --atlas-p-color-accent-400: #ad94da;
-    --atlas-p-color-accent-600: #7a59ae;
-    --atlas-p-color-accent-700: #61458d;
-    --atlas-p-color-accent-800: #4b366c;
-    --atlas-p-color-accent-900: #35274c;
-    --atlas-p-color-accent-950: #201a2c;
+    --atlas-p-color-accent-50: #f0f8ff;
+    --atlas-p-color-accent-100: #dff0ff;
+    --atlas-p-color-accent-200: #bee0fe;
+    --atlas-p-color-accent-300: #84c7ff;
+    --atlas-p-color-accent-400: #4da7ee;
+    --atlas-p-color-accent-600: #066fb0;
+    --atlas-p-color-accent-700: #05588c;
+    --atlas-p-color-accent-800: #00446e;
+    --atlas-p-color-accent-900: #013151;
+    --atlas-p-color-accent-950: #031f35;
     --atlas-p-color-neutral-50: #f6f7f8;
     --atlas-p-color-neutral-100: #ebedef;
     --atlas-p-color-neutral-200: #dbdee1;
@@ -301,7 +301,7 @@
     --atlas-p-color-danger-700: #8a0e11;
     --atlas-p-color-danger-800: #5f0c0c;
     --atlas-p-color-danger-900: #380706;
-    --atlas-p-color-dataviz-light-1: #752870;
+    --atlas-p-color-dataviz-light-1: #00695c;
     --atlas-p-color-dataviz-light-2: #c27600;
     --atlas-p-color-dataviz-light-3: #5f80f5;
     --atlas-p-color-dataviz-light-4: #924200;
@@ -312,7 +312,7 @@
     --atlas-p-color-dataviz-dark-3: #6684fb;
     --atlas-p-color-dataviz-dark-4: #ffba00;
     --atlas-p-color-dataviz-dark-5: #00b5ce;
-    --atlas-p-color-dataviz-dark-6: #b53989;
+    --atlas-p-color-dataviz-dark-6: #3ddc84;
     --atlas-p-color-syntax-light-comment: #5a6066;
     --atlas-p-color-syntax-light-punctuation: #43484e;
     --atlas-p-color-syntax-light-keyword: #0665a0;

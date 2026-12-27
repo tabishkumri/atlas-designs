@@ -38111,6 +38111,11 @@ window.ATLAS_DATA = {
    "version": "2.70",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.70: audit hardening, no design change. The build now fails if a component spec lacks a description, an accessibility pattern with a WCAG list, or a Do and a Don't, or if it documents data-size sizes without any example showing them - the exact gaps the strict audit reviewed by hand. No stylesheet rule, example, asset, contract or token changed."
+  },
+  {
+   "version": "2.71",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.71: purple is gone and the site moves to the new design direction. The accent primitive ramp now uses the brand blue family (nav surfaces, lightbox backdrop, visited links, accent text and washes) and the purple/magenta dataviz primitives moved to teal and green; no purple hex remains in tokens, CSS, site or examples. Site chrome (components, component tokens and contracts untouched): four-size type scale, 8-point spacing rhythm, full-bleed hero with layered glass and ambient light, glass nav, tray and sticky On this page nav, Live components group switch at the left with density and theme still right, and the On this page list sticks to the top once you scroll past Live components."
   }
  ],
  "colorPalettes": {
