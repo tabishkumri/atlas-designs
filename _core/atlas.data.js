@@ -38106,6 +38106,11 @@ window.ATLAS_DATA = {
    "version": "2.69",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.69: strict system audit fixes. Missing example assets are real files now: the Media video and audio examples and the report downloads pointed at files that did not exist (404 on the site and absent from the kit) - media/bulk-payments.webm and .mp4 (a 4 second animated demo made for the example) with an English WebVTT caption track, media/briefing.m4a (the spoken market briefing the transcript quotes), reports/payments-trend.csv and reports/transactions-by-hour.csv (the data behind the chart and canvas examples). All are included in the kit. Components that documented data-size without ever showing it gain Sizes examples: color-picker, combobox, copy-button, date-range, masked-input, slider, drawer, meter and progress. The build now fails if an example points at a local file that does not exist (the lightbox broken-image demo is explicitly allowed). The stale time-picker comment was corrected. No design rule or token changed."
+  },
+  {
+   "version": "2.70",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.70: audit hardening, no design change. The build now fails if a component spec lacks a description, an accessibility pattern with a WCAG list, or a Do and a Don't, or if it documents data-size sizes without any example showing them - the exact gaps the strict audit reviewed by hand. No stylesheet rule, example, asset, contract or token changed."
   }
  ],
  "colorPalettes": {

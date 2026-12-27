@@ -1,4 +1,6 @@
-# Atlas Design 2.69 CSS3 audit
+# Atlas Design 2.70 CSS3 audit
+
+**2.70:** audit hardening: no stylesheet rule, example, asset or token changed. The build now enforces the spec-completeness rules the audit checked by hand: every component carries a description, an accessibility pattern with at least one WCAG criterion, a Do and a Don't, and an example using data-size for every size set it documents.
 
 **2.69:** audit pass: no component stylesheet rule changed; the stale time-picker comment now describes the Atlas time list as the documented default with the native input as the no-JavaScript fallback. Real media and report files (`media/`, `reports/`) were added for the Media examples that pointed at missing files, sizes examples were added for the nine components that documented sizes without showing them, and the build now fails on a missing local example asset (except the intentional broken-image lightbox demo).
 

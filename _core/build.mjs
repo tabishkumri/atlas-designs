@@ -1865,6 +1865,13 @@ const breakpointConsumers = new Set();
   warnings.push(`anatomy selectors checked: ${anatomyChecked}`);
   if (specs.some((sp) => (sp.sizes || []).length && !((sp.variants || {})['data-size'] || []).length)) fail('a spec lists sizes but no data-size variant.');
   if (specs.some((sp) => ((sp.variants || {})['data-size'] || []).length && !(sp.sizes || []).length)) fail('a spec declares data-size but lists no sizes.');
+  for (const sp of specs.filter((s) => s.type === 'component')) {
+    if (!sp.description || sp.description.length < 20) fail(`${sp.name}: description is missing or too short.`);
+    if (!sp.a11y || !sp.a11y.pattern || !Array.isArray(sp.a11y.wcag) || !sp.a11y.wcag.length) fail(`${sp.name}: a11y needs a pattern and at least one WCAG criterion.`);
+    if (!sp.doDont || !(sp.doDont.do || []).length || !(sp.doDont.dont || []).length) fail(`${sp.name}: doDont needs at least one Do and one Don't.`);
+    if ((sp.sizes || []).length && !(sp.examples || []).some((ex) => /data-size=/.test(ex.html))) fail(`${sp.name}: lists sizes but no example shows data-size.`);
+  }
+  warnings.push('spec completeness checked: description, a11y pattern and WCAG list, Do and Don\'t, and a data-size example for every size set across ' + specs.filter((s) => s.type === 'component').length + ' components');
   warnings.push(`specs checked against the stylesheet: ${statesChecked} state selectors, ${variantsChecked} variant values`);
 }
 
