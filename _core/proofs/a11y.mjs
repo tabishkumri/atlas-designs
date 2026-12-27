@@ -50,7 +50,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}/index.html`;
 
-const axePath = path.join(root, 'node_modules/axe-core/axe.min.js');
+const axePath = [path.join(root, '_core', 'node_modules', 'axe-core', 'axe.min.js'), path.join(root, 'node_modules', 'axe-core', 'axe.min.js')].find((p) => fs.existsSync(p)) || path.join(root, '_core', 'node_modules', 'axe-core', 'axe.min.js');
 if (!fs.existsSync(axePath)) {
   console.error('axe-core is not installed. Run: npm i -D axe-core');
   server.close();

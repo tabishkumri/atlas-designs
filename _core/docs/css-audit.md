@@ -1,4 +1,6 @@
-# Atlas Design 2.90 CSS3 audit
+# Atlas Design 2.91 CSS3 audit
+
+**2.91:** proof path fix only: accessibility check reads axe-core from _core/node_modules after the tooling move; no stylesheet change.
 
 **2.90:** repo reorganisation only: scripts grouped into _core/build and _core/proofs; no stylesheet change.
 

@@ -38240,6 +38240,11 @@ window.ATLAS_DATA = {
    "version": "2.90",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.90: _core regrouped out of its flat root. _core/build/ holds the build and its libraries (build, kit, brand, platforms, platforms-native, docs-content, lifecycle, validate, dtcg-schema); _core/proofs/ holds the proofs (smoke, visual, a11y, headless-proof, crawl, lifecycle-proof, mcp-proof); product files stay at _core (atlas.css, atlas.js, atlas.data.js, tokens, brands), with _core/src, assets, data, contracts, schemas, mcp and docs as before. Every command, CI workflow, README line, kit file and doc link updated to the new paths. No component, token, contract or stylesheet change."
+  },
+  {
+   "version": "2.91",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.91: proof path fix after the _core tooling move. The accessibility check now reads axe-core from _core/node_modules (falling back to the old root location), so axe-core WCAG A/AA runs again in CI and locally. No component, token, contract or stylesheet change."
   }
  ],
  "colorPalettes": {

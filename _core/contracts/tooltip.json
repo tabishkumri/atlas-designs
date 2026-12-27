@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tooltip",
   "version": "1.0.0",
-  "atlas": "2.90",
+  "atlas": "2.91",
   "status": "stable",
   "description": "Short text description for a control on hover and keyboard focus. Dismissible, hoverable, persistent (1.4.13). No interactive content.",
   "root": {
