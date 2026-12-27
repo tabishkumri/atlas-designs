@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "bottom-sheet",
- "atlas": "3.05",
+ "atlas": "3.06",
  "status": "stable",
  "root": {
   "selector": ".atlas-bottom-sheet",

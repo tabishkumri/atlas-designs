@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "load-more",
   "version": "1.0.0",
-  "atlas": "3.05",
+  "atlas": "3.06",
   "status": "stable",
   "description": "The control that appends the next page of a list, with a status line saying how much is shown and how much is left. The pattern covers the loading state, the exhausted end state, a live status announcement and focus moving to the first new item.",
   "root": {

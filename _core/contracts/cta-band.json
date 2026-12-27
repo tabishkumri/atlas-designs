@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "cta-band",
   "version": "1.0.0",
-  "atlas": "3.05",
+  "atlas": "3.06",
   "status": "stable",
   "description": "Full-width call-to-action band with a heading, one line of text and two actions on the inverse surface.",
   "root": {
@@ -117,7 +117,7 @@
   "examples": [
     {
       "title": "Heading, one line and two actions",
-      "html": "<section class=\"atlas-cta-band\" aria-labelledby=\"cta-en-title\">\n  <div class=\"atlas-cta-band__inner\">\n    <div class=\"atlas-cta-band__content\">\n      <h2 class=\"atlas-cta-band__title\" id=\"cta-en-title\">Ready to get started?</h2>\n      <p class=\"atlas-cta-band__text\">Set up your workspace in minutes; no call needed.</p>\n    </div>\n    <div class=\"atlas-cta-band__actions\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Get started</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Talk to us</button>\n    </div>\n  </div>\n</section>"
+      "html": "<section class=\"atlas-cta-band\" aria-labelledby=\"cta-start-title\">\n  <div class=\"atlas-cta-band__inner\">\n    <div class=\"atlas-cta-band__content\">\n      <h2 class=\"atlas-cta-band__title\" id=\"cta-start-title\">Ready to get started?</h2>\n      <p class=\"atlas-cta-band__text\">Set up your workspace in minutes; no call needed.</p>\n    </div>\n    <div class=\"atlas-cta-band__actions\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Get started</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Talk to us</button>\n    </div>\n  </div>\n</section>"
     }
   ]
 }

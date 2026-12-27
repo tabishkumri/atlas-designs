@@ -36230,11 +36230,11 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Heading, one line and two actions",
-     "html": "<section class=\"atlas-cta-band\" aria-labelledby=\"cta-en-title\">\n  <div class=\"atlas-cta-band__inner\">\n    <div class=\"atlas-cta-band__content\">\n      <h2 class=\"atlas-cta-band__title\" id=\"cta-en-title\">Ready to get started?</h2>\n      <p class=\"atlas-cta-band__text\">Set up your workspace in minutes; no call needed.</p>\n    </div>\n    <div class=\"atlas-cta-band__actions\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Get started</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Talk to us</button>\n    </div>\n  </div>\n</section>"
+     "html": "<section class=\"atlas-cta-band\" aria-labelledby=\"cta-start-title\">\n  <div class=\"atlas-cta-band__inner\">\n    <div class=\"atlas-cta-band__content\">\n      <h2 class=\"atlas-cta-band__title\" id=\"cta-start-title\">Ready to get started?</h2>\n      <p class=\"atlas-cta-band__text\">Set up your workspace in minutes; no call needed.</p>\n    </div>\n    <div class=\"atlas-cta-band__actions\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Get started</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Talk to us</button>\n    </div>\n  </div>\n</section>"
     },
     {
      "title": "A question before the start",
-     "html": "<section class=\"atlas-cta-band\" aria-labelledby=\"cta-en-title\">\n  <div class=\"atlas-cta-band__inner\">\n    <div class=\"atlas-cta-band__content\">\n      <h2 class=\"atlas-cta-band__title\" id=\"cta-en-title\">Questions before you start?</h2>\n      <p class=\"atlas-cta-band__text\">Read the guide or talk to the team.</p>\n    </div>\n    <div class=\"atlas-cta-band__actions\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Read the guide</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Talk to us</button>\n    </div>\n  </div>\n</section>"
+     "html": "<section class=\"atlas-cta-band\" aria-labelledby=\"cta-question-title\">\n  <div class=\"atlas-cta-band__inner\">\n    <div class=\"atlas-cta-band__content\">\n      <h2 class=\"atlas-cta-band__title\" id=\"cta-question-title\">Questions before you start?</h2>\n      <p class=\"atlas-cta-band__text\">Read the guide or talk to the team.</p>\n    </div>\n    <div class=\"atlas-cta-band__actions\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Read the guide</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Talk to us</button>\n    </div>\n  </div>\n</section>"
     }
    ],
    "doDont": {
@@ -38375,6 +38375,11 @@ window.ATLAS_DATA = {
    "version": "3.05",
    "date": "2026-12-28",
    "summary": "Atlas Design 3.05: the Dialog page no longer has an open preview dialog floating over the sections below it. The 'Tones and flat appearance' example shows two dialogs open, and an open non-modal dialog is positioned absolutely, so they painted over the Anatomy heading and table. A docs-only rule now keeps a dialog shown open inside an example preview in the preview's own flow: the example grows to hold both dialogs and nothing overlaps in light, dark or on phones. The smoke suite checks every route for an open dialog that paints outside its example, and the Dialog example's geometry at 1280 and 390."
+  },
+  {
+   "version": "3.06",
+   "date": "2026-12-28",
+   "summary": "Atlas Design 3.06: the two cta-band examples no longer share one heading id. Both used id cta-en-title, so the second example's aria-labelledby resolved to the first example's heading; each example now has its own id (cta-start-title and cta-question-title) and its section points at it. The smoke suite now checks every route for duplicate element ids, label and ARIA id references that point at nothing, and references that land outside the example that holds them."
   }
  ],
  "colorPalettes": {

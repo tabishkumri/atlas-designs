@@ -1,5 +1,6 @@
-# Atlas Design 3.05 CSS3 audit
+# Atlas Design 3.06 CSS3 audit
 
+**3.06:** component examples only: the cta-band examples no longer share one heading id (cta-en-title), so each section’s aria-labelledby points at its own heading; component and token stylesheets unchanged.
 **3.05:** site docs presentation only: a dialog shown open as a static preview inside an example keeps its place in the preview's flow (one site rule scoped to `.ds-preview`), so the Dialog 'Tones and flat appearance' example no longer paints over the Anatomy section below it; component and token stylesheets unchanged.
 **3.04:** site chrome only: the Overview header uses the shared transparent header background over the page's ambient light (the Overview-only canvas fill is removed); component and token stylesheets unchanged.
 **3.03:** documentation accuracy only: the folder guide in the AI docs now matches the current repository (30 rows including the MCP server, proofs, script source, AI docs, kit and baselines) and the build fails if any listed path is missing on disk; no component or token stylesheet change.

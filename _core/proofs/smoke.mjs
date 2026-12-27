@@ -153,11 +153,36 @@ for (const route of routes) {
     const escaped = [...main.querySelectorAll('.ds-preview dialog[open]:not(:modal)')]
       .filter((el) => { const b = el.getBoundingClientRect(), p = el.closest('.ds-preview').getBoundingClientRect(); return b.width && b.height && (b.bottom > p.bottom + 2 || b.right > p.right + 2 || b.left < p.left - 2); })
       .slice(0, 3).map((el) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]}`);
-    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked, escaped };
+    const idCount = new Map();
+    for (const el of document.querySelectorAll('[id]')) idCount.set(el.id, (idCount.get(el.id) || 0) + 1);
+    const dupIds = [...idCount].filter(([, n]) => n > 1).slice(0, 3).map(([id, n]) => id + ' x' + n);
+    const badRefs = [];
+    const refCheck = (sel, attr) => {
+      for (const el of main.querySelectorAll(sel)) {
+        const v = el.getAttribute(attr);
+        if (!v) continue;
+        for (const ref of v.split(/\s+/)) if (ref && !document.getElementById(ref)) badRefs.push(sel + '[' + attr + '=' + ref + ']');
+      }
+    };
+    refCheck('label[for]', 'for'); refCheck('[aria-labelledby]', 'aria-labelledby'); refCheck('[aria-describedby]', 'aria-describedby'); refCheck('[aria-controls]', 'aria-controls');
+    const outsideRef = [];
+    for (const box of main.querySelectorAll('.ds-preview, .ds-tray-stage')) {
+      for (const el of box.querySelectorAll('[aria-labelledby], [aria-describedby], [aria-controls], label[for]')) {
+        for (const attr of ['aria-labelledby', 'aria-describedby', 'aria-controls', 'for']) {
+          const v = el.getAttribute(attr);
+          if (!v) continue;
+          for (const ref of v.split(/\s+/)) { const tg = ref && document.getElementById(ref); if (tg && !box.contains(tg)) outsideRef.push(attr + '=' + ref); }
+        }
+      }
+    }
+    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked, escaped, dupIds, badRefs: [...new Set(badRefs)].slice(0, 3), outsideRef: [...new Set(outsideRef)].slice(0, 3) };
   });
   if (fit.over > 1) notes.push({ kind: 'overflow', text: `the page scrolls ${fit.over}px sideways at ${width}px` });
   if (fit.small.length) notes.push({ kind: 'target', text: `under 24px at ${width}px: ${fit.small.join(', ')}` });
   if (fit.escaped.length) notes.push({ kind: 'escape', text: `an open dialog paints outside its example at ${width}px: ${fit.escaped.join(', ')}` });
+  if (fit.dupIds.length) notes.push({ kind: 'dupid', text: `duplicate element id at ${width}px: ${fit.dupIds.join(', ')}` });
+  if (fit.badRefs.length) notes.push({ kind: 'ref', text: `an id reference points at nothing at ${width}px: ${fit.badRefs.join(', ')}` });
+  if (fit.outsideRef.length) notes.push({ kind: 'xref', text: `an id reference points outside its example at ${width}px: ${fit.outsideRef.join(', ')}` });
   if (fit.density !== 'spacious' || fit.scale !== '1.25' || fit.font !== 'abeezee' || fit.leaked.length) notes.push({ kind: 'density', text: JSON.stringify({ density: fit.density, scale: fit.scale, font: fit.font, leaked: fit.leaked.slice(0, 4) }) });
   if (notes.length) {
     failures += 1;
@@ -1626,6 +1651,32 @@ await page.setViewportSize({ width: 1280, height: 900 });
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   if (problems.length) { failures += 1; console.log('FAIL dialog-open-preview-305: ' + problems.join(' | ')); }
+}
+// 3.06: the cta-band examples each keep their own heading id, referenced by their own section.
+{
+  const problems = [];
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#c/cta-band', { waitUntil: 'load' });
+  await page.waitForTimeout(180);
+  const r = await page.evaluate(() => {
+    const exs = [...document.querySelectorAll('.ds-example')];
+    return exs.map((ex) => {
+      const prev = ex.querySelector('.ds-preview');
+      const section = prev ? prev.querySelector('.atlas-cta-band') : null;
+      const id = section ? section.getAttribute('aria-labelledby') : null;
+      const target = id ? document.getElementById(id) : null;
+      return { id, heads: section ? [...section.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.id) : [], inExample: !!(target && prev && prev.contains(target)), count: id ? document.querySelectorAll('[id="' + id + '"]').length : 0 };
+    });
+  });
+  if (r.length < 2) problems.push('expected the cta-band examples, saw ' + r.length);
+  const seen = new Set();
+  for (const e of r) {
+    if (!e.id || e.count !== 1 || !e.inExample || !e.heads.includes(e.id)) problems.push(JSON.stringify(e));
+    if (seen.has(e.id)) problems.push('shared id ' + e.id);
+    seen.add(e.id);
+  }
+  if (problems.length) { failures += 1; console.log('FAIL cta-band-ids-306: ' + problems.join(' | ')); }
 }
 await browser.close();
 server.close();
