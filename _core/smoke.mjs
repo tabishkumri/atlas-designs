@@ -738,13 +738,13 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   await page.waitForTimeout(200);
   const ass = await page.evaluate(async () => {
     const urls = new Set();
-    for (const el of document.querySelectorAll('.ds-preview source[src], .ds-preview [href$=".csv"], .ds-preview [href$=".m4a"], .ds-preview video[src]')) urls.add(el.getAttribute('src') || el.getAttribute('href'));
-    const out = {};
-    for (const u of urls) { try { const r = await fetch(u, { method: 'HEAD' }); out[u] = r.status; } catch (e) { out[u] = 'err'; } }
+    for (const el of document.querySelectorAll('.ds-preview source[src], .ds-preview [href$=".csv"], .ds-preview [href$=".json"], .ds-preview [href$=".m4a"], .ds-preview video[src]')) urls.add(el.getAttribute('src') || el.getAttribute('href'));
+    const out = { local: {}, placeholders: 0 };
+    for (const u of urls) { if (!u) continue; if (/^https?:/.test(u)) { out.placeholders += 1; continue; } try { const r = await fetch(u, { method: 'HEAD' }); out.local[u] = r.status; } catch (e) { out.local[u] = 'err'; } }
     return out;
   });
-  const badAss = Object.entries(ass).filter(([, st]) => st !== 200);
-  if (!Object.keys(ass).length || badAss.length) { failures += 1; console.log('FAIL media-assets-269: ' + JSON.stringify(ass)); }
+  const badAss = Object.entries(ass.local).filter(([, st]) => st !== 200);
+  if (!Object.keys(ass.local).length || badAss.length) { failures += 1; console.log('FAIL media-assets-269: ' + JSON.stringify(ass)); }
 }
 // 2.71: design direction - groups left and controls right in the tray bar, full-bleed hero and 4-size site type scale, sticky On this page nav, and no purple in tokens or CSS.
 {
@@ -1234,6 +1234,38 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   if (!a2 || !a2.ok || !a2.head.startsWith('# Atlas Design') || !a2.hasMcp || a2.bad || a2.moji || a2.len < 100000) { failures += 1; console.log('FAIL ai-full-284: ' + JSON.stringify(a2)); }
   if (files284['llms.txt'] && files284['llms.txt'].ok) { failures += 1; console.log('FAIL root-llms-284: root llms.txt still served'); }
   if (files284['llms-full.txt'] && files284['llms-full.txt'].ok) { failures += 1; console.log('FAIL root-full-284: root llms-full.txt still served'); }
+}
+// 2.85: no media/ or reports/ folders; data is JSON in _core/data; one versioned kit zip and links to it.
+{
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#c/media', { waitUntil: 'load' });
+  await page.waitForTimeout(600);
+  const m285 = await page.evaluate(async () => {
+    const prev = [...document.querySelectorAll('.ds-preview')];
+    const stale = [];
+    for (const p of prev) for (const e of p.querySelectorAll('[src],[href],[poster]')) for (const a of ['src', 'href', 'poster']) { const v = e.getAttribute(a) || ''; if (/^(media|reports)\//.test(v)) stale.push(v); }
+    const links = [...document.querySelectorAll('.ds-preview a[href$=\'.json\']')].map((a) => a.getAttribute('href'));
+    const data = {};
+    for (const u of ['_core/data/payments-trend.json', '_core/data/transactions-by-hour.json']) { try { const r = await fetch(u); const j = await r.json(); data[u] = { ok: r.ok, rows: j.rows ? j.rows.length : 0, cols: j.columns ? j.columns.length : 0 }; } catch (e) { data[u] = { ok: false }; } }
+    const gone = {};
+    for (const u of ['media/bulk-payments.mp4', 'reports/payments-trend.csv', 'reports/transactions-by-hour.csv']) { try { const r = await fetch(u); gone[u] = r.ok; } catch (e) { gone[u] = false; } }
+    return { stale: stale.slice(0, 5), links, data, gone };
+  });
+  if (m285.stale.length || !m285.links.includes('_core/data/payments-trend.json') || !m285.links.includes('_core/data/transactions-by-hour.json') || m285.data['_core/data/payments-trend.json'].rows !== 12 || m285.data['_core/data/transactions-by-hour.json'].rows !== 13 || Object.values(m285.gone).some(Boolean)) { failures += 1; console.log('FAIL media-data-285: ' + JSON.stringify(m285)); }
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(500);
+  const k285 = await page.evaluate(async () => {
+    const foot = document.querySelector('.ds-foot a[data-kit]');
+    const hero = [...document.querySelectorAll('a')].find((a) => /Get the kit/i.test(a.textContent));
+    const href = foot && foot.getAttribute('href');
+    let status = 0; let alias = 0;
+    if (href) { try { const r = await fetch(href, { method: 'HEAD' }); status = r.status; } catch (e) {} }
+    try { const r = await fetch('dist/atlas-design.zip', { method: 'HEAD' }); alias = r.status; } catch (e) {}
+    return { foot: href, hero: hero && hero.getAttribute('href'), status, alias, staleAnchors: [...document.querySelectorAll('a')].filter((a) => a.getAttribute('href') === 'dist/atlas-design.zip').length };
+  });
+  if (!k285.foot || !/^dist\/atlas-design-\d+\.\d+\.zip$/.test(k285.foot) || k285.foot !== k285.hero || k285.status !== 200 || k285.alias === 200 || k285.staleAnchors) { failures += 1; console.log('FAIL kit-zip-285: ' + JSON.stringify(k285)); }
 }
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);

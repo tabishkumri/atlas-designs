@@ -1751,6 +1751,7 @@ const breakpointConsumers = new Set();
         if (/^(https?:|data:|#|mailto:|tel:|\$\{)/.test(u) || u.startsWith('/')) continue;
         const local = u.split('#')[0].split('?')[0];
         if (!local || ALLOW.has(local)) continue;
+        if (/^dist\/atlas-design-\d+\.\d+\.zip$/.test(local)) continue; // the kit zip itself, built by _core/kit.mjs after the build
         checked += 1;
         if (!exists(local) && !exists(path.join('_core', local))) missing.push(local + ' (in ' + where + ')');
       }
@@ -3058,7 +3059,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Platform exports](${SITE}/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, 116 native component contracts and six starter primitives per native platform, desktop guidance, embedded notes, voice patterns and the resolved JSON; the manifest names every file.`,
       `- [Validator](${SITE}/_core/validate.mjs): zero-dependency contract validator CLI and export.`,
       `- [MCP server](${SITE}/_core/mcp/server.mjs) and [manifest](${SITE}/_core/mcp/manifest.json): Model Context Protocol server (stdio, zero dependencies) with tools, resources and prompts for components, tokens, contracts, rules and HTML validation; run node _core/mcp/server.mjs.`,
-      `- [Components kit](${SITE}/dist/atlas-design.zip): offline copy with every component rendered.`,
+      `- [Components kit](${SITE}/dist/atlas-design-${version}.zip): offline copy with every component rendered.`,
       `- [Feedback cues](${SITE}/_core/feedback.json): haptic patterns and opt-in audio cues (atlas.feedback/1).`,
       `- [Sitemap](${SITE}/sitemap.xml) and [robots.txt](${SITE}/robots.txt)`,
       '',

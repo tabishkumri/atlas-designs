@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "2.84",
+  "atlas": "2.85",
   "count": 116,
   "contracts": [
     {
@@ -1274,7 +1274,7 @@
         ]
       },
       "file": "_core/contracts/media.json",
-      "description": "Video, audio and embedded content in a consistent frame, with captions, transcripts and a fallback for every format."
+      "description": "Video, audio and embedded content in a consistent frame, with captions, transcripts and a fallback for every format. Media examples use placeholder URLs; bring your own files."
     },
     {
       "name": "page-header",

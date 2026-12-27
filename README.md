@@ -24,8 +24,8 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 | `_core/smoke.mjs`, `_core/a11y.mjs`, `_core/visual.mjs`, `_core/headless-proof.mjs`, `_core/crawl.mjs`, `_core/validate.mjs` | Proof scripts: route and width smoke, axe-core accessibility, screenshot comparison, headless primitives, live-site crawl and the HTML/contract validator. |
 | `_core/platforms.mjs`, `_core/platforms-native.mjs`, `_core/kit.mjs`, `_core/docs-content.mjs` | Generators for the platform exports and the docs. |
 | `_external/` | Generated platform exports: tokens for Swift, Kotlin, Flutter, React Native, email, embedded, voice, Figma and a pure DTCG file, plus native contracts and starter primitives, all parsed back by the build. |
-| `media/`, `reports/` | Sample media and CSV report files the Media and report component examples point at (video, captions, audio, CSV), shipped in the kit so every example works offline. The build fails if any example references a local file that does not exist. |
-| `dist/` | The components kit: `atlas-design-<version>.zip` (current release) and `atlas-design.zip` (stable copy). Older zips are removed on each kit build. |
+| `media/`, `_core/data/` | Sample media and CSV report files the Media and report component examples point at (video, captions, audio, CSV), shipped in the kit so every example works offline. The build fails if any example references a local file that does not exist. |
+| `dist/` | The components kit: one file, `atlas-design-<version>.zip` for the current release. Older zips are removed on each kit build. |
 | `visual-baselines/` | 22 screenshot baselines for `_core/visual.mjs`. |
 | `.github/workflows/` | `ci.yml` (build check, DTCG, lifecycle, syntax, validator, smoke in three browsers, seven widths, axe, headless proof) and `atlas.yml` (build check and width smoke on every push). |
 
@@ -34,7 +34,7 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 ```sh
 node _core/build.mjs            # regenerate every generated part; run every check
 node _core/build.mjs --check    # fail if any generated part is stale or any check fails
-node _core/kit.mjs              # build dist/atlas-design-<version>.zip and the stable copy
+node _core/kit.mjs              # build dist/atlas-design-<version>.zip
 node _core/dtcg-schema.mjs _core/schemas/fixtures/dtcg-good.json    # DTCG 2025.10 schema: valid
 node _core/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json  # pure export: valid
 node _core/lifecycle-proof.mjs    # lifecycle enforcement: clean graph passes, violations fail

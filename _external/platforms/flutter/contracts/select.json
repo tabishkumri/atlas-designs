@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "select",
- "atlas": "2.84",
+ "atlas": "2.85",
  "status": "stable",
  "root": {
   "selector": ".atlas-select",

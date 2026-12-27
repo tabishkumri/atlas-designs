@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "show-more",
- "atlas": "2.84",
+ "atlas": "2.85",
  "status": "stable",
  "root": {
   "selector": ".atlas-show-more",
