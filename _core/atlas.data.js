@@ -11143,8 +11143,8 @@ window.ATLAS_DATA = {
    "status": "stable",
    "since": "1.2.0",
    "type": "component",
-   "jsEnhancer": null,
-   "js": "none",
+   "jsEnhancer": "datetime",
+   "js": "progressive",
    "tokens": [
     "--atlas-component-datetime-label-text",
     "--atlas-component-datetime-root-gap",
@@ -11156,7 +11156,7 @@ window.ATLAS_DATA = {
    "group": "forms",
    "cssSection": "datetime",
    "native": "input type=date + input type=time",
-   "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed.",
+   "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. The date field opens the Atlas calendar dialog instead of the browser's native popup.",
    "anatomy": [
     {
      "part": "root",
@@ -11196,7 +11196,7 @@ window.ATLAS_DATA = {
     }
    ],
    "a11y": {
-    "pattern": "Group of native date and time inputs",
+    "pattern": "Group: Atlas date picker dialog (calendar grid) and a native time input",
     "roles": [
      "group"
     ],
@@ -11212,7 +11212,8 @@ window.ATLAS_DATA = {
     "notes": [
      "Each input keeps its own label, so a screen reader hears date and time separately",
      "Name the zone in the zone line, never only in a placeholder",
-     "Native pickers carry their own keyboard support"
+     "The date field opens the Atlas calendar dialog built on the date-picker component; the time field keeps the native picker",
+     "Without JavaScript the date input stays the native date field"
     ],
     "minTarget": "24px from the control height (44px on coarse pointers)"
    },
@@ -11222,8 +11223,28 @@ window.ATLAS_DATA = {
      "action": "Moves from the date field to the time field"
     },
     {
-     "keys": "Typing, arrows",
-     "action": "Native date and time editing in the segments"
+     "keys": "Typing",
+     "action": "Type the date in the date field; the time field keeps native editing"
+    },
+    {
+     "keys": "Alt+ArrowDown",
+     "action": "Open the calendar dialog from the date field"
+    },
+    {
+     "keys": "Arrow keys, Home, End",
+     "action": "Move by day or week in the calendar grid"
+    },
+    {
+     "keys": "PageUp, PageDown",
+     "action": "Previous or next month in the calendar grid"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "Pick the focused day"
+    },
+    {
+     "keys": "Escape",
+     "action": "Close the calendar and return focus to the toggle"
     }
    ],
    "examples": [
@@ -11245,6 +11266,24 @@ window.ATLAS_DATA = {
      "Split the pair across two screens"
     ]
    },
+   "events": [
+    {
+     "name": "atlas:open",
+     "detail": "{source}"
+    },
+    {
+     "name": "atlas:close",
+     "detail": "{reason}"
+    },
+    {
+     "name": "atlas:select",
+     "detail": "{value, date}"
+    },
+    {
+     "name": "atlas:change",
+     "detail": "{value}"
+    }
+   ],
    "related": [
     "date-picker",
     "time-picker",
@@ -36992,7 +37031,7 @@ window.ATLAS_DATA = {
    "foundation": 2,
    "total": 118,
    "cssSections": 116,
-   "jsEnhancers": 71,
+   "jsEnhancers": 72,
    "primitiveTokens": 304,
    "experimentalPrimitiveTokens": 0,
    "deprecatedPrimitiveTokens": 50,
@@ -37916,6 +37955,11 @@ window.ATLAS_DATA = {
    "version": "2.57",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.57: the rest of the docs site moves onto the live-surface chrome. The site host is one constant (atlas-designs.tabish-kumri.workers.dev) across the JSON-LD, breadcrumb script, llms.txt, llms-full.txt, sitemap, robots, native contract $id and crawl default, replacing the retired Netlify host; the Foundations and Components index routes report data-route-kind=index; the Motion card on the Foundations index shows its full lead like every other card; table wrappers take a tab stop only when they actually scroll; dead Guide-head cases removed. Tokens, components and contracts are unchanged."
+  },
+  {
+   "version": "2.58",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.58: the Datetime component opens the Atlas calendar dialog instead of the browser's native date popup. A new datetime enhancer wraps the date field in the date-picker (typed entry, Atlas calendar grid dialog, keyboard and events), the time field stays native, and the spec records the enhancer, keyboard map and events. Tokens, styles and contracts are otherwise unchanged."
   }
  ],
  "colorPalettes": {

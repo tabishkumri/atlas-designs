@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "datetime",
- "atlas": "2.57",
+ "atlas": "2.58",
  "status": "stable",
  "root": {
   "selector": ".atlas-datetime",
@@ -72,8 +72,28 @@
     "action": "Moves from the date field to the time field"
    },
    {
-    "keys": "Typing, arrows",
-    "action": "Native date and time editing in the segments"
+    "keys": "Typing",
+    "action": "Type the date in the date field; the time field keeps native editing"
+   },
+   {
+    "keys": "Alt+ArrowDown",
+    "action": "Open the calendar dialog from the date field"
+   },
+   {
+    "keys": "Arrow keys, Home, End",
+    "action": "Move by day or week in the calendar grid"
+   },
+   {
+    "keys": "PageUp, PageDown",
+    "action": "Previous or next month in the calendar grid"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Pick the focused day"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close the calendar and return focus to the toggle"
    }
   ],
   "wcag": [
@@ -86,7 +106,8 @@
   "notes": [
    "Each input keeps its own label, so a screen reader hears date and time separately",
    "Name the zone in the zone line, never only in a placeholder",
-   "Native pickers carry their own keyboard support"
+   "The date field opens the Atlas calendar dialog built on the date-picker component; the time field keeps the native picker",
+   "Without JavaScript the date input stays the native date field"
   ]
  },
  "tokens": [

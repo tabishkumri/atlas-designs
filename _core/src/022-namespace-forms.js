@@ -4,6 +4,7 @@
 // Forms group entry. Each init(root) is idempotent and returns a teardown. Custom Elements are defined only when define() runs.
 
 const inits$1 = {
+  datetime: init$dt,
   'toggle-button': init$18,
   field: init$17,
   'password-field': init$16,

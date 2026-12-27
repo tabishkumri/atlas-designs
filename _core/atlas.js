@@ -1,8 +1,8 @@
 // ==========================================================================
-// Atlas Design 2.57: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 2.58: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
-// Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
+// Only interactive components have a section here (72 of 116 components); the rest are CSS-only or native HTML.
 // Public API: window.Atlas (init, prefs, theme, density, language, toast, announce, openDialog, ...).
 //
 // Contents
@@ -27,77 +27,78 @@
 //    19. Component: error-summary (Atlas.forms)
 //    20. Component: combobox (Atlas.forms)
 //    21. Component: date-picker (Atlas.forms)
-//    22. Namespace: Atlas.forms (registers its components)
-//    23. Shared: helpers for Atlas.overlays
-//    24. Component: dialog (Atlas.overlays)
-//    25. Component: alert-dialog (Atlas.overlays)
-//    26. Component: popover (Atlas.overlays)
-//    27. Component: drawer (Atlas.overlays)
-//    28. Component: tooltip (Atlas.overlays)
-//    29. Component: toggletip (Atlas.overlays)
-//    30. Component: menu (Atlas.overlays)
-//    31. Component: toast (Atlas.overlays)
-//    32. Component: alert (Atlas.overlays)
-//    33. Component: banner (Atlas.overlays)
-//    34. Component: tabs (Atlas.overlays)
-//    35. Component: stepper (Atlas.overlays)
-//    36. Component: accordion (Atlas.overlays)
-//    37. Component: disclosure (Atlas.overlays)
-//    38. Component: pagination (Atlas.overlays)
-//    39. Component: navbar (Atlas.overlays)
-//    40. Navbar megamenu enhancement (Atlas.overlays)
-//    41. Component: sidenav (Atlas.overlays)
-//    42. Component: toolbar (Atlas.overlays)
-//    43. Component: tree-view (Atlas.overlays)
-//    44. Namespace: Atlas.overlays (registers its components)
-//    45. Shared: helpers for Atlas.data
-//    46. Component: table (Atlas.data)
-//    47. Component: tag (Atlas.data)
-//    48. Component: carousel (Atlas.data)
-//    49. Component: code-block (Atlas.data)
-//    50. Component: data-grid (Atlas.data)
-//    51. Namespace: Atlas.data (registers its components)
-//    52. Shared: calendar engine for Atlas.extended
-//    53. Component: calendar (Atlas.extended)
-//    54. Component: date-range (Atlas.extended)
-//    55. Component: time-picker (Atlas.extended)
-//    56. Component: tag-input (Atlas.extended)
-//    57. Component: rating (Atlas.extended)
-//    58. Component: split-button (Atlas.extended)
-//    59. Component: avatar-group (Atlas.extended)
-//    60. Component: meter (Atlas.extended)
-//    61. Component: progress-circle (Atlas.extended)
-//    62. Component: kbd (Atlas.extended)
-//    63. Component: fab (Atlas.extended)
-//    64. Component: bottom-navigation (Atlas.extended)
-//    65. Component: menubar (Atlas.extended)
-//    66. Component: hover-card (Atlas.extended)
-//    67. Component: command-palette (Atlas.extended)
-//    68. Component: toc (Atlas.extended)
-//    69. Component: navigation-rail (Atlas.extended)
-//    70. Component: context-menu (Atlas.extended)
-//    71. Component: sparkline (Atlas.extended)
-//    72. Component: filter-bar (Atlas.extended)
-//    73. Component: split-pane (Atlas.extended)
-//    74. Component: transfer-list (Atlas.extended)
-//    75. Component: inline-edit (Atlas.extended)
-//    76. Component: copy-button (Atlas.extended)
-//    77. Component: bottom-sheet (Atlas.extended)
-//    78. Component: range-slider (Atlas.extended)
-//    79. Component: color-picker (Atlas.extended)
-//    80. Component: masked-input (Atlas.extended)
-//    81. Component: lightbox (Atlas.extended)
-//    82. Component: tour (Atlas.extended)
-//    83. Namespace: Atlas.extended (registers its components)
-//    84. Format: numbers, money and dates
-//    85. Telemetry: opt-in adoption events (off by default)
-//    86. Component: passkey-button (Atlas.forms)
-//    87. Component: notification-row (Atlas.extended)
-//    88. Shared helper: the current year (no specification of its own)
-//    89. Component: filter-pills (Atlas.extended)
-//    90. Headless primitives: behaviour separated from styling (Atlas.headless)
-//    91. Motion helpers (Atlas): count-up
-//    92. Entry
+//    22. Component: datetime (Atlas.forms)
+//    23. Namespace: Atlas.forms (registers its components)
+//    24. Shared: helpers for Atlas.overlays
+//    25. Component: dialog (Atlas.overlays)
+//    26. Component: alert-dialog (Atlas.overlays)
+//    27. Component: popover (Atlas.overlays)
+//    28. Component: drawer (Atlas.overlays)
+//    29. Component: tooltip (Atlas.overlays)
+//    30. Component: toggletip (Atlas.overlays)
+//    31. Component: menu (Atlas.overlays)
+//    32. Component: toast (Atlas.overlays)
+//    33. Component: alert (Atlas.overlays)
+//    34. Component: banner (Atlas.overlays)
+//    35. Component: tabs (Atlas.overlays)
+//    36. Component: stepper (Atlas.overlays)
+//    37. Component: accordion (Atlas.overlays)
+//    38. Component: disclosure (Atlas.overlays)
+//    39. Component: pagination (Atlas.overlays)
+//    40. Component: navbar (Atlas.overlays)
+//    41. Navbar megamenu enhancement (Atlas.overlays)
+//    42. Component: sidenav (Atlas.overlays)
+//    43. Component: toolbar (Atlas.overlays)
+//    44. Component: tree-view (Atlas.overlays)
+//    45. Namespace: Atlas.overlays (registers its components)
+//    46. Shared: helpers for Atlas.data
+//    47. Component: table (Atlas.data)
+//    48. Component: tag (Atlas.data)
+//    49. Component: carousel (Atlas.data)
+//    50. Component: code-block (Atlas.data)
+//    51. Component: data-grid (Atlas.data)
+//    52. Namespace: Atlas.data (registers its components)
+//    53. Shared: calendar engine for Atlas.extended
+//    54. Component: calendar (Atlas.extended)
+//    55. Component: date-range (Atlas.extended)
+//    56. Component: time-picker (Atlas.extended)
+//    57. Component: tag-input (Atlas.extended)
+//    58. Component: rating (Atlas.extended)
+//    59. Component: split-button (Atlas.extended)
+//    60. Component: avatar-group (Atlas.extended)
+//    61. Component: meter (Atlas.extended)
+//    62. Component: progress-circle (Atlas.extended)
+//    63. Component: kbd (Atlas.extended)
+//    64. Component: fab (Atlas.extended)
+//    65. Component: bottom-navigation (Atlas.extended)
+//    66. Component: menubar (Atlas.extended)
+//    67. Component: hover-card (Atlas.extended)
+//    68. Component: command-palette (Atlas.extended)
+//    69. Component: toc (Atlas.extended)
+//    70. Component: navigation-rail (Atlas.extended)
+//    71. Component: context-menu (Atlas.extended)
+//    72. Component: sparkline (Atlas.extended)
+//    73. Component: filter-bar (Atlas.extended)
+//    74. Component: split-pane (Atlas.extended)
+//    75. Component: transfer-list (Atlas.extended)
+//    76. Component: inline-edit (Atlas.extended)
+//    77. Component: copy-button (Atlas.extended)
+//    78. Component: bottom-sheet (Atlas.extended)
+//    79. Component: range-slider (Atlas.extended)
+//    80. Component: color-picker (Atlas.extended)
+//    81. Component: masked-input (Atlas.extended)
+//    82. Component: lightbox (Atlas.extended)
+//    83. Component: tour (Atlas.extended)
+//    84. Namespace: Atlas.extended (registers its components)
+//    85. Format: numbers, money and dates
+//    86. Telemetry: opt-in adoption events (off by default)
+//    87. Component: passkey-button (Atlas.forms)
+//    88. Component: notification-row (Atlas.extended)
+//    89. Shared helper: the current year (no specification of its own)
+//    90. Component: filter-pills (Atlas.extended)
+//    91. Headless primitives: behaviour separated from styling (Atlas.headless)
+//    92. Motion helpers (Atlas): count-up
+//    93. Entry
 // ==========================================================================
 
 // ==========================================================================
@@ -2361,11 +2362,63 @@ function define$3(tag = 'atlas-date-picker') {
 }
 
 // ==========================================================================
+// Component: datetime (Atlas.forms)
+// ==========================================================================
+// atlas-datetime: progressive enhancement of .atlas-datetime (a date field and a time field as one group).
+// Server markup keeps native input[type=date] and input[type=time]. With the script, the date input is
+// wrapped in <atlas-date-picker>, so the picker opens the Atlas calendar dialog (typed entry and the APG
+// grid in the Atlas calendar UI) instead of the browser's native date popup. The time input stays native.
+
+function init$dt(root = document) {
+  return enhance('datetime', root, '.atlas-datetime', (el) => {
+    if (typeof customElements === 'undefined' || !customElements.get('atlas-date-picker')) return undefined;
+    const date = el.querySelector('.atlas-datetime__fields input[type="date"]');
+    if (!date) return undefined;
+
+    const parent = date.parentNode;
+    const next = date.nextSibling;
+    const orig = {
+      className: date.className,
+      type: date.getAttribute('type'),
+      name: date.getAttribute('name'),
+      placeholder: date.getAttribute('placeholder'),
+      autocomplete: date.getAttribute('autocomplete'),
+      inputmode: date.getAttribute('inputmode'),
+      dir: date.getAttribute('dir'),
+      min: date.getAttribute('min'),
+      max: date.getAttribute('max'),
+      value: date.value,
+    };
+
+    const wrap = document.createElement('atlas-date-picker');
+    wrap.className = 'atlas-datetime__field';
+    if (date.hasAttribute('disabled')) wrap.setAttribute('disabled', '');
+    if (orig.min !== null) wrap.setAttribute('min', orig.min);
+    if (orig.max !== null) wrap.setAttribute('max', orig.max);
+    date.classList.remove('atlas-text-field', 'atlas-datetime__field');
+    wrap.appendChild(date);
+    parent.insertBefore(wrap, next);
+
+    return () => {
+      const current = wrap.value || orig.value;
+      if (wrap.parentNode) wrap.parentNode.insertBefore(date, wrap);
+      wrap.remove();
+      date.type = orig.type || 'date';
+      date.className = orig.className;
+      for (const k of ['name', 'placeholder', 'autocomplete', 'inputmode', 'dir', 'min', 'max']) {
+        if (orig[k] === null) date.removeAttribute(k); else date.setAttribute(k, orig[k]);
+      }
+      date.value = current;
+    };
+  });
+}
+// ==========================================================================
 // Namespace: Atlas.forms (registers its components)
 // ==========================================================================
 // Forms group entry. Each init(root) is idempotent and returns a teardown. Custom Elements are defined only when define() runs.
 
 const inits$1 = {
+  datetime: init$dt,
   'toggle-button': init$18,
   field: init$17,
   'password-field': init$16,
@@ -10839,7 +10892,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '2.57';
+const version = '2.58';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

@@ -13,7 +13,7 @@ Done in 2.57:
 - Verified: build and build --check green; DTCG schema, lifecycle proof, syntax, validator fixtures and smoke harness green; smoke 134 routes clean in Chromium, Firefox and WebKit; 134 routes x 7 widths clean in Chromium (no console errors, no sideways scroll, no target under 24px); axe WCAG A/AA across 135 routes 0 serious, 0 critical, 0 moderate, 0 minor; visual baselines unchanged on 22 key routes.
 
 Next:
-- Datetime: replace the native date picker popup with the Atlas calendar UI (date-picker dialog), then the owner's header/theme redesign and the density/font changes, then the Live components form coverage, then the folder audit, then the Atlas MCP server.
+- Datetime: shipped in 2.58 (the date field is wrapped in atlas-date-picker on init, so the Atlas calendar dialog opens instead of the native date popup, while the time field stays native). Next: the owner's header/theme redesign (no logo, wordmark +2px ABeeZee, centred menu, Search as an icon, theme auto default with the theme design by the footer), density Spacious default with its control only in Live components, Font selector removed, the Live components form coverage and width rules (text field and dropdown/combobox at a standard compact width, buttons half that, switch half the button) with a separator before Light/Dark, then the folder audit, then the Atlas MCP server.
 
 ## 2.56 — live surface: chrome and Overview
 

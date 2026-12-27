@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "2.57",
+  "atlas": "2.58",
   "count": 116,
   "contracts": [
     {
@@ -40,7 +40,7 @@
         ]
       },
       "file": "_core/contracts/datetime.json",
-      "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed."
+      "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. The date field opens the Atlas calendar dialog instead of the browser's native popup."
     },
     {
       "name": "count",
