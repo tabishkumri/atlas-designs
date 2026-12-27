@@ -146,7 +146,7 @@ function comparePng(aBuf, bBuf, block = 4) {
 
 const dir = path.join(root, 'visual-baselines');
 if (update) fs.mkdirSync(dir, { recursive: true });
-const browser = await playwright[browserName].launch(process.env.ATLAS_PW_CHANNEL ? { channel: process.env.ATLAS_PW_CHANNEL } : {});
+const browser = await playwright[browserName].launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
 const page = await ctx.newPage();
 const failures = [];

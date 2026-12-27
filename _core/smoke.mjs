@@ -86,7 +86,7 @@ const base = `http://127.0.0.1:${server.address().port}/index.html`;
 // sideways and on an interactive control smaller than the 24px minimum target.
 const widths = process.argv.includes('--widths') ? [320, 375, 414, 768, 1024, 1440, 2560] : [1280];
 
-const browser = await playwright[browserName].launch(process.env.ATLAS_PW_CHANNEL ? { channel: process.env.ATLAS_PW_CHANNEL } : {});
+const browser = await playwright[browserName].launch();
 const page = await browser.newPage();
 let failures = 0;
 const notes = [];

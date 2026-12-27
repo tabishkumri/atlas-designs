@@ -64,7 +64,7 @@ if (!playwright) {
   process.exit(2);
 }
 
-const browser = await playwright[browserName].launch(process.env.ATLAS_PW_CHANNEL ? { channel: process.env.ATLAS_PW_CHANNEL } : {});
+const browser = await playwright[browserName].launch();
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
 const page = await context.newPage();
 
