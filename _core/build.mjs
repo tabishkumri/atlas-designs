@@ -2221,6 +2221,9 @@ function checkMachineContract(out) {
     if (!/getElementById\('ds-route-ld'\)/.test(html)) fail('index.html: the dynamic BreadcrumbList script (ds-route-ld) is missing.');
     if (!/<footer\b/.test(html)) fail('index.html: the footer landmark is missing.');
     if (!/data-font="abeezee"/.test(html)) fail('index.html: the default docs chrome font (data-font="abeezee") is missing.');
+    const htmlTag = (html.match(/<html[^>]*>/) || [''])[0];
+    if (!/data-density="spacious"/.test(htmlTag)) fail('index.html: the site default density (data-density="spacious" on <html>) is missing.');
+    if (/data-density="comfortable"|data-density="compact"/.test(htmlTag)) fail('index.html: the site default density on <html> must be spacious.');
     for (const id of ['overview', 'foundations', 'components', 'accessibility']) if (!html.includes(`class="ds-nav-link" href="#${id}"`)) fail(`index.html: the header link #${id} is missing.`);
     if (html.includes('class="ds-nav-link" href="#motion-gallery"')) fail('index.html: #motion-gallery is a section of the Foundations page now; it has no header link.');
     if (!/name="description"/.test(html)) fail('index.html: the meta description is missing.');

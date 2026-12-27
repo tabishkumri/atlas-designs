@@ -1,4 +1,6 @@
-# Atlas Design 2.60 CSS3 audit
+# Atlas Design 2.61 CSS3 audit
+
+**2.61:** no stylesheet rule changed. The site fixes density globally: the page's `data-density="spacious"` and `data-font="abeezee"` are no longer overridden by stored preferences (the pre-paint script and theme helper persist only theme and brand, ignoring and cleaning a stale stored density or font), and the Live components preview changes density only on its own stage; `_core/atlas.css`, the tokens, the components and the contracts are unchanged from 2.60.
 
 **2.60:** no stylesheet rule changed. The folder audit removes stale notes and old kit zips and rewrites the README; `_core/atlas.css`, `_core/atlas.js`, the tokens, the components and the contracts are unchanged from 2.59.
 

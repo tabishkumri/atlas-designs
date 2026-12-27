@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="2.60">
+<meta name="atlas-version" content="2.61">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.60",
+  "version": "2.61",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "2.60"
+  "version": "2.61"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 2.60: flat canvas, hairline structure, one accent, header and Live components refined.
+  /* Atlas Design site, release 2.61: flat canvas, hairline structure, one accent, header and Live components refined.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -766,7 +766,7 @@
     `<h2 class="atlas-type-h4">Semantic spacing roles</h2>` + simple(pick(/^--atlas-space-(inline|stack|section|page-gutter)/)) +
     `<h2 class="atlas-type-h4">Spacing primitives</h2>` + simple(pick(/^--atlas-space-[0-9]/));
   P.density = () => `${head('density')}
-    <div class="ds-cols">${['compact', 'comfortable', 'spacious'].map((d) => `<div class="ds-card" data-density="${d}"><div class="atlas-stack" data-gap="3"><p class="atlas-type-h6">${cap(d)}</p><div class="atlas-field"><label class="atlas-field__label" for="dn-${d}">Account name</label><input class="atlas-text-field" id="dn-${d}" value="Operating account"></div><div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="primary">Save changes</button><button type="button" class="atlas-button" data-variant="secondary">Cancel</button></div></div></div>`).join('')}</div>
+    <p>This site renders in Spacious density everywhere. Change density in the <a class="atlas-link" href="#overview">Live components</a> tray to see a component respond.</p>
     <h2 class="atlas-type-h4">Tokens</h2><p>Components never use <code>--atlas-space-*</code> for padding, margin or gap; they use <code>--atlas-density-space-*</code>, the same steps multiplied by <code>--atlas-density-scale</code>. Fixed semantic spacing roles (<code>--atlas-space-stack-*</code>, <code>--atlas-space-inline-*</code>, <code>--atlas-space-section</code>, <code>--atlas-space-page-gutter</code>) do not scale with density and are listed on the <a class="atlas-link" href="#space">Spacing</a> foundation page.</p>` + modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:comfortable', 'density:spacious'], ['Compact', 'Comfortable', 'Spacious']) + `<h2 class="atlas-type-h4">Spacing steps</h2>` + simple(pick(/^--atlas-density-space-/));
   P.radius = () => {
     const row = (t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td>${esc(mv(t, 'base')[1])}</td><td><div class="ds-box" style="border-radius:var(${t.v})"></div></td><td>${esc(t.d)}</td></tr>`;

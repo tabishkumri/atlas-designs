@@ -37970,6 +37970,11 @@ window.ATLAS_DATA = {
    "version": "2.60",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.60: the repository is audited and trimmed to what serves the build and the site. The 107 per-component review notes, the completed review log, the 1.44 evaluation and the redesign log are removed from _core/docs, leaving the three build-enforced audit records (CSS3, primitive, semantic); the stale kit zips are removed from dist so only the current release zip and the stable copy remain, and the current version zip is tracked again so the versioned download link on the site resolves; kit.mjs deletes older zips from dist on each kit build; the README is rewritten to the current layout and commands; .gitignore is trimmed to .DS_Store and node_modules. No token, style, script, contract or specification changed."
+  },
+  {
+   "version": "2.61",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.61: density is Spacious across the whole site, for every visitor. The site's density and font are page attributes and no longer stored preferences: theme and brand stay persisted, while a stored density or font left by an older version is ignored and cleaned out, so a returning browser can no longer pull the page back to Comfortable or Inter. The Site keeps data-density=\"spacious\" and data-font=\"abeezee\" on <html>; density changes only inside the Live components preview (stage defaults Spacious, picker changes the preview subtree alone). The pre-paint script, theme helper, build guard and smoke proof cover it."
   }
  ],
  "colorPalettes": {

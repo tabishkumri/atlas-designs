@@ -1,7 +1,7 @@
 // ==========================================================================
 // Helper: theme
 // ==========================================================================
-// Preferences: theme, brand, density and font (the site-chrome font family; the token default stays Inter). Motion follows the operating system setting. Persisted per browser, applied as attributes on <html>.
+// Preferences: theme and brand are stored per browser and applied as attributes on <html>. Density and font belong to the page (data-density, data-font): a stored value never changes them, so the site keeps spacious density and ABeeZee outside the Live components preview. Motion follows the operating system setting.
 
 const KEY = 'atlas:prefs';
 const root = () => document.documentElement;
@@ -14,6 +14,7 @@ const options = {
 
 const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', font: 'data-font' };
 const fallback = { theme: 'light', brand: 'default', density: 'comfortable', font: 'inter' };
+const STORED = ['theme', 'brand'];
 
 // Storage: one key, localStorage inside try/catch, with an in-memory copy when storage is blocked.
 let memory = {};
@@ -34,6 +35,14 @@ function clean(raw) {
   const src = { ...raw };
   if (src.theme === 'high-contrast') src.theme = 'auto';
   for (const k of Object.keys(attr)) if (valid(k, src[k])) out[k] = src[k];
+  return out;
+}
+
+/** Stored preferences are theme and brand only: density and font are set by the page. */
+function cleanStored(raw) {
+  const all = clean(raw);
+  const out = {};
+  for (const k of STORED) if (all[k] !== undefined) out[k] = all[k];
   return out;
 }
 
@@ -64,7 +73,11 @@ function apply(partial) {
 function set(partial, { persist = true } = {}) {
   const input = clean(partial);
   const changed = apply(input);
-  if (persist && Object.keys(input).length) writeStore({ ...clean(readStore()), ...input });
+  if (persist) {
+    const keep = {};
+    for (const k of STORED) if (input[k] !== undefined) keep[k] = input[k];
+    if (Object.keys(keep).length) writeStore({ ...cleanStored(readStore()), ...keep });
+  }
   if (Object.keys(changed).length) emit(document, 'prefschange', { changed, prefs: get() });
   syncControls();
   return get();
@@ -74,14 +87,18 @@ function reset() {
   try { localStorage.removeItem(KEY); } catch { /* ignore */ }
   memory = {};
   const el = root();
-  for (const k of ['theme', 'brand', 'density', 'font']) el.removeAttribute(attr[k]);
+  for (const k of STORED) el.removeAttribute(attr[k]);
   emit(document, 'prefschange', { changed: {}, prefs: get(), reset: true });
   syncControls();
 }
 
-/** Make every attribute explicit: stored value, else the page's own valid value, else the default. */
+/** Make every stored preference explicit and drop stale density/font keys an older version saved. */
 function applyStored() {
-  const saved = clean(readStore());
+  const raw = readStore();
+  const saved = cleanStored(raw);
+  if (raw && typeof raw === 'object' && Object.keys(raw).some((k) => !STORED.includes(k) || clean(raw)[k] !== raw[k])) {
+    try { if (Object.keys(saved).length) localStorage.setItem(KEY, JSON.stringify(saved)); else localStorage.removeItem(KEY); } catch { /* ignore */ }
+  }
   const cur = get();
   const toApply = { ...cur, ...saved };
   const changed = apply(toApply);

@@ -91,6 +91,13 @@ const page = await browser.newPage();
 let failures = 0;
 const notes = [];
 
+// A returning visitor with an older version's saved preferences (density comfortable, font inter):
+// the site must still render spacious density and ABeeZee on every route, ignore those keys and clean them from storage.
+await page.goto(base, { waitUntil: 'load' });
+await page.evaluate(() => localStorage.setItem('atlas:prefs', JSON.stringify({ theme: 'auto', brand: 'default', density: 'comfortable', font: 'inter' })));
+await page.reload({ waitUntil: 'load' });
+await page.waitForTimeout(150);
+
 page.on('console', (m) => { if (m.type() === 'error') notes.push({ kind: 'console', text: m.text() }); });
 page.on('pageerror', (e) => notes.push({ kind: 'pageerror', text: String((e && e.message) || e) }));
 
@@ -127,10 +134,16 @@ for (const route of routes) {
       .filter((el) => !el.closest('label') && el.offsetParent !== null)
       .filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.height && (r.width < 24 || r.height < 24); })
       .slice(0, 3).map((el) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]} ${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}`);
-    return { over, small };
+    const h = document.documentElement, cs = getComputedStyle(h);
+    const leaked = [...main.querySelectorAll('[data-density]')]
+      .filter((el) => !el.closest('#ds-tray-stage'))
+      .filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.height; })
+      .map((el) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]}=${el.getAttribute('data-density')}`);
+    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked };
   });
   if (fit.over > 1) notes.push({ kind: 'overflow', text: `the page scrolls ${fit.over}px sideways at ${width}px` });
   if (fit.small.length) notes.push({ kind: 'target', text: `under 24px at ${width}px: ${fit.small.join(', ')}` });
+  if (fit.density !== 'spacious' || fit.scale !== '1.25' || fit.font !== 'abeezee' || fit.leaked.length) notes.push({ kind: 'density', text: JSON.stringify({ density: fit.density, scale: fit.scale, font: fit.font, leaked: fit.leaked.slice(0, 4) }) });
   if (notes.length) {
     failures += 1;
     console.log(`FAIL ${route}${widths.length > 1 ? ` at ${width}px` : ''}`);
@@ -257,9 +270,10 @@ const head259 = await page.evaluate(() => {
     picks: document.querySelectorAll('.ds-tray-pick').length,
     sepBeforeTheme: !!(sep && th && (sep.compareDocumentPosition(th) & Node.DOCUMENT_POSITION_FOLLOWING)),
     densities: document.querySelectorAll('[data-tray-density]').length,
+    store: localStorage.getItem('atlas:prefs') || '',
   };
 });
-if (head259.logo || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3) {
+if (head259.logo || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3 || /density|font/.test(head259.store)) {
   failures += 1;
   console.log('FAIL header-259: ' + JSON.stringify(head259));
 }
@@ -296,12 +310,19 @@ const sw = await page.evaluate(() => { const st = document.getElementById('ds-tr
 if (sw.size !== 'switch' || Math.abs(sw.w - 64) > 2) { failures += 1; console.log('FAIL tray-switch: ' + JSON.stringify(sw)); }
 await page.click('[data-tray-density="compact"]');
 await page.waitForTimeout(120);
-const dens = await page.evaluate(() => ({ density: document.getElementById('ds-tray-stage').getAttribute('data-density'), pressed: document.querySelector('[data-tray-density="compact"]').getAttribute('aria-pressed') }));
-if (dens.density !== 'compact' || dens.pressed !== 'true') { failures += 1; console.log('FAIL tray-density: ' + JSON.stringify(dens)); }
+const dens = await page.evaluate(() => { const stage = document.getElementById('ds-tray-stage'), h = document.documentElement; return { density: stage.getAttribute('data-density'), pressed: document.querySelector('[data-tray-density="compact"]').getAttribute('aria-pressed'), html: h.getAttribute('data-density'), htmlScale: getComputedStyle(h).getPropertyValue('--atlas-density-scale').trim(), stageScale: getComputedStyle(stage).getPropertyValue('--atlas-density-scale').trim() }; });
+if (dens.density !== 'compact' || dens.pressed !== 'true' || dens.html !== 'spacious' || dens.htmlScale !== '1.25' || dens.stageScale !== '0.75') { failures += 1; console.log('FAIL tray-density: ' + JSON.stringify(dens)); }
 await page.click('[data-tray-density="spacious"]');
 await page.waitForTimeout(120);
 await page.click('[data-tray="button"]');
 await page.waitForTimeout(120);
+
+// 2.61: a fresh browser (no stored preferences) also renders spacious density and ABeeZee everywhere.
+await page.evaluate(() => localStorage.removeItem('atlas:prefs'));
+await page.reload({ waitUntil: 'load' });
+await page.waitForTimeout(150);
+const fresh261 = await page.evaluate(() => { const h = document.documentElement, cs = getComputedStyle(h), st = document.getElementById('ds-tray-stage'); return { density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), tray: st && st.getAttribute('data-density'), stored: localStorage.getItem('atlas:prefs') }; });
+if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.font !== 'abeezee' || fresh261.tray !== 'spacious' || fresh261.stored) { failures += 1; console.log('FAIL density-261-fresh: ' + JSON.stringify(fresh261)); }
 
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);

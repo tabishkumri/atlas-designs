@@ -1,6 +1,6 @@
 // ==========================================================================
-// Atlas Design 2.60: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
-// Load it in <head> without defer: part 1 applies the saved theme, density and language before
+// Atlas Design 2.61: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Load it in <head> without defer: part 1 applies the saved theme and brand and the page's density and font before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (72 of 116 components); the rest are CSS-only or native HTML.
 // Public API: window.Atlas (init, prefs, theme, density, language, toast, announce, openDialog, ...).
@@ -109,6 +109,9 @@
   var attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', font: 'data-font' };
   var opt = { theme: ['light', 'dark', 'auto'], density: ['compact', 'comfortable', 'spacious'], font: ['abeezee', 'inter'] };
   var def = { theme: 'light', brand: 'default', density: 'comfortable', font: 'inter' };
+  // Theme and brand are stored preferences. Density and font belong to the page: a stored value from
+  // an older version never overrides the page's own attributes.
+  var stored = { theme: 1, brand: 1 };
   function ok(k, v) {
     if (k === 'brand') return typeof v === 'string' && /^[a-z0-9-]+$/i.test(v);
     return opt[k].indexOf(v) > -1;
@@ -118,7 +121,7 @@
   if (p.theme === 'high-contrast') p.theme = 'auto'; // removed theme name
   try {
     for (var k in def) {
-      var v = p[k];
+      var v = stored[k] ? p[k] : undefined;
       if (!ok(k, v)) { v = d.getAttribute(attr[k]); if (!ok(k, v)) v = def[k]; }
       d.setAttribute(attr[k], v);
     }
@@ -181,7 +184,7 @@ function announce(message, { politeness = 'polite' } = {}) {
 // ==========================================================================
 // Helper: theme
 // ==========================================================================
-// Preferences: theme, brand, density and font (the site-chrome font family; the token default stays Inter). Motion follows the operating system setting. Persisted per browser, applied as attributes on <html>.
+// Preferences: theme and brand are stored per browser and applied as attributes on <html>. Density and font belong to the page (data-density, data-font): a stored value never changes them, so the site keeps spacious density and ABeeZee outside the Live components preview. Motion follows the operating system setting.
 
 const KEY = 'atlas:prefs';
 const root = () => document.documentElement;
@@ -194,6 +197,7 @@ const options = {
 
 const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', font: 'data-font' };
 const fallback = { theme: 'light', brand: 'default', density: 'comfortable', font: 'inter' };
+const STORED = ['theme', 'brand'];
 
 // Storage: one key, localStorage inside try/catch, with an in-memory copy when storage is blocked.
 let memory = {};
@@ -214,6 +218,14 @@ function clean(raw) {
   const src = { ...raw };
   if (src.theme === 'high-contrast') src.theme = 'auto';
   for (const k of Object.keys(attr)) if (valid(k, src[k])) out[k] = src[k];
+  return out;
+}
+
+/** Stored preferences are theme and brand only: density and font are set by the page. */
+function cleanStored(raw) {
+  const all = clean(raw);
+  const out = {};
+  for (const k of STORED) if (all[k] !== undefined) out[k] = all[k];
   return out;
 }
 
@@ -244,7 +256,11 @@ function apply(partial) {
 function set(partial, { persist = true } = {}) {
   const input = clean(partial);
   const changed = apply(input);
-  if (persist && Object.keys(input).length) writeStore({ ...clean(readStore()), ...input });
+  if (persist) {
+    const keep = {};
+    for (const k of STORED) if (input[k] !== undefined) keep[k] = input[k];
+    if (Object.keys(keep).length) writeStore({ ...cleanStored(readStore()), ...keep });
+  }
   if (Object.keys(changed).length) emit(document, 'prefschange', { changed, prefs: get() });
   syncControls();
   return get();
@@ -254,14 +270,18 @@ function reset() {
   try { localStorage.removeItem(KEY); } catch { /* ignore */ }
   memory = {};
   const el = root();
-  for (const k of ['theme', 'brand', 'density', 'font']) el.removeAttribute(attr[k]);
+  for (const k of STORED) el.removeAttribute(attr[k]);
   emit(document, 'prefschange', { changed: {}, prefs: get(), reset: true });
   syncControls();
 }
 
-/** Make every attribute explicit: stored value, else the page's own valid value, else the default. */
+/** Make every stored preference explicit and drop stale density/font keys an older version saved. */
 function applyStored() {
-  const saved = clean(readStore());
+  const raw = readStore();
+  const saved = cleanStored(raw);
+  if (raw && typeof raw === 'object' && Object.keys(raw).some((k) => !STORED.includes(k) || clean(raw)[k] !== raw[k])) {
+    try { if (Object.keys(saved).length) localStorage.setItem(KEY, JSON.stringify(saved)); else localStorage.removeItem(KEY); } catch { /* ignore */ }
+  }
   const cur = get();
   const toApply = { ...cur, ...saved };
   const changed = apply(toApply);
@@ -10892,7 +10912,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '2.60';
+const version = '2.61';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;
