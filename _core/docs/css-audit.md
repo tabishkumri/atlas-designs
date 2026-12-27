@@ -1,4 +1,6 @@
-# Atlas Design 2.71 CSS3 audit
+# Atlas Design 2.72 CSS3 audit
+
+**2.72:** Live components tray rule only (site chrome, no component CSS or tokens): the stage child constraint now has zero specificity (`:where(.ds-tray-stage) > *`) so a component's own max inline size wins inside the tray - the Color picker shows its 400px panel there instead of stretching to the full stage width.
 
 **2.71:** purple removed from the design system and the site direction applied. The accent primitive ramp now carries the brand blue family and the two purple/magenta dataviz primitives (light 1 and dark 6) moved to teal and green, so no purple hex remains in the generated tokens, the stylesheet, the site or the examples (contrast matrix and dataviz OKLab separation still pass). Site chrome only (no component CSS changed): four-size type scale (`--ds-t-display`, `--ds-t-title`, `--ds-t-body`, `--ds-t-meta`), 8-point spacing variables, a full-bleed hero with ambient light, layered glass surfaces on the nav, search toggle, tray and sticky on-page nav, the Live components group switch moved to the left (density and theme right), and the On this page nav now sticks to the top of the viewport below the Live components section.
 

@@ -38116,6 +38116,11 @@ window.ATLAS_DATA = {
    "version": "2.71",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.71: purple is gone and the site moves to the new design direction. The accent primitive ramp now uses the brand blue family (nav surfaces, lightbox backdrop, visited links, accent text and washes) and the purple/magenta dataviz primitives moved to teal and green; no purple hex remains in tokens, CSS, site or examples. Site chrome (components, component tokens and contracts untouched): four-size type scale, 8-point spacing rhythm, full-bleed hero with layered glass and ambient light, glass nav, tray and sticky On this page nav, Live components group switch at the left with density and theme still right, and the On this page list sticks to the top once you scroll past Live components."
+  },
+  {
+   "version": "2.72",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.72: Color picker in the Live components tray. The tray stage no longer overrides a component's own max width, so the Color picker shows its full 400px panel (saturation area, hue slider, hex field, preview and swatches) at its natural size instead of stretching across the whole stage. The smoke proof confirms the enhanced panel renders in the tray and docs, the native colour input stays hidden, the hex field is left-aligned, and clicking the hue slider updates the value. No component CSS, token or contract changed."
   }
  ],
  "colorPalettes": {

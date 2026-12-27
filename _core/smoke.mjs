@@ -801,6 +801,32 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   const accent271 = await page.evaluate(() => { const cs = getComputedStyle(document.documentElement); const a = cs.getPropertyValue('--atlas-p-color-accent-700').trim(), b = cs.getPropertyValue('--atlas-p-color-brand-700').trim(); return { a, b, same: a.toLowerCase() === b.toLowerCase() }; });
   if (!accent271.same) { failures += 1; console.log('FAIL accent-blue-271: ' + JSON.stringify(accent271)); }
 }
+// 2.72: Color picker in the Live components tray keeps its own 400px panel, enhanced, native input hidden, hue drag updates the hex.
+{
+  await page.goto(`${base}#overview`, { waitUntil: 'load' });
+  await page.waitForTimeout(260);
+  await page.click('[data-tray="color-picker"]');
+  await page.waitForTimeout(320);
+  const cp272 = await page.evaluate(() => {
+    const st = document.getElementById('ds-tray-stage');
+    const root = st && st.querySelector('.atlas-color-picker');
+    const raw = root && root.querySelector('input.atlas-color-picker__input');
+    const hex = root && root.querySelector('.atlas-color-picker__hex');
+    const r = root ? root.getBoundingClientRect() : null;
+    const cs = hex ? getComputedStyle(hex) : null;
+    return { enhanced: !!(root && root.querySelector('.atlas-color-picker__area') && root.querySelector('.atlas-color-picker__hue')), nativeHidden: !!(raw && (raw.hidden || getComputedStyle(raw).display === 'none')), width: r ? Math.round(r.width) : 0, stage: st ? st.clientWidth : 0, hexAlign: cs ? cs.textAlign : '', hex0: hex ? hex.value : '' };
+  });
+  if (!cp272.enhanced || !cp272.nativeHidden || cp272.width < 300 || cp272.width > 480 || cp272.width >= cp272.stage - 40 || !/start|left/.test(cp272.hexAlign)) {
+    failures += 1; console.log('FAIL color-picker-tray-272: ' + JSON.stringify(cp272));
+  }
+  await page.locator('#ds-tray-stage .atlas-color-picker__hue').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(120);
+  const hue = await page.evaluate(() => { const el = document.querySelector('#ds-tray-stage .atlas-color-picker__hue'); if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+  if (hue) await page.mouse.click(hue.x + hue.w * 0.72, hue.y + hue.h / 2);
+  await page.waitForTimeout(120);
+  const hex1 = await page.evaluate(() => { const h = document.querySelector('#ds-tray-stage .atlas-color-picker__hex'); return h ? h.value : ''; });
+  if (!hue || !hex1 || hex1 === cp272.hex0) { failures += 1; console.log('FAIL color-picker-tray-hue-272: ' + JSON.stringify({ hue, hex0: cp272.hex0, hex1 })); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');
