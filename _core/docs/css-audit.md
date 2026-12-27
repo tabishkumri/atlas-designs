@@ -1,4 +1,6 @@
-# Atlas Design 2.63 CSS3 audit
+# Atlas Design 2.64 CSS3 audit
+
+**2.64:** no component stylesheet rule changed. The docs site hero in `index.html` becomes two columns with the statistics row on the right, pulling the Live components tray up; `_core/atlas.css`, the tokens, the components and the contracts are unchanged from 2.63.
 
 **2.63:** no stylesheet rule changed. The Overview page gains the Build with AI agents (MCP) section; `_core/atlas.css`, the tokens, the components and the contracts are unchanged from 2.62.
 

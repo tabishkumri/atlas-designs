@@ -37985,6 +37985,11 @@ window.ATLAS_DATA = {
    "version": "2.63",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.63: the MCP server gets a visible home on the site. The Overview page gains a Build with AI agents section with the client configuration (node _core/mcp/server.mjs), the nine tools and the manifest link, and the Readable by AI agents feature names the server. The build checks the section, the smoke proof covers it, and the docs already describe the server from 2.62. No component, token, contract or stylesheet rule changed."
+  },
+  {
+   "version": "2.64",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.64: the Overview hero is a two-column layout, with the statistics row (Components, Foundations, Primitive tokens, Semantic tokens) moved to the right of the hero copy so the Live components tray sits straight below and upfront. The stats form a tidy 2x2 grid on the right above 900px and drop back under the copy in one column on narrow screens. The smoke proof measures both layouts and the build checks the section; no component, token, contract or component stylesheet rule changed."
   }
  ],
  "colorPalettes": {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="2.63">
+<meta name="atlas-version" content="2.64">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.63",
+  "version": "2.64",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "2.63"
+  "version": "2.64"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 2.63: flat canvas, hairline structure, one accent, header and Live components refined.
+  /* Atlas Design site, release 2.64: flat canvas, hairline structure, one accent, header and Live components refined.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -294,15 +294,17 @@
   @media (prefers-reduced-motion: reduce) { .ds-progress { display: none; } }
 
   /* Overview: the hero is a statement, the tray is working Atlas markup, the rest is quiet type. */
-  .ds-hero { padding-block: var(--atlas-density-space-px16) 0; margin-block-end: var(--atlas-density-space-px16); }
+  .ds-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem); column-gap: var(--atlas-density-space-px32); row-gap: var(--atlas-density-space-px16); align-items: end; padding-block: var(--atlas-density-space-px16) 0; margin-block-end: var(--atlas-density-space-px16); }
+  .ds-hero-copy { min-inline-size: 0; }
   .ds-hero > * { min-inline-size: 0; max-inline-size: 100%; }
   .ds-hero h1 { margin: var(--atlas-density-space-px8) 0; font-family: var(--atlas-typography-display-large-family); font-size: var(--atlas-typography-display-large-size); line-height: var(--atlas-typography-display-large-leading); letter-spacing: var(--atlas-typography-display-large-tracking); font-weight: var(--atlas-typography-display-large-weight); text-wrap: balance; }
   .ds-hero .ds-lead { margin: 0 0 var(--atlas-density-space-px16); max-inline-size: 58ch; }
   .ds-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px12); margin-block-end: var(--atlas-density-space-px16); }
   .ds-hero-note { margin: 0; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-quote-leading); max-inline-size: 62ch; }
-  .ds-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: var(--atlas-density-space-px24) 0 0; border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
-  .ds-stats .atlas-stat { min-inline-size: 0; padding: var(--atlas-density-space-px16) var(--atlas-density-space-px20); border-radius: 0; border-inline-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
-  .ds-stats .atlas-stat:first-child { border-inline-start: 0; padding-inline-start: 0; }
+  .ds-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0; border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-stats .atlas-stat { min-inline-size: 0; padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); border-radius: 0; border-inline-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-stats .atlas-stat:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
+  .ds-stats .atlas-stat:nth-child(n+3) { border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
   .ds-stats .atlas-stat__value { font-variant-numeric: tabular-nums; }
 
   /* Live tray: pick a component, flip the theme, read the real markup. */
@@ -363,6 +365,7 @@
   }
 
   @media (max-width: 900px) {
+    .ds-hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
     .ds-top-inner { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--atlas-density-space-px8); }
     .ds-brand { order: 1; }
     .ds-top-actions { order: 2; margin-inline-start: auto; }
@@ -654,16 +657,18 @@
       ['Free and self-contained', 'No framework, no build step, no dependency. Copy _core, or hand over the kit.']
     ];
     return `<header class="ds-hero">
-      <p class="atlas-type-overline atlas-color-tertiary">Design system · version ${esc(D.version)}</p>
-      <h1>Atlas Design</h1>
-      <p class="ds-lead">${md(PAGES[0].lead)}</p>
-      <div class="ds-hero-actions">
-        <a class="atlas-button" data-variant="primary" data-size="lg" href="dist/atlas-design-${esc(D.version)}.zip" download="atlas-design-${esc(D.version)}.zip">Get the kit</a>
-        <a class="atlas-button" data-variant="secondary" data-size="lg" href="#components">Browse components</a>
+      <div class="ds-hero-copy">
+        <p class="atlas-type-overline atlas-color-tertiary">Design system · version ${esc(D.version)}</p>
+        <h1>Atlas Design</h1>
+        <p class="ds-lead">${md(PAGES[0].lead)}</p>
+        <div class="ds-hero-actions">
+          <a class="atlas-button" data-variant="primary" data-size="lg" href="dist/atlas-design-${esc(D.version)}.zip" download="atlas-design-${esc(D.version)}.zip">Get the kit</a>
+          <a class="atlas-button" data-variant="secondary" data-size="lg" href="#components">Browse components</a>
+        </div>
+        <p class="ds-hero-note">One stylesheet, one script and one data file. Copy <code>_core</code> into a page, or take the kit with the README inside it.</p>
       </div>
-      <p class="ds-hero-note">One stylesheet, one script and one data file. Copy <code>_core</code> into a page, or take the kit with the README inside it.</p>
+      <div class="ds-stats">${[[n('component'), 'Components'], [n('foundation'), 'Foundations'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat" data-variant="plain"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
     </header>
-    <div class="ds-stats">${[[n('component'), 'Components'], [n('foundation'), 'Foundations'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat" data-variant="plain"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
     <section class="ds-tray" aria-labelledby="ds-tray-heading">
       <div class="ds-tray-bar">
         <h2 class="ds-tray-heading" id="ds-tray-heading">Live components</h2>

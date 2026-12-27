@@ -271,10 +271,11 @@ const head259 = await page.evaluate(() => {
     sepBeforeTheme: !!(sep && th && (sep.compareDocumentPosition(th) & Node.DOCUMENT_POSITION_FOLLOWING)),
     densities: document.querySelectorAll('[data-tray-density]').length,
     mcp: !!(document.getElementById('ds-mcp') && document.querySelector('#ds-mcp ~ .ds-codeblock [data-copyblock]')),
+    hero: (() => { const hero = document.querySelector('.ds-hero'); const copy = hero && hero.querySelector('.ds-hero-copy'); const stats = hero && hero.querySelector('.ds-stats'); if (!copy || !stats) return null; const c = copy.getBoundingClientRect(), st = stats.getBoundingClientRect(); return { right: st.left >= c.right - 1 && st.top < c.bottom, count: stats.children.length }; })(),
     store: localStorage.getItem('atlas:prefs') || '',
   };
 });
-if (head259.logo || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3 || !head259.mcp || /density|font/.test(head259.store)) {
+if (head259.logo || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3 || !head259.mcp || !head259.hero || !head259.hero.right || head259.hero.count !== 4 || /density|font/.test(head259.store)) {
   failures += 1;
   console.log('FAIL header-259: ' + JSON.stringify(head259));
 }
@@ -354,9 +355,10 @@ const narrow = await page.evaluate(() => {
   const h = document.querySelector('header.ds-top');
   const links = [...h.querySelectorAll('.ds-nav-link')];
   const t = document.getElementById('ds-search-toggle').getBoundingClientRect();
-  return { count: links.length, visible: links.filter((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height >= 24; }).length, toggle: t.width >= 24 && t.height >= 24, closed: document.getElementById('ds-search').hidden, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  const hero = document.querySelector('.ds-hero'); const stats = hero && hero.querySelector('.ds-stats'); const copy = hero && hero.querySelector('.ds-hero-copy');
+  return { count: links.length, visible: links.filter((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height >= 24; }).length, toggle: t.width >= 24 && t.height >= 24, closed: document.getElementById('ds-search').hidden, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, statsBelow: !!(stats && copy && stats.getBoundingClientRect().top >= copy.getBoundingClientRect().bottom - 1) };
 });
-if (narrow.count !== 4 || narrow.visible !== 4 || !narrow.toggle || !narrow.closed || narrow.overflow > 0) { failures += 1; console.log('FAIL header-narrow: ' + JSON.stringify(narrow)); }
+if (narrow.count !== 4 || narrow.visible !== 4 || !narrow.toggle || !narrow.closed || narrow.overflow > 0 || !narrow.statsBelow) { failures += 1; console.log('FAIL header-narrow: ' + JSON.stringify(narrow)); }
 await page.click('#ds-search-toggle');
 await page.waitForTimeout(80);
 const narrowOpen = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, search: document.getElementById('ds-filter').getBoundingClientRect().width, focus: document.activeElement && document.activeElement.id, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
