@@ -105,6 +105,7 @@ const customCss = read('_core/brands.css');
 
 const version = (js.match(/^const version = '([^']+)';$/m) || [])[1];
 if (!version || !/^\d+\.\d+(?:\.\d+)?$/.test(version)) { console.error("_core/src/086-entry.js: const version = 'X.Y'; not found."); process.exit(1); }
+const SITE_URL = 'https://atlas-designs.tabish-kumri.workers.dev';
 
 // ---------------------------------------------------------------- 2. tokens
 const TYPES = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'number', 'duration', 'cubicBezier', 'shadow']);
@@ -2194,7 +2195,6 @@ function checkMachineContract(out) {
   // shows money or a date carries its machine twin, and the root files agree with the data the site
   // renders.
   {
-    const SITE_URL = 'https://atlas-designs.netlify.app';
     const html = read('index.html');
     const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
     const found = {};
@@ -2869,7 +2869,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
   // welcome, sitemap named) and sitemap.xml (every route). Written to the repo root, which the
   // static site serves as its root.
   {
-    const SITE = 'https://atlas-designs.netlify.app';
+    const SITE = SITE_URL;
     const latest = (D.releases || [])[D.releases.length - 1] || { date: '' };
     const day = new Date(latest.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
     const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; };

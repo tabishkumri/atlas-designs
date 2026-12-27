@@ -2,6 +2,19 @@
 
 Owner direction (27 December 2026): fresh 2027 aesthetic, no outdated styles; lean and interactive, not verbose; unique, not a copy of a trend; a stranger knows what the site is within five seconds; html/css/js/json/mjs only, no Markdown, no rule engines. Keep the 134 routes and the tests green, then audit the folder, then build the Atlas MCP server.
 
+## 2.57 — one host and the rest of the chrome
+
+Done in 2.57:
+- One site host, `https://atlas-designs.tabish-kumri.workers.dev`: the index.html JSON-LD (SoftwareApplication, WebSite and Organization) and inline SITE constant, `_core/build.mjs` SITE_URL (llms.txt, llms-full.txt, sitemap.xml, robots.txt), `_core/platforms-native.mjs` native contract `$id`, `_core/crawl.mjs` default and README.md. No active Netlify reference remains; only the historical release notes in the data file still name it.
+- Route kinds: the Foundations and Components index routes report `data-route-kind="index"` instead of `guide`.
+- Page heads: the Guide fallback no longer special-cases heuristic and ai (every non-foundation page is Guide).
+- Foundations index: the Motion card prints its full lead like the other index cards (the first-sentence trim is gone).
+- Tables: a table wrapper takes `tabindex="0"` only while it actually scrolls (checked on route render, on resize and once fonts load), so a table that fits adds no dead tab stop.
+- Verified: build and build --check green; DTCG schema, lifecycle proof, syntax, validator fixtures and smoke harness green; smoke 134 routes clean in Chromium, Firefox and WebKit; 134 routes x 7 widths clean in Chromium (no console errors, no sideways scroll, no target under 24px); axe WCAG A/AA across 135 routes 0 serious, 0 critical, 0 moderate, 0 minor; visual baselines unchanged on 22 key routes.
+
+Next:
+- Datetime: replace the native date picker popup with the Atlas calendar UI (date-picker dialog), then the owner's header/theme redesign and the density/font changes, then the Live components form coverage, then the folder audit, then the Atlas MCP server.
+
 ## 2.56 — live surface: chrome and Overview
 
 Done in 2.56:

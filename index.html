@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="2.56">
+<meta name="atlas-version" content="2.57">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,8 +15,8 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.56",
-  "url": "https://atlas-designs.netlify.app/",
+  "version": "2.57",
+  "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
   "offers": {
@@ -31,10 +31,10 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Atlas Design",
-  "url": "https://atlas-designs.netlify.app/",
+  "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "2.56"
+  "version": "2.57"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -42,7 +42,7 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Atlas Design",
-  "url": "https://atlas-designs.netlify.app/",
+  "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "sameAs": [
     "https://github.com/tabishkumri/atlas-designs"
   ]
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 2.56 "live surface": flat canvas, hairline structure, one accent.
+  /* Atlas Design site, release 2.57 "live surface": flat canvas, hairline structure, one accent.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -98,7 +98,7 @@
   }
 
   /* Top bar: one sticky row on a flat canvas, hairline underneath, a pill nav switch and the controls. */
-  /* 1.62.0 shell rule, kept in 2.56: the header sits on the page canvas: no sticky bar, no surface colour, no border or shadow band. */
+  /* 1.62.0 shell rule, kept in 2.57: the header sits on the page canvas: no sticky bar, no surface colour, no border or shadow band. */
   .ds-top { position: static; background: transparent; color: var(--atlas-color-text-primary); }
   .ds-top-inner { max-inline-size: 84rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px12); padding: var(--atlas-density-space-px20) var(--atlas-density-space-px32) var(--atlas-density-space-px12); }
   .ds-brand { display: inline-flex; align-items: center; gap: var(--atlas-density-space-px8); min-block-size: var(--atlas-size-icon-xl); color: var(--atlas-color-text-primary); text-decoration: none; }
@@ -426,7 +426,7 @@
   const D = window.ATLAS_DATA;
   D.version = (window.Atlas && Atlas.version) || '';  // one version, kept in _core/atlas.js
   document.getElementById('ds-version').textContent = D.version ? 'v' + D.version : '';
-  const SITE = 'https://atlas-designs.netlify.app';
+  const SITE = 'https://atlas-designs.tabish-kumri.workers.dev';
   {
     const fv = document.getElementById('ds-foot-version'), fd = document.getElementById('ds-foot-date');
     if (fv) { fv.textContent = D.version; fv.setAttribute('value', D.version); }
@@ -458,7 +458,10 @@
   const betaTag = (t) => (t && t.s === 'beta' ? ' <span class="atlas-tag" data-variant="warning" data-size="sm"><span class="atlas-tag__label">Beta</span></span>' : '');
   const tokB = (v) => tok(v) + (byVar[v] ? betaTag(byVar[v]) : '');
   const valCell = (t, k) => { const [v, a] = mv(t, k); return `<code>${esc(v)}</code>${a ? `<br><span class="atlas-type-caption atlas-color-tertiary">${esc(a)}</span>` : ''}`; };
-  const table = (head, rows, cap2, opts) => `<div class="atlas-table-wrap ds-scroll" role="region" tabindex="0"${cap2 ? ` aria-label="${esc(cap2)}"` : ''}><table class="atlas-table" data-size="sm"${opts && opts.foundation ? ' data-foundation' : ''}><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  const syncTableScrolls = () => { $main.querySelectorAll('.atlas-table-wrap').forEach((el) => { if (el.scrollWidth > el.clientWidth + 1) el.setAttribute('tabindex', '0'); else el.removeAttribute('tabindex'); }); };
+  window.addEventListener('resize', () => syncTableScrolls());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncTableScrolls());
+  const table = (head, rows, cap2, opts) => `<div class="atlas-table-wrap ds-scroll" role="region"${cap2 ? ` aria-label="${esc(cap2)}"` : ''}><table class="atlas-table" data-size="sm"${opts && opts.foundation ? ' data-foundation' : ''}><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   const pick = (re) => T.filter((t) => re.test(t.v));
   const G = D.guides;
   const md = (x) => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -467,7 +470,7 @@
     { id: 'components', title: 'Components', lead: 'Every Atlas component, grouped by area. Open one for its live examples, variants, states, accessibility notes and contract.' },
   ];
   const PAGES = [...G.pages.guides, ...G.pages.foundations, ...INDEX_PAGES];
-  const head = (id, extra) => { const pg = PAGES.find((x) => x.id === id) || { title: id, lead: '' }; const isFound = (G.pages.foundations || []).some((x) => x.id === id); const kind = isFound ? 'Foundation' : id === 'heuristic' ? 'Report' : id === 'ai' ? 'Foundation' : 'Guide'; return `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">${kind}</p><h1>${esc(pg.title)}</h1><p class="ds-lead">${extra ? esc(extra) + ' ' : ''}${md(pg.lead)}</p></header>`; };
+  const head = (id, extra) => { const pg = PAGES.find((x) => x.id === id) || { title: id, lead: '' }; const isFound = (G.pages.foundations || []).some((x) => x.id === id); const kind = isFound ? 'Foundation' : 'Guide'; return `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">${kind}</p><h1>${esc(pg.title)}</h1><p class="ds-lead">${extra ? esc(extra) + ' ' : ''}${md(pg.lead)}</p></header>`; };
   const stoast = (msg, action) => {
     const el = document.getElementById('ds-toast');
     el.replaceChildren(document.createTextNode(msg));
@@ -657,8 +660,7 @@
   const classBlock = (id, label = 'Classes') => { const rows = (G.foundationClasses || {})[id]; return rows && rows.length ? `<h2 class="atlas-type-h4">${label}</h2>` + classTable(rows) + (id === 'layout' && G.foundationNote ? `<p class="atlas-type-body-sm atlas-color-secondary">${md(G.foundationNote)}</p>` : '') : ''; };
   P.foundations = () => {
     const mg = G.motionGallery || {};
-    const first = (t) => { const str = String(t || ''); const k = str.indexOf('. '); return k > 0 ? str.slice(0, k + 1) : str; };
-    const card = mg.examples && mg.examples.length ? `<a href="#motion-gallery"><div class="ds-card"><h2 class="atlas-type-h6">${esc(mg.title)}</h2><p class="atlas-type-body-sm atlas-color-secondary">${md(first(mg.lead))}</p></div></a>` : '';
+    const card = mg.examples && mg.examples.length ? `<a href="#motion-gallery"><div class="ds-card"><h2 class="atlas-type-h6">${esc(mg.title)}</h2><p class="atlas-type-body-sm atlas-color-secondary">${md(mg.lead)}</p></div></a>` : '';
     const section = mg.examples && mg.examples.length ? `<h2 class="atlas-type-h3" id="motion-gallery" tabindex="-1">${esc(mg.title)}</h2><p class="ds-lead">${md(mg.lead)}</p>${exHtml(mg.examples)}` : '';
     return `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">Index</p><h1>Foundations</h1><p class="ds-lead">${md(INDEX_PAGES[0].lead)}</p></header>` +
       `<div class="ds-links">${G.pages.foundations.map((p) => `<a href="#${p.id}"><div class="ds-card"><h2 class="atlas-type-h6">${esc(p.title)}</h2><p class="atlas-type-body-sm atlas-color-secondary">${md(p.lead)}</p></div></a>`).join('')}${card}</div>` + section;
@@ -930,6 +932,7 @@
     }
     else { $main.innerHTML = P[h](); shown = h; navHref = '#' + h; pageTitle = ([...GUIDE, ...FOUND].find(([id]) => id === h) || [, 'Overview'])[1]; }
     if (comp) afterComponent(comp); else afterPage(PAGES.some((x) => x.id === shown) ? shown : 'overview');
+    syncTableScrolls();
     // The route's machine contract: data-route on <html> and <main>, a visible breadcrumb trail and
     // the matching BreadcrumbList JSON-LD, all written from the same trail.
     const trail = [{ name: 'Atlas Design', href: '#overview' }];
@@ -943,7 +946,7 @@
       trail.push({ name: pageTitle, href: navHref });
     }
     const routeId = navHref.slice(1);
-    const routeKind = comp ? ((S.find((x) => x.name === comp) || {}).type || 'component') : shown === 'overview' ? 'overview' : (FOUND.some(([id]) => id === routeId) ? 'foundation' : 'guide');
+    const routeKind = comp ? ((S.find((x) => x.name === comp) || {}).type || 'component') : shown === 'overview' ? 'overview' : INDEX_PAGES.some((x) => x.id === routeId) ? 'index' : (FOUND.some(([id]) => id === routeId) ? 'foundation' : 'guide');
     html.setAttribute('data-route', routeId);
     html.setAttribute('data-route-kind', routeKind);
     $main.setAttribute('data-route', routeId);

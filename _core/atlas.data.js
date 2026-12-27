@@ -37911,6 +37911,11 @@ window.ATLAS_DATA = {
    "version": "2.56",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.56: the docs site is redesigned as a live surface. A sticky flat top bar with a pill nav switch, a search field and the preview settings replaces the ruled masthead; the Overview opens with a live component tray (Button, Text field, Select, Switch, Tabs, light and dark) that mounts the real example markup, then quiet typographic sections; pages lose the vertical eyebrow rail, numbered section pills, paper-dot stage and window chrome for hairlines, flat stages and one accent; tokens, components and contracts are unchanged."
+  },
+  {
+   "version": "2.57",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.57: the rest of the docs site moves onto the live-surface chrome. The site host is one constant (atlas-designs.tabish-kumri.workers.dev) across the JSON-LD, breadcrumb script, llms.txt, llms-full.txt, sitemap, robots, native contract $id and crawl default, replacing the retired Netlify host; the Foundations and Components index routes report data-route-kind=index; the Motion card on the Foundations index shows its full lead like every other card; table wrappers take a tab stop only when they actually scroll; dead Guide-head cases removed. Tokens, components and contracts are unchanged."
   }
  ],
  "colorPalettes": {

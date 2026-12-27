@@ -2,7 +2,7 @@
 /**
  * Atlas live-site crawl.
  *
- * Crawls the deployed site (default https://atlas-designs.netlify.app) across every route in
+ * Crawls the deployed site (default https://atlas-designs.tabish-kumri.workers.dev) across every route in
  * its sitemap at desktop (1280) and mobile (390) widths with Playwright, and
  * checks:
  *   - console errors, uncaught page errors, failed requests and any response of 400 or above
@@ -12,7 +12,7 @@
  *   - version read-back: llms.txt, the index atlas-version meta and atlas.js carry the released version
  *
  *   node _core/crawl.mjs
- *   node _core/crawl.mjs --url https://atlas-designs.netlify.app
+ *   node _core/crawl.mjs --url https://atlas-designs.tabish-kumri.workers.dev
  *   node _core/crawl.mjs --browser webkit          (chromium, firefox or webkit)
  *   node _core/crawl.mjs --route button            (one route; name, or a guide id)
  *   node _core/crawl.mjs --expect-version 1.59.0
@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : def; };
-const BASE = arg('--url', 'https://atlas-designs.netlify.app').replace(/\/+$/, '');
+const BASE = arg('--url', 'https://atlas-designs.tabish-kumri.workers.dev').replace(/\/+$/, '');
 const ORIGIN = new URL(BASE).origin;
 const browserName = ['chromium', 'firefox', 'webkit'].includes(arg('--browser', 'chromium')) ? arg('--browser', 'chromium') : 'chromium';
 const entry = fs.readFileSync(path.join(root, '_core/src/086-entry.js'), 'utf8');

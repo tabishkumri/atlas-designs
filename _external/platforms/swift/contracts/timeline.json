@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "timeline",
- "atlas": "2.56",
+ "atlas": "2.57",
  "status": "stable",
  "root": {
   "selector": ".atlas-timeline",
