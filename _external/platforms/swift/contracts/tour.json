@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "tour",
- "atlas": "2.65",
+ "atlas": "2.66",
  "status": "stable",
  "root": {
   "selector": ".atlas-tour",

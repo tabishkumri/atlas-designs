@@ -354,6 +354,101 @@ await page.reload({ waitUntil: 'load' });
 await page.waitForTimeout(150);
 const fresh261 = await page.evaluate(() => { const h = document.documentElement, cs = getComputedStyle(h), st = document.getElementById('ds-tray-stage'); return { density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), tray: st && st.getAttribute('data-density'), stored: localStorage.getItem('atlas:prefs') }; });
 if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.font !== 'abeezee' || fresh261.tray !== 'spacious' || fresh261.stored) { failures += 1; console.log('FAIL density-261-fresh: ' + JSON.stringify(fresh261)); }
+// 2.66: text-field and textarea keep a visible label above the control in the tray and in their
+// canonical examples, like select. Combobox country examples carry all 195 countries from
+// _core/data/countries.json and filter and pick by keyboard.
+{
+  const countries = JSON.parse(fs.readFileSync(path.join(root, '_core/data/countries.json'), 'utf8')).countries;
+  const trayField = async (id) => {
+    await page.click(`[data-tray="${id}"]`);
+    await page.waitForTimeout(100);
+    return page.evaluate(() => {
+      const st = document.getElementById('ds-tray-stage');
+      const lab = st.querySelector('.atlas-field__label');
+      const ctl = st.querySelector('input:not([type="hidden"]), select, textarea');
+      if (!lab || !ctl) return { label: lab ? lab.textContent.trim() : null, ctl: !!ctl };
+      const l = lab.getBoundingClientRect(), c = (ctl.closest('.atlas-combobox__control') || ctl).getBoundingClientRect();
+      const host = ctl.closest('atlas-combobox');
+      return { label: lab.textContent.trim(), above: l.bottom <= c.top + 0.5, aligned: Math.abs(l.left - c.left) <= 1.5, gap: c.top - l.bottom, font: getComputedStyle(lab).fontSize, options: host ? host.options.length : undefined };
+    });
+  };
+  const trayLabels = { select: await trayField('select'), 'text-field': await trayField('text-field'), textarea: await trayField('textarea'), combobox: await trayField('combobox') };
+  for (const id of ['select', 'text-field', 'textarea', 'combobox']) {
+    const t = trayLabels[id];
+    if (!t || !t.label || !t.above || !t.aligned || Math.abs(t.gap - trayLabels.select.gap) > 2 || t.font !== trayLabels.select.font) {
+      failures += 1;
+      console.log(`FAIL tray-label-${id}: ${JSON.stringify(t)} (select ${JSON.stringify(trayLabels.select)})`);
+    }
+  }
+  if (trayLabels.combobox.options !== countries.length) { failures += 1; console.log(`FAIL tray-combobox-count: ${trayLabels.combobox.options} of ${countries.length}`); }
+  for (const id of ['text-field', 'textarea']) {
+    await page.goto(`${base}#c/${id}`, { waitUntil: 'load' });
+    await page.waitForTimeout(150);
+    const labels = await page.evaluate(() => {
+      const previews = [...document.querySelectorAll('.ds-preview')];
+      const one = (pv) => {
+        const lab = pv.querySelector('.atlas-field__label');
+        const ctl = pv.querySelector('input:not([type="hidden"]), textarea');
+        if (!lab || !ctl) return null;
+        const l = lab.getBoundingClientRect(), c = ctl.getBoundingClientRect();
+        return { label: lab.textContent.trim(), above: l.bottom <= c.top + 0.5, aligned: Math.abs(l.left - c.left) <= 1.5 };
+      };
+      const bad = [];
+      previews.forEach((pv, i) => {
+        if (pv.closest('[data-label-position="start"], [data-label-position="floating"]') || pv.querySelector('[data-label-position="start"], [data-label-position="floating"]')) return;
+        const r = one(pv);
+        if (r && (!r.above || !r.aligned)) bad.push({ i, ...r });
+      });
+      return { canonical: previews[0] ? one(previews[0]) : null, bad, count: previews.length };
+    });
+    if (!labels.canonical || !labels.canonical.label || !labels.canonical.above || !labels.canonical.aligned || labels.bad.length) {
+      failures += 1;
+      console.log(`FAIL example-labels-${id}: ${JSON.stringify(labels)}`);
+    }
+  }
+  await page.goto(`${base}#c/combobox`, { waitUntil: 'load' });
+  await page.waitForTimeout(180);
+  const comboList = await page.evaluate((want) => {
+    const input = document.getElementById('c1');
+    const host = input && input.closest('atlas-combobox');
+    if (!host) return { missing: true };
+    const opts = host.options;
+    return { count: opts.length, codes: opts.every((o, i) => o.value === want[i][0] && o.label === want[i][1]) };
+  }, countries.map((c) => [c.code, c.name]));
+  if (comboList.missing || comboList.count !== 195 || !comboList.codes) { failures += 1; console.log('FAIL combobox-countries: ' + JSON.stringify(comboList)); }
+  const comboState = () => page.evaluate(() => {
+    const input = document.getElementById('c1');
+    const host = input.closest('atlas-combobox');
+    const lb = host.querySelector('.atlas-combobox__listbox');
+    const r = lb.getBoundingClientRect();
+    return { expanded: input.getAttribute('aria-expanded'), value: input.value, hidden: [...host.querySelectorAll('input[type="hidden"]')].map((h) => h.value), shown: [...lb.querySelectorAll('[role="option"]')].map((o) => o.textContent.trim()), height: Math.round(r.height), scrollable: lb.scrollHeight > lb.clientHeight };
+  });
+  await page.fill('#c1', 'spa');
+  await page.waitForTimeout(80);
+  const f1 = await comboState();
+  if (f1.expanded !== 'true' || f1.shown.length !== 1 || f1.shown[0] !== 'Spain') { failures += 1; console.log('FAIL combobox-filter-spa: ' + JSON.stringify(f1)); }
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(80);
+  const p1 = await comboState();
+  if (p1.value !== 'Spain' || p1.hidden[0] !== 'ES' || p1.expanded !== 'false') { failures += 1; console.log('FAIL combobox-keyboard-pick: ' + JSON.stringify(p1)); }
+  await page.fill('#c1', 'united');
+  await page.waitForTimeout(80);
+  const f2 = await comboState();
+  if (f2.expanded !== 'true' || f2.shown.join('|') !== 'United Arab Emirates|United Kingdom|United States') { failures += 1; console.log('FAIL combobox-filter-united: ' + JSON.stringify(f2)); }
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(80);
+  const p2 = await comboState();
+  if (p2.value !== 'United Kingdom' || p2.hidden[0] !== 'GB' || p2.expanded !== 'false') { failures += 1; console.log('FAIL combobox-keyboard-united: ' + JSON.stringify(p2)); }
+  await page.fill('#c1', '');
+  await page.waitForTimeout(80);
+  const all = await comboState();
+  if (all.expanded !== 'true' || all.shown.length !== 195 || !(all.height > 80 && all.height <= 600) || !all.scrollable) { failures += 1; console.log('FAIL combobox-full-open: ' + JSON.stringify({ expanded: all.expanded, n: all.shown.length, height: all.height, scrollable: all.scrollable })); }
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(60);
+}
 
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);

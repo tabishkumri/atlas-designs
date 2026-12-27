@@ -1,4 +1,6 @@
-# Atlas Design 2.65 CSS3 audit
+# Atlas Design 2.66 CSS3 audit
+
+**2.66:** no component stylesheet rule changed. The canonical text-field and textarea examples wrap the control in `.atlas-field` with the label above it, like select, and the combobox country examples render the complete 195-country `<datalist>` drawn from `_core/data/countries.json`; `_core/atlas.css`, `_core/atlas.js`, the tokens and the components are unchanged from 2.65.
 
 **2.65:** no component stylesheet rule changed. The Live components tray in `index.html` adds a group switch and pick rows for all 116 components, with site-only tray group, pick and wide-width rules; the header drops the version chip (the version lives in the footer) and the Build with AI agents section becomes a three-step MCP walkthrough (connect, ask, paste) with site-only stacked-step and caption spacing; `_core/atlas.css`, `_core/atlas.js`, the tokens, the components and the contracts are unchanged from 2.64.
 

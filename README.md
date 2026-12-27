@@ -13,6 +13,7 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js` | The product: stylesheet, script (assembled from `_core/src/*.js` in filename order) and component specs, examples and guides. |
 | `_core/primitives.json`, `_core/semantics.json`, `_core/component-tokens.json`, `_core/contrast-high.json` | Three-tier tokens in DTCG 2025.10 typed format, high-contrast overrides, all build-checked. |
 | `_core/agent-interaction.json`, `_core/feedback.json` | Agent interaction patterns (`atlas.agent/1`) and feedback cue tokens (`atlas.feedback/1`). |
+| `_core/data/countries.json` | All 195 countries with ISO 3166-1 alpha-2 codes, the data list the combobox country examples draw from. |
 | `_core/brands.json`, `_core/brands.css`, `_core/brand.mjs` | Brand overrides and the helper that adds, removes and lists them. |
 | `_core/contracts/` | One generated contract per component, `index.json`, `schema.json` and validator fixtures. |
 | `_core/schemas/`, `_core/dtcg-schema.mjs` | Vendored DTCG 2025.10 JSON Schema with source and SHA-256 in `_core/schemas/README.md`, its validator and good/bad fixtures. |

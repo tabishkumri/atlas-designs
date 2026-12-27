@@ -1,6 +1,6 @@
-# Atlas Design 2.65, full documentation
+# Atlas Design 2.66, full documentation
 
-# Atlas Design 2.65: Overview
+# Atlas Design 2.66: Overview
 
 What Atlas is and how it is built.
 
@@ -151,7 +151,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '2.65'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '2.66'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -210,7 +210,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 2.65: Components
+# Atlas Design 2.66: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -542,7 +542,203 @@ Canonical:
   <label class="atlas-field__label" for="c1">Country</label>
   <atlas-combobox name="country">
     <input class="atlas-combobox__input" id="c1" list="c1-list" autocomplete="off" placeholder=" ">
-    <datalist id="c1-list"><option value="Spain"><option value="Japan"></datalist>
+    <datalist id="c1-list">
+      <option value="AF" label="Afghanistan">
+      <option value="AL" label="Albania">
+      <option value="DZ" label="Algeria">
+      <option value="AD" label="Andorra">
+      <option value="AO" label="Angola">
+      <option value="AG" label="Antigua and Barbuda">
+      <option value="AR" label="Argentina">
+      <option value="AM" label="Armenia">
+      <option value="AU" label="Australia">
+      <option value="AT" label="Austria">
+      <option value="AZ" label="Azerbaijan">
+      <option value="BS" label="Bahamas">
+      <option value="BH" label="Bahrain">
+      <option value="BD" label="Bangladesh">
+      <option value="BB" label="Barbados">
+      <option value="BY" label="Belarus">
+      <option value="BE" label="Belgium">
+      <option value="BZ" label="Belize">
+      <option value="BJ" label="Benin">
+      <option value="BT" label="Bhutan">
+      <option value="BO" label="Bolivia">
+      <option value="BA" label="Bosnia and Herzegovina">
+      <option value="BW" label="Botswana">
+      <option value="BR" label="Brazil">
+      <option value="BN" label="Brunei">
+      <option value="BG" label="Bulgaria">
+      <option value="BF" label="Burkina Faso">
+      <option value="BI" label="Burundi">
+      <option value="CV" label="Cabo Verde">
+      <option value="KH" label="Cambodia">
+      <option value="CM" label="Cameroon">
+      <option value="CA" label="Canada">
+      <option value="CF" label="Central African Republic">
+      <option value="TD" label="Chad">
+      <option value="CL" label="Chile">
+      <option value="CN" label="China">
+      <option value="CO" label="Colombia">
+      <option value="KM" label="Comoros">
+      <option value="CR" label="Costa Rica">
+      <option value="CI" label="Côte d'Ivoire">
+      <option value="HR" label="Croatia">
+      <option value="CU" label="Cuba">
+      <option value="CY" label="Cyprus">
+      <option value="CZ" label="Czechia">
+      <option value="CD" label="Democratic Republic of the Congo">
+      <option value="DK" label="Denmark">
+      <option value="DJ" label="Djibouti">
+      <option value="DM" label="Dominica">
+      <option value="DO" label="Dominican Republic">
+      <option value="EC" label="Ecuador">
+      <option value="EG" label="Egypt">
+      <option value="SV" label="El Salvador">
+      <option value="GQ" label="Equatorial Guinea">
+      <option value="ER" label="Eritrea">
+      <option value="EE" label="Estonia">
+      <option value="SZ" label="Eswatini">
+      <option value="ET" label="Ethiopia">
+      <option value="FJ" label="Fiji">
+      <option value="FI" label="Finland">
+      <option value="FR" label="France">
+      <option value="GA" label="Gabon">
+      <option value="GM" label="Gambia">
+      <option value="GE" label="Georgia">
+      <option value="DE" label="Germany">
+      <option value="GH" label="Ghana">
+      <option value="GR" label="Greece">
+      <option value="GD" label="Grenada">
+      <option value="GT" label="Guatemala">
+      <option value="GN" label="Guinea">
+      <option value="GW" label="Guinea-Bissau">
+      <option value="GY" label="Guyana">
+      <option value="HT" label="Haiti">
+      <option value="HN" label="Honduras">
+      <option value="HU" label="Hungary">
+      <option value="IS" label="Iceland">
+      <option value="IN" label="India">
+      <option value="ID" label="Indonesia">
+      <option value="IR" label="Iran">
+      <option value="IQ" label="Iraq">
+      <option value="IE" label="Ireland">
+      <option value="IL" label="Israel">
+      <option value="IT" label="Italy">
+      <option value="JM" label="Jamaica">
+      <option value="JP" label="Japan">
+      <option value="JO" label="Jordan">
+      <option value="KZ" label="Kazakhstan">
+      <option value="KE" label="Kenya">
+      <option value="KI" label="Kiribati">
+      <option value="KW" label="Kuwait">
+      <option value="KG" label="Kyrgyzstan">
+      <option value="LA" label="Laos">
+      <option value="LV" label="Latvia">
+      <option value="LB" label="Lebanon">
+      <option value="LS" label="Lesotho">
+      <option value="LR" label="Liberia">
+      <option value="LY" label="Libya">
+      <option value="LI" label="Liechtenstein">
+      <option value="LT" label="Lithuania">
+      <option value="LU" label="Luxembourg">
+      <option value="MG" label="Madagascar">
+      <option value="MW" label="Malawi">
+      <option value="MY" label="Malaysia">
+      <option value="MV" label="Maldives">
+      <option value="ML" label="Mali">
+      <option value="MT" label="Malta">
+      <option value="MH" label="Marshall Islands">
+      <option value="MR" label="Mauritania">
+      <option value="MU" label="Mauritius">
+      <option value="MX" label="Mexico">
+      <option value="FM" label="Micronesia">
+      <option value="MD" label="Moldova">
+      <option value="MC" label="Monaco">
+      <option value="MN" label="Mongolia">
+      <option value="ME" label="Montenegro">
+      <option value="MA" label="Morocco">
+      <option value="MZ" label="Mozambique">
+      <option value="MM" label="Myanmar">
+      <option value="NA" label="Namibia">
+      <option value="NR" label="Nauru">
+      <option value="NP" label="Nepal">
+      <option value="NL" label="Netherlands">
+      <option value="NZ" label="New Zealand">
+      <option value="NI" label="Nicaragua">
+      <option value="NE" label="Niger">
+      <option value="NG" label="Nigeria">
+      <option value="KP" label="North Korea">
+      <option value="MK" label="North Macedonia">
+      <option value="NO" label="Norway">
+      <option value="OM" label="Oman">
+      <option value="PK" label="Pakistan">
+      <option value="PW" label="Palau">
+      <option value="PS" label="Palestine">
+      <option value="PA" label="Panama">
+      <option value="PG" label="Papua New Guinea">
+      <option value="PY" label="Paraguay">
+      <option value="PE" label="Peru">
+      <option value="PH" label="Philippines">
+      <option value="PL" label="Poland">
+      <option value="PT" label="Portugal">
+      <option value="QA" label="Qatar">
+      <option value="CG" label="Republic of the Congo">
+      <option value="RO" label="Romania">
+      <option value="RU" label="Russia">
+      <option value="RW" label="Rwanda">
+      <option value="KN" label="Saint Kitts and Nevis">
+      <option value="LC" label="Saint Lucia">
+      <option value="VC" label="Saint Vincent and the Grenadines">
+      <option value="WS" label="Samoa">
+      <option value="SM" label="San Marino">
+      <option value="ST" label="São Tomé and Príncipe">
+      <option value="SA" label="Saudi Arabia">
+      <option value="SN" label="Senegal">
+      <option value="RS" label="Serbia">
+      <option value="SC" label="Seychelles">
+      <option value="SL" label="Sierra Leone">
+      <option value="SG" label="Singapore">
+      <option value="SK" label="Slovakia">
+      <option value="SI" label="Slovenia">
+      <option value="SB" label="Solomon Islands">
+      <option value="SO" label="Somalia">
+      <option value="ZA" label="South Africa">
+      <option value="KR" label="South Korea">
+      <option value="SS" label="South Sudan">
+      <option value="ES" label="Spain">
+      <option value="LK" label="Sri Lanka">
+      <option value="SD" label="Sudan">
+      <option value="SR" label="Suriname">
+      <option value="SE" label="Sweden">
+      <option value="CH" label="Switzerland">
+      <option value="SY" label="Syria">
+      <option value="TJ" label="Tajikistan">
+      <option value="TZ" label="Tanzania">
+      <option value="TH" label="Thailand">
+      <option value="TL" label="Timor-Leste">
+      <option value="TG" label="Togo">
+      <option value="TO" label="Tonga">
+      <option value="TT" label="Trinidad and Tobago">
+      <option value="TN" label="Tunisia">
+      <option value="TR" label="Türkiye">
+      <option value="TM" label="Turkmenistan">
+      <option value="TV" label="Tuvalu">
+      <option value="UG" label="Uganda">
+      <option value="UA" label="Ukraine">
+      <option value="AE" label="United Arab Emirates">
+      <option value="GB" label="United Kingdom">
+      <option value="US" label="United States">
+      <option value="UY" label="Uruguay">
+      <option value="UZ" label="Uzbekistan">
+      <option value="VU" label="Vanuatu">
+      <option value="VA" label="Vatican City">
+      <option value="VE" label="Venezuela">
+      <option value="VN" label="Vietnam">
+      <option value="YE" label="Yemen">
+      <option value="ZM" label="Zambia">
+      <option value="ZW" label="Zimbabwe">
+    </datalist>
   </atlas-combobox>
 </div>
 ```
@@ -1381,7 +1577,10 @@ Single-line text input for text, email, tel, url, and month or week entry. data-
 Canonical:
 
 ```html
-<input class="atlas-text-field" type="text" id="name" name="name" autocomplete="name" aria-label="Name">
+<div class="atlas-field">
+  <label class="atlas-field__label" for="name">Name</label>
+  <input class="atlas-text-field" type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Sam Taylor">
+</div>
 ```
 
 #### textarea
@@ -1405,7 +1604,10 @@ Multi-line text input with optional auto-grow and a threshold-announced counter.
 Canonical:
 
 ```html
-<textarea class="atlas-textarea" id="msg" name="message" rows="4" maxlength="200" aria-label="Message"></textarea>
+<div class="atlas-field">
+  <label class="atlas-field__label" for="msg">Message</label>
+  <textarea class="atlas-textarea" id="msg" name="message" rows="4" maxlength="200" placeholder="Write your message"></textarea>
+</div>
 ```
 
 #### time-picker
@@ -4127,7 +4329,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 2.65: Tokens
+# Atlas Design 2.66: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -7310,7 +7512,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 2.65: Accessibility
+# Atlas Design 2.66: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7629,7 +7831,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 2.65: Governance
+# Atlas Design 2.66: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7637,7 +7839,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.65 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 2.66 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7705,7 +7907,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 2.65: Platforms
+# Atlas Design 2.66: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7713,7 +7915,7 @@ Overview · Components · Tokens · Accessibility · Governance · Platforms · 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 2.65, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 2.66, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

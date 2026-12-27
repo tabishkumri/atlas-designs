@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "textarea",
   "version": "1.0.0",
-  "atlas": "2.65",
+  "atlas": "2.66",
   "status": "stable",
   "description": "Multi-line text input with optional auto-grow and a threshold-announced counter.",
   "root": {
@@ -239,7 +239,7 @@
   "examples": [
     {
       "title": "Canonical",
-      "html": "<textarea class=\"atlas-textarea\" id=\"msg\" name=\"message\" rows=\"4\" maxlength=\"200\" aria-label=\"Message\"></textarea>"
+      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"msg\">Message</label>\n  <textarea class=\"atlas-textarea\" id=\"msg\" name=\"message\" rows=\"4\" maxlength=\"200\" placeholder=\"Write your message\"></textarea>\n</div>"
     }
   ]
 }

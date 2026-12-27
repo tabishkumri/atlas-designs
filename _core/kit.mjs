@@ -184,7 +184,7 @@ The full rules, and the checks to run before returning markup, are in \`llms-ful
 
 ## Going further
 
-\`llms-full.txt\` is the full documentation in one file and \`llms.txt\` is the short index that links to it, to the documents, the contracts and the live site.
+\`_core/data/countries.json\` holds all 195 countries the combobox examples draw from. \`llms-full.txt\` is the full documentation in one file and \`llms.txt\` is the short index that links to it, to the documents, the contracts and the live site.
 
 ## MCP server
 
@@ -214,6 +214,7 @@ const files = [
   ['_core/atlas.css', fs.readFileSync(path.join(core, 'atlas.css'), 'utf8')],
   ['_core/atlas.js', js],
   ['_core/atlas.data.js', dataSrc],
+  ['_core/data/countries.json', fs.readFileSync(path.join(core, 'data', 'countries.json'), 'utf8')],
   ['_core/primitives.json', fs.readFileSync(path.join(core, 'primitives.json'), 'utf8')],
   ['_core/semantics.json', fs.readFileSync(path.join(core, 'semantics.json'), 'utf8')],
   ['_core/component-tokens.json', fs.readFileSync(path.join(core, 'component-tokens.json'), 'utf8')],

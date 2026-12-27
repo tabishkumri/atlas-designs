@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "text-field",
   "version": "1.0.0",
-  "atlas": "2.65",
+  "atlas": "2.66",
   "status": "stable",
   "description": "Single-line text input for text, email, tel, url, and month or week entry. data-appearance picks outline (default), filled or flush.",
   "root": {
@@ -266,7 +266,7 @@
   "examples": [
     {
       "title": "Canonical",
-      "html": "<input class=\"atlas-text-field\" type=\"text\" id=\"name\" name=\"name\" autocomplete=\"name\" aria-label=\"Name\">"
+      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"name\">Name</label>\n  <input class=\"atlas-text-field\" type=\"text\" id=\"name\" name=\"name\" autocomplete=\"name\" placeholder=\"e.g. Sam Taylor\">\n</div>"
     }
   ]
 }

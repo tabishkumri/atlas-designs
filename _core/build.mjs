@@ -913,6 +913,50 @@ for (const s of specs) {
 }
 if (specs.some((s) => s.type === 'template')) fail('_core/atlas.data.js: template specs are removed; type must be component or foundation.');
 if (scaffolded.size) warn(`Inline styles that size or place a preview (not part of the component) in examples of: ${[...scaffolded].join(', ')}.`);
+
+// Canonical field examples and the combobox country data.
+// The canonical examples of text-field and textarea are what the overview tray, the kit gallery and the
+// contracts mount: each keeps a visible label in .atlas-field above its control, like select.
+// The combobox country lists are drawn from _core/data/countries.json and must match it exactly.
+{
+  const specOf = new Map(specs.map((s) => [s.name, s]));
+  for (const n of ['text-field', 'textarea']) {
+    const ex = specOf.get(n) && specOf.get(n).examples && specOf.get(n).examples[0];
+    if (!ex) continue;
+    const html = String(ex.html);
+    const labelAt = html.indexOf('class="atlas-field__label"');
+    const ctlAt = html.search(new RegExp('<' + (n === 'textarea' ? 'textarea' : 'input') + '\\b'));
+    if (!html.includes('class="atlas-field"') || labelAt < 0 || ctlAt < 0 || labelAt > ctlAt) fail(n + ': the canonical example must wrap the control in .atlas-field with .atlas-field__label above it, like select.');
+  }
+  let countryData = null;
+  if (!exists('_core/data/countries.json')) fail('_core/data/countries.json is missing.');
+  else {
+    try { countryData = JSON.parse(read('_core/data/countries.json')); } catch (e) { fail('_core/data/countries.json: ' + e.message); }
+  }
+  if (countryData) {
+    const list = Array.isArray(countryData.countries) ? countryData.countries : [];
+    if (list.length !== 195 || countryData.count !== 195) fail('_core/data/countries.json: expected all 195 countries, found ' + list.length + '.');
+    if (new Set(list.map((c) => c.code)).size !== list.length) fail('_core/data/countries.json: duplicate country codes.');
+    if (new Set(list.map((c) => c.name)).size !== list.length) fail('_core/data/countries.json: duplicate country names.');
+    for (const c of list) if (!/^[A-Z]{2}$/.test(c.code || '') || !c.name) fail('_core/data/countries.json: bad entry ' + JSON.stringify(c) + '.');
+    const sorted = [...list].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    if (sorted.some((c, i) => c.code !== list[i].code)) fail('_core/data/countries.json: sort the list by country name.');
+    const want = list.map((c) => '<option value="' + c.code + '" label="' + c.name + '">');
+    const cb = specOf.get('combobox');
+    const countryLists = ['c1-list', 'c1-list-b', 'cbt1-list', 'cbt2-list', 'cbs1-list', 'cbs2-list', 'cbf1-list', 'cbf2-list'];
+    let matched = 0;
+    for (const ex of (cb && cb.examples) || []) {
+      for (const m of String(ex.html).matchAll(/<datalist id="([^"]+)">([\s\S]*?)<\/datalist>/g)) {
+        if (!countryLists.includes(m[1])) continue;
+        const got = [...m[2].matchAll(/<option value="([^"]*)" label="([^"]*)">/g)].map((o) => '<option value="' + o[1] + '" label="' + o[2] + '">');
+        if (got.length !== want.length || got.some((o, i) => o !== want[i])) fail('combobox example "' + ex.title + '" datalist ' + m[1] + ': must carry all 195 countries from _core/data/countries.json in order (found ' + got.length + ').');
+        else matched += 1;
+      }
+    }
+    if (matched !== countryLists.length) fail('combobox: expected ' + countryLists.length + ' country datalists drawn from _core/data/countries.json, found ' + matched + '.');
+    warn('combobox country list checked: ' + list.length + ' countries in _core/data/countries.json matched by ' + matched + ' example datalists');
+  }
+}
 const G = D.guides || {};
 const MG = G.motionGallery || {};
 if (!MG.title || !MG.lead || !(MG.examples || []).length) fail('_core/atlas.data.js guides.motionGallery: needs title, lead and examples (the Motion gallery is a section of the Foundations page).');
