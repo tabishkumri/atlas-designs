@@ -1,4 +1,6 @@
-# Atlas Design 2.85 CSS3 audit
+# Atlas Design 2.86 CSS3 audit
+
+**2.86:** repo audit only: _external/figma removed; no stylesheet change.
 
 **2.85:** repo trim only: reports/ CSVs replaced by JSON in _core/data, media/ removed with neutral Media examples, one versioned kit zip in dist/; no stylesheet change.
 

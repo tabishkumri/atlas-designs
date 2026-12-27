@@ -26,7 +26,7 @@
 //   _core/brands.css   the block between the atlas:brands markers
 //   _core/contracts/<name>.json and index.json   component contracts generated from the specs
 //   ai/llms.txt, ai/llms-full.txt, sitemap.xml, robots.txt   the machine-readable docs surface (no Markdown files)
-//   _external/*   Figma and platform token exports (JSON, CSS and platform code)
+//   _external/*   the pure DTCG token export and platform token exports (JSON, CSS and platform code)
 // ==========================================================================
 import fs from 'node:fs';
 import path from 'node:path';
@@ -2901,110 +2901,6 @@ ${nav(file)} · [Live browser](${L2.index})
 ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).join('\n')}\n\n` : ''}${parts.map(([t, f]) => `## ${t}\n\n${f(L2)}`).join('\n\n')}
 `);
   }
-  // ---------------------------------------------------------------- Figma import set
-  const figName = (id) => id.split('.').join('/');
-  const hexObj = (hex) => {
-    let h = String(hex).trim().replace('#', '');
-    if (h.length === 3) h = h.split('').map((x) => x + x).join('');
-    const alpha = h.length === 8 ? +(parseInt(h.slice(6, 8), 16) / 255).toFixed(3) : 1;
-    const comp = [0, 2, 4].map((i) => +(parseInt(h.slice(i, i + 2), 16) / 255).toFixed(6));
-    return { colorSpace: 'srgb', components: comp, alpha, hex: '#' + h.slice(0, 6) };
-  };
-  const pxVal = (v) => {
-    const t = String(v).trim();
-    if (t === '0' || t === '0px') return { value: 0, unit: 'px' };
-    let m = t.match(/^(-?[\d.]+)rem$/);
-    if (m) return { value: +(parseFloat(m[1]) * 16).toFixed(3), unit: 'px' };
-    m = t.match(/^(-?[\d.]+)px$/);
-    if (m) return { value: parseFloat(m[1]), unit: 'px' };
-    return null;
-  };
-  const secVal = (v) => {
-    const t = String(v).trim();
-    let m = t.match(/^([\d.]+)ms$/);
-    if (m) return { value: +(parseFloat(m[1]) / 1000).toFixed(3), unit: 's' };
-    m = t.match(/^([\d.]+)s$/);
-    if (m) return { value: parseFloat(m[1]), unit: 's' };
-    return null;
-  };
-  const famVal = (v) => {
-    const t = String(v);
-    if (/ABeeZee/.test(t)) return 'ABeeZee';
-    if (/mono/i.test(t)) return 'SF Mono';
-    return t.split(',')[0].replace(/['"]/g, '').trim();
-  };
-  const FIG_TYPES = ['color', 'dimension', 'duration', 'fontFamily', 'number'];
-  const figValue = (t, mode) => {
-    if (!FIG_TYPES.includes(t.type)) return null;
-    const raw = String(rawIn(t, mode));
-    const one = raw.match(/^\{([^}]+)\}$/);
-    if (one && byPath.has(one[1])) {
-      const target = byPath.get(one[1]);
-      if (target.type === t.type) return `{${figName(target.id)}}`;
-    }
-    const v = resolve(t, mode);
-    switch (t.type) {
-      case 'color': return /^#[0-9a-f]{3,8}$/i.test(v) ? hexObj(v) : null;
-      case 'dimension': return pxVal(v);
-      case 'duration': return secVal(v);
-      case 'fontFamily': return famVal(v);
-      case 'number': return Number.isFinite(Number(v)) ? Number(v) : null;
-      default: return null;
-    }
-  };
-  const importable = tokens.filter((t) => figValue(t, 'light') !== null);
-  const withRefs = (seed) => {
-    const set = new Map(seed.map((t) => [t.id, t]));
-    let grew = true;
-    while (grew) {
-      grew = false;
-      for (const t of [...set.values()]) {
-        for (const mode of ['light', ...Object.keys(t.modes || {})]) {
-          for (const r of refsOf(rawIn(t, mode))) {
-            const u = byPath.get(r);
-            if (u && !set.has(u.id)) { set.set(u.id, u); grew = true; }
-          }
-        }
-      }
-    }
-    return [...set.values()];
-  };
-  const emitSet = (pairs) => {
-    const files = {};
-    for (const [label, mode, list] of pairs) {
-      const tree = {};
-      for (const t of list) {
-        const val = figValue(t, mode);
-        if (val === null) continue;
-        const segs = figName(t.id).split('/');
-        let cur = tree;
-        for (const seg of segs.slice(0, -1)) {
-          if (typeof cur[seg] !== 'object' || cur[seg] === null || cur[seg].$value) cur[seg] = {};
-          cur = cur[seg];
-        }
-        const node = { $type: t.type, $value: val };
-        if (t.description) node.$description = t.description;
-        cur[segs[segs.length - 1]] = node;
-      }
-      files[label] = JSON.stringify(tree, null, 1) + '\n';
-    }
-    return files;
-  };
-  const themeList = withRefs(importable);
-  const densityList = withRefs(importable.filter((t) => String(rawIn(t, 'compact')) !== String(rawIn(t, 'light')) || String(rawIn(t, 'spacious')) !== String(rawIn(t, 'light')) || (t.modes && (t.modes.compact || t.modes.spacious))));
-  const motionList = withRefs(importable.filter((t) => t.modes && t.modes.reduced));
-  for (const [f, txt] of Object.entries(emitSet([['light', 'light', themeList], ['dark', 'dark', themeList]]))) {
-    out[`_external/figma/atlas-theme-${f}.json`] = txt;
-  }
-  for (const [f, txt] of Object.entries(emitSet([['comfortable', 'light', densityList], ['compact', 'compact', densityList], ['spacious', 'spacious', densityList]]))) {
-    out[`_external/figma/atlas-density-${f}.json`] = txt;
-  }
-  for (const [f, txt] of Object.entries(emitSet([['full', 'light', motionList], ['reduced', 'reduced', motionList]]))) {
-    out[`_external/figma/atlas-motion-${f}.json`] = txt;
-  }
-  const left = tokens.filter((t) => figValue(t, 'light') === null).map((t) => t.type);
-  const leftCount = Object.fromEntries([...new Set(left)].map((k) => [k, left.filter((x) => x === k).length]));
-  warnings.push('figma export: ' + importable.length + ' tokens importable, left out by type ' + JSON.stringify(leftCount));
   // ---------------------------------------------------------------- machine-readable root files
   // The site's own discovery surface, generated from the same data the pages render: llms.txt (a
   // concise index with links), llms-full.txt (the documents concatenated), robots.txt (AI crawlers

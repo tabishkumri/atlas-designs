@@ -10050,8 +10050,8 @@ window.ATLAS_DATA = {
     "app": false
    },
    {
-    "path": "_external/figma/",
-    "what": "Figma variable export: seven JSON files plus README, one JSON per mode (theme light and dark, density comfortable, compact and spacious, motion full and reduced), imported by dragging a collection's files into Figma's Variables view.",
+    "path": "_external/tokens/",
+    "what": "Pure DTCG 2025.10 export of every token (typed values, all Atlas expressions pre-resolved), validated against the official schema in the build and CI; linked from ai/llms.txt for interop.",
     "app": false
    },
    {
@@ -10086,7 +10086,7 @@ window.ATLAS_DATA = {
    },
    {
     "path": "_external/platforms/",
-    "what": "Generated platform token exports: Swift, Kotlin, Dart, React Native, email static CSS and value tables, embedded and automotive palette and guidance, voice prompt tokens, the resolved JSON and MANIFEST.json.",
+    "what": "Generated platform exports: Swift, Kotlin, Dart and React Native token files plus a native contract for every component (one JSON per component and an index) and six starter primitives per native platform, email static CSS and value tables, the embedded/automotive palette, voice prompt tokens, and MANIFEST.json which lists them all.",
     "app": false
    }
   ],
@@ -38215,6 +38215,11 @@ window.ATLAS_DATA = {
    "version": "2.85",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.85: repo trim. The two report datasets are JSON now, _core/data/payments-trend.json and _core/data/transactions-by-hour.json, and the Media examples link to them; the reports/ folder with its CSV files is gone. The media/ folder is gone too: the Media video and audio examples use neutral example.com placeholder URLs with no media/ paths or local dead links. The kit ships only one zip, the versioned dist/atlas-design-<version>.zip (the atlas-design.zip alias is removed; the footer and hero links point at the versioned file); the kit carries the two JSON datasets instead of media/reports."
+  },
+  {
+   "version": "2.86",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.86: the _external folder audited file by file. Kept: _external/tokens/atlas-tokens.dtcg.json (the pure DTCG 2025.10 export, validated in build and CI) and _external/platforms/ (the generated Swift, Kotlin, Dart and React Native token files and per-component native contracts, email CSS and value tables, embedded palette, voice tokens and MANIFEST.json). Removed: _external/figma/ (seven generated Figma variable JSON files with no consumer, not in the kit or linked from the site or MCP; the folder guide line that mentioned it now describes the DTCG export). The build no longer emits Figma files. Smoke proofs external-audit-286."
   }
  ],
  "colorPalettes": {

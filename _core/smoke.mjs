@@ -1267,6 +1267,25 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   });
   if (!k285.foot || !/^dist\/atlas-design-\d+\.\d+\.zip$/.test(k285.foot) || k285.foot !== k285.hero || k285.status !== 200 || k285.alias === 200 || k285.staleAnchors) { failures += 1; console.log('FAIL kit-zip-285: ' + JSON.stringify(k285)); }
 }
+// 2.86: _external audit - Figma export removed, DTCG token export and platform exports kept and linked.
+{
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(300);
+  const x286 = await page.evaluate(async () => {
+    const st = async (u) => { try { const r = await fetch(u, { cache: 'no-store' }); return { ok: r.ok, status: r.status, text: r.ok ? await r.text() : '' }; } catch (e) { return { ok: false, status: 0, text: '' }; } };
+    const fig = await st('_external/figma/atlas-theme-light.json');
+    const dtcg = await st('_external/tokens/atlas-tokens.dtcg.json');
+    const man = await st('_external/platforms/MANIFEST.json');
+    const swift = await st('_external/platforms/swift/AtlasTokens.swift');
+    const data = await st('_core/atlas.data.js');
+    let dtcgOk = false; try { const j = JSON.parse(dtcg.text); dtcgOk = !!(j && Object.keys(j).length > 1); } catch (e) {}
+    let manOk = false; try { JSON.parse(man.text); manOk = true; } catch (e) {}
+    let figGuide = false; try { const D = JSON.parse(data.text.slice(data.text.indexOf('window.ATLAS_DATA = ') + 19).replace(/;\s*$/, '')); figGuide = (D.guides.folder || []).some((x) => String(x.path).includes('_external/figma')); } catch (e) {}
+    return { fig: fig.status, dtcg: dtcg.status, dtcgOk, man: man.status, manOk, swift: swift.status, swiftLen: swift.text.length, figInData: figGuide, tokInData: data.text.includes('_external/tokens/') };
+  });
+  if (x286.fig === 200 || x286.dtcg !== 200 || !x286.dtcgOk || x286.man !== 200 || !x286.manOk || x286.swift !== 200 || x286.swiftLen < 100 || x286.figInData || !x286.tokInData) { failures += 1; console.log('FAIL external-audit-286: ' + JSON.stringify(x286)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');
