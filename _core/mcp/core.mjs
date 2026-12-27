@@ -589,13 +589,14 @@ NaN
       });
     }
     const indent = function (text, pad) { return text.split(String.fromCharCode(10)).map(function (l) { return pad + l; }).join(String.fromCharCode(10)); };
-    const body = sections.map(function (x) { return '  <section>\n    <h2>' + x.title + '</h2>\n' + indent(x.markup, '    ') + '\n  </section>'; }).join('\n');
+    const NL = String.fromCharCode(10);
+    const body = sections.map(function (x) { return '    <section class="atlas-stack" data-gap="3">' + NL + '      <h2>' + x.title + '</h2>' + NL + indent(x.markup, '      ') + NL + '    </section>'; }).join(NL);
     const head = [
       '<link rel="stylesheet" href="_core/atlas.css">',
       '<link rel="stylesheet" href="_core/brands.css">',
       '<script src="_core/atlas.js"></script>',
-    ].join('\n    ');
-    const page = '<!doctype html>\n<html lang="en" data-theme="' + theme + '" data-density="' + density + '">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>' + title + '</title>\n    ' + head + '\n  </head>\n  <body>\n  <main class="atlas-container">\n    <h1>' + title + '</h1>\n' + body + '\n  </main>\n  </body>\n</html>\n';
+    ].join(NL + '    ');
+    const page = '<!doctype html>' + NL + '<html lang="en" data-theme="' + theme + '" data-density="' + density + '">' + NL + '  <head>' + NL + '    <meta charset="utf-8">' + NL + '    <meta name="viewport" content="width=device-width, initial-scale=1">' + NL + '    <title>' + title + '</title>' + NL + '    ' + head + NL + '  </head>' + NL + '  <body>' + NL + '    <main class="atlas-container">' + NL + '      <div class="atlas-stack" data-gap="6">' + NL + '        <header class="atlas-page-header">' + NL + '          <h1 class="atlas-page-header__title">' + title + '</h1>' + NL + '        </header>' + NL + body + NL + '      </div>' + NL + '    </main>' + NL + '  </body>' + NL + '</html>' + NL;
     const check = validateHtml(page, contracts, { cssClasses: cssClasses, demoHandlers: true });
     return {
       page: page, title: title, theme: theme, density: density,

@@ -1,4 +1,6 @@
-# Atlas Design 2.76 CSS3 audit
+# Atlas Design 2.77 CSS3 audit
+
+**2.77:** no stylesheet change: atlas_scaffold_page now builds its page with the Atlas layout primitives (atlas-container, a stack at data-gap 6 holding an atlas-page-header with the h1 and one data-gap-3 stack per component section).
 
 **2.76:** no stylesheet change: the MCP server gained atlas_scaffold_page (a complete contract-valid page for a list of components) and the site names it. Component CSS, tokens and contracts are untouched.
 

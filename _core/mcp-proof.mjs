@@ -134,6 +134,7 @@ try {
   ok(scaffold.validation && scaffold.validation.ok === true && scaffold.sections.length === 4, 'atlas_scaffold_page builds a contract-valid page', JSON.stringify(scaffold.validation && scaffold.validation.errors || []).slice(0, 200));
   ok(scaffold.page.indexOf('<link rel=\"stylesheet\" href=\"_core/atlas.css\">') >= 0 && scaffold.page.indexOf('_core/brands.css') >= 0 && scaffold.page.indexOf('_core/atlas.js') >= 0, 'atlas_scaffold_page carries the three assets');
   ok(scaffold.page.indexOf('data-density=\"spacious\"') >= 0 && scaffold.page.indexOf('data-theme=\"auto\"') >= 0, 'atlas_scaffold_page sets theme and density on html');
+  ok(scaffold.page.indexOf('class="atlas-container"') >= 0 && scaffold.page.indexOf('class="atlas-stack" data-gap="6"') >= 0 && scaffold.page.indexOf('class="atlas-page-header"') >= 0 && scaffold.page.indexOf('<h1 class="atlas-page-header__title">') >= 0 && scaffold.page.indexOf('class="atlas-stack" data-gap="3"') >= 0, 'atlas_scaffold_page follows the Atlas layout shell (container, stack rhythm, page-header)');
   const scaffoldTwice = textOf(await callTool('atlas_scaffold_page', { components: ['text-field', 'text-field'] }));
   const ids = (scaffoldTwice.page.match(/ id=\"(text-field[^\"]*)\"/g) || []).map(function (m) { return m; });
   ok(new Set(ids).size === ids.length, 'atlas_scaffold_page keeps ids unique when a component repeats', ids.join(','));

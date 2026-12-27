@@ -38141,6 +38141,11 @@ window.ATLAS_DATA = {
    "version": "2.76",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.76: the MCP server can hand an agent a finished page. New tool atlas_scaffold_page takes a list of component names (and an optional title, theme and density) and returns a complete HTML page - doctype, html attributes, the three _core assets, each component canonical example markup with stable prefixed ids, the tokens each component uses, its accessibility notes and do and don'ts - with the page validated against the contracts before it is returned. Repeating a component keeps every id unique. The manifest lists ten tools and the site section names the new one. No component, token or contract change."
+  },
+  {
+   "version": "2.77",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.77: the MCP scaffolder uses the Atlas layout system in the pages it builds. atlas_scaffold_page wraps the page in the atlas-container page width, spaces the page-header and the component sections with the atlas-stack primitive at data-gap 6 and 3, and titles the page with the atlas-page-header component (its h1 title and header landmark) instead of a bare heading. The proof checks the shell and that the whole generated page still validates against all 116 contracts. No component, token or contract change."
   }
  ],
  "colorPalettes": {
