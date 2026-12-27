@@ -38280,6 +38280,11 @@ window.ATLAS_DATA = {
    "version": "2.98",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.98: the Live components playground shows the code. A Markup disclosure under the stage prints the exact example that is mounted, for the current component, group and example, with a Copy button; it follows every pick, group switch and density or theme change, so what people see is what they can take away. No component, token, contract or product stylesheet change."
+  },
+  {
+   "version": "2.99",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.99: the Live components playground can walk every example. When a component has more than one example, an Example dropdown appears in the stage header listing them by number and title; picking one mounts it, updates the Markup code and Copy target, and the choice is remembered per component while you browse. Single-example components hide the control. No component, token, contract or product stylesheet change."
   }
  ],
  "colorPalettes": {

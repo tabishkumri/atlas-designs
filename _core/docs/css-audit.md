@@ -1,4 +1,6 @@
-# Atlas Design 2.98 CSS3 audit
+# Atlas Design 2.99 CSS3 audit
+
+**2.99:** site Live components only: example selector in the stage header; no component or token stylesheet change.
 
 **2.98:** site Live components only: a Markup disclosure under the stage shows and copies the mounted example; no component or token stylesheet change.
 

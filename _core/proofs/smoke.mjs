@@ -1443,6 +1443,34 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   if (!filled.ok || !filled.open || filled.h < 20 || !filled.btn || filled.label !== 'Copy' || filled.overflow > 0) { failures += 1; console.log('FAIL tray-markup-open-298: ' + JSON.stringify(filled)); }
   await page.setViewportSize({ width: 1280, height: 900 });
 }
+// 2.99: Live components example selector walks every example and updates the stage and markup.
+{
+  await page.setViewportSize({ width: 1280, height: 950 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(320);
+  const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
+  const a = await page.evaluate(() => { const w = document.getElementById('ds-tray-example-wrap'), s = document.getElementById('ds-tray-example'); return { hidden: w.hidden, options: s.options.length, value: s.value, meta: document.getElementById('ds-tray-meta').textContent, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+  const exp3 = await page.evaluate(() => { const sp = window.ATLAS_DATA.specs.find((x) => x.name === 'button'); return sp.examples[3].html.replace(/\s+/g, ' ').trim(); });
+  await page.selectOption('#ds-tray-example', '3');
+  await page.waitForTimeout(260);
+  const b = await page.evaluate(() => { const st = document.getElementById('ds-tray-stage'), code = document.querySelector('#ds-tray-code code'); return { stage: st.innerHTML.replace(/\s+/g, ' ').trim().slice(0, 0), stageHtml: st.innerHTML, code: code ? code.textContent : '', meta: document.getElementById('ds-tray-meta').textContent, value: document.getElementById('ds-tray-example').value, mounted: st.children.length > 0 }; });
+  if (a.hidden || a.options !== 9 || a.value !== '0' || !/example 1 of 9/.test(a.meta) || a.overflow > 0 || b.value !== '3' || !/example 4 of 9/.test(b.meta) || !b.mounted || norm(b.code) !== exp3) { failures += 1; console.log('FAIL example-switch-299: ' + JSON.stringify({ a, b: { value: b.value, meta: b.meta, mounted: b.mounted, same: norm(b.code) === exp3 } })); }
+  // a single-example component hides the selector; the choice is remembered when coming back
+  await page.evaluate(() => { document.querySelector('[data-tray="show-more"]') && document.querySelector('[data-tray="show-more"]').click(); });
+  if (await page.evaluate(() => !document.querySelector('[data-tray="show-more"]'))) {
+    await page.evaluate(() => { const gs = [...document.querySelectorAll('[data-tray-group]')].map((x) => x.dataset.trayGroup); for (const g of gs) { document.querySelector('[data-tray-group="' + g + '"]').click(); if (document.querySelector('[data-tray="show-more"]')) { document.querySelector('[data-tray="show-more"]').click(); break; } } });
+  }
+  await page.waitForTimeout(180);
+  const c = await page.evaluate(() => { const w = document.getElementById('ds-tray-example-wrap'); return { hidden: w.hidden, meta: document.getElementById('ds-tray-meta').textContent }; });
+  await page.evaluate(() => { document.querySelector('[data-tray-group="forms"]').click(); });
+  await page.waitForTimeout(160);
+  await page.evaluate(() => { const b = document.querySelector('[data-tray="button"]'); if (b) b.click(); });
+  await page.waitForTimeout(200);
+  const d = await page.evaluate(() => ({ value: document.getElementById('ds-tray-example').value, hidden: document.getElementById('ds-tray-example-wrap').hidden, meta: document.getElementById('ds-tray-meta').textContent }));
+  if (c.hidden || !/example 1 of 2/.test(c.meta) || d.hidden || d.value !== '3' || !/example 4 of 9/.test(d.meta)) { failures += 1; console.log('FAIL example-memory-299: ' + JSON.stringify({ c, d })); }
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');
