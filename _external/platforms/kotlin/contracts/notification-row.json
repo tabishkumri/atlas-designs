@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "notification-row",
- "atlas": "2.92",
+ "atlas": "2.93",
  "status": "stable",
  "root": {
   "selector": ".atlas-notification-row",

@@ -1918,6 +1918,22 @@ const breakpointConsumers = new Set();
   warnings.push(`CI workflows checked: ${refs} path references in ${wfFiles.length} workflow files resolve`);
 }
 
+// ------------------------------------------- 7d3. no stray local or backup files in the repo
+{
+  const stray = [];
+  const walkCore = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (ent.name === 'node_modules' || ent.name === '.git') continue;
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) { walkCore(full); continue; }
+      if (/.local.|.(bak|orig|old)$|~$/.test(ent.name)) stray.push(rel(full));
+    }
+  };
+  walkCore(path.join(ROOT, '_core'));
+  if (stray.length) fail('stray local or backup files in _core: ' + stray.slice(0, 6).join(', '));
+  warnings.push('tree clean: no stray .local, .bak, .orig, .old or backup files under _core');
+}
+
 // ---------------------------------------------------------------- 7e. architectural enforcement and consumer report
 // Every product reference consumes a semantic or component token. Direct primitive references are
 // prohibited unless the build lists them here with a reason; the allowlist is empty in 1.65.0.
