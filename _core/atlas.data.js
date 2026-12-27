@@ -13163,6 +13163,10 @@ window.ATLAS_DATA = {
     {
      "title": "With opacity",
      "html": "<div class=\"atlas-color-picker\" data-atlas-color-picker data-atlas-alpha data-atlas-value=\"#175cd380\" role=\"group\" aria-label=\"Overlay\">\n  <input class=\"atlas-color-picker__input\" type=\"color\" name=\"overlay\" value=\"#175cd3\">\n</div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-color-picker\" data-atlas-color-picker data-size=\"sm\" role=\"group\" aria-label=\"Small picker\"><input class=\"atlas-color-picker__input\" type=\"color\" name=\"cp-sm\" value=\"#1f6f4a\"></div>\n  <div class=\"atlas-color-picker\" data-atlas-color-picker role=\"group\" aria-label=\"Medium picker\"><input class=\"atlas-color-picker__input\" type=\"color\" name=\"cp-md\" value=\"#175cd3\"></div>\n  <div class=\"atlas-color-picker\" data-atlas-color-picker data-size=\"lg\" role=\"group\" aria-label=\"Large picker\"><input class=\"atlas-color-picker__input\" type=\"color\" name=\"cp-lg\" value=\"#b42318\"></div>\n</div>"
     }
    ],
    "doDont": {
@@ -13549,6 +13553,10 @@ window.ATLAS_DATA = {
     {
      "title": "Read only and hover",
      "html": "<p class=\"atlas-field__hint\">Select-only comboboxes are read-only text boxes that open a list. Hover darkens the border; focus draws the ring on the whole control.</p>\n<div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"cb-ro\">Plan</label>\n  <atlas-combobox name=\"plan\" select-only value=\"pro\"><input class=\"atlas-combobox__input\" id=\"cb-ro\" list=\"cb-ro-list\">\n    <datalist id=\"cb-ro-list\"><option value=\"basic\" label=\"Basic\"><option value=\"pro\" label=\"Pro\"><option value=\"team\" label=\"Team\"></datalist>\n  </atlas-combobox>\n</div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"cbs-sm\">Small</label><atlas-combobox data-size=\"sm\" name=\"cbs-sm\"><input class=\"atlas-combobox__input\" id=\"cbs-sm\" list=\"cbs-sm-list\" autocomplete=\"off\" placeholder=\" \"><datalist id=\"cbs-sm-list\"><option value=\"IN\" label=\"India\"><option value=\"JP\" label=\"Japan\"><option value=\"KE\" label=\"Kenya\"></datalist></atlas-combobox></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"cbs-md\">Medium</label><atlas-combobox name=\"cbs-md\"><input class=\"atlas-combobox__input\" id=\"cbs-md\" list=\"cbs-md-list\" autocomplete=\"off\" placeholder=\" \"><datalist id=\"cbs-md-list\"><option value=\"IN\" label=\"India\"><option value=\"JP\" label=\"Japan\"><option value=\"KE\" label=\"Kenya\"></datalist></atlas-combobox></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"cbs-lg\">Large</label><atlas-combobox data-size=\"lg\" name=\"cbs-lg\"><input class=\"atlas-combobox__input\" id=\"cbs-lg\" list=\"cbs-lg-list\" autocomplete=\"off\" placeholder=\" \"><datalist id=\"cbs-lg-list\"><option value=\"IN\" label=\"India\"><option value=\"JP\" label=\"Japan\"><option value=\"KE\" label=\"Kenya\"></datalist></atlas-combobox></div>\n</div>"
     }
    ],
    "doDont": {
@@ -13727,6 +13735,10 @@ window.ATLAS_DATA = {
     {
      "title": "Translated confirmation",
      "html": "<button type=\"button\" class=\"atlas-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button\n        data-atlas-copy-text=\"texto\" data-atlas-label-copied=\"Copiado\"\n        data-atlas-label-announce-copied=\"Copiado al portapapeles\">Copiar</button>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<p class=\"atlas-field__hint\">The copy button takes the size of the button or icon button it sits on: data-size sm, medium (default) and lg.</p>\n<div class=\"atlas-cluster\" data-gap=\"3\">\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-size=\"sm\" data-atlas-copy-button data-atlas-copy-text=\"ak_live_51Hx7Q2eZvKYlo2C\" aria-label=\"Copy API key (small)\"></button>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-text=\"ak_live_51Hx7Q2eZvKYlo2C\" aria-label=\"Copy API key\"></button>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-size=\"lg\" data-atlas-copy-button data-atlas-copy-text=\"ak_live_51Hx7Q2eZvKYlo2C\" aria-label=\"Copy API key (large)\"></button>\n</div>"
     }
    ],
    "doDont": {
@@ -14284,6 +14296,10 @@ window.ATLAS_DATA = {
     {
      "title": "One month with limits",
      "html": "<div class=\"atlas-date-range\" data-atlas-date-range data-atlas-months=\"1\" data-atlas-min=\"2026-12-01\" data-atlas-max=\"2026-12-31\" data-atlas-disabled-weekdays=\"0,6\" aria-label=\"Booking window\"></div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-date-range\" data-atlas-date-range data-atlas-months=\"1\" data-size=\"sm\" data-atlas-value=\"2026-12-01/2026-12-09\" aria-label=\"Small date range\"></div>\n  <div class=\"atlas-date-range\" data-atlas-date-range data-atlas-months=\"1\" data-atlas-value=\"2026-12-01/2026-12-09\" aria-label=\"Medium date range\"></div>\n  <div class=\"atlas-date-range\" data-atlas-date-range data-atlas-months=\"1\" data-size=\"lg\" data-atlas-value=\"2026-12-01/2026-12-09\" aria-label=\"Large date range\"></div>\n</div>"
     }
    ],
    "doDont": {
@@ -16639,6 +16655,10 @@ window.ATLAS_DATA = {
     {
      "title": "Upper case letters and digits",
      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"code\">Account code</label>\n  <input class=\"atlas-text-field atlas-masked-input\" id=\"code\" type=\"text\" data-variant=\"mono\"\n         data-atlas-mask=\"AA## **** ****\" data-atlas-transform=\"upper\" autocomplete=\"off\" aria-describedby=\"code-h\">\n  <p class=\"atlas-field__hint\" id=\"code-h\">Two letters, two digits, then eight letters or digits.</p>\n</div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"mzs\">Small</label><input class=\"atlas-text-field atlas-masked-input\" data-size=\"sm\" id=\"mzs\" type=\"text\" data-atlas-mask=\"(###) ###-####\" value=\"5551234567\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"mzm\">Medium</label><input class=\"atlas-text-field atlas-masked-input\" id=\"mzm\" type=\"text\" data-atlas-mask=\"(###) ###-####\" value=\"5551234567\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"mzl\">Large</label><input class=\"atlas-text-field atlas-masked-input\" data-size=\"lg\" id=\"mzl\" type=\"text\" data-atlas-mask=\"(###) ###-####\" value=\"5551234567\"></div>\n</div>"
     }
    ],
    "doDont": {
@@ -19477,6 +19497,10 @@ window.ATLAS_DATA = {
     {
      "title": "Dual thumb: disabled and invalid",
      "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-slider\" data-range data-atlas-unit=\" EGP\">\n    <div class=\"atlas-slider__header\"><span class=\"atlas-slider__label\" id=\"sd-d\">Disabled range</span>\n      <output class=\"atlas-slider__output\" for=\"sd-dmin sd-dmax\">200 EGP – 700 EGP</output></div>\n    <div class=\"atlas-slider__control\" role=\"group\" aria-labelledby=\"sd-d\"><span class=\"atlas-slider__rail\" aria-hidden=\"true\"></span><input class=\"atlas-slider__input\" id=\"sd-dmin\" type=\"range\" min=\"0\" max=\"1000\" value=\"200\" aria-label=\"Minimum price\" disabled><input class=\"atlas-slider__input\" id=\"sd-dmax\" type=\"range\" min=\"0\" max=\"1000\" value=\"700\" aria-label=\"Maximum price\" disabled></div>\n  </div>\n  <div class=\"atlas-field\">\n    <div class=\"atlas-slider\" data-range data-atlas-unit=\" EGP\">\n      <div class=\"atlas-slider__header\"><span class=\"atlas-slider__label\" id=\"sd-i\">Invalid range</span>\n        <output class=\"atlas-slider__output\" for=\"sd-imin sd-imax\">900 EGP – 1000 EGP</output></div>\n      <div class=\"atlas-slider__control\" role=\"group\" aria-labelledby=\"sd-i\"><span class=\"atlas-slider__rail\" aria-hidden=\"true\"></span><input class=\"atlas-slider__input\" id=\"sd-imin\" type=\"range\" min=\"0\" max=\"1000\" value=\"900\" aria-label=\"Minimum price\" aria-invalid=\"true\" aria-describedby=\"sd-ierr\"><input class=\"atlas-slider__input\" id=\"sd-imax\" type=\"range\" min=\"0\" max=\"1000\" value=\"1000\" aria-label=\"Maximum price\" aria-invalid=\"true\" aria-describedby=\"sd-ierr\"></div>\n    </div>\n    <p class=\"atlas-field__error\" id=\"sd-ierr\">Above 800 EGP needs approval.</p>\n  </div>\n</div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-slider\" data-size=\"sm\" data-atlas-unit=\"%\"><div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"sls\">Small</label><output class=\"atlas-slider__output\" for=\"sls\">30%</output></div><div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"sls\" type=\"range\" min=\"0\" max=\"100\" value=\"30\"></div></div>\n  <div class=\"atlas-slider\" data-atlas-unit=\"%\"><div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"slm\">Medium</label><output class=\"atlas-slider__output\" for=\"slm\">50%</output></div><div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"slm\" type=\"range\" min=\"0\" max=\"100\" value=\"50\"></div></div>\n  <div class=\"atlas-slider\" data-size=\"lg\" data-atlas-unit=\"%\"><div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"sll\">Large</label><output class=\"atlas-slider__output\" for=\"sll\">70%</output></div><div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"sll\" type=\"range\" min=\"0\" max=\"100\" value=\"70\"></div></div>\n</div>"
     }
    ],
    "doDont": {
@@ -24427,6 +24451,10 @@ window.ATLAS_DATA = {
     {
      "title": "Variants",
      "html": "<h2>Non-modal (popover, not a dialog), docked away from its trigger</h2>\n<button type=\"button\" class=\"atlas-button\" popovertarget=\"drw-notes\">Notes panel</button>\n<aside id=\"drw-notes\" class=\"atlas-drawer\" popover=\"auto\" data-side=\"end\" aria-labelledby=\"drw-notes-title\">\n  <div class=\"atlas-drawer__header\">\n    <h2 id=\"drw-notes-title\" class=\"atlas-drawer__title\">Notes</h2>\n    <button type=\"button\" class=\"atlas-drawer__close\" aria-label=\"Close\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n  </div>\n  <div class=\"atlas-drawer__body\"><p>Page stays interactive. Light dismiss and Esc close this panel.</p></div>\n</aside>\n<h2>Bottom sheet</h2>\n<button type=\"button\" class=\"atlas-button\" command=\"show-modal\" commandfor=\"drw-sheet\">Open sheet</button>\n<dialog id=\"drw-sheet\" class=\"atlas-drawer\" data-side=\"block-end\" aria-labelledby=\"drw-sheet-title\" closedby=\"any\">\n  <div class=\"atlas-drawer__header\"><h2 id=\"drw-sheet-title\" class=\"atlas-drawer__title\">Share</h2><button type=\"button\" class=\"atlas-drawer__close\" aria-label=\"Close\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button></div>\n  <div class=\"atlas-drawer__body\"><p>Bottom sheet content.</p></div>\n</dialog>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-cluster\" data-gap=\"3\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" command=\"show-modal\" commandfor=\"drw-sz-sm\">Small drawer</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" command=\"show-modal\" commandfor=\"drw-sz-md\">Medium drawer</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" command=\"show-modal\" commandfor=\"drw-sz-lg\">Large drawer</button>\n</div>\n<dialog id=\"drw-sz-sm\" class=\"atlas-drawer\" data-size=\"sm\" data-side=\"end\" aria-labelledby=\"drw-sz-sm-title\" closedby=\"any\"><div class=\"atlas-drawer__header\"><h2 id=\"drw-sz-sm-title\" class=\"atlas-drawer__title\">Small drawer</h2><button type=\"button\" class=\"atlas-drawer__close\" aria-label=\"Close\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button></div><div class=\"atlas-drawer__body\"><p>Drawer content for the small drawer size.</p></div><div class=\"atlas-drawer__footer\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\" data-atlas-close>Done</button></div></dialog>\n<dialog id=\"drw-sz-md\" class=\"atlas-drawer\" data-side=\"end\" aria-labelledby=\"drw-sz-md-title\" closedby=\"any\"><div class=\"atlas-drawer__header\"><h2 id=\"drw-sz-md-title\" class=\"atlas-drawer__title\">Medium drawer</h2><button type=\"button\" class=\"atlas-drawer__close\" aria-label=\"Close\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button></div><div class=\"atlas-drawer__body\"><p>Drawer content for the medium drawer size.</p></div><div class=\"atlas-drawer__footer\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\" data-atlas-close>Done</button></div></dialog>\n<dialog id=\"drw-sz-lg\" class=\"atlas-drawer\" data-size=\"lg\" data-side=\"end\" aria-labelledby=\"drw-sz-lg-title\" closedby=\"any\"><div class=\"atlas-drawer__header\"><h2 id=\"drw-sz-lg-title\" class=\"atlas-drawer__title\">Large drawer</h2><button type=\"button\" class=\"atlas-drawer__close\" aria-label=\"Close\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button></div><div class=\"atlas-drawer__body\"><p>Drawer content for the large drawer size.</p></div><div class=\"atlas-drawer__footer\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\" data-atlas-close>Done</button></div></dialog>"
     }
    ],
    "doDont": {
@@ -25806,6 +25834,10 @@ window.ATLAS_DATA = {
     {
      "title": "Div form",
      "html": "<div class=\"atlas-meter\">\n  <div class=\"atlas-meter__header\">\n    <span class=\"atlas-meter__label\" id=\"m-l\">Disk use</span>\n    <span class=\"atlas-meter__value\">42%</span>\n  </div>\n  <div class=\"atlas-meter__bar\" role=\"meter\" aria-labelledby=\"m-l\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"42\" style=\"--atlas-meter-ratio:0.42\"></div>\n  <span class=\"atlas-meter__status\">Fair</span>\n</div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-meter\" data-atlas-meter data-size=\"sm\"><div class=\"atlas-meter__header\"><label class=\"atlas-meter__label\" for=\"mts\">Small</label><span class=\"atlas-meter__value\">30%</span></div><meter class=\"atlas-meter__bar\" id=\"mts\" min=\"0\" max=\"100\" low=\"50\" high=\"80\" optimum=\"20\" value=\"30\">30%</meter><span class=\"atlas-meter__status\">Good</span></div>\n  <div class=\"atlas-meter\" data-atlas-meter><div class=\"atlas-meter__header\"><label class=\"atlas-meter__label\" for=\"mtm\">Medium</label><span class=\"atlas-meter__value\">60%</span></div><meter class=\"atlas-meter__bar\" id=\"mtm\" min=\"0\" max=\"100\" low=\"50\" high=\"80\" optimum=\"20\" value=\"60\">60%</meter><span class=\"atlas-meter__status\">Fair</span></div>\n  <div class=\"atlas-meter\" data-atlas-meter data-size=\"lg\"><div class=\"atlas-meter__header\"><label class=\"atlas-meter__label\" for=\"mtl\">Large</label><span class=\"atlas-meter__value\">72%</span></div><meter class=\"atlas-meter__bar\" id=\"mtl\" min=\"0\" max=\"100\" low=\"50\" high=\"80\" optimum=\"20\" value=\"72\">72%</meter><span class=\"atlas-meter__status\">Fair</span></div>\n</div>"
     }
    ],
    "doDont": {
@@ -27018,6 +27050,10 @@ window.ATLAS_DATA = {
     {
      "title": "Variants",
      "html": "<h2>Indeterminate</h2>\n<div class=\"atlas-progress\">\n  <span id=\"prg2-label\" class=\"atlas-progress__label\">Preparing download</span>\n  <div class=\"atlas-progress__bar\" role=\"progressbar\" aria-labelledby=\"prg2-label\"><span class=\"atlas-progress__fill\"></span></div>\n</div>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-progress\" data-size=\"sm\"><div class=\"atlas-progress__header\"><span id=\"pgs-label\" class=\"atlas-progress__label\">Small</span><span class=\"atlas-progress__value\">25%</span></div><progress class=\"atlas-progress__bar\" max=\"100\" value=\"25\" aria-labelledby=\"pgs-label\"></progress></div>\n  <div class=\"atlas-progress\"><div class=\"atlas-progress__header\"><span id=\"pgm-label\" class=\"atlas-progress__label\">Medium</span><span class=\"atlas-progress__value\">50%</span></div><progress class=\"atlas-progress__bar\" max=\"100\" value=\"50\" aria-labelledby=\"pgm-label\"></progress></div>\n  <div class=\"atlas-progress\" data-size=\"lg\"><div class=\"atlas-progress__header\"><span id=\"pgl-label\" class=\"atlas-progress__label\">Large</span><span class=\"atlas-progress__value\">75%</span></div><progress class=\"atlas-progress__bar\" max=\"100\" value=\"75\" aria-labelledby=\"pgl-label\"></progress></div>\n</div>"
     }
    ],
    "doDont": {
@@ -33141,11 +33177,11 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Video with sources, captions and a transcript",
-     "html": "<figure class=\"atlas-media\">\n  <div class=\"atlas-media__frame\">\n    <video controls preload=\"none\" poster=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2090%22%3E%3Crect%20width%3D%22160%22%20height%3D%2290%22%20fill%3D%22%231e2f47%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2245%22%20r%3D%2216%22%20fill%3D%22%2384c7ff%22%2F%3E%3Cpath%20d%3D%22M75%2037v16l13-8z%22%20fill%3D%22%231e2f47%22%2F%3E%3C%2Fsvg%3E\">\n      <source src=\"media/bulk-payments.webm\" type=\"video/webm\">\n      <source src=\"media/bulk-payments.mp4\" type=\"video/mp4\">\n      <track kind=\"captions\" src=\"media/bulk-payments.en.vtt\" srclang=\"en\" label=\"English\">\n      <p class=\"atlas-media__fallback\">Your browser cannot play this video. <a href=\"media/bulk-payments.mp4\">Download it</a>.</p>\n    </video>\n  </div>\n  <figcaption class=\"atlas-media__caption\">Setting up a bulk payment, 2 minutes</figcaption>\n  <details class=\"atlas-media__transcript\">\n    <summary>Transcript</summary>\n    <p>Open Payments, choose Bulk payment, upload the file and check the totals before you submit.</p>\n  </details>\n</figure>"
+     "html": "<figure class=\"atlas-media\">\n  <div class=\"atlas-media__frame\">\n    <video controls preload=\"none\" poster=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2090%22%3E%3Crect%20width%3D%22160%22%20height%3D%2290%22%20fill%3D%22%231e2f47%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2245%22%20r%3D%2216%22%20fill%3D%22%2384c7ff%22%2F%3E%3Cpath%20d%3D%22M75%2037v16l13-8z%22%20fill%3D%22%231e2f47%22%2F%3E%3C%2Fsvg%3E\">\n      <source src=\"media/bulk-payments.webm\" type=\"video/webm\">\n      <source src=\"media/bulk-payments.mp4\" type=\"video/mp4\">\n      <track kind=\"captions\" src=\"media/bulk-payments.en.vtt\" srclang=\"en\" label=\"English\">\n      <p class=\"atlas-media__fallback\">Your browser cannot play this video. <a href=\"media/bulk-payments.mp4\">Download it</a>.</p>\n    </video>\n  </div>\n  <figcaption class=\"atlas-media__caption\">Setting up a bulk payment, 4 seconds</figcaption>\n  <details class=\"atlas-media__transcript\">\n    <summary>Transcript</summary>\n    <p>Open Payments, choose Bulk payment, upload the file, review the totals, then submit the run; the confirmation lists every payment.</p>\n  </details>\n</figure>"
     },
     {
      "title": "Audio with a transcript",
-     "html": "<figure class=\"atlas-media\">\n  <figcaption class=\"atlas-media__caption\">Market briefing, <time datetime=\"2026-12-10\">10/Dec/2026</time></figcaption>\n  <audio controls preload=\"none\">\n    <source src=\"media/briefing.ogg\" type=\"audio/ogg\">\n    <source src=\"media/briefing.mp3\" type=\"audio/mpeg\">\n    <a href=\"media/briefing.mp3\">Download the briefing</a>\n  </audio>\n  <details class=\"atlas-media__transcript\">\n    <summary>Transcript</summary>\n    <p>Rates held steady this week. Card spending rose 3% and cross-border volumes were flat.</p>\n  </details>\n</figure>"
+     "html": "<figure class=\"atlas-media\">\n  <figcaption class=\"atlas-media__caption\">Market briefing, <time datetime=\"2026-12-10\">10/Dec/2026</time></figcaption>\n  <audio controls preload=\"none\">\n    <source src=\"media/briefing.m4a\" type=\"audio/mp4\">\n    <a href=\"media/briefing.m4a\">Download the briefing</a>\n  </audio>\n  <details class=\"atlas-media__transcript\">\n    <summary>Transcript</summary>\n    <p>Rates held steady this week. Card spending rose 3% and cross-border volumes were flat.</p>\n  </details>\n</figure>"
     },
     {
      "title": "Embedded page (iframe)",
@@ -38065,6 +38101,11 @@ window.ATLAS_DATA = {
    "version": "2.68",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.68: second owner review batch. Icon button: the default presentation now shows the secondary button outline (contrast pairs added to the build proof), while ghost stays borderless. Calendar and date-range widths follow density (Spacious is 1.25x wider) and the Live components tray mounts calendar, color picker, pin input and captcha at their natural width instead of the 16rem field width, so they are no longer squeezed. Date range gains an Apply action (primary small button, disabled until a complete start and end are staged) beside Clear; picking the end stages the range, Apply commits the form values, Escape restores the committed range. Listbox, combobox and transfer-list selected ticks become the same small brand check mark as the Select option checkmark. Segmented control: the selected indicator is a pseudo-element flush with the selected segment bounds and corner radius. Inline edit shows its pencil icon at rest. Captcha padding, gaps and targets follow the density steps; the pin input uses the roomier density gap. Affix is documented as the supporting slot inside a Text field composition and the country-code phone example joins the Text field examples."
+  },
+  {
+   "version": "2.69",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.69: strict system audit fixes. Missing example assets are real files now: the Media video and audio examples and the report downloads pointed at files that did not exist (404 on the site and absent from the kit) - media/bulk-payments.webm and .mp4 (a 4 second animated demo made for the example) with an English WebVTT caption track, media/briefing.m4a (the spoken market briefing the transcript quotes), reports/payments-trend.csv and reports/transactions-by-hour.csv (the data behind the chart and canvas examples). All are included in the kit. Components that documented data-size without ever showing it gain Sizes examples: color-picker, combobox, copy-button, date-range, masked-input, slider, drawer, meter and progress. The build now fails if an example points at a local file that does not exist (the lightbox broken-image demo is explicitly allowed). The stale time-picker comment was corrected. No design rule or token changed."
   }
  ],
  "colorPalettes": {

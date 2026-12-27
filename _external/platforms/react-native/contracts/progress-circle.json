@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "progress-circle",
- "atlas": "2.68",
+ "atlas": "2.69",
  "status": "stable",
  "root": {
   "selector": ".atlas-progress-circle",

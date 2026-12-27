@@ -726,6 +726,26 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   const tf268 = await page.evaluate(() => { const pvs = [...document.querySelectorAll('.ds-preview')]; const hit = pvs.some((pv) => pv.querySelector('.atlas-field .atlas-affix .atlas-affix__item') && pv.querySelector('.atlas-text-field.atlas-affix__control')); return { hit, count: pvs.length }; });
   if (!tf268.hit) { failures += 1; console.log('FAIL text-field-affix-268: ' + JSON.stringify(tf268)); }
 }
+// 2.69: audit fixes: media and report assets exist; the nine documented size sets have a Sizes example.
+{
+  for (const name of ['color-picker', 'combobox', 'copy-button', 'date-range', 'masked-input', 'slider', 'drawer', 'meter', 'progress']) {
+    await page.goto(`${base}#c/${name}`, { waitUntil: 'load' });
+    await page.waitForTimeout(160);
+    const hasSize = await page.evaluate(() => [...document.querySelectorAll('.ds-preview')].some((pv) => pv.querySelector('[data-size]')));
+    if (!hasSize) { failures += 1; console.log('FAIL sizes-example-269: ' + name); }
+  }
+  await page.goto(`${base}#c/media`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const ass = await page.evaluate(async () => {
+    const urls = new Set();
+    for (const el of document.querySelectorAll('.ds-preview source[src], .ds-preview [href$=".csv"], .ds-preview [href$=".m4a"], .ds-preview video[src]')) urls.add(el.getAttribute('src') || el.getAttribute('href'));
+    const out = {};
+    for (const u of urls) { try { const r = await fetch(u, { method: 'HEAD' }); out[u] = r.status; } catch (e) { out[u] = 'err'; } }
+    return out;
+  });
+  const badAss = Object.entries(ass).filter(([, st]) => st !== 200);
+  if (!Object.keys(ass).length || badAss.length) { failures += 1; console.log('FAIL media-assets-269: ' + JSON.stringify(ass)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

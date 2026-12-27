@@ -115,6 +115,7 @@ The offline copy of Atlas Design: the stylesheet, the script, the data and the t
 - \`_core/primitives.json\` and \`_core/semantics.json\`: the tokens in pinned DTCG 2025.10 typed format (typed colours, dimensions, durations, numbers, cubic-bezier, font families and shadows; aliases as \`{path}\` strings; Atlas metadata under \`$extensions.atlas\`; standard \`$deprecated: true\` beside deprecated status), for Figma variables or other tools. The pure export \`_external/tokens/atlas-tokens.dtcg.json\` is validated against the vendored official DTCG 2025.10 schema with \`_core/dtcg-schema.mjs\`. Semantics hold the roles a page uses; primitives hold the raw palette and scales they point at. Other modes (dark, compact, spacious, reduced motion) sit in \`$extensions.atlas.modes\`.
 - \`_core/component-tokens.json\`: tier-3 component tokens for all ${flat.length} components: scoped aliases to semantic tokens, one token per value, wired into the component CSS (carried as \`--atlas-component-*\`). Override one on a selector to restyle one component.
 - \`_core/contrast-high.json\`: high-contrast semantic overrides used by \`data-contrast="high"\` in light and dark.
+- \`media/\` and \`reports/\`: sample video, captions, audio and CSV files the Media and report examples point at, so every example works offline.
 - \`_core/contracts/index.json\` and \`_core/contracts/<name>.json\`: one machine-readable contract per component (root, props, slots, states, accessibility, keyboard, events, tokens, AI hints and minimal markup), plus \`schema.json\`. The contracts are generated from the specs and validated by the build.
 - \`_core/agent-interaction.json\`: agent interaction pattern set (\`atlas.agent/1\`) for generating, streaming, human-in-the-loop confirmation, provenance, and empty, loading and error states.
 - \`_core/feedback.json\`: feedback cue tokens (\`atlas.feedback/1\`, pattern in \`$extensions.atlas.pattern\`) in DTCG 2025.10 typed duration values: six haptic patterns with duration, intensity and label, and four opt-in audio cues with duration, tone and label.
@@ -201,6 +202,13 @@ function walk(dir) {
   return out;
 }
 const fontFiles = walk(path.join(core, 'assets', 'fonts')).sort().map((f) => [f, fs.readFileSync(path.join(root, f))]);
+const assetExtras = [];
+for (const d of ['media', 'reports']) {
+  const abs = path.join(root, d);
+  if (!fs.existsSync(abs)) continue;
+  for (const f of walk(abs).sort()) assetExtras.push([f, fs.readFileSync(path.join(root, f))]);
+}
+
 const platformFiles = walk(path.join(root, '_external', 'platforms')).sort().map((f) => [f, fs.readFileSync(path.join(root, f), 'utf8')]);
 const contractFiles = walk(path.join(core, 'contracts'))
   .filter((f) => f.endsWith('.json') && !f.includes('/fixtures/'))
@@ -233,6 +241,7 @@ const files = [
   ['_core/mcp/manifest.json', fs.readFileSync(path.join(core, 'mcp', 'manifest.json'), 'utf8')],
   ...contractFiles,
   ...platformFiles,
+  ...assetExtras,
   ['llms.txt', fs.readFileSync(path.join(root, 'llms.txt'), 'utf8')],
   ['llms-full.txt', fs.readFileSync(path.join(root, 'llms-full.txt'), 'utf8')],
   ...fontFiles,

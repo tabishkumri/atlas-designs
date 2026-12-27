@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "media",
   "version": "1.0.0",
-  "atlas": "2.68",
+  "atlas": "2.69",
   "status": "stable",
   "description": "Video, audio and embedded content in a consistent frame, with captions, transcripts and a fallback for every format.",
   "root": {
@@ -140,7 +140,7 @@
   "examples": [
     {
       "title": "Video with sources, captions and a transcript",
-      "html": "<figure class=\"atlas-media\">\n  <div class=\"atlas-media__frame\">\n    <video controls preload=\"none\" poster=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2090%22%3E%3Crect%20width%3D%22160%22%20height%3D%2290%22%20fill%3D%22%231e2f47%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2245%22%20r%3D%2216%22%20fill%3D%22%2384c7ff%22%2F%3E%3Cpath%20d%3D%22M75%2037v16l13-8z%22%20fill%3D%22%231e2f47%22%2F%3E%3C%2Fsvg%3E\">\n      <source src=\"media/bulk-payments.webm\" type=\"video/webm\">\n      <source src=\"media/bulk-payments.mp4\" type=\"video/mp4\">\n      <track kind=\"captions\" src=\"media/bulk-payments.en.vtt\" srclang=\"en\" label=\"English\">\n      <p class=\"atlas-media__fallback\">Your browser cannot play this video. <a href=\"media/bulk-payments.mp4\">Download it</a>.</p>\n    </video>\n  </div>\n  <figcaption class=\"atlas-media__caption\">Setting up a bulk payment, 2 minutes</figcaption>\n  <details class=\"atlas-media__transcript\">\n    <summary>Transcript</summary>\n    <p>Open Payments, choose Bulk payment, upload the file and check the totals before you submit.</p>\n  </details>\n</figure>"
+      "html": "<figure class=\"atlas-media\">\n  <div class=\"atlas-media__frame\">\n    <video controls preload=\"none\" poster=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2090%22%3E%3Crect%20width%3D%22160%22%20height%3D%2290%22%20fill%3D%22%231e2f47%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2245%22%20r%3D%2216%22%20fill%3D%22%2384c7ff%22%2F%3E%3Cpath%20d%3D%22M75%2037v16l13-8z%22%20fill%3D%22%231e2f47%22%2F%3E%3C%2Fsvg%3E\">\n      <source src=\"media/bulk-payments.webm\" type=\"video/webm\">\n      <source src=\"media/bulk-payments.mp4\" type=\"video/mp4\">\n      <track kind=\"captions\" src=\"media/bulk-payments.en.vtt\" srclang=\"en\" label=\"English\">\n      <p class=\"atlas-media__fallback\">Your browser cannot play this video. <a href=\"media/bulk-payments.mp4\">Download it</a>.</p>\n    </video>\n  </div>\n  <figcaption class=\"atlas-media__caption\">Setting up a bulk payment, 4 seconds</figcaption>\n  <details class=\"atlas-media__transcript\">\n    <summary>Transcript</summary>\n    <p>Open Payments, choose Bulk payment, upload the file, review the totals, then submit the run; the confirmation lists every payment.</p>\n  </details>\n</figure>"
     }
   ]
 }

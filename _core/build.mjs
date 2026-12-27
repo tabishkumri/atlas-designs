@@ -1740,6 +1740,27 @@ const breakpointConsumers = new Set();
     }
     warnings.push(`spec token lists matched to stylesheet sections: ${listsChecked}`);
   }
+  // Local example assets: every src, href and poster that is a local path must exist in the repo (and in the kit).
+  {
+    const ALLOW = new Set(['img/does-not-exist.svg']); // the lightbox example that demonstrates a broken image
+    const missing = [];
+    let checked = 0;
+    const scan = (text, where) => {
+      for (const m of String(text).matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
+        const u = m[1];
+        if (/^(https?:|data:|#|mailto:|tel:|\$\{)/.test(u) || u.startsWith('/')) continue;
+        const local = u.split('#')[0].split('?')[0];
+        if (!local || ALLOW.has(local)) continue;
+        checked += 1;
+        if (!exists(local) && !exists(path.join('_core', local))) missing.push(local + ' (in ' + where + ')');
+      }
+    };
+    for (const sp of specs) for (const ex of (sp.examples || [])) scan(ex.html, sp.name);
+    for (const k of Object.keys((D.guides || {}))) scan(JSON.stringify(D.guides[k]), 'guide ' + k);
+    scan(read('index.html').replace(/<script[\s\S]*?<\/script>/g, ''), 'index.html');
+    if (missing.length) fail('local example assets missing: ' + [...new Set(missing)].slice(0, 12).join('; '));
+    warnings.push('local example assets: ' + checked + ' references checked, all present (1 allowlisted broken-image demo)');
+  }
   // Every id reference an example makes must resolve inside that same example, so a copied snippet never
   // ships an aria-labelledby pointing at nothing.
   let refChecked = 0;
@@ -2222,6 +2243,19 @@ write('_core/atlas.js', js);
 write('_core/atlas.data.js', dataPreamble + DATA_HEAD + JSON.stringify(D, null, 1) + ';\n');
 
 if (!errors.length) for (const [full, text, p] of pending) { fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, text); written.push(p); }
+
+// README summary line: hand-written, so check its counts against the build.
+{
+  const rd = read('README.md');
+  const m = rd.match(/(\d+) components and (\d+) foundations \((\d+) specifications, (\d+) routes\), (\d+) primitive, (\d+) semantic and (\d+) component tokens, (\d+) generated contracts, (\d+) documented contrast checks/);
+  const pageIds = [...((G.pages && G.pages.guides) || []), ...((G.pages && G.pages.foundations) || [])].map((pg) => pg.id).filter((id) => id !== 'overview' && !specNames.has(id));
+  const routes = specs.length + pageIds.length + 2 + ((MG.examples || []).length ? 1 : 0);
+  const c0 = D.registry.counts;
+  const want = [specs.filter((sp) => sp.type === 'component').length, specs.filter((sp) => sp.type === 'foundation').length, specs.length, routes, c0.primitiveTokens, c0.semanticTokens, c0.componentTokens, c0.contracts, contrastRows.length];
+  if (!m) fail('README.md: the summary counts line is missing.');
+  else m.slice(1).map(Number).forEach((v, i) => { if (v !== want[i]) fail(`README.md summary count ${i + 1} is ${v}, expected ${want[i]}.`); });
+  warnings.push('README summary counts checked: ' + want.join(', '));
+}
 for (const w of warnings) console.log(`warning  ${w}`);
 for (const e of errors) console.log(`error    ${e}`);
 const c = D.registry.counts;
