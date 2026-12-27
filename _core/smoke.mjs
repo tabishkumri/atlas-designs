@@ -270,10 +270,11 @@ const head259 = await page.evaluate(() => {
     picks: document.querySelectorAll('.ds-tray-pick').length,
     sepBeforeTheme: !!(sep && th && (sep.compareDocumentPosition(th) & Node.DOCUMENT_POSITION_FOLLOWING)),
     densities: document.querySelectorAll('[data-tray-density]').length,
+    mcp: !!(document.getElementById('ds-mcp') && document.querySelector('#ds-mcp ~ .ds-codeblock [data-copyblock]')),
     store: localStorage.getItem('atlas:prefs') || '',
   };
 });
-if (head259.logo || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3 || /density|font/.test(head259.store)) {
+if (head259.logo || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3 || !head259.mcp || /density|font/.test(head259.store)) {
   failures += 1;
   console.log('FAIL header-259: ' + JSON.stringify(head259));
 }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="2.62">
+<meta name="atlas-version" content="2.63">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.62",
+  "version": "2.63",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "2.62"
+  "version": "2.63"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 2.62: flat canvas, hairline structure, one accent, header and Live components refined.
+  /* Atlas Design site, release 2.63: flat canvas, hairline structure, one accent, header and Live components refined.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -648,7 +648,7 @@
     const features = [
       ['General and neutral', 'Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.'],
       ['Tokens, one value each', prim + ' primitive, ' + sem + ' semantic and component tokens across light, dark, high contrast, density and motion, contrast-checked by the build.'],
-      ['Readable by AI agents', 'llms.txt, llms-full.txt, a machine-readable contract per component and a zero-dependency validator.'],
+      ['Readable by AI agents', 'llms.txt, llms-full.txt, the Atlas MCP server, a machine-readable contract per component and a zero-dependency validator.'],
       ['Headless primitives', 'Behaviour-only controllers for dialog, menu, tabs, listbox, combobox, switch and checkbox, tooltip and focus trap: ARIA, keyboard and state on plain semantic HTML, zero styling.'],
       ['Proven in three engines', 'Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.'],
       ['Free and self-contained', 'No framework, no build step, no dependency. Copy _core, or hand over the kit.']
@@ -709,7 +709,11 @@
     <h2>Headless primitives</h2>
     <p class="ds-sec-sub">Behaviour without styling: mount a controller on plain semantic HTML and it manages state, ARIA and keyboard.</p>
     <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Headless primitives example"><code dir="ltr">${esc('const tabs = Atlas.headless.tabs(document.querySelector("[role=tablist]"))\ntabs.select(1)\n\nconst dialog = Atlas.headless.dialog(el, { trigger: "#open" })\ndialog.open()')}</code></pre></div>
-    <p class="ds-sec-sub">Atlas.headless: <code>dialog</code>, <code>menu</code>, <code>tabs</code>, <code>listbox</code>, <code>combobox</code>, <code>toggle</code>, <code>tooltip</code> and <code>focusTrap</code>. Each returns <code>{ state, destroy() }</code>; the Headless primitives section of the docs has the reference; the kit's <code>README.md</code> lists the files.</p>`;
+    <p class="ds-sec-sub">Atlas.headless: <code>dialog</code>, <code>menu</code>, <code>tabs</code>, <code>listbox</code>, <code>combobox</code>, <code>toggle</code>, <code>tooltip</code> and <code>focusTrap</code>. Each returns <code>{ state, destroy() }</code>; the Headless primitives section of the docs has the reference; the kit's <code>README.md</code> lists the files.</p>
+    <h2 id="ds-mcp">Build with AI agents</h2>
+    <p class="ds-sec-sub">Atlas ships a Model Context Protocol server at <code>_core/mcp/server.mjs</code> (stdio, zero dependencies). Point an AI tool or agent at it and it can search components and tokens, read contracts, examples, do's and don'ts and rules, and validate its HTML.</p>
+    <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="MCP client configuration"><code dir="ltr">${esc(JSON.stringify({ mcpServers: { 'atlas-design': { command: 'node', args: ['_core/mcp/server.mjs'] } } }, null, 2))}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
+    <p class="ds-sec-sub">Nine tools: <code>atlas_info</code>, <code>atlas_search</code>, <code>atlas_list_components</code>, <code>atlas_get_component</code>, <code>atlas_list_tokens</code>, <code>atlas_get_token</code>, <code>atlas_get_foundation</code>, <code>atlas_get_rules</code> and <code>atlas_validate_html</code>; resources for the docs, tokens and contracts; manifest at <a class="atlas-link" href="_core/mcp/manifest.json"><code>_core/mcp/manifest.json</code></a>.</p>`;
   };
   const classTable = (rows) => table(['Class', 'Attributes', 'What it does'], rows.map((u) => `<tr><td><code>${esc(u.classes)}</code></td><td>${esc(u.attributes)}</td><td>${esc(u.what)}</td></tr>`));
   const classBlock = (id, label = 'Classes') => { const rows = (G.foundationClasses || {})[id]; return rows && rows.length ? `<h2 class="atlas-type-h4">${label}</h2>` + classTable(rows) + (id === 'layout' && G.foundationNote ? `<p class="atlas-type-body-sm atlas-color-secondary">${md(G.foundationNote)}</p>` : '') : ''; };

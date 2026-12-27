@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "pin-input",
- "atlas": "2.62",
+ "atlas": "2.63",
  "status": "stable",
  "root": {
   "selector": ".atlas-pin-input",

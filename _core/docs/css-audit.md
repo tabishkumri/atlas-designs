@@ -1,4 +1,6 @@
-# Atlas Design 2.62 CSS3 audit
+# Atlas Design 2.63 CSS3 audit
+
+**2.63:** no stylesheet rule changed. The Overview page gains the Build with AI agents (MCP) section; `_core/atlas.css`, the tokens, the components and the contracts are unchanged from 2.62.
 
 **2.62:** no stylesheet rule changed. Adds the Atlas MCP server (`_core/mcp/`) and its stdio proof; `_core/atlas.css`, the tokens, the components and the contracts are unchanged from 2.61.
 

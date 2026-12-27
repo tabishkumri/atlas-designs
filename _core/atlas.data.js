@@ -37980,6 +37980,11 @@ window.ATLAS_DATA = {
    "version": "2.62",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.62: the Atlas MCP server. A new zero-dependency Model Context Protocol server at _core/mcp/server.mjs (stdio, newline-delimited JSON-RPC) lets AI tools and agents read and use Atlas Design: atlas_info, atlas_search, atlas_list_components, atlas_get_component (spec, do's and don'ts, AI hints, contract, examples), atlas_list_tokens and atlas_get_token (DTCG values resolved per mode), atlas_get_foundation, atlas_get_rules and atlas_validate_html; resources for llms.txt, llms-full.txt, components, rules and tokens, and every contract; prompts for the Atlas workflow; a manifest at _core/mcp/manifest.json; and a stdio proof in _core/mcp-proof.mjs wired into the build checks and CI. The kit now includes the server; the site and docs describe how to run it. No component, token, contract or stylesheet rule changed."
+  },
+  {
+   "version": "2.63",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.63: the MCP server gets a visible home on the site. The Overview page gains a Build with AI agents section with the client configuration (node _core/mcp/server.mjs), the nine tools and the manifest link, and the Readable by AI agents feature names the server. The build checks the section, the smoke proof covers it, and the docs already describe the server from 2.62. No component, token, contract or stylesheet rule changed."
   }
  ],
  "colorPalettes": {
