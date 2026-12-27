@@ -1,4 +1,6 @@
-# Atlas Design 2.74 CSS3 audit
+# Atlas Design 2.75 CSS3 audit
+
+**2.75:** site chrome completed its move to the 8-point grid: every site rule that still read a 12px or 20px density step now reads the 8-point scale (--ds-s2 16px, --ds-s3 24px), and the 2px micro gaps read a 4px half step (--ds-half). No component stylesheet or token changed.
 
 **2.74:** live crawl fixes, no stylesheet change: the sitemap no longer lists #motion-gallery (it is a section inside the Foundations page and made the page read as a duplicate title), and the transfer-list ResizeObserver defers its stacked toggle to the next animation frame so mobile layouts no longer log a ResizeObserver loop error.
 

@@ -38131,6 +38131,11 @@ window.ATLAS_DATA = {
    "version": "2.74",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.74: live crawl fixes. The sitemap no longer lists #motion-gallery on its own - it is a section of the Foundations page, and listing it made the same page appear as a duplicate title and a data-route mismatch. The Transfer list ResizeObserver now defers its stacked-layout toggle to the next animation frame and only toggles when the state changes, removing the ResizeObserver loop error seen on mobile. No visual, token or contract change."
+  },
+  {
+   "version": "2.75",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.75: the site chrome completes the 8-point spacing grid. Every site rule that still used a 12px or 20px step now uses the 8-point scale (16px and 24px), and the 2px micro gaps use a 4px half step, so page rhythm, tray bar, cards, nav, footer and the sticky on-page nav all sit on multiples of 4 with section spacing on 8. Components, tokens and contracts are unchanged. Proven by smoke: site layer spacing values are all multiples of 4 and the scale variables are 8-point."
   }
  ],
  "colorPalettes": {

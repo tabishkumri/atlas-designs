@@ -848,6 +848,31 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   });
   if (scale273.bad.length || scale273.brand !== '18px' || Object.keys(scale273.sizes).length > 4) { failures += 1; console.log('FAIL type-scale-273: ' + JSON.stringify(scale273)); }
 }
+// 2.75: site chrome spacing sits on the 8-point grid (multiples of 4, sections on 8); no density-token steps left outside it.
+{
+  const sp275 = await page.evaluate(() => {
+    const cs = getComputedStyle(document.querySelector('.ds-main'));
+    const v = (n) => parseFloat(cs.getPropertyValue(n));
+    const scale = { half: v('--ds-half'), s1: v('--ds-s1'), s2: v('--ds-s2'), s3: v('--ds-s3'), s4: v('--ds-s4'), s6: v('--ds-s6'), s8: v('--ds-s8'), s10: v('--ds-s10') };
+    const sel = ['.ds-top-inner', '.ds-nav', '.ds-nav-link', '.ds-tray-bar', '.ds-tray-picks', '.ds-tray-stage', '.ds-tray-foot', '.ds-hero', '.ds-main', '.ds-main > h2', '.ds-card', '.ds-example', '.ds-ex-head', '.ds-preview', '.ds-codebar', '.ds-toc', '.ds-links', '.ds-cols', '.ds-page-head', '.ds-foot-inner'];
+    const bad = [];
+    for (const s of sel) {
+      const el = document.querySelector(s); if (!el) continue;
+      const st = getComputedStyle(el);
+      for (const prop of ['padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'margin-top', 'margin-bottom', 'row-gap', 'column-gap']) {
+        const raw = st.getPropertyValue(prop);
+        if (!raw || raw === 'normal') continue;
+        const n = parseFloat(raw);
+        if (!Number.isFinite(n) || n === 0) continue;
+        if (n % 4 !== 0) bad.push(s + ' ' + prop + ' ' + raw);
+      }
+    }
+    const offGrid = (document.documentElement.scrollWidth, (document.body.innerHTML.match(/atlas-density-space-px(?:12|20|2)\b/g) || []).length);
+    return { scale, bad: bad.slice(0, 8), offGrid };
+  });
+  const okScale = sp275.scale.half === 4 && sp275.scale.s1 === 8 && sp275.scale.s2 === 16 && sp275.scale.s3 === 24 && sp275.scale.s4 === 32 && sp275.scale.s6 === 48 && sp275.scale.s8 === 64 && sp275.scale.s10 === 80;
+  if (!okScale || sp275.bad.length || sp275.offGrid) { failures += 1; console.log('FAIL spacing-grid-275: ' + JSON.stringify(sp275)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');
