@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "toolbar",
   "version": "1.0.0",
-  "atlas": "2.81",
+  "atlas": "2.82",
   "status": "stable",
-  "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, right-to-left aware, horizontal or vertical.",
+  "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, right-to-left aware, horizontal or vertical. Icon-only toolbar buttons get Tooltips automatically from their aria-label.",
   "root": {
     "selector": ".atlas-toolbar",
     "el": [
@@ -145,7 +145,8 @@
   "ai": {
     "usageHints": [
       "role=toolbar needs aria-label",
-      "data-sticky pins the bar at the block end of its scroll container, which is what an action bar at the end of a long form needs on a phone; it changes nothing about the reading order"
+      "data-sticky pins the bar at the block end of its scroll container, which is what an action bar at the end of a long form needs on a phone; it changes nothing about the reading order",
+      "Icon-only toolbar buttons need aria-label and get a Tooltip from it automatically"
     ],
     "whenToUse": "Dense sets of related tools.",
     "whenNotToUse": "A few buttons.",

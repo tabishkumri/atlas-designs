@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "2.81",
+  "atlas": "2.82",
   "count": 116,
   "contracts": [
     {
@@ -302,7 +302,7 @@
         ]
       },
       "file": "_core/contracts/icon-button.json",
-      "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks. The default button carries the same visible outline as the secondary button; data-variant=\"ghost\" stays borderless."
+      "description": "Icon-only button: one click action on an icon. The script adds a Tooltip to every icon-only button automatically, from aria-label or data-atlas-tip."
     },
     {
       "name": "inline-edit",
@@ -1035,7 +1035,7 @@
         ]
       },
       "file": "_core/contracts/toolbar.json",
-      "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, right-to-left aware, horizontal or vertical."
+      "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, right-to-left aware, horizontal or vertical. Icon-only toolbar buttons get Tooltips automatically from their aria-label."
     },
     {
       "name": "tooltip",

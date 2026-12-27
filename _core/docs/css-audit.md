@@ -1,4 +1,6 @@
-# Atlas Design 2.81 CSS3 audit
+# Atlas Design 2.82 CSS3 audit
+
+**2.82:** script-only change: icon-only buttons get tooltips automatically; no stylesheet change.
 
 **2.81:** the avatar group overflow count is a true circle at every size (inline-size = block-size = the group avatar size, border-box, zero inline padding, overflow hidden); the load-more demo is driven by a small script, no stylesheet change.
 

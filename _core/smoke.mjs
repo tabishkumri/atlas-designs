@@ -1128,6 +1128,57 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   const lm2 = await page.evaluate(() => { const el = document.querySelector('[data-atlas-load-more]'); const btn = el.querySelector('[data-atlas-load-more-button]'); return { n: el.querySelectorAll('[data-atlas-load-more-list] li').length, status: el.querySelector('.atlas-load-more__status').textContent.trim(), state: el.getAttribute('data-state'), hidden: btn.hidden, focusFirstNew: document.activeElement === [...el.querySelectorAll('[data-atlas-load-more-list] li')][6], focusTab: [...el.querySelectorAll('[data-atlas-load-more-list] li')][6].getAttribute('tabindex') }; });
   if (lm2.n !== 9 || lm2.status !== 'All 9 accounts shown.' || lm2.state !== 'exhausted' || !lm2.hidden || !lm2.focusFirstNew || lm2.focusTab !== '-1') { failures += 1; console.log('FAIL load-more-end-281: ' + JSON.stringify(lm2)); }
 }
+// 2.82: every icon-only control that needs a tooltip has one wired (icon buttons, icon toolbar, icon rail, collapsed sidenav, FAB, dynamic controls).
+{
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const checks282 = [
+    ['#c/icon-button', '.atlas-icon-button', true],
+    ['#c/toolbar', '.atlas-toolbar__button', true],
+    ['#c/navigation-rail', '.atlas-nav-rail[data-variant="icons"] .atlas-nav-rail__item', false],
+    ['#c/sidenav', '.atlas-sidenav[data-state="collapsed"] .atlas-sidenav__link', false],
+    ['#c/fab', '.atlas-fab:not([data-extended])', true],
+    ['#c/transfer-list', '.atlas-icon-button', true]
+  ];
+  for (const [route, sel, iconOnly] of checks282) {
+    await page.goto(base + route, { waitUntil: 'load' });
+    await page.waitForTimeout(800);
+    const r = await page.evaluate(({ sel, iconOnly }) => {
+      const els = [...document.querySelectorAll(sel)].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; });
+      const targets = iconOnly ? els.filter((e) => e.textContent.trim() === '') : els;
+      let noTip = 0; let bad = 0;
+      for (const el of targets) {
+        const id = el.getAttribute('data-atlas-tooltip');
+        const descIds = (el.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+        const tip = (id && document.getElementById(id)) || descIds.map((i) => document.getElementById(i)).find((n) => n && n.classList.contains('atlas-tooltip'));
+        if (!tip) { noTip += 1; continue; }
+        if (!tip.classList.contains('atlas-tooltip') || tip.getAttribute('role') !== 'tooltip' || !tip.textContent.trim()) bad += 1;
+      }
+      return { found: targets.length, noTip, bad };
+    }, { sel, iconOnly });
+    if (r.found === 0 || r.noTip || r.bad) { failures += 1; console.log('FAIL tooltip-cover-282 ' + route + ': ' + JSON.stringify(r)); }
+  }
+  const hoverShow = async (route, pick, label) => {
+    await page.goto(base + route, { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    const found = await page.evaluate((pick) => { const el = pick === 'tip' ? document.querySelector('.atlas-icon-button[data-atlas-tip]') : [...document.querySelectorAll('.atlas-toolbar__button')].find((x) => x.textContent.trim() === '' && x.getAttribute('aria-label')); if (!el) return false; el.scrollIntoView({ block: 'center', behavior: 'instant' }); return true; }, pick);
+    if (!found) return { ok: false, why: 'no button' };
+    await page.waitForTimeout(180);
+    const pt = await page.evaluate((pick) => { const el = pick === 'tip' ? document.querySelector('.atlas-icon-button[data-atlas-tip]') : [...document.querySelectorAll('.atlas-toolbar__button')].find((x) => x.textContent.trim() === '' && x.getAttribute('aria-label')); if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, want: el.getAttribute('data-atlas-tip') || el.getAttribute('aria-label'), inView: r.top >= 0 && r.bottom <= window.innerHeight }; }, pick);
+    if (!pt || !pt.inView) return { ok: false, why: 'not in view', pt };
+    await page.waitForTimeout(120);
+    await page.mouse.move(pt.x, pt.y);
+    await page.waitForTimeout(520);
+    const shown = await page.evaluate((want) => { const open = [...document.querySelectorAll('.atlas-tooltip:popover-open')].find((t) => t.textContent.trim() === want); if (!open) return { open: false, want }; const r = open.getBoundingClientRect(); const c = getComputedStyle(open); return { open: true, placed: open.hasAttribute('data-placed'), text: open.textContent.trim(), vis: c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.5, inView: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth, w: Math.round(r.width) }; }, pt.want);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(170);
+    const closed = await page.evaluate(() => document.querySelectorAll('.atlas-tooltip:popover-open').length === 0);
+    return { ok: shown.open && shown.placed && shown.vis && shown.inView && shown.w > 10 && closed, shown, closed, pt };
+  };
+  const h1 = await hoverShow('#c/toolbar', 'toolbar');
+  if (!h1.ok) { failures += 1; console.log('FAIL tooltip-show-282 toolbar: ' + JSON.stringify(h1)); }
+  const h2 = await hoverShow('#c/icon-button', 'tip');
+  if (!h2.ok || h2.pt.want !== 'Copy link to this page') { failures += 1; console.log('FAIL tooltip-tip-282 icon-button: ' + JSON.stringify(h2)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

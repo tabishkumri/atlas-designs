@@ -15640,7 +15640,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "icon-button",
    "jsEnhancer": null,
-   "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks. The default button carries the same visible outline as the secondary button; data-variant=\"ghost\" stays borderless.",
+   "description": "Icon-only button: one click action on an icon. The script adds a Tooltip to every icon-only button automatically, from aria-label or data-atlas-tip.",
    "native": "button",
    "js": "none",
    "anatomy": [
@@ -15872,6 +15872,10 @@ window.ATLAS_DATA = {
     {
      "title": "Appearance and tone: solid, soft, outline and ghost",
      "html": "<p class=\"atlas-field__hint\">data-appearance picks solid, soft, outline or ghost and data-tone picks the colour; without data-appearance the data-variant looks above still apply.</p>\n<div class=\"atlas-stack\" data-gap=\"3\">\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Brand solid\" data-appearance=\"solid\" data-tone=\"brand\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Brand soft\" data-appearance=\"soft\" data-tone=\"brand\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Brand outline\" data-appearance=\"outline\" data-tone=\"brand\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Brand ghost\" data-appearance=\"ghost\" data-tone=\"brand\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Neutral solid\" data-appearance=\"solid\" data-tone=\"neutral\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Neutral soft\" data-appearance=\"soft\" data-tone=\"neutral\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Neutral outline\" data-appearance=\"outline\" data-tone=\"neutral\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Neutral ghost\" data-appearance=\"ghost\" data-tone=\"neutral\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Danger solid\" data-appearance=\"solid\" data-tone=\"danger\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Danger soft\" data-appearance=\"soft\" data-tone=\"danger\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Danger outline\" data-appearance=\"outline\" data-tone=\"danger\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Danger ghost\" data-appearance=\"ghost\" data-tone=\"danger\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Success solid\" data-appearance=\"solid\" data-tone=\"success\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Success soft\" data-appearance=\"soft\" data-tone=\"success\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Success outline\" data-appearance=\"outline\" data-tone=\"success\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Success ghost\" data-appearance=\"ghost\" data-tone=\"success\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Info solid\" data-appearance=\"solid\" data-tone=\"info\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Info soft\" data-appearance=\"soft\" data-tone=\"info\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Info outline\" data-appearance=\"outline\" data-tone=\"info\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Info ghost\" data-appearance=\"ghost\" data-tone=\"info\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Warning solid\" data-appearance=\"solid\" data-tone=\"warning\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Warning soft\" data-appearance=\"soft\" data-tone=\"warning\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Warning outline\" data-appearance=\"outline\" data-tone=\"warning\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Warning ghost\" data-appearance=\"ghost\" data-tone=\"warning\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n</div>"
+    },
+    {
+     "title": "Tooltip: automatic from aria-label, overridden by data-atlas-tip",
+     "html": "<div class=\"atlas-cluster\" data-gap=\"2\">\n  <button type=\"button\" class=\"atlas-icon-button\" data-variant=\"secondary\" aria-label=\"Add to favourites\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z\" stroke-width=\"1.8\"/></svg></button>\n  <button type=\"button\" class=\"atlas-icon-button\" data-variant=\"secondary\" aria-label=\"Copy link\" data-atlas-tip=\"Copy link to this page\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\" stroke-width=\"1.8\"/></svg></button>\n</div>"
     }
    ],
    "doDont": {
@@ -15899,7 +15903,9 @@ window.ATLAS_DATA = {
      "Icon svg gets aria-hidden=\"true\"",
      "Always set type=\"button\" unless the button submits a form",
      "Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class=\"atlas-icon-button\" type=\"button\" aria-label=\"...\">).",
-     "The default icon button has the secondary button outline; add data-variant=\"ghost\" for a borderless toolbar or overlay icon button"
+     "The default icon button has the secondary button outline; add data-variant=\"ghost\" for a borderless toolbar or overlay icon button",
+     "Icon-only buttons get a Tooltip automatically from aria-label (data-atlas-tip overrides the text); opt out with data-atlas-tooltip-off or wire your own with aria-describedby",
+     "The tooltip describes, it never names: keep aria-label as the accessible name"
     ],
     "whenToUse": "Compact toolbars and row actions.",
     "whenNotToUse": "Actions that need a visible text label.",
@@ -29048,7 +29054,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "toolbar",
    "jsEnhancer": "toolbar",
-   "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, right-to-left aware, horizontal or vertical.",
+   "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, right-to-left aware, horizontal or vertical. Icon-only toolbar buttons get Tooltips automatically from their aria-label.",
    "native": "APG Toolbar; native menu (a list of commands) or div",
    "js": "progressive",
    "anatomy": [
@@ -29192,6 +29198,10 @@ window.ATLAS_DATA = {
     {
      "title": "Built on the menu element",
      "html": "<menu class=\"atlas-toolbar\" role=\"toolbar\" aria-label=\"Statement actions\">\n  <li role=\"none\"><button type=\"button\" class=\"atlas-toolbar__button\">Download</button></li>\n  <li role=\"none\"><button type=\"button\" class=\"atlas-toolbar__button\">Print</button></li>\n  <li role=\"none\"><button type=\"button\" class=\"atlas-toolbar__button\">Share</button></li>\n</menu>"
+    },
+    {
+     "title": "Icon toolbar: icon-only buttons get tooltips from their aria-label",
+     "html": "<div class=\"atlas-toolbar\" role=\"toolbar\" aria-label=\"Text formatting\">\n  <button type=\"button\" class=\"atlas-toolbar__button\" aria-label=\"Bold\" aria-pressed=\"true\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M6 4h5a3 3 0 0 1 0 6H6zM6 10h6a3 3 0 0 1 0 6H6z\" stroke-width=\"1.8\"/></svg></button>\n  <button type=\"button\" class=\"atlas-toolbar__button\" aria-label=\"Italic\" aria-pressed=\"false\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M9 4h5M6 16h5M12 4 8 16\" stroke-width=\"1.8\"/></svg></button>\n  <button type=\"button\" class=\"atlas-toolbar__button\" aria-label=\"Underline\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M6 4v6a4 4 0 0 0 8 0V4M5 17h10\" stroke-width=\"1.8\"/></svg></button>\n  <div class=\"atlas-toolbar__separator\" role=\"separator\" aria-orientation=\"vertical\"></div>\n  <button type=\"button\" class=\"atlas-toolbar__button\" aria-label=\"Insert link\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M8.5 11.5a3 3 0 0 0 4.2 0l2.5-2.5a3 3 0 0 0-4.2-4.2M11.5 8.5a3 3 0 0 0-4.2 0L4.8 11a3 3 0 0 0 4.2 4.2\" stroke-width=\"1.8\"/></svg></button>\n</div>"
     }
    ],
    "doDont": {
@@ -29211,7 +29221,8 @@ window.ATLAS_DATA = {
    "ai": {
     "usageHints": [
      "role=toolbar needs aria-label",
-     "data-sticky pins the bar at the block end of its scroll container, which is what an action bar at the end of a long form needs on a phone; it changes nothing about the reading order"
+     "data-sticky pins the bar at the block end of its scroll container, which is what an action bar at the end of a long form needs on a phone; it changes nothing about the reading order",
+     "Icon-only toolbar buttons need aria-label and get a Tooltip from it automatically"
     ],
     "whenToUse": "Dense sets of related tools.",
     "whenNotToUse": "A few buttons.",
@@ -38184,6 +38195,11 @@ window.ATLAS_DATA = {
    "version": "2.81",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.81: two owner follow-ups. Avatar group examples now show real stacked groups: the canonical example lists five members with data-max=3, so the script collapses it to three avatars plus a +2 more members count; new examples cover the four sizes (sm, md, lg, xl), the overlap options and the static overflow markup. The +N count is a true circle at every size (fixed inline-size equal to block-size, border-box, no inline padding, overflow hidden). Load more earns its place with a real incremental-loading pattern: a live demo loads 3 accounts per press with the loading state (aria-busy, disabled), a role=status announcement of the shown and total count, focus moving to the first newly added item, and the exhausted state that removes the button and says all are shown. Smoke proofs avatar-circle-281, avatar-stack-281, load-more-281."
+  },
+  {
+   "version": "2.82",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.82: tooltip composition audit. Every icon-only control now gets a Tooltip automatically: .atlas-icon-button and icon-only .atlas-toolbar__button read aria-label (data-atlas-tip overrides the text), opt out with data-atlas-tooltip-off or wire a tooltip of your own; controls created later by enhancers (transfer list, inline edit, copy) are picked up too. Navigation rail icon-only items, FABs and the collapsed side navigation already add their own tooltips and are now covered by the same proof. New examples: icon-button with an automatic tooltip and a data-atlas-tip override; an icon-only toolbar. Smoke proofs tooltip-cover-282, tooltip-show-282, tooltip-esc-282 across icon-button, toolbar, navigation-rail, sidenav, fab, transfer-list and inline-edit."
   }
  ],
  "colorPalettes": {
@@ -38801,6 +38817,7 @@ window.ATLAS_DATA = {
   "atlas-hover-card__title",
   "atlas-icon-button",
   "atlas-icon-button__icon",
+  "atlas-icon-tip",
   "atlas-ie",
   "atlas-ie-error",
   "atlas-ie-hint",

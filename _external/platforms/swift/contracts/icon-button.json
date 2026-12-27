@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "icon-button",
- "atlas": "2.81",
+ "atlas": "2.82",
  "status": "stable",
  "root": {
   "selector": ".atlas-icon-button",
@@ -132,6 +132,10 @@
   },
   "data-atlas-copy-text": {
    "attr": "data-atlas-copy-text",
+   "type": "string"
+  },
+  "data-atlas-tip": {
+   "attr": "data-atlas-tip",
    "type": "string"
   },
   "data-atlas-tooltip": {

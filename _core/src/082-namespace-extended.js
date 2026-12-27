@@ -27,6 +27,7 @@ const inits = {
   'split-button': init$q,
   'avatar-group': init$p,
   'load-more': initLoadMore,
+  'icon-tooltip': initIconTooltips,
   meter: init$o,
   'progress-circle': init$n,
   toc: init$g,

@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "icon-button",
   "version": "1.0.0",
-  "atlas": "2.81",
+  "atlas": "2.82",
   "status": "stable",
-  "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks. The default button carries the same visible outline as the secondary button; data-variant=\"ghost\" stays borderless.",
+  "description": "Icon-only button: one click action on an icon. The script adds a Tooltip to every icon-only button automatically, from aria-label or data-atlas-tip.",
   "root": {
     "selector": ".atlas-icon-button",
     "el": [
@@ -90,6 +90,10 @@
     },
     "data-atlas-copy-text": {
       "attr": "data-atlas-copy-text",
+      "type": "string"
+    },
+    "data-atlas-tip": {
+      "attr": "data-atlas-tip",
       "type": "string"
     },
     "data-atlas-tooltip": {
@@ -205,7 +209,9 @@
       "Icon svg gets aria-hidden=\"true\"",
       "Always set type=\"button\" unless the button submits a form",
       "Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class=\"atlas-icon-button\" type=\"button\" aria-label=\"...\">).",
-      "The default icon button has the secondary button outline; add data-variant=\"ghost\" for a borderless toolbar or overlay icon button"
+      "The default icon button has the secondary button outline; add data-variant=\"ghost\" for a borderless toolbar or overlay icon button",
+      "Icon-only buttons get a Tooltip automatically from aria-label (data-atlas-tip overrides the text); opt out with data-atlas-tooltip-off or wire your own with aria-describedby",
+      "The tooltip describes, it never names: keep aria-label as the accessible name"
     ],
     "whenToUse": "Compact toolbars and row actions.",
     "whenNotToUse": "Actions that need a visible text label.",
