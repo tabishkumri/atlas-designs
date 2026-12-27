@@ -359,6 +359,7 @@ class AtlasDataGrid extends HTMLElement {
     const all = this.hasAttribute('resizable');
     [...head.cells].forEach((th) => {
       if (!(all || th.hasAttribute('data-atlas-resizable'))) return;
+      if (th.classList.contains('atlas-data-grid__select-cell')) { th.removeAttribute('data-atlas-resizable'); return; }
       th.setAttribute('data-atlas-resizable', '');
       if (th.querySelector('.atlas-data-grid__resizer')) return;
       const handle = document.createElement('span');

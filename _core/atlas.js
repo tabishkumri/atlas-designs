@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 2.78: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 2.79: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme and brand and the page's density and font before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (72 of 116 components); the rest are CSS-only or native HTML.
@@ -4459,6 +4459,7 @@ class AtlasDataGrid extends HTMLElement {
     const all = this.hasAttribute('resizable');
     [...head.cells].forEach((th) => {
       if (!(all || th.hasAttribute('data-atlas-resizable'))) return;
+      if (th.classList.contains('atlas-data-grid__select-cell')) { th.removeAttribute('data-atlas-resizable'); return; }
       th.setAttribute('data-atlas-resizable', '');
       if (th.querySelector('.atlas-data-grid__resizer')) return;
       const handle = document.createElement('span');
@@ -10981,7 +10982,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '2.78';
+const version = '2.79';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

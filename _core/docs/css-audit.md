@@ -1,4 +1,6 @@
-# Atlas Design 2.78 CSS3 audit
+# Atlas Design 2.79 CSS3 audit
+
+**2.79:** table header cells without a sort button take the 24px line box of the sort labels, so a plain Status header sits on the same line as the sortable headers; the data grid header hover now paints every header cell alike and opens the Narrower/Wider buttons only from the resize grip or keyboard focus (coarse pointers unchanged), and the select-all column gets no resizer or resize buttons.
 
 **2.78:** cta-band now paints an ambient inverse surface (inverse fill plus two brand radial glows and a glass top edge, all color-mix from semantic tokens) instead of a flat inverse colour; the timeline connector is now a segment per item that stops a 4px gap below each marker and above the next, with the marker raised above the line; the site header drops the pill nav and search circle and tightens its top and bottom padding to 8px (4px on phones).
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.78: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.79: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -9043,6 +9043,8 @@
     overflow-wrap: break-word;
   }
   .atlas-table thead th { background: var(--atlas-component-table-root-bg); color: var(--atlas-component-table-root-text-secondary); border-block-end: var(--atlas-border-default) solid var(--atlas-component-table-border-strong); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; white-space: nowrap; }
+  /* 2.79: a header cell without a sort button takes the same 24px line box as the sort labels, so every header label (for example a plain Status column) sits on the same baseline and matches the sortable headers. */
+  .atlas-table thead th:not(:has(.atlas-table__sort)) { line-height: var(--atlas-size-icon-lg); }
   .atlas-table tbody th[scope="row"] { color: var(--atlas-component-table-root-text); }
   .atlas-table tbody tr:last-child :is(th, td) { border-block-end: 0; }
   .atlas-table tfoot :is(th, td) { background: var(--atlas-component-table-root-bg); border-block-start: var(--atlas-border-default) solid var(--atlas-component-table-border-strong); border-block-end: 0; }
@@ -9185,7 +9187,7 @@
 
   /* Sortable header cell: Enter/Space on the focused cell sorts; no nested button (single tab stop). */
   atlas-data-grid th[data-atlas-sortable] { cursor: pointer; padding-inline-end: calc(var(--atlas-density-control-padding-x) + var(--atlas-size-icon-sm)); }
-  atlas-data-grid th[data-atlas-sortable]:hover { background: var(--atlas-component-data-grid-hover-bg); color: var(--atlas-component-data-grid-text); }
+  atlas-data-grid thead th:hover { background: var(--atlas-component-data-grid-hover-bg); color: var(--atlas-component-data-grid-text); }
   atlas-data-grid th[data-atlas-sortable]::after {
     content: "";
     position: absolute;
@@ -9263,7 +9265,11 @@
   /* Visible non-drag alternative (2.5.7): Narrower / Wider buttons while the header is hovered or holds focus.
      They are focus-targets only for pointer and touch (tabindex -1): keyboard users have + / - / 0 and Ctrl+Shift+Arrow. */
   .atlas-data-grid__resize-buttons { position: absolute; inset-block: 0; inset-inline-end: var(--atlas-size-icon-lg); display: none; align-items: center; gap: var(--atlas-density-space-px2); padding-inline: var(--atlas-density-space-px4); background: var(--atlas-component-data-grid-resize-buttons-bg); z-index: var(--atlas-layer-base); }
-  atlas-data-grid th:is(:hover, :focus-visible, :focus-within) .atlas-data-grid__resize-buttons { display: inline-flex; }
+  /* 2.79: the Narrower/Wider buttons open from the resize grip (or keyboard focus), not on a plain header hover, so hovering a header keeps its sort arrow and label clear; coarse pointers keep the whole-cell reveal. */
+  atlas-data-grid th:is(:focus-visible, :focus-within) .atlas-data-grid__resize-buttons,
+  atlas-data-grid th:has(.atlas-data-grid__resizer:hover) .atlas-data-grid__resize-buttons,
+  atlas-data-grid th:has(.atlas-data-grid__resize-buttons:hover) .atlas-data-grid__resize-buttons { display: inline-flex; }
+  @media (pointer: coarse) { atlas-data-grid th:is(:hover, :focus-visible, :focus-within) .atlas-data-grid__resize-buttons { display: inline-flex; } }
   .atlas-data-grid__resize-btn { inline-size: var(--atlas-size-icon-lg); block-size: var(--atlas-size-icon-lg); padding: 0; display: inline-grid; place-items: center; border: var(--atlas-border-default) solid var(--atlas-component-data-grid-button-border); border-radius: var(--atlas-radius-inner); background: var(--atlas-component-data-grid-button-bg); color: var(--atlas-component-data-grid-button-text); font: inherit; cursor: pointer; }
   .atlas-data-grid__resize-btn:hover { background: var(--atlas-component-data-grid-button-bg-hover); }
   @media (pointer: coarse) { .atlas-data-grid__resize-btn { inline-size: var(--atlas-size-tap-target); block-size: var(--atlas-size-tap-target); } }

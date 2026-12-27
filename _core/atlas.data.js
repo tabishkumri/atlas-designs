@@ -38156,6 +38156,11 @@ window.ATLAS_DATA = {
    "version": "2.78",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.78: three fixes from the owner review. The site header blends into the page: the glass pill nav and circular search button are gone, links sit plain with a brand rule on the current page, and the header is shorter (8px top/bottom on desktop, 4px on phones). The CTA band no longer renders as flat black: it is an ambient inverse surface with brand glows and a glass top edge, with contrast proven in both themes (text stays over 12:1 on every gradient stop). The Timeline connector is segmented: each line stops a clear gap below its marker and above the next, so it never paints behind a marker or its ring. Smoke proof added for all three (header-blend-278, cta-band-278, timeline-278) in light and dark and across widths."
+  },
+  {
+   "version": "2.79",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.79: two owner fixes. Table: a header cell without a sort button now takes the same 24px line box as the sortable labels, so the plain Status column header sits on the same baseline as the other headers with the same overline typography (proven across widths and both themes). Data grid: every header cell now shares one hover tint and ink, the Narrower/Wider resize buttons open only from the resize grip or keyboard focus (not on a plain header hover, so the sort arrow and label stay clear), and the select-all checkbox column no longer carries a resizer or resize buttons. Smoke proofs table-head-279, dg-hover-279, dg-select-279, dg-resize-279."
   }
  ],
  "colorPalettes": {

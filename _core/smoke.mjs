@@ -939,6 +939,67 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
     if (r.n < 2 || r.bad.length) { failures += 1; console.log('FAIL timeline-278 ' + th + ': ' + JSON.stringify(r)); }
   }
 }
+// 2.79: table plain headers match sortable headers; data grid header hover clean, resize controls off the select column.
+{
+  for (const th279 of ['light', 'dark']) {
+    for (const w279 of [768, 1280]) {
+      await page.setViewportSize({ width: w279, height: 900 });
+      await page.goto(base + '#c/table', { waitUntil: 'load' });
+      await page.waitForTimeout(150);
+      const r279 = await page.evaluate((theme) => {
+        document.documentElement.setAttribute('data-theme', theme);
+        const bad = [];
+        for (const t of document.querySelectorAll('.atlas-table')) {
+          const ths = [...t.querySelectorAll('thead th')].filter((x) => { const b = x.getBoundingClientRect(); return b.width > 10 && b.height > 10; });
+          if (ths.length < 2) continue;
+          const sig = (x) => { const c = getComputedStyle(x); const label = x.querySelector('.atlas-table__sort') || x; const rng = document.createRange(); rng.selectNodeContents(label); const tb = rng.getBoundingClientRect(); return { fs: c.fontSize, fw: c.fontWeight, ls: c.letterSpacing, tt: c.textTransform, ff: c.fontFamily, y: +tb.y.toFixed(1) }; };
+          const first = sig(ths[0]);
+          for (const x of ths) { const s = sig(x); if (s.fs !== first.fs || s.fw !== first.fw || s.ls !== first.ls || s.tt !== first.tt || s.ff !== first.ff || Math.abs(s.y - first.y) > 0.6) bad.push(x.textContent.trim().slice(0, 12) + ':' + JSON.stringify(s)); }
+        }
+        return bad.slice(0, 4);
+      }, th279);
+      if (r279.length) { failures += 1; console.log('FAIL table-head-279 ' + th279 + '/' + w279 + ': ' + JSON.stringify(r279)); }
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(base + '#c/data-grid', { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    await page.evaluate((theme) => { document.documentElement.setAttribute('data-theme', theme); const g = document.querySelector('atlas-data-grid'); const r = g.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY + r.top - 80)); }, th279);
+    await page.waitForTimeout(150);
+    let lastY279 = -1;
+    for (let i = 0; i < 15; i += 1) { const y = await page.evaluate(() => window.scrollY); if (y === lastY279) break; lastY279 = y; await page.waitForTimeout(120); }
+    const prep279 = await page.evaluate(() => {
+      const g = document.querySelector('atlas-data-grid');
+      const ths = [...g.querySelectorAll('thead th')];
+      const sel = g.querySelector('thead th.atlas-data-grid__select-cell');
+      const sortable = ths.find((x) => x.hasAttribute('data-atlas-sortable'));
+      const selControls = sel ? { resizer: !!sel.querySelector('.atlas-data-grid__resizer'), btns: !!sel.querySelector('.atlas-data-grid__resize-buttons'), attr: sel.hasAttribute('data-atlas-resizable') } : null;
+      const b = sortable.getBoundingClientRect();
+      const rz = sortable.querySelector('.atlas-data-grid__resizer').getBoundingClientRect();
+      return { selControls, point: { x: b.x + 40, y: b.y + b.height / 2 }, resizer: { x: rz.x + rz.width / 2, y: rz.y + rz.height / 2 } };
+    });
+    if (!prep279.selControls || prep279.selControls.resizer || prep279.selControls.btns || prep279.selControls.attr) { failures += 1; console.log('FAIL dg-select-279 ' + th279 + ': ' + JSON.stringify(prep279.selControls)); }
+    await page.mouse.move(prep279.point.x, prep279.point.y);
+    await page.waitForTimeout(150);
+    const hov279 = await page.evaluate(() => {
+      const th = document.querySelector('atlas-data-grid thead th[data-atlas-sortable]');
+      const c = getComputedStyle(th);
+      const btns = th.querySelector('.atlas-data-grid__resize-buttons');
+      const grip = th.querySelector('.atlas-data-grid__resizer');
+      const arrow = getComputedStyle(th, '::after');
+      return { hovered: th.matches(':hover'), bg: c.backgroundColor, color: c.color, btns: btns ? getComputedStyle(btns).display : 'none', grip: grip ? getComputedStyle(grip, '::before').opacity : null, arrow: arrow.content !== 'none' && parseFloat(arrow.inlineSize) > 0 };
+    });
+    if (!hov279.hovered || hov279.btns !== 'none' || hov279.grip !== '1' || !hov279.arrow) { failures += 1; console.log('FAIL dg-hover-279 ' + th279 + ': ' + JSON.stringify(hov279)); }
+    const p279 = await page.evaluate(() => { const sel = document.querySelector('atlas-data-grid thead th.atlas-data-grid__select-cell'); const b = sel.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; });
+    await page.mouse.move(p279.x, p279.y);
+    await page.waitForTimeout(120);
+    const hov279b = await page.evaluate(() => { const sel = document.querySelector('atlas-data-grid thead th.atlas-data-grid__select-cell'); const c = getComputedStyle(sel); return { bg: c.backgroundColor, color: c.color, hovered: sel.matches(':hover') }; });
+    await page.mouse.move(prep279.resizer.x, prep279.resizer.y);
+    await page.waitForTimeout(120);
+    const res279 = await page.evaluate(() => { const th = document.querySelector('atlas-data-grid thead th[data-atlas-sortable]'); const b = th.querySelector('.atlas-data-grid__resize-buttons'); return { btns: b ? getComputedStyle(b).display : 'none', gripHover: th.querySelector('.atlas-data-grid__resizer').matches(':hover') }; });
+    if (hov279b.hovered && (hov279b.bg !== hov279.bg || hov279b.color !== hov279.color)) { failures += 1; console.log('FAIL dg-hover-cell-279 ' + th279 + ': ' + JSON.stringify({ sortable: hov279, select: hov279b })); }
+    if (res279.btns === 'none' || !res279.gripHover) { failures += 1; console.log('FAIL dg-resize-279 ' + th279 + ': ' + JSON.stringify(res279)); }
+  }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

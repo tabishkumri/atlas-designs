@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "row-actions",
- "atlas": "2.78",
+ "atlas": "2.79",
  "status": "stable",
  "root": {
   "selector": ".atlas-row-actions",
