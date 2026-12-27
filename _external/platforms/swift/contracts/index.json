@@ -1,7 +1,7 @@
 {
  "$contract": "atlas.native-contract-index/1",
  "platform": "swift",
- "atlas": "2.55",
+ "atlas": "2.56",
  "count": 116,
  "tokens": "_external/platforms/swift/AtlasTokens.swift",
  "schema": "_external/platforms/swift/contracts/schema.json",

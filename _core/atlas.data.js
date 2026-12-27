@@ -37906,6 +37906,11 @@ window.ATLAS_DATA = {
    "version": "2.55",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.55: component review fixes for hero (116 of 116). Nine new component tokens replace every role read on the default and inverse surfaces (the inverse fill, text, overline, lead and rule, plus the lead ink, the metrics rule and both focus rings); the title and metric values read the root text token; the lead paragraph moves from heading-h5 to body-large with its leading; states read as prose and name the surface focus ring; the WCAG list gains 2.4.7; the section is named by aria-label or aria-labelledby with both seeded as props; an inverse-surface example is added."
+  },
+  {
+   "version": "2.56",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.56: the docs site is redesigned as a live surface. A sticky flat top bar with a pill nav switch, a search field and the preview settings replaces the ruled masthead; the Overview opens with a live component tray (Button, Text field, Select, Switch, Tabs, light and dark) that mounts the real example markup, then quiet typographic sections; pages lose the vertical eyebrow rail, numbered section pills, paper-dot stage and window chrome for hairlines, flat stages and one accent; tokens, components and contracts are unchanged."
   }
  ],
  "colorPalettes": {

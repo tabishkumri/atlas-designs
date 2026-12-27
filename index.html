@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="2.55">
+<meta name="atlas-version" content="2.56">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.55",
+  "version": "2.56",
   "url": "https://atlas-designs.netlify.app/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.netlify.app/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.73.0"
+  "version": "2.56"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,9 +54,15 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  body { margin: 0; min-block-size: 100vh; display: flex; flex-direction: column; background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); }
-  /* 1.62.0: docs-chrome Font switch. The exported token default stays Inter: data-font on <html> overrides only the
-     body and UI typography role families of this site, and previews of real Atlas markup keep the token default. */
+  /* Atlas Design site, release 2.56 "live surface": flat canvas, hairline structure, one accent.
+     Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
+     forced colours and reduced motion all follow the token layer. */
+
+  :root { --ds-top-h: 3.5rem; }
+  body { margin: 0; min-block-size: 100vh; display: flex; flex-direction: column; background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); font-family: var(--atlas-typography-body-base-family); font-size: var(--atlas-typography-body-base-size); line-height: var(--atlas-typography-body-base-leading); }
+
+  /* Docs chrome font switch. The exported token default stays the token families; data-font on <html>
+     swaps only the site's body and UI family, and previews of real Atlas markup keep the token default. */
   html[data-font="abeezee"] {
     --atlas-typography-body-xlarge-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-body-large-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
@@ -64,12 +70,9 @@
     --atlas-typography-body-small-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-label-large-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-label-medium-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
-    --atlas-typography-label-medium-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
-    --atlas-typography-body-small-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-overline-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-stat-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-quote-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
-    --atlas-typography-body-small-family: 'ABeeZee', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
   }
   html[data-font="inter"] {
     --atlas-typography-body-xlarge-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
@@ -78,44 +81,38 @@
     --atlas-typography-body-small-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-label-large-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-label-medium-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
-    --atlas-typography-label-medium-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
-    --atlas-typography-body-small-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-overline-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-stat-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-quote-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
-    --atlas-typography-body-small-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
   }
-  .ds-preview, .ds-ov-preview, .ds-token-demo {
+  .ds-preview, .ds-token-demo, .ds-tray-stage {
     --atlas-typography-body-xlarge-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-body-large-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-body-base-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-body-small-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-label-large-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-label-medium-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
-    --atlas-typography-label-medium-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
-    --atlas-typography-body-small-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-overline-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-stat-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
     --atlas-typography-quote-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
-    --atlas-typography-body-small-family: 'Inter', ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', 'Tahoma', 'Helvetica Neue', 'Arial', sans-serif;
   }
 
-  /* 1.62.0: the header sits on the page canvas: no sticky bar, no separate surface colour, no border or shadow band.
-     Visible primary links, an inline search with a results popover and the preview settings up front. */
+  /* Top bar: one sticky row on a flat canvas, hairline underneath, a pill nav switch and the controls. */
+  /* 1.62.0 shell rule, kept in 2.56: the header sits on the page canvas: no sticky bar, no surface colour, no border or shadow band. */
   .ds-top { position: static; background: transparent; color: var(--atlas-color-text-primary); }
-  .ds-top-inner { max-inline-size: 90rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px12); padding: var(--atlas-density-space-px20) var(--atlas-density-space-px32) var(--atlas-density-space-px12); }
+  .ds-top-inner { max-inline-size: 84rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px12); padding: var(--atlas-density-space-px20) var(--atlas-density-space-px32) var(--atlas-density-space-px12); }
   .ds-brand { display: inline-flex; align-items: center; gap: var(--atlas-density-space-px8); min-block-size: var(--atlas-size-icon-xl); color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-top a.ds-brand, .ds-top a.ds-brand:visited, .ds-top a.ds-brand:hover { color: var(--atlas-color-text-primary); text-decoration: none; }
-  .ds-brand-mark { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); border: var(--atlas-border-default) solid var(--atlas-color-border-brand); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-brand-subtle); color: var(--atlas-color-text-brand); }
+  .ds-brand-mark { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); border-radius: var(--atlas-radius-control); background: var(--atlas-color-action-primary-bg); color: var(--atlas-color-action-primary-text); }
   .ds-brand-mark svg { display: block; }
-  .ds-brand b { font-weight: 400; font-size: var(--atlas-typography-quote-size); letter-spacing: var(--atlas-typography-stat-tracking); color: var(--atlas-color-text-primary); }
-  .ds-main:focus { outline: none; }
-  .ds-brand small { color: var(--atlas-color-text-tertiary); padding-inline-start: var(--atlas-density-space-px4); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
-  .ds-nav { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4); min-inline-size: 0; }
-  .ds-nav-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--atlas-density-space-px8); border-radius: var(--atlas-radius-pill); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); white-space: nowrap; }
+  .ds-brand b { font-family: var(--atlas-typography-body-large-family); font-weight: var(--atlas-typography-heading-h6-weight); font-size: var(--atlas-typography-body-large-size); line-height: var(--atlas-typography-body-large-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); }
+  .ds-brand small { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); font-variant-numeric: tabular-nums; }
+  .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px2); padding: var(--atlas-density-space-px2); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); min-inline-size: 0; }
+  .ds-nav-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--atlas-density-space-px12); border-radius: var(--atlas-radius-pill); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); font-weight: var(--atlas-typography-label-medium-weight); white-space: nowrap; }
   .ds-nav-link:hover { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-hover); }
   .ds-nav-link[aria-current="page"] { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-selected); }
-  .ds-search { position: relative; flex: 1 1 8rem; min-inline-size: 7rem; max-inline-size: 16rem; margin-inline-start: auto; }
+  .ds-top a:focus-visible, .ds-top button:focus-visible, .ds-prefs :focus-visible, .ds-search :focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-density-space-px2); border-radius: var(--atlas-radius-inner); }
+  .ds-search { position: relative; flex: 1 1 10rem; min-inline-size: 7rem; max-inline-size: 18rem; margin-inline-start: auto; }
   .ds-search .atlas-text-field { inline-size: 100%; box-sizing: border-box; }
   .ds-search-results { position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--atlas-density-space-px4)); z-index: var(--atlas-layer-dropdown); max-block-size: min(24rem, 60vh); overflow: auto; padding: var(--atlas-density-space-px8); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); box-shadow: var(--atlas-elevation-3); }
   .ds-search-results[hidden] { display: none; }
@@ -125,23 +122,93 @@
   .ds-search-item:hover, .ds-search-item:focus-visible { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); }
   .ds-search-kind { flex: none; color: var(--atlas-color-text-tertiary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
   .ds-search-empty { margin: 0; padding-block: var(--atlas-density-space-px4); padding-inline: var(--atlas-density-space-px8); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
-  .ds-prefs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px8); }
-  .ds-prefs label { display: flex; align-items: center; gap: var(--atlas-density-space-px4); font-size: var(--atlas-typography-body-small-size); color: var(--atlas-color-text-secondary); }
-  .ds-main { flex: 1 1 auto; padding: var(--atlas-density-space-px32) var(--atlas-density-space-px32) var(--atlas-density-space-px64); min-inline-size: 0; box-sizing: border-box; }
-  /* Long paths and tokens in prose wrap instead of pushing the page sideways at 320px. */
+  .ds-prefs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px12); }
+  .ds-prefs label { display: flex; align-items: center; gap: var(--atlas-density-space-px4); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-color-text-secondary); }
+
+  /* Page column. */
+  .ds-main { flex: 1 1 auto; inline-size: 100%; max-inline-size: 84rem; margin-inline: auto; padding: var(--atlas-density-space-px40) var(--atlas-density-space-px32) var(--atlas-density-space-px80); min-inline-size: 0; box-sizing: border-box; counter-reset: ds-ex; }
+  .ds-main:focus { outline: none; }
   .ds-main :where(p, li, dd, dt, td, th, figcaption) { overflow-wrap: anywhere; }
-  .ds-crumb { margin: 0 0 var(--atlas-density-space-px12); }
-  .ds-foot { border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
-  .ds-foot-inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px24); padding: var(--atlas-density-space-px16) var(--atlas-density-space-px24); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
-  .ds-foot p { margin: 0; }
-  .ds-foot-links { display: flex; flex-wrap: wrap; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px16); margin-inline-start: auto; }
-  .ds-foot-links a { color: var(--atlas-color-text-link); }
-  .ds-foot-links a:hover { color: var(--atlas-color-text-link-hover); }
   .ds-main h1 { margin: 0 0 var(--atlas-density-space-px8); }
-  /* Preview scaffolding. These classes exist only in this documentation browser, so an example that needs a
-     positioned stage, a visible box or a narrower column shows it without an inline style. They are not Atlas
-     classes: drop the wrapper when you copy an example into an app. */
-  .ds-box { border: var(--atlas-border-default) dashed var(--atlas-color-border-strong); background: var(--atlas-color-bg-surface); }
+  .ds-main > p { margin-block: 0 var(--atlas-density-space-px16); }
+  .ds-main > p, .ds-main > ul, .ds-main > ol { max-inline-size: 76ch; }
+  .ds-main > h2 { margin-block: var(--atlas-density-space-px40) var(--atlas-density-space-px16); padding-block-start: var(--atlas-density-space-px20); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); font-family: var(--atlas-typography-heading-h4-family); font-size: var(--atlas-typography-heading-h4-size); line-height: var(--atlas-typography-heading-h4-leading); letter-spacing: var(--atlas-typography-heading-h4-tracking); font-weight: var(--atlas-typography-heading-h4-weight); scroll-margin-block-start: calc(var(--ds-top-h) + var(--atlas-density-space-px16)); }
+  .ds-main > h3 { margin-block: var(--atlas-density-space-px24) var(--atlas-density-space-px12); scroll-margin-block-start: calc(var(--ds-top-h) + var(--atlas-density-space-px16)); }
+  .ds-sec-sub { margin: 0 0 var(--atlas-density-space-px16); max-inline-size: var(--atlas-container-prose); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-quote-leading); }
+  .ds-lead { color: var(--atlas-color-text-secondary); max-inline-size: 62ch; font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-quote-leading); margin: 0 0 var(--atlas-density-space-px24); }
+  .ds-crumb { margin: 0 0 var(--atlas-density-space-px16); }
+
+  /* Page head: eyebrow, title, lead, meta chips. No rails, no counters. */
+  .ds-page-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--atlas-density-space-px12); margin-block-end: var(--atlas-density-space-px32); min-inline-size: 0; }
+  .ds-page-head > * { max-inline-size: 100%; }
+  .ds-page-head .atlas-type-overline { margin: 0; color: var(--atlas-color-text-brand); }
+  .ds-page-head h1 { margin: 0; font-family: var(--atlas-typography-display-large-family); font-size: var(--atlas-typography-display-large-size); line-height: var(--atlas-typography-display-large-leading); letter-spacing: var(--atlas-typography-display-large-tracking); font-weight: var(--atlas-typography-display-large-weight); text-wrap: balance; }
+  .ds-page-head .ds-lead { margin: 0; }
+  .ds-page-head .ds-meta { margin: var(--atlas-density-space-px4) 0 0; }
+  .ds-page-head .ds-builtfrom { margin: var(--atlas-density-space-px4) 0 0; }
+  .ds-meta { display: flex; flex-wrap: wrap; gap: var(--atlas-density-space-px8); margin-block-end: var(--atlas-density-space-px16); }
+  .ds-meta .atlas-badge { max-inline-size: 100%; }
+
+  /* On this page. */
+  .ds-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px16); margin: var(--atlas-density-space-px24) 0; padding: 0 0 var(--atlas-density-space-px12); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-toc-label { font-size: var(--atlas-typography-body-small-size); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
+  .ds-toc-list { display: flex; flex-wrap: wrap; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px16); margin: 0; padding: 0; list-style: none; }
+  .ds-toc-link { min-inline-size: var(--atlas-size-icon-lg); display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); border: 0; background: none; padding: 0; font: inherit; font-size: var(--atlas-typography-body-small-size); color: var(--atlas-color-text-secondary); cursor: pointer; text-align: start; }
+  .ds-toc-link:hover { color: var(--atlas-color-text-link); }
+  .ds-toc-link:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-default) * -1); }
+
+  /* Surfaces, link grids and columns. */
+  .ds-card { background: var(--atlas-color-bg-surface); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-surface); padding: var(--atlas-density-space-px20); }
+  .ds-card > :first-child { margin-block-start: 0; }
+  .ds-card > :last-child { margin-block-end: 0; }
+  .ds-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--atlas-density-space-px12); }
+  .ds-links a { display: block; block-size: 100%; text-decoration: none; color: inherit; border-radius: var(--atlas-radius-surface); }
+  .ds-links a:hover .ds-card { border-color: var(--atlas-color-border-strong); }
+  .ds-links a:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-density-space-px2); }
+  .ds-links .ds-card { display: flex; flex-direction: column; gap: var(--atlas-density-space-px4); block-size: 100%; }
+  .ds-links .ds-card p { margin: 0; }
+  .ds-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--atlas-density-space-px12); }
+  .ds-cols > * { min-inline-size: 0; }
+
+  /* Tables. */
+  .ds-main .atlas-table-wrap { margin-block-end: var(--atlas-density-space-px24); border-color: var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); }
+  .ds-main .atlas-table tbody tr:hover { background: var(--atlas-color-bg-hover); }
+  .ds-main .atlas-table[data-foundation] { table-layout: fixed; inline-size: 100%; }
+  .ds-main .atlas-table[data-foundation] th, .ds-main .atlas-table[data-foundation] td { vertical-align: middle; }
+  .ds-main .atlas-table[data-foundation] th:first-child, .ds-main .atlas-table[data-foundation] td:first-child { inline-size: 20%; }
+  .ds-main .atlas-table[data-foundation] th:not(:first-child):not(:last-child), .ds-main .atlas-table[data-foundation] td:not(:first-child):not(:last-child) { inline-size: 9%; }
+  .ds-main .atlas-table__caption, .ds-main .atlas-table > caption { inline-size: 100%; box-sizing: border-box; }
+  .ds-main td, .ds-main th { vertical-align: top; }
+  .ds-main td .atlas-button { white-space: nowrap; }
+  .ds-scroll { overflow-x: auto; }
+  .ds-scroll > table { min-inline-size: 34rem; }
+
+  /* Example windows: a thin frame, the live stage on canvas, the code bar attached underneath. */
+  .ds-example { counter-increment: ds-ex; margin: 0 0 var(--atlas-density-space-px20); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); overflow: hidden; }
+  .ds-example:hover { border-color: var(--atlas-color-border-default); }
+  .ds-ex-head { display: flex; align-items: center; gap: var(--atlas-density-space-px12); padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
+  .ds-ex-head h3 { margin: 0; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-code-base-tracking); color: var(--atlas-color-text-primary); }
+  .ds-ex-num { flex: none; color: var(--atlas-color-text-tertiary); font-family: var(--atlas-typography-code-base-family); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .ds-ex-num::before { content: counter(ds-ex, decimal-leading-zero) / ""; }
+  .ds-preview { padding: var(--atlas-density-space-px32) var(--atlas-density-space-px24); background: var(--atlas-color-bg-canvas); border: 0; border-radius: 0; overflow: auto; }
+  .ds-preview:has(> .atlas-skip-link) { position: relative; contain: layout; } /* keeps the fixed skip link inside its preview */
+  .ds-codebar { display: flex; justify-content: space-between; align-items: center; gap: var(--atlas-density-space-px8); padding: var(--atlas-density-space-px8) var(--atlas-density-space-px16); border: 0; border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: 0; background: var(--atlas-color-bg-surface-sunken); }
+  .ds-codebar details { flex: 1; min-width: 0; }
+  .ds-codebar summary { cursor: pointer; color: var(--atlas-color-text-link); font-size: var(--atlas-typography-body-small-size); padding: var(--atlas-density-space-px4) 0; }
+  .ds-codebar summary:hover { color: var(--atlas-color-text-link-hover); }
+  .ds-codebar pre { margin: var(--atlas-density-space-px8) 0 0; max-height: 24rem; overflow: auto; border-radius: var(--atlas-radius-control); }
+  .ds-code-lang { font-size: var(--atlas-typography-body-small-size); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
+  .ds-codeblock { position: relative; margin-block: var(--atlas-density-space-px16); }
+  .ds-codeblock pre { margin-block: 0; border-radius: var(--atlas-radius-control); }
+  .ds-codeblock-copy { position: absolute; inset-block-start: var(--atlas-density-space-px8); inset-inline-end: var(--atlas-density-space-px8); }
+  .ds-main .ds-codeblock .atlas-code { padding-inline-end: var(--atlas-density-space-px64); }
+  .ds-main > pre.atlas-code { margin-block: var(--atlas-density-space-px16); border-radius: var(--atlas-radius-control); }
+  .atlas-button[data-copied] { border-color: var(--atlas-color-status-success-border); }
+
+  /* Preview scaffolding for examples. These classes exist only in this documentation browser, so an
+     example that needs a positioned stage, a visible box or a narrower column shows it without an
+     inline style. They are not Atlas classes: drop the wrapper when you copy an example into an app. */
+  .ds-box { inline-size: 4rem; block-size: 4rem; background: var(--atlas-color-bg-brand-subtle); border: var(--atlas-border-emphasis) solid var(--atlas-color-border-brand); }
   .ds-stage { position: relative; overflow: hidden; }
   .ds-stage[data-row] { display: flex; }
   .ds-stage[data-scroll] { overflow: auto; }
@@ -159,20 +226,11 @@
   .ds-narrow-wide { max-inline-size: 40rem; }
   .ds-flush { margin-block: 0; }
   .ds-card-pad { padding: var(--atlas-density-space-px16) var(--atlas-density-control-padding-x) var(--atlas-density-space-px8); }
-  /* Documentation tables: below tablet they scroll rather than squeezing words into six-line columns. */
   .ds-notice { margin: 0 0 var(--atlas-density-space-px16); padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); border: var(--atlas-border-default) solid var(--atlas-color-status-warning-border); border-radius: var(--atlas-radius-control); background: var(--atlas-color-status-warning-bg); color: var(--atlas-color-status-warning-text); }
   .ds-notice p { margin: 0; }
-  .ds-scroll { overflow-x: auto; }
-  .ds-scroll > table { min-inline-size: 34rem; }
-  .ds-main .atlas-table__caption, .ds-main .atlas-table > caption { inline-size: 100%; box-sizing: border-box; }
-  /* Documentation scaffolding, not the system: a plain link in a cluster keeps the 24px target, and the
-     rule sits in :where() so its specificity is zero and any component rule outranks it. An anchor that
-     carries .atlas-button is a button and is left alone, which is why an anchor button and a real button
-     measure the same height in a preview. */
+
+  /* Small helpers used by token and foundation pages. */
   :where(.ds-main) :where(.atlas-cluster a:not(.atlas-button)) { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); }
-  .ds-lead { color: var(--atlas-color-text-secondary); max-inline-size: var(--atlas-container-prose); font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-stat-leading); margin: 0 0 var(--atlas-density-space-px24); }
-  /* Restore the original heading size when a preview copy is demoted to keep one h1 per page.
-     Inside atlas.base so component classes in atlas.components still win. */
   @layer atlas.base {
     :where(.ds-preview) :where([data-ds-h="1"]) { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-stat-leading); letter-spacing: var(--atlas-typography-stat-tracking); }
     :where(.ds-preview) :where([data-ds-h="2"]) { font-size: var(--atlas-typography-stat-size); line-height: var(--atlas-typography-stat-leading); letter-spacing: var(--atlas-typography-stat-tracking); }
@@ -181,8 +239,6 @@
     :where(.ds-preview) :where([data-ds-h="5"]) { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-code-base-tracking); }
     :where(.ds-preview) :where([data-ds-h="6"]) { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-body-small-tracking); }
   }
-  .ds-main > h2 { margin: var(--atlas-density-space-px40) 0 var(--atlas-density-space-px12); }
-  .ds-main > h3 { margin: var(--atlas-density-space-px24) 0 var(--atlas-density-space-px8); }
   .ds-sw { display: inline-block; inline-size: 2.25rem; block-size: 1.5rem; border-radius: var(--atlas-radius-small); border: var(--atlas-border-default) solid var(--atlas-color-border-default); vertical-align: middle; }
   .ds-pair { display: inline-flex; gap: var(--atlas-density-space-px4); }
   .ds-pair > span { display: inline-flex; }
@@ -193,31 +249,14 @@
   .ds-chip p { margin: 0; padding: var(--atlas-density-space-px4) var(--atlas-density-space-px8); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-color-text-secondary); display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--atlas-density-space-px4); }
   .ds-chip-value { flex-basis: 100%; color: var(--atlas-color-text-tertiary); }
   .ds-bar { block-size: var(--atlas-density-space-px12); background: var(--atlas-color-action-primary-bg); border-radius: var(--atlas-radius-small); }
-  .ds-box { inline-size: 4rem; block-size: 4rem; background: var(--atlas-color-bg-brand-subtle); border: var(--atlas-border-emphasis) solid var(--atlas-color-border-brand); }
   .ds-elev { block-size: 4rem; border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); }
-  .ds-card { background: var(--atlas-color-bg-surface); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); padding: var(--atlas-density-space-px20); }
-  .ds-preview { padding: var(--atlas-density-space-px24); background: var(--atlas-color-bg-canvas); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface) var(--atlas-radius-surface) 0 0; overflow: auto; }
-  .ds-example { margin: 0 0 var(--atlas-density-space-px24); }
-  .ds-preview:has(> .atlas-skip-link) { position: relative; contain: layout; } /* keeps the fixed skip link inside its preview */
-  .ds-example h3 { margin: 0 0 var(--atlas-density-space-px8); }
-  .ds-codebar { display: flex; justify-content: space-between; align-items: center; gap: var(--atlas-density-space-px8); padding: var(--atlas-density-space-px8) var(--atlas-density-space-px12); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-block-start: 0; border-radius: 0 0 var(--atlas-radius-surface) var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); }
-  .ds-codebar details { flex: 1; min-width: 0; }
-  .ds-codebar summary { cursor: pointer; color: var(--atlas-color-text-link); font-size: var(--atlas-typography-body-small-size); }
-  .ds-codebar pre { margin: var(--atlas-density-space-px8) 0 0; max-height: 24rem; overflow: auto; }
-  .ds-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--atlas-density-space-px12); margin-block: var(--atlas-density-space-px24); }
-  .ds-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--atlas-density-space-px12); }
-  .ds-links a { display: block; text-decoration: none; color: inherit; }
-  .ds-links a:hover .ds-card { border-color: var(--atlas-color-border-strong); }
-  .ds-meta { display: flex; flex-wrap: wrap; gap: var(--atlas-density-space-px8); margin-block-end: var(--atlas-density-space-px16); }
-  .ds-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--atlas-density-space-px16); }
-  .ds-main .atlas-table-wrap { margin-block-end: var(--atlas-density-space-px16); }
-  .ds-main td, .ds-main th { vertical-align: top; }
   .ds-toast { position: fixed; inset-block-end: var(--atlas-density-space-px24); inset-inline-start: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: var(--atlas-density-space-px12); max-inline-size: min(30rem, calc(100vw - 2rem)); background: var(--atlas-color-bg-inverse); color: var(--atlas-color-text-inverse); padding: var(--atlas-density-space-px8) var(--atlas-density-space-px16); border-radius: var(--atlas-radius-control); font-size: var(--atlas-typography-body-small-size); text-align: start; opacity: 0; transition: opacity var(--atlas-motion-duration-base); pointer-events: none; }
   .ds-toast[data-show] { opacity: 1; }
+  .ds-toast-action { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; pointer-events: auto; }
   .ds-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--atlas-density-space-px8); margin-block: var(--atlas-density-space-px16) var(--atlas-density-space-px24); overflow-wrap: anywhere; }
-  .ds-flow > .ds-card { flex: 1 1 9rem; min-inline-size: 0; padding: var(--atlas-density-space-px16); }
+  .ds-flow > .ds-card { flex: 1 1 10rem; min-inline-size: 0; padding: var(--atlas-density-space-px16); }
   .ds-flow > .ds-arrow { align-self: center; color: var(--atlas-color-text-tertiary); }
-  .ds-big { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-stat-leading); color: var(--atlas-color-text-brand); margin: 0; }
+  .ds-big { font-family: var(--atlas-typography-stat-family); font-size: var(--atlas-typography-stat-size); line-height: var(--atlas-typography-stat-leading); letter-spacing: var(--atlas-typography-stat-tracking); color: var(--atlas-color-text-brand); margin: var(--atlas-density-space-px4) 0; }
   .ds-tree { list-style: none; margin: 0 0 var(--atlas-density-space-px32); padding: 0; display: grid; gap: var(--atlas-density-space-px8); }
   .ds-tree li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--atlas-density-space-px12); }
   .ds-tree .ds-q { background: var(--atlas-color-bg-surface); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); }
@@ -234,327 +273,111 @@
   .ds-dd > div[data-kind="dont"] .ds-dd-head { background: var(--atlas-color-status-danger-bg); color: var(--atlas-color-status-danger-text); }
   .ds-dd .ds-dd-prev { padding: var(--atlas-density-space-px16); }
   .ds-dd pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .ds-main td .atlas-button { white-space: nowrap; }
   .ds-dd pre { margin: 0; border-radius: 0; max-height: 16rem; overflow: auto; }
   .ds-ratio[data-pass="false"] { color: var(--atlas-color-text-required); }
-  @media (max-width: 900px) { .ds-tree li { grid-template-columns: 1fr; } .ds-main { padding: var(--atlas-density-space-px20); } }
-  /* ---- 1.38.0 usability and layout pass (heuristic evaluation) ---- */
-  :root { --ds-top-h: 3.5rem; }
+  .ds-empty { padding: var(--atlas-density-space-px8) 0; }
+  .ds-empty p { margin: 0; }
+  .ds-linkbtn { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); border: 0; background: none; padding: 0; color: var(--atlas-color-text-link); font: inherit; text-decoration: underline; cursor: pointer; }
+  .ds-linkbtn:hover { color: var(--atlas-color-text-link-hover); }
+  .ds-linkbtn:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-default) * -1); }
+  .ds-filter-status { margin: var(--atlas-density-space-px4) 0 0; min-block-size: 1.1em; font-size: var(--atlas-typography-body-small-size); color: var(--atlas-color-text-tertiary); }
+  .ds-filter-status:empty { display: none; }
+  .ds-filter-hint { margin: var(--atlas-density-space-px8) 0 var(--atlas-density-space-px4); font-size: var(--atlas-typography-body-small-size); color: var(--atlas-color-text-tertiary); }
+  .ds-summary-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8); margin: 0 0 var(--atlas-density-space-px16); }
   .ds-progress { position: fixed; inset-block-start: 0; inset-inline: 0; block-size: 2px; z-index: var(--atlas-layer-modal); background: var(--atlas-color-action-primary-bg); transform: scaleX(0); transform-origin: left center; opacity: 0; pointer-events: none; }
   .ds-progress[data-run] { animation: ds-progress-run 480ms var(--atlas-motion-easing-standard); }
   @keyframes ds-progress-run { 0% { transform: scaleX(0.08); opacity: 0; } 35% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .ds-progress { display: none; } }
-  .ds-main:focus, .ds-main [tabindex="-1"]:focus { outline: none; }
-  .ds-main > h2 { margin: var(--atlas-density-space-px32) 0 var(--atlas-density-space-px12); padding-block-start: var(--atlas-density-space-px24); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-stat-leading); letter-spacing: var(--atlas-typography-code-base-tracking); scroll-margin-block-start: calc(var(--ds-top-h) + var(--atlas-density-space-px16)); }
-  .ds-main > h3 { scroll-margin-block-start: calc(var(--ds-top-h) + var(--atlas-density-space-px16)); }
-  .ds-main > p, .ds-main > ol, .ds-main > ul { max-inline-size: var(--atlas-container-prose); }
-  :where(.ds-main > p, .ds-main > ol > li, .ds-main > ul > li) { font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-quote-leading); }
-  .ds-hero { margin-block-end: var(--atlas-density-space-px24); }
-  .ds-hero .ds-lead { margin-block-end: var(--atlas-density-space-px20); }
+
+  /* Overview: the hero is a statement, the tray is working Atlas markup, the rest is quiet type. */
+  .ds-hero { padding-block: var(--atlas-density-space-px16) 0; margin-block-end: var(--atlas-density-space-px16); }
+  .ds-hero > * { min-inline-size: 0; max-inline-size: 100%; }
+  .ds-hero h1 { margin: var(--atlas-density-space-px8) 0; font-family: var(--atlas-typography-display-large-family); font-size: var(--atlas-typography-display-large-size); line-height: var(--atlas-typography-display-large-leading); letter-spacing: var(--atlas-typography-display-large-tracking); font-weight: var(--atlas-typography-display-large-weight); text-wrap: balance; }
+  .ds-hero .ds-lead { margin: 0 0 var(--atlas-density-space-px16); max-inline-size: 58ch; }
   .ds-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px12); margin-block-end: var(--atlas-density-space-px16); }
-  .ds-hero-note { margin: 0; color: var(--atlas-color-text-secondary); max-inline-size: var(--atlas-container-prose); }
-  .ds-hero .ds-stats { margin-block: var(--atlas-density-space-px24) var(--atlas-density-space-px16); }
-  .ds-stats .atlas-stat { min-inline-size: 0; }
-  @media (max-width: 1100px) { .ds-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 620px) { .ds-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .ds-filter-status { margin: var(--atlas-density-space-px4) 0 0; min-block-size: 1.1em; font-size: var(--atlas-typography-body-small-size); color: var(--atlas-color-text-tertiary); }
-  .ds-filter-status:empty { display: none; }
-  .ds-filter-hint { margin: var(--atlas-density-space-px4) 0 var(--atlas-density-space-px8); font-size: var(--atlas-typography-body-small-size); color: var(--atlas-color-text-tertiary); }
-  .ds-linkbtn { border: 0; background: none; padding: 0; color: var(--atlas-color-text-link); font: inherit; text-decoration: underline; cursor: pointer; }
-  .ds-linkbtn:hover { color: var(--atlas-color-text-link-hover); }
-  .ds-empty { padding: var(--atlas-density-space-px8) 0; }
-  .ds-empty p { margin: 0; }
-  .ds-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px16); margin: 0 0 var(--atlas-density-space-px24); padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); }
-  .ds-toc-label { font-size: var(--atlas-typography-body-small-size); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
-  .ds-toc-list { display: flex; flex-wrap: wrap; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px16); margin: 0; padding: 0; list-style: none; }
-  .ds-toc-link { min-inline-size: var(--atlas-size-icon-lg); display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); border: 0; background: none; padding: 0; font: inherit; font-size: var(--atlas-typography-body-small-size); color: var(--atlas-color-text-link); cursor: pointer; text-align: start; }
-  .ds-toc-link:hover { color: var(--atlas-color-text-link-hover); text-decoration: underline; }
-  .ds-toast-action { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; pointer-events: auto; }
-  .ds-example { margin: 0 0 var(--atlas-density-space-px32); }
-  .ds-codebar summary { padding: var(--atlas-density-space-px4) 0; }
-  .ds-codebar details summary:hover { color: var(--atlas-color-text-link-hover); }
-  .ds-code-lang { font-size: var(--atlas-typography-body-small-size); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
-  .ds-codeblock { position: relative; margin-block: var(--atlas-density-space-px16); }
-  .ds-codeblock pre { margin-block: 0; }
-  .ds-codeblock-copy { position: absolute; inset-block-start: var(--atlas-density-space-px8); inset-inline-end: var(--atlas-density-space-px8); }
-  .ds-main .ds-codeblock .atlas-code { padding-inline-end: var(--atlas-density-space-px64); }
-  .atlas-button[data-copied] { border-color: var(--atlas-color-status-success-border); }
-  .ds-summary-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8); margin: 0 0 var(--atlas-density-space-px16); }
-  @media (max-width: 900px) {
-    .ds-main { padding: var(--atlas-density-space-px20) var(--atlas-density-space-px16) var(--atlas-density-space-px48); }
-    .ds-main > h2, .ds-main > h3 { scroll-margin-block-start: calc(var(--ds-top-h) + var(--atlas-density-space-px16)); }
-  }
-  @media (max-width: 640px) {
-    .ds-top-inner { padding-block-start: var(--atlas-density-space-px16); padding-inline: var(--atlas-density-space-px16); gap: var(--atlas-density-space-px8) var(--atlas-density-space-px12); }
-    .ds-brand { order: 1; flex: 1 1 100%; }
-    .ds-search { order: 2; flex: 1 1 100%; max-inline-size: none; margin-inline-start: 0; }
-    .ds-nav { order: 3; flex: 1 1 100%; }
-    .ds-prefs { order: 4; flex: 1 1 100%; margin-inline-start: 0; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px12); }
-    .ds-prefs label { gap: var(--atlas-density-space-px4); font-size: var(--atlas-typography-body-small-size); }
-    .ds-nav-link { padding-inline: var(--atlas-density-space-px8); }
-    .ds-preview { padding: var(--atlas-density-space-px16); }
-  }
+  .ds-hero-note { margin: 0; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-quote-leading); max-inline-size: 62ch; }
+  .ds-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: var(--atlas-density-space-px24) 0 0; border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-stats .atlas-stat { min-inline-size: 0; padding: var(--atlas-density-space-px16) var(--atlas-density-space-px20); border-radius: 0; border-inline-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-stats .atlas-stat:first-child { border-inline-start: 0; padding-inline-start: 0; }
+  .ds-stats .atlas-stat__value { font-variant-numeric: tabular-nums; }
 
-  /* 1.43.0: Overview landing, after Kigumi: centered hero, why grid, live preview tabs, two steps. */
-  .ds-ov-hero { text-align: center; display: flex; flex-direction: column; align-items: center; margin-block-end: var(--atlas-density-space-px8); padding-block: var(--atlas-density-space-px24) var(--atlas-density-space-px8); }
-  .ds-ov-hero > * { min-inline-size: 0; max-inline-size: 100%; }
-  .ds-ov-hero h1 { margin: 0 0 var(--atlas-density-space-px12); }
-  .ds-ov-hero .ds-lead { margin: 0 auto var(--atlas-density-space-px20); max-inline-size: 46rem; }
-  .ds-hero-actions.ds-ov-actions { justify-content: center; margin-block-end: var(--atlas-density-space-px16); }
-  .ds-ov-install { display: flex; flex-direction: column; align-items: center; gap: var(--atlas-density-space-px8); inline-size: 100%; max-inline-size: 46rem; }
-  .ds-ov-snippet { inline-size: 100%; max-inline-size: 44rem; min-inline-size: 0; margin-block: 0; }
-  .ds-ov-downloads { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px16); }
-  .ds-ov-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); max-inline-size: 46rem; inline-size: 100%; margin: var(--atlas-density-space-px24) auto 0; text-align: start; }
-  .ds-ov-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--atlas-density-space-px12); }
-  @media (max-width: 900px) { .ds-ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .ds-ov-grid { grid-template-columns: minmax(0, 1fr); } }
-  .ds-ov-card { display: grid; gap: var(--atlas-density-space-px4); align-content: start; padding: var(--atlas-density-space-px20); }
-  .ds-ov-card h3, .ds-ov-card p { margin: 0; }
-  .ds-ov-sub { margin-block: 0 var(--atlas-density-space-px16); max-inline-size: var(--atlas-container-prose); color: var(--atlas-color-text-secondary); }
-  .ds-ov-tabs { margin-block: var(--atlas-density-space-px16) var(--atlas-density-space-px8); }
-  .ds-ov-preview { padding: var(--atlas-density-space-px24); background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-surface); }
-  .ds-ov-sample { margin-inline: auto; max-inline-size: 30rem; }
-  .ds-ov-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--atlas-density-space-px12); margin: var(--atlas-density-space-px16) 0 var(--atlas-density-space-px16); padding: 0; list-style: none; }
-  .ds-ov-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--atlas-density-space-px8); align-content: start; min-inline-size: 0; padding: var(--atlas-density-space-px20); }
-  .ds-ov-step > * { min-inline-size: 0; max-inline-size: 100%; }
-  .ds-ov-step h3, .ds-ov-step p { margin: 0; }
-  .ds-ov-step .ds-codeblock { margin-block: auto 0; min-inline-size: 0; }
-  .ds-ov-step .ds-codeblock pre { max-inline-size: 100%; }
-  .ds-ov-more { margin-block: var(--atlas-density-space-px24) 0; color: var(--atlas-color-text-secondary); }
-  @media (prefers-reduced-motion: no-preference) {
-  }
-  @keyframes ds-ov-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-  @media (prefers-reduced-motion: reduce) {
-  }
-  @media (max-width: 640px) {
-    .ds-ov-preview { padding: var(--atlas-density-space-px16); }
-    .ds-ov-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
+  /* Live tray: pick a component, flip the theme, read the real markup. */
+  .ds-tray { margin-block: var(--atlas-density-space-px8) 0; border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-overlay); background: var(--atlas-color-bg-surface); overflow: hidden; }
+  .ds-tray-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px12); padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-tray-heading { margin: 0; margin-inline-end: auto; font-family: var(--atlas-typography-overline-family); font-size: var(--atlas-typography-overline-size); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); font-weight: var(--atlas-typography-overline-weight); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
+  .ds-tray-picks, .ds-tray-theme { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px4); }
+  .ds-tray-pick, .ds-tray-theme-btn { min-block-size: var(--atlas-size-control-md); padding-inline: var(--atlas-density-space-px12); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); cursor: pointer; }
+  .ds-tray-pick:hover, .ds-tray-theme-btn:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
+  .ds-tray-pick[aria-pressed="true"], .ds-tray-theme-btn[aria-pressed="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-selected); }
+  .ds-tray-pick:focus-visible, .ds-tray-theme-btn:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-density-space-px2); }
+  .ds-tray-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--atlas-density-space-px16); min-block-size: 9rem; padding: var(--atlas-density-space-px32) var(--atlas-density-space-px24); background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); overflow: auto; }
+  .ds-tray-stage > * { max-inline-size: 100%; min-inline-size: 0; }
+  .ds-tray-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px16); padding: var(--atlas-density-space-px8) var(--atlas-density-space-px16); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface-sunken); }
+  .ds-tray-meta { margin: 0; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .ds-tray-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); font-size: var(--atlas-typography-body-small-size); color: var(--atlas-color-text-link); }
+  .ds-tray-link:hover { color: var(--atlas-color-text-link-hover); }
+  .ds-tray-link:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-default) * -1); }
 
-  /* 1.45.0: one Kigumi-model design language across every page of the docs app.
-     The Overview set the rhythm; every route type now shares it: the same page header, section spacing and
-     type scale, surface and card treatment, table and code-block presentation, links and buttons, sidebar and
-     top bar states, and the same subtle motion with a reduced-motion fallback. Tokens and ds-* classes only. */
-  /* 1.52.0: pages run full width; reading measures live on prose only. */
+  /* What you get: two columns of definition rows, no boxes. */
+  .ds-feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--atlas-density-space-px32); margin-block: 0 var(--atlas-density-space-px16); }
+  .ds-feat { display: grid; gap: var(--atlas-density-space-px4); align-content: start; padding-block: var(--atlas-density-space-px16); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-feat h3, .ds-feat p { margin: 0; }
 
-  /* Page header: eyebrow, title, lead on every route, at the same sizes and spacing. */
-  .ds-page-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--atlas-density-space-px8); margin-block-end: var(--atlas-density-space-px32); min-inline-size: 0; }
-  .ds-page-head > * { max-inline-size: 100%; }
-  .ds-page-head .atlas-type-overline { margin: 0; }
-  .ds-page-head h1 { margin: 0; font-family: var(--atlas-typography-body-base-family); font-size: var(--atlas-typography-display-large-size); line-height: var(--atlas-typography-stat-leading); letter-spacing: var(--atlas-typography-stat-tracking); font-weight: var(--atlas-typography-body-small-weight); }
-  .ds-page-head .ds-lead { margin: var(--atlas-density-space-px4) 0 0; }
-  .ds-page-head .ds-meta { margin: var(--atlas-density-space-px8) 0 0; }
-  .ds-page-head .ds-builtfrom { margin: var(--atlas-density-space-px4) 0 0; }
+  /* Two steps. */
+  .ds-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--atlas-density-space-px16); margin: var(--atlas-density-space-px16) 0; padding: 0; list-style: none; }
+  .ds-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--atlas-density-space-px8); align-content: start; min-inline-size: 0; padding: var(--atlas-density-space-px20); }
+  .ds-step > * { min-inline-size: 0; max-inline-size: 100%; }
+  .ds-step h3, .ds-step p { margin: 0; }
+  .ds-step .ds-codeblock { margin-block: auto 0; min-inline-size: 0; }
+  .ds-step .ds-codeblock pre { max-inline-size: 100%; }
+  .ds-step > p.atlas-type-overline:first-child { color: var(--atlas-color-text-brand); }
 
-  /* Section rhythm: one measure, one divider and one spacing step before every top-level section. */
-  .ds-main > h2 { margin-block: var(--atlas-density-space-px40) var(--atlas-density-space-px8); padding-block-start: var(--atlas-density-space-px24); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-stat-leading); letter-spacing: var(--atlas-typography-code-base-tracking); font-weight: var(--atlas-typography-body-small-weight); }
-  .ds-main > h3 { margin-block: var(--atlas-density-space-px24) var(--atlas-density-space-px8); font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-code-base-tracking); font-weight: var(--atlas-typography-body-small-weight); }
-  .ds-main > p { margin-block: 0 var(--atlas-density-space-px16); }
-  .ds-main > p, .ds-main > ul, .ds-main > ol { max-inline-size: var(--atlas-container-prose); }
-  .ds-sec-sub, .ds-ov-sub { margin: 0 0 var(--atlas-density-space-px16); max-inline-size: var(--atlas-container-prose); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-quote-leading); }
+  /* Footer: one line on the canvas. */
+  .ds-foot { border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-canvas); }
+  .ds-foot-inner { max-inline-size: 84rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-px8) var(--atlas-density-space-px24); padding: var(--atlas-density-space-px20) var(--atlas-density-space-px32); color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
+  .ds-foot p { margin: 0; }
+  .ds-foot-links { display: flex; flex-wrap: wrap; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px16); margin-inline-start: auto; }
+  .ds-foot-links a { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); color: var(--atlas-color-text-link); text-decoration: none; border-radius: var(--atlas-radius-inner); }
+  .ds-foot-links a:hover { color: var(--atlas-color-text-link-hover); text-decoration: underline; }
+  .ds-foot-links a:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-default) * -1); }
 
-  /* Surfaces: one radius, border and elevation step for cards, link grids and columns. */
-  .ds-card { border-color: var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-surface); padding: var(--atlas-density-space-px20); }
-  .ds-card > :first-child { margin-block-start: 0; }
-  .ds-card > :last-child { margin-block-end: 0; }
-  .ds-cols { gap: var(--atlas-density-space-px12); }
-  .ds-links { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--atlas-density-space-px12); }
-  .ds-links a { block-size: 100%; border-radius: var(--atlas-radius-surface); }
-  .ds-links .ds-card { display: flex; flex-direction: column; gap: var(--atlas-density-space-px4); block-size: 100%; }
-  .ds-links .ds-card p { margin: 0; }
-  .ds-links a:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-density-space-px2); }
-
-  /* Tables: the same wrap, radius, border and row rhythm on every page. */
-  .ds-main .atlas-table-wrap { margin-block-end: var(--atlas-density-space-px24); border-color: var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-surface); }
-  .ds-main .atlas-table tbody tr:hover { background: var(--atlas-color-bg-hover); }
-  /* Foundation reference tables: the same layout and column widths as the Radius table. */
-  .ds-main .atlas-table[data-foundation] { table-layout: fixed; inline-size: 100%; }
-  .ds-main .atlas-table[data-foundation] th, .ds-main .atlas-table[data-foundation] td { vertical-align: middle; }
-  .ds-main .atlas-table[data-foundation] th:first-child, .ds-main .atlas-table[data-foundation] td:first-child { inline-size: 20%; }
-  .ds-main .atlas-table[data-foundation] th:not(:first-child):not(:last-child), .ds-main .atlas-table[data-foundation] td:not(:first-child):not(:last-child) { inline-size: 9%; }
-
-  /* Code: raw pre blocks and copyable blocks share one radius, border and spacing. */
-  .ds-main > pre.atlas-code { margin-block: var(--atlas-density-space-px16); border-radius: var(--atlas-radius-surface); }
-  .ds-codeblock .atlas-code { border-radius: var(--atlas-radius-surface); }
-  .ds-codebar pre { margin-block: var(--atlas-density-space-px8) 0; border-radius: var(--atlas-radius-control); }
-  .ds-preview, .ds-codebar, .ds-toc { border-color: var(--atlas-color-border-subtle); }
-  .ds-example { margin-block-end: var(--atlas-density-space-px32); }
-
-  /* Mega menu: overline group labels, calmer links and a visible focus ring. */
-  .ds-filter-hint { margin-block: var(--atlas-density-space-px8) var(--atlas-density-space-px4); }
-  .ds-linkbtn:focus-visible, .ds-toc-link:focus-visible, .ds-foot-links a:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-default) * -1); }
-
-  /* Header and footer: same overline scale, quiet hover fill and a visible focus ring. */
-  .ds-foot { border-color: var(--atlas-color-border-subtle); }
-  .ds-foot-inner { padding-block: var(--atlas-density-space-px20); color: var(--atlas-color-text-secondary); }
-  .ds-linkbtn { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); }
-  .ds-foot-links a { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); text-decoration: none; border-radius: var(--atlas-radius-inner); }
-  .ds-foot-links a:hover { text-decoration: underline; }
-
-  /* Motion: the Overview's rise and hover lift, shared by cards on every page; page enter is a short settle. */
-  @keyframes ds-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  /* Motion: a short page settle only; reduced motion removes it. */
   @keyframes ds-page-in { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: no-preference) {
     .ds-main[data-enter] { animation: ds-page-in var(--atlas-motion-duration-base) var(--atlas-motion-easing-decelerate); }
-    .ds-links > *, .ds-cols > *, .ds-ov-grid > * { animation: ds-rise var(--atlas-motion-duration-slow) var(--atlas-motion-easing-decelerate) backwards; }
-    .ds-links > :nth-child(3n+2), .ds-cols > :nth-child(3n+2), .ds-ov-grid > :nth-child(3n+2) { animation-delay: var(--atlas-motion-duration-fast); }
-    .ds-links > :nth-child(3n+3), .ds-cols > :nth-child(3n+3), .ds-ov-grid > :nth-child(3n+3) { animation-delay: calc(var(--atlas-motion-duration-fast) * 2); }
-    .ds-nav-link, .ds-search-item, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard), color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard), border-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard), box-shadow var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard), transform var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard); }
-    .ds-links a:hover .ds-card, .ds-links a:focus-visible .ds-card { transform: translateY(-2px); border-color: var(--atlas-color-border-strong); box-shadow: var(--atlas-elevation-2); }
+    .ds-nav-link, .ds-search-item, .ds-tray-pick, .ds-tray-theme-btn, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: background-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard), color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard), border-color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ds-main[data-enter], .ds-links > *, .ds-cols > *, .ds-ov-grid > * { animation: none; }
-    .ds-nav-link, .ds-search-item, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: none; }
-    .ds-links a:hover .ds-card, .ds-links a:focus-visible .ds-card { transform: none; }
+    .ds-main[data-enter] { animation: none; }
+    .ds-nav-link, .ds-search-item, .ds-tray-pick, .ds-tray-theme-btn, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: none; }
   }
 
-  /* ---- 1.58.0: full application redesign.
-     One refreshed Kigumi-based surface across every route: a light top rail with a seal mark and a
-     mega-menu deck, a ruled editorial masthead with a vertical eyebrow rail and a ledger meta strip,
-     numbered section heads, staged example windows on paper-dot backdrops, a split specimen hero with
-     a ledger stats strip on the Overview, and canvas chrome in the same rhythm. Tokens, Atlas classes
-     and ds-* page-chrome classes only; light, dark, high contrast and reduced motion included. */
-  .ds-brand { gap: var(--atlas-density-space-px8); }
-  .ds-top a:focus-visible, .ds-top button:focus-visible, .ds-prefs :focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-density-space-px2); border-radius: var(--atlas-radius-inner); }
-  .ds-search-item:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-default) * -1); }
-
-  /* App frame: one centred 90rem column, airy rhythm, masthead and sections inside it. */
-  .ds-main { inline-size: 100%; max-inline-size: 90rem; margin-inline: auto; padding: var(--atlas-density-space-px40) var(--atlas-density-space-px32) var(--atlas-density-space-px64); counter-reset: ds-sec ds-ex; }
-  .ds-foot-inner { max-inline-size: 90rem; margin-inline: auto; padding: var(--atlas-density-space-px20) var(--atlas-density-space-px32); }
-  .ds-foot { background: var(--atlas-color-bg-surface); }
-
-  /* Masthead: a ruled top with a brand tick, a vertical eyebrow rail, a balanced title and a ledger meta row. */
-  .ds-page-head { position: relative; display: grid; grid-template-columns: var(--atlas-size-icon-2xl) minmax(0, 1fr); column-gap: var(--atlas-density-space-px20); row-gap: var(--atlas-density-space-px12); align-items: start; margin-block: 0 var(--atlas-density-space-px32); padding-block-start: var(--atlas-density-space-px24); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-strong); }
-  .ds-page-head::before { content: ""; position: absolute; inset-block-start: calc(var(--atlas-border-default) * -1); inset-inline-start: 0; inline-size: var(--atlas-density-space-px48); block-size: var(--atlas-border-emphasis); background: var(--atlas-color-action-primary-bg); }
-  .ds-page-head > * { grid-column: 2; min-inline-size: 0; max-inline-size: 100%; }
-  .ds-page-head > .atlas-type-overline { grid-column: 1; grid-row: 1 / span 2; justify-self: start; writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; padding-block-end: var(--atlas-density-space-px8); color: var(--atlas-color-text-tertiary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; white-space: nowrap; }
-  .ds-page-head h1 { grid-column: 2; margin: 0; font-size: var(--atlas-typography-display-large-size); line-height: var(--atlas-typography-stat-leading); letter-spacing: var(--atlas-typography-stat-tracking); text-wrap: balance; }
-  .ds-page-head .ds-lead { grid-column: 2; margin: 0; max-inline-size: 64ch; font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-stat-leading); }
-  .ds-page-head .ds-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: var(--atlas-density-space-px20) 0 0; padding-block-start: var(--atlas-density-space-px12); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
-  .ds-page-head .ds-meta .atlas-badge { margin: 0; padding: 0 var(--atlas-density-space-px16); border: 0; border-inline-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: 0; background: transparent; box-shadow: none; color: var(--atlas-color-text-secondary); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; }
-  .ds-page-head .ds-meta .atlas-badge:first-child { padding-inline-start: 0; border-inline-start: 0; }
-  .ds-page-head .ds-meta .atlas-badge[data-tone="info"] { color: var(--atlas-color-status-success-text); }
-
-  /* Sections: numbered pill ticks with a hairline swinging across the remaining measure. */
-  .ds-main > h2 { display: flex; align-items: center; gap: var(--atlas-density-space-px12); margin-block: var(--atlas-density-space-px40) var(--atlas-density-space-px16); padding-block-start: var(--atlas-density-space-px20); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-stat-leading); letter-spacing: var(--atlas-typography-code-base-tracking); scroll-margin-block-start: calc(var(--ds-top-h) + var(--atlas-density-space-px16)); counter-increment: ds-sec; }
-  .ds-main > h2::before { content: counter(ds-sec, decimal-leading-zero) / ""; flex: none; padding: var(--atlas-density-space-px4) var(--atlas-density-space-px8); border: var(--atlas-border-default) solid var(--atlas-color-border-brand); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-brand-subtle); color: var(--atlas-color-text-brand); font-family: var(--atlas-typography-code-base-family); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-overline-tracking); font-weight: var(--atlas-typography-body-small-weight); }
-  .ds-main > h2::after { content: ""; flex: 1 1 var(--atlas-density-space-px32); min-inline-size: var(--atlas-density-space-px32); block-size: var(--atlas-border-default); background: var(--atlas-color-border-subtle); }
-  .ds-main > h3 { margin-block: var(--atlas-density-space-px32) var(--atlas-density-space-px12); font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-code-base-tracking); }
-
-  /* Example windows: numbered stage bar, paper-dot canvas, attached code footer. */
-  .ds-example { counter-increment: ds-ex; margin-block: 0 var(--atlas-density-space-px24); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-overlay); background: var(--atlas-color-bg-surface); overflow: hidden; }
-  .ds-example:hover { border-color: var(--atlas-color-border-default); box-shadow: var(--atlas-elevation-1); }
-  .ds-ex-head { display: flex; align-items: center; gap: var(--atlas-density-space-px12); padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
-  .ds-ex-head h3 { margin: 0; font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-quote-leading); letter-spacing: var(--atlas-typography-code-base-tracking); color: var(--atlas-color-text-primary); }
-  .ds-ex-head::after { content: ""; flex: 1 1 var(--atlas-density-space-px24); min-inline-size: var(--atlas-density-space-px24); block-size: var(--atlas-border-default); background: var(--atlas-color-border-subtle); }
-  .ds-ex-num { flex: none; color: var(--atlas-color-text-tertiary); font-family: var(--atlas-typography-code-base-family); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-overline-tracking); }
-  .ds-ex-num::before { content: counter(ds-ex, decimal-leading-zero) / ""; }
-  .ds-preview { border: 0; border-radius: 0; padding: var(--atlas-density-space-px32) var(--atlas-density-space-px24); background-color: var(--atlas-color-bg-canvas); background-image: radial-gradient(color-mix(in oklab, var(--atlas-color-border-default) 60%, transparent) var(--atlas-border-default), transparent var(--atlas-border-default)); background-size: var(--atlas-density-space-px16) var(--atlas-density-space-px16); }
-  .ds-codebar { border: 0; border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: 0; padding: var(--atlas-density-space-px8) var(--atlas-density-space-px16); background: var(--atlas-color-bg-surface-sunken); }
-
-  /* Cards, tables, code and the on-this-page index in the same paper-and-ink rhythm. */
-  .ds-card { background: var(--atlas-color-bg-surface); border-color: var(--atlas-color-border-subtle); }
-  .ds-links .ds-card { border-radius: var(--atlas-radius-overlay); }
-  .ds-main .atlas-table-wrap { border-color: var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
-  .ds-toc { border-color: var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-overlay); padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); margin-block-end: var(--atlas-density-space-px32); background: var(--atlas-color-bg-surface); box-shadow: var(--atlas-elevation-1); }
-  .ds-toc-link { color: var(--atlas-color-text-secondary); }
-  .ds-toc-link:hover { color: var(--atlas-color-text-link); }
-  .ds-flow .ds-big { font-size: var(--atlas-typography-display-large-size); line-height: var(--atlas-typography-stat-leading); }
-  .ds-cols > .ds-card:has(> .atlas-type-h6.atlas-color-success) { border-inline-start: var(--atlas-border-heavy) solid var(--atlas-color-status-success-border); }
-  .ds-cols > .ds-card:has(> .atlas-type-h6.atlas-color-danger) { border-inline-start: var(--atlas-border-heavy) solid var(--atlas-color-status-danger-border); }
-
-  /* Overview hero: copy on the left, a live specimen window on paper grid at the right, ledger stats below. */
-  .ds-ov-hero { display: block; text-align: start; margin-block-end: var(--atlas-density-space-px8); padding-block: var(--atlas-density-space-px24) var(--atlas-density-space-px8); }
-  .ds-ov-hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: var(--atlas-density-space-px40); align-items: center; }
-  .ds-ov-hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--atlas-density-space-px12); min-inline-size: 0; }
-  .ds-ov-hero-copy > * { max-inline-size: 100%; }
-  .ds-ov-hero h1 { margin: 0; text-wrap: balance; }
-  .ds-ov-hero .ds-lead { margin: 0; max-inline-size: 46ch; font-size: var(--atlas-typography-quote-size); line-height: var(--atlas-typography-stat-leading); }
-  .ds-hero-actions.ds-ov-actions { justify-content: flex-start; margin-block: var(--atlas-density-space-px8) 0; }
-  .ds-ov-install { align-items: flex-start; max-inline-size: 100%; gap: var(--atlas-density-space-px8); }
-  .ds-ov-snippet { max-inline-size: 100%; }
-  .ds-ov-downloads { justify-content: flex-start; }
-  .ds-ov-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; max-inline-size: none; inline-size: 100%; margin: var(--atlas-density-space-px32) 0 0; padding: 0; border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-overlay); background: var(--atlas-color-bg-surface); overflow: hidden; text-align: start; }
-  .ds-ov-stats .atlas-stat { min-inline-size: 0; padding: var(--atlas-density-space-px16) var(--atlas-density-space-px20); border-inline-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
-  .ds-ov-stats .atlas-stat:first-child { border-inline-start: 0; }
-  .ds-ov-stats .atlas-stat__value { font-variant-numeric: tabular-nums; }
-  .ds-ov-hero-art { position: relative; min-inline-size: 0; display: grid; gap: var(--atlas-density-space-px12); }
-  .ds-ov-hero-art::before { content: ""; position: absolute; inset: calc(var(--atlas-density-space-px16) * -1); z-index: 0; border-radius: var(--atlas-radius-large); background-color: var(--atlas-color-bg-surface-sunken); background-image: linear-gradient(var(--atlas-color-border-subtle) var(--atlas-border-default), transparent var(--atlas-border-default)), linear-gradient(90deg, var(--atlas-color-border-subtle) var(--atlas-border-default), transparent var(--atlas-border-default)); background-size: var(--atlas-density-space-px24) var(--atlas-density-space-px24); opacity: 0.7; }
-  .ds-ov-window { position: relative; z-index: 1; border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-overlay); background: var(--atlas-color-bg-surface); box-shadow: var(--atlas-elevation-3); overflow: hidden; }
-  .ds-ov-window-bar { display: flex; align-items: center; gap: var(--atlas-density-space-px12); padding: var(--atlas-density-space-px8) var(--atlas-density-space-px12); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface-sunken); }
-  .ds-ov-dots { display: inline-flex; gap: var(--atlas-density-space-px4); }
-  .ds-ov-dots i { display: block; inline-size: var(--atlas-size-icon-2xs); block-size: var(--atlas-size-icon-2xs); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-border-strong); }
-  .ds-ov-window-title { margin-inline-start: auto; color: var(--atlas-color-text-tertiary); font-family: var(--atlas-typography-code-base-family); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-body-small-tracking); }
-  .ds-ov-window-body { display: grid; gap: var(--atlas-density-space-px12); padding: var(--atlas-density-space-px20); background-color: var(--atlas-color-bg-canvas); background-image: radial-gradient(color-mix(in oklab, var(--atlas-color-border-default) 60%, transparent) var(--atlas-border-default), transparent var(--atlas-border-default)); background-size: var(--atlas-density-space-px16) var(--atlas-density-space-px16); }
-  .ds-ov-specimen { box-shadow: var(--atlas-elevation-1); }
-  .ds-ov-specimen .atlas-card__header { display: flex; flex-wrap: wrap; gap: var(--atlas-density-space-px8); margin-block-end: var(--atlas-density-space-px12); }
-  .ds-ov-specimen .atlas-card__body { display: grid; gap: var(--atlas-density-space-px12); }
-  .ds-ov-specimen p { margin: 0; }
-  .ds-ov-bars { display: flex; align-items: flex-end; gap: var(--atlas-density-space-px4); block-size: var(--atlas-density-space-px64); }
-  .ds-ov-bars span { flex: 1 1 auto; display: block; border-radius: var(--atlas-radius-inner) var(--atlas-radius-inner) 0 0; background: var(--atlas-color-action-primary-bg); opacity: 0.85; }
-  .ds-ov-bars span:nth-child(1) { block-size: var(--atlas-density-space-px20); }
-  .ds-ov-bars span:nth-child(2) { block-size: var(--atlas-density-space-px32); }
-  .ds-ov-bars span:nth-child(3) { block-size: var(--atlas-density-space-px40); }
-  .ds-ov-bars span:nth-child(4) { block-size: var(--atlas-density-space-px24); }
-  .ds-ov-bars span:nth-child(5) { block-size: var(--atlas-density-space-px48); }
-  .ds-ov-bars span:nth-child(6) { block-size: var(--atlas-density-space-px56); }
-  .ds-ov-tokenstrip { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--atlas-density-space-px8); }
-  .ds-ov-token { display: grid; gap: var(--atlas-density-space-px4); padding: var(--atlas-density-space-px8); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); box-shadow: var(--atlas-elevation-1); color: var(--atlas-color-text-tertiary); font-family: var(--atlas-typography-code-base-family); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); overflow-wrap: anywhere; }
-  .ds-ov-token i { display: block; block-size: var(--atlas-density-space-px24); border-radius: var(--atlas-radius-inner); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
-  .ds-ov-token[data-sw="brand"] i { background: var(--atlas-color-action-primary-bg); }
-  .ds-ov-token[data-sw="success"] i { background: var(--atlas-color-status-success-bg); }
-  .ds-ov-token[data-sw="warning"] i { background: var(--atlas-color-status-warning-bg); }
-  .ds-ov-token[data-sw="selected"] i { background: var(--atlas-color-bg-selected); }
-  .ds-ov-token[data-sw="border"] i { background: var(--atlas-color-border-strong); }
-
-  /* Why cards carry their index; the two steps carry a large numeral. */
-  .ds-ov-grid { counter-reset: ds-why; gap: var(--atlas-density-space-px16); }
-  .ds-ov-card { counter-increment: ds-why; border-radius: var(--atlas-radius-overlay); border-color: var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); padding: var(--atlas-density-space-px20); }
-  .ds-ov-card::before { content: counter(ds-why, decimal-leading-zero) / ""; color: var(--atlas-color-text-brand); font-family: var(--atlas-typography-code-base-family); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); letter-spacing: var(--atlas-typography-overline-tracking); }
-  .ds-ov-steps { gap: var(--atlas-density-space-px16); }
-  .ds-ov-step { border-radius: var(--atlas-radius-overlay); }
-  .ds-ov-step > p.atlas-type-overline:first-child { color: var(--atlas-color-text-brand); font-family: var(--atlas-typography-body-base-family); font-size: var(--atlas-typography-display-large-size); line-height: var(--atlas-typography-stat-leading); letter-spacing: var(--atlas-typography-stat-tracking); }
-
+  @media (max-width: 1100px) {
+    .ds-prefs { order: 3; margin-inline-start: auto; }
+    .ds-search { order: 4; flex: 1 1 100%; max-inline-size: none; margin-inline-start: 0; }
+  }
   @media (max-width: 900px) {
     .ds-top-inner, .ds-foot-inner { padding-inline: var(--atlas-density-space-px16); }
-    .ds-nav { flex: 1 1 100%; order: 3; }
-    .ds-search { order: 4; flex: 1 1 100%; max-inline-size: none; margin-inline-start: 0; }
-    .ds-prefs { order: 2; margin-inline-start: auto; }
     .ds-main { padding: var(--atlas-density-space-px24) var(--atlas-density-space-px16) var(--atlas-density-space-px48); }
-    .ds-ov-hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--atlas-density-space-px24); }
-    .ds-ov-hero-art { display: none; }
-  }
-  @media (max-width: 700px) {
-    .ds-page-head { grid-template-columns: minmax(0, 1fr); row-gap: var(--atlas-density-space-px8); padding-block-start: var(--atlas-density-space-px16); }
-    .ds-page-head > * { grid-column: 1; }
-    .ds-page-head > .atlas-type-overline { grid-column: 1; grid-row: auto; writing-mode: horizontal-tb; transform: none; padding: 0; }
-    .ds-ov-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ds-ov-stats .atlas-stat:nth-child(odd) { border-inline-start: 0; }
-    .ds-ov-stats .atlas-stat:nth-child(n+3) { border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+    .ds-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-stats .atlas-stat:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
+    .ds-stats .atlas-stat:nth-child(n+3) { border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+    .ds-feats { grid-template-columns: minmax(0, 1fr); }
+    .ds-tree li { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
+    .ds-brand { order: 1; flex: 1 1 100%; }
+    .ds-nav { order: 2; flex: 1 1 100%; border-radius: var(--atlas-radius-surface); }
+    .ds-nav-link { border-radius: var(--atlas-radius-control); padding-inline: var(--atlas-density-space-px8); }
+    .ds-prefs { order: 3; flex: 1 1 100%; margin-inline-start: 0; gap: var(--atlas-density-space-px4) var(--atlas-density-space-px8); }
+    .ds-search { order: 4; }
     .ds-preview { padding: var(--atlas-density-space-px20) var(--atlas-density-space-px16); }
     .ds-ex-head { padding-inline: var(--atlas-density-space-px12); }
     .ds-codebar { padding-inline: var(--atlas-density-space-px12); }
-    .ds-ov-stats .atlas-stat { padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); }
+    .ds-tray-stage { padding: var(--atlas-density-space-px24) var(--atlas-density-space-px16); }
+    .ds-tray-bar { padding-inline: var(--atlas-density-space-px12); }
+    .ds-stats .atlas-stat { padding: var(--atlas-density-space-px12) var(--atlas-density-space-px16); }
   }
-  [data-contrast="high"] .ds-preview, [data-contrast="high"] .ds-ov-window-body, [data-contrast="high"] .ds-ov-hero-art::before { background-image: none; }
-  @media (forced-colors: active) { .ds-preview, .ds-ov-window-body, .ds-ov-hero-art::before { background-image: none; } }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .ds-example, .ds-ov-card, .ds-ov-step { transition: border-color var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard), box-shadow var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard), transform var(--atlas-motion-duration-base) var(--atlas-motion-easing-standard); }
-    .ds-ov-hero-art .ds-ov-window { animation: ds-rise var(--atlas-motion-duration-slow) var(--atlas-motion-easing-decelerate) backwards; }
-    .ds-ov-hero-art .ds-ov-tokenstrip { animation: ds-rise var(--atlas-motion-duration-slow) var(--atlas-motion-easing-decelerate) backwards; animation-delay: var(--atlas-motion-duration-fast); }
-    .ds-ov-card:hover { transform: translateY(-2px); border-color: var(--atlas-color-border-strong); box-shadow: var(--atlas-elevation-2); }
-    .ds-example:hover { transform: translateY(-1px); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ds-example, .ds-ov-card, .ds-ov-step { transition: none; }
-    .ds-ov-card:hover, .ds-example:hover { transform: none; }
-  }
-
-  .ds-ov-snippet .atlas-code { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .ds-ov-specimen .atlas-badge { flex: none; }
 </style>
 </head>
 <body>
@@ -766,16 +589,7 @@
   const modeTable = (list, modes, labels, opts) => table(['Token', ...labels, 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td>${modes.map((m) => `<td>${valCell(t, m)}</td>`).join('')}<td>${esc(t.d)}</td></tr>`), undefined, opts);
 
   const P = {};
-  const ovSample = (key) => {
-    return '<div class="atlas-card ds-ov-sample" data-variant="outlined">' +
-      '<div class="atlas-card__header"><h3 class="atlas-card__title">Create an account</h3><p class="atlas-card__subtitle">A short form to get started.</p></div>' +
-      '<div class="atlas-card__body"><div class="atlas-stack" data-gap="3">' +
-      '<div class="atlas-field"><label class="atlas-field__label" for="ov-name-' + key + '">Name</label><input class="atlas-text-field" id="ov-name-' + key + '" name="ov-name-' + key + '" value="Northwind Studio" aria-describedby="ov-hint-' + key + '"><p class="atlas-field__hint" id="ov-hint-' + key + '">Use the name your team sees.</p></div>' +
-      '<div class="atlas-field"><label class="atlas-field__label" for="ov-plan-' + key + '">Plan</label><div class="atlas-select-wrap"><select class="atlas-select" id="ov-plan-' + key + '" name="ov-plan-' + key + '"><option>Starter workspace</option><option>Team workspace</option></select></div></div>' +
-      '<dl class="atlas-description-list"><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Seats</dt><dd class="atlas-description-list__desc"><bdi>5</bdi></dd></div><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Estimated total</dt><dd class="atlas-description-list__desc"><bdi>60.00</bdi> USD</dd></div></dl>' +
-      '<div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="primary">Continue</button><button type="button" class="atlas-button" data-variant="ghost">Cancel</button></div>' +
-      '</div></div></div>';
-  };
+  const TRAY = [['button', 'Button'], ['text-field', 'Text field'], ['select', 'Select'], ['switch', 'Switch'], ['tabs', 'Tabs']];
   P.overview = () => {
     const prim = T.filter((t) => t.l === 'primitive').length, sem = T.filter((t) => t.l === 'semantic').length;
     const n = (k) => S.filter((s) => s.type === k).length;
@@ -787,84 +601,57 @@
       ['Proven in three engines', 'Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.'],
       ['Free and self-contained', 'No framework, no build step, no dependency. Copy _core, or hand over the kit.']
     ];
-    return `<header class="ds-hero ds-ov-hero">
-      <div class="ds-ov-hero-grid">
-        <div class="ds-ov-hero-copy">
-          <p class="atlas-type-overline atlas-color-tertiary">Design system · version ${esc(D.version)}</p>
-          <h1 class="atlas-type-display">Atlas Design</h1>
-          <p class="ds-lead">${md(PAGES[0].lead)}</p>
-          <div class="ds-hero-actions ds-ov-actions">
-            <a class="atlas-button" data-variant="primary" data-size="lg" href="dist/atlas-design-${esc(D.version)}.zip" download="atlas-design-${esc(D.version)}.zip">Get the kit</a>
-            <a class="atlas-button" data-variant="secondary" data-size="lg" href="#components">Browse components</a>
-          </div>
-          <div class="ds-ov-install">
-            <div class="ds-codeblock ds-ov-snippet"><pre class="atlas-code" tabindex="0" role="region" aria-label="Asset snippet"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css"><script src="_core/atlas.js"><\/script>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="secondary" data-size="sm" data-copyblock>Copy</button></div>
-            <p class="ds-ov-downloads atlas-type-body-sm"><a class="atlas-link" href="dist/atlas-design-${esc(D.version)}.zip" download="atlas-design-${esc(D.version)}.zip">Components kit (.zip)</a></p>
-          </div>
-        </div>
-        <div class="ds-ov-hero-art" aria-hidden="true">
-          <div class="ds-ov-window">
-            <div class="ds-ov-window-bar"><span class="ds-ov-dots"><i></i><i></i><i></i></span><span class="ds-ov-window-title">atlas.css · live specimen</span></div>
-            <div class="ds-ov-window-body">
-              <div class="atlas-card ds-ov-specimen" data-variant="outlined">
-                <div class="atlas-card__header"><div class="atlas-cluster" data-gap="2"><span class="atlas-badge" data-tone="info"><span class="atlas-badge__label">Live</span></span><span class="atlas-badge"><span class="atlas-badge__label">Stable</span></span></div></div>
-                <div class="atlas-card__body">
-                  <p class="atlas-type-h6">Monthly report</p>
-                  <p class="atlas-type-body-sm atlas-color-secondary">Composed only from Atlas tokens, classes and data variants.</p>
-                  <div class="ds-ov-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                  <div class="atlas-cluster" data-gap="2"><span class="atlas-button" data-variant="primary" data-size="sm">Continue</span><span class="atlas-button" data-variant="secondary" data-size="sm">Later</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="ds-ov-tokenstrip">
-            <div class="ds-ov-token" data-sw="brand"><i></i>brand</div>
-            <div class="ds-ov-token" data-sw="success"><i></i>success</div>
-            <div class="ds-ov-token" data-sw="warning"><i></i>warning</div>
-            <div class="ds-ov-token" data-sw="selected"><i></i>selected</div>
-            <div class="ds-ov-token" data-sw="border"><i></i>border</div>
-          </div>
-        </div>
+    return `<header class="ds-hero">
+      <p class="atlas-type-overline atlas-color-tertiary">Design system · version ${esc(D.version)}</p>
+      <h1>Atlas Design</h1>
+      <p class="ds-lead">${md(PAGES[0].lead)}</p>
+      <div class="ds-hero-actions">
+        <a class="atlas-button" data-variant="primary" data-size="lg" href="dist/atlas-design-${esc(D.version)}.zip" download="atlas-design-${esc(D.version)}.zip">Get the kit</a>
+        <a class="atlas-button" data-variant="secondary" data-size="lg" href="#components">Browse components</a>
       </div>
-      <div class="ds-stats ds-ov-stats">${[[n('component'), 'Components'], [n('foundation'), 'Foundations'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
+      <p class="ds-hero-note">One stylesheet, one script and one data file. Copy <code>_core</code> into a page, or take the kit with the README inside it.</p>
     </header>
-    <h2 class="atlas-type-h3">Why Atlas</h2>
-    <p class="ds-ov-sub atlas-type-body">Everything a product page needs, in one folder.</p>
-    <div class="ds-ov-grid">${features.map(([h, t]) => `<div class="ds-card ds-ov-card"><h3 class="atlas-type-h6">${esc(h)}</h3><p class="atlas-type-body-sm atlas-color-secondary">${esc(t)}</p></div>`).join('')}</div>
-    <h2 class="atlas-type-h3">How it is built</h2>
-    <p class="ds-ov-sub atlas-type-body">Each layer uses only the one before it, from raw values to your pages.</p>
-    <div class="ds-flow" role="list" aria-label="Layers, from raw values to pages">${(G.layers || []).map((l) => `<div class="ds-card" role="listitem"><p class="atlas-type-overline atlas-color-tertiary">${esc(l.name)}</p><p class="ds-big">${l.count === 'primitiveTokens' ? prim : l.count === 'semanticTokens' ? sem : l.count === 'component' ? n('component') : 'Yours'}</p><p class="atlas-type-caption atlas-color-secondary">${esc(l.source)}</p><p class="atlas-type-body-sm atlas-color-secondary">${esc(l.what)}</p></div>`).join(arrow)}</div>
-    <h2 class="atlas-type-h3">See it live</h2>
-    <p class="ds-ov-sub atlas-type-body">Real Atlas markup in light and dark.</p>
-    <div class="atlas-tabs ds-ov-tabs">
-      <div class="atlas-tabs__list" role="tablist" aria-label="Preview mode">
-        <button type="button" class="atlas-tabs__tab" role="tab" id="ov-tab-light" aria-selected="true" aria-controls="ov-panel-light">Light</button>
-        <button type="button" class="atlas-tabs__tab" role="tab" id="ov-tab-dark" aria-selected="false" aria-controls="ov-panel-dark" tabindex="-1">Dark</button>
+    <div class="ds-stats">${[[n('component'), 'Components'], [n('foundation'), 'Foundations'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat" data-variant="plain"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
+    <section class="ds-tray" aria-labelledby="ds-tray-heading">
+      <div class="ds-tray-bar">
+        <h2 class="ds-tray-heading" id="ds-tray-heading">Live components</h2>
+        <div class="ds-tray-picks" role="group" aria-label="Pick a component">${TRAY.map(([id, l], i) => `<button type="button" class="ds-tray-pick" data-tray="${id}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('')}</div>
+        <div class="ds-tray-theme" role="group" aria-label="Preview theme">
+          <button type="button" class="ds-tray-theme-btn" data-tray-theme="light" aria-pressed="true">Light</button>
+          <button type="button" class="ds-tray-theme-btn" data-tray-theme="dark" aria-pressed="false">Dark</button>
+        </div>
       </div>
-      <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-light" aria-labelledby="ov-tab-light" tabindex="0"><div class="ds-ov-preview" data-theme="light">${ovSample('l')}</div></div>
-      <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-dark" aria-labelledby="ov-tab-dark" tabindex="0" hidden><div class="ds-ov-preview" data-theme="dark">${ovSample('d')}</div></div>
-    </div>
-    <h2 class="atlas-type-h3">Headless primitives</h2>
-    <p class="ds-ov-sub atlas-type-body">Behaviour without styling: mount a controller on plain semantic HTML and it manages state, ARIA and keyboard.</p>
-    <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Headless primitives example"><code dir="ltr">${esc('const tabs = Atlas.headless.tabs(document.querySelector("[role=tablist]"))\ntabs.select(1)\n\nconst dialog = Atlas.headless.dialog(el, { trigger: "#open" })\ndialog.open()')}</code></pre></div>
-    <p class="ds-ov-more atlas-type-body-sm">Atlas.headless: <code>dialog</code>, <code>menu</code>, <code>tabs</code>, <code>listbox</code>, <code>combobox</code>, <code>toggle</code>, <code>tooltip</code> and <code>focusTrap</code>. Each returns <code>{ state, destroy() }</code>; the Headless primitives section of the docs has the reference.</p>
-    <h2 class="atlas-type-h3">Get started in two steps</h2>
-    <p class="ds-ov-sub atlas-type-body">From folder to page in two steps.</p>
-    <ol class="ds-ov-steps">
-      <li class="ds-card ds-ov-step">
+      <div class="ds-tray-stage" data-theme="light" id="ds-tray-stage"></div>
+      <div class="ds-tray-foot">
+        <p class="ds-tray-meta" id="ds-tray-meta" aria-live="polite"></p>
+        <a class="ds-tray-link" id="ds-tray-link" href="#c/button">Open Button specs</a>
+      </div>
+    </section>
+    <h2>What you get</h2>
+    <div class="ds-feats">${features.map(([h, t]) => `<div class="ds-feat"><h3 class="atlas-type-h6">${esc(h)}</h3><p class="atlas-type-body-sm atlas-color-secondary">${esc(t)}</p></div>`).join('')}</div>
+    <h2>How it is built</h2>
+    <p class="ds-sec-sub">Each layer uses only the one before it, from raw values to your pages.</p>
+    <div class="ds-flow" role="list" aria-label="Layers, from raw values to pages">${(G.layers || []).map((l) => `<div class="ds-card" role="listitem"><p class="atlas-type-overline atlas-color-tertiary">${esc(l.name)}</p><p class="ds-big">${l.count === 'primitiveTokens' ? prim : l.count === 'semanticTokens' ? sem : l.count === 'component' ? n('component') : 'Yours'}</p><p class="atlas-type-caption atlas-color-secondary">${esc(l.source)}</p><p class="atlas-type-body-sm atlas-color-secondary">${esc(l.what)}</p></div>`).join(arrow)}</div>
+    <h2>Start in two steps</h2>
+    <p class="ds-sec-sub">From folder to page.</p>
+    <ol class="ds-steps">
+      <li class="ds-card ds-step">
         <p class="atlas-type-overline atlas-color-tertiary">1</p>
         <h3 class="atlas-type-h6">Load the assets</h3>
         <p class="atlas-type-body-sm atlas-color-secondary">Copy <code>_core</code>, then link the stylesheet, the brand overrides and the script in the head.</p>
         <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Link the assets"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css">\n<link rel="stylesheet" href="_core/brands.css">\n<script src="_core/atlas.js"><\/script>')}</code></pre></div>
       </li>
-      <li class="ds-card ds-ov-step">
+      <li class="ds-card ds-step">
         <p class="atlas-type-overline atlas-color-tertiary">2</p>
         <h3 class="atlas-type-h6">Compose with Atlas</h3>
         <p class="atlas-type-body-sm atlas-color-secondary">Open a component page, then copy only Atlas classes and <code>data-*</code> variants.</p>
         <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Use Atlas markup"><code dir="ltr">${esc('<button class="atlas-button" data-variant="primary">Continue</button>')}</code></pre></div>
       </li>
     </ol>
-    <p class="ds-ov-more atlas-type-body-sm">Kit files and quick start: <code>README.md</code> inside the kit.</p>`;
+    <h2>Headless primitives</h2>
+    <p class="ds-sec-sub">Behaviour without styling: mount a controller on plain semantic HTML and it manages state, ARIA and keyboard.</p>
+    <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Headless primitives example"><code dir="ltr">${esc('const tabs = Atlas.headless.tabs(document.querySelector("[role=tablist]"))\ntabs.select(1)\n\nconst dialog = Atlas.headless.dialog(el, { trigger: "#open" })\ndialog.open()')}</code></pre></div>
+    <p class="ds-sec-sub">Atlas.headless: <code>dialog</code>, <code>menu</code>, <code>tabs</code>, <code>listbox</code>, <code>combobox</code>, <code>toggle</code>, <code>tooltip</code> and <code>focusTrap</code>. Each returns <code>{ state, destroy() }</code>; the Headless primitives section of the docs has the reference; the kit's <code>README.md</code> lists the files.</p>`;
   };
   const classTable = (rows) => table(['Class', 'Attributes', 'What it does'], rows.map((u) => `<tr><td><code>${esc(u.classes)}</code></td><td>${esc(u.attributes)}</td><td>${esc(u.what)}</td></tr>`));
   const classBlock = (id, label = 'Classes') => { const rows = (G.foundationClasses || {})[id]; return rows && rows.length ? `<h2 class="atlas-type-h4">${label}</h2>` + classTable(rows) + (id === 'layout' && G.foundationNote ? `<p class="atlas-type-body-sm atlas-color-secondary">${md(G.foundationNote)}</p>` : '') : ''; };
@@ -1011,14 +798,14 @@
   const exHtml = (list) => (list || []).map((e, i) => `<section class="ds-example"><div class="ds-ex-head"><span class="ds-ex-num" aria-hidden="true"></span><h3 class="atlas-type-h6">${esc(e.title)}</h3></div><div class="ds-preview" data-ex="${i}"></div><div class="ds-codebar"><span class="ds-code-lang" aria-hidden="true">HTML</span><details><summary>Code</summary><pre class="atlas-code" tabindex="0" role="region" aria-label="Markup: ${esc(e.title)}"><code dir="ltr">${esc(e.html.trim())}</code></pre></details><button type="button" class="atlas-button" data-variant="ghost" data-size="sm" data-copyex="${i}">Copy markup</button></div></section>`).join('');
   // Preview copies demote their own headings so the docs page keeps one h1 and no skipped
   // levels; the code panel and Copy markup still use the untouched example source.
-  const demotePreviewHeadings = (root) => {
+  const demotePreviewHeadings = (root, base = 4) => {
     const hs = [...root.querySelectorAll('h1,h2,h3,h4,h5,h6')];
     if (!hs.length) return;
     const min = Math.min(...hs.map((h) => +h.tagName[1]));
-    let prev = 3; // the example title above the preview is an h3
+    let prev = base - 1; // the example title above the preview is an h3, so preview headings start at h4
     for (const h of hs) {
       const orig = +h.tagName[1];
-      const level = Math.min(6, 4 + (orig - min), prev + 1);
+      const level = Math.min(6, base + (orig - min), prev + 1);
       prev = level;
       if (level === orig) continue;
       const next = document.createElement('h' + level);
@@ -1033,11 +820,50 @@
     if (window.Atlas && Atlas.init) Atlas.init($main);
     $main.querySelectorAll('[data-copyex]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copyex].html.trim(), b)));
   };
+  // Overview live tray: mount the first real example of a component, flip light and dark in place.
+  const trayState = { id: TRAY[0][0], theme: 'light' };
+  const renderTray = () => {
+    const stage = document.getElementById('ds-tray-stage');
+    if (!stage) return;
+    const sp = S.find((x) => x.name === trayState.id);
+    if (!sp) return;
+    const list = sp.examples || [];
+    const html = list.length ? list[0].html : '';
+    stage.setAttribute('data-theme', trayState.theme);
+    stage.innerHTML = html;
+    demotePreviewHeadings(stage, 3);
+    runScripts(stage, html);
+    if (window.Atlas && Atlas.init) Atlas.init(stage);
+    document.querySelectorAll('[data-tray]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tray === trayState.id)));
+    document.querySelectorAll('[data-tray-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayTheme === trayState.theme)));
+    const meta = document.getElementById('ds-tray-meta');
+    if (meta) meta.textContent = `${title(sp.name)} · ${list.length} live ${list.length === 1 ? 'example' : 'examples'}`;
+    const link = document.getElementById('ds-tray-link');
+    if (link) { link.setAttribute('href', '#c/' + sp.name); link.textContent = 'Open ' + title(sp.name) + ' specs'; }
+  };
+  const initTray = () => {
+    const picks = document.querySelector('.ds-tray-picks');
+    if (!picks) return;
+    picks.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tray]');
+      if (!b) return;
+      trayState.id = b.dataset.tray;
+      renderTray();
+    });
+    const themes = document.querySelector('.ds-tray-theme');
+    if (themes) themes.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tray-theme]');
+      if (!b) return;
+      trayState.theme = b.dataset.trayTheme;
+      renderTray();
+    });
+    renderTray();
+  };
   const afterPage = (id) => {
     const mg = G.motionGallery || {};
     if (id === 'foundations' && mg.examples && mg.examples.length) { fillEx(mg.examples); return; }
     const pg = PAGES.find((x) => x.id === id);
-    if (!pg || !pg.examples || !pg.examples.length) { if (window.Atlas && Atlas.init) Atlas.init($main); return; }
+    if (!pg || !pg.examples || !pg.examples.length) { if (window.Atlas && Atlas.init) Atlas.init($main); if (id === 'overview') initTray(); return; }
     // Only a foundation page follows its examples with its own token (or class) table.
     const tokens = FOUND.some(([fid]) => fid === id) ? '<h2 class="atlas-type-h3">Tokens</h2>' : '';
     ($main.querySelector('.ds-page-head') || $main.querySelector('.ds-lead')).insertAdjacentHTML('afterend', `<h2 class="atlas-type-h3">Examples</h2>${exHtml(pg.examples)}${tokens}`);

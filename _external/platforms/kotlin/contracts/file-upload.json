@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "file-upload",
- "atlas": "2.55",
+ "atlas": "2.56",
  "status": "stable",
  "root": {
   "selector": ".atlas-file-upload",
