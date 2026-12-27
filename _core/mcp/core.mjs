@@ -228,6 +228,21 @@ export const MCP_TOOLS = [
     },
   },
   {
+    name: 'atlas_scaffold_page',
+    description: 'Return a complete, contract-valid Atlas page for a list of components: the exact head tags, the html attributes, each component canonical example markup with stable ids, the tokens it uses, its accessibility notes and the validation result for the whole page. Paste it into a project as it is.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        components: { type: 'array', items: { type: 'string' }, minItems: 1, description: 'Component names in the order they should appear, such as [page-header, text-field, button].' },
+        title: { type: 'string', description: 'Page title used for the title element and the main heading.' },
+        theme: { type: 'string', enum: ['auto', 'light', 'dark'], default: 'auto' },
+        density: { type: 'string', enum: ['comfortable', 'spacious', 'compact'], default: 'spacious' },
+      },
+      required: ['components'],
+      additionalProperties: false,
+    },
+  },
+  {
     name: 'atlas_validate_html',
     description: 'Validate HTML against the Atlas component contracts and stylesheet classes. Returns ok, error count and each error with line, code, component, message and expected value. Use it before returning Atlas markup.',
     inputSchema: {
@@ -547,6 +562,52 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     };
   }
 
+  function scaffoldPage(args = {}) {
+    const names = Array.isArray(args.components) ? args.components : (args.components ? [args.components] : []);
+    if (!names.length) throw new McpToolError('components is required: pass an array of component names.');
+    const specs = names.map(function (n) { return resolveSpecName(n); });
+    const slug = function (v) { return String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); };
+    const title = String(args.title || (specs.length === 1 ? titleCase(specs[0].name) : 'Atlas page')).trim();
+    const theme = args.theme || 'auto';
+    const density = args.density || 'spacious';
+    const sections = [];
+    const notes = [];
+    const used = {};
+    for (const sp of specs) {
+      const ex = (sp.examples || [])[0];
+      if (!ex) { notes.push(titleCase(sp.name) + ' has no example markup; read it with atlas_get_component.'); continue; }
+      const prefix = slug(sp.name);
+      used[prefix] = (used[prefix] || 0) + 1;
+NaN
+      let markup = String(ex.html).trim();
+NaN
+      sections.push({
+        component: sp.name, title: titleCase(sp.name), example: ex.title, markup: markup,
+        tokens: sp.tokens || [], a11y: sp.a11y || {}, keyboard: sp.keyboard || [],
+        do: (sp.doDont && sp.doDont.do) || [], dont: (sp.doDont && sp.doDont.dont) || [],
+        live: SITE_URL + '/#c/' + sp.name,
+      });
+    }
+    const indent = function (text, pad) { return text.split(String.fromCharCode(10)).map(function (l) { return pad + l; }).join(String.fromCharCode(10)); };
+    const body = sections.map(function (x) { return '  <section>\n    <h2>' + x.title + '</h2>\n' + indent(x.markup, '    ') + '\n  </section>'; }).join('\n');
+    const head = [
+      '<link rel="stylesheet" href="_core/atlas.css">',
+      '<link rel="stylesheet" href="_core/brands.css">',
+      '<script src="_core/atlas.js"></script>',
+    ].join('\n    ');
+    const page = '<!doctype html>\n<html lang="en" data-theme="' + theme + '" data-density="' + density + '">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>' + title + '</title>\n    ' + head + '\n  </head>\n  <body>\n  <main class="atlas-container">\n    <h1>' + title + '</h1>\n' + body + '\n  </main>\n  </body>\n</html>\n';
+    const check = validateHtml(page, contracts, { cssClasses: cssClasses, demoHandlers: true });
+    return {
+      page: page, title: title, theme: theme, density: density,
+      file: slug(title) + ".html",
+      assets: { stylesheet: '_core/atlas.css', brands: '_core/brands.css', script: '_core/atlas.js' },
+      sections: sections,
+      validation: { ok: check.length === 0, errorCount: check.length, errors: check.slice(0, 20).map(function (e) { return { line: e.line, code: e.code, component: e.component, message: e.message }; }) },
+      notes: notes,
+      next: 'Copy the page into a file, keep the three _core files beside it, then change text and values inside the markup. Validate any edit with atlas_validate_html.',
+    };
+  }
+
   function callTool(name, args = {}) {
     const tool = MCP_TOOLS.find((t) => t.name === name);
     if (!tool) throw new McpToolError(`Unknown tool "${name}".`);
@@ -561,6 +622,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       case 'atlas_get_foundation': return getFoundation(args);
       case 'atlas_get_rules': return getRules(args);
       case 'atlas_validate_html': return validateHtmlTool(args);
+      case 'atlas_scaffold_page': return scaffoldPage(args);
       default: throw new McpToolError(`Unknown tool "${name}".`);
     }
   }

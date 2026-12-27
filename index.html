@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="2.75">
+<meta name="atlas-version" content="2.76">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "2.75",
+  "version": "2.76",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "2.75"
+  "version": "2.76"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 2.75: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 2.76: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -104,7 +104,7 @@
   .ds-brand { display: inline-flex; align-items: baseline; gap: var(--ds-s1); min-block-size: var(--atlas-size-icon-xl); justify-self: start; color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-top a.ds-brand, .ds-top a.ds-brand:visited, .ds-top a.ds-brand:hover { color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-brand b { font-family: var(--atlas-typography-display-large-family); font-weight: 400; font-size: calc(var(--atlas-typography-body-large-size) + 2px); line-height: var(--atlas-typography-body-large-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); }
-  /* 2.75: the Overview header drops the wordmark; the grid keeps the nav centred and the search icon at the end. */
+  /* 2.76: the Overview header drops the wordmark; the grid keeps the nav centred and the search icon at the end. */
   html[data-route="overview"] .ds-brand { visibility: hidden; }
   .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-half); padding: var(--ds-half); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); min-inline-size: 0; justify-self: center; }
   .ds-nav-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--ds-s2); border-radius: var(--atlas-radius-pill); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); font-weight: var(--atlas-typography-label-medium-weight); white-space: nowrap; }
@@ -403,7 +403,7 @@
     .ds-stats .atlas-stat { padding: var(--ds-s2) var(--ds-s2); }
   }
 
-  /* 2.75 site direction: four-size type scale, 8-point spacing rhythm, full-bleed hero, layered glass, ambient light, sticky on-page nav, tray groups at the left. */
+  /* 2.76 site direction: four-size type scale, 8-point spacing rhythm, full-bleed hero, layered glass, ambient light, sticky on-page nav, tray groups at the left. */
   :root {
     --ds-u: 8px;
     --ds-half: 4px;
@@ -812,7 +812,7 @@
         <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Use the returned component in your app"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css">\n<script src="_core/atlas.js"><\/script>\n\n<button class="atlas-button" data-variant="primary">Continue</button>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
       </li>
     </ol>
-    <p class="ds-sec-sub">Nine tools: <code>atlas_info</code>, <code>atlas_search</code>, <code>atlas_list_components</code>, <code>atlas_get_component</code>, <code>atlas_list_tokens</code>, <code>atlas_get_token</code>, <code>atlas_get_foundation</code>, <code>atlas_get_rules</code> and <code>atlas_validate_html</code>; resources for the docs, tokens and contracts; manifest at <a class="atlas-link" href="_core/mcp/manifest.json"><code>_core/mcp/manifest.json</code></a>.</p>`;
+    <p class="ds-sec-sub">Ten tools: <code>atlas_info</code>, <code>atlas_search</code>, <code>atlas_list_components</code>, <code>atlas_get_component</code>, <code>atlas_list_tokens</code>, <code>atlas_get_token</code>, <code>atlas_get_foundation</code>, <code>atlas_get_rules</code>, <code>atlas_validate_html</code> and <code>atlas_scaffold_page</code> (a complete, contract-valid page for the components you name); resources for the docs, tokens and contracts; manifest at <a class="atlas-link" href="_core/mcp/manifest.json"><code>_core/mcp/manifest.json</code></a>.</p>`;
   };
   const classTable = (rows) => table(['Class', 'Attributes', 'What it does'], rows.map((u) => `<tr><td><code>${esc(u.classes)}</code></td><td>${esc(u.attributes)}</td><td>${esc(u.what)}</td></tr>`));
   const classBlock = (id, label = 'Classes') => { const rows = (G.foundationClasses || {})[id]; return rows && rows.length ? `<h2 class="atlas-type-h4">${label}</h2>` + classTable(rows) + (id === 'layout' && G.foundationNote ? `<p class="atlas-type-body-sm atlas-color-secondary">${md(G.foundationNote)}</p>` : '') : ''; };

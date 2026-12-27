@@ -1,4 +1,6 @@
-# Atlas Design 2.75 CSS3 audit
+# Atlas Design 2.76 CSS3 audit
+
+**2.76:** no stylesheet change: the MCP server gained atlas_scaffold_page (a complete contract-valid page for a list of components) and the site names it. Component CSS, tokens and contracts are untouched.
 
 **2.75:** site chrome completed its move to the 8-point grid: every site rule that still read a 12px or 20px density step now reads the 8-point scale (--ds-s2 16px, --ds-s3 24px), and the 2px micro gaps read a 4px half step (--ds-half). No component stylesheet or token changed.
 

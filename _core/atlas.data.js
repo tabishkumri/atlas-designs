@@ -38136,6 +38136,11 @@ window.ATLAS_DATA = {
    "version": "2.75",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.75: the site chrome completes the 8-point spacing grid. Every site rule that still used a 12px or 20px step now uses the 8-point scale (16px and 24px), and the 2px micro gaps use a 4px half step, so page rhythm, tray bar, cards, nav, footer and the sticky on-page nav all sit on multiples of 4 with section spacing on 8. Components, tokens and contracts are unchanged. Proven by smoke: site layer spacing values are all multiples of 4 and the scale variables are 8-point."
+  },
+  {
+   "version": "2.76",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.76: the MCP server can hand an agent a finished page. New tool atlas_scaffold_page takes a list of component names (and an optional title, theme and density) and returns a complete HTML page - doctype, html attributes, the three _core assets, each component canonical example markup with stable prefixed ids, the tokens each component uses, its accessibility notes and do and don'ts - with the page validated against the contracts before it is returned. Repeating a component keeps every id unique. The manifest lists ten tools and the site section names the new one. No component, token or contract change."
   }
  ],
  "colorPalettes": {

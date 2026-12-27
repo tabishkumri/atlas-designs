@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "error-summary",
- "atlas": "2.75",
+ "atlas": "2.76",
  "status": "stable",
  "root": {
   "selector": ".atlas-error-summary",

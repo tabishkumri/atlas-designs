@@ -130,6 +130,15 @@ try {
   const bad = textOf(await callTool('atlas_validate_html', { html: '<button type="button" class="atlas-button" data-variant="nope">Go</button>' }));
   ok(bad.ok === false && bad.errorCount > 0 && bad.errors.some((e) => e.code === 'ATLAS_PROP_VALUE'), 'atlas_validate_html invalid markup reports ATLAS_PROP_VALUE', JSON.stringify(bad));
 
+  const scaffold = textOf(await callTool('atlas_scaffold_page', { components: ['page-header', 'text-field', 'button', 'alert'], title: 'Invite a teammate' }));
+  ok(scaffold.validation && scaffold.validation.ok === true && scaffold.sections.length === 4, 'atlas_scaffold_page builds a contract-valid page', JSON.stringify(scaffold.validation && scaffold.validation.errors || []).slice(0, 200));
+  ok(scaffold.page.indexOf('<link rel=\"stylesheet\" href=\"_core/atlas.css\">') >= 0 && scaffold.page.indexOf('_core/brands.css') >= 0 && scaffold.page.indexOf('_core/atlas.js') >= 0, 'atlas_scaffold_page carries the three assets');
+  ok(scaffold.page.indexOf('data-density=\"spacious\"') >= 0 && scaffold.page.indexOf('data-theme=\"auto\"') >= 0, 'atlas_scaffold_page sets theme and density on html');
+  const scaffoldTwice = textOf(await callTool('atlas_scaffold_page', { components: ['text-field', 'text-field'] }));
+  const ids = (scaffoldTwice.page.match(/ id=\"(text-field[^\"]*)\"/g) || []).map(function (m) { return m; });
+  ok(new Set(ids).size === ids.length, 'atlas_scaffold_page keeps ids unique when a component repeats', ids.join(','));
+  const scaffoldBad = await callTool('atlas_scaffold_page', { components: ['not-a-component'] });
+  ok(scaffoldBad.isError === true, 'atlas_scaffold_page unknown component is an error');
   // 4. resources and prompts
   const rl = await request('resources/list');
   const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);
