@@ -1,4 +1,6 @@
-# Atlas Design 2.72 CSS3 audit
+# Atlas Design 2.73 CSS3 audit
+
+**2.73:** the site content folds into the four-size type scale: every site-level font-size declaration reads one of four variables (display 52px, title 24px, body 16px, meta 14px) - the 12px site text steps become the 14px meta step, hero stat figures use the title step, and site content utilities (atlas-type-body-sm, atlas-type-caption, atlas-type-overline) are scoped to meta outside previews. Component CSS, tokens and contracts are untouched; the 18px ABeeZee wordmark stays as asked.
 
 **2.72:** Live components tray rule only (site chrome, no component CSS or tokens): the stage child constraint now has zero specificity (`:where(.ds-tray-stage) > *`) so a component's own max inline size wins inside the tray - the Color picker shows its 400px panel there instead of stretching to the full stage width.
 

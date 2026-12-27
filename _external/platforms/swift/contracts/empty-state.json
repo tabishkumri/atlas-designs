@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "empty-state",
- "atlas": "2.72",
+ "atlas": "2.73",
  "status": "stable",
  "root": {
   "selector": ".atlas-empty-state",

@@ -827,6 +827,27 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   const hex1 = await page.evaluate(() => { const h = document.querySelector('#ds-tray-stage .atlas-color-picker__hex'); return h ? h.value : ''; });
   if (!hue || !hex1 || hex1 === cp272.hex0) { failures += 1; console.log('FAIL color-picker-tray-hue-272: ' + JSON.stringify({ hue, hex0: cp272.hex0, hex1 })); }
 }
+// 2.73: site content text sits on the four-size scale (14, 16, 24, 52) outside previews; only the 18px wordmark is outside it.
+{
+  await page.goto(`${base}#overview`, { waitUntil: 'load' });
+  await page.waitForTimeout(240);
+  const scale273 = await page.evaluate(() => {
+    const sizes = {}; const bad = [];
+    const allowed = new Set([14, 16, 24, 52]);
+    for (const el of document.querySelectorAll('.ds-main *, header.ds-top *, .ds-hero *, .ds-foot *')) {
+      if (['SCRIPT','STYLE','SVG','PATH'].includes(el.tagName)) continue;
+      if (el.closest('.ds-preview, .ds-tray, .ds-codeblock, pre, code, dialog, [popover], select, option, .ds-brand')) continue;
+      const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!own) continue;
+      const fs = Math.round(parseFloat(getComputedStyle(el).fontSize));
+      sizes[fs] = (sizes[fs] || 0) + 1;
+      if (!allowed.has(fs)) bad.push(el.tagName + '.' + String(el.className).split(' ')[0] + ':' + fs);
+    }
+    const brand = document.querySelector('.ds-brand b');
+    return { sizes, bad: bad.slice(0, 6), brand: brand ? getComputedStyle(brand).fontSize : '' };
+  });
+  if (scale273.bad.length || scale273.brand !== '18px' || Object.keys(scale273.sizes).length > 4) { failures += 1; console.log('FAIL type-scale-273: ' + JSON.stringify(scale273)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

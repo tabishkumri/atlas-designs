@@ -38121,6 +38121,11 @@ window.ATLAS_DATA = {
    "version": "2.72",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.72: Color picker in the Live components tray. The tray stage no longer overrides a component's own max width, so the Color picker shows its full 400px panel (saturation area, hue slider, hex field, preview and swatches) at its natural size instead of stretching across the whole stage. The smoke proof confirms the enhanced panel renders in the tray and docs, the native colour input stays hidden, the hex field is left-aligned, and clicking the hue slider updates the value. No component CSS, token or contract changed."
+  },
+  {
+   "version": "2.73",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.73: site content completes the four-size type scale (display 52, title 24, body 16, meta 14). Site-level text that used the 12px step now uses the 14px meta step, the hero statistics figures use the title step with 14px labels, and site content utility text is scoped to meta outside component previews. Component CSS, tokens and contracts are untouched; the 18px ABeeZee wordmark stays as requested. Proven by smoke: the Overview and guides show text only at 14, 16, 24 and 52 px (plus the wordmark) outside previews."
   }
  ],
  "colorPalettes": {
