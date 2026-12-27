@@ -184,7 +184,12 @@ The full rules, and the checks to run before returning markup, are in \`llms-ful
 
 ## Going further
 
-\`llms-full.txt\` is the full documentation in one file and \`llms.txt\` is the short index that links to it, to the documents, the contracts and the live site.`;
+\`llms-full.txt\` is the full documentation in one file and \`llms.txt\` is the short index that links to it, to the documents, the contracts and the live site.
+
+## MCP server
+
+The MCP server in _core/mcp/server.mjs is a zero-dependency Model Context Protocol server you run with node _core/mcp/server.mjs (stdio); the manifest is _core/mcp/manifest.json.`;
+
 
 function walk(dir) {
   const out = [];
@@ -222,6 +227,9 @@ const files = [
   ['_core/a11y.mjs', fs.readFileSync(path.join(core, 'a11y.mjs'), 'utf8')],
   ['_core/visual.mjs', fs.readFileSync(path.join(core, 'visual.mjs'), 'utf8')],
   ['_core/headless-proof.mjs', fs.readFileSync(path.join(core, 'headless-proof.mjs'), 'utf8')],
+  ['_core/mcp/core.mjs', fs.readFileSync(path.join(core, 'mcp', 'core.mjs'), 'utf8')],
+  ['_core/mcp/server.mjs', fs.readFileSync(path.join(core, 'mcp', 'server.mjs'), 'utf8')],
+  ['_core/mcp/manifest.json', fs.readFileSync(path.join(core, 'mcp', 'manifest.json'), 'utf8')],
   ...contractFiles,
   ...platformFiles,
   ['llms.txt', fs.readFileSync(path.join(root, 'llms.txt'), 'utf8')],
@@ -237,7 +245,7 @@ const files = [
   if (!map.has('README.md')) problems.push('README.md is missing from the kit');
   else {
     const rd = String(map.get('README.md'));
-    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'llms.txt', 'llms-full.txt', '_core/component-tokens.json', '_core/agent-interaction.json', '_core/feedback.json', '_core/schemas/dtcg-2025.10.json', '_core/dtcg-schema.mjs', '_core/contracts/index.json', '_core/validate.mjs', '_core/a11y.mjs', '_core/visual.mjs', '_core/headless-proof.mjs', '_external/platforms/MANIFEST.json', '_external/platforms/swift/AtlasTokens.swift', '_external/platforms/swift/contracts/index.json', '_external/platforms/swift/contracts/schema.json', '_external/platforms/swift/primitives/AtlasButton.swift', '_external/platforms/kotlin/contracts/button.json', '_external/platforms/voice/atlas-voice-tokens.json', '_external/platforms/embedded/atlas-embedded-palette.json', '_external/platforms/email/atlas-email.css']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
+    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'llms.txt', 'llms-full.txt', '_core/component-tokens.json', '_core/agent-interaction.json', '_core/feedback.json', '_core/schemas/dtcg-2025.10.json', '_core/dtcg-schema.mjs', '_core/contracts/index.json', '_core/validate.mjs', '_core/a11y.mjs', '_core/visual.mjs', '_core/headless-proof.mjs', '_core/mcp/server.mjs', '_core/mcp/manifest.json', '_external/platforms/MANIFEST.json', '_external/platforms/swift/AtlasTokens.swift', '_external/platforms/swift/contracts/index.json', '_external/platforms/swift/contracts/schema.json', '_external/platforms/swift/primitives/AtlasButton.swift', '_external/platforms/kotlin/contracts/button.json', '_external/platforms/voice/atlas-voice-tokens.json', '_external/platforms/embedded/atlas-embedded-palette.json', '_external/platforms/email/atlas-email.css']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
   }
   for (const f of fontFiles) if (!f[1] || !f[1].length) problems.push(`empty font file ${f[0]}`);
   if (!fontFiles.length) problems.push('the kit has no font files');

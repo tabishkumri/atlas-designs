@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "description-list",
- "atlas": "2.61",
+ "atlas": "2.62",
  "status": "stable",
  "root": {
   "selector": ".atlas-description-list",

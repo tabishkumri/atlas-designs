@@ -1,0 +1,172 @@
+#!/usr/bin/env node
+// Proof of the Atlas Design MCP server (stdio JSON-RPC): handshake, tools, resources, prompts
+// and the HTML validator, driven over a real child process. Zero dependencies, no browser.
+//   node _core/mcp-proof.mjs
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, '_core/mcp/manifest.json'), 'utf8'));
+const child = spawn(process.execPath, [path.join(root, '_core/mcp/server.mjs')], { cwd: root, stdio: ['pipe', 'pipe', 'pipe'] });
+let stderr = '';
+child.stderr.on('data', (d) => { stderr += d; });
+let buffer = '';
+const pending = new Map();
+const stray = [];
+let nextId = 0;
+child.stdout.on('data', (chunk) => {
+  buffer += chunk.toString('utf8');
+  let i;
+  while ((i = buffer.indexOf('\n')) >= 0) {
+    const line = buffer.slice(0, i).trim();
+    buffer = buffer.slice(i + 1);
+    if (!line) continue;
+    let msg;
+    try { msg = JSON.parse(line); } catch { stray.push(line); continue; }
+    if (msg.id !== null && pending.has(msg.id)) { const p = pending.get(msg.id); pending.delete(msg.id); p.resolve(msg); }
+    else stray.push(line);
+  }
+});
+function request(method, params) {
+  const id = ++nextId;
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error(`timeout waiting for ${method}`)); }, 15000);
+    pending.set(id, { resolve: (msg) => { clearTimeout(timer); resolve(msg); } });
+    child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, ...(params === undefined ? {} : { params }) }) + '\n');
+  });
+}
+function notify(method, params) {
+  child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method, ...(params === undefined ? {} : { params }) }) + '\n');
+}
+async function rawLine(line) {
+  return new Promise((resolve) => {
+    const onData = (chunk) => { child.stdout.off('data', onData); resolve(chunk.toString('utf8')); };
+    child.stdout.once('data', onData);
+    child.stdin.write(line + '\n');
+  });
+}
+
+let checks = 0;
+const failures = [];
+const ok = (cond, label, detail) => { checks += 1; if (!cond) failures.push(detail ? `${label}: ${detail}` : label); };
+const textOf = (res) => JSON.parse((res.result ? res.result.content : res.content)[0].text);
+async function callTool(name, args = {}) {
+  const res = await request('tools/call', { name, arguments: args });
+  if (res.error) return { rpcError: res.error };
+  return res.result;
+}
+
+// 1. initialize / ping / initialized
+try {
+  const init = await request('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'mcp-proof', version: '1.0.0' } });
+  ok(init.result && init.result.protocolVersion === '2025-06-18', 'initialize protocolVersion', JSON.stringify(init));
+  ok(init.result && init.result.serverInfo && init.result.serverInfo.name === 'atlas-design', 'initialize serverInfo.name', JSON.stringify(init.result && init.result.serverInfo));
+  ok(init.result && init.result.serverInfo && init.result.serverInfo.version === manifest.version, 'initialize serverInfo.version matches manifest', `${init.result && init.result.serverInfo && init.result.serverInfo.version} vs ${manifest.version}`);
+  ok(init.result && init.result.capabilities && init.result.capabilities.tools && init.result.capabilities.resources && init.result.capabilities.prompts, 'initialize capabilities');
+  notify('notifications/initialized');
+  const ping = await request('ping');
+  ok(ping.result && Object.keys(ping.result).length === 0, 'ping returns empty result');
+
+  // 2. tools/list matches manifest
+  const tl = await request('tools/list');
+  const names = (tl.result && tl.result.tools || []).map((t) => t.name);
+  ok(JSON.stringify(names) === JSON.stringify(manifest.tools), 'tools/list matches manifest.tools', JSON.stringify(names));
+  for (const t of tl.result.tools) ok(t.name && t.description && t.inputSchema && t.inputSchema.type === 'object', `tool schema ${t.name}`);
+
+  // 3. every tool
+  const info = textOf(await callTool('atlas_info'));
+  ok(info.name === 'atlas-design' && info.counts.component === 116 && info.version === manifest.version, 'atlas_info counts and version', JSON.stringify({ c: info.counts, v: info.version }));
+  ok(Array.isArray(info.workflow) && info.workflow.length >= 4, 'atlas_info workflow');
+
+  const search = textOf(await callTool('atlas_search', { query: 'date picker', limit: 5 }));
+  ok(search.results.some((r) => r.kind === 'component' && r.id === 'date-picker'), 'atlas_search finds date-picker', JSON.stringify(search.results.slice(0, 3)));
+  const searchTok = textOf(await callTool('atlas_search', { query: 'focus ring', kind: 'token', limit: 5 }));
+  ok(searchTok.results.length > 0, 'atlas_search token kind');
+
+  const comps = textOf(await callTool('atlas_list_components', { group: 'forms' }));
+  ok(comps.total > 20 && comps.components.some((c) => c.name === 'button'), 'atlas_list_components forms group', `total ${comps.total}`);
+  const allComps = textOf(await callTool('atlas_list_components', {}));
+  ok(allComps.total === 118, 'atlas_list_components all 118 specs', `total ${allComps.total}`);
+
+  const button = textOf(await callTool('atlas_get_component', { name: 'button' }));
+  ok(button.name === 'button' && button.examples.length > 0 && button.doDont.do.length > 0 && button.usageHints.length > 0, 'atlas_get_component button content');
+  ok(button.contract && button.contract.props && Object.keys(button.contract.props).length > 0, 'atlas_get_component button contract props');
+  const dt = textOf(await callTool('atlas_get_component', { name: 'Date Picker' }));
+  ok(dt.name === 'date-picker' && dt.examples.length > 0, 'atlas_get_component name alias');
+  const missing = await callTool('atlas_get_component', { name: 'not-a-component' });
+  ok(missing.isError === true && JSON.parse(missing.content[0].text).error.includes('Unknown component'), 'atlas_get_component unknown is an error');
+
+  const toks = textOf(await callTool('atlas_list_tokens', { layer: 'component', query: 'button', limit: 5 }));
+  ok(toks.total > 0 && toks.tokens.length <= 5 && toks.tokens.every((t) => t.layer === 'component'), 'atlas_list_tokens component filter');
+  const prims = textOf(await callTool('atlas_list_tokens', { layer: 'primitive', type: 'color', limit: 3 }));
+  ok(prims.total > 100 && prims.tokens.every((t) => t.value && t.value.startsWith('#')), 'atlas_list_tokens primitive colours have values', JSON.stringify(prims.tokens[0]));
+
+  const surf = textOf(await callTool('atlas_get_token', { name: '--atlas-color-bg-surface' }));
+  ok(surf.cssVar === '--atlas-color-bg-surface' && surf.modes && surf.modes.dark && /^#/.test(surf.modes.dark.value), 'atlas_get_token semantic modes', JSON.stringify(surf));
+  const cta = textOf(await callTool('atlas_get_token', { name: 'color.action.primary.bg' }));
+  ok(cta.cssVar === '--atlas-color-action-primary-bg' && cta.usedBy.includes('button'), 'atlas_get_token path lookup and usedBy', JSON.stringify(cta.usedBy));
+  const compTok = textOf(await callTool('atlas_get_token', { name: '--atlas-component-button-primary-bg' }));
+  ok(compTok.layer === 'component' && compTok.component === 'button' && compTok.refersTo === '--atlas-color-action-primary-bg', 'atlas_get_token component token', JSON.stringify(compTok));
+  const badTok = await callTool('atlas_get_token', { name: '--atlas-not-real' });
+  ok(badTok.isError === true, 'atlas_get_token unknown is an error');
+
+  const dens = textOf(await callTool('atlas_get_foundation', { name: 'density' }));
+  ok(dens.id === 'density' && dens.tokenCount > 5 && dens.tokens.some((t) => t.cssVar && t.cssVar.startsWith('--atlas-density-')), 'atlas_get_foundation density');
+  const spacing = textOf(await callTool('atlas_get_foundation', { name: 'spacing' }));
+  ok(spacing.id === 'space' && spacing.tokenCount > 20, 'atlas_get_foundation spacing alias', spacing.id);
+  const a11y = textOf(await callTool('atlas_get_foundation', { name: 'accessibility' }));
+  ok(a11y.id === 'accessibility' && Array.isArray(a11y.guidance) && a11y.guidance.length > 0, 'atlas_get_foundation accessibility guidance');
+
+  const rules = textOf(await callTool('atlas_get_rules', { section: 'all' }));
+  ok(Array.isArray(rules.rules) && rules.rules.length >= 10 && Array.isArray(rules.accessibility) && rules.browsers && Array.isArray(rules.workflow), 'atlas_get_rules all');
+  const wf = textOf(await callTool('atlas_get_rules', { section: 'workflow' }));
+  ok(Array.isArray(wf.workflow) && wf.workflow.length >= 4, 'atlas_get_rules workflow');
+
+  const goodHtml = '<button type="button" class="atlas-button" data-variant="primary">Save changes</button>';
+  const good = textOf(await callTool('atlas_validate_html', { html: goodHtml }));
+  ok(good.ok === true && good.errorCount === 0 && good.contractsChecked === 116, 'atlas_validate_html valid markup', JSON.stringify(good));
+  const bad = textOf(await callTool('atlas_validate_html', { html: '<button type="button" class="atlas-button" data-variant="nope">Go</button>' }));
+  ok(bad.ok === false && bad.errorCount > 0 && bad.errors.some((e) => e.code === 'ATLAS_PROP_VALUE'), 'atlas_validate_html invalid markup reports ATLAS_PROP_VALUE', JSON.stringify(bad));
+
+  // 4. resources and prompts
+  const rl = await request('resources/list');
+  const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);
+  ok(uris.includes('atlas://docs/llms.txt') && uris.includes('atlas://contracts/button') && uris.includes('atlas://data/rules'), 'resources/list covers docs, data and contracts', `count ${uris.length}`);
+  const llms = await request('resources/read', { uri: 'atlas://docs/llms.txt' });
+  ok(llms.result && llms.result.contents[0].text.includes('# Atlas Design'), 'resources/read llms.txt');
+  const crules = await request('resources/read', { uri: 'atlas://data/rules' });
+  ok(crules.result && JSON.parse(crules.result.contents[0].text).rules.length >= 10, 'resources/read rules');
+  const cbutton = await request('resources/read', { uri: 'atlas://contracts/button' });
+  ok(cbutton.result && JSON.parse(cbutton.result.contents[0].text).name === 'button', 'resources/read button contract');
+  const missingRes = await request('resources/read', { uri: 'atlas://contracts/not-real' });
+  ok(missingRes.error && missingRes.error.code === -32002, 'resources/read unknown resource error');
+
+  const pl = await request('prompts/list');
+  ok(pl.result && pl.result.prompts.length === 2 && pl.result.prompts.some((p) => p.name === 'use_atlas'), 'prompts/list');
+  const pg = await request('prompts/get', { name: 'use_atlas', arguments: { task: 'Pricing page' } });
+  ok(pg.result && /Pricing page/.test(pg.result.messages[0].content.text) && /atlas_validate_html/.test(pg.result.messages[0].content.text), 'prompts/get use_atlas');
+
+  // 5. protocol edges
+  const unknownTool = await request('tools/call', { name: 'atlas_nope', arguments: {} });
+  ok(unknownTool.error && unknownTool.error.code === -32602, 'unknown tool JSON-RPC error');
+  const unknownMethod = await request('nope/method');
+  ok(unknownMethod.error && unknownMethod.error.code === -32601, 'unknown method JSON-RPC error');
+  const parseErr = await rawLine('{not json');
+  ok(parseErr.includes('-32700'), 'parse error response', parseErr.slice(0, 80));
+  ok(stray.every((l) => l.includes('"id":null')), 'no stray non-protocol stdout', stray.slice(0, 2).join(' | '));
+} catch (e) {
+  failures.push(`exception: ${e && e.stack ? e.stack : e}`);
+} finally {
+  child.stdin.end();
+  child.kill();
+}
+if (stderr.trim()) failures.push(`server stderr: ${stderr.trim()}`);
+
+if (failures.length) {
+  console.log(`mcp-proof failed: ${failures.length} of ${checks} checks`);
+  for (const f of failures) console.log('  FAIL ' + f);
+  process.exit(1);
+}
+console.log(`mcp-proof: all ${checks} checks passed (initialize, tools, resources, prompts, validation, errors)`);

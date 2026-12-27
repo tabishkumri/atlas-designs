@@ -41,6 +41,8 @@ jobs:
           test "$code" -eq 1
       - name: Smoke harness (no browser)
         run: node _core/smoke.mjs --harness
+      - name: MCP server proof (stdio JSON-RPC)
+        run: node _core/mcp-proof.mjs
       - name: Install Playwright and three browsers
         run: |
           npm install --no-audit --no-fund

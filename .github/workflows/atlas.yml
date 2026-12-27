@@ -14,6 +14,8 @@ jobs:
           node-version: 22
       - name: Build is up to date
         run: node _core/build.mjs --check
+      - name: MCP server proof (stdio JSON-RPC)
+        run: node _core/mcp-proof.mjs
       - name: Install a browser for the smoke test
         run: |
           npm init -y >/dev/null

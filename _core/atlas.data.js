@@ -37975,6 +37975,11 @@ window.ATLAS_DATA = {
    "version": "2.61",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.61: density is Spacious across the whole site, for every visitor. The site's density and font are page attributes and no longer stored preferences: theme and brand stay persisted, while a stored density or font left by an older version is ignored and cleaned out, so a returning browser can no longer pull the page back to Comfortable or Inter. The Site keeps data-density=\"spacious\" and data-font=\"abeezee\" on <html>; density changes only inside the Live components preview (stage defaults Spacious, picker changes the preview subtree alone). The pre-paint script, theme helper, build guard and smoke proof cover it."
+  },
+  {
+   "version": "2.62",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.62: the Atlas MCP server. A new zero-dependency Model Context Protocol server at _core/mcp/server.mjs (stdio, newline-delimited JSON-RPC) lets AI tools and agents read and use Atlas Design: atlas_info, atlas_search, atlas_list_components, atlas_get_component (spec, do's and don'ts, AI hints, contract, examples), atlas_list_tokens and atlas_get_token (DTCG values resolved per mode), atlas_get_foundation, atlas_get_rules and atlas_validate_html; resources for llms.txt, llms-full.txt, components, rules and tokens, and every contract; prompts for the Atlas workflow; a manifest at _core/mcp/manifest.json; and a stdio proof in _core/mcp-proof.mjs wired into the build checks and CI. The kit now includes the server; the site and docs describe how to run it. No component, token, contract or stylesheet rule changed."
   }
  ],
  "colorPalettes": {

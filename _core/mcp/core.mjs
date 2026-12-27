@@ -1,0 +1,616 @@
+// ==========================================================================
+// Atlas Design MCP server core (zero dependencies).
+// Data loading, token resolution, the tools, resources and prompts that
+// _core/mcp/server.mjs exposes over the Model Context Protocol (stdio).
+// ==========================================================================
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateHtml, loadContracts } from '../validate.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const DEFAULT_ROOT = path.resolve(HERE, '..', '..');
+export const SERVER_NAME = 'atlas-design';
+export const SITE_URL = 'https://atlas-designs.tabish-kumri.workers.dev';
+
+export class McpToolError extends Error {}
+
+const readText = (root, rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const readJson = (root, rel) => JSON.parse(readText(root, rel));
+const titleCase = (s) => String(s).replace(/(^|-)([a-z])/g, (_, a, b) => a + b.toUpperCase());
+const cut = (s, n) => { s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; };
+const clone = (x) => JSON.parse(JSON.stringify(x));
+
+// ---------------------------------------------------------------- DTCG token loading and resolution
+function walkTokens(tree, basePath, out) {
+  for (const [k, v] of Object.entries(tree || {})) {
+    if (k.startsWith('$')) continue;
+    if (v && typeof v === 'object' && !Array.isArray(v) && '$value' in v) {
+      const ext = (v.$extensions && v.$extensions.atlas) || {};
+      out.push({
+        path: [...basePath, k].join('.'),
+        type: v.$type || 'string',
+        value: v.$value,
+        description: v.$description || '',
+        modes: ext.modes && typeof ext.modes === 'object' ? ext.modes : null,
+        cssVar: ext.cssVar || null,
+        expression: ext.expression && ext.expression.formula ? ext.expression.formula : null,
+        status: ext.status || (v.$deprecated ? 'deprecated' : 'stable'),
+        deprecated: !!v.$deprecated,
+      });
+    } else if (v && typeof v === 'object' && !Array.isArray(v)) {
+      walkTokens(v, [...basePath, k], out);
+    }
+  }
+}
+
+function hexByte(x) { return Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, '0'); }
+function formatTyped(type, raw) {
+  if (raw == null) return '';
+  if (typeof raw === 'string' || typeof raw === 'number' || typeof raw === 'boolean') return String(raw);
+  if (Array.isArray(raw)) {
+    if (type === 'fontFamily') return raw.map((x) => (/\s/.test(String(x)) ? `"${x}"` : x)).join(', ');
+    if (type === 'cubicBezier') return `cubic-bezier(${raw.join(', ')})`;
+    if (type === 'shadow') return raw.map((x) => formatTyped('shadow', x)).join(', ');
+    return raw.join(', ');
+  }
+  if (typeof raw === 'object') {
+    if (type === 'color' && Array.isArray(raw.components)) {
+      const hex = raw.hex || `#${raw.components.map(hexByte).join('')}`;
+      if (raw.alpha !== undefined && raw.alpha < 1) return `rgba(${raw.components.map((c) => Math.round(c * 255)).join(', ')}, ${+Number(raw.alpha).toFixed(3)})`;
+      return hex.toLowerCase();
+    }
+    if ((type === 'dimension' || type === 'duration') && 'value' in raw && 'unit' in raw) return `${raw.value}${raw.unit}`;
+    if (type === 'shadow' && 'offsetX' in raw) {
+      const spread = raw.spread === undefined ? '0px' : formatTyped('dimension', raw.spread);
+      return `${formatTyped('dimension', raw.offsetX)} ${formatTyped('dimension', raw.offsetY)} ${formatTyped('dimension', raw.blur)} ${spread} ${formatTyped('color', raw.color)}`;
+    }
+    if ('value' in raw && 'unit' in raw) return `${raw.value}${raw.unit}`;
+  }
+  return JSON.stringify(raw);
+}
+
+function makeResolver(tokensByPath, tokensByVar) {
+  function tokenForRef(ref) {
+    const p = ref.startsWith('--atlas-') ? tokensByVar.get(ref) : tokensByPath.get(ref);
+    return p || null;
+  }
+  function resolvePath(p, mode, depth = 0) {
+    if (depth > 24) return '(cycle)';
+    const t = tokensByPath.get(p);
+    if (!t) return null;
+    let raw = mode && t.modes && t.modes[mode] !== undefined ? t.modes[mode] : t.value;
+    if (typeof raw === 'string') {
+      const m = raw.trim().match(/^\{([^{}]+)\}$/);
+      if (m) return resolvePath(m[1], mode, depth + 1);
+    }
+    return formatTyped(t.type, raw);
+  }
+  function valueOf(t, mode) {
+    if (!t) return '';
+    if (t.layer === 'component') {
+      const m = String(t.rawValue || '').trim().match(/^\{([^{}]+)\}$/);
+      return m ? (resolvePath(m[1], null) ?? String(t.rawValue)) : String(t.rawValue || '');
+    }
+    if (t.expression) {
+      const formula = t.expression.replace(/\{([^{}]+)\}/g, (all, ref) => {
+        const r = resolvePath(ref, mode);
+        return r == null ? all : r;
+      });
+      return `calc(${formula})`;
+    }
+    return resolvePath(t.path, mode) ?? '';
+  }
+  return { valueOf, resolvePath, tokenForRef };
+}
+
+function flattenComponentTokens(tree) {
+  const out = [];
+  const walk = (node, component, trail) => {
+    for (const [k, v] of Object.entries(node || {})) {
+      if (k.startsWith('$') || !v || typeof v !== 'object') continue;
+      if ('$value' in v) {
+        const ext = (v.$extensions && v.$extensions.atlas) || {};
+        out.push({
+          path: ['component', component, ...trail, k].join('.'),
+          cssVar: ext.cssVar || null,
+          layer: 'component',
+          component,
+          type: v.$type || 'string',
+          rawValue: v.$value,
+          description: v.$description || '',
+          status: v.$deprecated ? 'deprecated' : 'stable',
+          deprecated: !!v.$deprecated,
+        });
+      } else walk(v, component, [...trail, k]);
+    }
+  };
+  for (const [component, node] of Object.entries(tree || {})) if (!component.startsWith('$')) walk(node, component, []);
+  return out;
+}
+
+// ---------------------------------------------------------------- tools
+const EMPTY_SCHEMA = { type: 'object', properties: {}, additionalProperties: false };
+
+export const MCP_TOOLS = [
+  {
+    name: 'atlas_info',
+    description: 'Atlas Design at a glance: version, counts, files, asset URLs and the recommended workflow for building UI with Atlas.',
+    inputSchema: EMPTY_SCHEMA,
+  },
+  {
+    name: 'atlas_search',
+    description: 'Search Atlas Design components, tokens, rules and guides by words. Returns ranked matches with the tool to call next.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Words to search for, such as "date picker" or "focus ring".' },
+        kind: { type: 'string', enum: ['all', 'component', 'token', 'rule', 'page'], default: 'all', description: 'Restrict the search to one kind of item.' },
+        limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
+      },
+      required: ['query'],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'atlas_list_components',
+    description: 'List Atlas components and foundations (name, group, status, summary, when to use). Filter by group or words.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        group: { type: 'string', description: 'A group id from groups in the response, such as forms.' },
+        query: { type: 'string', description: 'Words matching the name or description.' },
+        type: { type: 'string', enum: ['component', 'foundation'], description: 'Only components, or only foundations (text and layout helpers).' },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'atlas_get_component',
+    description: 'Read one Atlas component in full: description, do\'s and don\'ts, AI usage hints, anatomy, variants, states, accessibility, keyboard, events, tokens, every example and the full machine contract.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        name: { type: 'string', description: 'Component name, such as button, text-field or date-picker.' },
+      },
+      required: ['name'],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'atlas_list_tokens',
+    description: 'List Atlas tokens (primitive, semantic and component) with CSS variable, type, description and default value. Filter by layer, type or words.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        layer: { type: 'string', enum: ['primitive', 'semantic', 'component'] },
+        query: { type: 'string', description: 'Words matching the token name or description.' },
+        type: { type: 'string', description: 'Token type: color, dimension, fontFamily, fontWeight, number, duration, cubicBezier or shadow.' },
+        limit: { type: 'integer', minimum: 1, maximum: 200, default: 50 },
+        offset: { type: 'integer', minimum: 0, default: 0 },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'atlas_get_token',
+    description: 'Read one Atlas token: CSS variable or DTCG path, description, resolved value in the default and every defined mode (dark, compact, spacious, reduced), alias target and the components that use it.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        name: { type: 'string', description: 'CSS variable (--atlas-color-bg-surface) or DTCG path (color.bg.surface / color.action.primary.bg).' },
+      },
+      required: ['name'],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'atlas_get_foundation',
+    description: 'Read a foundation or guide page: colours, typography, spacing, density, radius, borders, elevation, layers, motion, feedback, layout, sizes, accessibility or overview, with its tokens.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        name: { type: 'string', description: 'Page id or title, such as colors, type, spacing, density, accessibility, borders.' },
+      },
+      required: ['name'],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'atlas_get_rules',
+    description: 'Read the Atlas usage rules, accessibility guidance, browser floor and the step-by-step workflow for producing valid Atlas markup.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        section: { type: 'string', enum: ['all', 'rules', 'accessibility', 'browsers', 'contrast', 'workflow'], default: 'all' },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'atlas_validate_html',
+    description: 'Validate HTML against the Atlas component contracts and stylesheet classes. Returns ok, error count and each error with line, code, component, message and expected value. Use it before returning Atlas markup.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        html: { type: 'string', description: 'The HTML markup to validate.' },
+        demoHandlers: { type: 'boolean', default: false, description: 'Allow the documentation demo inline handlers (return false).' },
+      },
+      required: ['html'],
+      additionalProperties: false,
+    },
+  },
+];
+
+export const MCP_PROMPTS = [
+  {
+    name: 'use_atlas',
+    description: 'Workflow prompt: build UI with Atlas Design using the Atlas MCP tools.',
+    arguments: [{ name: 'task', description: 'What to build, optional.', required: false }],
+  },
+  {
+    name: 'atlas_component_reference',
+    description: 'Workflow prompt: get a component, its rules and examples before writing its markup.',
+    arguments: [{ name: 'component', description: 'Component name, such as button or dialog.', required: true }],
+  },
+];
+
+const WORKFLOW = [
+  'Search with atlas_search or list with atlas_list_components; read the chosen component in full with atlas_get_component.',
+  'Write HTML with Atlas classes, data-* attributes and semantic tokens only; copy the canonical example and change text, values and ids.',
+  'Use atlas_list_tokens and atlas_get_token for any colour, spacing, size, radius, shadow, motion or component token; never hard-code a value.',
+  'Read atlas_get_rules for the rules, accessibility guidance and browser floor, and atlas_get_foundation for a foundation page.',
+  'Run atlas_validate_html on the finished markup and fix every reported error before returning it.',
+];
+
+const PAGE_TOKEN_PATTERNS = {
+  scales: [/^--atlas-p-color-/],
+  colors: [/^--atlas-color-/],
+  type: [/^--atlas-typography-/, /^--atlas-(font-|leading-|tracking-)/],
+  space: [/^--atlas-space-/, /^--atlas-density-space-/, /^--atlas-density-gap-/, /^--atlas-density-row-height/],
+  density: [/^--atlas-density-/],
+  radius: [/^--atlas-radius-/],
+  borders: [/^--atlas-border-/, /^--atlas-focus-/],
+  elevation: [/^--atlas-elevation-/, /^--atlas-shadow-/],
+  layers: [/^--atlas-z-/],
+  motion: [/^--atlas-motion-/, /^--atlas-easing-/, /^--atlas-duration-/],
+  feedback: [/^--atlas-haptic-/, /^--atlas-audio-/],
+  layout: [/^--atlas-container-/, /^--atlas-layout-/, /^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/],
+  other: [/^--atlas-size-/, /^--atlas-opacity-/],
+};
+
+const PAGE_ALIASES = {
+  color: 'colors', colours: 'colors', palette: 'scales', typography: 'type', font: 'type', fonts: 'type',
+  spacing: 'space', 'border-radius': 'radius', corners: 'radius', shadows: 'elevation', shadow: 'elevation',
+  z: 'layers', stacking: 'layers', animation: 'motion', animations: 'motion', transitions: 'motion',
+  haptics: 'feedback', audio: 'feedback', breakpoints: 'layout', sizes: 'other', opacity: 'other',
+  a11y: 'accessibility', wcag: 'accessibility', rules: 'overview',
+};
+
+export async function createAtlasMcp(root = DEFAULT_ROOT) {
+  const dataSrc = readText(root, '_core/atlas.data.js');
+  const marker = 'window.ATLAS_DATA = ';
+  const at = dataSrc.indexOf(marker);
+  if (at < 0) throw new Error('_core/atlas.data.js: window.ATLAS_DATA not found');
+  const D = JSON.parse(dataSrc.slice(at + marker.length).trim().replace(/;\s*$/, ''));
+  const manifest = readJson(root, '_core/mcp/manifest.json');
+  const contracts = await loadContracts(path.join(root, '_core', 'contracts'));
+  const cssText = readText(root, '_core/atlas.css');
+  const cssClasses = new Set([...cssText.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.(atlas-[a-zA-Z0-9_-]+)/g)].map((m) => m[1]));
+
+  // Tokens: primitives and semantics from DTCG JSON, component tokens from component-tokens.json.
+  const prim = readJson(root, '_core/primitives.json');
+  const sem = readJson(root, '_core/semantics.json');
+  const baseTokens = [];
+  walkTokens(prim, [], baseTokens);
+  const primCount = baseTokens.length;
+  walkTokens(sem, [], baseTokens);
+  for (const t of baseTokens) t.layer = baseTokens.indexOf(t) < primCount ? 'primitive' : 'semantic';
+  const compTokens = flattenComponentTokens(readJson(root, '_core/component-tokens.json'));
+  const allTokens = [...baseTokens, ...compTokens];
+  const tokensByPath = new Map(allTokens.filter((t) => t.path).map((t) => [t.path, t]));
+  const tokensByVar = new Map(allTokens.filter((t) => t.cssVar).map((t) => [t.cssVar, t]));
+  const resolver = makeResolver(tokensByPath, tokensByVar);
+  // Component tokens resolve their DTCG alias to the semantic token.
+  for (const t of compTokens) {
+    const m = String(t.rawValue || '').trim().match(/^\{([^{}]+)\}$/);
+    t.refersTo = m && tokensByPath.get(m[1]) ? tokensByPath.get(m[1]).cssVar || m[1] : null;
+  }
+  const usedBy = new Map();
+  for (const s of D.specs) for (const v of s.tokens || []) { if (!usedBy.has(v)) usedBy.set(v, []); const list = usedBy.get(v); if (!list.includes(s.name)) list.push(s.name); }
+  for (const t of compTokens) if (t.component && Number.isInteger(t.component.charCodeAt(0))) { /* noop */ }
+
+  const specsByName = new Map(D.specs.map((s) => [s.name, s]));
+  const groupLabels = new Map((D.groups || []).map(([id, label]) => [id, label]));
+  const pages = [...(D.guides.pages.guides || []), ...(D.guides.pages.foundations || [])];
+  const pagesById = new Map(pages.map((p) => [p.id, p]));
+  const foundationIds = new Set((D.guides.pages.foundations || []).map((p) => p.id));
+  const guideIds = new Set((D.guides.pages.guides || []).map((p) => p.id));
+
+  const version = (() => { const m = readText(root, '_core/atlas.js').match(/^const version = '([^']+)';$/m); return m ? m[1] : manifest.version; })();
+
+  // ---------------------------------------------------------------- search index
+  const searchDocs = [];
+  for (const s of D.specs) {
+    searchDocs.push({
+      kind: s.type === 'foundation' ? 'page' : 'component', id: s.name, title: titleCase(s.name),
+      description: s.description || (s.ai && s.ai.whenToUse) || '',
+      route: `${SITE_URL}/#c/${s.name}`,
+      text: [s.name, s.description, s.ai && s.ai.whenToUse, s.ai && s.ai.whenNotToUse, ...((s.ai && s.ai.usageHints) || []), ...((s.doDont && s.doDont.do) || []), ...((s.doDont && s.doDont.dont) || []), ...(s.related || [])].join(' ').toLowerCase(),
+    });
+  }
+  for (const p of pages) searchDocs.push({ kind: 'page', id: p.id, title: p.title, description: p.lead || '', route: `${SITE_URL}/#${p.id}`, text: [p.id, p.title, p.lead].join(' ').toLowerCase() });
+  (D.guides.rules || []).forEach((r, i) => searchDocs.push({ kind: 'rule', id: `rule-${i + 1}`, title: `Rule ${i + 1}`, description: r, route: `${SITE_URL}/#accessibility`, text: String(r).toLowerCase() }));
+  for (const t of allTokens) searchDocs.push({ kind: 'token', id: t.cssVar || t.path, title: t.cssVar || t.path, description: t.description, route: null, text: [t.cssVar, t.path, t.type, t.description].filter(Boolean).join(' ').toLowerCase() });
+
+  function scoreDoc(doc, words) {
+    let score = 0, all = true;
+    const title = String(doc.title || '').toLowerCase();
+    const id = String(doc.id || '').toLowerCase();
+    const desc = String(doc.description || '').toLowerCase();
+    for (const w of words) {
+      let hit = 0;
+      if (title === w || id === w) hit += 60;
+      else if (title.startsWith(w) || id.startsWith(w)) hit += 28;
+      else if (title.includes(w) || id.includes(w)) hit += 18;
+      if (desc.includes(w)) hit += 8;
+      if (doc.text.includes(w)) hit += 2;
+      if (!hit) all = false;
+      score += hit;
+    }
+    return all ? score + 20 : (score > 0 && !all ? score : 0);
+  }
+
+  function info() {
+    const c = D.registry.counts;
+    return {
+      name: SERVER_NAME, title: 'Atlas Design', version, live: `${SITE_URL}/`, repo: 'https://github.com/tabishkumri/atlas-designs',
+      description: 'A general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, contracts and rules for pages that people and AI agents can read.',
+      counts: c,
+      assets: { stylesheet: '_core/atlas.css', brandOverrides: '_core/brands.css', script: '_core/atlas.js', data: '_core/atlas.data.js', contracts: '_core/contracts/', tokens: '_core/primitives.json, _core/semantics.json, _core/component-tokens.json', kit: `${SITE_URL}/dist/atlas-design-${version}.zip` },
+      usage: 'Link _core/atlas.css and _core/brands.css and load _core/atlas.js in <head> without defer. Set data-theme, data-density and data-brand on <html>. Write Atlas classes and data-* attributes only.',
+      tools: MCP_TOOLS.map((t) => t.name),
+      workflow: WORKFLOW,
+    };
+  }
+
+  function search(args) {
+    const query = String(args.query || '').trim().toLowerCase();
+    if (!query) throw new McpToolError('query is required');
+    const kind = args.kind || 'all';
+    const limit = Math.min(100, Math.max(1, Number(args.limit) || 20));
+    const words = query.split(/\s+/).filter(Boolean);
+    let pool = searchDocs.filter((d) => kind === 'all' || d.kind === kind);
+    let scored = pool.map((d) => ({ d, s: scoreDoc(d, words) })).filter((x) => x.s > 0);
+    if (!scored.length && words.length > 1) scored = pool.map((d) => ({ d, s: words.reduce((a, w) => a + (d.text.includes(w) ? (String(d.title).toLowerCase().includes(w) ? 18 : 2) : 0), 0) })).filter((x) => x.s > 0);
+    scored.sort((a, b) => b.s - a.s || a.d.kind.localeCompare(b.d.kind) || String(a.d.id).localeCompare(String(b.d.id)));
+    return {
+      query, kind, total: scored.length,
+      results: scored.slice(0, limit).map(({ d, s }) => ({
+        kind: d.kind, id: d.id, title: d.title, description: cut(d.description, 260), route: d.route || undefined, score: s,
+        next: d.kind === 'component' ? `atlas_get_component({ name: "${d.id}" })` : d.kind === 'token' ? `atlas_get_token({ name: "${d.id}" })` : d.kind === 'page' ? `atlas_get_foundation({ name: "${d.id}" })` : 'atlas_get_rules',
+      })),
+    };
+  }
+
+  function listComponents(args = {}) {
+    const q = args.query ? String(args.query).toLowerCase().split(/\s+/).filter(Boolean) : [];
+    const group = args.group ? String(args.group).toLowerCase() : null;
+    const type = args.type || null;
+    const list = D.specs.filter((s) => {
+      if (type && s.type !== type) return false;
+      if (group && String(s.group).toLowerCase() !== group && String(groupLabels.get(s.group) || '').toLowerCase() !== group) return false;
+      if (q.length) { const text = [s.name, s.description, s.ai && s.ai.whenToUse].join(' ').toLowerCase(); if (!q.every((w) => text.includes(w))) return false; }
+      return true;
+    });
+    return {
+      total: list.length, groups: (D.groups || []).map(([id, label]) => ({ id, label })),
+      components: list.map((s) => ({
+        name: s.name, title: titleCase(s.name), group: s.group, groupLabel: groupLabels.get(s.group) || s.group, type: s.type, status: s.status, since: s.since,
+        description: cut(s.description, 240), whenToUse: s.ai && s.ai.whenToUse, whenNotToUse: s.ai && s.ai.whenNotToUse,
+      })),
+    };
+  }
+
+  function resolveSpecName(input) {
+    const raw = String(input || '').trim();
+    const norm = raw.toLowerCase().replace(/[\s_]+/g, '-');
+    if (specsByName.has(norm)) return specsByName.get(norm);
+    if (specsByName.has(raw.toLowerCase())) return specsByName.get(raw.toLowerCase());
+    const byTitle = D.specs.find((s) => titleCase(s.name).toLowerCase() === raw.toLowerCase());
+    if (byTitle) return byTitle;
+    const near = D.specs.map((s) => s.name).filter((n) => n.includes(norm) || norm.includes(n)).slice(0, 8);
+    throw new McpToolError(`Unknown component "${raw}".${near.length ? ` Did you mean: ${near.join(', ')}?` : ' Call atlas_list_components to see every component.'}`);
+  }
+
+  function getComponent(args) {
+    if (!args || !args.name) throw new McpToolError('name is required');
+    const s = resolveSpecName(args.name);
+    const contract = contracts[s.name] || null;
+    return {
+      name: s.name, title: titleCase(s.name), status: s.status, since: s.since, type: s.type, group: s.group, groupLabel: groupLabels.get(s.group) || s.group,
+      description: s.description,
+      whenToUse: s.ai && s.ai.whenToUse, whenNotToUse: s.ai && s.ai.whenNotToUse,
+      usageHints: (s.ai && s.ai.usageHints) || [], commonMistakes: (s.ai && s.ai.commonMistakes) || [],
+      anatomy: s.anatomy || [], variants: s.variants || {}, states: s.states || [], events: s.events || [],
+      a11y: s.a11y || {}, keyboard: s.keyboard || [],
+      tokens: s.tokens || [], doDont: s.doDont || { do: [], dont: [] },
+      examples: s.examples || [], related: s.related || [],
+      contract: contract ? { $contract: contract.$contract, version: contract.version, status: contract.status, root: contract.root, props: contract.props, slots: contract.slots, states: contract.states, a11y: contract.a11y, events: contract.events, ai: contract.ai, examples: contract.examples } : null,
+      live: `${SITE_URL}/#c/${s.name}`, contractFile: `_core/contracts/${s.name}.json`,
+    };
+  }
+
+  function tokenSummary(t) {
+    return { name: t.path, cssVar: t.cssVar, layer: t.layer, type: t.type, description: t.description, status: t.status, ...(t.component ? { component: t.component } : {}) };
+  }
+
+  function listTokens(args = {}) {
+    const layer = args.layer || null, type = args.type || null;
+    const q = args.query ? String(args.query).toLowerCase().split(/\s+/).filter(Boolean) : [];
+    const limit = Math.min(200, Math.max(1, Number(args.limit) || 50));
+    const offset = Math.max(0, Number(args.offset) || 0);
+    const list = allTokens.filter((t) => {
+      if (layer && t.layer !== layer) return false;
+      if (type && t.type !== type) return false;
+      if (q.length) { const text = [t.cssVar, t.path, t.description, t.component].filter(Boolean).join(' ').toLowerCase(); if (!q.every((w) => text.includes(w))) return false; }
+      return true;
+    });
+    return {
+      total: list.length, offset, limit,
+      tokens: list.slice(offset, offset + limit).map((t) => ({ ...tokenSummary(t), value: resolver.valueOf(t) })),
+      note: list.length > offset + limit ? `Showing ${offset + 1}-${offset + limit} of ${list.length}; call again with offset ${offset + limit} or narrow query/layer.` : undefined,
+    };
+  }
+
+  function getToken(args) {
+    if (!args || !args.name) throw new McpToolError('name is required');
+    const raw = String(args.name).trim();
+    let t = tokensByVar.get(raw) || tokensByVar.get('--atlas-' + raw.replace(/^--atlas-/, '')) || tokensByPath.get(raw);
+    if (!t) {
+      const norm = raw.toLowerCase().replace(/^--atlas-/, '');
+      const match = allTokens.find((x) => String(x.cssVar || '').toLowerCase().replace(/^--atlas-/, '') === norm || String(x.path || '').toLowerCase() === norm);
+      if (match) t = match;
+    }
+    if (!t) {
+      const norm = raw.toLowerCase().replace(/^--atlas-/, '');
+      const near = allTokens.filter((x) => String(x.cssVar || x.path).toLowerCase().includes(norm.split('-').pop() || norm)).slice(0, 6).map((x) => x.cssVar || x.path);
+      throw new McpToolError(`Unknown token "${raw}".${near.length ? ` Similar: ${near.join(', ')}.` : ' Call atlas_list_tokens or atlas_search.'}`);
+    }
+    const out = {
+      name: t.path, cssVar: t.cssVar, layer: t.layer, type: t.type, description: t.description, status: t.status, deprecated: !!t.deprecated,
+      value: resolver.valueOf(t),
+    };
+    if (t.expression) out.expression = t.expression;
+    if (t.layer === 'component') { out.component = t.component; out.refersTo = t.refersTo || null; }
+    else {
+      const alias = typeof t.value === 'string' && /^\{[^{}]+\}$/.test(t.value.trim()) ? t.value.trim().slice(1, -1) : null;
+      if (alias) out.alias = tokensByPath.get(alias)?.cssVar || alias;
+      if (t.modes) {
+        out.modes = {};
+        for (const m of ['dark', 'compact', 'spacious', 'reduced']) {
+          const rawMode = t.modes[m];
+          if (rawMode === undefined) continue;
+          const tmp = { ...t, value: rawMode, modes: null };
+          out.modes[m] = { value: resolver.valueOf(tmp) };
+        }
+      }
+      out.usedBy = usedBy.get(t.cssVar) || [];
+    }
+    return out;
+  }
+
+  function getFoundation(args) {
+    if (!args || !args.name) throw new McpToolError('name is required');
+    const raw = String(args.name).trim().toLowerCase();
+    const id = pagesById.has(raw) ? raw : PAGE_ALIASES[raw] || raw;
+    const page = pagesById.get(id);
+    if (!page) throw new McpToolError(`Unknown foundation or guide "${args.name}". Pages: ${pages.map((p) => p.id).join(', ')}.`);
+    const out = {
+      id: page.id, title: page.title, kind: foundationIds.has(id) ? 'foundation' : 'guide', lead: page.lead || '',
+      live: page.id === 'overview' ? `${SITE_URL}/` : `${SITE_URL}/#${page.id}`,
+    };
+    const patterns = PAGE_TOKEN_PATTERNS[id] || [];
+    if (patterns.length) {
+      const matched = allTokens.filter((t) => t.cssVar && patterns.some((re) => re.test(t.cssVar)));
+      out.tokenCount = matched.length;
+      out.tokens = matched.slice(0, 160).map((t) => ({ name: t.path, cssVar: t.cssVar, layer: t.layer, type: t.type, value: resolver.valueOf(t), description: t.description }));
+      if (matched.length > out.tokens.length) out.note = `Showing ${out.tokens.length} of ${matched.length} tokens; use atlas_list_tokens with a query or layer for the rest.`;
+    }
+    if (id === 'accessibility') out.guidance = clone(D.guides.accessibility || []);
+    if (id === 'overview') out.rules = clone(D.guides.rules || []);
+    return out;
+  }
+
+  function getRules(args = {}) {
+    const section = args.section || 'all';
+    const parts = {
+      rules: clone(D.guides.rules || []),
+      accessibility: clone(D.guides.accessibility || []),
+      browsers: clone(D.guides.browsers || {}),
+      contrast: clone(D.guides.contrast || []),
+      workflow: WORKFLOW,
+    };
+    if (section === 'all') return { sections: Object.keys(parts), ...parts, notes: 'Atlas ships no telemetry and makes no network calls by default.' };
+    if (!(section in parts)) throw new McpToolError(`Unknown section "${section}". Use one of: all, ${Object.keys(parts).join(', ')}.`);
+    return { section, [section]: parts[section] };
+  }
+
+  function validateHtmlTool(args) {
+    if (!args || typeof args.html !== 'string') throw new McpToolError('html is required');
+    const errors = validateHtml(args.html, contracts, { cssClasses, demoHandlers: !!args.demoHandlers });
+    return {
+      ok: errors.length === 0, errorCount: errors.length,
+      errors: errors.map((e) => ({ line: e.line, code: e.code, component: e.component, part: e.part, message: e.message, expected: e.expected, got: e.got })),
+      contractsChecked: Object.keys(contracts).length,
+      hint: errors.length ? 'Fix every error. Read the component with atlas_get_component for its canonical markup, props and do\'s and don\'ts.' : 'Markup matches the Atlas contracts.',
+    };
+  }
+
+  function callTool(name, args = {}) {
+    const tool = MCP_TOOLS.find((t) => t.name === name);
+    if (!tool) throw new McpToolError(`Unknown tool "${name}".`);
+    for (const req of tool.inputSchema.required || []) if (args[req] === undefined || args[req] === null) throw new McpToolError(`${req} is required for ${name}.`);
+    switch (name) {
+      case 'atlas_info': return info();
+      case 'atlas_search': return search(args);
+      case 'atlas_list_components': return listComponents(args);
+      case 'atlas_get_component': return getComponent(args);
+      case 'atlas_list_tokens': return listTokens(args);
+      case 'atlas_get_token': return getToken(args);
+      case 'atlas_get_foundation': return getFoundation(args);
+      case 'atlas_get_rules': return getRules(args);
+      case 'atlas_validate_html': return validateHtmlTool(args);
+      default: throw new McpToolError(`Unknown tool "${name}".`);
+    }
+  }
+
+  // ---------------------------------------------------------------- resources and prompts
+  function resourcesList() {
+    const list = [
+      { uri: 'atlas://docs/llms.txt', name: 'llms.txt', title: 'Atlas Design short index', mimeType: 'text/plain', description: 'The short AI-facing index: documents, files, guides, foundations and components by group.' },
+      { uri: 'atlas://docs/llms-full.txt', name: 'llms-full.txt', title: 'Atlas Design full documentation', mimeType: 'text/plain', description: 'Every document in one file: overview and rules, components, tokens, accessibility, governance and platforms.' },
+      { uri: 'atlas://data/components', name: 'components', title: 'Component list', mimeType: 'application/json', description: 'Every component and foundation summary with when to use it.' },
+      { uri: 'atlas://data/rules', name: 'rules', title: 'Usage rules and accessibility guidance', mimeType: 'application/json', description: 'The usage rules, accessibility guidance and browser floor.' },
+      { uri: 'atlas://data/tokens', name: 'tokens', title: 'Token list', mimeType: 'application/json', description: 'Every primitive, semantic and component token with CSS variable, type and description.' },
+      { uri: 'atlas://contracts/index', name: 'contracts-index', title: 'Contract index', mimeType: 'application/json', description: 'The index of all machine contracts.' },
+    ];
+    for (const name of Object.keys(contracts).sort()) {
+      list.push({ uri: `atlas://contracts/${name}`, name: `contract-${name}`, title: `${titleCase(name)} contract`, mimeType: 'application/json', description: contracts[name].description || `Machine contract for ${name}.` });
+    }
+    return { resources: list };
+  }
+
+  function resourceRead(uri) {
+    const u = String(uri || '');
+    if (u === 'atlas://docs/llms.txt') return { contents: [{ uri: u, mimeType: 'text/plain', text: readText(root, 'llms.txt') }] };
+    if (u === 'atlas://docs/llms-full.txt') return { contents: [{ uri: u, mimeType: 'text/plain', text: readText(root, 'llms-full.txt') }] };
+    if (u === 'atlas://data/components') return { contents: [{ uri: u, mimeType: 'application/json', text: JSON.stringify(listComponents({}), null, 1) }] };
+    if (u === 'atlas://data/rules') return { contents: [{ uri: u, mimeType: 'application/json', text: JSON.stringify({ rules: D.guides.rules || [], accessibility: D.guides.accessibility || [], browsers: D.guides.browsers || {} }, null, 1) }] };
+    if (u === 'atlas://data/tokens') return { contents: [{ uri: u, mimeType: 'application/json', text: JSON.stringify({ total: allTokens.length, tokens: allTokens.map(tokenSummary) }, null, 1) }] };
+    if (u === 'atlas://contracts/index') return { contents: [{ uri: u, mimeType: 'application/json', text: readText(root, '_core/contracts/index.json') }] };
+    const m = u.match(/^atlas:\/\/contracts\/([a-z0-9-]+)$/);
+    if (m && contracts[m[1]]) return { contents: [{ uri: u, mimeType: 'application/json', text: readText(root, `_core/contracts/${m[1]}.json`) }] };
+    throw new McpToolError(`Unknown resource "${u}".`);
+  }
+
+  function promptsList() { return { prompts: MCP_PROMPTS }; }
+  function promptsGet(args) {
+    const name = args && args.name;
+    const fill = (text) => (text || '').replace(/\{([a-z_]+)\}/g, (all, k) => (args && args.arguments && args.arguments[k]) || all);
+    if (name === 'use_atlas') {
+      const task = (args.arguments && args.arguments.task) || 'The UI I am about to write';
+      return { description: 'Build UI with Atlas Design using the Atlas MCP tools.', messages: [{ role: 'user', content: { type: 'text', text: `${task}: build it with Atlas Design. Use the Atlas MCP tools before writing any markup: atlas_info, atlas_search or atlas_list_components, atlas_get_component for every component you use, atlas_get_rules for the rules, atlas_list_tokens or atlas_get_token for every value, and atlas_validate_html on the finished HTML. Use only Atlas classes, data-* attributes and semantic tokens; never invent a class or hard-code a colour, space, radius, shadow or font.` } }] };
+    }
+    if (name === 'atlas_component_reference') {
+      const comp = (args.arguments && args.arguments.component) || 'the component';
+      return { description: `Get ${comp} with its rules and examples.`, messages: [{ role: 'user', content: { type: 'text', text: `Call atlas_get_component for ${comp}. Follow its do's and don'ts, AI usage hints and contract. Start from its canonical example, change only text, values and ids, then validate the result with atlas_validate_html.` } }] };
+    }
+    throw new McpToolError(`Unknown prompt "${name}".`);
+  }
+
+  return {
+    root, version, manifest, data: D, tokens: allTokens, info, search, listComponents, getComponent, listTokens, getToken, getFoundation, getRules, validateHtmlTool,
+    callTool, resourcesList, resourceRead, promptsList, promptsGet, tools: MCP_TOOLS, prompts: MCP_PROMPTS,
+  };
+}

@@ -34,6 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { validateHtml } from './validate.mjs';
 import { validateDTCG, SCHEMA_SHA256 } from './dtcg-schema.mjs';
+import { MCP_TOOLS, MCP_PROMPTS, SERVER_NAME as MCP_SERVER_NAME } from './mcp/core.mjs';
 import { checkLifecycle } from './lifecycle.mjs';
 import { buildPlatforms } from './platforms.mjs';
 import { buildNativePlatforms } from './platforms-native.mjs';
@@ -2253,6 +2254,20 @@ function checkMachineContract(out) {
       if (!out['llms.txt'].includes('llms-full.txt')) fail('llms.txt: no reference to llms-full.txt.');
       if (/\.md\b/.test(out['llms.txt'])) fail('llms.txt references a Markdown file; the build emits no Markdown files.');
       if (!out['llms.txt'].startsWith('# Atlas Design\n\n> ')) fail('llms.txt: expected an H1 and a blockquote summary.');
+      if (!out['llms.txt'].includes('_core/mcp/server.mjs')) fail('llms.txt: the MCP server is not listed.');
+    }
+    // Atlas MCP server: the manifest matches the server's tools, prompts and release version.
+    {
+      const mf = JSON.parse(read('_core/mcp/manifest.json'));
+      if (mf.name !== MCP_SERVER_NAME) fail(`_core/mcp/manifest.json: name ${mf.name} does not match ${MCP_SERVER_NAME}.`);
+      if (mf.version !== version) fail(`_core/mcp/manifest.json: version ${mf.version} does not match ${version}.`);
+      if (JSON.stringify(mf.tools) !== JSON.stringify(MCP_TOOLS.map((t) => t.name))) fail('_core/mcp/manifest.json: tools do not match MCP_TOOLS in _core/mcp/core.mjs.');
+      if (JSON.stringify(mf.prompts) !== JSON.stringify(MCP_PROMPTS.map((p) => p.name))) fail('_core/mcp/manifest.json: prompts do not match MCP_PROMPTS in _core/mcp/core.mjs.');
+      if (mf.entry !== '_core/mcp/server.mjs' || mf.command !== 'node' || !Array.isArray(mf.args) || mf.args[0] !== '_core/mcp/server.mjs') fail('_core/mcp/manifest.json: command, args and entry must run node _core/mcp/server.mjs.');
+      for (const f of ['_core/mcp/server.mjs', '_core/mcp/core.mjs', '_core/mcp/manifest.json', '_core/mcp-proof.mjs']) if (!exists(f)) fail(`${f} is missing.`);
+      for (const t of MCP_TOOLS) if (!t.description || !t.inputSchema || t.inputSchema.type !== 'object') fail(`_core/mcp/core.mjs tool ${t.name}: description and an object inputSchema are required.`);
+      if (out['llms-full.txt'] && !out['llms-full.txt'].includes('node _core/mcp/server.mjs')) fail('llms-full.txt: the MCP server section is missing.');
+      warnings.push(`MCP server checked: ${MCP_TOOLS.length} tools, ${MCP_PROMPTS.length} prompts, manifest matches ${MCP_SERVER_NAME} ${version}`);
     }
     warnings.push(`machine contract checked: ${timesChecked} time elements, ${blocks.length} JSON-LD blocks in index.html`);
   }
@@ -2638,6 +2653,7 @@ ${rows}`;
 | \`_core/contrast-high.json\` | High-contrast semantic overrides in light and dark. |
 | \`_core/agent-interaction.json\` | The agent interaction pattern set (\`atlas.agent/1\`). |
 | \`_core/validate.mjs\` | Zero-dependency validator: \`node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
+| \`_core/mcp/server.mjs\`, \`_core/mcp/core.mjs\`, \`_core/mcp/manifest.json\` | The Atlas MCP server (Model Context Protocol, stdio, zero dependencies): tools that read components, contracts, tokens, rules and examples and validate HTML, resources for the docs, data and contracts, and prompts for the Atlas workflow. Run \`node _core/mcp/server.mjs\`; proof \`node _core/mcp-proof.mjs\`. |
 | \`_external/platforms/\` | Generated platform exports: Swift, Kotlin, Dart and React Native tokens, plus a compact native contract for every component, index, schema and six starter primitives per native platform (\`{swift,kotlin,flutter,react-native}/contracts/\` and \`primitives/\`, with a README each); email static CSS and tables, embedded palette and notes, voice prompt tokens and patterns, desktop guidance and the resolved JSON; \`MANIFEST.json\` lists each. |
 
 The build regenerates the contracts from \`_core/atlas.data.js\`, runs the drift check (contract fields must match their specs), validates every spec example against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured \`code\`, \`component\`, \`part\`, \`expected\` and \`got\` fields). The JSON output of \`--json\` is a stable consumer shape: \`{ validator, contracts, files, ok, errors }\`.
@@ -2660,6 +2676,33 @@ ${eventRows}
 
 Atlas ships no analytics and makes no network calls by default. The one opt-in channel is \`Atlas.telemetry\` in \`_core/atlas.js\`, off until a product calls \`Atlas.telemetry.enable(endpoint)\` with its own http(s) endpoint: while off, nothing is queued, sent or timed; \`track(event, props)\` accepts only the six aggregate events (\`component.render\`, \`contract.violation\`, \`token.override\`, \`a11y.finding\`, \`pattern.use\`, \`flow.ship\`) with flat scalar props, no personal data and no per-user identifiers; the queue is bounded in memory and \`flush()\` sends it to that endpoint; \`disable()\` clears it. \`enabled()\`, \`pending()\` and \`sent()\` report state and \`events\` lists the allowed names. The smoke test proves that nothing is sent by default.`;
   };
+
+  S.mcp = () => `Atlas ships a Model Context Protocol (MCP) server at \`_core/mcp/server.mjs\` (stdio, newline-delimited JSON-RPC 2.0, zero dependencies). It reads the same generated contracts, DTCG tokens, specs, examples and stylesheet the site ships.
+
+Start it as a stdio server with \`node _core/mcp/server.mjs\` (protocol versions 2025-06-18, 2025-03-26 and 2024-11-05). Configure a client:
+
+\`\`\`json
+{
+  "mcpServers": {
+    "atlas-design": {
+      "command": "node",
+      "args": ["_core/mcp/server.mjs"]
+    }
+  }
+}
+\`\`\`
+
+| Tool | What it does |
+|---|---|
+${MCP_TOOLS.map((t) => `| \`${t.name}\` | ${cell(t.description)} |`).join('\n')}
+
+| Resource | What it serves |
+|---|---|
+| \`atlas://docs/llms.txt\`, \`atlas://docs/llms-full.txt\` | The short index and the full documentation. |
+| \`atlas://data/components\`, \`atlas://data/rules\`, \`atlas://data/tokens\` | Component summaries, usage rules and accessibility guidance, and every token. |
+| \`atlas://contracts/index\`, \`atlas://contracts/<name>\` | The contract index and each component's machine contract. |
+
+Prompts: \`use_atlas\` and \`atlas_component_reference\`. The manifest is \`_core/mcp/manifest.json\`; \`node _core/mcp-proof.mjs\` drives the server over stdio and checks the handshake, every tool, resources, prompts, validation and protocol errors.`;
 
   S.headless = () => {
     const rows = [
@@ -2743,7 +2786,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
   const L2 = { index: 'index.html' };
   const fids = G.pages.foundations.map((x) => x.id);
   const DOCS = [
-    ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Machine interface, agent patterns and telemetry', S.machine], ['Load Atlas, API and folder', S.load]]],
+    ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Machine interface, agent patterns and telemetry', S.machine], ['MCP server', S.mcp], ['Load Atlas, API and folder', S.load]]],
     ['components', 'Components', 'The rules, which component to use, and every component with its markup.', [['Rules', S.rules], ['Headless primitives', S.headless], comps]],
     ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (\`_core/docs/primitive-audit.md\`); semantic verdicts and reasons in the semantic audit (\`_core/docs/semantic-audit.md\`).', [...fids.map(sec), ['DTCG 2025.10 typed tokens, aliases and Atlas expressions', S.expressions], ['Deprecated aliases', S.deprecatedAliases], ['Component tokens (tier 3)', S.componentTokens], ['Contrast coverage matrix and modes', S.contrastModes], ['Unused token report', S.unused]]],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
@@ -2914,6 +2957,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Agent interaction patterns](${SITE}/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.`,
       `- [Platform exports](${SITE}/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, 116 native component contracts and six starter primitives per native platform, desktop guidance, embedded notes, voice patterns and the resolved JSON; the manifest names every file.`,
       `- [Validator](${SITE}/_core/validate.mjs): zero-dependency contract validator CLI and export.`,
+      `- [MCP server](${SITE}/_core/mcp/server.mjs) and [manifest](${SITE}/_core/mcp/manifest.json): Model Context Protocol server (stdio, zero dependencies) with tools, resources and prompts for components, tokens, contracts, rules and HTML validation; run node _core/mcp/server.mjs.`,
       `- [Components kit](${SITE}/dist/atlas-design.zip): offline copy with every component rendered.`,
       `- [Feedback cues](${SITE}/_core/feedback.json): haptic patterns and opt-in audio cues (atlas.feedback/1).`,
       `- [Sitemap](${SITE}/sitemap.xml) and [robots.txt](${SITE}/robots.txt)`,

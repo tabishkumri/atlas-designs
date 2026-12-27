@@ -19,6 +19,7 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 | `_core/fixtures/lifecycle/`, `_core/lifecycle.mjs`, `_core/lifecycle-proof.mjs` | Token lifecycle fixtures and enforcement proof. |
 | `_core/docs/` | The three build-enforced audit records: `css-audit.md`, `primitive-audit.md`, `semantic-audit.md` (also included in `llms-full.txt`). |
 | `_core/src/`, `_core/assets/fonts/` | Script sections and the bundled ABeeZee and Inter font files with their licences. |
+| `_core/mcp/` | The Atlas MCP server (`server.mjs`, `core.mjs`, `manifest.json`) for AI tools and agents: stdio JSON-RPC with tools, resources and prompts for components, tokens, contracts, rules and HTML validation. Proof: `_core/mcp-proof.mjs`. |
 | `_core/smoke.mjs`, `_core/a11y.mjs`, `_core/visual.mjs`, `_core/headless-proof.mjs`, `_core/crawl.mjs`, `_core/validate.mjs` | Proof scripts: route and width smoke, axe-core accessibility, screenshot comparison, headless primitives, live-site crawl and the HTML/contract validator. |
 | `_core/platforms.mjs`, `_core/platforms-native.mjs`, `_core/kit.mjs`, `_core/docs-content.mjs` | Generators for the platform exports and the docs. |
 | `_external/` | Generated platform exports: tokens for Swift, Kotlin, Flutter, React Native, email, embedded, voice, Figma and a pure DTCG file, plus native contracts and starter primitives, all parsed back by the build. |
@@ -42,6 +43,7 @@ node _core/smoke.mjs --widths --browser chromium
 node _core/a11y.mjs --browser chromium
 node _core/visual.mjs             # compare key routes with visual-baselines/ (--update rewrites them)
 node _core/headless-proof.mjs     # headless controllers in chromium, firefox and webkit
+node _core/mcp-proof.mjs          # MCP server over stdio: handshake, tools, resources, prompts, validation
 node _core/crawl.mjs              # live crawl of the deployed site; exits nonzero on any issue
 ```
 

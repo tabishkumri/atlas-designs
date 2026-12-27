@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "button-group",
   "version": "1.0.0",
-  "atlas": "2.61",
+  "atlas": "2.62",
   "status": "stable",
   "description": "Group of related buttons with one label. Not a toolbar: each button stays a tab stop.",
   "root": {

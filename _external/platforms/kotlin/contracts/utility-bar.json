@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "utility-bar",
- "atlas": "2.61",
+ "atlas": "2.62",
  "status": "stable",
  "root": {
   "selector": ".atlas-utility-bar",
