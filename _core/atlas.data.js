@@ -38260,6 +38260,11 @@ window.ATLAS_DATA = {
    "version": "2.94",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.94: crawler files moved under ai/. robots.txt and sitemap.xml now generate to ai/robots.txt and ai/sitemap.xml, and a generated _redirects file proxies the root URLs /robots.txt and /sitemap.xml to them with 200 rewrites on Cloudflare Workers static assets, so crawlers keep the standard URLs while the repo root loses two files. The build checks both rules and the new paths, the smoke server honors rewrite rules, and README/meta text updated."
+  },
+  {
+   "version": "2.95",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.95: documentation accuracy. The kit README no longer claims a per-platform README that the platform folders do not ship, and both README and kit describe the visual suite as 480 baselines covering all 116 components plus the four key pages instead of \"key routes\". No component, token, contract or stylesheet change."
   }
  ],
  "colorPalettes": {

@@ -44,7 +44,7 @@ node _core/proofs/smoke.mjs --harness    # no browser
 node _core/proofs/smoke.mjs --browser chromium   # firefox, webkit
 node _core/proofs/smoke.mjs --widths --browser chromium
 node _core/proofs/a11y.mjs --browser chromium
-node _core/proofs/visual.mjs             # compare key routes with visual-baselines/ (--update rewrites them)
+node _core/proofs/visual.mjs             # compare all 116 components and the four key pages (480 baselines) with visual-baselines/ (--update rewrites them)
 node _core/proofs/headless-proof.mjs     # headless controllers in chromium, firefox and webkit
 node _core/proofs/mcp-proof.mjs          # MCP server over stdio: handshake, tools, resources, prompts, validation
 node _core/proofs/crawl.mjs              # live crawl of the deployed site; exits nonzero on any issue

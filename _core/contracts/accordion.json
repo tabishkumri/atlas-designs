@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "accordion",
   "version": "1.0.0",
-  "atlas": "2.94",
+  "atlas": "2.95",
   "status": "stable",
   "description": "Stack of expandable sections on native <details>. Exclusive groups with the name attribute. Height animation where supported.",
   "root": {

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "datetime",
- "atlas": "2.94",
+ "atlas": "2.95",
  "status": "stable",
  "root": {
   "selector": ".atlas-datetime",

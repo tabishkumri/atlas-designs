@@ -1,4 +1,6 @@
-# Atlas Design 2.94 CSS3 audit
+# Atlas Design 2.95 CSS3 audit
+
+**2.95:** doc text corrections only (kit and README visual wording, platform README claim); no stylesheet change.
 
 **2.94:** routing and docs only: robots.txt and sitemap.xml move under ai/ and are served at the root by _redirects; no stylesheet change.
 
