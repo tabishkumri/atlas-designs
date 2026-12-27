@@ -38126,6 +38126,11 @@ window.ATLAS_DATA = {
    "version": "2.73",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.73: site content completes the four-size type scale (display 52, title 24, body 16, meta 14). Site-level text that used the 12px step now uses the 14px meta step, the hero statistics figures use the title step with 14px labels, and site content utility text is scoped to meta outside component previews. Component CSS, tokens and contracts are untouched; the 18px ABeeZee wordmark stays as requested. Proven by smoke: the Overview and guides show text only at 14, 16, 24 and 52 px (plus the wordmark) outside previews."
+  },
+  {
+   "version": "2.74",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.74: live crawl fixes. The sitemap no longer lists #motion-gallery on its own - it is a section of the Foundations page, and listing it made the same page appear as a duplicate title and a data-route mismatch. The Transfer list ResizeObserver now defers its stacked-layout toggle to the next animation frame and only toggles when the state changes, removing the ResizeObserver loop error seen on mobile. No visual, token or contract change."
   }
  ],
  "colorPalettes": {

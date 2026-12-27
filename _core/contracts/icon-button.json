@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "icon-button",
   "version": "1.0.0",
-  "atlas": "2.73",
+  "atlas": "2.74",
   "status": "stable",
   "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks. The default button carries the same visible outline as the secondary button; data-variant=\"ghost\" stays borderless.",
   "root": {

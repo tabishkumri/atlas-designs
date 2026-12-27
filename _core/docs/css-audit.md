@@ -1,4 +1,6 @@
-# Atlas Design 2.73 CSS3 audit
+# Atlas Design 2.74 CSS3 audit
+
+**2.74:** live crawl fixes, no stylesheet change: the sitemap no longer lists #motion-gallery (it is a section inside the Foundations page and made the page read as a duplicate title), and the transfer-list ResizeObserver defers its stacked toggle to the next animation frame so mobile layouts no longer log a ResizeObserver loop error.
 
 **2.73:** the site content folds into the four-size type scale: every site-level font-size declaration reads one of four variables (display 52px, title 24px, body 16px, meta 14px) - the 12px site text steps become the 14px meta step, hero stat figures use the title step, and site content utilities (atlas-type-body-sm, atlas-type-caption, atlas-type-overline) are scoped to meta outside previews. Component CSS, tokens and contracts are untouched; the 18px ABeeZee wordmark stays as asked.
 

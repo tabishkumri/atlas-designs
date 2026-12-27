@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 2.73: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 2.74: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme and brand and the page's density and font before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (72 of 116 components); the rest are CSS-only or native HTML.
@@ -7811,7 +7811,11 @@ function init$a(root = document) {
     let ro;
     if (!el.hasAttribute('data-layout') && ownStacked && typeof ResizeObserver !== 'undefined') {
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      ro = new ResizeObserver(() => { const w = el.getBoundingClientRect().width; if (w) el.toggleAttribute('data-stacked', w < STACK_AT_REM * rem); });
+      let roRaf = 0;
+      ro = new ResizeObserver(() => {
+        if (roRaf) return;
+        roRaf = requestAnimationFrame(() => { roRaf = 0; const w = el.getBoundingClientRect().width; if (!w) return; const want = w < STACK_AT_REM * rem; if (el.hasAttribute('data-stacked') !== want) el.toggleAttribute('data-stacked', want); });
+      });
       ro.observe(el);
     }
 
@@ -7839,7 +7843,7 @@ function init$a(root = document) {
       off.forEach((f) => f());
       for (const L of lists) clearTimeout(state.get(L).timer);
       mo.disconnect();
-      if (ro) ro.disconnect();
+      if (ro) { ro.disconnect(); if (roRaf) cancelAnimationFrame(roRaf); }
       hiddenWrap.remove();
       if (ownActions) actions.remove(); else buttons.forEach((b) => b.remove());
       for (const L of lists) {
@@ -10977,7 +10981,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '2.73';
+const version = '2.74';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

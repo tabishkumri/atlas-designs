@@ -2334,7 +2334,7 @@ function checkMachineContract(out) {
     for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot']) if (out['robots.txt'] && !out['robots.txt'].includes(`User-agent: ${bot}\nAllow: /`)) fail(`robots.txt: ${bot} is not allowed.`);
     if (out['sitemap.xml']) {
       const locs = [...out['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-      const expectedCount = 1 + G.pages.guides.length - 1 + G.pages.foundations.length + specs.length + 2 + ((MG.examples || []).length ? 1 : 0);
+      const expectedCount = 1 + G.pages.guides.length - 1 + G.pages.foundations.length + specs.length + 2;
       if (locs.length !== expectedCount) fail(`sitemap.xml lists ${locs.length} routes, expected ${expectedCount}.`);
       for (const s of specs) if (!locs.includes(`${SITE_URL}/#c/${s.name}`)) fail(`sitemap.xml is missing #c/${s.name}.`);
       for (const id of ['foundations', 'components']) if (!locs.includes(`${SITE_URL}/#${id}`)) fail(`sitemap.xml is missing #${id}.`);
@@ -3080,7 +3080,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '',
     ].join('\n');
     const route = (u) => `  <url><loc>${xml(u)}</loc><lastmod>${latest.date}</lastmod></url>`;
-    const urls = [SITE + '/', ...['foundations', 'components'].map((id) => `${SITE}/#${id}`), ...G.pages.guides.filter((p) => p.id !== 'overview').map((p) => `${SITE}/#${p.id}`), ...G.pages.foundations.map((p) => `${SITE}/#${p.id}`), ...((MG.examples || []).length ? [`${SITE}/#motion-gallery`] : []), ...specs.map((s) => `${SITE}/#c/${s.name}`)];
+    const urls = [SITE + '/', ...['foundations', 'components'].map((id) => `${SITE}/#${id}`), ...G.pages.guides.filter((p) => p.id !== 'overview').map((p) => `${SITE}/#${p.id}`), ...G.pages.foundations.map((p) => `${SITE}/#${p.id}`), ...specs.map((s) => `${SITE}/#c/${s.name}`)];
     out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(route).join('\n')}\n</urlset>\n`;
   }
 

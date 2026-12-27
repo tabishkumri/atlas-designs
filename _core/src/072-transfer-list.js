@@ -267,7 +267,11 @@ function init$a(root = document) {
     let ro;
     if (!el.hasAttribute('data-layout') && ownStacked && typeof ResizeObserver !== 'undefined') {
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      ro = new ResizeObserver(() => { const w = el.getBoundingClientRect().width; if (w) el.toggleAttribute('data-stacked', w < STACK_AT_REM * rem); });
+      let roRaf = 0;
+      ro = new ResizeObserver(() => {
+        if (roRaf) return;
+        roRaf = requestAnimationFrame(() => { roRaf = 0; const w = el.getBoundingClientRect().width; if (!w) return; const want = w < STACK_AT_REM * rem; if (el.hasAttribute('data-stacked') !== want) el.toggleAttribute('data-stacked', want); });
+      });
       ro.observe(el);
     }
 
@@ -295,7 +299,7 @@ function init$a(root = document) {
       off.forEach((f) => f());
       for (const L of lists) clearTimeout(state.get(L).timer);
       mo.disconnect();
-      if (ro) ro.disconnect();
+      if (ro) { ro.disconnect(); if (roRaf) cancelAnimationFrame(roRaf); }
       hiddenWrap.remove();
       if (ownActions) actions.remove(); else buttons.forEach((b) => b.remove());
       for (const L of lists) {

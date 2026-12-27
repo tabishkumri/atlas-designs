@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "divider",
- "atlas": "2.73",
+ "atlas": "2.74",
  "status": "stable",
  "root": {
   "selector": ".atlas-divider",
