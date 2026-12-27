@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "cta-band",
- "atlas": "2.80",
+ "atlas": "2.81",
  "status": "stable",
  "root": {
   "selector": ".atlas-cta-band",

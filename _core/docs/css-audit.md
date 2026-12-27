@@ -1,4 +1,6 @@
-# Atlas Design 2.80 CSS3 audit
+# Atlas Design 2.81 CSS3 audit
+
+**2.81:** the avatar group overflow count is a true circle at every size (inline-size = block-size = the group avatar size, border-box, zero inline padding, overflow hidden); the load-more demo is driven by a small script, no stylesheet change.
 
 **2.80:** the 2.78 flat header is rolled back to the pill nav and circular search button, and the Overview header sits on plain canvas with no ambient background image behind it; the menu check tick moves to the inline end (flex order + margin-inline-start auto) so it matches Select and Listbox in LTR and RTL.
 

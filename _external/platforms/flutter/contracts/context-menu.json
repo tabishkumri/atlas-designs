@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "context-menu",
- "atlas": "2.80",
+ "atlas": "2.81",
  "status": "stable",
  "root": {
   "selector": ".atlas-context-menu",

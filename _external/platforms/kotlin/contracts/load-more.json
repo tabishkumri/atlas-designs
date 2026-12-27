@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "load-more",
- "atlas": "2.80",
+ "atlas": "2.81",
  "status": "stable",
  "root": {
   "selector": ".atlas-load-more",
@@ -23,7 +23,8 @@
    "start"
   ],
   "data-state": [
-   "loading"
+   "loading",
+   "exhausted"
   ]
  },
  "props": {
@@ -38,8 +39,21 @@
    "attr": "data-state",
    "type": "enum",
    "values": [
-    "loading"
+    "loading",
+    "exhausted"
    ]
+  },
+  "data-atlas-load-more": {
+   "attr": "data-atlas-load-more",
+   "type": "boolean"
+  },
+  "data-noun": {
+   "attr": "data-noun",
+   "type": "string"
+  },
+  "data-page-size": {
+   "attr": "data-page-size",
+   "type": "string"
   }
  },
  "states": {

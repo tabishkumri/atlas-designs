@@ -26,6 +26,7 @@ const inits = {
   rating: init$r,
   'split-button': init$q,
   'avatar-group': init$p,
+  'load-more': initLoadMore,
   meter: init$o,
   'progress-circle': init$n,
   toc: init$g,

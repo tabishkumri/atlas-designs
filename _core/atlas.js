@@ -1,8 +1,8 @@
 // ==========================================================================
-// Atlas Design 2.80: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 2.81: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme and brand and the page's density and font before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
-// Only interactive components have a section here (72 of 116 components); the rest are CSS-only or native HTML.
+// Only interactive components have a section here (73 of 116 components); the rest are CSS-only or native HTML.
 // Public API: window.Atlas (init, prefs, theme, density, language, toast, announce, openDialog, ...).
 //
 // Contents
@@ -66,39 +66,40 @@
 //    58. Component: rating (Atlas.extended)
 //    59. Component: split-button (Atlas.extended)
 //    60. Component: avatar-group (Atlas.extended)
-//    61. Component: meter (Atlas.extended)
-//    62. Component: progress-circle (Atlas.extended)
-//    63. Component: kbd (Atlas.extended)
-//    64. Component: fab (Atlas.extended)
-//    65. Component: bottom-navigation (Atlas.extended)
-//    66. Component: menubar (Atlas.extended)
-//    67. Component: hover-card (Atlas.extended)
-//    68. Component: command-palette (Atlas.extended)
-//    69. Component: toc (Atlas.extended)
-//    70. Component: navigation-rail (Atlas.extended)
-//    71. Component: context-menu (Atlas.extended)
-//    72. Component: sparkline (Atlas.extended)
-//    73. Component: filter-bar (Atlas.extended)
-//    74. Component: split-pane (Atlas.extended)
-//    75. Component: transfer-list (Atlas.extended)
-//    76. Component: inline-edit (Atlas.extended)
-//    77. Component: copy-button (Atlas.extended)
-//    78. Component: bottom-sheet (Atlas.extended)
-//    79. Component: range-slider (Atlas.extended)
-//    80. Component: color-picker (Atlas.extended)
-//    81. Component: masked-input (Atlas.extended)
-//    82. Component: lightbox (Atlas.extended)
-//    83. Component: tour (Atlas.extended)
-//    84. Namespace: Atlas.extended (registers its components)
-//    85. Format: numbers, money and dates
-//    86. Telemetry: opt-in adoption events (off by default)
-//    87. Component: passkey-button (Atlas.forms)
-//    88. Component: notification-row (Atlas.extended)
-//    89. Shared helper: the current year (no specification of its own)
-//    90. Component: filter-pills (Atlas.extended)
-//    91. Headless primitives: behaviour separated from styling (Atlas.headless)
-//    92. Motion helpers (Atlas): count-up
-//    93. Entry
+//    61. Component: load-more (pattern enhancer)
+//    62. Component: meter (Atlas.extended)
+//    63. Component: progress-circle (Atlas.extended)
+//    64. Component: kbd (Atlas.extended)
+//    65. Component: fab (Atlas.extended)
+//    66. Component: bottom-navigation (Atlas.extended)
+//    67. Component: menubar (Atlas.extended)
+//    68. Component: hover-card (Atlas.extended)
+//    69. Component: command-palette (Atlas.extended)
+//    70. Component: toc (Atlas.extended)
+//    71. Component: navigation-rail (Atlas.extended)
+//    72. Component: context-menu (Atlas.extended)
+//    73. Component: sparkline (Atlas.extended)
+//    74. Component: filter-bar (Atlas.extended)
+//    75. Component: split-pane (Atlas.extended)
+//    76. Component: transfer-list (Atlas.extended)
+//    77. Component: inline-edit (Atlas.extended)
+//    78. Component: copy-button (Atlas.extended)
+//    79. Component: bottom-sheet (Atlas.extended)
+//    80. Component: range-slider (Atlas.extended)
+//    81. Component: color-picker (Atlas.extended)
+//    82. Component: masked-input (Atlas.extended)
+//    83. Component: lightbox (Atlas.extended)
+//    84. Component: tour (Atlas.extended)
+//    85. Namespace: Atlas.extended (registers its components)
+//    86. Format: numbers, money and dates
+//    87. Telemetry: opt-in adoption events (off by default)
+//    88. Component: passkey-button (Atlas.forms)
+//    89. Component: notification-row (Atlas.extended)
+//    90. Shared helper: the current year (no specification of its own)
+//    91. Component: filter-pills (Atlas.extended)
+//    92. Headless primitives: behaviour separated from styling (Atlas.headless)
+//    93. Motion helpers (Atlas): count-up
+//    94. Entry
 // ==========================================================================
 
 // ==========================================================================
@@ -6113,6 +6114,62 @@ function init$p(root = document) {
 }
 
 // ==========================================================================
+// Component: load-more (pattern enhancer)
+// ==========================================================================
+// Live progressive-load demo for .atlas-load-more[data-atlas-load-more]: moves the next batch from its
+// <template data-atlas-load-more-next> into the list, sets the loading state while it waits, keeps the status
+// line announcing progress, focuses the first newly added item, and ends with the exhausted message.
+function initLoadMore(root = document) {
+  return enhance('load-more', root, '.atlas-load-more[data-atlas-load-more]', (el) => {
+    const list = el.querySelector('[data-atlas-load-more-list]');
+    const status = el.querySelector('.atlas-load-more__status');
+    const btn = el.querySelector('[data-atlas-load-more-button]');
+    const tpl = el.querySelector('template[data-atlas-load-more-next]');
+    if (!list || !status || !btn || !tpl) return;
+    const noun = el.getAttribute('data-noun') || 'items';
+    const pageSize = Math.max(1, parseInt(el.getAttribute('data-page-size') || '3', 10) || 3);
+    let timer = null;
+    let busy = false;
+    const remaining = () => tpl.content.querySelectorAll('li').length;
+    const total = () => list.querySelectorAll('li').length + remaining();
+    function settle() {
+      el.removeAttribute('data-state');
+      btn.removeAttribute('aria-busy');
+      btn.removeAttribute('aria-disabled');
+      btn.textContent = 'Load ' + pageSize + ' more';
+      busy = false;
+      if (!remaining()) {
+        el.setAttribute('data-state', 'exhausted');
+        btn.hidden = true;
+        status.textContent = 'All ' + list.querySelectorAll('li').length + ' ' + noun + ' shown.';
+      } else {
+        status.textContent = 'Showing ' + list.querySelectorAll('li').length + ' of ' + total() + ' ' + noun;
+      }
+    }
+    function load() {
+      if (busy) return;
+      if (!remaining()) { settle(); return; }
+      busy = true;
+      el.setAttribute('data-state', 'loading');
+      btn.setAttribute('aria-busy', 'true');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.textContent = 'Loading';
+      status.textContent = 'Loading the next ' + pageSize + ' ' + noun + '…';
+      timer = setTimeout(() => {
+        timer = null;
+        const firstNew = tpl.content.querySelector('li');
+        for (let i = 0; i < pageSize && tpl.content.querySelector('li'); i += 1) list.append(tpl.content.querySelector('li'));
+        settle();
+        const items = list.querySelectorAll('li');
+        items.forEach((li) => li.removeAttribute('tabindex'));
+        if (firstNew) { firstNew.setAttribute('tabindex', '-1'); firstNew.focus(); }
+      }, 300);
+    }
+    btn.addEventListener('click', load);
+    return () => { clearTimeout(timer); btn.removeEventListener('click', load); };
+  });
+}
+// ==========================================================================
 // Component: meter (Atlas.extended)
 // ==========================================================================
 // Meter enhancer. The native <meter> works without JavaScript; this keeps the text value and status word in step with it,
@@ -9443,6 +9500,7 @@ const inits = {
   rating: init$r,
   'split-button': init$q,
   'avatar-group': init$p,
+  'load-more': initLoadMore,
   meter: init$o,
   'progress-circle': init$n,
   toc: init$g,
@@ -10982,7 +11040,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '2.80';
+const version = '2.81';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

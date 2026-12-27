@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "load-more",
   "version": "1.0.0",
-  "atlas": "2.80",
+  "atlas": "2.81",
   "status": "stable",
-  "description": "The control that appends the next page of a list, with a status line saying how much is shown and how much is left.",
+  "description": "The control that appends the next page of a list, with a status line saying how much is shown and how much is left. The pattern covers the loading state, the exhausted end state, a live status announcement and focus moving to the first new item.",
   "root": {
     "selector": ".atlas-load-more",
     "el": [
@@ -23,8 +23,21 @@
       "attr": "data-state",
       "type": "enum",
       "values": [
-        "loading"
+        "loading",
+        "exhausted"
       ]
+    },
+    "data-atlas-load-more": {
+      "attr": "data-atlas-load-more",
+      "type": "boolean"
+    },
+    "data-noun": {
+      "attr": "data-noun",
+      "type": "string"
+    },
+    "data-page-size": {
+      "attr": "data-page-size",
+      "type": "string"
     }
   },
   "slots": {
@@ -81,15 +94,17 @@
   ],
   "ai": {
     "usageHints": [
-      "Keep the button in the flow after the list"
+      "Keep the button in the flow after the list",
+      "Wrap a live demo with data-atlas-load-more, a [data-atlas-load-more-list], a [data-atlas-load-more-button] and a <template data-atlas-load-more-next>: the script loads page-size=3 per press, shows the loading state, announces progress and focuses the first new item",
+      "The status line has role=status so each count change is announced"
     ],
     "whenToUse": "Long lists where the count is unknown up front.",
     "whenNotToUse": "When the reader needs to jump to a page (pagination) or the list is short."
   },
   "examples": [
     {
-      "title": "More to load",
-      "html": "<div class=\"atlas-load-more\">\n  <p class=\"atlas-load-more__status\" role=\"status\">Showing 20 of 84 accounts</p>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Load 20 more</button>\n</div>"
+      "title": "Incremental loading: live demo (3 of 9 accounts shown, 3 per press)",
+      "html": "<div class=\"atlas-load-more\" data-atlas-load-more data-page-size=\"3\" data-noun=\"accounts\">\n  <ul class=\"atlas-stack\" data-gap=\"2\" data-atlas-load-more-list aria-label=\"Accounts\">\n    <li>Acme Trading Co.</li>\n    <li>Birch &amp; Sons</li>\n    <li>Cedar Ltd.</li>\n  </ul>\n  <p class=\"atlas-load-more__status\" role=\"status\">Showing 3 of 9 accounts</p>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-atlas-load-more-button>Load 3 more</button>\n  <template data-atlas-load-more-next>\n    <li>Delta Logistics</li>\n    <li>Evergreen Foods</li>\n    <li>Fjord Marine AS</li>\n    <li>Greenline Studio</li>\n    <li>Harbour Supply</li>\n    <li>Ivy &amp; Co.</li>\n  </template>\n</div>"
     }
   ]
 }

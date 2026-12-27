@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "avatar-group",
   "version": "1.0.0",
-  "atlas": "2.80",
+  "atlas": "2.81",
   "status": "stable",
   "description": "Overlapping avatar stack with group sizes, overlap control, an overflow count that is real text, and an accessible group name. Builds on avatar.",
   "root": {
@@ -126,8 +126,8 @@
   },
   "examples": [
     {
-      "title": "Canonical",
-      "html": "<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\" data-max=\"3\" data-atlas-avatar-group>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li>\n  <!-- more li items; members past data-max are hidden and a count is appended -->\n</ul>"
+      "title": "Canonical: a real stacked group of five, collapsed to three plus a +2 count",
+      "html": "<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\" data-max=\"3\" data-atlas-avatar-group>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Alan Turing\"><span class=\"atlas-avatar__initials\">AT</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"atlas-avatar__initials\">KJ</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Margaret Hamilton\"><span class=\"atlas-avatar__initials\">MH</span></span></li>\n</ul>"
     }
   ]
 }

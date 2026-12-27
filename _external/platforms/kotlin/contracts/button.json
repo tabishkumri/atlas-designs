@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "button",
- "atlas": "2.80",
+ "atlas": "2.81",
  "status": "stable",
  "root": {
   "selector": ".atlas-button",
@@ -156,6 +156,10 @@
   "data-atlas-label-copied": {
    "attr": "data-atlas-label-copied",
    "type": "string"
+  },
+  "data-atlas-load-more-button": {
+   "attr": "data-atlas-load-more-button",
+   "type": "boolean"
   },
   "data-atlas-sheet": {
    "attr": "data-atlas-sheet",

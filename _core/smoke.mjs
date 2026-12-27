@@ -1075,6 +1075,59 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
     if (!ex.focused || ex.href !== '#sl-main' || !ex.hasTarget || ex2.cls !== 'atlas-skip-link' || ex2.w < 24 || ex2.h < 24 || ex2.hash !== '#c/skip-link' || ex3.id !== 'sl-main' || ex3.hash !== '#c/skip-link' || cr < 4.5) { failures += 1; console.log('FAIL skip-link-example-280 ' + th280 + ': ' + JSON.stringify({ ex, ex2, ex3, cr: +cr.toFixed(2) })); }
   }
 }
+// 2.81: avatar group real stacks and true-circle overflow count; load-more real incremental pattern.
+{
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(base + '#c/avatar-group', { waitUntil: 'load' });
+  await page.waitForTimeout(800);
+  const av281 = [];
+  for (const d of ['compact', 'comfortable', 'spacious']) {
+    const r = await page.evaluate((density) => {
+      document.documentElement.setAttribute('data-density', density);
+      const bad = [];
+      for (const m of document.querySelectorAll('.atlas-avatar-group__more')) {
+        const b = m.getBoundingClientRect();
+        if (b.width < 10 || b.height < 10) continue;
+        if (Math.abs(b.width - b.height) > 0.6) bad.push('not square ' + b.width.toFixed(1) + 'x' + b.height.toFixed(1));
+        const av = m.closest('.atlas-avatar-group').querySelector('.atlas-avatar');
+        const ab = av && av.getBoundingClientRect();
+        if (ab && (Math.abs(b.width - ab.width) > 1.2 || Math.abs(b.height - ab.height) > 1.2)) bad.push('size differs from avatar ' + b.width.toFixed(1) + ' vs ' + ab.width.toFixed(1));
+      }
+      const g0 = [...document.querySelectorAll('.atlas-avatar-group')].find((g) => g.getAttribute('aria-label') === 'Project members' && g.hasAttribute('data-atlas-avatar-group'));
+      let stack = null;
+      if (g0) {
+        const vis = [...g0.querySelectorAll('.atlas-avatar')].filter((a) => a.getBoundingClientRect().width > 0);
+        const boxes = vis.map((a) => a.getBoundingClientRect());
+        const more = g0.querySelector('.atlas-avatar-group__more');
+        stack = { n: vis.length, overlap: boxes.length > 1 ? +(boxes[0].right - boxes[1].left).toFixed(1) : 0, more: more ? more.textContent.trim().slice(0, 2) : null };
+      }
+      const sizes = [...document.querySelectorAll('.atlas-avatar-group[data-size]')].map((g) => { const av = g.querySelector('.atlas-avatar'); return av ? Math.round(av.getBoundingClientRect().width) : 0; });
+      return { bad: bad.slice(0, 4), stack, sizes };
+    }, d);
+    if (r.bad.length || !r.stack || r.stack.n < 3 || r.stack.overlap <= 0 || r.stack.more !== '+2') av281.push(d + ':' + JSON.stringify(r));
+  }
+  if (av281.length) { failures += 1; console.log('FAIL avatar-281: ' + av281.join(' | ')); }
+  await page.evaluate(() => document.documentElement.setAttribute('data-density', 'spacious'));
+  await page.goto(base + '#c/load-more', { waitUntil: 'load' });
+  await page.waitForTimeout(800);
+  const lm0 = await page.evaluate(() => {
+    const el = document.querySelector('[data-atlas-load-more]');
+    if (!el) return null;
+    const st = el.querySelector('.atlas-load-more__status');
+    return { n: el.querySelectorAll('[data-atlas-load-more-list] li').length, status: st && st.textContent.trim(), role: st && st.getAttribute('role'), btn: el.querySelector('[data-atlas-load-more-button]').textContent.trim(), state: el.getAttribute('data-state') };
+  });
+  if (!lm0 || lm0.n !== 3 || lm0.status !== 'Showing 3 of 9 accounts' || lm0.role !== 'status' || lm0.btn !== 'Load 3 more') { failures += 1; console.log('FAIL load-more-start-281: ' + JSON.stringify(lm0)); }
+  await page.evaluate(() => document.querySelector('[data-atlas-load-more] [data-atlas-load-more-button]').click());
+  const lmA = await page.evaluate(() => { const el = document.querySelector('[data-atlas-load-more]'); const btn = el.querySelector('[data-atlas-load-more-button]'); return { state: el.getAttribute('data-state'), busy: btn.getAttribute('aria-busy'), disabled: btn.getAttribute('aria-disabled'), text: btn.textContent.trim(), status: el.querySelector('.atlas-load-more__status').textContent.trim() }; });
+  if (lmA.state !== 'loading' || lmA.busy !== 'true' || lmA.disabled !== 'true' || lmA.text !== 'Loading') { failures += 1; console.log('FAIL load-more-loading-281: ' + JSON.stringify(lmA)); }
+  await page.waitForTimeout(450);
+  const lm1 = await page.evaluate(() => { const el = document.querySelector('[data-atlas-load-more]'); const lis = [...el.querySelectorAll('[data-atlas-load-more-list] li')]; const btn = el.querySelector('[data-atlas-load-more-button]'); return { n: lis.length, status: el.querySelector('.atlas-load-more__status').textContent.trim(), state: el.getAttribute('data-state'), busy: btn.getAttribute('aria-busy'), text: btn.textContent.trim(), focused: document.activeElement === lis[3], tab: lis[3] && lis[3].getAttribute('tabindex'), activeTag: document.activeElement.tagName }; });
+  if (lm1.n !== 6 || lm1.status !== 'Showing 6 of 9 accounts' || lm1.state || lm1.busy || lm1.text !== 'Load 3 more' || !lm1.focused || lm1.tab !== '-1') { failures += 1; console.log('FAIL load-more-next-281: ' + JSON.stringify(lm1)); }
+  await page.evaluate(() => document.querySelector('[data-atlas-load-more] [data-atlas-load-more-button]').click());
+  await page.waitForTimeout(450);
+  const lm2 = await page.evaluate(() => { const el = document.querySelector('[data-atlas-load-more]'); const btn = el.querySelector('[data-atlas-load-more-button]'); return { n: el.querySelectorAll('[data-atlas-load-more-list] li').length, status: el.querySelector('.atlas-load-more__status').textContent.trim(), state: el.getAttribute('data-state'), hidden: btn.hidden, focusFirstNew: document.activeElement === [...el.querySelectorAll('[data-atlas-load-more-list] li')][6], focusTab: [...el.querySelectorAll('[data-atlas-load-more-list] li')][6].getAttribute('tabindex') }; });
+  if (lm2.n !== 9 || lm2.status !== 'All 9 accounts shown.' || lm2.state !== 'exhausted' || !lm2.hidden || !lm2.focusFirstNew || lm2.focusTab !== '-1') { failures += 1; console.log('FAIL load-more-end-281: ' + JSON.stringify(lm2)); }
+}
 await page.goto(`${base}#overview`, { waitUntil: 'load' });
 await page.waitForTimeout(150);
 await page.keyboard.press('/');

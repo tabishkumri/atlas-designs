@@ -11040,7 +11040,7 @@ window.ATLAS_DATA = {
    "status": "stable",
    "since": "1.2.0",
    "type": "component",
-   "jsEnhancer": null,
+   "jsEnhancer": "load-more",
    "js": "none",
    "tokens": [
     "--atlas-component-load-more-root-gap",
@@ -11053,7 +11053,7 @@ window.ATLAS_DATA = {
    "group": "data",
    "cssSection": "load-more",
    "native": "button + status",
-   "description": "The control that appends the next page of a list, with a status line saying how much is shown and how much is left.",
+   "description": "The control that appends the next page of a list, with a status line saying how much is shown and how much is left. The pattern covers the loading state, the exhausted end state, a live status announcement and focus moving to the first new item.",
    "anatomy": [
     {
      "part": "root",
@@ -11114,16 +11114,16 @@ window.ATLAS_DATA = {
    ],
    "examples": [
     {
-     "title": "More to load",
-     "html": "<div class=\"atlas-load-more\">\n  <p class=\"atlas-load-more__status\" role=\"status\">Showing 20 of 84 accounts</p>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Load 20 more</button>\n</div>"
+     "title": "Incremental loading: live demo (3 of 9 accounts shown, 3 per press)",
+     "html": "<div class=\"atlas-load-more\" data-atlas-load-more data-page-size=\"3\" data-noun=\"accounts\">\n  <ul class=\"atlas-stack\" data-gap=\"2\" data-atlas-load-more-list aria-label=\"Accounts\">\n    <li>Acme Trading Co.</li>\n    <li>Birch &amp; Sons</li>\n    <li>Cedar Ltd.</li>\n  </ul>\n  <p class=\"atlas-load-more__status\" role=\"status\">Showing 3 of 9 accounts</p>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-atlas-load-more-button>Load 3 more</button>\n  <template data-atlas-load-more-next>\n    <li>Delta Logistics</li>\n    <li>Evergreen Foods</li>\n    <li>Fjord Marine AS</li>\n    <li>Greenline Studio</li>\n    <li>Harbour Supply</li>\n    <li>Ivy &amp; Co.</li>\n  </template>\n</div>"
     },
     {
-     "title": "Loading",
+     "title": "Loading state (shown while the next page is on its way)",
      "html": "<div class=\"atlas-load-more\" data-state=\"loading\">\n  <p class=\"atlas-load-more__status\" role=\"status\">Loading the next 20 accounts…</p>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" aria-busy=\"true\" aria-disabled=\"true\">Loading</button>\n</div>"
     },
     {
-     "title": "End of the list",
-     "html": "<div class=\"atlas-load-more\">\n  <p class=\"atlas-load-more__status\" role=\"status\">All 84 accounts shown.</p>\n</div>"
+     "title": "End of the list: the button is gone and the status says so",
+     "html": "<div class=\"atlas-load-more\" data-state=\"exhausted\">\n  <p class=\"atlas-load-more__status\" role=\"status\">All 84 accounts shown.</p>\n</div>"
     }
    ],
    "doDont": {
@@ -11142,7 +11142,9 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "Keep the button in the flow after the list"
+     "Keep the button in the flow after the list",
+     "Wrap a live demo with data-atlas-load-more, a [data-atlas-load-more-list], a [data-atlas-load-more-button] and a <template data-atlas-load-more-next>: the script loads page-size=3 per press, shows the loading state, announces progress and focuses the first new item",
+     "The status line has role=status so each count change is announced"
     ],
     "whenToUse": "Long lists where the count is unknown up front.",
     "whenNotToUse": "When the reader needs to jump to a page (pagination) or the list is short."
@@ -29987,7 +29989,6 @@ window.ATLAS_DATA = {
     "--atlas-component-avatar-root-border",
     "--atlas-component-avatar-root-text",
     "--atlas-density-space-px4",
-    "--atlas-density-space-px6",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-size-avatar-lg",
@@ -30185,12 +30186,24 @@ window.ATLAS_DATA = {
    },
    "examples": [
     {
-     "title": "Canonical",
-     "html": "<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\" data-max=\"3\" data-atlas-avatar-group>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li>\n  <!-- more li items; members past data-max are hidden and a count is appended -->\n</ul>"
+     "title": "Canonical: a real stacked group of five, collapsed to three plus a +2 count",
+     "html": "<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\" data-max=\"3\" data-atlas-avatar-group>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Alan Turing\"><span class=\"atlas-avatar__initials\">AT</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"atlas-avatar__initials\">KJ</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Margaret Hamilton\"><span class=\"atlas-avatar__initials\">MH</span></span></li>\n</ul>",
+     "description": "Five members with data-max=\"3\": the script hides the last two and appends the +2 more members count as real text."
     },
     {
-     "title": "Overflow count",
-     "html": "<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\" data-max=\"3\">\n  <li><span class=\"atlas-avatar-group__more\">+3<span class=\"atlas-sr-only\"> more members</span></span></li>\n</ul>"
+     "title": "Sizes: sm, md, lg and xl (each collapsed with a count)",
+     "html": "<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"sm\" data-max=\"3\" data-atlas-avatar-group><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Alan Turing\"><span class=\"atlas-avatar__initials\">AT</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"atlas-avatar__initials\">KJ</span></span></li></ul>\n<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\" data-max=\"3\" data-atlas-avatar-group><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Alan Turing\"><span class=\"atlas-avatar__initials\">AT</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"atlas-avatar__initials\">KJ</span></span></li></ul>\n<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"lg\" data-max=\"3\" data-atlas-avatar-group><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Alan Turing\"><span class=\"atlas-avatar__initials\">AT</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"atlas-avatar__initials\">KJ</span></span></li></ul>\n<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"xl\" data-max=\"3\" data-atlas-avatar-group><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Alan Turing\"><span class=\"atlas-avatar__initials\">AT</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"atlas-avatar__initials\">KJ</span></span></li></ul>",
+     "description": "One data-size on the group sizes every avatar and the overflow circle together."
+    },
+    {
+     "title": "Overlap: default, large and none",
+     "html": "<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\"><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Alan Turing\"><span class=\"atlas-avatar__initials\">AT</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"atlas-avatar__initials\">KJ</span></span></li></ul>\n<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\" data-overlap=\"lg\"><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Alan Turing\"><span class=\"atlas-avatar__initials\">AT</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"atlas-avatar__initials\">KJ</span></span></li></ul>\n<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\" data-overlap=\"none\"><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Alan Turing\"><span class=\"atlas-avatar__initials\">AT</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"atlas-avatar__initials\">KJ</span></span></li></ul>",
+     "description": "Overlap is a share of the avatar size, so the stack scales with data-size."
+    },
+    {
+     "title": "Static overflow markup without the script",
+     "html": "<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\"><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li><li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li><li><span class=\"atlas-avatar-group__more\">+3<span class=\"atlas-sr-only\"> more members</span></span></li></ul>",
+     "description": "Write the +3 item yourself when the list is static; the count stays a real text node."
     }
    ],
    "doDont": {
@@ -37127,7 +37140,7 @@ window.ATLAS_DATA = {
    "foundation": 2,
    "total": 118,
    "cssSections": 116,
-   "jsEnhancers": 72,
+   "jsEnhancers": 73,
    "primitiveTokens": 304,
    "experimentalPrimitiveTokens": 0,
    "deprecatedPrimitiveTokens": 50,
@@ -38166,6 +38179,11 @@ window.ATLAS_DATA = {
    "version": "2.80",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.80: owner follow-ups. The 2.78 flat header is rolled back to the previous pill nav and circular search button, and the Overview header now sits on the plain canvas with no ambient background image behind it. The Menu check tick moves from the left of the label to the inline end, matching Select and Listbox in both LTR and RTL. The Skip link example sentence is focusable so click or focus then Tab lands on the skip link; the site skip link and the example both show the link at the top on focus, point at an existing main target, move focus to that content without changing the route and meet contrast in light and dark. Smoke proofs: header-rollback-280, menu-check-280, menu-check-rtl-280, skip-link-site-280, skip-link-example-280."
+  },
+  {
+   "version": "2.81",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.81: two owner follow-ups. Avatar group examples now show real stacked groups: the canonical example lists five members with data-max=3, so the script collapses it to three avatars plus a +2 more members count; new examples cover the four sizes (sm, md, lg, xl), the overlap options and the static overflow markup. The +N count is a true circle at every size (fixed inline-size equal to block-size, border-box, no inline padding, overflow hidden). Load more earns its place with a real incremental-loading pattern: a live demo loads 3 accounts per press with the loading state (aria-busy, disabled), a role=status announcement of the shown and total count, focus moving to the first newly added item, and the exhausted state that removes the button and says all are shown. Smoke proofs avatar-circle-281, avatar-stack-281, load-more-281."
   }
  ],
  "colorPalettes": {
