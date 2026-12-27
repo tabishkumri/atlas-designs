@@ -37965,6 +37965,11 @@ window.ATLAS_DATA = {
    "version": "2.59",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.59: the docs site header and Live components tray are refined. The header drops the logo, sets the Atlas Design wordmark 2px larger in ABeeZee, centres the menu and collapses Search to an icon that opens the text field on click (the / key still opens it); the theme, density and Font selectors leave the header, with theme auto and density Spacious as the page defaults and the theme switcher moved to the footer. The Live components tray now covers most form components (button, text field, textarea, select, combobox, checkbox, radio group, switch, number field, password, search, datetime, time, date, toggle button, rating, range slider, slider, file upload, tag input) with a density control and a separator before the Light/Dark preview; the text field and pickers share a 16rem compact width, buttons take half that and the switch track half a button. Tokens, styles and contracts are otherwise unchanged."
+  },
+  {
+   "version": "2.60",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.60: the repository is audited and trimmed to what serves the build and the site. The 107 per-component review notes, the completed review log, the 1.44 evaluation and the redesign log are removed from _core/docs, leaving the three build-enforced audit records (CSS3, primitive, semantic); the stale kit zips are removed from dist so only the current release zip and the stable copy remain, and the current version zip is tracked again so the versioned download link on the site resolves; kit.mjs deletes older zips from dist on each kit build; the README is rewritten to the current layout and commands; .gitignore is trimmed to .DS_Store and node_modules. No token, style, script, contract or specification changed."
   }
  ],
  "colorPalettes": {
