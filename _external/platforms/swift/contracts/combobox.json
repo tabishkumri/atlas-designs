@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "combobox",
- "atlas": "3.02",
+ "atlas": "3.03",
  "status": "stable",
  "root": {
   "selector": "atlas-combobox",

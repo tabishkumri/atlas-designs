@@ -10010,53 +10010,28 @@ window.ATLAS_DATA = {
     "app": true
    },
    {
-    "path": "_core/atlas.js",
-    "what": "The only script, in numbered sections. Sets `window.Atlas`.",
-    "app": true
-   },
-   {
-    "path": "_core/assets/fonts/",
-    "what": "ABeeZee, with its SIL Open Font License.",
-    "app": true
-   },
-   {
-    "path": "_core/atlas.data.js",
-    "what": "The documentation source: component specs, examples and guides as JSON in `window.ATLAS_DATA`. `index.html` renders it live, and the build checks it.",
-    "app": false
-   },
-   {
-    "path": "_core/primitives.json, _core/semantics.json",
-    "what": "Every token, in W3C Design Tokens (DTCG) format. The token source.",
-    "app": false
-   },
-   {
-    "path": "_core/build/build.mjs",
-    "what": "Generates the token CSS, the token list, the brand CSS and the machine files, and checks the system.",
-    "app": false
-   },
-   {
-    "path": "_core/docs/",
-    "what": "Hand-written audit records (primitive, semantic, CSS3) and component review notes.",
-    "app": false
-   },
-   {
     "path": "_core/brands.css",
     "what": "Brand overrides, loaded after Atlas so they win. Its brand block is generated from _core/brands.json.",
     "app": true
    },
    {
-    "path": "_core/brands.json",
-    "what": "Your brands.",
+    "path": "_core/atlas.js",
+    "what": "The only script, in numbered sections, assembled from _core/src/*.js. Sets window.Atlas.",
+    "app": true
+   },
+   {
+    "path": "_core/assets/fonts/",
+    "what": "The bundled ABeeZee and Inter font files with their licences.",
+    "app": true
+   },
+   {
+    "path": "_core/atlas.data.js",
+    "what": "The documentation source: component specs, examples and guides as JSON in window.ATLAS_DATA. index.html renders it live, and the build checks it.",
     "app": false
    },
    {
-    "path": "_external/tokens/",
-    "what": "Pure DTCG 2025.10 export of every token (typed values, all Atlas expressions pre-resolved), validated against the official schema in the build and CI; linked from ai/llms.txt for interop.",
-    "app": false
-   },
-   {
-    "path": "_core/contracts/",
-    "what": "Machine-readable component contracts: one JSON per component, plus index.json, schema.json and the validator fixtures.",
+    "path": "_core/primitives.json, _core/semantics.json",
+    "what": "Every token, in W3C Design Tokens (DTCG 2025.10) format. The token source.",
     "app": false
    },
    {
@@ -10076,17 +10051,102 @@ window.ATLAS_DATA = {
    },
    {
     "path": "_core/feedback.json",
-    "what": "Feedback cue tokens in W3C Design Tokens format (`atlas.feedback/1`): six haptic patterns with duration and intensity, four opt-in audio cues with duration and tone.",
+    "what": "Feedback cue tokens in W3C Design Tokens format (atlas.feedback/1): six haptic patterns with duration and intensity, four opt-in audio cues with duration and tone.",
     "app": false
    },
    {
-    "path": "_core/build/validate.mjs",
-    "what": "Zero-dependency contract validator, CLI and exported validateHtml; run by the build, the CLI and CI.",
+    "path": "_core/brands.json",
+    "what": "Your brands.",
+    "app": false
+   },
+   {
+    "path": "_core/src/",
+    "what": "The script source, one file per section, assembled into _core/atlas.js in filename order.",
+    "app": false
+   },
+   {
+    "path": "_core/data/",
+    "what": "Sample JSON data the examples draw from: all 195 countries for the combobox and the two report datasets.",
+    "app": false
+   },
+   {
+    "path": "_core/contracts/",
+    "what": "Machine-readable component contracts: one JSON per component, plus index.json, schema.json and the validator fixtures.",
+    "app": false
+   },
+   {
+    "path": "_core/schemas/",
+    "what": "The vendored DTCG 2025.10 JSON Schema, its source and SHA-256 record, and the good and bad fixtures.",
+    "app": false
+   },
+   {
+    "path": "_core/fixtures/",
+    "what": "Token lifecycle fixtures: the passing graph and the planted violations the lifecycle proof checks.",
+    "app": false
+   },
+   {
+    "path": "_core/mcp/",
+    "what": "The Atlas MCP server (server.mjs, core.mjs, manifest.json): a stdio Model Context Protocol server with tools, resources and prompts for components, tokens, contracts, rules and HTML validation.",
+    "app": false
+   },
+   {
+    "path": "_core/build/",
+    "what": "The build and its generators: build.mjs, validate.mjs, lifecycle.mjs, dtcg-schema.mjs, platforms.mjs, platforms-native.mjs, brand.mjs, docs-content.mjs and kit.mjs.",
+    "app": false
+   },
+   {
+    "path": "_core/proofs/",
+    "what": "The proof scripts: smoke.mjs (routes, widths, tray), a11y.mjs (axe-core), visual.mjs (baseline screenshots), headless-proof.mjs, lifecycle-proof.mjs, mcp-proof.mjs and crawl.mjs (live site).",
+    "app": false
+   },
+   {
+    "path": "_core/docs/",
+    "what": "The three build-enforced audit records: css-audit.md, primitive-audit.md and semantic-audit.md.",
+    "app": false
+   },
+   {
+    "path": "_core/package.json, _core/package-lock.json",
+    "what": "Dev tooling only (Playwright and axe-core for the proof scripts); the kit ships zero runtime dependencies.",
+    "app": false
+   },
+   {
+    "path": "_external/tokens/",
+    "what": "Pure DTCG 2025.10 export of every token (typed values, all Atlas expressions pre-resolved), validated against the official schema in the build and CI; linked from ai/llms.txt for interop.",
     "app": false
    },
    {
     "path": "_external/platforms/",
     "what": "Generated platform exports: Swift, Kotlin, Dart and React Native token files plus a native contract for every component (one JSON per component and an index) and six starter primitives per native platform, email static CSS, the embedded/automotive palette, voice prompt tokens, and MANIFEST.json which lists them all.",
+    "app": false
+   },
+   {
+    "path": "ai/",
+    "what": "The machine-readable docs surface generated by the build: ai/llms.txt, ai/llms-full.txt, ai/robots.txt and ai/sitemap.xml.",
+    "app": false
+   },
+   {
+    "path": "_redirects",
+    "what": "Serves ai/robots.txt and ai/sitemap.xml at the standard root URLs /robots.txt and /sitemap.xml.",
+    "app": false
+   },
+   {
+    "path": "dist/",
+    "what": "The components kit: one file, dist/atlas-design-<version>.zip for the current release; older zips are removed on each kit build.",
+    "app": false
+   },
+   {
+    "path": "visual-baselines/",
+    "what": "480 screenshot baselines for _core/proofs/visual.mjs: every component and the four key pages at desktop 1280 and mobile 390, light and dark.",
+    "app": false
+   },
+   {
+    "path": ".github/workflows/",
+    "what": "ci.yml (build check, DTCG, lifecycle, syntax, validator, smoke in three browsers, seven widths, axe, headless proof) and atlas.yml (build check and width smoke on every push).",
+    "app": false
+   },
+   {
+    "path": "README.md",
+    "what": "The repository front page: layout table, build and proof commands, modes and telemetry.",
     "app": false
    }
   ],
@@ -38300,6 +38360,11 @@ window.ATLAS_DATA = {
    "version": "3.02",
    "date": "2026-12-27",
    "summary": "Atlas Design 3.02: five component descriptions that had lost their RTL wording are restored (calendar week start, breadcrumb separators, drawer side, popover positioner, choice-card keyboard), and the build now fails on a doubled space or a space before punctuation in spec prose so a lost word cannot ship again. No token, style or script change."
+  },
+  {
+   "version": "3.03",
+   "date": "2026-12-28",
+   "summary": "Atlas Design 3.03: the folder guide in the AI docs now matches the repository: 30 rows covering the product files, token sources, script source, component data, contracts, schemas, fixtures, MCP server, build, proofs, audit docs, package tooling, platform exports, AI docs, redirects, kit, baselines, CI workflows and README, and the removed component review notes are no longer claimed. The build now fails if any path in the folder guide is missing on disk. No component, token, style or script change."
   }
  ],
  "colorPalettes": {

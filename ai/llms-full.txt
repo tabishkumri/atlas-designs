@@ -1,6 +1,6 @@
-# Atlas Design 3.02, full documentation
+# Atlas Design 3.03, full documentation
 
-# Atlas Design 3.02: Overview
+# Atlas Design 3.03: Overview
 
 What Atlas is and how it is built.
 
@@ -152,7 +152,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '3.02'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '3.03'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -192,26 +192,38 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 |---|---|---|
 | `index.html` | The design system browser: every token and component, live. Double-click to open. | No |
 | `_core/atlas.css` | The only stylesheet, in numbered sections. Section 3 (tokens) is generated. | Yes |
-| `_core/atlas.js` | The only script, in numbered sections. Sets `window.Atlas`. | Yes |
-| `_core/assets/fonts/` | ABeeZee, with its SIL Open Font License. | Yes |
-| `_core/atlas.data.js` | The documentation source: component specs, examples and guides as JSON in `window.ATLAS_DATA`. `index.html` renders it live, and the build checks it. | No |
-| `_core/primitives.json`, `_core/semantics.json` | Every token, in W3C Design Tokens (DTCG) format. The token source. | No |
-| `_core/build/build.mjs` | Generates the token CSS, the token list, the brand CSS and the machine files, and checks the system. | No |
-| `_core/docs/` | Hand-written audit records (primitive, semantic, CSS3) and component review notes. | No |
 | `_core/brands.css` | Brand overrides, loaded after Atlas so they win. Its brand block is generated from _core/brands.json. | Yes |
-| `_core/brands.json` | Your brands. | No |
-| `_external/tokens/` | Pure DTCG 2025.10 export of every token (typed values, all Atlas expressions pre-resolved), validated against the official schema in the build and CI; linked from ai/llms.txt for interop. | No |
-| `_core/contracts/` | Machine-readable component contracts: one JSON per component, plus index.json, schema.json and the validator fixtures. | No |
+| `_core/atlas.js` | The only script, in numbered sections, assembled from _core/src/*.js. Sets window.Atlas. | Yes |
+| `_core/assets/fonts/` | The bundled ABeeZee and Inter font files with their licences. | Yes |
+| `_core/atlas.data.js` | The documentation source: component specs, examples and guides as JSON in window.ATLAS_DATA. index.html renders it live, and the build checks it. | No |
+| `_core/primitives.json`, `_core/semantics.json` | Every token, in W3C Design Tokens (DTCG 2025.10) format. The token source. | No |
 | `_core/component-tokens.json` | Tier-3 component tokens in W3C Design Tokens format: scoped aliases to semantic tokens for all 116 components, one token per value. | No |
 | `_core/contrast-high.json` | High-contrast semantic overrides for data-contrast="high", in light and dark, checked for AAA text contrast. | No |
 | `_core/agent-interaction.json` | Agent interaction pattern set: generating, streaming, human-in-the-loop confirmation, provenance and empty, loading and error states. | No |
-| `_core/feedback.json` | Feedback cue tokens in W3C Design Tokens format (`atlas.feedback/1`): six haptic patterns with duration and intensity, four opt-in audio cues with duration and tone. | No |
-| `_core/build/validate.mjs` | Zero-dependency contract validator, CLI and exported validateHtml; run by the build, the CLI and CI. | No |
+| `_core/feedback.json` | Feedback cue tokens in W3C Design Tokens format (atlas.feedback/1): six haptic patterns with duration and intensity, four opt-in audio cues with duration and tone. | No |
+| `_core/brands.json` | Your brands. | No |
+| `_core/src/` | The script source, one file per section, assembled into _core/atlas.js in filename order. | No |
+| `_core/data/` | Sample JSON data the examples draw from: all 195 countries for the combobox and the two report datasets. | No |
+| `_core/contracts/` | Machine-readable component contracts: one JSON per component, plus index.json, schema.json and the validator fixtures. | No |
+| `_core/schemas/` | The vendored DTCG 2025.10 JSON Schema, its source and SHA-256 record, and the good and bad fixtures. | No |
+| `_core/fixtures/` | Token lifecycle fixtures: the passing graph and the planted violations the lifecycle proof checks. | No |
+| `_core/mcp/` | The Atlas MCP server (server.mjs, core.mjs, manifest.json): a stdio Model Context Protocol server with tools, resources and prompts for components, tokens, contracts, rules and HTML validation. | No |
+| `_core/build/` | The build and its generators: build.mjs, validate.mjs, lifecycle.mjs, dtcg-schema.mjs, platforms.mjs, platforms-native.mjs, brand.mjs, docs-content.mjs and kit.mjs. | No |
+| `_core/proofs/` | The proof scripts: smoke.mjs (routes, widths, tray), a11y.mjs (axe-core), visual.mjs (baseline screenshots), headless-proof.mjs, lifecycle-proof.mjs, mcp-proof.mjs and crawl.mjs (live site). | No |
+| `_core/docs/` | The three build-enforced audit records: css-audit.md, primitive-audit.md and semantic-audit.md. | No |
+| `_core/package.json`, `_core/package-lock.json` | Dev tooling only (Playwright and axe-core for the proof scripts); the kit ships zero runtime dependencies. | No |
+| `_external/tokens/` | Pure DTCG 2025.10 export of every token (typed values, all Atlas expressions pre-resolved), validated against the official schema in the build and CI; linked from ai/llms.txt for interop. | No |
 | `_external/platforms/` | Generated platform exports: Swift, Kotlin, Dart and React Native token files plus a native contract for every component (one JSON per component and an index) and six starter primitives per native platform, email static CSS, the embedded/automotive palette, voice prompt tokens, and MANIFEST.json which lists them all. | No |
+| `ai/` | The machine-readable docs surface generated by the build: ai/llms.txt, ai/llms-full.txt, ai/robots.txt and ai/sitemap.xml. | No |
+| `_redirects` | Serves ai/robots.txt and ai/sitemap.xml at the standard root URLs /robots.txt and /sitemap.xml. | No |
+| `dist/` | The components kit: one file, dist/atlas-design-<version>.zip for the current release; older zips are removed on each kit build. | No |
+| `visual-baselines/` | 480 screenshot baselines for _core/proofs/visual.mjs: every component and the four key pages at desktop 1280 and mobile 390, light and dark. | No |
+| `.github/workflows/` | ci.yml (build check, DTCG, lifecycle, syntax, validator, smoke in three browsers, seven widths, axe, headless proof) and atlas.yml (build check and width smoke on every push). | No |
+| `README.md` | The repository front page: layout table, build and proof commands, modes and telemetry. | No |
 
 ---
 
-# Atlas Design 3.02: Components
+# Atlas Design 3.03: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -4347,7 +4359,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 3.02: Tokens
+# Atlas Design 3.03: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -7536,7 +7548,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 3.02: Accessibility
+# Atlas Design 3.03: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7857,7 +7869,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 3.02: Governance
+# Atlas Design 3.03: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7865,7 +7877,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.02 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.03 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7933,7 +7945,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 3.02: Platforms
+# Atlas Design 3.03: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7941,7 +7953,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 3.02, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 3.03, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

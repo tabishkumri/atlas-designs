@@ -1,4 +1,6 @@
-# Atlas Design 3.02 CSS3 audit
+# Atlas Design 3.03 CSS3 audit
+
+**3.03:** documentation accuracy only: the folder guide in the AI docs now matches the current repository (30 rows including the MCP server, proofs, script source, AI docs, kit and baselines) and the build fails if any listed path is missing on disk; no component or token stylesheet change.
 
 **3.02:** content correction only: five component descriptions regain their lost RTL wording (calendar, breadcrumb, drawer, popover, choice-card) and the build rejects doubled spaces or a space before punctuation in spec prose; no component or token stylesheet change.
 

@@ -992,6 +992,23 @@ const PAGE_EX = [...((G.pages || {}).guides || []), ...((G.pages || {}).foundati
 }
 for (const rows of Object.values(G.foundationClasses || {})) for (const u of rows) for (const k of u.classes.match(/atlas-[\w-]+/g) || []) if (!/-$/.test(k) && !classes.has(k)) fail(`_core/atlas.data.js guides.foundationClasses: class ${k} is not defined in _core/atlas.css.`);
 for (const id of Object.keys(G.foundationClasses || {})) if (!((G.pages || {}).foundations || []).some((p) => p.id === id)) fail(`_core/atlas.data.js guides.foundationClasses: ${id} is not a foundation page.`);
+// The folder guide must describe paths that exist: every listed path is checked on disk.
+{
+  const rows = Array.isArray(G.folder) ? G.folder : [];
+  if (!rows.length) fail('_core/atlas.data.js guides.folder: the folder guide is empty.');
+  const seenPaths = new Set();
+  for (const row of rows) {
+    if (!row || typeof row.path !== 'string' || !row.path.trim() || typeof row.what !== 'string' || !row.what.trim() || typeof row.app !== 'boolean') { fail('_core/atlas.data.js guides.folder: every row needs path, what and a boolean app.'); continue; }
+    for (const p of row.path.split(', ')) {
+      if (!p || seenPaths.has(p)) { fail(`_core/atlas.data.js guides.folder: path ${p} is empty or listed twice.`); continue; }
+      seenPaths.add(p);
+      const full = path.join(ROOT, p);
+      if (!fs.existsSync(full)) fail(`_core/atlas.data.js guides.folder: ${p} does not exist in the repository.`);
+      else if (p.endsWith('/') && !fs.statSync(full).isDirectory()) fail(`_core/atlas.data.js guides.folder: ${p} is listed as a folder but is a file.`);
+    }
+  }
+  warn(`folder guide checked: ${rows.length} rows, ${seenPaths.size} paths exist in the repository`);
+}
 const linkCheck = (where, name) => { if (name && !specNames.has(name)) fail(`_core/atlas.data.js guides ${where}: "${name}" is not a spec.`); };
 for (const tree of G.decisions || []) for (const step of tree.steps || []) linkCheck(`decision "${tree.id}"`, step.spec);
 for (const pair of G.codeDoDont || []) linkCheck(`do and don't "${pair.title}"`, pair.spec);
