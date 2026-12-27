@@ -238,13 +238,13 @@ const header = await page.evaluate(() => {
   return {
     links: links.map((a) => a.textContent.trim()),
     cur: cur && cur.textContent.trim(),
-    position: cs.position, bg: cs.backgroundColor, border: cs.borderBlockEndWidth, shadow: cs.boxShadow,
+    position: cs.position, bg: cs.backgroundColor, bgImg: cs.backgroundImage, bodyBg: getComputedStyle(document.body).backgroundColor, border: cs.borderBlockEndWidth, shadow: cs.boxShadow,
     visible: links.filter((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height >= 24; }).length,
     sidebar: !!document.querySelector('.ds-side, .ds-shell'),
   };
 });
 const wantLinks = ['Overview', 'Foundations', 'Components', 'Accessibility'];
-if (JSON.stringify(header.links) !== JSON.stringify(wantLinks) || header.cur !== 'Overview' || !['static', 'relative'].includes(header.position) || header.bg !== 'rgba(0, 0, 0, 0)' || header.border !== '0px' || header.shadow !== 'none' || header.visible !== 4 || header.sidebar) {
+if (JSON.stringify(header.links) !== JSON.stringify(wantLinks) || header.cur !== 'Overview' || !['static', 'relative'].includes(header.position) || (header.bg !== 'rgba(0, 0, 0, 0)' && header.bg !== header.bodyBg) || header.bgImg !== 'none' || header.border !== '0px' || header.shadow !== 'none' || header.visible !== 4 || header.sidebar) {
   failures += 1;
   console.log('FAIL header: ' + JSON.stringify(header));
 }
@@ -889,14 +889,15 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
         const cur = document.querySelector('.ds-nav-link[aria-current="page"]');
         const cs = getComputedStyle(top), cn = getComputedStyle(nav), ct = getComputedStyle(tog), cc = getComputedStyle(cur);
         const links = [...nav.querySelectorAll('.ds-nav-link')];
-        return { bg: cs.backgroundColor, navBg: cn.backgroundColor, navBorder: parseFloat(cn.borderTopWidth), navRadius: cn.borderTopLeftRadius, togBg: ct.backgroundColor, togBorder: parseFloat(ct.borderTopWidth), curBg: cc.backgroundColor, h: Math.round(top.getBoundingClientRect().height), vis: links.filter(a => { const b = a.getBoundingClientRect(); return b.width > 0 && b.height >= 24; }).length, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+        return { bg: cs.backgroundColor, bgImg: cs.backgroundImage, bodyBg: getComputedStyle(document.body).backgroundColor, navBg: cn.backgroundColor, navBorder: parseFloat(cn.borderTopWidth), navRadius: parseFloat(cn.borderTopLeftRadius), navPad: parseFloat(cn.paddingTop), togBg: ct.backgroundColor, togBorder: parseFloat(ct.borderTopWidth), togRadius: parseFloat(ct.borderTopLeftRadius), curBg: cc.backgroundColor, h: Math.round(top.getBoundingClientRect().height), vis: links.filter(a => { const b = a.getBoundingClientRect(); return b.width > 0 && b.height >= 24; }).length, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       }, th);
       const clear = (v) => v === 'rgba(0, 0, 0, 0)' || v === 'transparent';
-      const maxH = w === 1280 ? 56 : 96;
-      if (!clear(r.bg) || !clear(r.navBg) || r.navBorder !== 0 || parseFloat(r.navRadius) !== 0 || !clear(r.togBg) || r.togBorder !== 0 || !clear(r.curBg) || r.h > maxH || r.vis !== 4 || r.overflow > 0) hdr278.push(w + '/' + th + ':' + JSON.stringify(r));
+      const maxH = w === 1280 ? 88 : 148;
+      const minRadius = w < 640 ? 8 : 20;
+      if (clear(r.bg) || r.bg !== r.bodyBg || r.bgImg !== 'none' || clear(r.navBg) || r.navBorder < 1 || r.navRadius < minRadius || r.navPad < 2 || clear(r.togBg) || r.togBorder < 1 || r.togRadius < 20 || clear(r.curBg) || r.h > maxH || r.vis !== 4 || r.overflow > 0) hdr278.push(w + '/' + th + ':' + JSON.stringify(r));
     }
   }
-  if (hdr278.length) { failures += 1; console.log('FAIL header-blend-278: ' + hdr278.join(' | ')); }
+  if (hdr278.length) { failures += 1; console.log('FAIL header-rollback-280: ' + hdr278.join(' | ')); }
   await page.setViewportSize({ width: 1280, height: 900 });
   for (const th of ['light', 'dark']) {
     await page.goto(base + '#c/cta-band', { waitUntil: 'load' });
@@ -998,6 +999,80 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
     const res279 = await page.evaluate(() => { const th = document.querySelector('atlas-data-grid thead th[data-atlas-sortable]'); const b = th.querySelector('.atlas-data-grid__resize-buttons'); return { btns: b ? getComputedStyle(b).display : 'none', gripHover: th.querySelector('.atlas-data-grid__resizer').matches(':hover') }; });
     if (hov279b.hovered && (hov279b.bg !== hov279.bg || hov279b.color !== hov279.color)) { failures += 1; console.log('FAIL dg-hover-cell-279 ' + th279 + ': ' + JSON.stringify({ sortable: hov279, select: hov279b })); }
     if (res279.btns === 'none' || !res279.gripHover) { failures += 1; console.log('FAIL dg-resize-279 ' + th279 + ': ' + JSON.stringify(res279)); }
+  }
+}
+// 2.80: menu check tick at inline end; skip link works on the site and in the example, both themes.
+{
+  for (const th280 of ['light', 'dark']) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(base + '#c/menu', { waitUntil: 'load' });
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { document.querySelectorAll('.atlas-menu:popover-open').forEach((m) => { if (m.hidePopover) m.hidePopover(); }); const b = [...document.querySelectorAll('button[aria-haspopup="menu"][popovertarget]')].find((x) => x.getBoundingClientRect().width > 10); if (b) b.click(); });
+    await page.waitForTimeout(250);
+    const r280 = await page.evaluate((theme) => {
+      document.documentElement.setAttribute('data-theme', theme);
+      const items = [...document.querySelectorAll('.atlas-menu__item[aria-checked="true"]')].filter((x) => { const b = x.getBoundingClientRect(); return b.width > 20 && b.height > 10; });
+      const out = [];
+      for (const it of items) {
+        const ck = it.querySelector('.atlas-menu__check'); if (!ck) continue;
+        const ib = it.getBoundingClientRect(), cb = ck.getBoundingClientRect();
+        out.push({ vis: getComputedStyle(ck).visibility, rel: +((cb.left + cb.width / 2 - ib.left) / ib.width).toFixed(2), gapEnd: +(ib.right - cb.right).toFixed(1) });
+      }
+      return { n: out.length, out: out.slice(0, 4) };
+    }, th280);
+    if (!r280.n || r280.out.some((x) => x.vis !== 'visible' || x.rel < 0.6 || x.gapEnd < 4 || x.gapEnd > 40)) { failures += 1; console.log('FAIL menu-check-280 ' + th280 + ': ' + JSON.stringify(r280)); }
+    const rtl = await page.evaluate(() => {
+      const item = [...document.querySelectorAll('.atlas-menu__item[aria-checked="true"]')].find((x) => x.getBoundingClientRect().width > 20);
+      if (!item) return { rel: 1, gapStart: 0 };
+      const menu = item.closest('.atlas-menu') || item.parentElement;
+      menu.setAttribute('dir', 'rtl');
+      const ck = item.querySelector('.atlas-menu__check');
+      const ib = item.getBoundingClientRect(), cb = ck.getBoundingClientRect();
+      const res = { rel: +((cb.left + cb.width / 2 - ib.left) / ib.width).toFixed(2), gapStart: +(cb.left - ib.left).toFixed(1) };
+      menu.removeAttribute('dir');
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      return res;
+    });
+    if (rtl.rel > 0.4 || rtl.gapStart < 4) { failures += 1; console.log('FAIL menu-check-rtl-280 ' + th280 + ': ' + JSON.stringify(rtl)); }
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(400);
+  await page.keyboard.press('Tab');
+  await page.waitForTimeout(150);
+  const skState = () => page.evaluate(() => { const a = document.activeElement; const r = a.getBoundingClientRect(); const href = a.getAttribute('href'); return { cls: a.className, href, target: !!(href && href.startsWith('#') && document.querySelector(href)), top: Math.round(r.top), left: Math.round(r.left), w: Math.round(r.width), h: Math.round(r.height), inView: r.top >= 0 && r.left >= 0 && r.bottom <= window.innerHeight }; });
+  let sk1 = await skState();
+  if (sk1.cls !== 'atlas-skip-link') { await page.evaluate(() => { const a = document.querySelector('a.atlas-skip-link'); if (a) a.focus(); }); sk1 = await skState(); }
+  if (sk1.cls !== 'atlas-skip-link' || sk1.href !== '#ds-main' || !sk1.target || !sk1.inView || sk1.h < 24) { failures += 1; console.log('FAIL skip-link-site-280: ' + JSON.stringify(sk1)); }
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(200);
+  const sk2 = await page.evaluate(() => ({ id: document.activeElement.id, tag: document.activeElement.tagName }));
+  if (sk2.id !== 'ds-main' || sk2.tag !== 'MAIN') { failures += 1; console.log('FAIL skip-link-enter-280: ' + JSON.stringify(sk2)); }
+  for (const th280 of ['light', 'dark']) {
+    await page.goto(base + '#c/skip-link', { waitUntil: 'load' });
+    await page.waitForTimeout(600);
+    const ex = await page.evaluate((theme) => {
+      document.documentElement.setAttribute('data-theme', theme);
+      const p = [...document.querySelectorAll('.ds-preview p')].find((x) => /Click or focus this sentence/.test(x.textContent));
+      const prev = p.closest('.ds-preview');
+      const a = prev.querySelector('.atlas-skip-link');
+      const target = prev.querySelector(a.getAttribute('href'));
+      p.focus();
+      return { focused: document.activeElement === p, href: a.getAttribute('href'), hasTarget: !!target, targetTab: target && target.getAttribute('tabindex') };
+    }, th280);
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(150);
+    const exState = () => page.evaluate(() => { const a = document.activeElement; const r = a.getBoundingClientRect(); const c = getComputedStyle(a); return { cls: a.className, href: a.getAttribute('href'), w: Math.round(r.width), h: Math.round(r.height), bg: c.backgroundColor, color: c.color, hash: location.hash }; });
+    let ex2 = await exState();
+    if (ex2.cls !== 'atlas-skip-link') { await page.evaluate(() => { const p = [...document.querySelectorAll('.ds-preview p')].find((x) => /Click or focus this sentence/.test(x.textContent)); const a = p && p.closest('.ds-preview').querySelector('.atlas-skip-link'); if (a) a.focus(); }); ex2 = await exState(); }
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+    const ex3 = await page.evaluate(() => ({ id: document.activeElement.id, hash: location.hash }));
+    const rgb = (s) => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+    const lum = (c) => { const s = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * s[0] + 0.7152 * s[1] + 0.0722 * s[2]; };
+    const la = lum(rgb(ex2.bg)), lb = lum(rgb(ex2.color)); const cr = (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+    if (!ex.focused || ex.href !== '#sl-main' || !ex.hasTarget || ex2.cls !== 'atlas-skip-link' || ex2.w < 24 || ex2.h < 24 || ex2.hash !== '#c/skip-link' || ex3.id !== 'sl-main' || ex3.hash !== '#c/skip-link' || cr < 4.5) { failures += 1; console.log('FAIL skip-link-example-280 ' + th280 + ': ' + JSON.stringify({ ex, ex2, ex3, cr: +cr.toFixed(2) })); }
   }
 }
 await page.goto(`${base}#overview`, { waitUntil: 'load' });

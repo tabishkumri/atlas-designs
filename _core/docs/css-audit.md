@@ -1,4 +1,6 @@
-# Atlas Design 2.79 CSS3 audit
+# Atlas Design 2.80 CSS3 audit
+
+**2.80:** the 2.78 flat header is rolled back to the pill nav and circular search button, and the Overview header sits on plain canvas with no ambient background image behind it; the menu check tick moves to the inline end (flex order + margin-inline-start auto) so it matches Select and Listbox in LTR and RTL.
 
 **2.79:** table header cells without a sort button take the 24px line box of the sort labels, so a plain Status header sits on the same line as the sortable headers; the data grid header hover now paints every header cell alike and opens the Narrower/Wider buttons only from the resize grip or keyboard focus (coarse pointers unchanged), and the select-all column gets no resizer or resize buttons.
 

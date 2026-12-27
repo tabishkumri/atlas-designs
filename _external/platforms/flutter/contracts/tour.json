@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "tour",
- "atlas": "2.79",
+ "atlas": "2.80",
  "status": "stable",
  "root": {
   "selector": ".atlas-tour",

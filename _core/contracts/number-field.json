@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "number-field",
   "version": "1.0.0",
-  "atlas": "2.79",
+  "atlas": "2.80",
   "status": "stable",
   "description": "Numeric input with optional pointer-only steppers, Page Up/Down big step and tabular digits.",
   "root": {

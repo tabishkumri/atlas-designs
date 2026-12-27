@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "load-more",
   "version": "1.0.0",
-  "atlas": "2.79",
+  "atlas": "2.80",
   "status": "stable",
   "description": "The control that appends the next page of a list, with a status line saying how much is shown and how much is left.",
   "root": {

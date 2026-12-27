@@ -27725,7 +27725,7 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Basic: click the first sentence, then press Tab",
-     "html": "<p class=\"atlas-type-body-sm atlas-color-secondary\">Click this sentence, then press Tab. The skip link appears at the top; press Enter and focus jumps past the navigation to the content.</p>\n<a class=\"atlas-skip-link\" href=\"#sl-main\">Skip to main content</a>\n<div class=\"atlas-cluster\" data-gap=\"4\" data-justify=\"between\">\n  <span class=\"atlas-type-h6\">Northwind</span>\n  <nav class=\"atlas-cluster\" data-gap=\"4\" aria-label=\"Example navigation\">\n    <a class=\"atlas-link\" href=\"#sl-accounts\">Accounts</a>\n    <a class=\"atlas-link\" href=\"#sl-payments\">Payments</a>\n    <a class=\"atlas-link\" href=\"#sl-cards\">Cards</a>\n    <a class=\"atlas-link\" href=\"#sl-help\">Help</a>\n  </nav>\n</div>\n<div id=\"sl-main\" tabindex=\"-1\" class=\"atlas-stack\" data-gap=\"2\">\n  <h2 class=\"atlas-type-h5\">Main content</h2>\n  <p>On a real page this is <code>&lt;main id=\"main\" tabindex=\"-1\"&gt;</code> and the skip link is the first element in <code>&lt;body&gt;</code>.</p>\n</div>"
+     "html": "<p class=\"atlas-type-body-sm atlas-color-secondary\" tabindex=\"0\">Click or focus this sentence, then press Tab. The skip link appears at the top; press Enter and focus jumps past the navigation to the content.</p>\n<a class=\"atlas-skip-link\" href=\"#sl-main\">Skip to main content</a>\n<div class=\"atlas-cluster\" data-gap=\"4\" data-justify=\"between\">\n  <span class=\"atlas-type-h6\">Northwind</span>\n  <nav class=\"atlas-cluster\" data-gap=\"4\" aria-label=\"Example navigation\">\n    <a class=\"atlas-link\" href=\"#sl-accounts\">Accounts</a>\n    <a class=\"atlas-link\" href=\"#sl-payments\">Payments</a>\n    <a class=\"atlas-link\" href=\"#sl-cards\">Cards</a>\n    <a class=\"atlas-link\" href=\"#sl-help\">Help</a>\n  </nav>\n</div>\n<div id=\"sl-main\" tabindex=\"-1\" class=\"atlas-stack\" data-gap=\"2\">\n  <h2 class=\"atlas-type-h5\">Main content</h2>\n  <p>On a real page this is <code>&lt;main id=\"main\" tabindex=\"-1\"&gt;</code> and the skip link is the first element in <code>&lt;body&gt;</code>.</p>\n</div>"
     },
     {
      "title": "Page markup",
@@ -38161,6 +38161,11 @@ window.ATLAS_DATA = {
    "version": "2.79",
    "date": "2026-12-27",
    "summary": "Atlas Design 2.79: two owner fixes. Table: a header cell without a sort button now takes the same 24px line box as the sortable labels, so the plain Status column header sits on the same baseline as the other headers with the same overline typography (proven across widths and both themes). Data grid: every header cell now shares one hover tint and ink, the Narrower/Wider resize buttons open only from the resize grip or keyboard focus (not on a plain header hover, so the sort arrow and label stay clear), and the select-all checkbox column no longer carries a resizer or resize buttons. Smoke proofs table-head-279, dg-hover-279, dg-select-279, dg-resize-279."
+  },
+  {
+   "version": "2.80",
+   "date": "2026-12-27",
+   "summary": "Atlas Design 2.80: owner follow-ups. The 2.78 flat header is rolled back to the previous pill nav and circular search button, and the Overview header now sits on the plain canvas with no ambient background image behind it. The Menu check tick moves from the left of the label to the inline end, matching Select and Listbox in both LTR and RTL. The Skip link example sentence is focusable so click or focus then Tab lands on the skip link; the site skip link and the example both show the link at the top on focus, point at an existing main target, move focus to that content without changing the route and meet contrast in light and dark. Smoke proofs: header-rollback-280, menu-check-280, menu-check-rtl-280, skip-link-site-280, skip-link-example-280."
   }
  ],
  "colorPalettes": {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 2.79: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 2.80: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -7218,8 +7218,11 @@
   .atlas-menu__shortcut { color: var(--atlas-component-menu-muted-text); font-size: var(--atlas-typography-body-small-size); line-height: var(--atlas-typography-body-small-leading); }
 
   /* Check mark slot for menuitemcheckbox and menuitemradio: put an inline SVG check inside. */
+  /* 2.80: the check sits at the inline end of the item, after the label, matching Select and Listbox; flex order keeps it there in RTL too. */
   .atlas-menu__check {
     flex: none;
+    order: 5;
+    margin-inline-start: auto;
     inline-size: var(--atlas-size-icon-sm);
     block-size: var(--atlas-size-icon-sm);
     visibility: hidden;
