@@ -1,6 +1,6 @@
-# Atlas Design 3.15, full documentation
+# Atlas Design 3.16, full documentation
 
-# Atlas Design 3.15: Overview
+# Atlas Design 3.16: Overview
 
 What Atlas is and how it is built.
 
@@ -107,7 +107,7 @@ Start it as a stdio server with `node _core/mcp/server.mjs` (protocol versions 2
 | Tool | What it does |
 |---|---|
 | `atlas_info` | Atlas Design at a glance: version, counts, files, asset URLs and the recommended workflow for building UI with Atlas. |
-| `atlas_search` | Search Atlas Design components, tokens, rules and guides by words or a plain question ("how do I install atlas", "show a sidebar"). Ignores filler words, matches whole words and their prefixes, expands common aliases (a11y, dropdown, modal, sidebar, dark mode, install) and ranks name matches first. Returns ranked matches with the tool to call next, the matching component groups when a word names one, and a hint when the question is about getting started. |
+| `atlas_search` | Search Atlas Design components, tokens, rules and guides by words or a plain question ("how do I install atlas", "show a sidebar"). Ignores filler words and generic verbs, matches whole words and their prefixes, expands common aliases (a11y, dropdown, modal, sidebar, dark mode, accessible, script tag, install) and ranks name matches first. Returns ranked matches with the tool to call next, the matching component groups when a word names one, and a hint when the question is about getting started or tokens, names a component group, or has no matches. |
 | `atlas_list_components` | List Atlas components and foundations (name, group, status, summary, when to use). Filter by group or words. |
 | `atlas_get_component` | Read one Atlas component in full: description, do's and don'ts, AI usage hints, anatomy, variants, states, accessibility, keyboard, events, tokens, every example and the full machine contract. |
 | `atlas_list_tokens` | List Atlas tokens (primitive, semantic and component) with CSS variable, type, description and default value. Filter by layer, type or words. |
@@ -152,7 +152,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '3.15'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '3.16'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -223,7 +223,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 3.15: Components
+# Atlas Design 3.16: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -4359,7 +4359,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 3.15: Tokens
+# Atlas Design 3.16: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -7548,7 +7548,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 3.15: Accessibility
+# Atlas Design 3.16: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7869,7 +7869,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 3.15: Governance
+# Atlas Design 3.16: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7877,7 +7877,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.15 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.16 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7945,7 +7945,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 3.15: Platforms
+# Atlas Design 3.16: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7953,7 +7953,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 3.15, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 3.16, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

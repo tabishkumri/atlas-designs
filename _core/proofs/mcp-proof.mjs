@@ -74,6 +74,7 @@ try {
   const names = (tl.result && tl.result.tools || []).map((t) => t.name);
   ok(JSON.stringify(names) === JSON.stringify(manifest.tools), 'tools/list matches manifest.tools', JSON.stringify(names));
   for (const t of tl.result.tools) ok(t.name && t.description && t.inputSchema && t.inputSchema.type === 'object', `tool schema ${t.name}`);
+  ok(tl.result.tools.every((t) => t.title && t.annotations && t.annotations.title === t.title && t.annotations.readOnlyHint === true && t.annotations.destructiveHint === false && t.annotations.idempotentHint === true && t.annotations.openWorldHint === false), 'tools/list carries read-only annotations and a title on every tool', JSON.stringify(tl.result.tools.find((t) => !t.annotations)));
 
   // 3. every tool
   const info = textOf(await callTool('atlas_info'));
@@ -206,6 +207,22 @@ try {
   ok(Array.isArray(sForm.groups) && sForm.groups.some((g) => g.id === 'forms' && g.components > 0 && /atlas_list_components/.test(g.next)), 'atlas_search returns the matching component group for form', JSON.stringify(sForm.groups));
   const sNone = textOf(await callTool('atlas_search', { query: 'zzzzqqq', limit: 3 }));
   ok(sNone.total === 0 && /No matches/.test(sNone.hint || ''), 'atlas_search gives a next-step hint when nothing matches', String(sNone.total));
+
+  // 3.16: generic verbs dropped, install and accessibility aliases, token and group hints, read-only annotations
+  const sTok2 = textOf(await callTool('atlas_search', { query: 'spacing tokens', limit: 3 }));
+  ok(sTok2.results[0] && sTok2.results[0].kind === 'page' && sTok2.results[0].id === 'space' && /atlas_list_tokens/.test(sTok2.hint || ''), 'atlas_search answers spacing tokens with the space page and a token hint', JSON.stringify({ top: sTok2.results[0] && sTok2.results[0].id, hint: sTok2.hint }));
+  const sUseDialog = textOf(await callTool('atlas_search', { query: 'how do I use the dialog', limit: 3 }));
+  ok(sUseDialog.results[0] && sUseDialog.results[0].id === 'dialog' && !sUseDialog.results.slice(0, 3).some((r) => r.kind === 'page' && r.id === 'overview'), 'atlas_search drops generic verbs so the component leads without overview noise', JSON.stringify(sUseDialog.results.slice(0, 3).map((r) => r.id)));
+  const sAccessible = textOf(await callTool('atlas_search', { query: 'is atlas accessible', limit: 3 }));
+  ok(sAccessible.results[0] && sAccessible.results[0].kind === 'page' && sAccessible.results[0].id === 'accessibility', 'atlas_search alias accessible finds the accessibility page', JSON.stringify(sAccessible.results.slice(0, 2)));
+  const sCssFile = textOf(await callTool('atlas_search', { query: 'what is the css file called', limit: 3 }));
+  ok(sCssFile.results[0] && sCssFile.results[0].kind === 'page' && sCssFile.results[0].id === 'overview' && /_core\/atlas\.css/.test(sCssFile.hint || ''), 'atlas_search answers what the css file is called with the overview and a starter hint', JSON.stringify(sCssFile.results.slice(0, 1)));
+  const sScriptTag = textOf(await callTool('atlas_search', { query: 'where do I put the script tag', limit: 3 }));
+  ok(sScriptTag.results[0] && sScriptTag.results[0].id === 'overview' && /atlas_scaffold_page/.test(sScriptTag.hint || ''), 'atlas_search answers where the script tag goes with the overview and a starter hint', JSON.stringify(sScriptTag.results.slice(0, 1)));
+  const sLogin = textOf(await callTool('atlas_search', { query: 'how do I build a login form', limit: 3 }));
+  ok(Array.isArray(sLogin.groups) && sLogin.groups.some((g) => g.id === 'forms') && /atlas_list_components\(\{ group: "forms" \}\)/.test(sLogin.hint || ''), 'atlas_search points a named group query at atlas_list_components', JSON.stringify({ g: sLogin.groups, h: sLogin.hint }));
+  const sMore = textOf(await callTool('atlas_search', { query: 'show more', limit: 3 }));
+  ok(sMore.results[0] && sMore.results[0].kind === 'component' && sMore.results[0].id === 'show-more', 'atlas_search keeps show more as a component query', JSON.stringify(sMore.results.slice(0, 1)));
   // 4. resources and prompts
   const rl = await request('resources/list');
   const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);

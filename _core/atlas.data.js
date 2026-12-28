@@ -38425,6 +38425,11 @@ window.ATLAS_DATA = {
    "version": "3.15",
    "date": "2026-12-28",
    "summary": "Atlas Design 3.15: the MCP server's atlas_search now understands plain questions. Filler words are dropped and everyday words map to the right place (sidebar to sidenav, dark mode to colors, heading to typography, grid and responsive to layout, contrast to accessibility, focus ring to borders, loading to spinner, install and stylesheet to overview). Questions about installing or using Atlas return the overview page first with a one-line starter hint naming atlas.css and atlas_info; a word naming a component group returns that group with its component count and the call to list it; and a search with no matches returns a hint naming atlas_info, atlas_list_components and atlas_get_rules. mcp-proof gains guards for all of these (90 checks). No component CSS, tokens or contracts changed."
+  },
+  {
+   "version": "3.16",
+   "date": "2026-12-28",
+   "summary": "Atlas Design 3.16: the MCP server's search and tool metadata take the next step. atlas_search drops generic verbs (build, make, create, render, get, want, need, put, give, use) and the use/using alias so ordinary component questions no longer pull the overview page in; maps accessible/accessibly to the accessibility page and docs, documentation, script, import, include and cdn to the overview; answers what the css file is called and where the script tag goes with the overview first and a starter hint; adds a hint naming atlas_list_tokens when a question is about tokens and one naming atlas_list_components when it names a component group; keeps show more as a component query. Every tool now carries the MCP 2025-06-18 annotations (readOnlyHint true, destructiveHint false, idempotentHint true, openWorldHint false) and a title. mcp-proof 98 checks (8 new guards). No component CSS, tokens or contracts changed."
   }
  ],
  "colorPalettes": {

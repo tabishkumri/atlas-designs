@@ -140,7 +140,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'atlas_search',
-    description: 'Search Atlas Design components, tokens, rules and guides by words or a plain question ("how do I install atlas", "show a sidebar"). Ignores filler words, matches whole words and their prefixes, expands common aliases (a11y, dropdown, modal, sidebar, dark mode, install) and ranks name matches first. Returns ranked matches with the tool to call next, the matching component groups when a word names one, and a hint when the question is about getting started.',
+    description: 'Search Atlas Design components, tokens, rules and guides by words or a plain question ("how do I install atlas", "show a sidebar"). Ignores filler words and generic verbs, matches whole words and their prefixes, expands common aliases (a11y, dropdown, modal, sidebar, dark mode, accessible, script tag, install) and ranks name matches first. Returns ranked matches with the tool to call next, the matching component groups when a word names one, and a hint when the question is about getting started or tokens, names a component group, or has no matches.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -256,6 +256,25 @@ export const MCP_TOOLS = [
     },
   },
 ];
+
+// Every tool is a read: it answers from the bundled data and writes nothing, so clients may
+// call it without asking. MCP 2025-06-18 tool annotations.
+const TOOL_TITLES = {
+  atlas_info: 'Atlas overview',
+  atlas_search: 'Search Atlas',
+  atlas_list_components: 'List components',
+  atlas_get_component: 'Get component',
+  atlas_list_tokens: 'List tokens',
+  atlas_get_token: 'Get token',
+  atlas_get_foundation: 'Get foundation',
+  atlas_get_rules: 'Get rules',
+  atlas_scaffold_page: 'Scaffold page',
+  atlas_validate_html: 'Validate HTML',
+};
+for (const t of MCP_TOOLS) {
+  t.title = TOOL_TITLES[t.name] || t.name;
+  t.annotations = { title: t.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+}
 
 export const MCP_PROMPTS = [
   {
@@ -438,11 +457,20 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     quickstart: ['overview'],
     stylesheet: ['overview'],
     stylesheets: ['overview'],
-    use: ['overview'],
-    using: ['overview'],
+    accessible: ['accessibility'],
+    accessibly: ['accessibility'],
+    docs: ['overview'],
+    documentation: ['overview'],
+    script: ['overview'],
+    scripts: ['overview'],
+    import: ['overview'],
+    importing: ['overview'],
+    include: ['overview'],
+    including: ['overview'],
+    cdn: ['overview'],
   };
   // Function words carry no subject: dropped when the query has other words, so "how do I add atlas to my project" searches "add atlas project".
-  const STOPWORDS = new Set(['a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'been', 'am', 'i', 'me', 'my', 'we', 'our', 'you', 'your', 'it', 'its', 'this', 'that', 'these', 'those', 'how', 'what', 'when', 'where', 'which', 'who', 'why', 'to', 'do', 'does', 'did', 'can', 'could', 'should', 'would', 'will', 'of', 'for', 'in', 'on', 'at', 'by', 'with', 'and', 'or', 'from', 'as', 'about', 'into', 'vs', 'versus', 'please', 'some', 'any', 'there', 'here', 'if', 'then', 'so', 'not', 'no']);
+  const STOPWORDS = new Set(['a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'been', 'am', 'i', 'me', 'my', 'we', 'our', 'you', 'your', 'it', 'its', 'this', 'that', 'these', 'those', 'how', 'what', 'when', 'where', 'which', 'who', 'why', 'to', 'do', 'does', 'did', 'can', 'could', 'should', 'would', 'will', 'of', 'for', 'in', 'on', 'at', 'by', 'with', 'and', 'or', 'from', 'as', 'about', 'into', 'vs', 'versus', 'please', 'some', 'any', 'there', 'here', 'if', 'then', 'so', 'not', 'no', 'build', 'make', 'create', 'creating', 'render', 'get', 'getting', 'want', 'need', 'put', 'give', 'use', 'using']);
   const componentText = (s) => {
     const a11y = s.a11y || {};
     return [
@@ -544,8 +572,9 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     const contentWords = rawWords.filter((w) => !STOPWORDS.has(w));
     const words = contentWords.length ? contentWords : rawWords;
     const groups = words.map((w) => [w, ...(w.length > 3 && w.endsWith('s') ? [w.slice(0, -1)] : []), ...(SEARCH_ALIASES[w] || [])]);
-    const starter = (kind === 'all' || kind === 'page') && (/\b(install|set ?up|quick ?start|getting started|get started|stylesheet)\b/.test(phrase)
-      || (/\batlas\b/.test(phrase) && /\b(add|use|using|start|project|import|include|link|css|what|about|overview|introduction|download)\b/.test(phrase)));
+    const starter = (kind === 'all' || kind === 'page') && (/\b(install|set ?up|quick ?start|getting started|get started|stylesheet|css file|script tag|cdn|documentation)\b/.test(phrase)
+      || (/\batlas\b/.test(phrase) && /\b(add|use|using|start|project|import|include|link|css|what|about|overview|introduction|download|who)\b/.test(phrase)));
+    const tokenAsk = /\b(tokens?|variables?|vars?)\b/.test(phrase);
     const groupHits = (kind === 'all' || kind === 'component' ? (D.groups || []) : []).filter(([id, label]) => words.some((w) => hitIn(String(label).toLowerCase(), w) === 2 || id.toLowerCase() === w || (w.length > 3 && w.endsWith('s') && id.toLowerCase() === w.slice(0, -1))))
       .map(([id, label]) => ({ id, label, components: D.specs.filter((sp) => sp.group === id).length, next: `atlas_list_components({ group: "${id}" })` }));
     let pool = searchDocs.filter((d) => kind === 'all' || d.kind === kind);
@@ -567,6 +596,8 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     };
     if (groupHits.length) out.groups = groupHits;
     if (starter) out.hint = STARTER_HINT;
+    else if (tokenAsk) out.hint = 'Tokens: atlas_list_tokens({ query: "..." }) lists them with CSS variables, or atlas_get_token({ name }) reads one; the token foundations are scales (primitive), colors (semantic) and each foundation page lists its own tokens.';
+    else if (groupHits.length) out.hint = `The query names the ${groupHits[0].label} group: call atlas_list_components({ group: "${groupHits[0].id}" }) for its ${groupHits[0].components} components.`;
     else if (!scored.length) out.hint = 'No matches. Call atlas_info for the overview and assets, atlas_list_components for every component, or atlas_get_rules for the rules and workflow.';
     return out;
   }

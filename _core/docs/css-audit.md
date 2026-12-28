@@ -1,4 +1,6 @@
-# Atlas Design 3.15 CSS3 audit
+# Atlas Design 3.16 CSS3 audit
+
+**3.16:** no component CSS or token change. The MCP server's atlas_search drops generic verbs (build, make, create, render, get, want, need, put, give, use) and the use/using alias so ordinary component questions no longer pull the overview page in; maps accessible/accessibly to the accessibility page and docs, documentation, script, import, include and cdn to the overview; answers what the css file is called and where the script tag goes with the overview first and a starter hint; adds a hint naming atlas_list_tokens when a question is about tokens and one naming atlas_list_components when it names a component group; keeps show more as a component query. Every MCP tool now carries the 2025-06-18 read-only annotations (readOnlyHint true, destructiveHint false, idempotentHint true, openWorldHint false) and a title. mcp-proof 98 checks.
 
 **3.15:** no component CSS or token change. The MCP server's atlas_search now understands plain questions: filler words are dropped, everyday words map to the right component or page (sidebar to sidenav, dark mode to colors, heading to typography, grid and responsive to layout, contrast to accessibility, focus ring to borders, loading to spinner, install and stylesheet to overview), install and usage questions return the overview page first with a starter hint, a word naming a component group returns that group with its count and next call, and a search with no matches returns a next-step hint. mcp-proof 90 checks.
 
