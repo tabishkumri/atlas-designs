@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "hero",
   "version": "1.0.0",
-  "atlas": "3.09",
+  "atlas": "3.10",
   "status": "stable",
   "description": "Page hero with an overline, an h1, a lead paragraph, two actions and an optional metrics slot.",
   "root": {
@@ -176,7 +176,7 @@
   "examples": [
     {
       "title": "Overline, h1, lead, two actions and metrics",
-      "html": "<section class=\"atlas-hero\" aria-labelledby=\"hero-en-title\">\n  <div class=\"atlas-hero__inner\">\n    <div class=\"atlas-hero__content\">\n      <p class=\"atlas-hero__overline\">For product teams</p>\n      <h1 class=\"atlas-hero__title\" id=\"hero-en-title\">Build product pages faster</h1>\n      <p class=\"atlas-hero__lead\">One system for every screen, with the controls your team needs from day one.</p>\n      <div class=\"atlas-hero__actions\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Get started</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Book a demo</button>\n      </div>\n    </div>\n    <div class=\"atlas-hero__metrics\">\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">2.4M</span>\n        <span class=\"atlas-hero__metric-label\">Teams served</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">99.99%</span>\n        <span class=\"atlas-hero__metric-label\">Service uptime</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">24/7</span>\n        <span class=\"atlas-hero__metric-label\">Support hours</span>\n      </div>\n    </div>\n  </div>\n</section>"
+      "html": "<section class=\"atlas-hero\" aria-label=\"Hero example: with metrics\">\n  <div class=\"atlas-hero__inner\">\n    <div class=\"atlas-hero__content\">\n      <p class=\"atlas-hero__overline\">For product teams</p>\n      <h1 class=\"atlas-hero__title\" id=\"hero-en-title\">Build product pages faster</h1>\n      <p class=\"atlas-hero__lead\">One system for every screen, with the controls your team needs from day one.</p>\n      <div class=\"atlas-hero__actions\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Get started</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Book a demo</button>\n      </div>\n    </div>\n    <div class=\"atlas-hero__metrics\">\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">2.4M</span>\n        <span class=\"atlas-hero__metric-label\">Teams served</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">99.99%</span>\n        <span class=\"atlas-hero__metric-label\">Service uptime</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">24/7</span>\n        <span class=\"atlas-hero__metric-label\">Support hours</span>\n      </div>\n    </div>\n  </div>\n</section>"
     }
   ]
 }

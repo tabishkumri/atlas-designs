@@ -1,4 +1,6 @@
-# Atlas Design 3.09 CSS3 audit
+# Atlas Design 3.10 CSS3 audit
+
+**3.10:** docs markup and example labels only: distinct aria-labels on the navbar, breadcrumb, bottom-navigation, navigation-rail, pagination, sidenav, toc and hero examples, and the docs page breadcrumb is named Page breadcrumb, so no page repeats a landmark name (axe best-practice landmark-unique: 0 findings across 135 routes). The smoke per-route check now flags duplicate landmark names of any role. Component CSS and tokens unchanged.
 
 **3.09:** site docs script only: every docs table wrapper (`.atlas-table-wrap.ds-scroll`) now gets a unique `aria-label` from its section heading, so each scrollable table is a named region landmark and no page has unnamed or duplicate region landmarks (axe best-practice landmark-unique is clean across all 135 routes). Component CSS and tokens unchanged.
 

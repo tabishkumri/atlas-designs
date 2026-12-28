@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "toc",
- "atlas": "3.09",
+ "atlas": "3.10",
  "status": "stable",
  "root": {
   "selector": ".atlas-toc",
@@ -18,8 +18,7 @@
   }
  ],
  "aria": {
-  "aria-label": "Semantics(label: ...)",
-  "aria-labelledby": "Semantics(label: ...) from the label widget"
+  "aria-label": "Semantics(label: ...)"
  },
  "variants": {
   "data-variant": [
@@ -60,10 +59,6 @@
   },
   "aria-label": {
    "attr": "aria-label",
-   "type": "string"
-  },
-  "aria-labelledby": {
-   "attr": "aria-labelledby",
    "type": "string"
   }
  },

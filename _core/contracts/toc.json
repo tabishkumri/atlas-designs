@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "toc",
   "version": "1.0.0",
-  "atlas": "3.09",
+  "atlas": "3.10",
   "status": "stable",
   "description": "On-this-page contents: in-page links with a scrollspy (IntersectionObserver) that sets aria-current=\"location\". Nested, sticky, collapses on small screens.",
   "root": {
@@ -41,10 +41,6 @@
     },
     "aria-label": {
       "attr": "aria-label",
-      "type": "string"
-    },
-    "aria-labelledby": {
-      "attr": "aria-labelledby",
       "type": "string"
     }
   },
@@ -187,7 +183,7 @@
   "examples": [
     {
       "title": "Basic with nested levels",
-      "html": "<nav class=\"atlas-toc\" aria-labelledby=\"toc-b-h\">\n  <h2 class=\"atlas-toc__title\" id=\"toc-b-h\">On this page</h2>\n  <ol class=\"atlas-toc__list\">\n    <li><a class=\"atlas-toc__link\" href=\"#toc-b-intro\" aria-current=\"location\">Introduction</a></li>\n    <li><a class=\"atlas-toc__link\" href=\"#toc-b-install\">Installation</a>\n      <ol class=\"atlas-toc__list\">\n        <li><a class=\"atlas-toc__link\" href=\"#toc-b-npm\">With npm</a></li>\n        <li><a class=\"atlas-toc__link\" href=\"#toc-b-cdn\">From a CDN</a></li>\n      </ol>\n    </li>\n    <li><a class=\"atlas-toc__link\" href=\"#toc-b-usage\">Usage</a></li>\n  </ol>\n</nav>"
+      "html": "<nav class=\"atlas-toc\" aria-label=\"On this page, basic\">\n  <h2 class=\"atlas-toc__title\" id=\"toc-b-h\">On this page</h2>\n  <ol class=\"atlas-toc__list\">\n    <li><a class=\"atlas-toc__link\" href=\"#toc-b-intro\" aria-current=\"location\">Introduction</a></li>\n    <li><a class=\"atlas-toc__link\" href=\"#toc-b-install\">Installation</a>\n      <ol class=\"atlas-toc__list\">\n        <li><a class=\"atlas-toc__link\" href=\"#toc-b-npm\">With npm</a></li>\n        <li><a class=\"atlas-toc__link\" href=\"#toc-b-cdn\">From a CDN</a></li>\n      </ol>\n    </li>\n    <li><a class=\"atlas-toc__link\" href=\"#toc-b-usage\">Usage</a></li>\n  </ol>\n</nav>"
     }
   ]
 }

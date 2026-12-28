@@ -1,6 +1,6 @@
-# Atlas Design 3.09, full documentation
+# Atlas Design 3.10, full documentation
 
-# Atlas Design 3.09: Overview
+# Atlas Design 3.10: Overview
 
 What Atlas is and how it is built.
 
@@ -152,7 +152,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '3.09'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '3.10'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -223,7 +223,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 3.09: Components
+# Atlas Design 3.10: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -2046,7 +2046,7 @@ Four destinations (contained preview):
 
 ```html
 <div class="atlas-border atlas-radius-lg atlas-bg-canvas ds-stage" data-h="12">
-  <nav class="atlas-bottom-nav" data-position="fixed" data-contain aria-label="Primary">
+  <nav class="atlas-bottom-nav" data-position="fixed" data-contain aria-label="Primary destinations">
     <ul class="atlas-bottom-nav__list">
       <li><a class="atlas-bottom-nav__item" href="#bnv-home" aria-current="page"><span class="atlas-bottom-nav__icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 9.5 10 4l6.5 5.5V16h-4v-4.5h-5V16h-4z"/></svg></span><span class="atlas-bottom-nav__label">Home</span></a></li>
       <li><a class="atlas-bottom-nav__item" href="#bnv-inbox"><span class="atlas-bottom-nav__icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h4l1 2h4l1-2h4M3 11l2-6h10l2 6v5H3z"/></svg></span><span class="atlas-bottom-nav__label">Inbox</span></a></li>
@@ -2589,7 +2589,7 @@ Basic with badges:
 
 ```html
 <div class="atlas-border atlas-radius-lg atlas-bg-canvas ds-stage" data-h="22" data-row>
-  <nav class="atlas-nav-rail" aria-label="Primary">
+  <nav class="atlas-nav-rail" aria-label="Primary rail">
     <ul class="atlas-nav-rail__list">
       <li><a class="atlas-nav-rail__item" href="#nrb-home" aria-current="page"><span class="atlas-nav-rail__icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 9.5 10 4l6.5 5.5V16h-4v-4.5h-5V16h-4z"/></svg></span><span class="atlas-nav-rail__label">Home</span></a></li>
       <li><a class="atlas-nav-rail__item" href="#nrb-inbox"><span class="atlas-nav-rail__icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h4l1 2h4l1-2h4M3 11l2-6h10l2 6v5H3z"/></svg><span class="atlas-nav-rail__badge">12<span class="atlas-visually-hidden"> unread</span></span></span><span class="atlas-nav-rail__label">Inbox</span></a></li>
@@ -2966,7 +2966,7 @@ On-this-page contents: in-page links with a scrollspy (IntersectionObserver) tha
 Basic with nested levels:
 
 ```html
-<nav class="atlas-toc" aria-labelledby="toc-b-h">
+<nav class="atlas-toc" aria-label="On this page, basic">
   <h2 class="atlas-toc__title" id="toc-b-h">On this page</h2>
   <ol class="atlas-toc__list">
     <li><a class="atlas-toc__link" href="#toc-b-intro" aria-current="location">Introduction</a></li>
@@ -4300,7 +4300,7 @@ Page hero with an overline, an h1, a lead paragraph, two actions and an optional
 Overline, h1, lead, two actions and metrics:
 
 ```html
-<section class="atlas-hero" aria-labelledby="hero-en-title">
+<section class="atlas-hero" aria-label="Hero example: with metrics">
   <div class="atlas-hero__inner">
     <div class="atlas-hero__content">
       <p class="atlas-hero__overline">For product teams</p>
@@ -4359,7 +4359,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 3.09: Tokens
+# Atlas Design 3.10: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -7548,7 +7548,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 3.09: Accessibility
+# Atlas Design 3.10: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7869,7 +7869,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 3.09: Governance
+# Atlas Design 3.10: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7877,7 +7877,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.09 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.10 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7945,7 +7945,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 3.09: Platforms
+# Atlas Design 3.10: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7953,7 +7953,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 3.09, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 3.10, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

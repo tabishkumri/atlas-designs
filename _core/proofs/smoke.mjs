@@ -156,15 +156,32 @@ for (const route of routes) {
     const idCount = new Map();
     for (const el of document.querySelectorAll('[id]')) idCount.set(el.id, (idCount.get(el.id) || 0) + 1);
     const dupIds = [...idCount].filter(([, n]) => n > 1).slice(0, 3).map(([id, n]) => id + ' x' + n);
-    const regNames = new Map();
-    const unnamedRegions = [];
-    for (const el of document.querySelectorAll('[role="region"]')) {
+    const unnamedRegions = [...document.querySelectorAll('[role="region"]')].filter((el) => el.getClientRects().length && !(el.getAttribute('aria-label') || '').trim() && !(el.getAttribute('aria-labelledby') || '').trim()).map((el) => el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]);
+    const landmarkRoles = new Set(['navigation', 'banner', 'main', 'contentinfo', 'complementary', 'region', 'search', 'form']);
+    const landmarkRole = (el) => {
+      const explicit = (el.getAttribute('role') || '').trim().split(/\s+/)[0];
+      if (explicit) return explicit;
+      const t = el.tagName.toLowerCase();
+      if (t === 'nav') return 'navigation';
+      if (t === 'main') return 'main';
+      if (t === 'aside') return 'complementary';
+      if (t === 'header' && !el.closest('article, aside, main, nav, section')) return 'banner';
+      if (t === 'footer' && !el.closest('article, aside, main, nav, section')) return 'contentinfo';
+      if ((t === 'section' || t === 'form') && ((el.getAttribute('aria-label') || '').trim() || (el.getAttribute('aria-labelledby') || '').trim())) return 'region';
+      return '';
+    };
+    const lmNames = new Map();
+    for (const el of document.querySelectorAll('nav, main, header, footer, aside, section, form, [role]')) {
+      const role = landmarkRole(el);
+      if (!role || !landmarkRoles.has(role)) continue;
+      if (!el.getClientRects().length) continue; // hidden landmarks (hidden attribute, closed popover) are not in the accessibility tree
       let name = (el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
       if (!name && el.getAttribute('aria-labelledby')) name = el.getAttribute('aria-labelledby').split(/\s+/).map((rid) => ((document.getElementById(rid) || {}).textContent || '')).join(' ').replace(/\s+/g, ' ').trim();
-      if (!name) { unnamedRegions.push(el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]); continue; }
-      regNames.set(name, (regNames.get(name) || 0) + 1);
+      if (!name) name = (el.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
+      const key = role + '|' + name.toLowerCase();
+      lmNames.set(key, (lmNames.get(key) || 0) + 1);
     }
-    const dupRegions = [...regNames].filter(([, n]) => n > 1).slice(0, 3).map(([n, c]) => n + ' x' + c);
+    const dupLandmarks = [...lmNames].filter(([, n]) => n > 1).slice(0, 3).map(([k, c]) => k + ' x' + c);
     const badRefs = [];
     const refCheck = (sel, attr) => {
       for (const el of main.querySelectorAll(sel)) {
@@ -184,7 +201,7 @@ for (const route of routes) {
         }
       }
     }
-    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked, escaped, dupIds, unnamedRegions: unnamedRegions.slice(0, 3), dupRegions, badRefs: [...new Set(badRefs)].slice(0, 3), outsideRef: [...new Set(outsideRef)].slice(0, 3) };
+    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked, escaped, dupIds, unnamedRegions: unnamedRegions.slice(0, 3), dupLandmarks, badRefs: [...new Set(badRefs)].slice(0, 3), outsideRef: [...new Set(outsideRef)].slice(0, 3) };
   });
   if (fit.over > 1) notes.push({ kind: 'overflow', text: `the page scrolls ${fit.over}px sideways at ${width}px` });
   if (fit.small.length) notes.push({ kind: 'target', text: `under 24px at ${width}px: ${fit.small.join(', ')}` });
@@ -193,7 +210,7 @@ for (const route of routes) {
   if (fit.badRefs.length) notes.push({ kind: 'ref', text: `an id reference points at nothing at ${width}px: ${fit.badRefs.join(', ')}` });
   if (fit.outsideRef.length) notes.push({ kind: 'xref', text: `an id reference points outside its example at ${width}px: ${fit.outsideRef.join(', ')}` });
   if (fit.unnamedRegions.length) notes.push({ kind: 'region', text: `an unnamed region landmark at ${width}px: ${fit.unnamedRegions.join(', ')}` });
-  if (fit.dupRegions.length) notes.push({ kind: 'region', text: `duplicate region landmark name at ${width}px: ${fit.dupRegions.join(', ')}` });
+  if (fit.dupLandmarks.length) notes.push({ kind: 'landmark', text: `duplicate landmark name at ${width}px: ${fit.dupLandmarks.join(', ')}` });
   if (fit.density !== 'spacious' || fit.scale !== '1.25' || fit.font !== 'abeezee' || fit.leaked.length) notes.push({ kind: 'density', text: JSON.stringify({ density: fit.density, scale: fit.scale, font: fit.font, leaked: fit.leaked.slice(0, 4) }) });
   if (notes.length) {
     failures += 1;
