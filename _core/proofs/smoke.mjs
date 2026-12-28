@@ -156,6 +156,15 @@ for (const route of routes) {
     const idCount = new Map();
     for (const el of document.querySelectorAll('[id]')) idCount.set(el.id, (idCount.get(el.id) || 0) + 1);
     const dupIds = [...idCount].filter(([, n]) => n > 1).slice(0, 3).map(([id, n]) => id + ' x' + n);
+    const regNames = new Map();
+    const unnamedRegions = [];
+    for (const el of document.querySelectorAll('[role="region"]')) {
+      let name = (el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+      if (!name && el.getAttribute('aria-labelledby')) name = el.getAttribute('aria-labelledby').split(/\s+/).map((rid) => ((document.getElementById(rid) || {}).textContent || '')).join(' ').replace(/\s+/g, ' ').trim();
+      if (!name) { unnamedRegions.push(el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]); continue; }
+      regNames.set(name, (regNames.get(name) || 0) + 1);
+    }
+    const dupRegions = [...regNames].filter(([, n]) => n > 1).slice(0, 3).map(([n, c]) => n + ' x' + c);
     const badRefs = [];
     const refCheck = (sel, attr) => {
       for (const el of main.querySelectorAll(sel)) {
@@ -175,7 +184,7 @@ for (const route of routes) {
         }
       }
     }
-    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked, escaped, dupIds, badRefs: [...new Set(badRefs)].slice(0, 3), outsideRef: [...new Set(outsideRef)].slice(0, 3) };
+    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked, escaped, dupIds, unnamedRegions: unnamedRegions.slice(0, 3), dupRegions, badRefs: [...new Set(badRefs)].slice(0, 3), outsideRef: [...new Set(outsideRef)].slice(0, 3) };
   });
   if (fit.over > 1) notes.push({ kind: 'overflow', text: `the page scrolls ${fit.over}px sideways at ${width}px` });
   if (fit.small.length) notes.push({ kind: 'target', text: `under 24px at ${width}px: ${fit.small.join(', ')}` });
@@ -183,6 +192,8 @@ for (const route of routes) {
   if (fit.dupIds.length) notes.push({ kind: 'dupid', text: `duplicate element id at ${width}px: ${fit.dupIds.join(', ')}` });
   if (fit.badRefs.length) notes.push({ kind: 'ref', text: `an id reference points at nothing at ${width}px: ${fit.badRefs.join(', ')}` });
   if (fit.outsideRef.length) notes.push({ kind: 'xref', text: `an id reference points outside its example at ${width}px: ${fit.outsideRef.join(', ')}` });
+  if (fit.unnamedRegions.length) notes.push({ kind: 'region', text: `an unnamed region landmark at ${width}px: ${fit.unnamedRegions.join(', ')}` });
+  if (fit.dupRegions.length) notes.push({ kind: 'region', text: `duplicate region landmark name at ${width}px: ${fit.dupRegions.join(', ')}` });
   if (fit.density !== 'spacious' || fit.scale !== '1.25' || fit.font !== 'abeezee' || fit.leaked.length) notes.push({ kind: 'density', text: JSON.stringify({ density: fit.density, scale: fit.scale, font: fit.font, leaked: fit.leaked.slice(0, 4) }) });
   if (notes.length) {
     failures += 1;
@@ -1770,6 +1781,24 @@ await page.setViewportSize({ width: 1280, height: 900 });
     if (r.before !== 'none' || (r.after && (r.after.style !== 'none' || r.after.mark))) problems.push('frame outline is not cleared: ' + JSON.stringify(r));
   }
   if (problems.length) { failures += 1; console.log('FAIL media-iframe-focus-308: ' + problems.join(' | ')); }
+}
+// 3.09: every docs table scroll region is a uniquely named landmark (axe best-practice landmark-unique).
+{
+  const problems = [];
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#c/button', { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const r = await page.evaluate(() => [...document.querySelectorAll('#ds-main .atlas-table-wrap.ds-scroll')].map((el) => ({ label: el.getAttribute('aria-label') || '', prev: (() => { let p = null; for (const h of document.querySelectorAll('#ds-main h1,#ds-main h2,#ds-main h3,#ds-main h4,#ds-main h5')) if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) p = h; return p ? p.textContent.trim() : ''; })() })));
+  if (r.length < 3) problems.push('expected the docs tables on #c/button, saw ' + r.length);
+  const seen = new Set();
+  for (const t of r) {
+    if (!t.label) problems.push('unnamed table region');
+    else if (seen.has(t.label)) problems.push('duplicate label ' + t.label);
+    else if (t.prev && t.label !== t.prev && !t.label.startsWith(t.prev)) problems.push('label "' + t.label + '" does not name its section "' + t.prev + '"');
+    if (t.label) seen.add(t.label);
+  }
+  if (problems.length) { failures += 1; console.log('FAIL table-regions-309: ' + problems.join(' | ')); }
 }
 await browser.close();
 server.close();

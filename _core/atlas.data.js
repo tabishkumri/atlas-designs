@@ -38393,6 +38393,11 @@ window.ATLAS_DATA = {
    "version": "3.08",
    "date": "2026-12-28",
    "summary": "Atlas Design 3.08: two fixes from the keyboard and example-link audit. On the Overview, links inside Live components tray examples (Footer, Card, Breadcrumb and others) changed the page route and landed on Page not found; the docs click guard now covers the tray so the example stays on screen. In Media, an embedded iframe took keyboard focus with no visible ring in Chromium (iframes do not match :focus-visible); the media frame now draws the Atlas focus ring around the embed. Smoke guards cover both."
+  },
+  {
+   "version": "3.09",
+   "date": "2026-12-28",
+   "summary": "Atlas Design 3.09: every documentation table is now a named landmark. The docs table wrappers on 129 routes had no accessible name, so screen-reader landmark lists showed many generic regions (axe best-practice landmark-unique: 137 nodes on 129 routes). Each docs table wrapper now takes a unique aria-label from its section heading, the per-route smoke check fails on any unnamed or duplicate region landmark, and the axe best-practice scan is clean across all 135 routes. Component CSS and tokens unchanged."
   }
  ],
  "colorPalettes": {

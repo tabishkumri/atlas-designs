@@ -1,4 +1,6 @@
-# Atlas Design 3.08 CSS3 audit
+# Atlas Design 3.09 CSS3 audit
+
+**3.09:** site docs script only: every docs table wrapper (`.atlas-table-wrap.ds-scroll`) now gets a unique `aria-label` from its section heading, so each scrollable table is a named region landmark and no page has unnamed or duplicate region landmarks (axe best-practice landmark-unique is clean across all 135 routes). Component CSS and tokens unchanged.
 
 **3.08:** component style addition and site docs script: the Atlas script marks a Media frame with `data-atlas-embed-focus` when focus moves into an embedded iframe and the frame shows the focus ring (Chromium matches no focus selector on iframes); the docs click guard now also covers links inside the Live components tray (`.ds-tray-stage`), so placeholder links in tray examples no longer change the route. Tokens unchanged.
 

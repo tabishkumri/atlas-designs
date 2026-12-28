@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "skeleton",
- "atlas": "3.08",
+ "atlas": "3.09",
  "status": "stable",
  "root": {
   "selector": ".atlas-skeleton",

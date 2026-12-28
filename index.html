@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.08">
+<meta name="atlas-version" content="3.09">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.08",
+  "version": "3.09",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.08"
+  "version": "3.09"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.08: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.09: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -530,7 +530,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.08.zip" data-kit download="atlas-design-3.08.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.09.zip" data-kit download="atlas-design-3.09.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>
@@ -581,6 +581,24 @@
   const syncTableScrolls = () => { $main.querySelectorAll('.atlas-table-wrap').forEach((el) => { if (el.scrollWidth > el.clientWidth + 1) el.setAttribute('tabindex', '0'); else el.removeAttribute('tabindex'); }); };
   window.addEventListener('resize', () => syncTableScrolls());
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncTableScrolls());
+  const nameTableRegions = () => {
+    const used = new Set();
+    for (const el of $main.querySelectorAll('[role="region"]')) {
+      const n = (el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      if (n) used.add(n);
+    }
+    const heads = [...$main.querySelectorAll('h1,h2,h3,h4,h5,h6')];
+    for (const el of $main.querySelectorAll('.atlas-table-wrap.ds-scroll')) {
+      if ((el.getAttribute('aria-label') || '').trim() || el.getAttribute('aria-labelledby')) continue;
+      let prev = null;
+      for (const hd of heads) if (hd.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) prev = hd;
+      const base = (prev ? prev.textContent.replace(/\s+/g, ' ').trim() : '') || 'Table';
+      let label = base, i = 2;
+      while (used.has(label.toLowerCase())) label = base + ' (' + (i++) + ')';
+      used.add(label.toLowerCase());
+      el.setAttribute('aria-label', label);
+    }
+  };
   const table = (head, rows, cap2, opts) => `<div class="atlas-table-wrap ds-scroll" role="region"${cap2 ? ` aria-label="${esc(cap2)}"` : ''}><table class="atlas-table" data-size="sm"${opts && opts.foundation ? ' data-foundation' : ''}><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   const pick = (re) => T.filter((t) => re.test(t.v));
   const G = D.guides;
@@ -1199,6 +1217,7 @@
     else { $main.innerHTML = P[h](); shown = h; navHref = '#' + h; pageTitle = ([...GUIDE, ...FOUND].find(([id]) => id === h) || [, 'Overview'])[1]; }
     if (comp) afterComponent(comp); else afterPage(PAGES.some((x) => x.id === shown) ? shown : 'overview');
     syncTableScrolls();
+    nameTableRegions();
     // The route's machine contract: data-route on <html> and <main>, a visible breadcrumb trail and
     // the matching BreadcrumbList JSON-LD, all written from the same trail.
     const trail = [{ name: 'Atlas Design', href: '#overview' }];
