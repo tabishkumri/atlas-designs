@@ -2111,9 +2111,9 @@
      "$value": {
       "colorSpace": "srgb",
       "components": [
-       0.247059,
-       0.407843,
-       0.709804
+       0.231373,
+       0.388235,
+       0.682353
       ]
      },
      "$description": "Syntax function on light surfaces.",
@@ -3776,7 +3776,7 @@
      "atlas": {
       "cssVar": "--atlas-color-code-inline-bg",
       "modes": {
-       "dark": "{color.neutral.700}"
+       "dark": "{color.neutral.800}"
       }
      }
     }
@@ -3797,7 +3797,7 @@
    "comment": {
     "$type": "color",
     "$value": "{color.syntax.light.comment}",
-    "$description": "Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken.",
+    "$description": "Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-comment",
@@ -3810,7 +3810,7 @@
    "punctuation": {
     "$type": "color",
     "$value": "{color.syntax.light.punctuation}",
-    "$description": "Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken.",
+    "$description": "Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-punctuation",
@@ -3823,7 +3823,7 @@
    "keyword": {
     "$type": "color",
     "$value": "{color.syntax.light.keyword}",
-    "$description": "Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken.",
+    "$description": "Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-keyword",
@@ -3836,7 +3836,7 @@
    "string": {
     "$type": "color",
     "$value": "{color.syntax.light.string}",
-    "$description": "Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken.",
+    "$description": "Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-string",
@@ -3849,7 +3849,7 @@
    "number": {
     "$type": "color",
     "$value": "{color.syntax.light.number}",
-    "$description": "Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken.",
+    "$description": "Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-number",
@@ -3862,7 +3862,7 @@
    "function": {
     "$type": "color",
     "$value": "{color.syntax.light.function}",
-    "$description": "Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken.",
+    "$description": "Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-function",
@@ -3875,7 +3875,7 @@
    "type": {
     "$type": "color",
     "$value": "{color.syntax.light.type}",
-    "$description": "Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken.",
+    "$description": "Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-type",
@@ -3888,7 +3888,7 @@
    "variable": {
     "$type": "color",
     "$value": "{color.syntax.light.variable}",
-    "$description": "Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken.",
+    "$description": "Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-variable",
@@ -3901,7 +3901,7 @@
    "constant": {
     "$type": "color",
     "$value": "{color.syntax.light.constant}",
-    "$description": "Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken.",
+    "$description": "Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-constant",

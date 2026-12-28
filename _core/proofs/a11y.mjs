@@ -65,16 +65,11 @@ if (!playwright) {
 }
 
 const browser = await playwright[browserName].launch();
-const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
-const page = await context.newPage();
-
-const totals = { serious: 0, critical: 0, moderate: 0, minor: 0, routesWithFindings: 0 };
-const byRule = new Map();
-const failedRoutes = [];
 const list = only ? routes.filter((r) => r === only || r === 'page:' + only) : routes;
 if (!list.length) { console.error(`No route named ${only}`); await browser.close(); server.close(); process.exit(1); }
 
-const runAxe = () => page.evaluate(async (source) => {
+const makeState = () => ({ totals: { serious: 0, critical: 0, moderate: 0, minor: 0, routesWithFindings: 0 }, byRule: new Map(), failedRoutes: [] });
+const runAxe = (page) => page.evaluate(async (source) => {
   // eslint-disable-next-line no-eval
   (0, eval)(source);
   const r = await window.axe.run(document, {
@@ -87,31 +82,33 @@ const runAxe = () => page.evaluate(async (source) => {
     count: v.nodes.length,
   }));
 }, axeSource);
-const tally = (route, result) => {
-  if (result.length) totals.routesWithFindings += 1;
+const tally = (state, route, result) => {
+  if (result.length) state.totals.routesWithFindings += 1;
   let seriousHere = false;
   for (const v of result) {
     const impact = ['critical', 'serious', 'moderate', 'minor'].includes(v.impact) ? v.impact : 'minor';
-    totals[impact] += v.count;
-    const prev = byRule.get(v.id) || { impact, count: 0, routes: new Set(), help: v.help };
-    prev.count += v.count; prev.routes.add(route); byRule.set(v.id, prev);
+    state.totals[impact] += v.count;
+    const prev = state.byRule.get(v.id) || { impact, count: 0, routes: new Set(), help: v.help };
+    prev.count += v.count; prev.routes.add(route); state.byRule.set(v.id, prev);
     if (impact === 'serious' || impact === 'critical') seriousHere = true;
     if (verbose || impact === 'serious' || impact === 'critical') {
       console.log(`${route}: [${impact}] ${v.id} x${v.count} — ${v.help}`);
       for (const n of v.nodes) console.log(`   ${n.target} :: ${n.summary} :: ${n.html}`);
     }
   }
-  if (seriousHere) failedRoutes.push(route);
+  if (seriousHere) state.failedRoutes.push(route);
   if (verbose && !result.length) console.log(`${route}: 0 violations`);
 };
 
+// Light (the default): every route, then the inline search results open while typing.
+const light = makeState();
+const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+const page = await context.newPage();
 for (const route of list) {
   await page.goto(`${base}${hashFor(route)}`, { waitUntil: 'load' });
   await page.waitForTimeout(150);
-  tally(route, await runAxe());
+  tally(light, route, await runAxe(page));
 }
-
-// 1.62.0: the inline search results open while typing, so run the same rules on them open.
 if (!only || only === 'overview') {
   await page.goto(`${base}#overview`, { waitUntil: 'load' });
   await page.waitForTimeout(150);
@@ -119,20 +116,40 @@ if (!only || only === 'overview') {
   if (await page.evaluate(() => document.getElementById('ds-search').hidden)) await page.click('#ds-search-toggle');
   await page.fill('#ds-filter', 'calendar');
   await page.waitForTimeout(150);
-  tally('search (open)', await runAxe());
+  tally(light, 'search (open)', await runAxe(page));
   await page.keyboard.press('Escape');
 }
+await context.close();
 
+// 3.07: the same rules in dark theme. The preference is stored the way the site's own theme switch
+// stores it, so every route loads in dark before its scripts run.
+const dark = makeState();
+const darkContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+await darkContext.addInitScript(() => { try { localStorage.setItem('atlas:prefs', JSON.stringify({ theme: 'dark' })); } catch (e) { /* opaque origin */ } });
+const darkPage = await darkContext.newPage();
+for (const route of list) {
+  await darkPage.goto(`${base}${hashFor(route)}`, { waitUntil: 'load' });
+  await darkPage.waitForTimeout(150);
+  if (route === list[0]) {
+    const theme = await darkPage.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    if (theme !== 'dark') { dark.failedRoutes.push(`dark theme did not apply (data-theme=${theme})`); console.log(`FAIL dark-theme-307: dark theme did not apply (data-theme=${theme})`); }
+  }
+  tally(dark, `${route} (dark)`, await runAxe(darkPage));
+}
+await darkContext.close();
 await browser.close();
 server.close();
 
-console.log(`\naxe-core WCAG A/AA across ${list.length} routes in ${browserName}: serious ${totals.serious}, critical ${totals.critical}, moderate ${totals.moderate}, minor ${totals.minor}.`);
-if (byRule.size) {
-  console.log('Violations by rule:');
-  for (const [id, v] of [...byRule.entries()].sort((a, b) => b[1].count - a[1].count)) console.log(`  ${id} (${v.impact}) x${v.count} on ${v.routes.size} route(s): ${v.help}`);
-}
-if (failedRoutes.length) {
-  console.log(`FAIL: serious or critical violations on ${failedRoutes.length} route(s): ${failedRoutes.join(', ')}`);
-  process.exit(1);
-}
-console.log('PASS: no serious or critical violations.');
+const report = (label, state) => {
+  console.log(`
+axe-core WCAG A/AA across ${list.length} routes in ${browserName} (${label}): serious ${state.totals.serious}, critical ${state.totals.critical}, moderate ${state.totals.moderate}, minor ${state.totals.minor}.`);
+  if (state.byRule.size) {
+    console.log('Violations by rule:');
+    for (const [id, v] of [...state.byRule.entries()].sort((a, b) => b[1].count - a[1].count)) console.log(`  ${id} (${v.impact}) x${v.count} on ${v.routes.size} route(s): ${v.help}`);
+  }
+  if (state.failedRoutes.length) console.log(`FAIL: serious or critical violations on ${state.failedRoutes.length} route(s) in ${label}: ${state.failedRoutes.join(', ')}`);
+};
+report('light', light);
+report('dark', dark);
+if (light.failedRoutes.length || dark.failedRoutes.length) process.exit(1);
+console.log('PASS: no serious or critical violations in light or dark.');

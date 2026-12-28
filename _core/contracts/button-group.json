@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "button-group",
   "version": "1.0.0",
-  "atlas": "3.06",
+  "atlas": "3.07",
   "status": "stable",
   "description": "Group of related buttons with one label for joined actions, split actions, toolbars and segmented toggles; data-attached collapses borders and radii into one control. Every button stays a tab stop.",
   "root": {

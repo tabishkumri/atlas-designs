@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "textarea",
- "atlas": "3.06",
+ "atlas": "3.07",
  "status": "stable",
  "root": {
   "selector": ".atlas-textarea",

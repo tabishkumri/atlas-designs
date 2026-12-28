@@ -1,6 +1,6 @@
-# Atlas Design 3.06, full documentation
+# Atlas Design 3.07, full documentation
 
-# Atlas Design 3.06: Overview
+# Atlas Design 3.07: Overview
 
 What Atlas is and how it is built.
 
@@ -152,7 +152,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '3.06'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '3.07'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -223,7 +223,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 3.06: Components
+# Atlas Design 3.07: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -4359,7 +4359,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 3.06: Tokens
+# Atlas Design 3.07: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -4416,7 +4416,7 @@ The raw palette. Semantic colours point at these; product code uses the semantic
 | `--atlas-p-color-syntax-light-keyword` | keyword `#0665a0` |  |
 | `--atlas-p-color-syntax-light-string` | string `#51412b` |  |
 | `--atlas-p-color-syntax-light-number` | number `#6b3c03` |  |
-| `--atlas-p-color-syntax-light-function` | function `#3f68b5` |  |
+| `--atlas-p-color-syntax-light-function` | function `#3b63ae` |  |
 | `--atlas-p-color-syntax-light-type` | type `#373a3d` |  |
 | `--atlas-p-color-syntax-light-variable` | variable `#a92e21` |  |
 | `--atlas-p-color-syntax-light-constant` | constant `#625146` |  |
@@ -4622,17 +4622,17 @@ Light and dark values are shown with the primitive each one points at in bracket
 
 | Token | Light | Dark | Use | Status |
 |---|---|---|---|---|
-| `--atlas-color-code-inline-bg` | `#ebedef` (color.neutral.100) | `#41464a` (color.neutral.700) | Inline code chip background. |  |
+| `--atlas-color-code-inline-bg` | `#ebedef` (color.neutral.100) | `#2d3135` (color.neutral.800) | Inline code chip background. |  |
 | `--atlas-color-code-line-highlight` | `#f8e4d0` (color.warning.100) | `#2d3135` (color.neutral.800) | Highlighted line background inside a code block. |  |
-| `--atlas-color-code-comment` | `#5a6066` (color.syntax.light.comment) | `#9aa1a8` (color.syntax.dark.comment) | Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken. |  |
-| `--atlas-color-code-punctuation` | `#43484e` (color.syntax.light.punctuation) | `#c3c8cd` (color.syntax.dark.punctuation) | Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken. |  |
-| `--atlas-color-code-keyword` | `#0665a0` (color.syntax.light.keyword) | `#58a9e6` (color.syntax.dark.keyword) | Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken. |  |
-| `--atlas-color-code-string` | `#51412b` (color.syntax.light.string) | `#d6bfa0` (color.syntax.dark.string) | Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken. |  |
-| `--atlas-color-code-number` | `#6b3c03` (color.syntax.light.number) | `#e3a75a` (color.syntax.dark.number) | Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken. |  |
-| `--atlas-color-code-function` | `#3f68b5` (color.syntax.light.function) | `#8fb0e8` (color.syntax.dark.function) | Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken. |  |
-| `--atlas-color-code-type` | `#373a3d` (color.syntax.light.type) | `#b9c0c6` (color.syntax.dark.type) | Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken. |  |
-| `--atlas-color-code-variable` | `#a92e21` (color.syntax.light.variable) | `#f08d7e` (color.syntax.dark.variable) | Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken. |  |
-| `--atlas-color-code-constant` | `#625146` (color.syntax.light.constant) | `#b9a89a` (color.syntax.dark.constant) | Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken. |  |
+| `--atlas-color-code-comment` | `#5a6066` (color.syntax.light.comment) | `#9aa1a8` (color.syntax.dark.comment) | Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line. |  |
+| `--atlas-color-code-punctuation` | `#43484e` (color.syntax.light.punctuation) | `#c3c8cd` (color.syntax.dark.punctuation) | Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line. |  |
+| `--atlas-color-code-keyword` | `#0665a0` (color.syntax.light.keyword) | `#58a9e6` (color.syntax.dark.keyword) | Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line. |  |
+| `--atlas-color-code-string` | `#51412b` (color.syntax.light.string) | `#d6bfa0` (color.syntax.dark.string) | Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line. |  |
+| `--atlas-color-code-number` | `#6b3c03` (color.syntax.light.number) | `#e3a75a` (color.syntax.dark.number) | Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line. |  |
+| `--atlas-color-code-function` | `#3b63ae` (color.syntax.light.function) | `#8fb0e8` (color.syntax.dark.function) | Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line. |  |
+| `--atlas-color-code-type` | `#373a3d` (color.syntax.light.type) | `#b9c0c6` (color.syntax.dark.type) | Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line. |  |
+| `--atlas-color-code-variable` | `#a92e21` (color.syntax.light.variable) | `#f08d7e` (color.syntax.dark.variable) | Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line. |  |
+| `--atlas-color-code-constant` | `#625146` (color.syntax.light.constant) | `#b9a89a` (color.syntax.dark.constant) | Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line. |  |
 
 ### graphic
 
@@ -7380,7 +7380,7 @@ Atlas has three mode axes on the root element, and any of them can be overridden
 
 `data-contrast="high"` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS `prefers-contrast: more` setting turns it on automatically unless `data-contrast="standard"` pins standard. The build measures 230 high-contrast pairs across light and dark: the lowest text pair is 7.75:1 against a 7:1 AAA target, and the lowest UI pair is 4.52:1 against the 3:1 target. The AAA claim applies to those tested text pairs, not to every colour role: high contrast overrides 146 of 151 semantic colour tokens, and the rest inherit their standard values.
 
-The contrast coverage matrix checks 298 generated pairs across 9 categories (core, icons, syntax, status, interactive, disabled, inverse, focus, dataviz) in light, dark, high and high-dark for the default brand and the sample brand override: 2384 checks in all. The data-visualisation check keeps the 6 chart series at least 0.08 apart in OKLab under normal, protan and deutan simulation (Machado matrices), with a measured minimum of 0.092 (dark, protan, series 4-6).
+The contrast coverage matrix checks 316 generated pairs across 9 categories (core, icons, syntax, status, interactive, disabled, inverse, focus, dataviz) in light, dark, high and high-dark for the default brand and the sample brand override: 2528 checks in all. The data-visualisation check keeps the 6 chart series at least 0.08 apart in OKLab under normal, protan and deutan simulation (Machado matrices), with a measured minimum of 0.092 (dark, protan, series 4-6).
 
 | Semantic token | High light value | High dark value | Use |
 |---|---|---|---|
@@ -7548,7 +7548,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 3.06: Accessibility
+# Atlas Design 3.07: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7869,7 +7869,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 3.06: Governance
+# Atlas Design 3.07: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7877,7 +7877,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.06 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.07 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7945,7 +7945,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 3.06: Platforms
+# Atlas Design 3.07: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7953,7 +7953,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 3.06, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 3.07, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

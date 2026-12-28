@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 3.06: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 3.07: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -318,7 +318,7 @@
     --atlas-p-color-syntax-light-keyword: #0665a0;
     --atlas-p-color-syntax-light-string: #51412b;
     --atlas-p-color-syntax-light-number: #6b3c03;
-    --atlas-p-color-syntax-light-function: #3f68b5;
+    --atlas-p-color-syntax-light-function: #3b63ae;
     --atlas-p-color-syntax-light-type: #373a3d;
     --atlas-p-color-syntax-light-variable: #a92e21;
     --atlas-p-color-syntax-light-constant: #625146;
@@ -1022,7 +1022,7 @@
     --atlas-color-dataviz-negative: var(--atlas-p-color-danger-400);
     --atlas-color-icon-primary: var(--atlas-p-color-white);
     --atlas-color-icon-secondary: var(--atlas-p-color-neutral-300);
-    --atlas-color-code-inline-bg: var(--atlas-p-color-neutral-700);
+    --atlas-color-code-inline-bg: var(--atlas-p-color-neutral-800);
     --atlas-color-code-line-highlight: var(--atlas-p-color-neutral-800);
     --atlas-color-code-comment: var(--atlas-p-color-syntax-dark-comment);
     --atlas-color-code-punctuation: var(--atlas-p-color-syntax-dark-punctuation);
@@ -1181,7 +1181,7 @@
       --atlas-color-dataviz-negative: var(--atlas-p-color-danger-400);
       --atlas-color-icon-primary: var(--atlas-p-color-white);
       --atlas-color-icon-secondary: var(--atlas-p-color-neutral-300);
-      --atlas-color-code-inline-bg: var(--atlas-p-color-neutral-700);
+      --atlas-color-code-inline-bg: var(--atlas-p-color-neutral-800);
       --atlas-color-code-line-highlight: var(--atlas-p-color-neutral-800);
       --atlas-color-code-comment: var(--atlas-p-color-syntax-dark-comment);
       --atlas-color-code-punctuation: var(--atlas-p-color-syntax-dark-punctuation);

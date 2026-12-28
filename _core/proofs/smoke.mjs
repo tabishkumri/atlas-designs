@@ -1678,6 +1678,37 @@ await page.setViewportSize({ width: 1280, height: 900 });
   }
   if (problems.length) { failures += 1; console.log('FAIL cta-band-ids-306: ' + problems.join(' | ')); }
 }
+// 3.07: in dark theme every inline code chip on the code-block page keeps WCAG AA 4.5:1 contrast.
+{
+  const problems = [];
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#c/code-block', { waitUntil: 'load' });
+  await page.waitForTimeout(180);
+  await page.evaluate(() => { try { localStorage.setItem('atlas:prefs', JSON.stringify({ theme: 'dark' })); } catch (e) {} });
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const r = await page.evaluate(() => {
+    const lum = (str) => { const m = String(str).match(/rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/); if (!m) return null; const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(+m[1]) + 0.7152 * f(+m[2]) + 0.0722 * f(+m[3]); };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); if (x == null || y == null) return 0; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const transparent = (c) => !c || c === 'transparent' || /rgba\(0,\s*0,\s*0,\s*0\)/.test(c);
+    const theme = document.documentElement.getAttribute('data-theme');
+    const chips = [...document.querySelectorAll('.atlas-code-inline')].map((el) => {
+      const cs = getComputedStyle(el);
+      let bg = cs.backgroundColor; let p = el.parentElement;
+      while (transparent(bg) && p) { bg = getComputedStyle(p).backgroundColor; p = p.parentElement; }
+      const role = (/atlas-code-(comment|punctuation|keyword|string|number|function|type|variable|constant)/.exec(el.className) || [])[1] || '';
+      return { role, text: el.textContent.trim().slice(0, 40), cls: el.className, fg: cs.color, bg, ratio: ratio(cs.color, bg) };
+    });
+    return { theme, chips };
+  });
+  if (r.theme !== 'dark') problems.push('theme is ' + r.theme);
+  const roles = r.chips.filter((c) => c.role);
+  if (roles.length < 3) problems.push('expected inline code chips with syntax roles, saw ' + JSON.stringify(r.chips.map((c) => c.cls)));
+  for (const c of r.chips) if (c.ratio + 1e-9 < 4.5) problems.push((c.role || 'plain') + ' ' + c.text + ' is ' + c.ratio.toFixed(2) + ':1 (' + c.fg + ' on ' + c.bg + ')');
+  if (problems.length) { failures += 1; console.log('FAIL code-inline-dark-307: ' + problems.join(' | ')); }
+  await page.evaluate(() => { try { localStorage.removeItem('atlas:prefs'); } catch (e) {} });
+}
 await browser.close();
 server.close();
 

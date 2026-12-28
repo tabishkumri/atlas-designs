@@ -1680,9 +1680,9 @@
      "$value": {
       "colorSpace": "srgb",
       "components": [
-       0.247059,
-       0.407843,
-       0.709804
+       0.231373,
+       0.388235,
+       0.682353
       ]
      },
      "$description": "Syntax function on light surfaces.",

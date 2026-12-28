@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "page-header",
- "atlas": "3.06",
+ "atlas": "3.07",
  "status": "stable",
  "root": {
   "selector": ".atlas-page-header",

@@ -2198,7 +2198,10 @@ const addMatrix = (cat, fg, bg, min) => MATRIX_PAIRS.push({ cat, fg, bg, min });
 
   for (const fg of ['color.icon.primary','color.icon.secondary']) for (const bg of ['color.bg.canvas','color.bg.surface','color.bg.surface-raised']) addMatrix('icons', fg, bg, 3);
   for (const tok of ['comment','punctuation','keyword','string','number','function','type','variable','constant']) addMatrix('syntax', `color.code.${tok}`, 'color.bg.surface-sunken', 4.5);
-  for (const bg of ['color.code.inline-bg','color.code.line-highlight']) addMatrix('syntax', 'color.text.primary', bg, 4.5);
+  for (const bg of ['color.code.inline-bg','color.code.line-highlight']) {
+    addMatrix('syntax', 'color.text.primary', bg, 4.5);
+    for (const tok of ['comment','punctuation','keyword','string','number','function','type','variable','constant']) addMatrix('syntax', `color.code.${tok}`, bg, 4.5);
+  }
 
   for (const tone of ['info','success','warning','danger']) {
     for (const bg of [`color.status.${tone}.bg`,'color.bg.canvas','color.bg.surface','color.bg.surface-raised']) addMatrix('status', `color.status.${tone}.text`, bg, 4.5);

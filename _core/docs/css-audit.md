@@ -1,4 +1,6 @@
-# Atlas Design 3.06 CSS3 audit
+# Atlas Design 3.07 CSS3 audit
+
+**3.07:** token colour only: in dark theme the inline code chip background (`--atlas-color-code-inline-bg`) moves from neutral.700 to neutral.800, so every syntax role shown in an inline code chip meets WCAG AA 4.5:1 in dark, and the light syntax function colour (`--atlas-p-color-syntax-light-function`) darkens from #3f68b5 to #3b63ae so it clears 4.5:1 on the highlighted line (4.41 to 4.75). The build contrast matrix now checks every syntax role on the inline chip and line-highlight backgrounds; site styles unchanged.
 
 **3.06:** component examples only: the cta-band examples no longer share one heading id (cta-en-title), so each section’s aria-labelledby points at its own heading; component and token stylesheets unchanged.
 **3.05:** site docs presentation only: a dialog shown open as a static preview inside an example keeps its place in the preview's flow (one site rule scoped to `.ds-preview`), so the Dialog 'Tones and flat appearance' example no longer paints over the Anatomy section below it; component and token stylesheets unchanged.

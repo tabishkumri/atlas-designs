@@ -5930,7 +5930,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.700"
+     "color.neutral.800"
     ]
    }
   },
@@ -5954,7 +5954,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-code-comment",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken.",
+   "d": "Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
    "m": {
     "theme:light": [
      "",
@@ -5970,7 +5970,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-code-punctuation",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken.",
+   "d": "Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
    "m": {
     "theme:light": [
      "",
@@ -5986,7 +5986,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-code-keyword",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken.",
+   "d": "Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
    "m": {
     "theme:light": [
      "",
@@ -6002,7 +6002,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-code-string",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken.",
+   "d": "Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
    "m": {
     "theme:light": [
      "",
@@ -6018,7 +6018,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-code-number",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken.",
+   "d": "Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
    "m": {
     "theme:light": [
      "",
@@ -6034,7 +6034,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-code-function",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken.",
+   "d": "Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
    "m": {
     "theme:light": [
      "",
@@ -6050,7 +6050,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-code-type",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken.",
+   "d": "Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
    "m": {
     "theme:light": [
      "",
@@ -6066,7 +6066,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-code-variable",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken.",
+   "d": "Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
    "m": {
     "theme:light": [
      "",
@@ -6082,7 +6082,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-code-constant",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken.",
+   "d": "Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken, the inline code chip and the highlighted line.",
    "m": {
     "theme:light": [
      "",
@@ -38380,6 +38380,11 @@ window.ATLAS_DATA = {
    "version": "3.06",
    "date": "2026-12-28",
    "summary": "Atlas Design 3.06: the two cta-band examples no longer share one heading id. Both used id cta-en-title, so the second example's aria-labelledby resolved to the first example's heading; each example now has its own id (cta-start-title and cta-question-title) and its section points at it. The smoke suite now checks every route for duplicate element ids, label and ARIA id references that point at nothing, and references that land outside the example that holds them."
+  },
+  {
+   "version": "3.07",
+   "date": "2026-12-28",
+   "summary": "Atlas Design 3.07: in dark theme, inline code chips were unreadable in places: the inline chip background (--atlas-color-code-inline-bg) sat at neutral.700, so most syntax roles shown inline (keyword 3.74:1, comment 3.65:1, constant 4.15:1, function 4.34:1, variable 4.01:1 on it) missed WCAG AA 4.5:1. The dark value is now neutral.800, where every syntax role passes (lowest 5.02:1). The new matrix check on the highlighted line also caught the light syntax function colour at 4.41:1 on the light highlight; it darkens from #3f68b5 to #3b63ae (4.75:1). The build contrast matrix now checks every syntax role on the inline chip and line-highlight backgrounds, and the accessibility proof runs every route in light and dark, with a smoke guard on the dark inline code chips."
   }
  ],
  "colorPalettes": {
