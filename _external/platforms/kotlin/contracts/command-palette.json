@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "command-palette",
- "atlas": "3.14",
+ "atlas": "3.15",
  "status": "stable",
  "root": {
   "selector": ".atlas-command-palette",

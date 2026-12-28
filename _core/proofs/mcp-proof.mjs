@@ -187,6 +187,25 @@ try {
   ok(sDate.results[0] && sDate.results[0].id === 'date-picker' && sDate.results[0].kind === 'component', 'atlas_search ranks the date-picker component first', JSON.stringify(sDate.results.slice(0, 2)));
   const badType = await callTool('atlas_list_tokens', { type: 'colour' });
   ok(badType.isError === true && /must be one of/.test(badType.content[0].text) && /cubicBezier/.test(badType.content[0].text), 'atlas_list_tokens rejects an unknown token type');
+  // 3.15: plain-question search, filler words, everyday aliases, group pointers and a no-match hint
+  const sHow = textOf(await callTool('atlas_search', { query: 'how do I add atlas to my project', limit: 3 }));
+  ok(sHow.results[0] && sHow.results[0].kind === 'page' && sHow.results[0].id === 'overview' && /_core\/atlas\.css/.test(sHow.hint || ''), 'atlas_search drops filler words and answers how to add Atlas with the overview and a starter hint', JSON.stringify(sHow.results.slice(0, 1)));
+  const sStyle = textOf(await callTool('atlas_search', { query: 'where is the stylesheet', limit: 3 }));
+  ok(sStyle.results[0] && sStyle.results[0].id === 'overview' && /atlas_scaffold_page/.test(sStyle.hint || ''), 'atlas_search answers where the stylesheet is with the overview and a starter hint', JSON.stringify(sStyle.results.slice(0, 1)));
+  const sWhat = textOf(await callTool('atlas_search', { query: 'what is atlas design', limit: 3 }));
+  ok(sWhat.results[0] && sWhat.results[0].kind === 'page' && sWhat.results[0].id === 'overview', 'atlas_search answers what is Atlas Design with the overview page', JSON.stringify(sWhat.results.slice(0, 2)));
+  const sSide = textOf(await callTool('atlas_search', { query: 'sidebar', limit: 3 }));
+  ok(sSide.results[0] && sSide.results[0].id === 'sidenav' && sSide.results[0].kind === 'component', 'atlas_search alias sidebar finds the sidenav component', JSON.stringify(sSide.results.slice(0, 2)));
+  const sDark = textOf(await callTool('atlas_search', { query: 'dark mode', limit: 3 }));
+  ok(sDark.results[0] && sDark.results[0].kind === 'page' && sDark.results[0].id === 'colors', 'atlas_search alias dark mode finds the colors page', JSON.stringify(sDark.results.slice(0, 2)));
+  const sLoad = textOf(await callTool('atlas_search', { query: 'loading state', limit: 3 }));
+  ok(sLoad.results[0] && sLoad.results[0].id === 'spinner' && sLoad.results[0].kind === 'component', 'atlas_search alias loading finds the spinner component', JSON.stringify(sLoad.results.slice(0, 2)));
+  const sContrast = textOf(await callTool('atlas_search', { query: 'contrast', limit: 3 }));
+  ok(sContrast.results[0] && sContrast.results[0].kind === 'page' && sContrast.results[0].id === 'accessibility', 'atlas_search alias contrast finds the accessibility page', JSON.stringify(sContrast.results.slice(0, 2)));
+  const sForm = textOf(await callTool('atlas_search', { query: 'form', limit: 3 }));
+  ok(Array.isArray(sForm.groups) && sForm.groups.some((g) => g.id === 'forms' && g.components > 0 && /atlas_list_components/.test(g.next)), 'atlas_search returns the matching component group for form', JSON.stringify(sForm.groups));
+  const sNone = textOf(await callTool('atlas_search', { query: 'zzzzqqq', limit: 3 }));
+  ok(sNone.total === 0 && /No matches/.test(sNone.hint || ''), 'atlas_search gives a next-step hint when nothing matches', String(sNone.total));
   // 4. resources and prompts
   const rl = await request('resources/list');
   const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);

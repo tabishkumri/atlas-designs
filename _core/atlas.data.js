@@ -38420,6 +38420,11 @@ window.ATLAS_DATA = {
    "version": "3.14",
    "date": "2026-12-28",
    "summary": "Atlas Design 3.14: atlas_search finds what agents ask for. The search index now covers each component's accessibility notes, roles and ARIA, keyboard support, events, anatomy, states, variants and documented api (attributes, JavaScript methods and CSS hooks), plus the accessibility guidance, so queries like openDialog, aria or wcag reach the right component or rule. Matching is whole-word and prefix based instead of raw substring (aria no longer matches variable, form no longer matches format), ranks names and component group labels first, accepts squashed names (textfield, datepicker), common aliases (a11y, dropdown, autocomplete, modal, popup, snackbar, hamburger) and simple plurals, and boosts components and guide pages over tokens for the same words. atlas_list_tokens validates its type argument against the eight token types instead of returning an empty list for a typo. mcp-proof gains guards for each of these (81 checks). No component CSS, tokens or contracts changed."
+  },
+  {
+   "version": "3.15",
+   "date": "2026-12-28",
+   "summary": "Atlas Design 3.15: the MCP server's atlas_search now understands plain questions. Filler words are dropped and everyday words map to the right place (sidebar to sidenav, dark mode to colors, heading to typography, grid and responsive to layout, contrast to accessibility, focus ring to borders, loading to spinner, install and stylesheet to overview). Questions about installing or using Atlas return the overview page first with a one-line starter hint naming atlas.css and atlas_info; a word naming a component group returns that group with its component count and the call to list it; and a search with no matches returns a hint naming atlas_info, atlas_list_components and atlas_get_rules. mcp-proof gains guards for all of these (90 checks). No component CSS, tokens or contracts changed."
   }
  ],
  "colorPalettes": {
@@ -39506,7 +39511,7 @@ window.ATLAS_DATA = {
    },
    {
     "name": "atlas_search",
-    "about": "Search Atlas Design components, tokens, rules and guides by words."
+    "about": "Search Atlas Design components, tokens, rules and guides by words or a plain question (\"how do I install atlas\", \"show a sidebar\")."
    },
    {
     "name": "atlas_list_components",

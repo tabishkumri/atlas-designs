@@ -1,4 +1,6 @@
-# Atlas Design 3.14 CSS3 audit
+# Atlas Design 3.15 CSS3 audit
+
+**3.15:** no component CSS or token change. The MCP server's atlas_search now understands plain questions: filler words are dropped, everyday words map to the right component or page (sidebar to sidenav, dark mode to colors, heading to typography, grid and responsive to layout, contrast to accessibility, focus ring to borders, loading to spinner, install and stylesheet to overview), install and usage questions return the overview page first with a starter hint, a word naming a component group returns that group with its count and next call, and a search with no matches returns a next-step hint. mcp-proof 90 checks.
 
 **3.14:** no component CSS or token change. The MCP server's atlas_search now indexes each component's accessibility notes, roles, ARIA, keyboard, events, anatomy, states, variants and api (attributes, methods, CSS hooks) plus the accessibility guidance; matching is whole-word and prefix based rather than raw substring, and it ranks names and component group labels first, accepts squashed names, common aliases and plurals, and boosts components and pages over tokens. atlas_list_tokens validates its type argument. mcp-proof 81 checks.
 
