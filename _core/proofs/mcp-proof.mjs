@@ -155,6 +155,23 @@ try {
   ok(demoEx && textOf(await callTool('atlas_validate_html', { html: demoEx.html, demoHandlers: true })).ok === true, 'atlas_get_component flags demo-handler examples and they validate with demoHandlers');
   const scaffoldBad = await callTool('atlas_scaffold_page', { components: ['not-a-component'] });
   ok(scaffoldBad.isError === true, 'atlas_scaffold_page unknown component is an error');
+  // 3.13: layers foundation tokens, component api, css hooks resolve, argument validation, typo hints
+  const layers = textOf(await callTool('atlas_get_foundation', { name: 'layers' }));
+  ok(layers.tokenCount >= 8 && layers.tokens.some((t) => t.cssVar && t.cssVar.startsWith('--atlas-layer-')), 'atlas_get_foundation layers lists its layer tokens', String(layers.tokenCount));
+  const dialogComp = textOf(await callTool('atlas_get_component', { name: 'dialog' }));
+  ok(dialogComp.api && Array.isArray(dialogComp.api.methods) && dialogComp.api.methods.some((m) => /openDialog/.test(m)) && Array.isArray(dialogComp.api.cssHooks) && dialogComp.api.cssHooks.some((h) => h.indexOf('--atlas-dialog-max-inline-size') >= 0), 'atlas_get_component returns the component api (attributes, methods, cssHooks)', JSON.stringify(dialogComp.api));
+  const hookTok = textOf(await callTool('atlas_get_token', { name: '--atlas-dialog-max-inline-size' }));
+  ok(hookTok.layer === 'css-hook' && hookTok.value === '32rem' && Array.isArray(hookTok.usedBy) && hookTok.usedBy.includes('dialog'), 'atlas_get_token resolves a component CSS hook with its fallback', JSON.stringify(hookTok));
+  const badKind = await callTool('atlas_search', { query: 'button', kind: 'bogus' });
+  ok(badKind.isError === true && /must be one of/.test(badKind.content[0].text), 'atlas_search rejects an invalid kind');
+  const badLayer = await callTool('atlas_list_tokens', { layer: 'bogus' });
+  ok(badLayer.isError === true && /must be one of/.test(badLayer.content[0].text), 'atlas_list_tokens rejects an invalid layer');
+  const badTheme = await callTool('atlas_scaffold_page', { components: ['button'], theme: 'bogus' });
+  ok(badTheme.isError === true && /must be one of/.test(badTheme.content[0].text), 'atlas_scaffold_page rejects an invalid theme');
+  const typo = await callTool('atlas_get_component', { name: 'buton' });
+  ok(typo.isError === true && /Did you mean: button/.test(typo.content[0].text), 'atlas_get_component suggests a near match for a typo', typo.content[0].text.slice(0, 100));
+  const emptyHtml = textOf(await callTool('atlas_validate_html', { html: '' }));
+  ok(emptyHtml.ok === false && emptyHtml.errors.some((e) => e.code === 'ATLAS_EMPTY'), 'atlas_validate_html reports empty markup');
   // 4. resources and prompts
   const rl = await request('resources/list');
   const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);
@@ -172,6 +189,8 @@ try {
   ok(pl.result && pl.result.prompts.length === 2 && pl.result.prompts.some((p) => p.name === 'use_atlas'), 'prompts/list');
   const pg = await request('prompts/get', { name: 'use_atlas', arguments: { task: 'Pricing page' } });
   ok(pg.result && /Pricing page/.test(pg.result.messages[0].content.text) && /atlas_validate_html/.test(pg.result.messages[0].content.text), 'prompts/get use_atlas');
+  const pgMissing = await request('prompts/get', { name: 'atlas_component_reference', arguments: {} });
+  ok(pgMissing.error && pgMissing.error.code === -32602, 'prompts/get component reference requires its component');
 
   // 5. protocol edges
   const unknownTool = await request('tools/call', { name: 'atlas_nope', arguments: {} });
@@ -180,6 +199,11 @@ try {
   ok(unknownMethod.error && unknownMethod.error.code === -32601, 'unknown method JSON-RPC error');
   const parseErr = await rawLine('{not json');
   ok(parseErr.includes('-32700'), 'parse error response', parseErr.slice(0, 80));
+  const badReq = await rawLine(JSON.stringify({ jsonrpc: '2.0' }));
+  ok(badReq.includes('-32600') && badReq.includes('"id":null'), 'invalid request without an id gets an id-null error', badReq.slice(0, 80));
+  notify('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'mcp-proof', version: '1.0.0' } });
+  const pingAfter = await request('ping');
+  ok(pingAfter.result && Object.keys(pingAfter.result).length === 0, 'initialize sent as a notification gets no reply');
   ok(stray.every((l) => l.includes('"id":null')), 'no stray non-protocol stdout', stray.slice(0, 2).join(' | '));
 } catch (e) {
   failures.push(`exception: ${e && e.stack ? e.stack : e}`);

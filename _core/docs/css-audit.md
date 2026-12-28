@@ -1,4 +1,6 @@
-# Atlas Design 3.12 CSS3 audit
+# Atlas Design 3.13 CSS3 audit
+
+**3.13:** no component CSS or token change. The MCP server now lists the layers foundation tokens, returns each component's documented api (attributes, methods, CSS hooks), resolves component CSS hooks in atlas_get_token with their fallback values, validates tool arguments against their schemas, suggests near component names on a typo, requires the component prompt argument, reports empty markup in the validator and answers invalid JSON-RPC requests with an id-null error.
 
 **3.12:** no component CSS or token change. The MCP server now loads the 10 feedback cue tokens and the validator accepts the documented rating static-display form (root role="img").
 

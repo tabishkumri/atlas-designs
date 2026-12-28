@@ -287,7 +287,7 @@ const PAGE_TOKEN_PATTERNS = {
   radius: [/^--atlas-radius-/],
   borders: [/^--atlas-border-/, /^--atlas-focus-/],
   elevation: [/^--atlas-elevation-/, /^--atlas-shadow-/],
-  layers: [/^--atlas-z-/],
+  layers: [/^--atlas-layer-/],
   motion: [/^--atlas-motion-/, /^--atlas-easing-/, /^--atlas-duration-/],
   feedback: [/^--atlas-haptic-/, /^--atlas-audio-/],
   layout: [/^--atlas-container-/, /^--atlas-layout-/, /^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/],
@@ -319,6 +319,20 @@ function remapIds(markup, remap) {
   out = out.replace(/getElementById\((['"])([^'"]+)\1\)/g, function (all, q, id) { return remap.has(id) ? 'getElementById(' + q + remap.get(id) + q + ')' : all; });
   out = out.replace(/querySelector(?:All)?\((['"])#([A-Za-z][\w-]*)\1\)/g, function (all, q, id) { return remap.has(id) ? all.replace('#' + id, '#' + remap.get(id)) : all; });
   return out;
+}
+
+function editDistance(a, b) {
+  if (a === b) return 0;
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
 }
 
 export async function createAtlasMcp(root = DEFAULT_ROOT) {
@@ -354,6 +368,39 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
   const usedBy = new Map();
   for (const s of D.specs) for (const v of s.tokens || []) { if (!usedBy.has(v)) usedBy.set(v, []); const list = usedBy.get(v); if (!list.includes(s.name)) list.push(s.name); }
   for (const t of compTokens) if (t.component && Number.isInteger(t.component.charCodeAt(0))) { /* noop */ }
+  const knownTokenVars = new Set(allTokens.map((t) => t.cssVar).filter(Boolean));
+  const nonTokenRefs = new Map();
+  for (const s of D.specs) for (const v of s.tokens || []) if (v.startsWith('--') && !knownTokenVars.has(v)) {
+    if (!nonTokenRefs.has(v)) nonTokenRefs.set(v, []);
+    if (!nonTokenRefs.get(v).includes(s.name)) nonTokenRefs.get(v).push(s.name);
+  }
+  const cssVarFallbacks = (() => {
+    const map = new Map();
+    let i = 0;
+    while ((i = cssText.indexOf('var(', i)) >= 0) {
+      let j = i + 4;
+      while (j < cssText.length && /\s/.test(cssText[j])) j++;
+      const start = j;
+      while (j < cssText.length && /[-\w]/.test(cssText[j])) j++;
+      const vname = cssText.slice(start, j);
+      while (j < cssText.length && /\s/.test(cssText[j])) j++;
+      if (cssText[j] === ',') {
+        let k = j + 1, depth = 1, str = '', q = null;
+        for (; k < cssText.length; k++) {
+          const ch = cssText[k];
+          if (q) { if (ch === q && cssText[k - 1] !== '\\') q = null; str += ch; continue; }
+          if (ch === '"' || ch === "'") { q = ch; str += ch; continue; }
+          if (ch === '(') depth++;
+          if (ch === ')') { depth--; if (depth === 0) break; }
+          str += ch;
+        }
+        const fb = str.trim();
+        if (fb && !map.has(vname)) map.set(vname, fb);
+      }
+      i += 4;
+    }
+    return map;
+  })();
 
   const specsByName = new Map(D.specs.map((s) => [s.name, s]));
   const groupLabels = new Map((D.groups || []).map(([id, label]) => [id, label]));
@@ -454,7 +501,11 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     if (specsByName.has(raw.toLowerCase())) return specsByName.get(raw.toLowerCase());
     const byTitle = D.specs.find((s) => titleCase(s.name).toLowerCase() === raw.toLowerCase());
     if (byTitle) return byTitle;
-    const near = D.specs.map((s) => s.name).filter((n) => n.includes(norm) || norm.includes(n)).slice(0, 8);
+    const limit = Math.max(2, Math.floor(norm.length / 4));
+    const near = D.specs.map((s) => s.name).map((n) => ({ n, d: editDistance(norm, n), sub: n.includes(norm) || norm.includes(n) ? 1 : 0 }))
+      .filter((x) => x.d <= limit || x.sub)
+      .sort((a, b) => a.d - b.d || b.sub - a.sub || a.n.length - b.n.length)
+      .slice(0, 6).map((x) => x.n);
     throw new McpToolError(`Unknown component "${raw}".${near.length ? ` Did you mean: ${near.join(', ')}?` : ' Call atlas_list_components to see every component.'}`);
   }
 
@@ -468,6 +519,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       whenToUse: s.ai && s.ai.whenToUse, whenNotToUse: s.ai && s.ai.whenNotToUse,
       usageHints: (s.ai && s.ai.usageHints) || [], commonMistakes: (s.ai && s.ai.commonMistakes) || [],
       anatomy: s.anatomy || [], variants: s.variants || {}, states: s.states || [], events: s.events || [],
+      api: { attributes: (s.api && s.api.attributes) || [], methods: (s.api && s.api.methods) || [], cssHooks: (s.api && s.api.cssHooks) || [] },
       a11y: s.a11y || {}, keyboard: s.keyboard || [],
       tokens: s.tokens || [], doDont: s.doDont || { do: [], dont: [] },
       examples: (s.examples || []).map((e) => (/(?:^|\s)on[a-z]+\s*=\s*["']return\s+false;?["']/i.test(String(e.html || '')) ? { ...e, demoHandlers: true } : e)), related: s.related || [],
@@ -508,6 +560,15 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       if (match) t = match;
     }
     if (!t) {
+      const hookKey = raw.startsWith('--atlas-') ? raw : ('--atlas-' + raw.replace(/^--atlas-/, ''));
+      if (nonTokenRefs.has(hookKey)) {
+        const fb = cssVarFallbacks.get(hookKey) || null;
+        return {
+          name: hookKey, cssVar: hookKey, layer: 'css-hook', type: 'cssCustomProperty', status: 'stable', deprecated: false,
+          description: 'Component CSS custom property: atlas.css reads it with a fallback, and a stylesheet or element style can override it. It is a CSS hook, not a design token and not counted in the token totals.',
+          value: fb, fallback: fb, usedBy: nonTokenRefs.get(hookKey),
+        };
+      }
       const norm = raw.toLowerCase().replace(/^--atlas-/, '');
       const near = allTokens.filter((x) => String(x.cssVar || x.path).toLowerCase().includes(norm.split('-').pop() || norm)).slice(0, 6).map((x) => x.cssVar || x.path);
       throw new McpToolError(`Unknown token "${raw}".${near.length ? ` Similar: ${near.join(', ')}.` : ' Call atlas_list_tokens or atlas_search.'}`);
@@ -573,6 +634,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
 
   function validateHtmlTool(args) {
     if (!args || typeof args.html !== 'string') throw new McpToolError('html is required');
+    if (!args.html.trim()) return { ok: false, errorCount: 1, errors: [{ line: 1, code: 'ATLAS_EMPTY', component: null, part: null, message: 'No markup to validate: html is empty.', expected: 'Atlas component markup', got: '' }], contractsChecked: Object.keys(contracts).length, hint: 'Pass the Atlas markup you want checked.' };
     const errors = validateHtml(args.html, contracts, { cssClasses, demoHandlers: !!args.demoHandlers });
     return {
       ok: errors.length === 0, errorCount: errors.length,
@@ -643,10 +705,43 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     };
   }
 
+  function validateToolArgs(tool, args) {
+    const schema = tool.inputSchema;
+    const props = schema.properties || {};
+    if (!args || typeof args !== 'object' || Array.isArray(args)) throw new McpToolError(`${tool.name}: arguments must be an object.`);
+    for (const req of schema.required || []) if (args[req] === undefined || args[req] === null) throw new McpToolError(`${req} is required for ${tool.name}.`);
+    for (const key of Object.keys(args)) {
+      if (!(key in props)) {
+        const allowed = Object.keys(props);
+        throw new McpToolError(`Unknown argument "${key}" for ${tool.name}.${allowed.length ? ` Allowed: ${allowed.join(', ')}.` : ' This tool takes no arguments.'}`);
+      }
+      const spec = props[key];
+      const val = args[key];
+      if (val === undefined || val === null) continue;
+      if (spec.type === 'string' && typeof val !== 'string') throw new McpToolError(`${key} for ${tool.name} must be a string.`);
+      if (spec.type === 'boolean' && typeof val !== 'boolean') throw new McpToolError(`${key} for ${tool.name} must be true or false.`);
+      if (spec.type === 'integer' && !Number.isInteger(val)) throw new McpToolError(`${key} for ${tool.name} must be an integer.`);
+      if (spec.type === 'array') {
+        if (!Array.isArray(val)) throw new McpToolError(`${key} for ${tool.name} must be an array.`);
+        if (spec.items && spec.items.type === 'string' && val.some((v) => typeof v !== 'string')) throw new McpToolError(`${key} for ${tool.name} must be an array of strings.`);
+        if (spec.minItems !== undefined && val.length < spec.minItems) throw new McpToolError(`${key} for ${tool.name} needs at least ${spec.minItems} item${spec.minItems === 1 ? '' : 's'}.`);
+      }
+      if (spec.enum && !spec.enum.includes(val)) throw new McpToolError(`${key} for ${tool.name} must be one of: ${spec.enum.join(', ')}. Got "${val}".`);
+      if (typeof val === 'number') {
+        if (spec.minimum !== undefined && val < spec.minimum) throw new McpToolError(`${key} for ${tool.name} must be at least ${spec.minimum}.`);
+        if (spec.maximum !== undefined && val > spec.maximum) throw new McpToolError(`${key} for ${tool.name} must be at most ${spec.maximum}.`);
+      }
+    }
+  }
+
   function callTool(name, args = {}) {
     const tool = MCP_TOOLS.find((t) => t.name === name);
     if (!tool) throw new McpToolError(`Unknown tool "${name}".`);
-    for (const req of tool.inputSchema.required || []) if (args[req] === undefined || args[req] === null) throw new McpToolError(`${req} is required for ${name}.`);
+    if (name === 'atlas_scaffold_page' && args) {
+      if (typeof args.components === 'string') args = { ...args, components: [args.components] };
+      if (Array.isArray(args.components) && args.components.length === 0) throw new McpToolError('components is required: pass an array of component names.');
+    }
+    validateToolArgs(tool, args);
     switch (name) {
       case 'atlas_info': return info();
       case 'atlas_search': return search(args);
@@ -700,7 +795,9 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       return { description: 'Build UI with Atlas Design using the Atlas MCP tools.', messages: [{ role: 'user', content: { type: 'text', text: `${task}: build it with Atlas Design. Use the Atlas MCP tools before writing any markup: atlas_info, atlas_search or atlas_list_components, atlas_get_component for every component you use, atlas_get_rules for the rules, atlas_list_tokens or atlas_get_token for every value, and atlas_validate_html on the finished HTML. Use only Atlas classes, data-* attributes and semantic tokens; never invent a class or hard-code a colour, space, radius, shadow or font.` } }] };
     }
     if (name === 'atlas_component_reference') {
-      const comp = (args.arguments && args.arguments.component) || 'the component';
+      const rawComp = args && args.arguments && typeof args.arguments === 'object' ? args.arguments.component : undefined;
+      if (!rawComp || !String(rawComp).trim()) throw new McpToolError('component is required for atlas_component_reference.');
+      const comp = resolveSpecName(rawComp).name;
       return { description: `Get ${comp} with its rules and examples.`, messages: [{ role: 'user', content: { type: 'text', text: `Call atlas_get_component for ${comp}. Follow its do's and don'ts, AI usage hints and contract. Start from its canonical example, change only text, values and ids, then validate the result with atlas_validate_html.` } }] };
     }
     throw new McpToolError(`Unknown prompt "${name}".`);

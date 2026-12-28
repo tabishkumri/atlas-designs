@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "range-slider",
- "atlas": "3.12",
+ "atlas": "3.13",
  "status": "stable",
  "root": {
   "selector": ".atlas-range-slider",

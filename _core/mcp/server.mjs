@@ -27,7 +27,7 @@ const INSTRUCTIONS = 'Atlas Design is a general, industry-agnostic design system
 
 async function handle(msg) {
   if (!msg || typeof msg !== 'object' || Array.isArray(msg) || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
-    if (msg && msg.id !== undefined) sendError(msg.id, -32600, 'Invalid Request');
+    sendError(msg && typeof msg === 'object' && msg.id !== undefined ? msg.id : null, -32600, 'Invalid Request');
     return;
   }
   const { id, method, params } = msg;
@@ -35,6 +35,7 @@ async function handle(msg) {
   try {
     switch (method) {
       case 'initialize': {
+        if (notification) return;
         const requested = params && params.protocolVersion;
         const protocolVersion = SUPPORTED_PROTOCOLS.includes(requested) ? requested : SUPPORTED_PROTOCOLS[0];
         sendResult(id, {
