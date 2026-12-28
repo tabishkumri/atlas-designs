@@ -572,15 +572,28 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     const contentWords = rawWords.filter((w) => !STOPWORDS.has(w));
     const words = contentWords.length ? contentWords : rawWords;
     const groups = words.map((w) => [w, ...(w.length > 3 && w.endsWith('s') ? [w.slice(0, -1)] : []), ...(SEARCH_ALIASES[w] || [])]);
+    const ask = (re) => re.test(query) || re.test(phrase);
+    const mcpAsk = (kind === 'all' || kind === 'page') && ask(/\b(mcp|model context protocol|claude|cursor|windsurf|cline)\b/);
+    const versionAsk = ask(/\b(version|changelog|change ?log|release notes|what'?s new|what is new|latest release)\b/);
+    const doDontAsk = ask(/\bdos? and don'?ts?\b|\bdo'?s and don'?ts?\b/);
+    const scaffoldAsk = (kind === 'all' || kind === 'page') && ask(/\bscaffold\b|\b(build|make|make me|create|generate|start) (a|me a) (whole |full |complete |starter )?page\b|\b(whole|full|complete|starter) page\b/);
+    const validateAsk = ask(/\bvalidate(_html)?\b|\bcheck (my|this|the) (html|markup)\b|\bis (this|my) (html|markup) valid\b/);
+    const listAsk = ask(/\ball (components|specs)\b|\blist (all )?(the )?components\b|\bcomponent list\b|\bwhich components\b|\bwhat components\b/);
+    const infoAsk = ask(/\batlas info\b|\b(what|which) tools\b|\bwhat can you (do|build)\b|\byour tools\b/);
     const starter = (kind === 'all' || kind === 'page') && (/\b(install|set ?up|quick ?start|getting started|get started|stylesheet|css file|script tag|cdn|documentation)\b/.test(phrase)
       || (/\batlas\b/.test(phrase) && /\b(add|use|using|start|project|import|include|link|css|what|about|overview|introduction|download|who)\b/.test(phrase)));
     const tokenAsk = /\b(tokens?|variables?|vars?)\b/.test(phrase);
     const groupHits = (kind === 'all' || kind === 'component' ? (D.groups || []) : []).filter(([id, label]) => words.some((w) => hitIn(String(label).toLowerCase(), w) === 2 || id.toLowerCase() === w || (w.length > 3 && w.endsWith('s') && id.toLowerCase() === w.slice(0, -1))))
-      .map(([id, label]) => ({ id, label, components: D.specs.filter((sp) => sp.group === id).length, next: `atlas_list_components({ group: "${id}" })` }));
+      .map(([id, label]) => {
+        const inGroup = D.specs.filter((sp) => sp.group === id);
+        const componentCount = inGroup.filter((sp) => sp.type !== 'foundation').length;
+        const foundationCount = inGroup.length - componentCount;
+        return { id, label, components: componentCount, ...(foundationCount ? { foundations: foundationCount } : {}), total: inGroup.length, next: `atlas_list_components({ group: "${id}" })` };
+      });
     let pool = searchDocs.filter((d) => kind === 'all' || d.kind === kind);
     let scored = pool.map((d) => ({ d, s: scoreDoc(d, groups, phrase) })).filter((x) => x.s > 0);
     if (!scored.length && groups.length > 1) scored = pool.map((d) => ({ d, s: groups.reduce((a, g) => a + Math.max(0, ...g.map((w) => scoreDoc(d, [[w]]) - 20)), 0) })).filter((x) => x.s > 0);
-    if (starter) {
+    if (starter || mcpAsk) {
       const top = scored.reduce((m, x) => Math.max(m, x.s), 0) + 50;
       const ov = scored.find((x) => x.d.kind === 'page' && x.d.id === 'overview');
       if (ov) ov.s = Math.max(ov.s, top);
@@ -595,9 +608,16 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       })),
     };
     if (groupHits.length) out.groups = groupHits;
-    if (starter) out.hint = STARTER_HINT;
+    if (mcpAsk) out.hint = `The MCP server ships in the kit at _core/mcp/server.mjs (stdio, zero dependencies): register it in any MCP client with command "node" and args ["<atlas-design>/_core/mcp/server.mjs"]. Its manifest is _core/mcp/manifest.json; atlas_info lists its ${MCP_TOOLS.length} tools and workflow, and the overview page documents it under Build with AI agents.`;
+    else if (versionAsk) out.hint = `Atlas Design is at version ${version}. Call atlas_info for counts, assets, tools and workflow; the release history is on ${SITE_URL}/.`;
+    else if (starter) out.hint = STARTER_HINT;
     else if (tokenAsk) out.hint = 'Tokens: atlas_list_tokens({ query: "..." }) lists them with CSS variables, or atlas_get_token({ name }) reads one; the token foundations are scales (primitive), colors (semantic) and each foundation page lists its own tokens.';
-    else if (groupHits.length) out.hint = `The query names the ${groupHits[0].label} group: call atlas_list_components({ group: "${groupHits[0].id}" }) for its ${groupHits[0].components} components.`;
+    else if (groupHits.length) out.hint = `The query names the ${groupHits[0].label} group: call atlas_list_components({ group: "${groupHits[0].id}" }) for its ${groupHits[0].components} components${groupHits[0].foundations ? ` and ${groupHits[0].foundations} foundations` : ''}.`;
+    else if (validateAsk) out.hint = 'To check markup, call atlas_validate_html({ html }): it validates Atlas class names, data-* values, required slots, ARIA and every component contract (pass demoHandlers: true to accept inline demo handlers).';
+    else if (scaffoldAsk) out.hint = 'To build a whole page, call atlas_scaffold_page({ components: ["page-header", "text-field", "button"], title }): it returns a complete, validated page with the three assets, theme and density set; atlas_validate_html checks your own markup.';
+    else if (listAsk) out.hint = 'Call atlas_list_components for every specification (116 components and 2 foundations), or pass a group: "forms", "overlays" or "data".';
+    else if (infoAsk) out.hint = 'Call atlas_info for the version, counts, asset paths, tool list and workflow; atlas_list_components lists every component.';
+    else if (doDontAsk) out.hint = "Every component spec carries do and don't guidance: call atlas_get_component({ name }) and read its doDont fields.";
     else if (!scored.length) out.hint = 'No matches. Call atlas_info for the overview and assets, atlas_list_components for every component, or atlas_get_rules for the rules and workflow.';
     return out;
   }

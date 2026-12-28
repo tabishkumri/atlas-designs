@@ -223,6 +223,23 @@ try {
   ok(Array.isArray(sLogin.groups) && sLogin.groups.some((g) => g.id === 'forms') && /atlas_list_components\(\{ group: "forms" \}\)/.test(sLogin.hint || ''), 'atlas_search points a named group query at atlas_list_components', JSON.stringify({ g: sLogin.groups, h: sLogin.hint }));
   const sMore = textOf(await callTool('atlas_search', { query: 'show more', limit: 3 }));
   ok(sMore.results[0] && sMore.results[0].kind === 'component' && sMore.results[0].id === 'show-more', 'atlas_search keeps show more as a component query', JSON.stringify(sMore.results.slice(0, 1)));
+  // 3.17: meta-question hints, MCP setup, scaffold and validate pointers, accurate group counts
+  const sMcp = textOf(await callTool('atlas_search', { query: 'how do I install the mcp server', limit: 3 }));
+  ok(sMcp.results[0] && sMcp.results[0].kind === 'page' && sMcp.results[0].id === 'overview' && /_core\/mcp\/server\.mjs/.test(sMcp.hint || ''), 'atlas_search answers an MCP server question with the overview and the server entry path', JSON.stringify({ top: sMcp.results[0] && sMcp.results[0].id, hint: sMcp.hint }));
+  const sClaude = textOf(await callTool('atlas_search', { query: 'claude desktop config', limit: 3 }));
+  ok(sClaude.results[0] && sClaude.results[0].id === 'overview' && /_core\/mcp\/server\.mjs/.test(sClaude.hint || ''), 'atlas_search answers an MCP client config question with the overview and the server entry path', JSON.stringify(sClaude.results.slice(0, 1)));
+  const sScaffold = textOf(await callTool('atlas_search', { query: 'build a page', limit: 3 }));
+  ok(/atlas_scaffold_page/.test(sScaffold.hint || ''), 'atlas_search points a page-building question at atlas_scaffold_page', sScaffold.hint);
+  const sValidate = textOf(await callTool('atlas_search', { query: 'validate my html', limit: 3 }));
+  ok(/atlas_validate_html/.test(sValidate.hint || ''), 'atlas_search points a validation question at atlas_validate_html', sValidate.hint);
+  const sListAll = textOf(await callTool('atlas_search', { query: 'list all components', limit: 3 }));
+  ok(/atlas_list_components/.test(sListAll.hint || ''), 'atlas_search points a list-all-components question at atlas_list_components', sListAll.hint);
+  const sVersion = textOf(await callTool('atlas_search', { query: 'what version is atlas', limit: 3 }));
+  ok(sVersion.hint && sVersion.hint.includes('version ' + manifest.version), 'atlas_search answers what version Atlas is with the version', sVersion.hint);
+  const sDos = textOf(await callTool('atlas_search', { query: 'dos and donts', limit: 3 }));
+  ok(/doDont/.test(sDos.hint || ''), "atlas_search answers dos and don'ts with the component doDont guidance", sDos.hint);
+  const sData = textOf(await callTool('atlas_search', { query: 'sparkline data', limit: 3 }));
+  ok(Array.isArray(sData.groups) && sData.groups.some((g) => g.id === 'data' && g.components === 31 && g.foundations === 2 && /31 components and 2 foundations/.test(sData.hint || '')), 'atlas_search counts only components in a group and names its foundations', JSON.stringify({ g: sData.groups, h: sData.hint }));
   // 4. resources and prompts
   const rl = await request('resources/list');
   const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);
