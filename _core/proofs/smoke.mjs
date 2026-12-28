@@ -156,6 +156,7 @@ for (const route of routes) {
     const idCount = new Map();
     for (const el of document.querySelectorAll('[id]')) idCount.set(el.id, (idCount.get(el.id) || 0) + 1);
     const dupIds = [...idCount].filter(([, n]) => n > 1).slice(0, 3).map(([id, n]) => id + ' x' + n);
+    const badCurrent = [...document.querySelectorAll('[aria-current]')].filter((el) => !['page', 'step', 'location', 'date', 'time', 'true', 'false'].includes(el.getAttribute('aria-current'))).slice(0, 3).map((el) => el.tagName.toLowerCase() + ' aria-current=' + JSON.stringify(el.getAttribute('aria-current')));
     const unnamedRegions = [...document.querySelectorAll('[role="region"]')].filter((el) => el.getClientRects().length && !(el.getAttribute('aria-label') || '').trim() && !(el.getAttribute('aria-labelledby') || '').trim()).map((el) => el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]);
     const landmarkRoles = new Set(['navigation', 'banner', 'main', 'contentinfo', 'complementary', 'region', 'search', 'form']);
     const landmarkRole = (el) => {
@@ -201,7 +202,7 @@ for (const route of routes) {
         }
       }
     }
-    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked, escaped, dupIds, unnamedRegions: unnamedRegions.slice(0, 3), dupLandmarks, badRefs: [...new Set(badRefs)].slice(0, 3), outsideRef: [...new Set(outsideRef)].slice(0, 3) };
+    return { over, small, density: h.getAttribute('data-density'), scale: cs.getPropertyValue('--atlas-density-scale').trim(), font: h.getAttribute('data-font'), leaked, escaped, dupIds, unnamedRegions: unnamedRegions.slice(0, 3), dupLandmarks, badRefs: [...new Set(badRefs)].slice(0, 3), outsideRef: [...new Set(outsideRef)].slice(0, 3), badCurrent };
   });
   if (fit.over > 1) notes.push({ kind: 'overflow', text: `the page scrolls ${fit.over}px sideways at ${width}px` });
   if (fit.small.length) notes.push({ kind: 'target', text: `under 24px at ${width}px: ${fit.small.join(', ')}` });
@@ -211,6 +212,7 @@ for (const route of routes) {
   if (fit.outsideRef.length) notes.push({ kind: 'xref', text: `an id reference points outside its example at ${width}px: ${fit.outsideRef.join(', ')}` });
   if (fit.unnamedRegions.length) notes.push({ kind: 'region', text: `an unnamed region landmark at ${width}px: ${fit.unnamedRegions.join(', ')}` });
   if (fit.dupLandmarks.length) notes.push({ kind: 'landmark', text: `duplicate landmark name at ${width}px: ${fit.dupLandmarks.join(', ')}` });
+  if (fit.badCurrent.length) notes.push({ kind: 'aria-current', text: `invalid aria-current value at ${width}px: ${fit.badCurrent.join(', ')}` });
   if (fit.density !== 'spacious' || fit.scale !== '1.25' || fit.font !== 'abeezee' || fit.leaked.length) notes.push({ kind: 'density', text: JSON.stringify({ density: fit.density, scale: fit.scale, font: fit.font, leaked: fit.leaked.slice(0, 4) }) });
   if (notes.length) {
     failures += 1;
@@ -1816,6 +1818,21 @@ await page.setViewportSize({ width: 1280, height: 900 });
     if (t.label) seen.add(t.label);
   }
   if (problems.length) { failures += 1; console.log('FAIL table-regions-309: ' + problems.join(' | ')); }
+}
+// 3.11: the layout breakpoint example marks the active row with a valid aria-current="true" (was an empty value).
+{
+  const problems = [];
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#layout', { waitUntil: 'load' });
+  await page.waitForTimeout(250);
+  const r = await page.evaluate(() => [...document.querySelectorAll('[data-fx-bps] li')].map((el) => ({ bp: el.dataset.bp, cur: el.getAttribute('aria-current') })));
+  const marked = r.filter((x) => x.cur !== null);
+  if (r.length < 5) problems.push('expected 5 breakpoint rows, saw ' + r.length);
+  if (marked.length !== 1) problems.push('expected exactly one row with aria-current, saw ' + JSON.stringify(marked));
+  else if (marked[0].cur !== 'true') problems.push('aria-current value is ' + JSON.stringify(marked[0].cur) + ', expected "true"');
+  else if (marked[0].bp !== 'xl') problems.push('active breakpoint at 1280 is ' + marked[0].bp + ', expected xl');
+  if (problems.length) { failures += 1; console.log('FAIL layout-current-311: ' + problems.join(' | ')); }
 }
 await browser.close();
 server.close();
