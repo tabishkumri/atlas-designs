@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "alert-dialog",
- "atlas": "3.11",
+ "atlas": "3.12",
  "status": "stable",
  "root": {
   "selector": ".atlas-alert-dialog",

@@ -38405,6 +38405,11 @@ window.ATLAS_DATA = {
    "version": "3.11",
    "date": "2026-12-28",
    "summary": "Atlas Design 3.11: the Layout and breakpoints foundation example now marks its active breakpoint row with a valid aria-current value. The example script used toggleAttribute, which wrote an empty aria-current attribute (not a valid value, so the active breakpoint was not announced as current); the matching row now gets aria-current=\"true\" and the rest have it removed. A per-route smoke check flags any invalid aria-current value and a dedicated check verifies the layout rows, and a full ARIA-pattern audit across all 135 routes is otherwise clean. Component CSS and tokens unchanged."
+  },
+  {
+   "version": "3.12",
+   "date": "2026-12-28",
+   "summary": "Atlas Design 3.12: the MCP server's promises now hold end to end. atlas_scaffold_page prefixes every example id with its component name and rewrites all references (for, aria-*, commandfor, popovertarget, href hashes, data-atlas-* targets and inline demo scripts), so repeating a component keeps every id unique and every label and aria reference intact; two literal NaN lines since 2.76 had left that rewrite unbuilt. The MCP token layer now loads the 10 feedback cue tokens from _core/feedback.json, so atlas_list_tokens and atlas_get_token cover all 380 semantic tokens, atlas_get_foundation feedback lists them and atlas_info counts match. atlas_validate_html accepts the documented rating static-display form (root role=\"img\" waives the interactive input and label slots), and examples that carry documentation demo handlers are flagged demoHandlers: true in atlas_get_component with a matching validation hint. atlas_scaffold_page escapes the page title. mcp-proof gains guards for id prefixing and references, feedback tokens, the rating static display and title escaping. No component CSS, tokens or contracts changed."
   }
  ],
  "colorPalettes": {

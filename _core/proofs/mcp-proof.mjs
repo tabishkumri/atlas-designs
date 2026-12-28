@@ -102,6 +102,12 @@ try {
   ok(toks.total > 0 && toks.tokens.length <= 5 && toks.tokens.every((t) => t.layer === 'component'), 'atlas_list_tokens component filter');
   const prims = textOf(await callTool('atlas_list_tokens', { layer: 'primitive', type: 'color', limit: 3 }));
   ok(prims.total > 100 && prims.tokens.every((t) => t.value && t.value.startsWith('#')), 'atlas_list_tokens primitive colours have values', JSON.stringify(prims.tokens[0]));
+  const semTok = textOf(await callTool('atlas_list_tokens', { layer: 'semantic', limit: 1 }));
+  ok(semTok.total === info.counts.semanticTokens, 'atlas_list_tokens semantic total matches atlas_info count', semTok.total + ' vs ' + info.counts.semanticTokens);
+  const haptic = textOf(await callTool('atlas_get_token', { name: '--atlas-haptic-light' }));
+  ok(haptic.layer === 'semantic' && !!haptic.value, 'atlas_get_token feedback cue token', JSON.stringify(haptic));
+  const fbPage = textOf(await callTool('atlas_get_foundation', { name: 'feedback' }));
+  ok(fbPage.tokenCount === 10 && fbPage.tokens.length === 10, 'atlas_get_foundation feedback lists 10 cue tokens', String(fbPage.tokenCount));
 
   const surf = textOf(await callTool('atlas_get_token', { name: '--atlas-color-bg-surface' }));
   ok(surf.cssVar === '--atlas-color-bg-surface' && surf.modes && surf.modes.dark && /^#/.test(surf.modes.dark.value), 'atlas_get_token semantic modes', JSON.stringify(surf));
@@ -136,8 +142,17 @@ try {
   ok(scaffold.page.indexOf('data-density=\"spacious\"') >= 0 && scaffold.page.indexOf('data-theme=\"auto\"') >= 0, 'atlas_scaffold_page sets theme and density on html');
   ok(scaffold.page.indexOf('class="atlas-container"') >= 0 && scaffold.page.indexOf('class="atlas-stack" data-gap="6"') >= 0 && scaffold.page.indexOf('class="atlas-page-header"') >= 0 && scaffold.page.indexOf('<h1 class="atlas-page-header__title">') >= 0 && scaffold.page.indexOf('class="atlas-stack" data-gap="3"') >= 0, 'atlas_scaffold_page follows the Atlas layout shell (container, stack rhythm, page-header)');
   const scaffoldTwice = textOf(await callTool('atlas_scaffold_page', { components: ['text-field', 'text-field'] }));
-  const ids = (scaffoldTwice.page.match(/ id=\"(text-field[^\"]*)\"/g) || []).map(function (m) { return m; });
-  ok(new Set(ids).size === ids.length, 'atlas_scaffold_page keeps ids unique when a component repeats', ids.join(','));
+  const ids = (scaffoldTwice.page.match(/ id="(text-field[^"]*)"/g) || []).map(function (m) { return m.slice(5, -1); });
+  ok(ids.length === 2 && new Set(ids).size === ids.length, 'atlas_scaffold_page prefixes ids and keeps them unique when a component repeats', ids.join(','));
+  const forRefs = (scaffoldTwice.page.match(/ for="([^"]+)"/g) || []).map(function (m) { return m.slice(6, -1); });
+  ok(forRefs.length >= 2 && forRefs.every(function (r) { return scaffoldTwice.page.indexOf(' id="' + r + '"') >= 0; }), 'atlas_scaffold_page rewrites references when ids are prefixed', forRefs.join(','));
+  const escaped = textOf(await callTool('atlas_scaffold_page', { components: ['button'], title: 'A & B <C>' }));
+  ok(escaped.page.indexOf('<title>A &amp; B &lt;C&gt;</title>') >= 0 && escaped.page.indexOf('<h1 class="atlas-page-header__title">A &amp; B &lt;C&gt;</h1>') >= 0, 'atlas_scaffold_page escapes the page title');
+  const ratingStatic = textOf(await callTool('atlas_validate_html', { html: '<span class="atlas-rating" role="img" aria-label="Rated 4.5 out of 5" style="--atlas-rating-value:4.5"><span class="atlas-rating__item"><span class="atlas-rating__glyph" aria-hidden="true"><span class="atlas-rating__fill"><span class="atlas-rating__solid"></span></span></span></span></span>' }));
+  ok(ratingStatic.ok === true, 'atlas_validate_html accepts the rating static display form', JSON.stringify(ratingStatic.errors));
+  const fieldComp = textOf(await callTool('atlas_get_component', { name: 'field' }));
+  const demoEx = fieldComp.examples.find(function (e) { return e.demoHandlers === true; });
+  ok(demoEx && textOf(await callTool('atlas_validate_html', { html: demoEx.html, demoHandlers: true })).ok === true, 'atlas_get_component flags demo-handler examples and they validate with demoHandlers');
   const scaffoldBad = await callTool('atlas_scaffold_page', { components: ['not-a-component'] });
   ok(scaffoldBad.isError === true, 'atlas_scaffold_page unknown component is an error');
   // 4. resources and prompts

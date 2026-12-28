@@ -1,4 +1,6 @@
-# Atlas Design 3.11 CSS3 audit
+# Atlas Design 3.12 CSS3 audit
+
+**3.12:** no component CSS or token change. The MCP server now loads the 10 feedback cue tokens and the validator accepts the documented rating static-display form (root role="img").
 
 **3.11:** layout foundation example script only: the active breakpoint row in the Layout and breakpoints demo now sets aria-current="true" (was toggleAttribute, which wrote an empty aria-current value that is invalid and not announced). No component CSS or tokens changed.
 

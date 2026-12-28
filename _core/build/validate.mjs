@@ -279,10 +279,14 @@ export function validateHtml(html, contracts, options = {}) {
     })(rootEl);
     subtree.unshift(rootEl);
     const skipSlots = (options.skipSlots && options.skipSlots[name]) || [];
+    // A documented static-display form (root role="img", allowed by the contract) carries no interactive controls.
+    const contractRoles = Array.isArray(contract.a11y && contract.a11y.role) ? contract.a11y.role : [contract.a11y && contract.a11y.role];
+    const staticDisplay = attrVal(rootEl, 'role') === 'img' && contractRoles.includes('img');
     for (const [sname, slot] of Object.entries(contract.slots)) {
       const cls = slot.selector.slice(1);
       let found = subtree.filter(e => hasClass(e, cls));
-      const min = slot.required && !skipSlots.includes(sname) ? Math.max(1, slot.min ?? 1) : (slot.min ?? 0);
+      const interactiveEl = slot.el && slot.el.some(t => ['input', 'select', 'textarea', 'label', 'button'].includes(t));
+      const min = slot.required && !skipSlots.includes(sname) && !(staticDisplay && interactiveEl) ? Math.max(1, slot.min ?? 1) : (slot.min ?? 0);
       // A wrapper slot (for example .atlas-select-wrap around <select>) is an ancestor of the root, not a
       // descendant: when the slot is required and the subtree has none, an ancestor carrying the class satisfies it.
       if (slot.required && found.length < min) {

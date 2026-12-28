@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "3.11",
+  "atlas": "3.12",
   "count": 116,
   "contracts": [
     {

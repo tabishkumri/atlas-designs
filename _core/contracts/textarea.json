@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "textarea",
   "version": "1.0.0",
-  "atlas": "3.11",
+  "atlas": "3.12",
   "status": "stable",
   "description": "Multi-line text input with optional auto-grow and a threshold-announced counter.",
   "root": {

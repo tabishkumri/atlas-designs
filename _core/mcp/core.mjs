@@ -302,6 +302,25 @@ const PAGE_ALIASES = {
   a11y: 'accessibility', wcag: 'accessibility', rules: 'overview',
 };
 
+const ID_REF_ATTRS = new Set(['for', 'list', 'form', 'headers', 'commandfor', 'popovertarget', 'anchor', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-owns', 'aria-activedescendant', 'aria-details', 'aria-errormessage', 'aria-flowto', 'itemref', 'data-atlas-context-menu', 'data-atlas-hover-card', 'data-atlas-lightbox', 'data-atlas-tour-start', 'data-atlas-value']);
+function remapIds(markup, remap) {
+  const mapTokens = (val, hash) => val.split(/(\s+)/).map((tok) => {
+    const pre = hash && tok.startsWith('#') ? '#' : '';
+    const id = pre ? tok.slice(1) : tok;
+    return remap.has(id) ? pre + remap.get(id) : tok;
+  }).join('');
+  let out = markup.replace(/\b([a-zA-Z_:][-a-zA-Z0-9_:.]*)="([^"]*)"/g, function (all, attr, val) {
+    const a = attr.toLowerCase();
+    if (a === 'id') return remap.has(val) ? 'id="' + remap.get(val) + '"' : all;
+    if (ID_REF_ATTRS.has(a)) return attr + '="' + mapTokens(val, false) + '"';
+    if (a === 'href' || a.startsWith('data-atlas-')) return attr + '="' + mapTokens(val, true) + '"';
+    return all;
+  });
+  out = out.replace(/getElementById\((['"])([^'"]+)\1\)/g, function (all, q, id) { return remap.has(id) ? 'getElementById(' + q + remap.get(id) + q + ')' : all; });
+  out = out.replace(/querySelector(?:All)?\((['"])#([A-Za-z][\w-]*)\1\)/g, function (all, q, id) { return remap.has(id) ? all.replace('#' + id, '#' + remap.get(id)) : all; });
+  return out;
+}
+
 export async function createAtlasMcp(root = DEFAULT_ROOT) {
   const dataSrc = readText(root, '_core/atlas.data.js');
   const marker = 'window.ATLAS_DATA = ';
@@ -320,6 +339,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
   walkTokens(prim, [], baseTokens);
   const primCount = baseTokens.length;
   walkTokens(sem, [], baseTokens);
+  walkTokens(readJson(root, '_core/feedback.json'), [], baseTokens);
   for (const t of baseTokens) t.layer = baseTokens.indexOf(t) < primCount ? 'primitive' : 'semantic';
   const compTokens = flattenComponentTokens(readJson(root, '_core/component-tokens.json'));
   const allTokens = [...baseTokens, ...compTokens];
@@ -450,7 +470,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       anatomy: s.anatomy || [], variants: s.variants || {}, states: s.states || [], events: s.events || [],
       a11y: s.a11y || {}, keyboard: s.keyboard || [],
       tokens: s.tokens || [], doDont: s.doDont || { do: [], dont: [] },
-      examples: s.examples || [], related: s.related || [],
+      examples: (s.examples || []).map((e) => (/(?:^|\s)on[a-z]+\s*=\s*["']return\s+false;?["']/i.test(String(e.html || '')) ? { ...e, demoHandlers: true } : e)), related: s.related || [],
       contract: contract ? { $contract: contract.$contract, version: contract.version, status: contract.status, root: contract.root, props: contract.props, slots: contract.slots, states: contract.states, a11y: contract.a11y, events: contract.events, ai: contract.ai, examples: contract.examples } : null,
       live: `${SITE_URL}/#c/${s.name}`, contractFile: `_core/contracts/${s.name}.json`,
     };
@@ -558,7 +578,11 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       ok: errors.length === 0, errorCount: errors.length,
       errors: errors.map((e) => ({ line: e.line, code: e.code, component: e.component, part: e.part, message: e.message, expected: e.expected, got: e.got })),
       contractsChecked: Object.keys(contracts).length,
-      hint: errors.length ? 'Fix every error. Read the component with atlas_get_component for its canonical markup, props and do\'s and don\'ts.' : 'Markup matches the Atlas contracts.',
+      hint: errors.length
+        ? (errors.every((e) => e.code === 'ATLAS_INLINE_HANDLER' && /return\s+false/.test(String(e.got || '')))
+          ? 'These are Atlas documentation demo handlers (return false). In your own markup remove inline handlers and bind through atlas.js; to validate an Atlas example as-is, pass demoHandlers: true.'
+          : 'Fix every error. Read the component with atlas_get_component for its canonical markup, props and do\'s and don\'ts.')
+        : 'Markup matches the Atlas contracts.',
     };
   }
 
@@ -568,19 +592,29 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     const specs = names.map(function (n) { return resolveSpecName(n); });
     const slug = function (v) { return String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); };
     const title = String(args.title || (specs.length === 1 ? titleCase(specs[0].name) : 'Atlas page')).trim();
+    const escHtml = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
     const theme = args.theme || 'auto';
     const density = args.density || 'spacious';
     const sections = [];
     const notes = [];
     const used = {};
+    const issuedIds = new Set();
     for (const sp of specs) {
       const ex = (sp.examples || [])[0];
       if (!ex) { notes.push(titleCase(sp.name) + ' has no example markup; read it with atlas_get_component.'); continue; }
       const prefix = slug(sp.name);
       used[prefix] = (used[prefix] || 0) + 1;
-NaN
       let markup = String(ex.html).trim();
-NaN
+      const remap = new Map();
+      for (const m of markup.matchAll(/\bid="([^"]+)"/g)) {
+        const oldId = m[1];
+        if (remap.has(oldId)) continue;
+        let next = prefix + '-' + oldId;
+        if (issuedIds.has(next)) { let k = used[prefix] > 1 ? used[prefix] : 2; while (issuedIds.has(next + '-' + k)) k++; next = next + '-' + k; }
+        issuedIds.add(next);
+        remap.set(oldId, next);
+      }
+      if (remap.size) markup = remapIds(markup, remap);
       sections.push({
         component: sp.name, title: titleCase(sp.name), example: ex.title, markup: markup,
         tokens: sp.tokens || [], a11y: sp.a11y || {}, keyboard: sp.keyboard || [],
@@ -590,13 +624,13 @@ NaN
     }
     const indent = function (text, pad) { return text.split(String.fromCharCode(10)).map(function (l) { return pad + l; }).join(String.fromCharCode(10)); };
     const NL = String.fromCharCode(10);
-    const body = sections.map(function (x) { return '    <section class="atlas-stack" data-gap="3">' + NL + '      <h2>' + x.title + '</h2>' + NL + indent(x.markup, '      ') + NL + '    </section>'; }).join(NL);
+    const body = sections.map(function (x) { return '    <section class="atlas-stack" data-gap="3">' + NL + '      <h2>' + escHtml(x.title) + '</h2>' + NL + indent(x.markup, '      ') + NL + '    </section>'; }).join(NL);
     const head = [
       '<link rel="stylesheet" href="_core/atlas.css">',
       '<link rel="stylesheet" href="_core/brands.css">',
       '<script src="_core/atlas.js"></script>',
     ].join(NL + '    ');
-    const page = '<!doctype html>' + NL + '<html lang="en" data-theme="' + theme + '" data-density="' + density + '">' + NL + '  <head>' + NL + '    <meta charset="utf-8">' + NL + '    <meta name="viewport" content="width=device-width, initial-scale=1">' + NL + '    <title>' + title + '</title>' + NL + '    ' + head + NL + '  </head>' + NL + '  <body>' + NL + '    <main class="atlas-container">' + NL + '      <div class="atlas-stack" data-gap="6">' + NL + '        <header class="atlas-page-header">' + NL + '          <h1 class="atlas-page-header__title">' + title + '</h1>' + NL + '        </header>' + NL + body + NL + '      </div>' + NL + '    </main>' + NL + '  </body>' + NL + '</html>' + NL;
+    const page = '<!doctype html>' + NL + '<html lang="en" data-theme="' + theme + '" data-density="' + density + '">' + NL + '  <head>' + NL + '    <meta charset="utf-8">' + NL + '    <meta name="viewport" content="width=device-width, initial-scale=1">' + NL + '    <title>' + escHtml(title) + '</title>' + NL + '    ' + head + NL + '  </head>' + NL + '  <body>' + NL + '    <main class="atlas-container">' + NL + '      <div class="atlas-stack" data-gap="6">' + NL + '        <header class="atlas-page-header">' + NL + '          <h1 class="atlas-page-header__title">' + escHtml(title) + '</h1>' + NL + '        </header>' + NL + body + NL + '      </div>' + NL + '    </main>' + NL + '  </body>' + NL + '</html>' + NL;
     const check = validateHtml(page, contracts, { cssClasses: cssClasses, demoHandlers: true });
     return {
       page: page, title: title, theme: theme, density: density,
