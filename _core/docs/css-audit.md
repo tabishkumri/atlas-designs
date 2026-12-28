@@ -1,4 +1,6 @@
-# Atlas Design 3.07 CSS3 audit
+# Atlas Design 3.08 CSS3 audit
+
+**3.08:** component style addition and site docs script: the Atlas script marks a Media frame with `data-atlas-embed-focus` when focus moves into an embedded iframe and the frame shows the focus ring (Chromium matches no focus selector on iframes); the docs click guard now also covers links inside the Live components tray (`.ds-tray-stage`), so placeholder links in tray examples no longer change the route. Tokens unchanged.
 
 **3.07:** token colour only: in dark theme the inline code chip background (`--atlas-color-code-inline-bg`) moves from neutral.700 to neutral.800, so every syntax role shown in an inline code chip meets WCAG AA 4.5:1 in dark, and the light syntax function colour (`--atlas-p-color-syntax-light-function`) darkens from #3f68b5 to #3b63ae so it clears 4.5:1 on the highlighted line (4.41 to 4.75). The build contrast matrix now checks every syntax role on the inline chip and line-highlight backgrounds; site styles unchanged.
 

@@ -1709,6 +1709,68 @@ await page.setViewportSize({ width: 1280, height: 900 });
   if (problems.length) { failures += 1; console.log('FAIL code-inline-dark-307: ' + problems.join(' | ')); }
   await page.evaluate(() => { try { localStorage.removeItem('atlas:prefs'); } catch (e) {} });
 }
+// 3.08: a link inside a Live components tray example never changes the route; the tray keeps the example on screen.
+{
+  const problems = [];
+  for (const [group, id, href] of [['navigation', 'footer', '#privacy'], ['display', 'card', '#quarterly-report']]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(base + '#overview', { waitUntil: 'load' });
+    await page.waitForTimeout(180);
+    await page.evaluate((g) => { const b = document.querySelector('[data-tray-group="' + g + '"]'); if (b) b.click(); }, group);
+    await page.waitForTimeout(120);
+    await page.evaluate((i) => { const b = document.querySelector('[data-tray="' + i + '"]'); if (b) b.click(); }, id);
+    await page.waitForTimeout(220);
+    const pre = await page.evaluate(() => { const st = document.getElementById('ds-tray-stage'); const a = st && st.querySelector('a[href^="#"]'); return a ? a.getAttribute('href') : null; });
+    if (pre !== href) { problems.push(id + ': expected a tray link to ' + href + ', saw ' + pre); continue; }
+    await page.evaluate(() => { const a = document.querySelector('#ds-tray-stage a[href^="#"]'); if (a) a.click(); });
+    await page.waitForTimeout(260);
+    const post = await page.evaluate(() => ({ hash: location.hash, notice: !!document.querySelector('.ds-notice'), mounted: document.querySelectorAll('#ds-tray-stage > *').length }));
+    if (post.hash !== '#overview' || post.notice || !post.mounted) problems.push(id + ': ' + JSON.stringify(post));
+  }
+  if (problems.length) { failures += 1; console.log('FAIL tray-link-308: ' + problems.join(' | ')); }
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(120);
+}
+// 3.08: an embedded iframe in Media shows a visible focus ring on its frame when focused (Chromium does not match :focus-visible on iframes).
+{
+  const problems = [];
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(base + '#c/media', { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const pre = await page.evaluate(() => {
+    const f = document.querySelector('.ds-preview iframe');
+    if (!f) return { missing: true };
+    document.body.focus();
+    return { before: getComputedStyle(f.closest('.atlas-media__frame')).outlineStyle };
+  });
+  let reached = pre.missing ? false : false;
+  for (let i = 0; i < 70 && !pre.missing; i++) {
+    await page.keyboard.press('Tab');
+    if (await page.evaluate(() => document.activeElement && document.activeElement.tagName === 'IFRAME')) { reached = true; break; }
+  }
+  if (reached) await page.waitForTimeout(80);
+  const mid = reached ? await page.evaluate(() => {
+    const f = document.querySelector('.ds-preview iframe');
+    const frame = f.closest('.atlas-media__frame');
+    const cs = getComputedStyle(frame);
+    return { style: cs.outlineStyle, width: cs.outlineWidth, mark: frame.hasAttribute('data-atlas-embed-focus') };
+  }) : null;
+  if (reached) { await page.keyboard.press('Shift+Tab'); await page.waitForTimeout(80); }
+  const after = reached ? await page.evaluate(() => {
+    const f = document.querySelector('.ds-preview iframe');
+    const frame = f.closest('.atlas-media__frame');
+    return { style: getComputedStyle(frame).outlineStyle, mark: frame.hasAttribute('data-atlas-embed-focus') };
+  }) : null;
+  const r = { missing: pre.missing, reached, before: pre.before, mid, after };
+  r.ring = !!(mid && mid.style !== 'none' && parseFloat(mid.width) >= 1 && mid.mark);
+  if (r.missing) problems.push('no iframe in the Media examples');
+  else if (!r.reached) problems.push('the iframe could not be reached with Tab');
+  else {
+    if (!r.ring) problems.push('iframe frame has no focus outline: ' + JSON.stringify(r));
+    if (r.before !== 'none' || (r.after && (r.after.style !== 'none' || r.after.mark))) problems.push('frame outline is not cleared: ' + JSON.stringify(r));
+  }
+  if (problems.length) { failures += 1; console.log('FAIL media-iframe-focus-308: ' + problems.join(' | ')); }
+}
 await browser.close();
 server.close();
 

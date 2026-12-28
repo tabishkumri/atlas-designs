@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 3.07: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 3.08: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme and brand and the page's density and font before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (73 of 116 components); the rest are CSS-only or native HTML.
@@ -100,7 +100,8 @@
 //    92. Component: filter-pills (Atlas.extended)
 //    93. Headless primitives: behaviour separated from styling (Atlas.headless)
 //    94. Motion helpers (Atlas): count-up
-//    95. Entry
+//    95. Shared helper: focus ring for embedded frames (no specification of its own)
+//    96. Entry
 // ==========================================================================
 
 // ==========================================================================
@@ -11088,11 +11089,40 @@ function initMotion(root = document) {
   });
 }
 // ==========================================================================
+// Shared helper: focus ring for embedded frames (no specification of its own)
+// ==========================================================================
+// Chromium matches no focus selector (:focus, :focus-visible, :focus-within) on an iframe while its
+// document holds focus, so a keyboard reader gets no indicator on an embedded page inside atlas-media.
+// When focus moves into an iframe the window blurs with the iframe as activeElement; mark its media
+// frame until focus comes back. CSS: .atlas-media__frame[data-atlas-embed-focus] draws the ring.
+
+let embedFocusBound = false;
+function initEmbedFocus() {
+  if (embedFocusBound || typeof window === 'undefined' || typeof document === 'undefined') return undefined;
+  embedFocusBound = true;
+  const clear = () => {
+    document.querySelectorAll('.atlas-media__frame[data-atlas-embed-focus]').forEach((frame) => frame.removeAttribute('data-atlas-embed-focus'));
+  };
+  window.addEventListener('blur', () => {
+    // Firefox reports the blur before activeElement moves to the iframe, so read it on the next tick.
+    setTimeout(() => {
+      const el = document.activeElement;
+      if (el && el.tagName === 'IFRAME' && el.closest) {
+        const frame = el.closest('.atlas-media__frame');
+        if (frame) frame.setAttribute('data-atlas-embed-focus', '');
+      }
+    }, 0);
+  });
+  window.addEventListener('focus', clear);
+  document.addEventListener('focusin', clear);
+  return undefined;
+}
+// ==========================================================================
 // Entry
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '3.07';
+const version = '3.08';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;
@@ -11100,6 +11130,7 @@ const closeDialog = closeDialog$1;
 /** Enhance every Atlas component under root. Idempotent. Returns one teardown function. */
 function init(root = document) {
   initYear(root);
+  initEmbedFocus();
   const stops = [init$Y(root), init$F(root), initAll(root), init$1(root)];
   return () => stops.forEach((s) => s && s());
 }

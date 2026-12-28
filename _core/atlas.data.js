@@ -3705,7 +3705,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-focus-ring-offset",
    "l": "semantic",
    "t": "dimension",
-   "d": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, show-more, stepper, switch, tag-input, time-picker and transfer-list.",
+   "d": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, media, notification-row, number-field, range-slider, rating, show-more, stepper, switch, tag-input, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -33205,7 +33205,9 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-border-none",
+    "--atlas-color-border-focus",
     "--atlas-component-media-caption-text",
     "--atlas-component-media-frame-bg",
     "--atlas-component-media-frame-border",
@@ -33213,6 +33215,7 @@ window.ATLAS_DATA = {
     "--atlas-container-prose",
     "--atlas-density-space-px16",
     "--atlas-density-space-px8",
+    "--atlas-focus-ring-offset",
     "--atlas-media-ratio",
     "--atlas-radius-control",
     "--atlas-size-icon-lg",
@@ -38385,6 +38388,11 @@ window.ATLAS_DATA = {
    "version": "3.07",
    "date": "2026-12-28",
    "summary": "Atlas Design 3.07: in dark theme, inline code chips were unreadable in places: the inline chip background (--atlas-color-code-inline-bg) sat at neutral.700, so most syntax roles shown inline (keyword 3.74:1, comment 3.65:1, constant 4.15:1, function 4.34:1, variable 4.01:1 on it) missed WCAG AA 4.5:1. The dark value is now neutral.800, where every syntax role passes (lowest 5.02:1). The new matrix check on the highlighted line also caught the light syntax function colour at 4.41:1 on the light highlight; it darkens from #3f68b5 to #3b63ae (4.75:1). The build contrast matrix now checks every syntax role on the inline chip and line-highlight backgrounds, and the accessibility proof runs every route in light and dark, with a smoke guard on the dark inline code chips."
+  },
+  {
+   "version": "3.08",
+   "date": "2026-12-28",
+   "summary": "Atlas Design 3.08: two fixes from the keyboard and example-link audit. On the Overview, links inside Live components tray examples (Footer, Card, Breadcrumb and others) changed the page route and landed on Page not found; the docs click guard now covers the tray so the example stays on screen. In Media, an embedded iframe took keyboard focus with no visible ring in Chromium (iframes do not match :focus-visible); the media frame now draws the Atlas focus ring around the embed. Smoke guards cover both."
   }
  ],
  "colorPalettes": {

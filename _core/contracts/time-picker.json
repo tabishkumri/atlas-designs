@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "time-picker",
   "version": "1.0.0",
-  "atlas": "3.07",
+  "atlas": "3.08",
   "status": "stable",
   "description": "Time field in the text-field frame. The Atlas time list: a scrollable list of times in an Atlas-styled popup with typed entry, 12 or 24 hour display, step, min and max. Without JavaScript the native time input is the fallback.",
   "root": {
