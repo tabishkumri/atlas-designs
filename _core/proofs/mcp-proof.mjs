@@ -172,6 +172,21 @@ try {
   ok(typo.isError === true && /Did you mean: button/.test(typo.content[0].text), 'atlas_get_component suggests a near match for a typo', typo.content[0].text.slice(0, 100));
   const emptyHtml = textOf(await callTool('atlas_validate_html', { html: '' }));
   ok(emptyHtml.ok === false && emptyHtml.errors.some((e) => e.code === 'ATLAS_EMPTY'), 'atlas_validate_html reports empty markup');
+  // 3.14: search matches whole words, documented api and aliases; token type validated
+  const sOpen = textOf(await callTool('atlas_search', { query: 'openDialog', limit: 5 }));
+  ok(sOpen.results.length > 0 && sOpen.results[0].id === 'dialog' && sOpen.results[0].kind === 'component', 'atlas_search finds a component by its documented method (openDialog)', JSON.stringify(sOpen.results.slice(0, 2)));
+  const sA11y = textOf(await callTool('atlas_search', { query: 'a11y', limit: 5 }));
+  ok(sA11y.results.some((r) => r.id === 'accessibility' && r.kind === 'page'), 'atlas_search alias a11y finds the accessibility page', JSON.stringify(sA11y.results.slice(0, 3)));
+  const sAria = textOf(await callTool('atlas_search', { query: 'aria', limit: 10 }));
+  ok(sAria.results.length > 0 && sAria.results.slice(0, 5).every((r) => r.kind === 'component'), 'atlas_search aria returns components, not variable tokens', JSON.stringify(sAria.results.slice(0, 3)));
+  const sDrop = textOf(await callTool('atlas_search', { query: 'dropdown', limit: 5 }));
+  ok(sDrop.results.slice(0, 2).some((r) => r.id === 'select' || r.id === 'combobox'), 'atlas_search alias dropdown finds select or combobox', JSON.stringify(sDrop.results.slice(0, 3)));
+  const sSquash = textOf(await callTool('atlas_search', { query: 'textfield', limit: 3 }));
+  ok(sSquash.results.length > 0 && sSquash.results[0].id === 'text-field', 'atlas_search accepts a squashed component name', JSON.stringify(sSquash.results.slice(0, 2)));
+  const sDate = textOf(await callTool('atlas_search', { query: 'date picker', limit: 5 }));
+  ok(sDate.results[0] && sDate.results[0].id === 'date-picker' && sDate.results[0].kind === 'component', 'atlas_search ranks the date-picker component first', JSON.stringify(sDate.results.slice(0, 2)));
+  const badType = await callTool('atlas_list_tokens', { type: 'colour' });
+  ok(badType.isError === true && /must be one of/.test(badType.content[0].text) && /cubicBezier/.test(badType.content[0].text), 'atlas_list_tokens rejects an unknown token type');
   // 4. resources and prompts
   const rl = await request('resources/list');
   const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);

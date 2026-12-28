@@ -140,7 +140,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'atlas_search',
-    description: 'Search Atlas Design components, tokens, rules and guides by words. Returns ranked matches with the tool to call next.',
+    description: 'Search Atlas Design components, tokens, rules and guides by words. Matches whole words and their prefixes, expands common aliases (a11y, dropdown, modal) and ranks title matches first. Returns ranked matches with the tool to call next.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -185,7 +185,7 @@ export const MCP_TOOLS = [
       properties: {
         layer: { type: 'string', enum: ['primitive', 'semantic', 'component'] },
         query: { type: 'string', description: 'Words matching the token name or description.' },
-        type: { type: 'string', description: 'Token type: color, dimension, fontFamily, fontWeight, number, duration, cubicBezier or shadow.' },
+        type: { type: 'string', enum: ['color', 'dimension', 'fontFamily', 'fontWeight', 'number', 'duration', 'cubicBezier', 'shadow'], description: 'Token type: color, dimension, fontFamily, fontWeight, number, duration, cubicBezier or shadow.' },
         limit: { type: 'integer', minimum: 1, maximum: 200, default: 50 },
         offset: { type: 'integer', minimum: 0, default: 0 },
       },
@@ -412,34 +412,90 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
   const version = (() => { const m = readText(root, '_core/atlas.js').match(/^const version = '([^']+)';$/m); return m ? m[1] : manifest.version; })();
 
   // ---------------------------------------------------------------- search index
+  const SEARCH_ALIASES = {
+    a11y: ['accessibility'],
+    dropdown: ['select', 'combobox'],
+    autocomplete: ['combobox'],
+    typeahead: ['combobox'],
+    modal: ['dialog'],
+    popup: ['dialog', 'popover'],
+    snackbar: ['toast'],
+    hamburger: ['sidenav', 'drawer'],
+  };
+  const componentText = (s) => {
+    const a11y = s.a11y || {};
+    return [
+      s.name, s.description, s.ai && s.ai.whenToUse, s.ai && s.ai.whenNotToUse,
+      ...((s.ai && s.ai.usageHints) || []), ...((s.ai && s.ai.commonMistakes) || []),
+      ...((s.doDont && s.doDont.do) || []), ...((s.doDont && s.doDont.dont) || []), ...(s.related || []),
+      a11y.pattern, a11y.minTarget, ...(a11y.roles || []), ...(a11y.aria || []), ...(a11y.notes || []), ...(a11y.wcag || []),
+      ...(s.keyboard || []).flatMap((k) => [k.keys, k.action]),
+      ...(s.events || []).map((e) => e.name),
+      ...(s.anatomy || []).flatMap((a) => [a.part, a.selector]),
+      ...(s.states || []).map((x) => x.name),
+      Object.keys(s.variants || {}),
+      ...((s.api && s.api.attributes) || []), ...((s.api && s.api.methods) || []), ...((s.api && s.api.cssHooks) || []),
+    ].filter(Boolean).join(' ').toLowerCase();
+  };
   const searchDocs = [];
   for (const s of D.specs) {
     searchDocs.push({
       kind: s.type === 'foundation' ? 'page' : 'component', id: s.name, title: titleCase(s.name),
       description: s.description || (s.ai && s.ai.whenToUse) || '',
+      groupLabel: groupLabels.get(s.group) || '',
       route: `${SITE_URL}/#c/${s.name}`,
-      text: [s.name, s.description, s.ai && s.ai.whenToUse, s.ai && s.ai.whenNotToUse, ...((s.ai && s.ai.usageHints) || []), ...((s.doDont && s.doDont.do) || []), ...((s.doDont && s.doDont.dont) || []), ...(s.related || [])].join(' ').toLowerCase(),
+      text: componentText(s),
     });
   }
   for (const p of pages) searchDocs.push({ kind: 'page', id: p.id, title: p.title, description: p.lead || '', route: `${SITE_URL}/#${p.id}`, text: [p.id, p.title, p.lead].join(' ').toLowerCase() });
   (D.guides.rules || []).forEach((r, i) => searchDocs.push({ kind: 'rule', id: `rule-${i + 1}`, title: `Rule ${i + 1}`, description: r, route: `${SITE_URL}/#accessibility`, text: String(r).toLowerCase() }));
+  (D.guides.accessibility || []).forEach((r, i) => searchDocs.push({ kind: 'rule', id: `accessibility-${i + 1}`, title: r.title || `Accessibility ${i + 1}`, description: r.text || '', route: `${SITE_URL}/#accessibility`, text: [r.title, r.text].join(' ').toLowerCase() }));
   for (const t of allTokens) searchDocs.push({ kind: 'token', id: t.cssVar || t.path, title: t.cssVar || t.path, description: t.description, route: null, text: [t.cssVar, t.path, t.type, t.description].filter(Boolean).join(' ').toLowerCase() });
 
-  function scoreDoc(doc, words) {
+  // 2 = the query word is a whole word in the text (a plural s counts), 1 = it is the start of a longer word, 0 = no match.
+  // Substrings inside a longer word do not count: "aria" does not match "variable", "form" does not match "format".
+  function hitIn(hay, w) {
+    if (!hay || !w) return 0;
+    let i = 0, prefix = false;
+    while ((i = hay.indexOf(w, i)) >= 0) {
+      const before = i === 0 ? '' : hay[i - 1];
+      if (!before || !/[a-z0-9]/.test(before)) {
+        const after = hay[i + w.length] || '';
+        const plural = after === 's' && (!hay[i + w.length + 1] || !/[a-z0-9]/.test(hay[i + w.length + 1]));
+        if (!after || !/[a-z0-9]/.test(after) || plural) return 2;
+        if (w.length >= 3) prefix = true;
+      }
+      i += 1;
+    }
+    return prefix ? 1 : 0;
+  }
+
+  const squash = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  function scoreDoc(doc, groups, phrase) {
     let score = 0, all = true;
     const title = String(doc.title || '').toLowerCase();
     const id = String(doc.id || '').toLowerCase();
     const desc = String(doc.description || '').toLowerCase();
-    for (const w of words) {
-      let hit = 0;
-      if (title === w || id === w) hit += 60;
-      else if (title.startsWith(w) || id.startsWith(w)) hit += 28;
-      else if (title.includes(w) || id.includes(w)) hit += 18;
-      if (desc.includes(w)) hit += 8;
-      if (doc.text.includes(w)) hit += 2;
-      if (!hit) all = false;
-      score += hit;
+    const text = String(doc.text || '').toLowerCase();
+    const groupLabel = String(doc.groupLabel || '').toLowerCase();
+    if (phrase && (title.replace(/[^a-z0-9]+/g, ' ').trim() === phrase || id.replace(/[^a-z0-9]+/g, ' ').trim() === phrase)) score += 45;
+    for (const group of groups) {
+      let best = 0;
+      for (const w of group) {
+        let hit = 0;
+        const th = hitIn(title, w), ih = hitIn(id, w), dh = hitIn(desc, w), xh = hitIn(text, w);
+        if (title === w || id === w || (w.length >= 4 && (squash(title) === squash(w) || squash(id) === squash(w)))) hit += 60;
+        else if (th === 2 || ih === 2) hit += 28;
+        else if (th === 1 || ih === 1) hit += 6;
+        if (dh === 2) hit += 8; else if (dh === 1) hit += 2;
+        if (groupLabel && hitIn(groupLabel, w)) hit += 8;
+        if (xh === 2) hit += 2; else if (xh === 1) hit += 1;
+        if (hit > best) best = hit;
+      }
+      if (!best) all = false;
+      score += best;
     }
+    if (score > 0) score += doc.kind === 'component' || doc.kind === 'page' ? 6 : doc.kind === 'rule' ? 2 : 0;
     return all ? score + 20 : (score > 0 && !all ? score : 0);
   }
 
@@ -461,10 +517,12 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     if (!query) throw new McpToolError('query is required');
     const kind = args.kind || 'all';
     const limit = Math.min(100, Math.max(1, Number(args.limit) || 20));
-    const words = query.split(/\s+/).filter(Boolean);
+    const phrase = query.replace(/[^a-z0-9]+/g, ' ').trim();
+    const words = phrase.split(/\s+/).filter(Boolean);
+    const groups = words.map((w) => [w, ...(w.length > 3 && w.endsWith('s') ? [w.slice(0, -1)] : []), ...(SEARCH_ALIASES[w] || [])]);
     let pool = searchDocs.filter((d) => kind === 'all' || d.kind === kind);
-    let scored = pool.map((d) => ({ d, s: scoreDoc(d, words) })).filter((x) => x.s > 0);
-    if (!scored.length && words.length > 1) scored = pool.map((d) => ({ d, s: words.reduce((a, w) => a + (d.text.includes(w) ? (String(d.title).toLowerCase().includes(w) ? 18 : 2) : 0), 0) })).filter((x) => x.s > 0);
+    let scored = pool.map((d) => ({ d, s: scoreDoc(d, groups, phrase) })).filter((x) => x.s > 0);
+    if (!scored.length && groups.length > 1) scored = pool.map((d) => ({ d, s: groups.reduce((a, g) => a + Math.max(0, ...g.map((w) => scoreDoc(d, [[w]]) - 20)), 0) })).filter((x) => x.s > 0);
     scored.sort((a, b) => b.s - a.s || a.d.kind.localeCompare(b.d.kind) || String(a.d.id).localeCompare(String(b.d.id)));
     return {
       query, kind, total: scored.length,

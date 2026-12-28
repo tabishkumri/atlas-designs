@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "breadcrumb",
- "atlas": "3.13",
+ "atlas": "3.14",
  "status": "stable",
  "root": {
   "selector": ".atlas-breadcrumb",
