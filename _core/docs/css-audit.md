@@ -1,4 +1,6 @@
-# Atlas Design 3.17 CSS3 audit
+# Atlas Design 3.18 CSS3 audit
+
+**3.18:** no component CSS or token change. The MCP server's atlas_search round 5: a query naming a component group (login form) returns a group row at the top of results with the group's component count and its next atlas_list_components call, a named component (search form) still leads; misspelled words are corrected to the closest component or page word (buton, dilog, text feild, datpicker); 'how many components' answers with the registry counts; '<name> page' questions point at atlas_scaffold_page; the word 'components' no longer floods results with component tokens; atlas_list_components query matches whole words. atlas_get_component accepts names (array, up to 20) for a multi-component read. mcp-proof 119 checks.
 
 **3.17:** no component CSS or token change. The MCP server's atlas_search round 4: group pointers count only components and name the group's foundations (forms 43, overlays 42, data 31 components + 2 foundations); meta questions get a direct hint — MCP or client setup answers with the overview and the server entry path (_core/mcp/server.mjs, stdio, zero dependencies), version and changelog questions state the version, page-building questions point at atlas_scaffold_page, validation questions at atlas_validate_html, list-all questions at atlas_list_components, tool questions at atlas_info, and dos and don'ts questions at the component doDont guidance. mcp-proof 106 checks.
 

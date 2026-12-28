@@ -140,7 +140,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'atlas_search',
-    description: 'Search Atlas Design components, tokens, rules and guides by words or a plain question ("how do I install atlas", "show a sidebar"). Ignores filler words and generic verbs, matches whole words and their prefixes, expands common aliases (a11y, dropdown, modal, sidebar, dark mode, accessible, script tag, install) and ranks name matches first. Returns ranked matches with the tool to call next, the matching component groups when a word names one, and a hint when the question is about getting started or tokens, names a component group, or has no matches.',
+    description: 'Search Atlas Design components, tokens, rules and guides by words or a plain question ("how do I install atlas", "show a sidebar"). Ignores filler words and generic verbs, matches whole words and their prefixes, corrects a misspelled word to the closest component or page name (buton, datpicker), expands common aliases (a11y, dropdown, modal, sidebar, dark mode, accessible, script tag, install) and ranks name matches first. Returns ranked matches with the tool to call next, a group row (kind "group") when a word names a component group, and a hint when the question is about getting started, counts, tokens, page building, names a component group, or has no matches.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -167,13 +167,14 @@ export const MCP_TOOLS = [
   },
   {
     name: 'atlas_get_component',
-    description: 'Read one Atlas component in full: description, do\'s and don\'ts, AI usage hints, anatomy, variants, states, accessibility, keyboard, events, tokens, every example and the full machine contract.',
+    description: 'Read one Atlas component in full: description, do\'s and don\'ts, AI usage hints, anatomy, variants, states, accessibility, keyboard, events, tokens, every example and the full machine contract. Pass name for one component, or names (up to 20) to read several in one call; an unknown name in names comes back as an entry with its error instead of failing the batch.',
     inputSchema: {
       type: 'object',
       properties: {
         name: { type: 'string', description: 'Component name, such as button, text-field or date-picker.' },
+        names: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 20, description: 'Several component names to read in one call (up to 20).' },
       },
-      required: ['name'],
+      anyOf: [{ required: ['name'] }, { required: ['names'] }],
       additionalProperties: false,
     },
   },
@@ -470,7 +471,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     cdn: ['overview'],
   };
   // Function words carry no subject: dropped when the query has other words, so "how do I add atlas to my project" searches "add atlas project".
-  const STOPWORDS = new Set(['a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'been', 'am', 'i', 'me', 'my', 'we', 'our', 'you', 'your', 'it', 'its', 'this', 'that', 'these', 'those', 'how', 'what', 'when', 'where', 'which', 'who', 'why', 'to', 'do', 'does', 'did', 'can', 'could', 'should', 'would', 'will', 'of', 'for', 'in', 'on', 'at', 'by', 'with', 'and', 'or', 'from', 'as', 'about', 'into', 'vs', 'versus', 'please', 'some', 'any', 'there', 'here', 'if', 'then', 'so', 'not', 'no', 'build', 'make', 'create', 'creating', 'render', 'get', 'getting', 'want', 'need', 'put', 'give', 'use', 'using']);
+  const STOPWORDS = new Set(['a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'been', 'am', 'i', 'me', 'my', 'we', 'our', 'you', 'your', 'it', 'its', 'this', 'that', 'these', 'those', 'how', 'what', 'when', 'where', 'which', 'who', 'why', 'to', 'do', 'does', 'did', 'can', 'could', 'should', 'would', 'will', 'of', 'for', 'in', 'on', 'at', 'by', 'with', 'and', 'or', 'from', 'as', 'about', 'into', 'vs', 'versus', 'please', 'some', 'any', 'there', 'here', 'if', 'then', 'so', 'not', 'no', 'build', 'make', 'create', 'creating', 'render', 'get', 'getting', 'want', 'need', 'put', 'give', 'use', 'using', 'many', 'page', 'pages']);
   const componentText = (s) => {
     const a11y = s.a11y || {};
     return [
@@ -520,6 +521,33 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
   }
 
   const squash = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  // Typo tolerance: a word matching nothing is corrected to the closest component or page word
+  // (buton -> button, datpicker -> datepicker, feild -> field).
+  const FUZZY_WORDS = (() => {
+    const set = new Set();
+    for (const s of D.specs) { if (squash(s.name).length >= 4) set.add(squash(s.name)); for (const part of String(s.name).split('-')) if (part.length >= 3) set.add(part.toLowerCase()); }
+    for (const pg of pages) { if (squash(pg.id).length >= 4) set.add(squash(pg.id)); for (const part of String(pg.id).split('-')) if (part.length >= 3) set.add(part.toLowerCase()); }
+    return [...set];
+  })();
+  function isTransposition(a, b) {
+    if (a.length !== b.length) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    if (i >= a.length - 1) return false;
+    return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+  }
+  function nearWord(a, b) {
+    const x = String(a || '').toLowerCase(), y = String(b || '').toLowerCase();
+    if (!x || !y) return false;
+    if (x === y || squash(x) === squash(y)) return true;
+    const d = editDistance(x, y);
+    if (d <= 1) return true;
+    if (Math.min(x.length, y.length) >= 8 && d === 2) return true;
+    if (d === 2 && isTransposition(x, y)) return true;
+    const sx = squash(x), sy = squash(y);
+    if ((sx !== x || sy !== y) && Math.min(sx.length, sy.length) >= 5 && editDistance(sx, sy) <= 1) return true;
+    return false;
+  }
   function scoreDoc(doc, groups, phrase) {
     let score = 0, all = true;
     const title = String(doc.title || '').toLowerCase();
@@ -531,6 +559,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     for (const group of groups) {
       let best = 0;
       for (const w of group) {
+        if (doc.kind === 'token' && (w === 'component' || w === 'components')) { all = false; continue; }
         let hit = 0;
         const th = hitIn(title, w), ih = hitIn(id, w), dh = hitIn(desc, w), xh = hitIn(text, w);
         if (title === w || id === w || (w.length >= 4 && (squash(title) === squash(w) || squash(id) === squash(w)))) hit += 60;
@@ -570,7 +599,25 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     const phrase = query.replace(/[^a-z0-9]+/g, ' ').trim();
     const rawWords = phrase.split(/\s+/).filter(Boolean);
     const contentWords = rawWords.filter((w) => !STOPWORDS.has(w));
-    const words = contentWords.length ? contentWords : rawWords;
+    const words0 = contentWords.length ? contentWords : rawWords;
+    const pool = searchDocs.filter((d) => kind === 'all' || d.kind === kind);
+    const wordForms = (w) => [w, ...(w.length > 3 && w.endsWith('s') ? [w.slice(0, -1)] : [])];
+    const anyHit = (w) => pool.some((d) => {
+      const title = String(d.title || '').toLowerCase(), id = String(d.id || '').toLowerCase(), desc = String(d.description || '').toLowerCase(), text = String(d.text || '').toLowerCase();
+      return wordForms(w).some((x) => hitIn(title, x) || hitIn(id, x) || hitIn(desc, x) || hitIn(text, x));
+    });
+    const corrections = [];
+    const words = words0.map((w) => {
+      if (w.length < 4 || SEARCH_ALIASES[w] || anyHit(w)) return w;
+      let best = null;
+      for (const v of FUZZY_WORDS) {
+        if (!nearWord(w, v)) continue;
+        const d = editDistance(squash(w), squash(v));
+        if (!best || d < best.d || (d === best.d && v.length < best.v.length)) best = { v, d };
+      }
+      if (best) { corrections.push(w + ' -> ' + best.v); return best.v; }
+      return w;
+    });
     const groups = words.map((w) => [w, ...(w.length > 3 && w.endsWith('s') ? [w.slice(0, -1)] : []), ...(SEARCH_ALIASES[w] || [])]);
     const ask = (re) => re.test(query) || re.test(phrase);
     const mcpAsk = (kind === 'all' || kind === 'page') && ask(/\b(mcp|model context protocol|claude|cursor|windsurf|cline)\b/);
@@ -580,6 +627,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     const validateAsk = ask(/\bvalidate(_html)?\b|\bcheck (my|this|the) (html|markup)\b|\bis (this|my) (html|markup) valid\b/);
     const listAsk = ask(/\ball (components|specs)\b|\blist (all )?(the )?components\b|\bcomponent list\b|\bwhich components\b|\bwhat components\b/);
     const infoAsk = ask(/\batlas info\b|\b(what|which) tools\b|\bwhat can you (do|build)\b|\byour tools\b/);
+    const countAsk = /\bhow many\b/.test(phrase) && /\b(components?|specs?|foundations?|tokens?|rules?|contracts?|prompts?|enhancers?)\b/.test(phrase);
     const starter = (kind === 'all' || kind === 'page') && (/\b(install|set ?up|quick ?start|getting started|get started|stylesheet|css file|script tag|cdn|documentation)\b/.test(phrase)
       || (/\batlas\b/.test(phrase) && /\b(add|use|using|start|project|import|include|link|css|what|about|overview|introduction|download|who)\b/.test(phrase)));
     const tokenAsk = /\b(tokens?|variables?|vars?)\b/.test(phrase);
@@ -590,9 +638,10 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
         const foundationCount = inGroup.length - componentCount;
         return { id, label, components: componentCount, ...(foundationCount ? { foundations: foundationCount } : {}), total: inGroup.length, next: `atlas_list_components({ group: "${id}" })` };
       });
-    let pool = searchDocs.filter((d) => kind === 'all' || d.kind === kind);
-    let scored = pool.map((d) => ({ d, s: scoreDoc(d, groups, phrase) })).filter((x) => x.s > 0);
+    const searchPhrase = corrections.length ? words.join(' ') : phrase;
+    let scored = pool.map((d) => ({ d, s: scoreDoc(d, groups, searchPhrase) })).filter((x) => x.s > 0);
     if (!scored.length && groups.length > 1) scored = pool.map((d) => ({ d, s: groups.reduce((a, g) => a + Math.max(0, ...g.map((w) => scoreDoc(d, [[w]]) - 20)), 0) })).filter((x) => x.s > 0);
+    if (countAsk && words.length === 1) scored = scored.filter((x) => x.d.kind !== 'token');
     if (starter || mcpAsk) {
       const top = scored.reduce((m, x) => Math.max(m, x.s), 0) + 50;
       const ov = scored.find((x) => x.d.kind === 'page' && x.d.id === 'overview');
@@ -600,25 +649,44 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       else if (kind === 'all' || kind === 'page') scored.push({ d: searchDocs.find((d) => d.kind === 'page' && d.id === 'overview'), s: top });
     }
     scored.sort((a, b) => b.s - a.s || a.d.kind.localeCompare(b.d.kind) || String(a.d.id).localeCompare(String(b.d.id)));
-    const out = {
-      query, kind, total: scored.length,
-      results: scored.slice(0, limit).map(({ d, s }) => ({
-        kind: d.kind, id: d.id, title: d.title, description: cut(d.description, 260), route: d.route || undefined, score: s,
-        next: d.kind === 'component' ? `atlas_get_component({ name: "${d.id}" })` : d.kind === 'token' ? `atlas_get_token({ name: "${d.id}" })` : d.kind === 'page' ? `atlas_get_foundation({ name: "${d.id}" })` : 'atlas_get_rules',
-      })),
-    };
+    const topScore = scored.length ? scored[0].s : 0;
+    const rows = scored.slice(0, limit).map(({ d, s }) => ({
+      kind: d.kind, id: d.id, title: d.title, description: cut(d.description, 260), route: d.route || undefined, score: s,
+      next: d.kind === 'component' ? `atlas_get_component({ name: "${d.id}" })` : d.kind === 'token' ? `atlas_get_token({ name: "${d.id}" })` : d.kind === 'page' ? `atlas_get_foundation({ name: "${d.id}" })` : 'atlas_get_rules',
+    }));
+    // A query that names a component group ("login form") gets a group row with its own next call,
+    // ahead of arbitrary group members when nothing else matches the query's title.
+    if (groupHits.length) {
+      const gScore = topScore >= 40 ? 45 : Math.max(50, topScore + 6);
+      for (const g of groupHits) rows.push({
+        kind: 'group', id: g.id, title: g.label + ' group',
+        description: `${g.components} components${g.foundations ? ` and ${g.foundations} foundations` : ''} in the ${g.label} group.`,
+        score: gScore, next: g.next,
+      });
+      rows.sort((a, b) => b.score - a.score || String(a.kind).localeCompare(String(b.kind)) || String(a.id).localeCompare(String(b.id)));
+    }
+    const out = { query, kind, total: scored.length + groupHits.length, results: rows.slice(0, limit) };
     if (groupHits.length) out.groups = groupHits;
+    const counts = D.registry.counts;
+    const pageAsk = /\b(page|screen|view)\b/.test(phrase) && topScore < 40;
     if (mcpAsk) out.hint = `The MCP server ships in the kit at _core/mcp/server.mjs (stdio, zero dependencies): register it in any MCP client with command "node" and args ["<atlas-design>/_core/mcp/server.mjs"]. Its manifest is _core/mcp/manifest.json; atlas_info lists its ${MCP_TOOLS.length} tools and workflow, and the overview page documents it under Build with AI agents.`;
     else if (versionAsk) out.hint = `Atlas Design is at version ${version}. Call atlas_info for counts, assets, tools and workflow; the release history is on ${SITE_URL}/.`;
     else if (starter) out.hint = STARTER_HINT;
+    else if (countAsk) out.hint = `Atlas Design ships ${counts.component} components and ${counts.foundation} foundations (${counts.total} specs), ${counts.primitiveTokens} primitive, ${counts.semanticTokens} semantic and ${counts.componentTokens} component tokens, ${counts.contracts} contracts and ${MCP_PROMPTS.length} prompts. Call atlas_info for counts, assets and workflow; atlas_list_components lists every component.`;
     else if (tokenAsk) out.hint = 'Tokens: atlas_list_tokens({ query: "..." }) lists them with CSS variables, or atlas_get_token({ name }) reads one; the token foundations are scales (primitive), colors (semantic) and each foundation page lists its own tokens.';
     else if (groupHits.length) out.hint = `The query names the ${groupHits[0].label} group: call atlas_list_components({ group: "${groupHits[0].id}" }) for its ${groupHits[0].components} components${groupHits[0].foundations ? ` and ${groupHits[0].foundations} foundations` : ''}.`;
     else if (validateAsk) out.hint = 'To check markup, call atlas_validate_html({ html }): it validates Atlas class names, data-* values, required slots, ARIA and every component contract (pass demoHandlers: true to accept inline demo handlers).';
     else if (scaffoldAsk) out.hint = 'To build a whole page, call atlas_scaffold_page({ components: ["page-header", "text-field", "button"], title }): it returns a complete, validated page with the three assets, theme and density set; atlas_validate_html checks your own markup.';
+    else if (pageAsk) out.hint = 'Atlas ships components, not page templates: call atlas_scaffold_page({ components: ["page-header", ...] }) with the components the page needs, or atlas_list_components({ group }) to pick them from "forms", "overlays" or "data".';
     else if (listAsk) out.hint = 'Call atlas_list_components for every specification (116 components and 2 foundations), or pass a group: "forms", "overlays" or "data".';
     else if (infoAsk) out.hint = 'Call atlas_info for the version, counts, asset paths, tool list and workflow; atlas_list_components lists every component.';
     else if (doDontAsk) out.hint = "Every component spec carries do and don't guidance: call atlas_get_component({ name }) and read its doDont fields.";
-    else if (!scored.length) out.hint = 'No matches. Call atlas_info for the overview and assets, atlas_list_components for every component, or atlas_get_rules for the rules and workflow.';
+    else if (corrections.length) out.hint = `No exact match for ${corrections.join(', ')}: searched the closest Atlas name instead. Call atlas_list_components for every exact component name.`;
+    else if (!scored.length) {
+      const phraseSlug = phrase.replace(/\s+/g, '-');
+      const near = D.specs.map((s) => s.name).filter((n) => nearWord(phraseSlug, n) || nearWord(squash(phrase), squash(n))).slice(0, 5);
+      out.hint = 'No matches. ' + (near.length ? `Did you mean: ${near.join(', ')}? ` : '') + 'Call atlas_info for the overview and assets, atlas_list_components for every component, or atlas_get_rules for the rules and workflow.';
+    }
     return out;
   }
 
@@ -629,7 +697,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     const list = D.specs.filter((s) => {
       if (type && s.type !== type) return false;
       if (group && String(s.group).toLowerCase() !== group && String(groupLabels.get(s.group) || '').toLowerCase() !== group) return false;
-      if (q.length) { const text = [s.name, s.description, s.ai && s.ai.whenToUse].join(' ').toLowerCase(); if (!q.every((w) => text.includes(w))) return false; }
+      if (q.length) { const text = [s.name, s.description, s.ai && s.ai.whenToUse].join(' ').toLowerCase(); if (!q.every((w) => hitIn(text, w) > 0)) return false; }
       return true;
     });
     return {
@@ -656,9 +724,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     throw new McpToolError(`Unknown component "${raw}".${near.length ? ` Did you mean: ${near.join(', ')}?` : ' Call atlas_list_components to see every component.'}`);
   }
 
-  function getComponent(args) {
-    if (!args || !args.name) throw new McpToolError('name is required');
-    const s = resolveSpecName(args.name);
+  function readComponent(s) {
     const contract = contracts[s.name] || null;
     return {
       name: s.name, title: titleCase(s.name), status: s.status, since: s.since, type: s.type, group: s.group, groupLabel: groupLabels.get(s.group) || s.group,
@@ -673,6 +739,22 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       contract: contract ? { $contract: contract.$contract, version: contract.version, status: contract.status, root: contract.root, props: contract.props, slots: contract.slots, states: contract.states, a11y: contract.a11y, events: contract.events, ai: contract.ai, examples: contract.examples } : null,
       live: `${SITE_URL}/#c/${s.name}`, contractFile: `_core/contracts/${s.name}.json`,
     };
+  }
+
+  function getComponent(args) {
+    const hasName = args && typeof args.name === 'string' && args.name.trim();
+    const hasNames = args && Array.isArray(args.names) && args.names.length;
+    if (!hasName && !hasNames) throw new McpToolError('name is required (or names, an array of component names).');
+    if (hasName && hasNames) throw new McpToolError('Pass name or names, not both.');
+    if (hasNames) {
+      const out = [];
+      for (const n of args.names) {
+        try { out.push(readComponent(resolveSpecName(n))); }
+        catch (e) { if (e instanceof McpToolError) out.push({ name: String(n), error: e.message }); else throw e; }
+      }
+      return { count: out.length, components: out };
+    }
+    return readComponent(resolveSpecName(args.name));
   }
 
   function tokenSummary(t) {
@@ -872,6 +954,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
         if (!Array.isArray(val)) throw new McpToolError(`${key} for ${tool.name} must be an array.`);
         if (spec.items && spec.items.type === 'string' && val.some((v) => typeof v !== 'string')) throw new McpToolError(`${key} for ${tool.name} must be an array of strings.`);
         if (spec.minItems !== undefined && val.length < spec.minItems) throw new McpToolError(`${key} for ${tool.name} needs at least ${spec.minItems} item${spec.minItems === 1 ? '' : 's'}.`);
+        if (spec.maxItems !== undefined && val.length > spec.maxItems) throw new McpToolError(`${key} for ${tool.name} takes at most ${spec.maxItems} items.`);
       }
       if (spec.enum && !spec.enum.includes(val)) throw new McpToolError(`${key} for ${tool.name} must be one of: ${spec.enum.join(', ')}. Got "${val}".`);
       if (typeof val === 'number') {

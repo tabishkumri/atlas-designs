@@ -240,6 +240,33 @@ try {
   ok(/doDont/.test(sDos.hint || ''), "atlas_search answers dos and don'ts with the component doDont guidance", sDos.hint);
   const sData = textOf(await callTool('atlas_search', { query: 'sparkline data', limit: 3 }));
   ok(Array.isArray(sData.groups) && sData.groups.some((g) => g.id === 'data' && g.components === 31 && g.foundations === 2 && /31 components and 2 foundations/.test(sData.hint || '')), 'atlas_search counts only components in a group and names its foundations', JSON.stringify({ g: sData.groups, h: sData.hint }));
+  // 3.18: group result rows, page and count hints, typo correction, multi-component get
+  const sGroupRow = textOf(await callTool('atlas_search', { query: 'login form', limit: 3 }));
+  ok(sGroupRow.results[0] && sGroupRow.results[0].kind === 'group' && sGroupRow.results[0].id === 'forms' && /atlas_list_components/.test(sGroupRow.results[0].next || '') && /43 components/.test(sGroupRow.results[0].description || ''), 'atlas_search leads a group-named query with a group row that has its own next call', JSON.stringify(sGroupRow.results.slice(0, 2)));
+  const sSearchForm = textOf(await callTool('atlas_search', { query: 'search form', limit: 3 }));
+  ok(sSearchForm.results[0] && sSearchForm.results[0].kind === 'component' && sSearchForm.results[0].id === 'search-field' && sSearchForm.results.some((r) => r.kind === 'group' && r.id === 'forms'), 'atlas_search keeps a named component ahead of the group row and still lists the group', JSON.stringify(sSearchForm.results.slice(0, 3).map((r) => r.kind + ':' + r.id)));
+  const sPage = textOf(await callTool('atlas_search', { query: 'login page', limit: 3 }));
+  ok(/atlas_scaffold_page/.test(sPage.hint || '') && /not page templates/.test(sPage.hint || ''), 'atlas_search answers a <name> page query with the scaffold pointer', sPage.hint);
+  const sCount = textOf(await callTool('atlas_search', { query: 'how many components', limit: 3 }));
+  ok(/116 components and 2 foundations/.test(sCount.hint || '') && sCount.results.every((r) => r.kind !== 'token'), 'atlas_search answers how many components with the counts and no token noise', JSON.stringify({ hint: sCount.hint, kinds: sCount.results.map((r) => r.kind) }));
+  const sTypo = textOf(await callTool('atlas_search', { query: 'buton', limit: 3 }));
+  ok(sTypo.results[0] && sTypo.results[0].id === 'button' && /buton -> button/.test(sTypo.hint || ''), 'atlas_search corrects a misspelled component word', JSON.stringify({ top: sTypo.results[0] && sTypo.results[0].id, hint: sTypo.hint }));
+  const sTypo2 = textOf(await callTool('atlas_search', { query: 'text feild', limit: 3 }));
+  ok(sTypo2.results[0] && sTypo2.results[0].id === 'text-field', 'atlas_search corrects a misspelled compound query to its component', JSON.stringify(sTypo2.results.slice(0, 1)));
+  const sTypo3 = textOf(await callTool('atlas_search', { query: 'datpicker', limit: 3 }));
+  ok(sTypo3.results[0] && sTypo3.results[0].id === 'date-picker', 'atlas_search corrects a squashed misspelled component name', JSON.stringify(sTypo3.results.slice(0, 1)));
+  const sCompsOnly = textOf(await callTool('atlas_search', { query: 'components', limit: 5 }));
+  ok(sCompsOnly.results.every((r) => r.kind !== 'token'), 'atlas_search does not flood a components query with component tokens', JSON.stringify(sCompsOnly.results.map((r) => r.kind)));
+  const batch = textOf(await callTool('atlas_get_component', { names: ['button', 'Text Field'] }));
+  ok(batch.count === 2 && batch.components[0].name === 'button' && batch.components[1].name === 'text-field' && batch.components[1].examples.length > 0, 'atlas_get_component reads several components in one call (names)', JSON.stringify(batch.components.map((c) => c.name)));
+  const batchMixed = textOf(await callTool('atlas_get_component', { names: ['button', 'not-a-component'] }));
+  ok(batchMixed.count === 2 && batchMixed.components[0].name === 'button' && /Unknown component/.test(batchMixed.components[1].error || ''), 'atlas_get_component names reports an unknown name as an entry with its error', JSON.stringify(batchMixed.components[1]));
+  const batchBoth = await callTool('atlas_get_component', { name: 'button', names: ['button'] });
+  ok(batchBoth.isError === true && /not both/.test(batchBoth.content[0].text), 'atlas_get_component rejects name and names together');
+  const batchTooMany = await callTool('atlas_get_component', { names: Array.from({ length: 21 }, () => 'button') });
+  ok(batchTooMany.isError === true && /at most 20/.test(batchTooMany.content[0].text), 'atlas_get_component names caps a batch at 20');
+  const lcSub = textOf(await callTool('atlas_list_components', { query: 'orm' }));
+  ok(lcSub.total === 0, 'atlas_list_components query matches whole words, not substrings inside words', String(lcSub.total));
   // 4. resources and prompts
   const rl = await request('resources/list');
   const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "load-more",
- "atlas": "3.17",
+ "atlas": "3.18",
  "status": "stable",
  "root": {
   "selector": ".atlas-load-more",

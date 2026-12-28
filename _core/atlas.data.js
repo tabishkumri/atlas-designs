@@ -38435,6 +38435,11 @@ window.ATLAS_DATA = {
    "version": "3.17",
    "date": "2026-12-29",
    "summary": "Atlas Design 3.17: the MCP server's atlas_search round 4. Group pointers count only components and name the group's foundations (forms 43, overlays 42, data 31 components + 2 foundations). Meta questions get a direct answer and hint: an MCP or client-config question leads with the overview and the server entry path (_core/mcp/server.mjs, stdio, zero dependencies) with the manifest and tool count; a version or changelog question states the version; page-building questions point at atlas_scaffold_page, validation questions at atlas_validate_html, list-all questions at atlas_list_components, tool questions at atlas_info, and dos and don'ts questions at the component doDont guidance. mcp-proof 106 checks (8 new guards). No component CSS, tokens or contracts changed."
+  },
+  {
+   "version": "3.18",
+   "date": "2026-12-29",
+   "summary": "Atlas Design 3.18: the MCP server's atlas_search answers like a colleague and atlas_get_component reads several components at once. A query that names a component group (login form, contact form) now returns a group row at the top of results with the group's component count and its own next call, ahead of arbitrary group members; a named component (search form) still leads. Misspelled words are corrected to the closest component or page word (buton, dilog, text feild, datpicker), 'how many components' answers with the registry counts and no token noise, 'login page' style questions point at atlas_scaffold_page, the word 'components' no longer floods results with component tokens, and atlas_list_components matches whole words. atlas_get_component takes names (an array, up to 20) to read several components in one call; an unknown name comes back as an entry with its error instead of failing the batch. mcp-proof 119 checks (13 new guards). No component CSS, tokens or contracts changed."
   }
  ],
  "colorPalettes": {
