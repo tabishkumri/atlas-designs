@@ -535,7 +535,7 @@
      rest; rows are tighter so Foundation pages stay short on phones. */
   @media (max-width: 640px) {
     .ds-main .atlas-table-wrap[data-rows-collapsed] tbody tr:nth-child(n+7) { display: none; }
-    .ds-main :is(td, th) { padding-inline: var(--atlas-density-space-px8); }
+    .ds-main .atlas-table :is(td, th) { padding-inline: var(--atlas-density-space-px8); }
     .ds-main .atlas-table[data-size="sm"] :is(th, td) { block-size: auto; padding-block: var(--atlas-density-space-px2); }
     .ds-main .atlas-table-wrap:has(td .ds-nowrap) > table { min-inline-size: 62rem; }
     .ds-main .atlas-table .ds-token-demo { white-space: nowrap; }
