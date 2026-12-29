@@ -1,0 +1,192 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "card",
+  "version": "1.0.0",
+  "atlas": "3.22",
+  "status": "stable",
+  "description": "Surface that groups related content with at most one primary action. Variants outlined, raised, filled, inverse, accent (brand wash) and ghost (no fill or shadow); padding 0, 2, 6 or 8; horizontal or vertical. The title link, or one control in the action row, can open the whole card when data-interactive is set.",
+  "root": {
+    "selector": ".atlas-card",
+    "el": [
+      "article",
+      "div",
+      "section"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "outlined",
+        "raised",
+        "filled",
+        "inverse",
+        "accent",
+        "ghost"
+      ]
+    },
+    "data-pad": {
+      "attr": "data-pad",
+      "type": "enum",
+      "values": [
+        "0",
+        "2",
+        "6",
+        "8"
+      ]
+    },
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
+    },
+    "data-interactive": {
+      "attr": "data-interactive",
+      "type": "boolean"
+    },
+    "data-orientation": {
+      "attr": "data-orientation",
+      "type": "string"
+    },
+    "data-span": {
+      "attr": "data-span",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-card",
+      "required": true
+    },
+    "media": {
+      "selector": ".atlas-card__media",
+      "required": false
+    },
+    "header": {
+      "selector": ".atlas-card__header",
+      "required": false
+    },
+    "title": {
+      "selector": ".atlas-card__title",
+      "required": false
+    },
+    "body": {
+      "selector": ".atlas-card__body",
+      "required": false
+    },
+    "footer": {
+      "selector": ".atlas-card__footer",
+      "required": false
+    },
+    "actions": {
+      "selector": ".atlas-card__actions",
+      "required": false
+    },
+    "subtitle": {
+      "selector": ".atlas-card__subtitle",
+      "required": false
+    },
+    "meta": {
+      "selector": ".atlas-card__meta",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    }
+  },
+  "states": {
+    "variants": {
+      "selector": "data-variant outlined (default), raised (surface-raised fill and lift), filled (sunken fill, no outline), inverse (dark surface with inverse ink), accent (brand wash and border) or ghost (no fill or shadow)"
+    },
+    "padding and orientation": {
+      "selector": "data-pad 0, 2, 6 or 8 sets the inner space; data-orientation horizontal puts the media beside the content and stacks it below the sm breakpoint"
+    },
+    "interactive": {
+      "selector": "data-interactive stretches the title link, or a lone action-row control, over the whole surface; the card stays an article and the real control keeps focus, its name and its own ring drawn on the card"
+    },
+    "hover": {
+      "selector": "an interactive card fills with the hover fill and lifts 2px when motion is allowed; on the inverse variant the hover fill and ring switch to their inverse pairs"
+    },
+    "focus-visible": {
+      "selector": "focus on the stretched control draws the focus ring on the card; the control itself keeps a transparent outline"
+    }
+  },
+  "a11y": {
+    "role": "article",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "The title link (one stop; its hit area is the whole card), then any control in __actions"
+      },
+      {
+        "keys": "Enter",
+        "action": "Follow the title link"
+      }
+    ],
+    "wcag": [
+      "1.4.11",
+      "2.4.7",
+      "2.5.8",
+      "1.4.3"
+    ],
+    "minTarget": "24px: the title link's hit area is the whole card; controls in __actions keep their own",
+    "notes": [
+      "Only the title link stretches (single tab stop)",
+      "Other controls go in __actions (positioned above the link)",
+      "Link focus ring is drawn on the card",
+      "Exposed to machines: <time datetime> in the meta row, and the title heading names the card."
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-card-surface-bg",
+    "--atlas-component-card-surface-border",
+    "--atlas-component-card-surface-elevation",
+    "--atlas-component-card-hover-bg",
+    "--atlas-component-card-inverse-bg",
+    "--atlas-component-card-inverse-text",
+    "--atlas-component-card-accent-bg",
+    "--atlas-component-card-accent-border",
+    "--atlas-component-card-border",
+    "--atlas-component-card-text",
+    "--atlas-component-card-raised-bg",
+    "--atlas-component-card-filled-bg",
+    "--atlas-component-card-text-secondary",
+    "--atlas-component-card-focus-ring",
+    "--atlas-component-card-inverse-border",
+    "--atlas-component-card-inverse-text-secondary",
+    "--atlas-component-card-inverse-hover-bg",
+    "--atlas-component-card-focus-ring-inverse"
+  ],
+  "ai": {
+    "usageHints": [
+      "Title link carries the primary action; add data-interactive when the whole surface should open it",
+      "Without data-interactive a card is a static surface and a title link stays a normal inline link",
+      "data-interactive with no title control stretches the only link or button in __actions",
+      "The meta row sits inside the header above or below the title: date, author, read time",
+      "Inverse is the emphasis variant on a dark surface in a light page; text and focus tokens flip with the theme",
+      "Machine contract: dates in the meta row sit in <time datetime>, and the title is a real heading so an agent reads the card as a titled block.",
+      "Choosing (How do I show records?): Are items visual, with images or rich summaries? → Cards in a grid (<div class=\"atlas-grid\" data-cols=\"3\">)."
+    ],
+    "whenToUse": "Group a summary with one destination. Meta is for a date or read-time line; interactive is for a card that is one target; inverse is for emphasis on a dark card.",
+    "whenNotToUse": "Tabular data: use table. Never for a card with several equal actions as one surface.",
+    "commonMistakes": [
+      "Whole card as anchor",
+      "No heading",
+      "data-interactive with two stretched targets",
+      "Inverse used for a whole grid instead of one feature card"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Outlined, raised and filled variants",
+      "html": "<div class=\"atlas-grid\" data-cols=\"3\" data-gap=\"4\">\n    <article class=\"atlas-card\" data-variant=\"outlined\" data-interactive>\n      <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23cfe3d6%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%23f2c14e%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%232f6b4a%22%2F%3E%3C%2Fsvg%3E\" alt=\"Green hills under a pale sky with a low sun\" width=\"640\" height=\"360\"></div>\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#quarterly-report\">Quarterly report</a></h3><p class=\"atlas-card__subtitle\">Updated 2 days ago</p></div>\n      <div class=\"atlas-card__body\"><p>Revenue, retention and support volume for Q3.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Published</span></div>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"raised\" data-interactive>\n      <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23d8e2f0%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%23f4a259%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%233d5a80%22%2F%3E%3C%2Fsvg%3E\" alt=\"Blue hills under a grey sky with an orange sun\" width=\"640\" height=\"360\"></div>\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#risk-review\">Risk review</a></h3><p class=\"atlas-card__subtitle\">Updated 5 days ago</p></div>\n      <div class=\"atlas-card__body\"><p>Exposure by region and the three largest open items.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>In review</span></div>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"filled\" data-interactive>\n      <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23f0e1cf%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%235b8c5a%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%238a5a2b%22%2F%3E%3C%2Fsvg%3E\" alt=\"Brown hills with a green sun\" width=\"640\" height=\"360\"></div>\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#payments-audit\">Payments audit</a></h3><p class=\"atlas-card__subtitle\">Updated last week</p></div>\n      <div class=\"atlas-card__body\"><p>Reconciliation results for November.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\">Draft</span></div>\n    </article>\n  </div>"
+    }
+  ]
+}

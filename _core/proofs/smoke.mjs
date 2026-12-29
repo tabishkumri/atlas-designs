@@ -351,12 +351,12 @@ if (head259.logo || head259.versionChip || !/ABeeZee/i.test(head259.family) || h
 }
 await page.click('#ds-search-toggle');
 await page.waitForTimeout(80);
-const opened = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, focus: document.activeElement && document.activeElement.id, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded') }));
-if (!opened.open || opened.focus !== 'ds-filter' || opened.expanded !== 'true') { failures += 1; console.log('FAIL search-toggle-open: ' + JSON.stringify(opened)); }
-await page.click('#ds-search-toggle');
+const opened = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, focus: document.activeElement && document.activeElement.id, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded'), toggleHidden: document.getElementById('ds-search-toggle').hidden, inNav: !!document.querySelector('#ds-nav #ds-search') }));
+if (!opened.open || opened.focus !== 'ds-filter' || opened.expanded !== 'true' || !opened.toggleHidden || !opened.inNav) { failures += 1; console.log('FAIL search-toggle-open: ' + JSON.stringify(opened)); }
+await page.keyboard.press('Escape');
 await page.waitForTimeout(60);
-const closed = await page.evaluate(() => ({ hidden: document.getElementById('ds-search').hidden, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded'), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
-if (!closed.hidden || closed.expanded !== 'false' || closed.overflow > 0) { failures += 1; console.log('FAIL search-toggle-close: ' + JSON.stringify(closed)); }
+const closed = await page.evaluate(() => ({ hidden: document.getElementById('ds-search').hidden, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded'), toggleBack: !document.getElementById('ds-search-toggle').hidden, focus: document.activeElement && document.activeElement.id, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+if (!closed.hidden || closed.expanded !== 'false' || !closed.toggleBack || closed.focus !== 'ds-search-toggle' || closed.overflow > 0) { failures += 1; console.log('FAIL search-toggle-close: ' + JSON.stringify(closed)); }
 // 2.65: all 116 components are in the tray, grouped into Forms, Display, Overlays, Navigation and Feedback.
 notes.length = 0;
 const trayGroups = await page.evaluate(() => [...document.querySelectorAll('[data-tray-group]')].map((b) => ({ id: b.dataset.trayGroup, label: b.textContent.trim(), pressed: b.getAttribute('aria-pressed') })));
@@ -964,7 +964,7 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
       const clear = (v) => v === 'rgba(0, 0, 0, 0)' || v === 'transparent';
       const maxH = w === 1280 ? 88 : 148;
       const minRadius = 8;
-      if (!clear(r.bg) || r.bgImg !== 'none' || clear(r.navBg) || r.navBorder < 1 || r.navRadius < minRadius || r.navPad < 2 || clear(r.togBg) || r.togBorder < 1 || r.togRadius < 8 || clear(r.curBg) || r.h > maxH || r.vis !== 4 || r.overflow > 0) hdr278.push(w + '/' + th + ':' + JSON.stringify(r));
+      if (!clear(r.bg) || r.bgImg !== 'none' || clear(r.navBg) || r.navBorder < 1 || r.navRadius < minRadius || r.navPad < 2 || !clear(r.togBg) || r.togBorder !== 0 || r.togRadius < 8 || clear(r.curBg) || r.h > maxH || r.vis !== 4 || r.overflow > 0) hdr278.push(w + '/' + th + ':' + JSON.stringify(r));
     }
   }
   if (hdr278.length) { failures += 1; console.log('FAIL header-rollback-280: ' + hdr278.join(' | ')); }
@@ -1943,6 +1943,113 @@ await page.setViewportSize({ width: 1280, height: 900 });
   if (c321.pinCss !== 200 || c321.pinJs !== 200 || !c321.pinCssSame || !c321.pinJsSame) p321.push(`version pin ${c321.version} ` + JSON.stringify({ css: c321.pinCss, js: c321.pinJs, cssSame: c321.pinCssSame, jsSame: c321.pinJsSame }));
   if (c321.oldJs !== 200 || c321.oldVersion !== '3.20') p321.push('v3.20 pin ' + JSON.stringify({ st: c321.oldJs, v: c321.oldVersion }));
   if (p321.length) { failures += 1; console.log('FAIL dist-321: ' + p321.join(' | ')); }
+}
+// 3.22: header search sits in the top menu right after Accessibility and opens the field in place
+// (5s idle collapse until typing, Escape and outside click collapse, '/' opens), and the whole page sits
+// on one solid background colour from header to footer (no header tint, gradient or glow behind the hero).
+{
+  const p322 = [];
+  const clearC = (v) => v === 'rgba(0, 0, 0, 0)' || v === 'transparent';
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const place = await page.evaluate(() => {
+    const nav = document.getElementById('ds-nav');
+    const acc = [...nav.querySelectorAll('.ds-nav-link')].find((a) => a.textContent.trim() === 'Accessibility');
+    const tog = document.getElementById('ds-search-toggle'), form = document.getElementById('ds-search'), res = document.getElementById('ds-search-results');
+    const tg = getComputedStyle(tog);
+    return {
+      inNav: !!tog.closest('#ds-nav'), afterAcc: !!(acc && (acc.compareDocumentPosition(tog) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      togBg: tg.backgroundColor, togBorder: parseFloat(tg.borderTopWidth), togRadius: parseFloat(tg.borderTopLeftRadius),
+      fieldInNav: !!form.closest('#ds-nav') && form.hidden, resPage: res.parentElement === document.body && res.hidden,
+    };
+  });
+  if (!place.inNav || !place.afterAcc || !clearC(place.togBg) || place.togBorder !== 0 || place.togRadius < 8 || !place.fieldInNav || !place.resPage) p322.push('place ' + JSON.stringify(place));
+  await page.click('#ds-search-toggle');
+  await page.waitForTimeout(100);
+  const openInPlace = await page.evaluate(() => {
+    const tog = document.getElementById('ds-search-toggle'), form = document.getElementById('ds-search');
+    const tr = tog.getBoundingClientRect();
+    return { open: !form.hidden, focus: document.activeElement && document.activeElement.id, expanded: tog.getAttribute('aria-expanded'), togHidden: tog.hidden, inNav: !!form.closest('#ds-nav'), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, inRow: (() => { const fr = form.getBoundingClientRect(), nr = document.getElementById('ds-nav').getBoundingClientRect(); return fr.top >= nr.top - 1 && fr.bottom <= nr.bottom + 1 && fr.left >= nr.left - 1 && fr.right <= nr.right + 1; })() };
+  });
+  if (!openInPlace.open || openInPlace.focus !== 'ds-filter' || openInPlace.expanded !== 'true' || !openInPlace.togHidden || !openInPlace.inNav || !openInPlace.inRow || openInPlace.overflow > 0) p322.push('open ' + JSON.stringify(openInPlace));
+  await page.waitForTimeout(5450);
+  const idle = await page.evaluate(() => ({ closed: document.getElementById('ds-search').hidden, toggleBack: !document.getElementById('ds-search-toggle').hidden, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded') }));
+  if (!idle.closed || !idle.toggleBack || idle.expanded !== 'false') p322.push('idle collapse ' + JSON.stringify(idle));
+  await page.click('#ds-search-toggle');
+  await page.waitForTimeout(80);
+  await page.type('#ds-filter', 'calendar');
+  await page.waitForTimeout(5600);
+  const typed = await page.evaluate(() => {
+    const form = document.getElementById('ds-search'), res = document.getElementById('ds-search-results'), inp = document.getElementById('ds-filter');
+    const fr = form.getBoundingClientRect(), rr = res.getBoundingClientRect();
+    return { open: !form.hidden, results: !res.hidden, value: inp.value, under: Math.abs(rr.left - fr.left) <= 8 && Math.abs(rr.top - (fr.bottom + 4)) <= 8, hrefs: res.querySelectorAll('a[href]').length };
+  });
+  if (!typed.open || !typed.results || typed.value !== 'calendar' || !typed.under || !typed.hrefs) p322.push('stays open after typing ' + JSON.stringify(typed));
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(80);
+  const esc1 = await page.evaluate(() => ({ resultsHidden: document.getElementById('ds-search-results').hidden, fieldOpen: !document.getElementById('ds-search').hidden, focus: document.activeElement && document.activeElement.id }));
+  if (!esc1.resultsHidden || !esc1.fieldOpen || esc1.focus !== 'ds-filter') p322.push('esc results ' + JSON.stringify(esc1));
+  await page.evaluate(() => { const i = document.getElementById('ds-filter'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.waitForTimeout(60);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(80);
+  const esc2 = await page.evaluate(() => ({ fieldClosed: document.getElementById('ds-search').hidden, toggleBack: !document.getElementById('ds-search-toggle').hidden, focus: document.activeElement && document.activeElement.id, value: document.getElementById('ds-filter').value }));
+  if (!esc2.fieldClosed || !esc2.toggleBack || esc2.focus !== 'ds-search-toggle' || esc2.value !== '') p322.push('esc collapse ' + JSON.stringify(esc2));
+  await page.keyboard.press('/');
+  await page.waitForTimeout(80);
+  const slash = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, focus: document.activeElement && document.activeElement.id }));
+  if (!slash.open || slash.focus !== 'ds-filter') p322.push('slash ' + JSON.stringify(slash));
+  await page.evaluate(() => document.querySelector('main').click());
+  await page.waitForTimeout(80);
+  if (!(await page.evaluate(() => document.getElementById('ds-search').hidden))) p322.push('outside click did not collapse the search');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(180);
+  const narrow322 = await page.evaluate(() => {
+    const items = [...document.querySelectorAll('#ds-nav .ds-nav-link, #ds-nav #ds-search-toggle')].map((el) => el.getBoundingClientRect());
+    const tog = document.getElementById('ds-search-toggle').getBoundingClientRect();
+    return { items: items.length, oneRow: items.length === 5 && items.every((r) => Math.abs(r.top - items[0].top) <= 1), toggle: tog.width >= 24 && tog.height >= 24, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  if (!narrow322.oneRow || !narrow322.toggle || narrow322.overflow > 0) p322.push('390 nav ' + JSON.stringify(narrow322));
+  await page.click('#ds-search-toggle');
+  await page.waitForTimeout(120);
+  const narrowOpen322 = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, w: Math.round(document.getElementById('ds-filter').getBoundingClientRect().width), focus: document.activeElement && document.activeElement.id, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+  if (!narrowOpen322.open || narrowOpen322.w < 100 || narrowOpen322.focus !== 'ds-filter' || narrowOpen322.overflow > 0) p322.push('390 open ' + JSON.stringify(narrowOpen322));
+  const solid = [];
+  for (const w of [390, 1280]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    for (const th of ['light', 'dark']) {
+      for (const route of ['overview', 'foundations']) {
+        await page.goto('about:blank');
+        await page.goto(base + '#' + route, { waitUntil: 'load' });
+        await page.waitForTimeout(160);
+        await page.evaluate((theme) => document.documentElement.setAttribute('data-theme', theme), th);
+        await page.waitForTimeout(60);
+        const bg = await page.evaluate(() => {
+          const body = getComputedStyle(document.body), before = getComputedStyle(document.body, '::before');
+          const top = document.querySelector('header.ds-top'), ct = getComputedStyle(top);
+          const hero = document.querySelector('.ds-hero'), ch = hero ? getComputedStyle(hero) : null;
+          const heroBefore = hero ? getComputedStyle(hero, '::before') : null;
+          const main = document.getElementById('ds-main'), cm = getComputedStyle(main);
+          return {
+            bodyBg: body.backgroundColor, bodyImg: body.backgroundImage, beforeBg: before.backgroundImage,
+            topBg: ct.backgroundColor, topImg: ct.backgroundImage, topBorder: ct.borderBottomWidth,
+            mainBg: cm.backgroundColor, heroBg: ch ? ch.backgroundColor : 'rgba(0, 0, 0, 0)', heroImg: ch ? ch.backgroundImage : 'none', heroBorder: ch ? ch.borderBottomWidth : '0px', heroBlur: ch ? (ch.backdropFilter || 'none') : 'none',
+            heroBefore: heroBefore ? (heroBefore.backgroundImage !== 'none' && heroBefore.content !== 'none') : false,
+          };
+        });
+        const clear = (v) => v === 'rgba(0, 0, 0, 0)' || v === 'transparent';
+        const ok = (bg.beforeBg === 'none' || clear(bg.beforeBg)) && clear(bg.topBg) && bg.topImg === 'none' && bg.topBorder === '0px' && clear(bg.mainBg) && clear(bg.heroBg) && bg.heroImg === 'none' && bg.heroBorder === '0px' && bg.heroBlur === 'none' && !bg.heroBefore;
+        if (!ok) solid.push(w + '/' + th + '/' + route + ':' + JSON.stringify(bg));
+      }
+    }
+  }
+  if (solid.length) p322.push('solid background ' + solid.join(' | '));
+  if (p322.length) { failures += 1; console.log('FAIL site-322: ' + p322.join(' | ')); }
+  await page.setViewportSize({ width: 1280, height: 900 });
 }
 await browser.close();
 server.close();

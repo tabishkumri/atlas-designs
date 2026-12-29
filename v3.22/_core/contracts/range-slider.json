@@ -1,0 +1,285 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "range-slider",
+  "version": "1.0.0",
+  "atlas": "3.22",
+  "status": "stable",
+  "description": "One or two thumb slider on a custom track: arrow, Page and Home/End keys, minimum gap, ticks, vertical, form values from native range inputs. The circular thumb matches slider at every density and size step.",
+  "root": {
+    "selector": ".atlas-range-slider",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-orientation": {
+      "attr": "data-orientation",
+      "type": "enum",
+      "values": [
+        "vertical"
+      ]
+    },
+    "data-readonly": {
+      "attr": "data-readonly",
+      "type": "boolean"
+    },
+    "data-disabled": {
+      "attr": "data-disabled",
+      "type": "boolean"
+    },
+    "data-invalid": {
+      "attr": "data-invalid",
+      "type": "boolean"
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-atlas-range-slider": {
+      "attr": "data-atlas-range-slider",
+      "type": "boolean"
+    },
+    "data-atlas-large-step": {
+      "attr": "data-atlas-large-step",
+      "type": "string"
+    },
+    "data-atlas-min-gap": {
+      "attr": "data-atlas-min-gap",
+      "type": "string"
+    },
+    "data-atlas-prefix": {
+      "attr": "data-atlas-prefix",
+      "type": "string"
+    },
+    "data-atlas-suffix": {
+      "attr": "data-atlas-suffix",
+      "type": "string"
+    },
+    "data-atlas-ticks": {
+      "attr": "data-atlas-ticks",
+      "type": "string"
+    },
+    "data-atlas-tick-labels": {
+      "attr": "data-atlas-tick-labels",
+      "type": "boolean"
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-range-slider",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "header": {
+      "selector": ".atlas-range-slider__header",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "label": {
+      "selector": ".atlas-range-slider__label",
+      "required": true,
+      "el": [
+        "span"
+      ]
+    },
+    "output": {
+      "selector": ".atlas-range-slider__output",
+      "required": false,
+      "el": [
+        "output"
+      ]
+    },
+    "control": {
+      "selector": ".atlas-range-slider__control",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "input": {
+      "selector": ".atlas-range-slider__input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    },
+    "track": {
+      "selector": ".atlas-range-slider__track",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "fill": {
+      "selector": ".atlas-range-slider__fill",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "thumb": {
+      "selector": ".atlas-range-slider__thumb",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "ticks": {
+      "selector": ".atlas-range-slider__ticks",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "tick": {
+      "selector": ".atlas-range-slider__tick",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "focus": {
+      "selector": ":focus-visible on a thumb draws the 2px focus ring with the standard offset"
+    },
+    "dragging": {
+      "selector": "data-dragging on the root: the active thumb goes to the dragged fill and a grabbing cursor, above its neighbour"
+    },
+    "hover": {
+      "selector": "a thumb takes the hover fill"
+    },
+    "disabled": {
+      "selector": "data-disabled or a disabled fieldset: the rail takes the disabled fill, the range the subtle border and the knobs the disabled ink"
+    },
+    "read only": {
+      "selector": "data-readonly: rail, fill and knobs take the strong border colour; the thumb stays focused and readable"
+    },
+    "invalid": {
+      "selector": "data-invalid: the fill and knobs take the danger fill; hover takes the danger hover fill"
+    }
+  },
+  "a11y": {
+    "role": [
+      "slider",
+      "group"
+    ],
+    "name": {
+      "from": [
+        "aria-label",
+        "aria-labelledby"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "ArrowRight, ArrowUp",
+        "action": "Increase by one step"
+      },
+      {
+        "keys": "ArrowLeft, ArrowDown",
+        "action": "Decrease by one step"
+      },
+      {
+        "keys": "PageUp, PageDown",
+        "action": "Increase or decrease by the large step (default a tenth of the range)"
+      },
+      {
+        "keys": "Home, End",
+        "action": "Minimum and maximum (for a thumb, its own limit)"
+      },
+      {
+        "keys": "Tab",
+        "action": "Each thumb is one tab stop"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.7",
+      "2.5.8",
+      "4.1.2",
+      "1.4.3"
+    ],
+    "minTarget": "24px minimum (sm 24px; md 28px, lg 32px at comfortable density; clamped to the 24px floor in compact density; 44px hit area on coarse pointers)",
+    "notes": [
+      "Dual thumbs never cross: the lower thumb's aria-valuemax is the upper value minus the gap, and the reverse for the upper thumb.",
+      "Arrow Left and Right follow the reading direction on a horizontal slider; Up always increases.",
+      "Without JavaScript the native range inputs stay visible and submit.",
+      "Name the group with aria-labelledby pointing at the label (or aria-label).",
+      "Each thumb takes its name from its native input's aria-label, its label, or the group label plus min/max.",
+      "Keep aria-live=\"off\" on the output so the value is not announced twice.",
+      "data-invalid only recolours the track and sets aria-invalid; pair it with a visible error message linked through aria-describedby on the group."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:input",
+      "detail": "{value, values, source}"
+    },
+    {
+      "name": "atlas:change",
+      "detail": "{value, values, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-range-slider-root-fill",
+    "--atlas-component-range-slider-root-rail",
+    "--atlas-component-range-slider-label-text",
+    "--atlas-component-range-slider-thumb-border",
+    "--atlas-component-range-slider-focus-ring",
+    "--atlas-component-range-slider-muted-text",
+    "--atlas-component-range-slider-strong",
+    "--atlas-component-range-slider-danger",
+    "--atlas-component-range-slider-danger-hover",
+    "--atlas-component-range-slider-disabled-rail",
+    "--atlas-component-range-slider-disabled-fill",
+    "--atlas-component-range-slider-disabled-knob",
+    "--atlas-component-range-slider-knob-hover",
+    "--atlas-component-range-slider-knob-active"
+  ],
+  "ai": {
+    "usageHints": [
+      "Author native <input type=range> elements; the component hides them and keeps them in sync",
+      "Two inputs make a range; the second must be the maximum",
+      "Set data-atlas-min-gap to keep thumbs apart",
+      "data-atlas-ticks=\"25\" draws ticks, add data-atlas-tick-labels for text",
+      "Vertical needs a length: --atlas-range-slider-length (default 8rem)",
+      "Set aria-describedby on the group to link error text to every thumb",
+      "Both inputs must share the same min, max and step; the component reads them from the first input",
+      "Without data-atlas-large-step, PageUp/PageDown move by a tenth of the range rounded to the step",
+      "The tick row is hidden when data-orientation=\"vertical\""
+    ],
+    "whenToUse": "Choosing a value or an interval on a bounded scale where approximate is fine (price, volume, date window).",
+    "whenNotToUse": "Exact entry (number-field) or a single native range without extras (slider)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-range-slider\" data-atlas-range-slider role=\"group\" aria-labelledby=\"price-l\" data-atlas-prefix=\"$\" data-atlas-min-gap=\"100\">\n  <div class=\"atlas-range-slider__header\">\n    <span class=\"atlas-range-slider__label\" id=\"price-l\">Price range</span>\n    <output class=\"atlas-range-slider__output\" aria-live=\"off\"></output>\n  </div>\n  <div class=\"atlas-range-slider__control\">\n    <input class=\"atlas-range-slider__input\" type=\"range\" name=\"min\" min=\"0\" max=\"1000\" step=\"10\" value=\"200\" aria-label=\"Minimum price\">\n    <input class=\"atlas-range-slider__input\" type=\"range\" name=\"max\" min=\"0\" max=\"1000\" step=\"10\" value=\"800\" aria-label=\"Maximum price\">\n  </div>\n</div>"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "tour",
+  "version": "1.0.0",
+  "atlas": "3.22",
+  "status": "stable",
+  "description": "Product tour of coachmarks: one step popover at a time, anchored to a target over a spotlight scrim. Next, Back, Skip, progress dots, focus management, Escape.",
+  "root": {
+    "selector": ".atlas-tour",
+    "el": [
+      "ol"
+    ]
+  },
+  "props": {
+    "data-atlas-placement": {
+      "attr": "data-atlas-placement",
+      "type": "enum",
+      "values": [
+        "block-end",
+        "block-start",
+        "inline-end",
+        "inline-start"
+      ],
+      "default": "block-end"
+    },
+    "data-atlas-align": {
+      "attr": "data-atlas-align",
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start"
+    },
+    "data-atlas-tour-start": {
+      "attr": "data-atlas-tour-start",
+      "type": "string"
+    },
+    "data-atlas-target": {
+      "attr": "data-atlas-target",
+      "type": "string"
+    },
+    "data-atlas-padding": {
+      "attr": "data-atlas-padding",
+      "type": "string"
+    },
+    "data-atlas-label-next": {
+      "attr": "data-atlas-label-next",
+      "type": "enum",
+      "values": [
+        "back",
+        "skip",
+        "done",
+        "step"
+      ]
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "data-atlas-label-done": {
+      "attr": "data-atlas-label-done",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-tour",
+      "required": true,
+      "el": [
+        "ol"
+      ]
+    },
+    "step": {
+      "selector": ".atlas-tour__step",
+      "required": true,
+      "el": [
+        "li"
+      ]
+    },
+    "title": {
+      "selector": ".atlas-tour__title",
+      "required": true,
+      "el": [
+        "h3"
+      ]
+    },
+    "body": {
+      "selector": ".atlas-tour__body",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "scrim": {
+      "selector": ".atlas-tour__scrim",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "spotlight": {
+      "selector": ".atlas-tour__spotlight",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "card": {
+      "selector": ".atlas-tour__card",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "progress": {
+      "selector": ".atlas-tour__progress",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "count": {
+      "selector": ".atlas-tour__count",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "dots": {
+      "selector": ".atlas-tour__dots",
+      "required": false,
+      "el": [
+        "ol"
+      ]
+    },
+    "dot": {
+      "selector": ".atlas-tour__dot",
+      "required": false,
+      "el": [
+        "li"
+      ]
+    },
+    "footer": {
+      "selector": ".atlas-tour__footer",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "current step": {
+      "selector": "aria-current=\"step\" on the progress dot: it fills with the brand colour and stretches wide, so the step is not marked by colour alone"
+    },
+    "completed step": {
+      "selector": "data-state=\"done\" on the dot fills it with the strong border colour"
+    },
+    "centred (no target)": {
+      "selector": "data-centered on the card pins it to the middle of the viewport when a step has no target; the scrim dims"
+    },
+    "spotlight": {
+      "selector": "a transparent box sits over the target and its huge outline paints the dim around it; data-hidden hides it"
+    },
+    "placed and motion": {
+      "selector": "the enhancer sets data-placed once the card is on screen; the card fades and the spotlight slides only when motion is allowed"
+    },
+    "focus": {
+      "selector": "focus-visible keeps the shared focus ring on the step controls"
+    }
+  },
+  "a11y": {
+    "role": [
+      "dialog",
+      "button",
+      "list"
+    ],
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter / Space",
+        "action": "Activate the focused button (Next, Back, Skip)"
+      },
+      {
+        "keys": "Arrow toward inline-end / inline-start",
+        "action": "Next / previous step while focus is in the card"
+      },
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Cycle Skip, Back and Next inside the card"
+      },
+      {
+        "keys": "Escape",
+        "action": "End the tour, focus returns to the starter"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.10",
+      "2.1.1",
+      "2.1.2",
+      "2.2.1",
+      "2.4.3",
+      "2.4.7",
+      "2.4.11",
+      "2.5.8",
+      "4.1.2",
+      "1.4.3",
+      "1.4.11"
+    ],
+    "minTarget": "buttons >= 24px",
+    "notes": [
+      "Each step is a role=\"dialog\" popover named by its step title and described by its text; focus moves to Next (Done on the last step), so screen readers announce the step",
+      "Tab and Shift+Tab stay inside the card; Escape, Skip and Done end the tour and focus returns to the control that started it. There is always a way out: Skip is on every step",
+      "The spotlight and scrim are decorative (aria-hidden) and block pointer use of the page; the target is highlighted by a ring, not by colour alone",
+      "Steps scroll the target into view (smooth unless reduced motion) and follow it on scroll and resize. A missing or hidden target falls back to a centred step",
+      "The tour never starts by itself: start it from a visible control. Progress dots are decoration; \"Step n of N\" is the text",
+      "Inside an open modal dialog the elements are placed in that dialog, so the tour sits above it and stays interactive"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:open",
+      "detail": "{source, total}"
+    },
+    {
+      "name": "atlas:step",
+      "detail": "{index, total, id, target, how: \"start\" | \"next\" | \"back\" | \"key\" | \"step\"}"
+    },
+    {
+      "name": "atlas:close",
+      "detail": "{reason: \"finish\" | \"skip\" | \"escape\" | \"programmatic\", index, total}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-tour-card-bg",
+    "--atlas-component-tour-card-text",
+    "--atlas-component-tour-body-text",
+    "--atlas-component-tour-scrim",
+    "--atlas-component-tour-spotlight-border",
+    "--atlas-component-tour-card-border",
+    "--atlas-component-tour-accent",
+    "--atlas-component-tour-card-shadow",
+    "--atlas-component-tour-dot-border",
+    "--atlas-component-tour-footer-border"
+  ],
+  "ai": {
+    "usageHints": [
+      "Steps: <ol id class=\"atlas-tour\" aria-label> of <li class=\"atlas-tour__step\" data-atlas-target> with __title, __body",
+      "Start: <button data-atlas-tour-start=\"tour id\">",
+      "Placement per step: data-atlas-placement and data-atlas-align",
+      "A step without data-atlas-target is centred",
+      "Listen for atlas:step and atlas:close (reason finish, skip, escape)"
+    ],
+    "whenToUse": "Introducing a new interface or feature to first-time users, on request.",
+    "whenNotToUse": "Help text that belongs inline (toggletip, field hints), blocking onboarding, or multi-page flows (stepper).",
+    "commonMistakes": [
+      "Targets that are not rendered when the tour starts",
+      "Auto-starting on page load",
+      "More than a handful of steps"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<div class=\"atlas-cluster atlas-border atlas-radius-lg ds-pad-3\">\n  <button type=\"button\" id=\"tour-search\" class=\"atlas-button\" data-variant=\"secondary\">Search</button>\n  <button type=\"button\" id=\"tour-alerts\" class=\"atlas-button\" data-variant=\"secondary\">Alerts</button>\n  <button type=\"button\" id=\"tour-profile\" class=\"atlas-button\" data-variant=\"secondary\">Profile</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\" data-atlas-tour-start=\"tour-basic\">Take the tour</button>\n</div>\n<ol id=\"tour-basic\" class=\"atlas-tour\" aria-label=\"Interface tour\">\n  <li class=\"atlas-tour__step\" data-atlas-target=\"#tour-search\">\n    <h3 class=\"atlas-tour__title\">Find anything</h3>\n    <p class=\"atlas-tour__body\">Search covers files, people and settings.</p>\n  </li>\n  <li class=\"atlas-tour__step\" data-atlas-target=\"#tour-alerts\" data-atlas-placement=\"block-end\" data-atlas-align=\"center\">\n    <h3 class=\"atlas-tour__title\">Stay informed</h3>\n    <p class=\"atlas-tour__body\">Alerts collect everything that needs you.</p>\n  </li>\n  <li class=\"atlas-tour__step\" data-atlas-target=\"#tour-profile\" data-atlas-align=\"end\">\n    <h3 class=\"atlas-tour__title\">Your account</h3>\n    <p class=\"atlas-tour__body\">Change preferences and sign out here.</p>\n  </li>\n</ol>"
+    }
+  ]
+}

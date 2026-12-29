@@ -1,4 +1,6 @@
-# Atlas Design 3.21 CSS3 audit
+# Atlas Design 3.22 CSS3 audit
+
+**3.22:** site chrome change only, no component CSS or token change. The header search sits in the top menu right after Accessibility as a quiet icon that opens the field in place, folds back after five seconds of no typing (never once typing starts), and collapses on Escape or a click outside; the page sits on one solid background colour from header to footer (the body glow, the hero gradient, border and backdrop filter and the header tint are removed).
 
 **3.21:** no component CSS or token change. Distribution and machine surface: Cloudflare `_headers` sends `Access-Control-Allow-Origin: *` for `/_core/*`, `/_external/*` and `/ai/*` so a page on another site that links `atlas.css` loads its fonts, every release is published at its own version-pinned `/v<version>/_core/` tree with immutable caching, the repo and the kit ship an MIT `LICENSE`, and `/llms.txt` and `/llms-full.txt` are served at the root by `_redirects` rewrites to `ai/`.
 

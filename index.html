@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.21">
+<meta name="atlas-version" content="3.22">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.21",
+  "version": "3.22",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.21"
+  "version": "3.22"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.21: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.22: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -113,14 +113,15 @@
   .ds-nav-link[aria-current="page"] { color: var(--atlas-color-action-primary-text); background: var(--atlas-color-action-primary-bg); }
   .ds-top a:focus-visible, .ds-top button:focus-visible, .ds-prefs :focus-visible, .ds-search :focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--ds-half); border-radius: var(--atlas-radius-inner); }
   .ds-top-actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--ds-s1); justify-self: end; min-inline-size: 0; }
-  .ds-search { position: relative; inline-size: min(16rem, 55vw); }
+  .ds-nav .ds-search { inline-size: min(14rem, 55vw); flex: 0 0 auto; min-inline-size: 0; }
   .ds-search[hidden] { display: none; }
-  .ds-search-toggle { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); padding: 0; border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); cursor: pointer; }
-  .ds-search-toggle:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
-  .ds-search-toggle[aria-expanded="true"] { background: var(--atlas-color-action-primary-bg); color: var(--atlas-color-action-primary-text); border-color: var(--atlas-color-action-primary-bg); }
+  .ds-search-toggle { display: inline-flex; align-items: center; justify-content: center; flex: none; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); padding: 0; border: 0; border-radius: var(--atlas-radius-control); background: transparent; color: var(--atlas-color-text-secondary); cursor: pointer; }
+  .ds-search-toggle[hidden] { display: none; }
+  .ds-search-toggle:hover { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-hover); }
+  .ds-search-toggle[aria-expanded="true"] { background: var(--atlas-color-action-primary-bg); color: var(--atlas-color-action-primary-text); }
   .ds-search-toggle svg { display: block; }
   .ds-search .atlas-text-field { inline-size: 100%; box-sizing: border-box; }
-  .ds-search-results { position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--ds-half)); z-index: var(--atlas-layer-dropdown); max-block-size: min(24rem, 60vh); overflow: auto; padding: var(--ds-s1); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); box-shadow: var(--atlas-elevation-3); }
+  .ds-search-results { position: absolute; inset-inline-start: 0; inset-block-start: 0; z-index: var(--atlas-layer-dropdown); max-block-size: min(24rem, 60vh); overflow: auto; padding: var(--ds-s1); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); box-shadow: var(--atlas-elevation-3); }
   .ds-search-results[hidden] { display: none; }
   .ds-search-results .ds-filter-status { margin: 0 0 var(--ds-half); padding-inline: var(--ds-s1); }
   .ds-search-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-half); }
@@ -426,8 +427,7 @@
   }
   @media (max-width: 640px) {
     .ds-brand { order: 1; flex: 1 1 100%; }
-    .ds-top-actions { order: 2; flex: 1 1 100%; }
-    .ds-search { flex: 1 1 auto; inline-size: auto; min-inline-size: 0; }
+    .ds-top-actions { display: none; }
     .ds-nav { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; border-radius: var(--atlas-radius-control); scrollbar-width: none; }
     .ds-nav::-webkit-scrollbar { display: none; }
     .ds-nav-link { flex: none; border-radius: var(--atlas-radius-control); padding-inline: var(--ds-half); }
@@ -456,21 +456,17 @@
     --ds-t-meta: 0.875rem;
     --ds-glass-bg: color-mix(in oklab, var(--atlas-color-bg-surface) 72%, transparent);
     --ds-glass-line: color-mix(in oklab, var(--atlas-color-border-default) 65%, transparent);
-    --ds-glow-a: color-mix(in oklab, var(--atlas-color-action-primary-bg) 14%, transparent);
-    --ds-glow-b: color-mix(in oklab, var(--atlas-color-action-primary-bg) 8%, transparent);
   }
   html { overflow-x: clip; }
   body { position: relative; background-color: var(--atlas-color-bg-canvas); }
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60rem 32rem at 10% -10%, var(--ds-glow-a), transparent 70%), radial-gradient(48rem 30rem at 95% 6%, var(--ds-glow-b), transparent 72%); }
   .ds-main { padding-block: var(--ds-s6) var(--ds-s10); }
   .ds-stats .atlas-stat__value { font-size: var(--ds-t-title); }
   .ds-stats .atlas-stat__label { font-size: var(--ds-t-meta); }
   /* site content utilities fold into the four-size scale; previews keep the component typography */
   .ds-main :is(.atlas-type-caption, .atlas-type-overline):not(.ds-preview *, .ds-tray *, dialog *, [popover] *) { font-size: var(--ds-t-meta); }
   .ds-main .atlas-type-body-sm:not(.ds-preview *, .ds-tray *, dialog *, [popover] *) { font-size: var(--ds-t-body); line-height: 1.5; }
-  .ds-hero { --ds-hero-pad: max(var(--ds-s4), calc(50vw - 40rem)); position: relative; isolation: isolate; margin-inline: calc(50% - 50vw); padding-inline: var(--ds-hero-pad); padding-block: var(--ds-s6) var(--ds-s5); margin-block-end: var(--ds-s5); background: linear-gradient(180deg, var(--ds-glass-bg), transparent 88%); border-block-end: 1px solid var(--ds-glass-line); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); }
+  .ds-hero { --ds-hero-pad: max(var(--ds-s4), calc(50vw - 40rem)); position: relative; margin-inline: calc(50% - 50vw); padding-inline: var(--ds-hero-pad); padding-block: var(--ds-s6) var(--ds-s5); margin-block-end: var(--ds-s5); }
   html[data-route="overview"] .ds-hero { padding-block-start: var(--ds-s3); }
-  .ds-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(34rem 16rem at 80% 18%, var(--ds-glow-a), transparent 70%); }
   .ds-hero h1 { font-size: var(--ds-t-display); line-height: 1.05; letter-spacing: -0.02em; }
   .ds-hero .ds-lead { font-size: var(--ds-t-title); line-height: 1.35; }
   .ds-hero-note, .ds-tray-meta, .ds-toc-label, .ds-toc-link, .ds-nav-link { font-size: var(--ds-t-meta); }
@@ -480,7 +476,7 @@
   .ds-page-head h1 { font-size: var(--ds-t-display); line-height: 1.1; }
   .ds-lead { font-size: var(--ds-t-body); }
   .ds-top-inner { padding: var(--ds-s3) var(--ds-s4) var(--ds-s2); }
-  .ds-nav, .ds-search-toggle, .ds-tray { background: var(--ds-glass-bg); border-color: var(--ds-glass-line); backdrop-filter: blur(16px) saturate(1.12); -webkit-backdrop-filter: blur(16px) saturate(1.12); }
+  .ds-nav, .ds-tray { background: var(--ds-glass-bg); border-color: var(--ds-glass-line); backdrop-filter: blur(16px) saturate(1.12); -webkit-backdrop-filter: blur(16px) saturate(1.12); }
   .ds-tray-heading { margin: 0; margin-inline-end: 0; }
   .ds-tray-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--ds-s1) var(--ds-s2); margin-inline-start: auto; }
   .ds-tray-density { margin-inline-start: 0; }
@@ -520,30 +516,30 @@
       <a class="ds-nav-link" href="#foundations">Foundations</a>
       <a class="ds-nav-link" href="#components">Components</a>
       <a class="ds-nav-link" href="#accessibility">Accessibility</a>
-    </nav>
-    <div class="ds-top-actions">
+      <button type="button" class="ds-search-toggle" id="ds-search-toggle" aria-label="Search" aria-expanded="false" aria-controls="ds-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <form class="ds-search" id="ds-search" role="search" aria-label="Search Atlas Design" onsubmit="return false" hidden>
         <label class="atlas-sr-only" for="ds-filter">Search pages and components</label>
         <input class="atlas-text-field" data-size="sm" id="ds-filter" type="search" placeholder="Search pages and components" autocomplete="off" aria-controls="ds-search-results">
-        <div class="ds-search-results" id="ds-search-results" hidden>
-          <p class="ds-filter-status" id="ds-filter-status" role="status" aria-live="polite"></p>
-          <div id="ds-search-body"></div>
-        </div>
       </form>
-      <button type="button" class="ds-search-toggle" id="ds-search-toggle" aria-label="Search" aria-expanded="false" aria-controls="ds-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </nav>
+    <div class="ds-top-actions">
       <form class="ds-prefs" aria-label="Preview settings" onsubmit="return false">
         <label id="ds-brand-pick" hidden>Brand <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="brand"></select></span></label>
       </form>
     </div>
   </div>
 </header>
+<div class="ds-search-results" id="ds-search-results" hidden>
+  <p class="ds-filter-status" id="ds-filter-status" role="status" aria-live="polite"></p>
+  <div id="ds-search-body"></div>
+</div>
 <main class="ds-main" id="ds-main" tabindex="-1"></main>
 <footer class="ds-foot" id="ds-foot">
   <div class="ds-foot-inner">
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.21.zip" data-kit download="atlas-design-3.21.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.22.zip" data-kit download="atlas-design-3.22.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>
@@ -695,29 +691,53 @@
   const searchStatus = document.getElementById('ds-filter-status');
   let currentHref = '#overview';
   let searchHits = [];
+  let searchTimer = 0;
+  let searchTyped = false;
+  const searchForm = document.getElementById('ds-search');
+  const searchToggle = document.getElementById('ds-search-toggle');
   const closeSearch = (restore) => {
     if (!searchResults || searchResults.hidden) return;
     searchResults.hidden = true;
     if (restore) searchInput.focus();
   };
-  const searchForm = document.getElementById('ds-search');
-  const searchToggle = document.getElementById('ds-search-toggle');
+  const placeSearchResults = () => {
+    if (!searchResults || !searchForm || searchForm.hidden) return;
+    const r = searchForm.getBoundingClientRect();
+    const w = Math.min(Math.max(r.width, 280), document.documentElement.clientWidth - 16);
+    const left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8));
+    searchResults.style.width = w + 'px';
+    searchResults.style.left = (left + window.scrollX) + 'px';
+    searchResults.style.top = (r.bottom + window.scrollY + 4) + 'px';
+  };
+  const clearSearchTimer = () => { if (searchTimer) { clearTimeout(searchTimer); searchTimer = 0; } };
+  const armSearchIdle = () => {
+    clearSearchTimer();
+    if (searchTyped) return;
+    searchTimer = setTimeout(() => { if (!searchTyped && searchForm && !searchForm.hidden) hideSearch(); }, 5000);
+  };
   const showSearch = () => {
     if (!searchForm || !searchForm.hidden) return;
     searchForm.hidden = false;
-    if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
+    searchTyped = false;
+    if (searchToggle) { searchToggle.hidden = true; searchToggle.setAttribute('aria-expanded', 'true'); }
+    placeSearchResults();
+    if (nav && nav.scrollWidth > nav.clientWidth + 1 && searchForm.scrollIntoView) searchForm.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    armSearchIdle();
   };
   const hideSearch = () => {
     if (!searchForm) return;
+    clearSearchTimer();
+    searchTyped = false;
     searchForm.hidden = true;
-    if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+    if (searchToggle) { searchToggle.hidden = false; searchToggle.setAttribute('aria-expanded', 'false'); }
     closeSearch();
+    if (searchResults) searchResults.hidden = true;
     if (searchInput) searchInput.value = '';
     searchHits = [];
     if (searchBody) searchBody.innerHTML = '';
     if (searchStatus) searchStatus.textContent = '';
   };
-  if (searchToggle) searchToggle.addEventListener('click', () => { if (searchForm.hidden) { showSearch(); searchInput.focus(); } else hideSearch(); });
+  if (searchToggle) searchToggle.addEventListener('click', () => { showSearch(); if (searchInput) searchInput.focus(); });
   const renderSearch = (q) => {
     const raw = (q || '').trim();
     if (!raw) { searchHits = []; searchBody.innerHTML = ''; searchStatus.textContent = ''; closeSearch(); return; }
@@ -749,11 +769,12 @@
       ? `<ul class="ds-search-list">${capped.map((h) => `<li><a class="ds-search-item" href="${h.href}"><span>${esc(h.label)}</span><span class="ds-search-kind">${h.kind}</span></a></li>`).join('')}</ul>`
       : `<p class="ds-search-empty">Nothing matches “${esc(raw)}”. Try a component name or a page title.</p>`;
     searchResults.hidden = false;
+    placeSearchResults();
   };
   const resultLinks = () => [...searchBody.querySelectorAll('a')];
-  searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
+  searchInput.addEventListener('input', (e) => { searchTyped = true; clearSearchTimer(); renderSearch(e.target.value); });
   searchInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { e.preventDefault(); closeSearch(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); if (searchResults && !searchResults.hidden) { closeSearch(); return; } hideSearch(); if (searchToggle) searchToggle.focus(); return; }
     if (e.key === 'ArrowDown' && searchHits.length) { e.preventDefault(); const first = resultLinks()[0]; if (first) first.focus(); return; }
     if (e.key === 'Enter' && searchResults && !searchResults.hidden) { e.preventDefault(); const first = resultLinks()[0]; if (first) { location.hash = first.getAttribute('href'); closeSearch(); } }
   });
@@ -767,9 +788,10 @@
   searchBody.addEventListener('click', (e) => { if (e.target.closest('a')) closeSearch(); });
   document.addEventListener('click', (e) => {
     const t = e.target;
-    if (t && t.closest && (t.closest('.ds-search') || t.closest('#ds-search-toggle'))) return;
+    if (t && t.closest && (t.closest('.ds-search') || t.closest('#ds-search-toggle') || t.closest('#ds-search-results'))) return;
     if (searchForm && !searchForm.hidden) hideSearch();
   });
+  window.addEventListener('resize', () => { if (searchForm && !searchForm.hidden) placeSearchResults(); });
   const markNav = (href) => {
     const cur = href || currentHref;
     const top = cur === '#overview' || cur === '#foundations' || cur === '#components' || cur === '#accessibility'

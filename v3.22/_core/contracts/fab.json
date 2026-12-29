@@ -1,0 +1,202 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "fab",
+  "version": "1.0.0",
+  "atlas": "3.22",
+  "status": "stable",
+  "description": "Floating action button: the one primary action of a screen. Sizes, extended with label, position helper with safe areas, tooltip for icon-only.",
+  "root": {
+    "selector": ".atlas-fab",
+    "el": [
+      "button"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "secondary",
+        "accent"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "lg"
+      ]
+    },
+    "data-shape": {
+      "attr": "data-shape",
+      "type": "enum",
+      "values": [
+        "square"
+      ]
+    },
+    "data-extended": {
+      "attr": "data-extended",
+      "type": "boolean"
+    },
+    "data-position": {
+      "attr": "data-position",
+      "type": "enum",
+      "values": [
+        "end",
+        "start",
+        "center"
+      ]
+    },
+    "data-contain": {
+      "attr": "data-contain",
+      "type": "boolean"
+    },
+    "data-atlas-collapse-on-scroll": {
+      "attr": "data-atlas-collapse-on-scroll",
+      "type": "string"
+    },
+    "data-atlas-tip": {
+      "attr": "data-atlas-tip",
+      "type": "string"
+    },
+    "data-atlas-tooltip-off": {
+      "attr": "data-atlas-tooltip-off",
+      "type": "boolean"
+    },
+    "aria-disabled": {
+      "attr": "aria-disabled",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "data-collapsed": {
+      "attr": "data-collapsed",
+      "type": "boolean"
+    },
+    "type": {
+      "attr": "type",
+      "type": "enum",
+      "values": [
+        "button",
+        "submit",
+        "reset"
+      ],
+      "default": "button",
+      "required": true,
+      "requiredFor": [
+        "button"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-fab",
+      "required": true,
+      "el": [
+        "button"
+      ]
+    },
+    "label": {
+      "selector": ".atlas-fab__label",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "hover": {
+      "selector": ":hover"
+    },
+    "active": {
+      "selector": ":active"
+    },
+    "focus": {
+      "selector": ":focus-visible"
+    },
+    "disabled": {
+      "selector": ":disabled"
+    },
+    "disabled-focusable": {
+      "selector": "[aria-disabled=\"true\"]"
+    },
+    "collapsed": {
+      "selector": "[data-collapsed]"
+    }
+  },
+  "a11y": {
+    "role": "Native button",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter / Space",
+        "action": "Activate"
+      },
+      {
+        "keys": "Escape",
+        "action": "Dismiss the tooltip (focus stays)"
+      },
+      {
+        "keys": "Tab",
+        "action": "Focus. The tooltip shows on keyboard focus"
+      }
+    ],
+    "wcag": [
+      "1.4.11",
+      "2.1.1",
+      "2.4.11",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "40px visual (sm), 44px hit area on coarse pointers",
+    "notes": [
+      "Icon-only: aria-label is required. The tooltip repeats it for sighted pointer and keyboard users",
+      "Extended: the visible label is the accessible name. A collapsed extended FAB keeps its label for assistive technology",
+      "A fixed FAB adds scroll-padding so focused content is not hidden behind it (2.4.11) and sits above a fixed bottom-navigation",
+      "Use aria-disabled instead of disabled when the button should stay focusable"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:collapse",
+      "detail": "{collapsed}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-fab-root-bg",
+    "--atlas-component-fab-root-text",
+    "--atlas-component-fab-root-bg-hover"
+  ],
+  "ai": {
+    "usageHints": [
+      "Icon-only: <button class=\"atlas-fab\" aria-label=\"Create\"><svg/></button>",
+      "Extended: add data-extended and <span class=\"atlas-fab__label\">",
+      "Pin it: data-position=\"end|start|center\"",
+      "Shrink on scroll: data-atlas-collapse-on-scroll on an extended FAB",
+      "An icon-only FAB gets a tooltip from its aria-label automatically; data-atlas-tip overrides the text and data-atlas-tooltip-off removes it",
+      "Collapse on scroll watches the page by default; pass a selector in data-atlas-collapse-on-scroll to watch one scroll container"
+    ],
+    "whenToUse": "The single most important action of a mobile or content screen (create, compose).",
+    "whenNotToUse": "Several equal actions (button group, toolbar), desktop forms (button).",
+    "commonMistakes": [
+      "No aria-label on an icon-only FAB",
+      "Two FABs on one screen",
+      "Hard-coded bottom offset instead of data-position"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Sizes, variants and shapes (icon-only)",
+      "html": "<div class=\"atlas-cluster\" data-align=\"center\">\n  <button type=\"button\" class=\"atlas-fab\" aria-label=\"Create\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 4v12M4 10h12\"/></svg></button>\n  <button type=\"button\" class=\"atlas-fab\" data-variant=\"secondary\" data-size=\"sm\" aria-label=\"Edit\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12.5 4.5 3 3L7 16H4v-3z\"/></svg></button>\n  <button type=\"button\" class=\"atlas-fab\" data-variant=\"accent\" data-shape=\"square\" aria-label=\"Compose message\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"5\" width=\"14\" height=\"10\" rx=\"1.5\"/><path d=\"m3.5 6 6.5 5 6.5-5\"/></svg></button>\n  <button type=\"button\" class=\"atlas-fab\" data-size=\"lg\" aria-label=\"New chart\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 16V9M10 16V4M16 16v-5\"/></svg></button>\n</div>"
+    }
+  ]
+}

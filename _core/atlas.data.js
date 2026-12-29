@@ -38456,6 +38456,11 @@ window.ATLAS_DATA = {
    "version": "3.21",
    "date": "2026-12-29",
    "summary": "Atlas Design 3.21: distribution and machine surface, no component or site visual change. Cloudflare _headers now sends Access-Control-Allow-Origin: * for /_core/*, /_external/* and /ai/* so a page on another site that links atlas.css loads ABeeZee and Inter without a CORS error; every release is published at its own version-pinned /v<version>/_core/ tree (v3.20 and v3.21 now) with immutable caching in _headers; the repository and the kit ship an MIT LICENSE (Copyright (c) 2026 Tabish Kumri) named in both READMEs; /llms.txt and /llms-full.txt are served at the root as rewrites to ai/llms.txt and ai/llms-full.txt; the build writes and guards _headers and the version-pinned trees."
+  },
+  {
+   "version": "3.22",
+   "date": "2026-12-29",
+   "summary": "Atlas Design 3.22: header search inside the top menu and one solid page background. Search is a quiet icon at the end of the nav menu right after Accessibility: clicking it swaps it for the text field in place (toggle hidden, aria-expanded true, focus in the input), it folds back to the icon after five seconds with nothing typed and never once typing has started, Escape and a click outside collapse it, and the slash key opens it; the results panel sits at page level and is positioned under the field. The body glow, the hero gradient, border and backdrop filter and the header glass tint are removed, so the page reads as one solid background colour from header to footer in light and dark, desktop and mobile; cards, the nav pill, the tray and the on-page nav keep their surfaces. Smoke guards updated for the quiet search icon and the new site-322 checks (placement in the nav, open in place, idle collapse, typing keeps it open, Escape and outside click, 390 one row, solid background across widths and themes)."
   }
  ],
  "colorPalettes": {
