@@ -2107,6 +2107,60 @@ await page.setViewportSize({ width: 1280, height: 900 });
   if (p323.length) { failures += 1; console.log('FAIL site-323: ' + p323.join(' | ')); }
   await page.setViewportSize({ width: 1280, height: 900 });
 }
+// 3.24: V12 Quick start shows the real version; V13 the live preview follows the site theme; V14 one
+// Quick start section; V15 token names stay on one line; V16 Foundations breadcrumb level; V17 long
+// tables collapse to 6 rows on phones with Show all.
+{
+  const p324 = [];
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(250);
+  const v324over = await page.evaluate(() => {
+    const ver = (window.Atlas && window.Atlas.version) || '';
+    const h = document.getElementById('ds-quick-start');
+    const heads = [...document.querySelectorAll('#ds-main h2')].map((x) => x.textContent.trim());
+    const qsP = h ? [...h.parentNode.querySelectorAll('p')].find((p) => p.textContent.includes('Pin the version')) : null;
+    const mainText = document.getElementById('ds-main').textContent;
+    return { ver, literal: /D\.version/.test(mainText), pinned: qsP ? qsP.textContent.includes('/v' + ver + '/_core/') : false, twoSteps: heads.includes('Start in two steps'), quick: heads.filter((t) => t === 'Quick start').length };
+  });
+  if (!v324over.ver || v324over.literal || !v324over.pinned || v324over.twoSteps || v324over.quick !== 1) p324.push('overview ' + JSON.stringify(v324over));
+  const themeOf = () => page.evaluate(() => { const st = document.getElementById('ds-tray-stage'), cs = getComputedStyle(st); const m = cs.backgroundColor.match(/[\d.]+/g) || []; const lum = m.length >= 3 ? (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 : 0; return { attr: st.getAttribute('data-theme'), lum: +lum.toFixed(2) }; });
+  await page.click('.ds-foot [data-site-theme="dark"]');
+  await page.waitForTimeout(250);
+  const darkTray = await themeOf();
+  await page.click('.ds-foot [data-site-theme="light"]');
+  await page.waitForTimeout(250);
+  const lightTray = await themeOf();
+  await page.click('.ds-foot [data-site-theme="auto"]');
+  await page.waitForTimeout(150);
+  if (darkTray.attr !== 'dark' || darkTray.lum > 0.35 || lightTray.attr !== 'light' || lightTray.lum < 0.6) p324.push('tray-theme ' + JSON.stringify({ darkTray, lightTray }));
+  await page.goto('about:blank');
+  await page.goto(base + '#colors', { waitUntil: 'load' });
+  await page.waitForTimeout(500);
+  const v324tok = await page.evaluate(() => { let wrapped = 0, sample = ''; const codes = document.querySelectorAll('#ds-main .atlas-table td code'); for (const c of codes) { const lines = new Set([...c.getClientRects()].map((r) => Math.round(r.top))).size; if (lines > 1 && !/\s/.test(c.textContent)) { wrapped++; if (!sample) sample = c.textContent; } } return { wrapped, sample, codes: codes.length }; });
+  if (v324tok.wrapped || v324tok.codes < 50) p324.push('tokens ' + JSON.stringify(v324tok));
+  const crumb = await page.evaluate(() => [...document.querySelectorAll('.ds-crumb .atlas-breadcrumb__item')].map((x) => x.textContent.trim()).join(' > '));
+  if (crumb !== 'Atlas Design > Foundations > Semantic colours') p324.push('crumb ' + crumb);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('about:blank');
+  await page.goto(base + '#colors', { waitUntil: 'load' });
+  await page.waitForTimeout(600);
+  const v324m = await page.evaluate(() => {
+    const pageH = document.documentElement.scrollHeight;
+    const collapsed = document.querySelectorAll('.ds-main .atlas-table-wrap[data-rows-collapsed]').length;
+    const btn = document.querySelector('.ds-main .ds-showall');
+    const visibleRows = btn ? [...btn.previousElementSibling.querySelectorAll('tbody tr')].filter((r) => r.getClientRects().length).length : -1;
+    return { pageH, collapsed, btn: btn ? btn.textContent.trim() : '', visibleRows, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  if (!v324m.collapsed || v324m.visibleRows !== 6 || !/Show all/.test(v324m.btn) || v324m.pageH > 14000 || v324m.overflow > 0) p324.push('mobile ' + JSON.stringify(v324m));
+  await page.evaluate(() => { const b = document.querySelector('.ds-main .ds-showall'); if (b) b.click(); });
+  await page.waitForTimeout(150);
+  const v324exp = await page.evaluate(() => { const b = document.querySelector('.ds-main .ds-showall'); const wrap = b ? b.previousElementSibling : null; return { expanded: b ? b.getAttribute('aria-expanded') : '', rows: wrap ? wrap.querySelectorAll('tbody tr').length : 0, collapsed: wrap ? wrap.hasAttribute('data-rows-collapsed') : null }; });
+  if (v324exp.expanded !== 'true' || v324exp.collapsed !== false || v324exp.rows < 7) p324.push('showall ' + JSON.stringify(v324exp));
+  if (p324.length) { failures += 1; console.log('FAIL site-324: ' + p324.join(' | ')); }
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
 await browser.close();
 server.close();
 

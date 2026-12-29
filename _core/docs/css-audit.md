@@ -1,4 +1,6 @@
-# Atlas Design 3.23 CSS3 audit
+# Atlas Design 3.24 CSS3 audit
+
+**3.24:** site-only changes in index.html: token table codes stay on one line, and at 640px and under long tables collapse to their first 6 rows behind a Show all button with tighter row padding. No component CSS or token change.
 
 **3.23:** mobile header only: at 640px and under the header becomes a two-row grid (brand and search icon on row one, the four menu items in a four-column row below, two columns of two at 374px and under) so every menu item and the search icon stay on screen at 390px and 320px with no sideways scroll; the nav and field sit with display: contents so the toggle lives on the brand row and the field opens across row one. No component CSS or token change.
 

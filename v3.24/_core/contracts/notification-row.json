@@ -1,0 +1,221 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "notification-row",
+  "version": "1.0.0",
+  "atlas": "3.24",
+  "status": "stable",
+  "description": "One thing that happened: icon, title, body, when, unread state and a link, in a list that carries its own unread count.",
+  "root": {
+    "selector": ".atlas-notification-row",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "data-unread": {
+      "attr": "data-unread",
+      "type": "enum",
+      "values": [
+        "true"
+      ]
+    },
+    "data-atlas-notification-list": {
+      "attr": "data-atlas-notification-list",
+      "type": "string"
+    },
+    "data-atlas-label-all-read": {
+      "attr": "data-atlas-label-all-read",
+      "type": "string"
+    },
+    "data-atlas-label-unread-one": {
+      "attr": "data-atlas-label-unread-one",
+      "type": "string"
+    },
+    "data-atlas-label-unread-many": {
+      "attr": "data-atlas-label-unread-many",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "list": {
+      "selector": ".atlas-notification-list",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "count": {
+      "selector": ".atlas-notification-list__count",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "items": {
+      "selector": ".atlas-notification-list__items",
+      "required": true,
+      "el": [
+        "ul"
+      ]
+    },
+    "row": {
+      "selector": ".atlas-notification-row",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "icon": {
+      "selector": ".atlas-notification-row__icon",
+      "required": true,
+      "el": [
+        "span"
+      ]
+    },
+    "text": {
+      "selector": ".atlas-notification-row__text",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "title": {
+      "selector": ".atlas-notification-row__title",
+      "required": true,
+      "el": [
+        "a"
+      ]
+    },
+    "body": {
+      "selector": ".atlas-notification-row__body",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "time": {
+      "selector": ".atlas-notification-row__time",
+      "required": false,
+      "el": [
+        "time"
+      ]
+    }
+  },
+  "states": {
+    "unread": {
+      "selector": "data-unread=\"true\" on the row gives it the brand wash, the strong edge and the dot before the title, and the list count counts it"
+    },
+    "hover": {
+      "selector": "the row fills with the hover colour and the title underlines"
+    },
+    "focus": {
+      "selector": "tabbing to the title draws the focus ring around the whole row while the title keeps no outline of its own"
+    },
+    "tone": {
+      "selector": "data-tone on the icon fills its disc with the info, success, warning or danger tone"
+    }
+  },
+  "a11y": {
+    "role": [
+      "list",
+      "listitem",
+      "status"
+    ],
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Move through the rows, one stop each"
+      },
+      {
+        "keys": "Enter",
+        "action": "Open the row's title link"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.3",
+      "1.4.11",
+      "2.1.1",
+      "2.4.4",
+      "2.4.7",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "the whole row",
+    "notes": [
+      "The count is a status region, so it is announced once when it changes, not per row",
+      "The list carries aria-label so it can be told apart from other lists on the page",
+      "The row's focus ring comes from the title's :focus-visible, drawn on the row",
+      "Unread is a dot plus the count in words, so it is never colour alone",
+      "In forced colors the unread dot paints Highlight, so unread stays visible on each row"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{unread, total}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-notification-row-root-bg",
+    "--atlas-component-notification-row-root-text",
+    "--atlas-component-notification-row-root-border",
+    "--atlas-component-notification-row-secondary-text",
+    "--atlas-component-notification-row-hover-bg",
+    "--atlas-component-notification-row-unread-bg",
+    "--atlas-component-notification-row-unread-border",
+    "--atlas-component-notification-row-unread-dot",
+    "--atlas-component-notification-row-focus-ring",
+    "--atlas-component-notification-row-icon-bg",
+    "--atlas-component-notification-row-icon-ink",
+    "--atlas-component-notification-row-info-bg",
+    "--atlas-component-notification-row-info-icon",
+    "--atlas-component-notification-row-success-bg",
+    "--atlas-component-notification-row-success-icon",
+    "--atlas-component-notification-row-warning-bg",
+    "--atlas-component-notification-row-warning-icon",
+    "--atlas-component-notification-row-danger-bg",
+    "--atlas-component-notification-row-danger-icon",
+    "--atlas-component-notification-row-link-text",
+    "--atlas-component-notification-row-link-hover",
+    "--atlas-component-notification-row-time-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "The count lives in the list, not in the rows: the enhancer counts data-unread=\"true\" and writes All read, 1 unread or N unread",
+      "The row's hover and focus ring belong to the row because the title's link covers it, so a row is one target",
+      "The unread dot is drawn by the stylesheet on the title, so it costs no extra element",
+      "timestamps use <time datetime> and the short form the screen needs",
+      "data-tone sits on the icon span, not the row, and fills its disc with the chosen tone"
+    ],
+    "whenToUse": "A notifications centre, an alerts panel, the last few things that happened on an account.",
+    "whenNotToUse": "A message that interrupts: use toast or alert. A list that never changes: use list.",
+    "commonMistakes": [
+      "Repeating the unread count per row",
+      "A row whose only link is a small word at the end"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Two unread rows and one already read",
+      "html": "<div class=\"atlas-notification-list\" data-atlas-notification-list>\n  <p class=\"atlas-notification-list__count\" role=\"status\">2 unread</p>\n  <ul class=\"atlas-notification-list__items\" aria-label=\"Notifications\">\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"success\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4.5 10.5 3.5 3.5 7.5-8\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-salary\">Salary credited</a>\n          <p class=\"atlas-notification-row__body\">$184,500.00 from Meridian Systems arrived in the operating account.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T09:12\">09:12</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"warning\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3.5 17.5 17h-15z\"/><path d=\"M10 8v4M10 14.5v.5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-limit\">Daily limit nearly used</a>\n          <p class=\"atlas-notification-row__body\">Daily transfer limit left: 2,000.00 USD of 20,000.00 USD.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-14T18:40\">Yesterday</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-statement\">November statement is ready</a>\n          <p class=\"atlas-notification-row__body\"><time datetime=\"2026-11-01\">01/Nov/2026</time> to <time datetime=\"2026-11-30\">30/Nov/2026</time>, all four accounts.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-12\">12 Dec</time>\n      </div>\n    </li>\n  </ul>\n</div>"
+    }
+  ]
+}

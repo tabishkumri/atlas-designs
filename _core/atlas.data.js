@@ -38466,6 +38466,11 @@ window.ATLAS_DATA = {
    "version": "3.23",
    "date": "2026-12-29",
    "summary": "Atlas Design 3.23: mobile header fixes (V10, V11), Quick start by link (R1) and scaffold page rules (R5, R6). At 390px and 320px the search icon stays on the brand row, always on screen, and the four menu items sit in their own row below (two rows of two at 374px and under) so Accessibility is never cut off and there is no sideways scroll; the search still opens in place with the five-second idle collapse. Quick start: a minimal page with version-pinned atlas.css and atlas.js URLs on README, the Overview page and ai/llms.txt, with the MCP setup. atlas_scaffold_page now defaults to assets link (version-pinned full URLs, so the page opens from any folder; local keeps the relative _core files and the kit ships an empty brands.css), defaults to comfortable density, writes sentence-case headings (Text field), and adds a skip link, header, main with an id and a footer. Smoke: hover-proof header measure, new 384/320 header checks and the site-323 block."
+  },
+  {
+   "version": "3.24",
+   "date": "2026-12-29",
+   "summary": "Atlas Design 3.24: owner review fixes V12-V17. V12 Quick start shows the real version in its pinned URL note. V13 the Live components preview follows the site theme (dark when the site is dark) until you pick Light or Dark in the tray. V14 Start in two steps and Quick start are one Quick start section with the pinned two-link page first. V15 token tables keep every token name and value on one line (no mid-word breaks). V16 Foundation pages get the Foundations level in the breadcrumb. V17 on phones (640px and under) long tables collapse to their first 6 rows behind a Show all button with tighter row padding, so Foundation pages stay short. Smoke: new site-324 checks."
   }
  ],
  "colorPalettes": {

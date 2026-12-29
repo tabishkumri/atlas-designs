@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.23">
+<meta name="atlas-version" content="3.24">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.23",
+  "version": "3.24",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.23"
+  "version": "3.24"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.23: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.24: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -528,6 +528,19 @@
     body .ds-nav-link[href="#components"] { grid-column: 1; grid-row: 3; }
     body .ds-nav-link[href="#accessibility"] { grid-column: 2; grid-row: 3; }
   }
+  /* 3.24 (V15): token tables keep every token name and value on one line; the table scrolls inside
+     its wrapped region at narrow widths instead of breaking a name mid-word. */
+  .ds-main :is(td, th) code.ds-tok, .ds-main :is(td, th) code.ds-nowrap, .ds-main :is(td, th) .ds-nowrap { white-space: nowrap; }
+  /* 3.24 (V17): at 640px and under, long tables show the first 6 rows and a Show all button reveals the
+     rest; rows are tighter so Foundation pages stay short on phones. */
+  @media (max-width: 640px) {
+    .ds-main .atlas-table-wrap[data-rows-collapsed] tbody tr:nth-child(n+7) { display: none; }
+    .ds-main :is(td, th) { padding-inline: var(--atlas-density-space-px8); }
+    .ds-main .atlas-table[data-size="sm"] :is(th, td) { block-size: auto; padding-block: var(--atlas-density-space-px2); }
+    .ds-main .atlas-table-wrap:has(td .ds-nowrap) > table { min-inline-size: 62rem; }
+    .ds-main .atlas-table .ds-token-demo { white-space: nowrap; }
+  }
+  .ds-main .ds-showall { margin-block: 0 var(--ds-s3); }
 </style>
 </head>
 <body>
@@ -564,7 +577,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.23.zip" data-kit download="atlas-design-3.23.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.24.zip" data-kit download="atlas-design-3.24.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>
@@ -608,12 +621,12 @@
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const title = (n) => cap(n.replace(/-/g, ' '));
   const mv = (t, k) => (t.m[k] || t.m.base || Object.values(t.m)[0] || ['', '']);
-  const tok = (v) => `<code class="ds-tok" data-copy="${esc(v)}" title="Copy">${esc(v)}</code>`;
+  const tok = (v) => `<code class="ds-tok ds-nowrap" data-copy="${esc(v)}" title="Copy">${esc(v)}</code>`;
   const betaTag = (t) => (t && t.s === 'beta' ? ' <span class="atlas-tag" data-variant="warning" data-size="sm"><span class="atlas-tag__label">Beta</span></span>' : '');
   const tokB = (v) => tok(v) + (byVar[v] ? betaTag(byVar[v]) : '');
-  const valCell = (t, k) => { const [v, a] = mv(t, k); return `<code>${esc(v)}</code>${a ? `<br><span class="atlas-type-caption atlas-color-tertiary">${esc(a)}</span>` : ''}`; };
+  const valCell = (t, k) => { const [v, a] = mv(t, k); const nc = (x) => (!/\s/.test(x) && x.length <= 26 ? ' class="ds-nowrap"' : ''); return `<code${nc(v)}>${esc(v)}</code>${a ? `<br><span class="atlas-type-caption atlas-color-tertiary"${nc(a)}>${esc(a)}</span>` : ''}`; };
   const syncTableScrolls = () => { $main.querySelectorAll('.atlas-table-wrap').forEach((el) => { if (el.scrollWidth > el.clientWidth + 1) el.setAttribute('tabindex', '0'); else el.removeAttribute('tabindex'); }); };
-  window.addEventListener('resize', () => syncTableScrolls());
+  window.addEventListener('resize', () => { syncTableScrolls(); if (typeof compactTables === 'function') compactTables(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncTableScrolls());
   const nameTableRegions = () => {
     const used = new Set();
@@ -901,7 +914,7 @@
               </div>
             </div>
           </div>
-          <div class="ds-tray-stage" data-theme="light" data-density="spacious" data-tray-size="half" id="ds-tray-stage"></div>
+          <div class="ds-tray-stage" data-theme="auto" data-density="spacious" data-tray-size="half" id="ds-tray-stage"></div>
           <details class="ds-tray-code" id="ds-tray-code">
             <summary>Markup</summary>
             <div class="ds-codeblock"><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button><pre class="atlas-code" tabindex="0" role="region" aria-label="Markup of the mounted example"><code dir="ltr"></code></pre></div>
@@ -917,14 +930,14 @@
     <h2>How it is built</h2>
     <p class="ds-sec-sub">Each layer uses only the one before it, from raw values to your pages.</p>
     <div class="ds-flow" role="list" aria-label="Layers, from raw values to pages">${(G.layers || []).map((l) => `<div class="ds-card" role="listitem"><p class="atlas-type-overline atlas-color-tertiary">${esc(l.name)}</p><p class="ds-big">${l.count === 'primitiveTokens' ? prim : l.count === 'semanticTokens' ? sem : l.count === 'component' ? n('component') : 'Yours'}</p><p class="atlas-type-caption atlas-color-secondary">${md(l.source)}</p><p class="atlas-type-body-sm atlas-color-secondary">${md(l.what)}</p></div>`).join(arrow)}</div>
-    <h2>Start in two steps</h2>
-    <p class="ds-sec-sub">From folder to page.</p>
+    <h2 id="ds-quick-start">Quick start</h2>
+    <p class="ds-sec-sub">Two steps from an empty folder to a page. First the smallest page that uses Atlas, with two version-pinned links served from the live site: no copy of the repo and no build step. Save it as <code>index.html</code> and open it in a browser.</p>
+    <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Minimal Atlas page"><code dir="ltr">${esc('<!doctype html>\n<html lang="en" data-theme="auto" data-density="comfortable">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Atlas page</title>\n  <link rel="stylesheet" href="https://atlas-designs.tabish-kumri.workers.dev/v' + D.version + '/_core/atlas.css">\n  <script src="https://atlas-designs.tabish-kumri.workers.dev/v' + D.version + '/_core/atlas.js"><\/script>\n</head>\n<body>\n  <a class="atlas-skip-link" href="#main">Skip to main content</a>\n  <main id="main" tabindex="-1" class="atlas-container atlas-stack" data-gap="4">\n    <h1 class="atlas-type-h2">Atlas page</h1>\n    <button type="button" class="atlas-button" data-variant="primary">Continue</button>\n  </main>\n</body>\n</html>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
     <ol class="ds-steps">
       <li class="ds-card ds-step">
         <p class="atlas-type-overline atlas-color-tertiary">1</p>
         <h3 class="atlas-type-h6">Load the assets</h3>
-        <p class="atlas-type-body-sm atlas-color-secondary">Copy <code>_core</code>, then link the stylesheet, the brand overrides and the script in the head.</p>
-        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Link the assets"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css">\n<link rel="stylesheet" href="_core/brands.css">\n<script src="_core/atlas.js"><\/script>')}</code></pre></div>
+        <p class="atlas-type-body-sm atlas-color-secondary">The page above loads Atlas from the live site. Pin the version in both URLs (<code>/v${esc(D.version)}/_core/...</code>) and change it when you upgrade. For a local copy instead, download the kit, copy <code>_core</code> into your project and link <code>_core/atlas.css</code>, <code>_core/brands.css</code> and <code>_core/atlas.js</code>. AI agents can run the MCP server from the kit or a repo copy: <code>node _core/mcp/server.mjs</code>.</p>
       </li>
       <li class="ds-card ds-step">
         <p class="atlas-type-overline atlas-color-tertiary">2</p>
@@ -933,10 +946,6 @@
         <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Use Atlas markup"><code dir="ltr">${esc('<button class="atlas-button" data-variant="primary">Continue</button>')}</code></pre></div>
       </li>
     </ol>
-    <h2 id="ds-quick-start">Quick start</h2>
-    <p class="ds-sec-sub">One file and two version-pinned links: the shortest page that uses Atlas, served from the live site with no copy of the repo and no build step. Save it as <code>index.html</code> and open it in a browser.</p>
-    <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Minimal Atlas page"><code dir="ltr">${esc('<!doctype html>\n<html lang="en" data-theme="auto" data-density="comfortable">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Atlas page</title>\n  <link rel="stylesheet" href="https://atlas-designs.tabish-kumri.workers.dev/v' + D.version + '/_core/atlas.css">\n  <script src="https://atlas-designs.tabish-kumri.workers.dev/v' + D.version + '/_core/atlas.js"><\/script>\n</head>\n<body>\n  <a class="atlas-skip-link" href="#main">Skip to main content</a>\n  <main id="main" tabindex="-1" class="atlas-container atlas-stack" data-gap="4">\n    <h1 class="atlas-type-h2">Atlas page</h1>\n    <button type="button" class="atlas-button" data-variant="primary">Continue</button>\n  </main>\n</body>\n</html>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
-    <p class="ds-sec-sub">Pin the version in both URLs (<code>/v' + D.version + '/_core/...</code>) and change it when you upgrade. For a local copy instead, download the kit and link <code>_core/atlas.css</code>, <code>_core/brands.css</code> and <code>_core/atlas.js</code>. AI agents can run the MCP server from the kit or a repo copy: <code>node _core/mcp/server.mjs</code>.</p>
     <h2>Headless primitives</h2>
     <p class="ds-sec-sub">Behaviour without styling: mount a controller on plain semantic HTML and it manages state, ARIA and keyboard.</p>
     <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Headless primitives example"><code dir="ltr">${esc('const tabs = Atlas.headless.tabs(document.querySelector("[role=tablist]"))\ntabs.select(1)\n\nconst dialog = Atlas.headless.dialog(el, { trigger: "#open" })\ndialog.open()')}</code></pre></div>
@@ -1011,7 +1020,7 @@
       table(['Style', 'Sample', 'Size', 'Leading', 'Tracking', 'Family'], (D.typeStyles || []).map((g) => {
         const roles = g.roles.map((r) => `<code>${esc(r)}</code>`).join(', ');
         const sample = `<span class="atlas-type-${g.roles[0]} ds-token-demo">${/mono/i.test(val(g.family)) ? 'const total = 48200;' : 'Monthly revenue grew 4.2%'}</span>`;
-        return `<tr><td>${roles}</td><td>${sample}</td><td>${tok(g.size)}<br><code>${esc(val(g.size))}</code></td><td>${tok(g.leading)}<br><code>${esc(val(g.leading))}</code></td><td>${tok(g.tracking)}<br><code>${esc(val(g.tracking))}</code></td><td>${esc(famLabel(g.family))}</td></tr>`;
+        return `<tr><td>${roles}</td><td>${sample}</td><td>${tok(g.size)}<br><code class="ds-nowrap">${esc(val(g.size))}</code></td><td>${tok(g.leading)}<br><code class="ds-nowrap">${esc(val(g.leading))}</code></td><td>${tok(g.tracking)}<br><code class="ds-nowrap">${esc(val(g.tracking))}</code></td><td>${esc(famLabel(g.family))}</td></tr>`;
       })) +
       `<p class="atlas-type-body-sm atlas-color-secondary">Class <code>atlas-type-&lt;style&gt;</code> composes the semantic typography role tokens below; base HTML and components consume the same roles and no raw typography primitives.</p>` +
       `<h2 class="atlas-type-h4">Semantic typography roles</h2><p>Each role is a composite of <code>family</code>, <code>size</code>, <code>weight</code>, <code>leading</code> and <code>tracking</code>, exported as <code>--atlas-typography-&lt;role&gt;-&lt;part&gt;</code>.</p>` +
@@ -1027,7 +1036,7 @@
     <p>This site renders in Spacious density everywhere. Change density in the <a class="atlas-link" href="#overview">Live components</a> tray to see a component respond.</p>
     <h2 class="atlas-type-h4">Tokens</h2><p>Components never use <code>--atlas-space-*</code> for padding, margin or gap; they use <code>--atlas-density-space-*</code>, the same steps multiplied by <code>--atlas-density-scale</code>. Fixed semantic spacing roles (<code>--atlas-space-stack-*</code>, <code>--atlas-space-inline-*</code>, <code>--atlas-space-section</code>, <code>--atlas-space-page-gutter</code>) do not scale with density and are listed on the <a class="atlas-link" href="#space">Spacing</a> foundation page.</p>` + modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:comfortable', 'density:spacious'], ['Compact', 'Comfortable', 'Spacious']) + `<h2 class="atlas-type-h4">Spacing steps</h2>` + simple(pick(/^--atlas-density-space-/));
   P.radius = () => {
-    const row = (t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td>${esc(mv(t, 'base')[1])}</td><td><div class="ds-box" style="border-radius:var(${t.v})"></div></td><td>${esc(t.d)}</td></tr>`;
+    const row = (t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code class="ds-nowrap">${esc(mv(t, 'base')[0])}</code></td><td>${esc(mv(t, 'base')[1])}</td><td><div class="ds-box" style="border-radius:var(${t.v})"></div></td><td>${esc(t.d)}</td></tr>`;
     return `${head('radius')}` +
       `<h2 class="atlas-type-h4">Semantic radius roles</h2>` + table(['Token', 'Value', 'Refers to', 'Shape', 'Use'], pick(/^--atlas-radius-(control|surface|overlay|pill)$/).map(row), undefined, { foundation: true }) +
       `<h2 class="atlas-type-h4">Radius primitives</h2>` + table(['Token', 'Value', 'Refers to', 'Shape', 'Use'], pick(/^--atlas-radius-(none|2xs|xs|sm|md|lg|xl|2xl|full)$/).map(row), undefined, { foundation: true }) + classBlock('radius');
@@ -1136,7 +1145,8 @@
     $main.querySelectorAll('[data-copyex]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copyex].html.trim(), b)));
   };
   // Overview live tray: one pick per component, grouped; mounts the first real example, flips theme and density in place.
-  const trayState = { id: 'button', group: 'forms', theme: 'light', density: 'spacious', memo: {}, ex: {} };
+  const trayState = { id: 'button', group: 'forms', theme: null, density: 'spacious', memo: {}, ex: {} };
+  const siteTheme = () => { const t = html.getAttribute('data-theme') || 'auto'; if (t === 'light' || t === 'dark') return t; return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; };
   const renderTray = () => {
     const stage = document.getElementById('ds-tray-stage');
     if (!stage) return;
@@ -1146,7 +1156,8 @@
     const exIdx = Math.max(0, Math.min(list.length - 1, trayState.ex[trayState.id] ?? (TRAY_EXAMPLE[trayState.id] || 0)));
     const pickEx = list[exIdx] || list[0];
     const html = pickEx ? pickEx.html : '';
-    stage.setAttribute('data-theme', trayState.theme);
+    const trayTheme = trayState.theme || siteTheme();
+    stage.setAttribute('data-theme', trayTheme);
     stage.setAttribute('data-density', trayState.density);
     stage.setAttribute('data-tray-size', TRAY_SIZE[trayState.id] || 'auto');
     stage.innerHTML = html;
@@ -1160,7 +1171,7 @@
     if (picks) { const act = picks.querySelector('.ds-tray-pick[aria-pressed="true"]'); if (act && picks.scrollHeight > picks.clientHeight) { const r = act.getBoundingClientRect(), pr = picks.getBoundingClientRect(); if (r.top < pr.top) picks.scrollTop -= pr.top - r.top; else if (r.bottom > pr.bottom) picks.scrollTop += r.bottom - pr.bottom; } }
     const sel = document.getElementById('ds-tray-select');
     if (sel && sel.value !== trayState.id) sel.value = trayState.id;
-    document.querySelectorAll('[data-tray-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayTheme === trayState.theme)));
+    document.querySelectorAll('[data-tray-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayTheme === trayTheme)));
     document.querySelectorAll('[data-tray-density]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trayDensity === trayState.density)));
     const code = document.querySelector('#ds-tray-code code');
     if (code) code.textContent = String(html || '').replace(/^\s+|\s+$/g, '');
@@ -1203,7 +1214,38 @@
     if (sel) sel.addEventListener('change', () => { const it = TRAY.find((x) => x.id === sel.value); if (!it) return; trayState.memo[it.group] = it.id; trayState.group = it.group; trayState.id = it.id; renderTray(); });
     const exSel = document.getElementById('ds-tray-example');
     if (exSel) exSel.addEventListener('change', () => { const v = Number(exSel.value); if (Number.isFinite(v)) { trayState.ex[trayState.id] = v; renderTray(); } });
+    document.addEventListener('prefschange', () => { trayState.theme = null; renderTray(); });
+    const mqTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    if (mqTheme && mqTheme.addEventListener) mqTheme.addEventListener('change', () => { if (!trayState.theme) renderTray(); });
     renderTray();
+  };
+  // V17: on phones long tables keep the first 6 rows; a Show all button reveals the rest.
+  const compactTables = () => {
+    const mobile = !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches);
+    $main.querySelectorAll('.atlas-table-wrap').forEach((wrap) => {
+      const table = wrap.querySelector('table');
+      const rows = table ? table.querySelectorAll('tbody tr').length : 0;
+      if (rows <= 6) return;
+      let btn = wrap.nextElementSibling && wrap.nextElementSibling.classList.contains('ds-showall') ? wrap.nextElementSibling : null;
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ds-more ds-showall';
+        btn.dataset.expanded = '0';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = 'Show all ' + rows + ' rows';
+        btn.addEventListener('click', () => {
+          const open = btn.dataset.expanded !== '1';
+          btn.dataset.expanded = open ? '1' : '0';
+          btn.setAttribute('aria-expanded', String(open));
+          if (open) wrap.removeAttribute('data-rows-collapsed'); else if (window.matchMedia('(max-width: 640px)').matches) wrap.setAttribute('data-rows-collapsed', '');
+          btn.textContent = open ? 'Show fewer rows' : 'Show all ' + rows + ' rows';
+        });
+        wrap.after(btn);
+      }
+      if (mobile && btn.dataset.expanded !== '1') { wrap.setAttribute('data-rows-collapsed', ''); btn.hidden = false; btn.setAttribute('aria-expanded', 'false'); }
+      else { wrap.removeAttribute('data-rows-collapsed'); btn.hidden = !mobile; }
+    });
   };
   const initMore = () => {
     $main.querySelectorAll('.ds-a11y-card').forEach((card) => {
@@ -1309,6 +1351,7 @@
     if (comp) afterComponent(comp); else afterPage(PAGES.some((x) => x.id === shown) ? shown : 'overview');
     syncTableScrolls();
     nameTableRegions();
+    compactTables();
     // The route's machine contract: data-route on <html> and <main>, a visible breadcrumb trail and
     // the matching BreadcrumbList JSON-LD, all written from the same trail.
     const trail = [{ name: 'Atlas Design', href: '#overview' }];
@@ -1319,6 +1362,7 @@
       if (gName && gFirst) trail.push({ name: gName, href: '#c/' + gFirst.name });
       trail.push({ name: pageTitle, href: navHref });
     } else if (h !== 'overview' && pageTitle !== 'Page not found') {
+      if (FOUND.some(([id]) => id === navHref.slice(1))) trail.push({ name: 'Foundations', href: '#foundations' });
       trail.push({ name: pageTitle, href: navHref });
     }
     const routeId = navHref.slice(1);

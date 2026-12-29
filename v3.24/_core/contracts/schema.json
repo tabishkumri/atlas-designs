@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas-designs-iota.vercel.app/_core/contracts/schema.json",
+  "title": "Atlas component contract",
+  "description": "Machine-readable contract for one Atlas component. Source fields (variants, states, a11y, keyboard, events) mirror _core/atlas.data.js; the build fails if they drift. Contract version is semver and independent of the Atlas release.",
+  "$defs": {
+    "attrName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "classSelector": {
+      "type": "string",
+      "pattern": "^\\.[a-z][a-z0-9_-]*$"
+    },
+    "prop": {
+      "type": "object",
+      "required": [
+        "attr",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attr": {
+          "type": "string",
+          "pattern": "^(data-[a-z0-9-]+|aria-[a-z]+|[a-z][a-z0-9-]*)$"
+        },
+        "type": {
+          "enum": [
+            "enum",
+            "boolean",
+            "string",
+            "number"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "default": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "requiredFor": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Restrict the required check to these root element names (for example type on <button> but not <a> carrying .atlas-button).",
+          "minItems": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "enum"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "values"
+        ]
+      }
+    },
+    "slot": {
+      "type": "object",
+      "required": [
+        "selector",
+        "required"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "selector": {
+          "$ref": "#/$defs/classSelector"
+        },
+        "el": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "enum": [
+            "required",
+            "optional",
+            "forbidden"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "selector": {
+          "type": "string"
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "requires": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "forbids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "$contract",
+    "name",
+    "version",
+    "root",
+    "props",
+    "slots",
+    "states",
+    "a11y",
+    "events"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$contract": {
+      "const": "atlas.component/1"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "atlas": {
+      "type": "string",
+      "description": "Atlas release the contract was verified against."
+    },
+    "status": {
+      "enum": [
+        "stable",
+        "beta",
+        "deprecated"
+      ]
+    },
+    "root": {
+      "type": "object",
+      "required": [
+        "selector",
+        "el"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "selector": {
+          "type": "string",
+          "pattern": "^(\\.[a-z][a-z0-9_-]*|[a-z][a-z0-9-]*)$",
+          "description": "Root selector: a class (.atlas-button) or a custom element name (atlas-combobox)."
+        },
+        "el": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "props": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/prop"
+      }
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/slot"
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/state"
+      }
+    },
+    "a11y": {
+      "type": "object",
+      "required": [
+        "role",
+        "keyboard",
+        "wcag"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": [
+            "string",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "requiredAttrs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiredAnyOf": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "labelRequired": {
+          "type": "boolean"
+        },
+        "keyboard": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "keys",
+              "action"
+            ],
+            "properties": {
+              "keys": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "wcag": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "minTarget": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommendedAttrs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "detail"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^atlas:[a-z-]+$"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "cancelable": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^--atlas-[a-z0-9-]+$"
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "description": {
+      "type": "string",
+      "description": "One-sentence description of the component, from its specification."
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "html"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "html": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Minimal markup for the component (its canonical example)."
+    }
+  }
+}
