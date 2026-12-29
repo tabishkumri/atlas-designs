@@ -1,0 +1,149 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "pagination",
+  "version": "1.0.0",
+  "atlas": "3.25",
+  "status": "stable",
+  "description": "Page navigation of links or buttons with aria-current on the current page. Optional client-side paging with announcement.",
+  "root": {
+    "selector": ".atlas-pagination",
+    "el": [
+      "nav"
+    ]
+  },
+  "props": {
+    "control": {
+      "attr": "control",
+      "type": "enum",
+      "values": [
+        "link",
+        "button"
+      ]
+    },
+    "data-atlas-page": {
+      "attr": "data-atlas-page",
+      "type": "string"
+    },
+    "data-atlas-total": {
+      "attr": "data-atlas-total",
+      "type": "string"
+    },
+    "data-atlas-nav": {
+      "attr": "data-atlas-nav",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-pagination",
+      "required": true,
+      "el": [
+        "nav"
+      ]
+    },
+    "list": {
+      "selector": ".atlas-pagination__list",
+      "required": true,
+      "el": [
+        "ul"
+      ]
+    },
+    "link": {
+      "selector": ".atlas-pagination__link",
+      "required": true,
+      "el": [
+        "a",
+        "button"
+      ]
+    },
+    "ellipsis": {
+      "selector": ".atlas-pagination__ellipsis",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "current": {
+      "selector": "aria-current=\"page\" fills the link with the selected colour, outlines it in the primary colour and keeps the link ink"
+    },
+    "hover": {
+      "selector": ":hover fills the link with the hover token and keeps the link ink"
+    },
+    "disabled": {
+      "selector": "aria-disabled=\"true\" shows the disabled ink and a not-allowed cursor; the control stays focusable"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the shared 2px focus ring"
+    }
+  },
+  "a11y": {
+    "role": "navigation",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter / Space",
+        "action": "Go to page"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "2.1.1",
+      "2.4.4",
+      "2.5.8",
+      "4.1.3",
+      "1.4.3",
+      "1.4.11",
+      "2.4.7"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Button form (data-atlas-page) announces \"Page n of total\" via live region",
+      "Page size is a separate select",
+      "Exposed to machines: aria-current=\"page\" on the current page and data-atlas-total on the root."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:page",
+      "detail": "{page, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-pagination-link-text",
+    "--atlas-component-pagination-link-bg",
+    "--atlas-component-pagination-link-bg-selected",
+    "--atlas-component-pagination-link-border-selected",
+    "--atlas-component-pagination-link-text-disabled",
+    "--atlas-component-pagination-ellipsis-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "aria-current=page on current",
+      "Machine contract: the current page carries aria-current=\"page\", every page control has a name (\"Page 2\"), and data-atlas-total gives the page count when the component pages client-side.",
+      "Choosing (Which navigation?): Are they paging through results? → Pagination (<nav class=\"atlas-pagination\">)."
+    ],
+    "whenToUse": "Paged lists and tables.",
+    "whenNotToUse": "Wizard steps (stepper).",
+    "commonMistakes": [
+      "Unlabelled arrow links"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<nav class=\"atlas-pagination\" aria-label=\"Pagination\" data-atlas-total=\"8\">\n  <ul class=\"atlas-pagination__list\" role=\"list\">\n    <li><a class=\"atlas-pagination__link\" href=\"#p1\" aria-label=\"Previous page\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 5-5 5 5 5\"/></svg></a></li>\n    <li><a class=\"atlas-pagination__link\" href=\"#p1\" aria-label=\"Page 1\">1</a></li>\n    <li><a class=\"atlas-pagination__link\" href=\"#p2\" aria-label=\"Page 2\" aria-current=\"page\">2</a></li>\n    <li><a class=\"atlas-pagination__link\" href=\"#p3\" aria-label=\"Page 3\">3</a></li>\n    <li><span class=\"atlas-pagination__ellipsis\" aria-hidden=\"true\">...</span></li>\n    <li><a class=\"atlas-pagination__link\" href=\"#p8\" aria-label=\"Page 8\">8</a></li>\n    <li><a class=\"atlas-pagination__link\" href=\"#p3\" aria-label=\"Next page\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m8 5 5 5-5 5\"/></svg></a></li>\n  </ul>\n</nav>"
+    }
+  ]
+}

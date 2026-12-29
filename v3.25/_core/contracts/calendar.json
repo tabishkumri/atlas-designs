@@ -1,0 +1,242 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "calendar",
+  "version": "1.0.0",
+  "atlas": "3.25",
+  "status": "stable",
+  "description": "Inline month grid for picking one date. Native date input as fallback, APG grid keyboard, min, max, disabled dates, week start and RTL.",
+  "root": {
+    "selector": ".atlas-calendar",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "embedded"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-atlas-min": {
+      "attr": "data-atlas-min",
+      "type": "string"
+    },
+    "data-atlas-max": {
+      "attr": "data-atlas-max",
+      "type": "string"
+    },
+    "data-atlas-first-day": {
+      "attr": "data-atlas-first-day",
+      "type": "string"
+    },
+    "data-atlas-locale": {
+      "attr": "data-atlas-locale",
+      "type": "string"
+    },
+    "data-atlas-numerals": {
+      "attr": "data-atlas-numerals",
+      "type": "string"
+    },
+    "data-atlas-name": {
+      "attr": "data-atlas-name",
+      "type": "string"
+    },
+    "data-atlas-disabled-dates": {
+      "attr": "data-atlas-disabled-dates",
+      "type": "string"
+    },
+    "data-atlas-disabled-weekdays": {
+      "attr": "data-atlas-disabled-weekdays",
+      "type": "string"
+    },
+    "data-atlas-show-today": {
+      "attr": "data-atlas-show-today",
+      "type": "boolean"
+    },
+    "data-atlas-readonly": {
+      "attr": "data-atlas-readonly",
+      "type": "boolean"
+    },
+    "aria-disabled": {
+      "attr": "aria-disabled",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "data-atlas-calendar": {
+      "attr": "data-atlas-calendar",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-calendar",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "months": {
+      "selector": ".atlas-calendar__months",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "header": {
+      "selector": ".atlas-calendar__header",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "nav": {
+      "selector": ".atlas-calendar__nav",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "grid": {
+      "selector": ".atlas-calendar__grid",
+      "required": false,
+      "el": [
+        "table"
+      ]
+    },
+    "day": {
+      "selector": ".atlas-calendar__day",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    }
+  },
+  "states": {
+    "selected": {
+      "selector": "td[aria-selected=\"true\"]"
+    },
+    "today": {
+      "selector": "[aria-current=\"date\"]"
+    },
+    "disabled date": {
+      "selector": ".atlas-calendar__day[aria-disabled=\"true\"]"
+    },
+    "disabled": {
+      "selector": ".atlas-calendar[aria-disabled=\"true\"]"
+    },
+    "read only": {
+      "selector": "[data-atlas-readonly]"
+    }
+  },
+  "a11y": {
+    "role": [
+      "group",
+      "grid",
+      "gridcell",
+      "status"
+    ],
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Move by day or week"
+      },
+      {
+        "keys": "Home, End",
+        "action": "Start, end of the week"
+      },
+      {
+        "keys": "PageUp, PageDown",
+        "action": "Previous, next month"
+      },
+      {
+        "keys": "Shift+PageUp, Shift+PageDown",
+        "action": "Previous, next year"
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Select the focused day"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "3.3.2",
+      "4.1.2"
+    ],
+    "minTarget": "24px floor at compact density, 44px on coarse pointers",
+    "notes": [
+      "Roving tabindex: one day is a tab stop. Disabled days stay focusable (aria-disabled) so the grid keeps its shape.",
+      "Each day button has a full date name; the month change is announced through a polite live region.",
+      "Selected is not colour alone: filled cell. Today has an underline bar and border.",
+      "Without JavaScript the native date input is shown instead."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:select",
+      "detail": "{value, date}"
+    },
+    {
+      "name": "atlas:change",
+      "detail": "{value}"
+    },
+    {
+      "name": "atlas:navigate",
+      "detail": "{month}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-calendar-root-bg",
+    "--atlas-component-calendar-root-text",
+    "--atlas-component-calendar-root-border",
+    "--atlas-component-calendar-day-bg-hover",
+    "--atlas-component-calendar-day-bg-selected",
+    "--atlas-component-calendar-day-text-selected",
+    "--atlas-component-calendar-day-border-today",
+    "--atlas-component-calendar-day-text-disabled"
+  ],
+  "ai": {
+    "usageHints": [
+      "Value is ISO 8601 (yyyy-mm-dd) in data-atlas-value",
+      "Put <input type=date name> inside for a no-JS fallback",
+      "Listen for atlas:change on the root",
+      "Gregorian calendar only; use date-picker for other calendar systems"
+    ],
+    "whenToUse": "A date is chosen from a visible month, for example booking or scheduling.",
+    "whenNotToUse": "Far away or known dates where typing is faster (date-picker); ranges (date-range)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-calendar\" data-atlas-calendar data-atlas-name=\"due\" data-atlas-value=\"2026-12-09\" aria-label=\"Due date\">\n  <input type=\"date\" name=\"due\" value=\"2026-12-09\">\n</div>"
+    }
+  ]
+}

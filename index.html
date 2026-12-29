@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.24">
+<meta name="atlas-version" content="3.25">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.24",
+  "version": "3.25",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.24"
+  "version": "3.25"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.24: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.25: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -528,10 +528,10 @@
     body .ds-nav-link[href="#components"] { grid-column: 1; grid-row: 3; }
     body .ds-nav-link[href="#accessibility"] { grid-column: 2; grid-row: 3; }
   }
-  /* 3.24 (V15): token tables keep every token name and value on one line; the table scrolls inside
+  /* 3.25 (V15): token tables keep every token name and value on one line; the table scrolls inside
      its wrapped region at narrow widths instead of breaking a name mid-word. */
   .ds-main :is(td, th) code.ds-tok, .ds-main :is(td, th) code.ds-nowrap, .ds-main :is(td, th) .ds-nowrap { white-space: nowrap; }
-  /* 3.24 (V17): at 640px and under, long tables show the first 6 rows and a Show all button reveals the
+  /* 3.25 (V17): at 640px and under, long tables show the first 6 rows and a Show all button reveals the
      rest; rows are tighter so Foundation pages stay short on phones. */
   @media (max-width: 640px) {
     .ds-main .atlas-table-wrap[data-rows-collapsed] tbody tr:nth-child(n+7) { display: none; }
@@ -577,7 +577,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.24.zip" data-kit download="atlas-design-3.24.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.25.zip" data-kit download="atlas-design-3.25.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>

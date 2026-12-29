@@ -1,0 +1,207 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "bottom-navigation",
+  "version": "1.0.0",
+  "atlas": "3.25",
+  "status": "stable",
+  "description": "Bottom navigation bar of 3 to 5 top-level destinations for small screens: active state, badges, safe-area inset, optional hide on large screens.",
+  "root": {
+    "selector": ".atlas-bottom-nav",
+    "el": [
+      "nav"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "nav",
+        "dot"
+      ]
+    },
+    "data-position": {
+      "attr": "data-position",
+      "type": "enum",
+      "values": [
+        "fixed",
+        "end"
+      ]
+    },
+    "data-contain": {
+      "attr": "data-contain",
+      "type": "boolean"
+    },
+    "data-hide-at": {
+      "attr": "data-hide-at",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-atlas-current": {
+      "attr": "data-atlas-current",
+      "type": "string"
+    },
+    "data-atlas-select": {
+      "attr": "data-atlas-select",
+      "type": "string"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-bottom-nav",
+      "required": true,
+      "el": [
+        "nav"
+      ]
+    },
+    "list": {
+      "selector": ".atlas-bottom-nav__list",
+      "required": true,
+      "el": [
+        "ul"
+      ]
+    },
+    "item": {
+      "selector": ".atlas-bottom-nav__item",
+      "required": true,
+      "el": [
+        "a"
+      ]
+    },
+    "icon": {
+      "selector": ".atlas-bottom-nav__icon",
+      "required": true,
+      "el": [
+        "span"
+      ]
+    },
+    "label": {
+      "selector": ".atlas-bottom-nav__label",
+      "required": true,
+      "el": [
+        "span"
+      ]
+    },
+    "badge": {
+      "selector": ".atlas-bottom-nav__badge",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "current": {
+      "selector": "the item carries aria-current: the text darkens, a bar sits on its top edge and a pill shows behind the icon (shape and position too, not colour alone)"
+    },
+    "hover": {
+      "selector": "the item text darkens; on the surface variant a hover fill appears and on the nav surface the label underlines"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the shared 2px focus ring inside the item; on the nav surface it takes the on-nav focus colour"
+    },
+    "badge": {
+      "selector": "a badge sits at the icon corner with a surface-coloured ring; a dot badge carries only visually hidden text"
+    }
+  },
+  "a11y": {
+    "role": "Navigation landmark with links (not a tablist)",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move between destinations"
+      },
+      {
+        "keys": "Enter",
+        "action": "Follow the link (button items: Enter or Space)"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.3",
+      "1.4.11",
+      "2.4.1",
+      "2.4.4",
+      "2.4.7",
+      "2.4.11",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "item >= 64px tall, full width / destination count",
+    "notes": [
+      "Label the nav (aria-label): a page may have several navigation landmarks",
+      "Labels are always visible; icons are decorative (aria-hidden)",
+      "Active destination is aria-current=\"page\" and is shown by a bar, a pill and darker text, not colour alone",
+      "Badge text is real text. Add visually hidden words (\"3 unread\") so the count has a meaning; a dot badge needs hidden text",
+      "viewport-fit=cover is needed for the safe-area inset to apply on notched phones",
+      "Items are links, not tabs: Tab visits every destination and arrow keys do not move between them",
+      "data-atlas-select=\"off\" disables the enhancer's selection hook when the app owns routing"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:select",
+      "detail": "{value, item, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-bottom-navigation-bottom-nav-bg",
+    "--atlas-component-bottom-navigation-bottom-nav-text",
+    "--atlas-component-bottom-navigation-badge-bg",
+    "--atlas-component-bottom-navigation-text-active",
+    "--atlas-component-bottom-navigation-border",
+    "--atlas-component-bottom-navigation-indicator",
+    "--atlas-component-bottom-navigation-nav-bg",
+    "--atlas-component-bottom-navigation-nav-text",
+    "--atlas-component-bottom-navigation-nav-text-active",
+    "--atlas-component-bottom-navigation-nav-focus-ring",
+    "--atlas-component-bottom-navigation-hover-bg",
+    "--atlas-component-bottom-navigation-selected-bg",
+    "--atlas-component-bottom-navigation-badge-text",
+    "--atlas-component-bottom-navigation-badge-info-bg",
+    "--atlas-component-bottom-navigation-badge-info-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "<nav class=\"atlas-bottom-nav\" aria-label=\"Primary\"> with ul.atlas-bottom-nav__list",
+      "Item: a.atlas-bottom-nav__item > .__icon (svg, aria-hidden) + .__label",
+      "Current: aria-current=\"page\" on the item",
+      "Pin to the screen: data-position=\"fixed\" (data-contain inside a frame); hide on desktop: data-hide-at=\"md\"",
+      "Nav surface: data-variant=\"nav\"; dot badge: data-variant=\"dot\" on .__badge",
+      "Choosing (Which navigation?): Main navigation on a phone, 3 to 5 places? → Bottom navigation (<nav class=\"atlas-bottom-nav\">)."
+    ],
+    "whenToUse": "Primary navigation between 3 to 5 top-level views on phones and small tablets.",
+    "whenNotToUse": "Page-level tabs (tabs), long menus (sidenav), desktop headers (navbar).",
+    "commonMistakes": [
+      "2 or 6+ items",
+      "Icon without label",
+      "Missing aria-label on nav",
+      "Badge number with no hidden text"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Four destinations (contained preview)",
+      "html": "<div class=\"atlas-border atlas-radius-lg atlas-bg-canvas ds-stage\" data-h=\"12\">\n  <nav class=\"atlas-bottom-nav\" data-position=\"fixed\" data-contain aria-label=\"Primary destinations\">\n    <ul class=\"atlas-bottom-nav__list\">\n      <li><a class=\"atlas-bottom-nav__item\" href=\"#bnv-home\" aria-current=\"page\"><span class=\"atlas-bottom-nav__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 9.5 10 4l6.5 5.5V16h-4v-4.5h-5V16h-4z\"/></svg></span><span class=\"atlas-bottom-nav__label\">Home</span></a></li>\n      <li><a class=\"atlas-bottom-nav__item\" href=\"#bnv-inbox\"><span class=\"atlas-bottom-nav__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 11h4l1 2h4l1-2h4M3 11l2-6h10l2 6v5H3z\"/></svg></span><span class=\"atlas-bottom-nav__label\">Inbox</span></a></li>\n      <li><a class=\"atlas-bottom-nav__item\" href=\"#bnv-alerts\"><span class=\"atlas-bottom-nav__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 14V9a5 5 0 0 1 10 0v5l1.5 1.5h-13zM8.5 17.5h3\"/></svg></span><span class=\"atlas-bottom-nav__label\">Alerts</span></a></li>\n      <li><a class=\"atlas-bottom-nav__item\" href=\"#bnv-profile\"><span class=\"atlas-bottom-nav__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10\" cy=\"7\" r=\"3\"/><path d=\"M4 16.5c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5\"/></svg></span><span class=\"atlas-bottom-nav__label\">Profile</span></a></li>\n    </ul>\n  </nav>\n</div>"
+    }
+  ]
+}

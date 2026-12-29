@@ -15,8 +15,8 @@ Save this as `index.html` and open it in a browser. It links the version-pinned 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atlas page</title>
-  <link rel="stylesheet" href="https://atlas-designs.tabish-kumri.workers.dev/v3.23/_core/atlas.css">
-  <script src="https://atlas-designs.tabish-kumri.workers.dev/v3.23/_core/atlas.js"></script>
+  <link rel="stylesheet" href="https://atlas-designs.tabish-kumri.workers.dev/v3.25/_core/atlas.css">
+  <script src="https://atlas-designs.tabish-kumri.workers.dev/v3.25/_core/atlas.js"></script>
 </head>
 <body>
   <a class="atlas-skip-link" href="#main">Skip to main content</a>
@@ -28,7 +28,7 @@ Save this as `index.html` and open it in a browser. It links the version-pinned 
 </html>
 ```
 
-Pin the version in both URLs (`/v3.23/_core/...`) so an upgrade is a deliberate edit. For a local copy instead, download the kit (`dist/atlas-design-<version>.zip`) and link `_core/atlas.css`, `_core/brands.css` and `_core/atlas.js`.
+Pin the version in both URLs (`/v3.25/_core/...`) so an upgrade is a deliberate edit. For a local copy instead, download the kit (`dist/atlas-design-<version>.zip`) and link `_core/atlas.css`, `_core/brands.css` and `_core/atlas.js`.
 
 AI agents: the Atlas MCP server (`_core/mcp/server.mjs`, stdio, zero dependencies) runs from a copy of the repo or the kit. Add `{"mcpServers":{"atlas-design":{"command":"node","args":["/path/to/atlas-designs/_core/mcp/server.mjs"]}}}` to Claude Desktop or Cursor, or run `claude mcp add atlas-design -- node /path/to/atlas-designs/_core/mcp/server.mjs` in Claude Code.
 
@@ -37,7 +37,7 @@ AI agents: the Atlas MCP server (`_core/mcp/server.mjs`, stdio, zero dependencie
 | Path | What it is |
 |---|---|
 | `index.html`, `ai/llms.txt`, `ai/llms-full.txt`, `ai/robots.txt`, `ai/sitemap.xml`, `_redirects`, `_headers` | Generated docs site and machine-readable surface: the AI and crawler files live under `ai/`, and `_redirects` serves them at the standard root URLs `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt`. `_headers` sends `Access-Control-Allow-Origin: *` for `/_core/*`, `/_external/*` and `/ai/*` (so a page on another site that links `atlas.css` loads its fonts) and immutable caching for the version-pinned trees. The build writes no Markdown files; the documents are rendered in memory for `llms-full.txt` only. |
-| `v<version>/_core/` | Version-pinned assets: each release publishes its own `_core/` tree (e.g. `/v3.22/_core/atlas.css`, `/v3.23/_core/atlas.css`), written once and never changed by a later build, so a page can pin a version in its links. The build writes the current version's folder and checks the published ones. |
+| `v<version>/_core/` | Version-pinned assets: each release publishes its own `_core/` tree (e.g. `/v3.22/_core/atlas.css`, `/v3.25/_core/atlas.css`), written once and never changed by a later build, so a page can pin a version in its links. The build writes the current version's folder and checks the published ones. |
 | `LICENSE` | MIT licence, Copyright (c) 2026 Tabish Kumri; included in the kit. |
 | `_core/build/build.mjs` | The build: regenerates tokens, stylesheet, script, data, contracts, platform exports, docs HTML and the ai/ llms files, then runs every check. Fails on stale output or a broken rule. |
 | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js` | The product: stylesheet, script (assembled from `_core/src/*.js` in filename order) and component specs, examples and guides. |

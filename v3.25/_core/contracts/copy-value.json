@@ -1,0 +1,137 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "copy-value",
+  "version": "1.0.0",
+  "atlas": "3.25",
+  "status": "stable",
+  "description": "One-line monospace value (a DNS TXT record, a reference code) with the existing copy-button beside it. The button announces the copy through the shared polite live region.",
+  "root": {
+    "selector": ".atlas-copy-value",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-atlas-copy-button": {
+      "attr": "data-atlas-copy-button",
+      "type": "string"
+    },
+    "data-atlas-copy-target": {
+      "attr": "data-atlas-copy-target",
+      "type": "string"
+    },
+    "data-atlas-label-copied": {
+      "attr": "data-atlas-label-copied",
+      "type": "string"
+    },
+    "data-atlas-label-announce-copied": {
+      "attr": "data-atlas-label-announce-copied",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-copy-value",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "value": {
+      "selector": ".atlas-copy-value__value",
+      "required": true,
+      "el": [
+        "code"
+      ]
+    }
+  },
+  "states": {
+    "copied": {
+      "selector": ".atlas-copy-button[data-state=\"copied\"]"
+    },
+    "copy failed": {
+      "selector": ".atlas-copy-button[data-state=\"error\"]"
+    },
+    "focus-visible": {
+      "selector": ".atlas-copy-value :focus-visible"
+    }
+  },
+  "a11y": {
+    "role": "button",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab, Shift+Tab",
+        "action": "Move to and from the copy button"
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Copy the value; focus stays on the button and the result is announced"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.1",
+      "1.4.10",
+      "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "4.1.2",
+      "4.1.3"
+    ],
+    "minTarget": "24px (44px coarse pointer, from the copy button)",
+    "notes": [
+      "The copy button is the existing .atlas-icon-button.atlas-copy-button with data-atlas-copy-target pointing at the value id; the copy-button enhancer performs the copy and announces it.",
+      "Give the icon-only button an aria-label that names what it copies (\"Copy SPF record\", \"Copy reference code\").",
+      "The value stays on one line and scrolls horizontally if it is longer than the row; it never wraps or truncates."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:beforecopy",
+      "detail": "{text, source} (from copy-button)",
+      "cancelable": true
+    },
+    {
+      "name": "atlas:copy",
+      "detail": "{text, method, source} (from copy-button)"
+    },
+    {
+      "name": "atlas:copyerror",
+      "detail": "{reason, source} (from copy-button)"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-copy-value-root-bg",
+    "--atlas-component-copy-value-root-text",
+    "--atlas-component-copy-value-root-border"
+  ],
+  "ai": {
+    "usageHints": [
+      "Root: div.atlas-copy-value with code.atlas-copy-value__value id and button.atlas-icon-button.atlas-copy-button data-variant=\"secondary\"",
+      "data-atlas-copy-button + data-atlas-copy-target=\"#value-id\" on the button; aria-label names what it copies",
+      "The copy-button enhancer copies, swaps the icon to a check and announces \"Copied to clipboard\" (or data-atlas-label-announce-copied)",
+      "The value is one line: long values scroll horizontally inside the row"
+    ],
+    "whenToUse": "Showing a single copyable value such as a DNS TXT record, reference code or API token.",
+    "whenNotToUse": "Multi-line code or configuration (code-block).",
+    "commonMistakes": [
+      "Missing aria-label on the icon-only copy button",
+      "Missing data-atlas-copy-target or mismatched id",
+      "Wrapping the value over several lines"
+    ]
+  },
+  "examples": [
+    {
+      "title": "DNS TXT record",
+      "html": "<div class=\"atlas-copy-value\">\n  <code class=\"atlas-copy-value__value\" id=\"cv-spf\">v=spf1 include:_spf.atlas.example ~all</code>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-target=\"#cv-spf\" aria-label=\"Copy SPF record\"></button>\n</div>"
+    }
+  ]
+}
