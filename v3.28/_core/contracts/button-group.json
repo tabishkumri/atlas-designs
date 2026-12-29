@@ -1,0 +1,111 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "button-group",
+  "version": "1.0.0",
+  "atlas": "3.28",
+  "status": "stable",
+  "description": "Group of related buttons with one label for joined actions, split actions, toolbars and segmented toggles; data-attached collapses borders and radii into one control. Every button stays a tab stop.",
+  "root": {
+    "selector": ".atlas-button-group",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-attached": {
+      "attr": "data-attached",
+      "type": "boolean"
+    },
+    "data-orientation": {
+      "attr": "data-orientation",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "data-align": {
+      "attr": "data-align",
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ]
+    },
+    "data-block": {
+      "attr": "data-block",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-button-group",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "attached hover": {
+      "selector": "data-attached: :hover on a child lifts it above its neighbours"
+    },
+    "attached focus": {
+      "selector": "data-attached: :focus-visible on a child"
+    },
+    "attached pressed": {
+      "selector": "data-attached: [aria-pressed=\"true\"] on a child"
+    }
+  },
+  "a11y": {
+    "role": "group",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Move between buttons"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "2.1.1",
+      "4.1.2"
+    ],
+    "minTarget": "24px from the buttons inside (44px coarse pointer); the group adds no target of its own",
+    "notes": [
+      "Use toolbar (arrow-key roving) only for 3 or more controls that need it."
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-button-group-root-gap"
+  ],
+  "ai": {
+    "usageHints": [
+      "data-attached joins borders and collapses radii into one control: primary action first, then secondary members",
+      "data-orientation=\"vertical\" stacks an attached group",
+      "Toolbar group: attach icon-buttons; each stays a tab stop, so a long command bar is toolbar",
+      "Segmented toggle group: attach toggle-buttons with __icon and a label; aria-pressed marks the selected member",
+      "Split action: a primary button attached to an icon-button holding its options",
+      "data-block with data-align=\"end\" fills a form row with the primary action last"
+    ],
+    "whenToUse": "Related actions side by side.",
+    "whenNotToUse": "Single choice among options (segmented-control)."
+  },
+  "examples": [
+    {
+      "title": "Joined primary and secondary actions",
+      "html": "<div class=\"atlas-button-group\" data-attached role=\"group\" aria-label=\"Document actions\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Publish</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Save draft</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Discard</button>\n</div>"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "combobox",
+  "version": "1.0.0",
+  "atlas": "3.28",
+  "status": "stable",
+  "description": "Editable combobox with filtered listbox, select-only variant, async options and chips for multiple.",
+  "root": {
+    "selector": "atlas-combobox",
+    "el": [
+      "atlas-combobox"
+    ]
+  },
+  "props": {
+    "autocomplete": {
+      "attr": "autocomplete",
+      "type": "enum",
+      "values": [
+        "list",
+        "both",
+        "none"
+      ]
+    },
+    "select-only": {
+      "attr": "select-only",
+      "type": "boolean"
+    },
+    "multiple": {
+      "attr": "multiple",
+      "type": "boolean"
+    },
+    "allow-custom": {
+      "attr": "allow-custom",
+      "type": "boolean"
+    },
+    "filter": {
+      "attr": "filter",
+      "type": "enum",
+      "values": [
+        "none"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "name": {
+      "attr": "name",
+      "type": "string"
+    },
+    "value": {
+      "attr": "value",
+      "type": "string"
+    },
+    "wrap": {
+      "attr": "wrap",
+      "type": "string"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "type": "boolean"
+    },
+    "aria-invalid": {
+      "attr": "aria-invalid",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "control": {
+      "selector": ".atlas-combobox__control",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "input": {
+      "selector": ".atlas-combobox__input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    },
+    "toggle": {
+      "selector": ".atlas-combobox__toggle",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "listbox": {
+      "selector": ".atlas-combobox__listbox",
+      "required": false,
+      "el": [
+        "ul"
+      ]
+    },
+    "option": {
+      "selector": ".atlas-combobox__option",
+      "required": false,
+      "el": [
+        "li"
+      ]
+    },
+    "chip": {
+      "selector": ".atlas-combobox__chip",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "open": {
+      "selector": "aria-expanded=\"true\""
+    },
+    "loading": {
+      "selector": "[aria-busy=\"true\"]"
+    },
+    "invalid": {
+      "selector": "aria-invalid=\"true\""
+    },
+    "disabled": {
+      "selector": "[disabled]"
+    }
+  },
+  "a11y": {
+    "role": [
+      "combobox",
+      "listbox",
+      "option"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "ArrowDown",
+        "action": "Open, move to next"
+      },
+      {
+        "keys": "ArrowUp",
+        "action": "Open on last, move to previous"
+      },
+      {
+        "keys": "Alt+ArrowDown",
+        "action": "Open without moving"
+      },
+      {
+        "keys": "Enter",
+        "action": "Select active option"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close; again clears"
+      },
+      {
+        "keys": "Tab",
+        "action": "Accept active option, move on"
+      },
+      {
+        "keys": "Backspace",
+        "action": "Remove last chip when empty (multiple)"
+      },
+      {
+        "keys": "Type letters",
+        "action": "Type-ahead (select-only)"
+      }
+    ],
+    "wcag": [
+      "1.3.5",
+      "2.1.1",
+      "2.4.11",
+      "3.3.2",
+      "4.1.2",
+      "4.1.3"
+    ],
+    "minTarget": "24px",
+    "notes": [
+      "Popup opens below the input and flips above, never covers the input.",
+      "Result count is announced politely after a short pause.",
+      "Server markup is a native input + datalist.",
+      "With multiple, required on the visible input is only set while no value is selected.",
+      "Result count is plural-aware: data-atlas-label-results-one / -other."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:open",
+      "detail": "{source}"
+    },
+    {
+      "name": "atlas:close",
+      "detail": "{reason}"
+    },
+    {
+      "name": "atlas:select",
+      "detail": "{value, item}"
+    },
+    {
+      "name": "atlas:change",
+      "detail": "{value}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-combobox-control-bg",
+    "--atlas-component-combobox-chip-bg",
+    "--atlas-component-combobox-listbox-bg"
+  ],
+  "ai": {
+    "usageHints": [
+      "Value is submitted through a hidden input",
+      "Listen to atlas:change or native change",
+      "Use filter=\"none\" when the server filters",
+      "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form",
+      "Choosing (How should they choose?): Otherwise → Combobox, for long or searchable lists (<atlas-combobox>)."
+    ],
+    "whenToUse": "Long, searchable, or multi-value lists.",
+    "whenNotToUse": "Short fixed lists."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"c1\">Country</label>\n  <atlas-combobox name=\"country\">\n    <input class=\"atlas-combobox__input\" id=\"c1\" list=\"c1-list\" autocomplete=\"off\" placeholder=\" \">\n    <datalist id=\"c1-list\">\n      <option value=\"AF\" label=\"Afghanistan\">\n      <option value=\"AL\" label=\"Albania\">\n      <option value=\"DZ\" label=\"Algeria\">\n      <option value=\"AD\" label=\"Andorra\">\n      <option value=\"AO\" label=\"Angola\">\n      <option value=\"AG\" label=\"Antigua and Barbuda\">\n      <option value=\"AR\" label=\"Argentina\">\n      <option value=\"AM\" label=\"Armenia\">\n      <option value=\"AU\" label=\"Australia\">\n      <option value=\"AT\" label=\"Austria\">\n      <option value=\"AZ\" label=\"Azerbaijan\">\n      <option value=\"BS\" label=\"Bahamas\">\n      <option value=\"BH\" label=\"Bahrain\">\n      <option value=\"BD\" label=\"Bangladesh\">\n      <option value=\"BB\" label=\"Barbados\">\n      <option value=\"BY\" label=\"Belarus\">\n      <option value=\"BE\" label=\"Belgium\">\n      <option value=\"BZ\" label=\"Belize\">\n      <option value=\"BJ\" label=\"Benin\">\n      <option value=\"BT\" label=\"Bhutan\">\n      <option value=\"BO\" label=\"Bolivia\">\n      <option value=\"BA\" label=\"Bosnia and Herzegovina\">\n      <option value=\"BW\" label=\"Botswana\">\n      <option value=\"BR\" label=\"Brazil\">\n      <option value=\"BN\" label=\"Brunei\">\n      <option value=\"BG\" label=\"Bulgaria\">\n      <option value=\"BF\" label=\"Burkina Faso\">\n      <option value=\"BI\" label=\"Burundi\">\n      <option value=\"CV\" label=\"Cabo Verde\">\n      <option value=\"KH\" label=\"Cambodia\">\n      <option value=\"CM\" label=\"Cameroon\">\n      <option value=\"CA\" label=\"Canada\">\n      <option value=\"CF\" label=\"Central African Republic\">\n      <option value=\"TD\" label=\"Chad\">\n      <option value=\"CL\" label=\"Chile\">\n      <option value=\"CN\" label=\"China\">\n      <option value=\"CO\" label=\"Colombia\">\n      <option value=\"KM\" label=\"Comoros\">\n      <option value=\"CR\" label=\"Costa Rica\">\n      <option value=\"CI\" label=\"Côte d'Ivoire\">\n      <option value=\"HR\" label=\"Croatia\">\n      <option value=\"CU\" label=\"Cuba\">\n      <option value=\"CY\" label=\"Cyprus\">\n      <option value=\"CZ\" label=\"Czechia\">\n      <option value=\"CD\" label=\"Democratic Republic of the Congo\">\n      <option value=\"DK\" label=\"Denmark\">\n      <option value=\"DJ\" label=\"Djibouti\">\n      <option value=\"DM\" label=\"Dominica\">\n      <option value=\"DO\" label=\"Dominican Republic\">\n      <option value=\"EC\" label=\"Ecuador\">\n      <option value=\"EG\" label=\"Egypt\">\n      <option value=\"SV\" label=\"El Salvador\">\n      <option value=\"GQ\" label=\"Equatorial Guinea\">\n      <option value=\"ER\" label=\"Eritrea\">\n      <option value=\"EE\" label=\"Estonia\">\n      <option value=\"SZ\" label=\"Eswatini\">\n      <option value=\"ET\" label=\"Ethiopia\">\n      <option value=\"FJ\" label=\"Fiji\">\n      <option value=\"FI\" label=\"Finland\">\n      <option value=\"FR\" label=\"France\">\n      <option value=\"GA\" label=\"Gabon\">\n      <option value=\"GM\" label=\"Gambia\">\n      <option value=\"GE\" label=\"Georgia\">\n      <option value=\"DE\" label=\"Germany\">\n      <option value=\"GH\" label=\"Ghana\">\n      <option value=\"GR\" label=\"Greece\">\n      <option value=\"GD\" label=\"Grenada\">\n      <option value=\"GT\" label=\"Guatemala\">\n      <option value=\"GN\" label=\"Guinea\">\n      <option value=\"GW\" label=\"Guinea-Bissau\">\n      <option value=\"GY\" label=\"Guyana\">\n      <option value=\"HT\" label=\"Haiti\">\n      <option value=\"HN\" label=\"Honduras\">\n      <option value=\"HU\" label=\"Hungary\">\n      <option value=\"IS\" label=\"Iceland\">\n      <option value=\"IN\" label=\"India\">\n      <option value=\"ID\" label=\"Indonesia\">\n      <option value=\"IR\" label=\"Iran\">\n      <option value=\"IQ\" label=\"Iraq\">\n      <option value=\"IE\" label=\"Ireland\">\n      <option value=\"IL\" label=\"Israel\">\n      <option value=\"IT\" label=\"Italy\">\n      <option value=\"JM\" label=\"Jamaica\">\n      <option value=\"JP\" label=\"Japan\">\n      <option value=\"JO\" label=\"Jordan\">\n      <option value=\"KZ\" label=\"Kazakhstan\">\n      <option value=\"KE\" label=\"Kenya\">\n      <option value=\"KI\" label=\"Kiribati\">\n      <option value=\"KW\" label=\"Kuwait\">\n      <option value=\"KG\" label=\"Kyrgyzstan\">\n      <option value=\"LA\" label=\"Laos\">\n      <option value=\"LV\" label=\"Latvia\">\n      <option value=\"LB\" label=\"Lebanon\">\n      <option value=\"LS\" label=\"Lesotho\">\n      <option value=\"LR\" label=\"Liberia\">\n      <option value=\"LY\" label=\"Libya\">\n      <option value=\"LI\" label=\"Liechtenstein\">\n      <option value=\"LT\" label=\"Lithuania\">\n      <option value=\"LU\" label=\"Luxembourg\">\n      <option value=\"MG\" label=\"Madagascar\">\n      <option value=\"MW\" label=\"Malawi\">\n      <option value=\"MY\" label=\"Malaysia\">\n      <option value=\"MV\" label=\"Maldives\">\n      <option value=\"ML\" label=\"Mali\">\n      <option value=\"MT\" label=\"Malta\">\n      <option value=\"MH\" label=\"Marshall Islands\">\n      <option value=\"MR\" label=\"Mauritania\">\n      <option value=\"MU\" label=\"Mauritius\">\n      <option value=\"MX\" label=\"Mexico\">\n      <option value=\"FM\" label=\"Micronesia\">\n      <option value=\"MD\" label=\"Moldova\">\n      <option value=\"MC\" label=\"Monaco\">\n      <option value=\"MN\" label=\"Mongolia\">\n      <option value=\"ME\" label=\"Montenegro\">\n      <option value=\"MA\" label=\"Morocco\">\n      <option value=\"MZ\" label=\"Mozambique\">\n      <option value=\"MM\" label=\"Myanmar\">\n      <option value=\"NA\" label=\"Namibia\">\n      <option value=\"NR\" label=\"Nauru\">\n      <option value=\"NP\" label=\"Nepal\">\n      <option value=\"NL\" label=\"Netherlands\">\n      <option value=\"NZ\" label=\"New Zealand\">\n      <option value=\"NI\" label=\"Nicaragua\">\n      <option value=\"NE\" label=\"Niger\">\n      <option value=\"NG\" label=\"Nigeria\">\n      <option value=\"KP\" label=\"North Korea\">\n      <option value=\"MK\" label=\"North Macedonia\">\n      <option value=\"NO\" label=\"Norway\">\n      <option value=\"OM\" label=\"Oman\">\n      <option value=\"PK\" label=\"Pakistan\">\n      <option value=\"PW\" label=\"Palau\">\n      <option value=\"PS\" label=\"Palestine\">\n      <option value=\"PA\" label=\"Panama\">\n      <option value=\"PG\" label=\"Papua New Guinea\">\n      <option value=\"PY\" label=\"Paraguay\">\n      <option value=\"PE\" label=\"Peru\">\n      <option value=\"PH\" label=\"Philippines\">\n      <option value=\"PL\" label=\"Poland\">\n      <option value=\"PT\" label=\"Portugal\">\n      <option value=\"QA\" label=\"Qatar\">\n      <option value=\"CG\" label=\"Republic of the Congo\">\n      <option value=\"RO\" label=\"Romania\">\n      <option value=\"RU\" label=\"Russia\">\n      <option value=\"RW\" label=\"Rwanda\">\n      <option value=\"KN\" label=\"Saint Kitts and Nevis\">\n      <option value=\"LC\" label=\"Saint Lucia\">\n      <option value=\"VC\" label=\"Saint Vincent and the Grenadines\">\n      <option value=\"WS\" label=\"Samoa\">\n      <option value=\"SM\" label=\"San Marino\">\n      <option value=\"ST\" label=\"São Tomé and Príncipe\">\n      <option value=\"SA\" label=\"Saudi Arabia\">\n      <option value=\"SN\" label=\"Senegal\">\n      <option value=\"RS\" label=\"Serbia\">\n      <option value=\"SC\" label=\"Seychelles\">\n      <option value=\"SL\" label=\"Sierra Leone\">\n      <option value=\"SG\" label=\"Singapore\">\n      <option value=\"SK\" label=\"Slovakia\">\n      <option value=\"SI\" label=\"Slovenia\">\n      <option value=\"SB\" label=\"Solomon Islands\">\n      <option value=\"SO\" label=\"Somalia\">\n      <option value=\"ZA\" label=\"South Africa\">\n      <option value=\"KR\" label=\"South Korea\">\n      <option value=\"SS\" label=\"South Sudan\">\n      <option value=\"ES\" label=\"Spain\">\n      <option value=\"LK\" label=\"Sri Lanka\">\n      <option value=\"SD\" label=\"Sudan\">\n      <option value=\"SR\" label=\"Suriname\">\n      <option value=\"SE\" label=\"Sweden\">\n      <option value=\"CH\" label=\"Switzerland\">\n      <option value=\"SY\" label=\"Syria\">\n      <option value=\"TJ\" label=\"Tajikistan\">\n      <option value=\"TZ\" label=\"Tanzania\">\n      <option value=\"TH\" label=\"Thailand\">\n      <option value=\"TL\" label=\"Timor-Leste\">\n      <option value=\"TG\" label=\"Togo\">\n      <option value=\"TO\" label=\"Tonga\">\n      <option value=\"TT\" label=\"Trinidad and Tobago\">\n      <option value=\"TN\" label=\"Tunisia\">\n      <option value=\"TR\" label=\"Türkiye\">\n      <option value=\"TM\" label=\"Turkmenistan\">\n      <option value=\"TV\" label=\"Tuvalu\">\n      <option value=\"UG\" label=\"Uganda\">\n      <option value=\"UA\" label=\"Ukraine\">\n      <option value=\"AE\" label=\"United Arab Emirates\">\n      <option value=\"GB\" label=\"United Kingdom\">\n      <option value=\"US\" label=\"United States\">\n      <option value=\"UY\" label=\"Uruguay\">\n      <option value=\"UZ\" label=\"Uzbekistan\">\n      <option value=\"VU\" label=\"Vanuatu\">\n      <option value=\"VA\" label=\"Vatican City\">\n      <option value=\"VE\" label=\"Venezuela\">\n      <option value=\"VN\" label=\"Vietnam\">\n      <option value=\"YE\" label=\"Yemen\">\n      <option value=\"ZM\" label=\"Zambia\">\n      <option value=\"ZW\" label=\"Zimbabwe\">\n    </datalist>\n  </atlas-combobox>\n</div>"
+    }
+  ]
+}

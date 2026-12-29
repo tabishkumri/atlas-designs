@@ -2161,6 +2161,25 @@ await page.setViewportSize({ width: 1280, height: 900 });
   if (p324.length) { failures += 1; console.log('FAIL site-324: ' + p324.join(' | ')); }
   await page.setViewportSize({ width: 1280, height: 900 });
 }
+// 3.28 (V15): no token name or value in any token table breaks across lines at desktop or phone widths.
+{
+  const p328 = [];
+  for (const w of [1316, 390, 320]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto('about:blank');
+    await page.goto(base + '#colors', { waitUntil: 'load' });
+    await page.waitForTimeout(500);
+    const r = await page.evaluate(() => {
+      const lines = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); return new Set([...rg.getClientRects()].map((x) => Math.round(x.top))).size; };
+      const els = [...document.querySelectorAll('#ds-main .atlas-table td code, #ds-main .atlas-table td span')].filter((e) => e.children.length === 0 && !/\s/.test(e.textContent.trim()) && e.textContent.trim().length > 5);
+      const bad = els.filter((e) => lines(e) > 1);
+      return { total: els.length, wrapped: bad.length, sample: bad.slice(0, 2).map((e) => e.textContent), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+    if (r.wrapped || r.total < 300 || r.overflow > 0) p328.push(w + ':' + JSON.stringify(r));
+  }
+  if (p328.length) { failures += 1; console.log('FAIL site-328: ' + p328.join(' | ')); }
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
 await browser.close();
 server.close();
 

@@ -297,6 +297,12 @@ try {
   ok(cShort.total === 1 && cShort.results[0] && cShort.results[0].id === 'dialog', 'atlas_search accepts a class name without the atlas- prefix', JSON.stringify({ total: cShort.total, top: cShort.results[0] && cShort.results[0].id }));
   const cBad = textOf(await callTool('atlas_search', { query: 'atlas-zzz' }));
   ok(cBad.total === 0 && /No Atlas CSS class named atlas-zzz/.test(cBad.hint || ''), 'atlas_search an unknown atlas-* class does not flood every token and says so', JSON.stringify({ total: cBad.total, hint: cBad.hint }));
+  // 3.28: component titles in MCP results are sentence case (Text field, not Text-Field)
+  const cTitleCase = textOf(await callTool('atlas_search', { query: 'text field', kind: 'component', limit: 5 }));
+  const tfRow = cTitleCase.results.find((r) => r.id === 'text-field');
+  ok(tfRow && tfRow.title === 'Text field' && !/Text-Field/.test(JSON.stringify(cTitleCase.results)), 'atlas_search titles are sentence case (Text field)', JSON.stringify(cTitleCase.results.slice(0, 2).map((r) => r.title)));
+  const lcAll = textOf(await callTool('atlas_list_components', { group: 'forms' }));
+  ok(lcAll.components.every((c) => !/-/.test(c.title)), 'atlas_list_components titles are sentence case', JSON.stringify(lcAll.components.slice(0, 3).map((c) => c.title)));
   // 4. resources and prompts
   const rl = await request('resources/list');
   const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);

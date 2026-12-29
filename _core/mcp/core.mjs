@@ -17,7 +17,7 @@ export class McpToolError extends Error {}
 
 const readText = (root, rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const readJson = (root, rel) => JSON.parse(readText(root, rel));
-const titleCase = (s) => String(s).replace(/(^|-)([a-z])/g, (_, a, b) => a + b.toUpperCase());
+const titleCase = (s) => { const x = String(s).replace(/-/g, ' ').trim(); return x ? x.charAt(0).toUpperCase() + x.slice(1) : x; };
 const cut = (s, n) => { s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; };
 const clone = (x) => JSON.parse(JSON.stringify(x));
 

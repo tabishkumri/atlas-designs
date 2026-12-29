@@ -38476,6 +38476,11 @@ window.ATLAS_DATA = {
    "version": "3.27",
    "date": "2026-12-29",
    "summary": "Atlas Design 3.27: the MCP server search answers a CSS class query with strong matches only, the owning component first, 10 by default (pass limit for more). A known class such as atlas-button, atlas-dialog__title or dialog__title no longer returns every matching token (1,758 results before; 1 or 5 now): it returns the components that own the class, owned component first, with the classes that matched; an unknown atlas-* name says no such class instead of flooding tokens. The visual proof adds full-page screenshot checks of whole pages (Home, Components, Foundations and the button page) at 1280 and 390, light and dark, compared against baselines in visual-baselines/full/, so content below the fold and page length are covered too. No component CSS or token change."
+  },
+  {
+   "version": "3.28",
+   "date": "2026-12-30",
+   "summary": "Atlas Design 3.28: V15 fixed. In the Foundations token tables (Semantic colours and every other token table) every primitive token name under its hex value and every token value now stays on one line at 1316, 390 and 320 px: 0 of 258 primitive names wrapped at all three widths (was 184 at 1316 and 72 at 390/320). Cause: the value span carried a second class attribute, so the nowrap class never applied. The MCP server returns component titles in sentence case (Text field, not Text-Field). No component CSS or token change."
   }
  ],
  "colorPalettes": {

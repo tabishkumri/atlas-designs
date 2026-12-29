@@ -1,4 +1,6 @@
-# Atlas Design 3.27 CSS3 audit
+# Atlas Design 3.28 CSS3 audit
+
+**3.28:** site-only change in index.html: every token name and token-path value in the documentation token tables (Semantic colours, Typography and the rest) stays on one line at 1316, 390 and 320 px. A duplicated class attribute on the value span had dropped the nowrap class. No component CSS or token change. The MCP server component titles are sentence case (Text field).
 
 **3.27:** no component CSS or token change: the MCP server search returns strong matches for CSS class queries, and the visual proof adds full-page screenshot baselines (Home, Components, Foundations, button) at desktop and mobile, light and dark.
 

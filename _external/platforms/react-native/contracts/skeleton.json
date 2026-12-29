@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "skeleton",
- "atlas": "3.27",
+ "atlas": "3.28",
  "status": "stable",
  "root": {
   "selector": ".atlas-skeleton",

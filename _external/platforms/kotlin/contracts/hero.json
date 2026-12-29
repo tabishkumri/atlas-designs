@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "hero",
- "atlas": "3.27",
+ "atlas": "3.28",
  "status": "stable",
  "root": {
   "selector": ".atlas-hero",

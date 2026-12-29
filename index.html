@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.27">
+<meta name="atlas-version" content="3.28">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.27",
+  "version": "3.28",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.27"
+  "version": "3.28"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.27: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.28: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -577,7 +577,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.27.zip" data-kit download="atlas-design-3.27.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.28.zip" data-kit download="atlas-design-3.28.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>
@@ -624,7 +624,7 @@
   const tok = (v) => `<code class="ds-tok ds-nowrap" data-copy="${esc(v)}" title="Copy">${esc(v)}</code>`;
   const betaTag = (t) => (t && t.s === 'beta' ? ' <span class="atlas-tag" data-variant="warning" data-size="sm"><span class="atlas-tag__label">Beta</span></span>' : '');
   const tokB = (v) => tok(v) + (byVar[v] ? betaTag(byVar[v]) : '');
-  const valCell = (t, k) => { const [v, a] = mv(t, k); const nc = (x) => (!/\s/.test(x) && x.length <= 26 ? ' class="ds-nowrap"' : ''); return `<code${nc(v)}>${esc(v)}</code>${a ? `<br><span class="atlas-type-caption atlas-color-tertiary"${nc(a)}>${esc(a)}</span>` : ''}`; };
+  const valCell = (t, k) => { const [v, a] = mv(t, k); const nw = (x) => !/\s/.test(x); return `<code${nw(v) ? ' class="ds-nowrap"' : ''}>${esc(v)}</code>${a ? `<br><span class="atlas-type-caption atlas-color-tertiary${nw(a) ? ' ds-nowrap' : ''}">${esc(a)}</span>` : ''}`; };
   const syncTableScrolls = () => { $main.querySelectorAll('.atlas-table-wrap').forEach((el) => { if (el.scrollWidth > el.clientWidth + 1) el.setAttribute('tabindex', '0'); else el.removeAttribute('tabindex'); }); };
   window.addEventListener('resize', () => { syncTableScrolls(); if (typeof compactTables === 'function') compactTables(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncTableScrolls());

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "radio-group",
- "atlas": "3.27",
+ "atlas": "3.28",
  "status": "stable",
  "root": {
   "selector": ".atlas-radio-group",

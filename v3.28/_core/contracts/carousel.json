@@ -1,0 +1,170 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "carousel",
+  "version": "1.0.0",
+  "atlas": "3.28",
+  "status": "stable",
+  "description": "Scroll-snap carousel with required Prev/Next buttons. No auto-rotation.",
+  "root": {
+    "selector": ".atlas-carousel",
+    "el": [
+      "section"
+    ]
+  },
+  "props": {
+    "data-per-view": {
+      "attr": "data-per-view",
+      "type": "enum",
+      "values": [
+        "2",
+        "3"
+      ]
+    },
+    "data-atlas-carousel": {
+      "attr": "data-atlas-carousel",
+      "type": "enum",
+      "values": [
+        "prev",
+        "next"
+      ]
+    },
+    "data-atlas-label-slide": {
+      "attr": "data-atlas-label-slide",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-roledescription": {
+      "attr": "aria-roledescription",
+      "type": "enum",
+      "values": [
+        "carousel"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-carousel",
+      "required": true
+    },
+    "viewport": {
+      "selector": ".atlas-carousel__viewport",
+      "required": true
+    },
+    "slide": {
+      "selector": ".atlas-carousel__slide",
+      "required": true
+    },
+    "controls": {
+      "selector": ".atlas-carousel__controls",
+      "required": false
+    },
+    "button": {
+      "selector": ".atlas-carousel__button",
+      "required": true
+    },
+    "status": {
+      "selector": ".atlas-carousel__status",
+      "required": false
+    },
+    "buttons": {
+      "selector": ".atlas-carousel__buttons",
+      "required": false
+    }
+  },
+  "states": {
+    "ready": {
+      "selector": "JS sets data-atlas-ready on the root; before that the Prev and Next buttons stay hidden and the native scroll and focusable viewport still work"
+    },
+    "disabled": {
+      "selector": "aria-disabled=\"true\" on Prev at the first slide and on Next at the last paints them disabled and blocks the click"
+    },
+    "off-screen": {
+      "selector": "slides less than 60% visible take inert so their content leaves the tab order"
+    },
+    "focus": {
+      "selector": "the viewport takes a focus ring and scrolls with the arrow keys; the offset pulls the ring inside so the scroller does not clip it"
+    },
+    "per-view": {
+      "selector": "data-per-view 2 or 3 sizes the slides in one view; below a 40rem container every slide falls back to full width"
+    }
+  },
+  "a11y": {
+    "role": [
+      "region",
+      "group"
+    ],
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Viewport, then Prev/Next"
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Activate button"
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "Scroll the focused viewport"
+      }
+    ],
+    "wcag": [
+      "2.1.1",
+      "2.2.2",
+      "2.5.1",
+      "2.5.7",
+      "2.5.8",
+      "1.4.3",
+      "2.4.7"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Off-screen slides are inert",
+      "Viewport is focusable so keyboard users can scroll without JS",
+      "aria-roledescription=carousel|slide",
+      "aria-label \"n of m\""
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{index}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-carousel-button-bg",
+    "--atlas-component-carousel-button-text",
+    "--atlas-component-carousel-status-text",
+    "--atlas-component-carousel-button-border",
+    "--atlas-component-carousel-button-bg-hover",
+    "--atlas-component-carousel-button-bg-active",
+    "--atlas-component-carousel-button-text-disabled",
+    "--atlas-component-carousel-button-bg-disabled"
+  ],
+  "ai": {
+    "usageHints": [
+      "Buttons use data-atlas-carousel=prev|next",
+      "Buttons hidden until JS is ready"
+    ],
+    "whenToUse": "Optional browsing of peer items.",
+    "whenNotToUse": "Essential content or steps.",
+    "commonMistakes": [
+      "Autoplay"
+    ]
+  },
+  "examples": [
+    {
+      "title": "One slide per view with figures (previous is disabled on the first slide)",
+      "html": "<div class=\"ds-narrow-wide\"><section class=\"atlas-carousel\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Product highlights\">\n    <div class=\"atlas-carousel__viewport\" role=\"group\" aria-label=\"Slides\" tabindex=\"0\">\n      <div class=\"atlas-carousel__slide\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"1 of 4\"><figure class=\"atlas-figure\" data-ratio=\"16-9\"><div class=\"atlas-figure__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23cfe3d6%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%23f2c14e%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%232f6b4a%22%2F%3E%3C%2Fsvg%3E\" alt=\"Green hills with a pale sun\" width=\"640\" height=\"360\"></div><figcaption class=\"atlas-figure__caption\">Dublin office opening</figcaption></figure></div>\n      <div class=\"atlas-carousel__slide\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"2 of 4\"><figure class=\"atlas-figure\" data-ratio=\"16-9\"><div class=\"atlas-figure__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23d8e2f0%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%23f4a259%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%233d5a80%22%2F%3E%3C%2Fsvg%3E\" alt=\"Blue hills at dusk\" width=\"640\" height=\"360\"></div><figcaption class=\"atlas-figure__caption\">Riyadh branch</figcaption></figure></div>\n      <div class=\"atlas-carousel__slide\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"3 of 4\"><figure class=\"atlas-figure\" data-ratio=\"16-9\"><div class=\"atlas-figure__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23f0e1cf%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%235b8c5a%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%238a5a2b%22%2F%3E%3C%2Fsvg%3E\" alt=\"Brown hills at noon\" width=\"640\" height=\"360\"></div><figcaption class=\"atlas-figure__caption\">Doha service desk</figcaption></figure></div>\n      <div class=\"atlas-carousel__slide\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"4 of 4\"><figure class=\"atlas-figure\" data-ratio=\"16-9\"><div class=\"atlas-figure__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23e3dcef%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%23f2c14e%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%235c4b8a%22%2F%3E%3C%2Fsvg%3E\" alt=\"Purple hills at sunset\" width=\"640\" height=\"360\"></div><figcaption class=\"atlas-figure__caption\">Muscat partner event</figcaption></figure></div>\n    </div>\n    <div class=\"atlas-carousel__controls\">\n      <span class=\"atlas-carousel__status\" aria-hidden=\"true\"></span>\n      <div class=\"atlas-carousel__buttons\">\n        <button type=\"button\" class=\"atlas-carousel__button\" data-atlas-carousel=\"prev\" aria-label=\"Previous slide\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" stroke-width=\"1.5\"><path d=\"M10 3L5 8l5 5\"/></svg></button>\n        <button type=\"button\" class=\"atlas-carousel__button\" data-atlas-carousel=\"next\" aria-label=\"Next slide\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" stroke-width=\"1.5\"><path d=\"M6 3l5 5-5 5\"/></svg></button>\n      </div>\n    </div>\n  </section></div>"
+    }
+  ]
+}

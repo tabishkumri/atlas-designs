@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "range-slider",
- "atlas": "3.27",
+ "atlas": "3.28",
  "status": "stable",
  "root": {
   "selector": ".atlas-range-slider",
