@@ -356,28 +356,15 @@ function editDistance(a, b) {
   return prev[n];
 }
 
-export async function createAtlasMcp(root = DEFAULT_ROOT, opts = {}) {
-  // vfs: an optional Map of repo-relative path -> file text. The hosted worker passes one so the
-  // core reads the files the site already serves instead of the local filesystem.
-  const vfs = opts && opts.vfs ? opts.vfs : null;
-  const text = (rel) => {
-    if (vfs) {
-      if (!vfs.has(rel)) throw new Error(`Atlas MCP: ${rel} is missing from the asset map`);
-      return vfs.get(rel);
-    }
-    return fs.readFileSync(path.join(root, rel), 'utf8');
-  };
-  const json = (rel) => JSON.parse(text(rel));
-  const dataSrc = text('_core/atlas.data.js');
+export async function createAtlasMcp(root = DEFAULT_ROOT) {
+  const dataSrc = readText(root, '_core/atlas.data.js');
   const marker = 'window.ATLAS_DATA = ';
   const at = dataSrc.indexOf(marker);
   if (at < 0) throw new Error('_core/atlas.data.js: window.ATLAS_DATA not found');
   const D = JSON.parse(dataSrc.slice(at + marker.length).trim().replace(/;\s*$/, ''));
-  const manifest = json('_core/mcp/manifest.json');
-  const contracts = vfs
-    ? await loadContracts(new Map([...vfs].filter(([k]) => /^_core\/contracts\/[a-z0-9-]+\.json$/.test(k)).map(([k, v]) => [k.slice('_core/contracts/'.length), v])))
-    : await loadContracts(path.join(root, '_core', 'contracts'));
-  const cssText = text('_core/atlas.css');
+  const manifest = readJson(root, '_core/mcp/manifest.json');
+  const contracts = await loadContracts(path.join(root, '_core', 'contracts'));
+  const cssText = readText(root, '_core/atlas.css');
   const cssClasses = new Set([...cssText.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.(atlas-[a-zA-Z0-9_-]+)/g)].map((m) => m[1]));
   // Classes of each component's own CSS section (atlas.css header "N. Component: <name> (<group>)").
   const componentClassMap = (() => {
@@ -407,15 +394,15 @@ export async function createAtlasMcp(root = DEFAULT_ROOT, opts = {}) {
   })();
 
   // Tokens: primitives and semantics from DTCG JSON, component tokens from component-tokens.json.
-  const prim = json('_core/primitives.json');
-  const sem = json('_core/semantics.json');
+  const prim = readJson(root, '_core/primitives.json');
+  const sem = readJson(root, '_core/semantics.json');
   const baseTokens = [];
   walkTokens(prim, [], baseTokens);
   const primCount = baseTokens.length;
   walkTokens(sem, [], baseTokens);
-  walkTokens(json('_core/feedback.json'), [], baseTokens);
+  walkTokens(readJson(root, '_core/feedback.json'), [], baseTokens);
   for (const t of baseTokens) t.layer = baseTokens.indexOf(t) < primCount ? 'primitive' : 'semantic';
-  const compTokens = flattenComponentTokens(json('_core/component-tokens.json'));
+  const compTokens = flattenComponentTokens(readJson(root, '_core/component-tokens.json'));
   const allTokens = [...baseTokens, ...compTokens];
   const tokensByPath = new Map(allTokens.filter((t) => t.path).map((t) => [t.path, t]));
   const tokensByVar = new Map(allTokens.filter((t) => t.cssVar).map((t) => [t.cssVar, t]));
@@ -469,7 +456,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT, opts = {}) {
   const foundationIds = new Set((D.guides.pages.foundations || []).map((p) => p.id));
   const guideIds = new Set((D.guides.pages.guides || []).map((p) => p.id));
 
-  const version = (() => { const m = text('_core/atlas.js').match(/^const version = '([^']+)';$/m); return m ? m[1] : manifest.version; })();
+  const version = (() => { const m = readText(root, '_core/atlas.js').match(/^const version = '([^']+)';$/m); return m ? m[1] : manifest.version; })();
 
   // ---------------------------------------------------------------- search index
   const SEARCH_ALIASES = {
@@ -1073,14 +1060,14 @@ export async function createAtlasMcp(root = DEFAULT_ROOT, opts = {}) {
 
   function resourceRead(uri) {
     const u = String(uri || '');
-    if (u === 'atlas://docs/llms.txt') return { contents: [{ uri: u, mimeType: 'text/plain', text: text('ai/llms.txt') }] };
-    if (u === 'atlas://docs/llms-full.txt') return { contents: [{ uri: u, mimeType: 'text/plain', text: text('ai/llms-full.txt') }] };
+    if (u === 'atlas://docs/llms.txt') return { contents: [{ uri: u, mimeType: 'text/plain', text: readText(root, 'ai/llms.txt') }] };
+    if (u === 'atlas://docs/llms-full.txt') return { contents: [{ uri: u, mimeType: 'text/plain', text: readText(root, 'ai/llms-full.txt') }] };
     if (u === 'atlas://data/components') return { contents: [{ uri: u, mimeType: 'application/json', text: JSON.stringify(listComponents({}), null, 1) }] };
     if (u === 'atlas://data/rules') return { contents: [{ uri: u, mimeType: 'application/json', text: JSON.stringify({ rules: D.guides.rules || [], accessibility: D.guides.accessibility || [], browsers: D.guides.browsers || {} }, null, 1) }] };
     if (u === 'atlas://data/tokens') return { contents: [{ uri: u, mimeType: 'application/json', text: JSON.stringify({ total: allTokens.length, tokens: allTokens.map(tokenSummary) }, null, 1) }] };
-    if (u === 'atlas://contracts/index') return { contents: [{ uri: u, mimeType: 'application/json', text: text('_core/contracts/index.json') }] };
+    if (u === 'atlas://contracts/index') return { contents: [{ uri: u, mimeType: 'application/json', text: readText(root, '_core/contracts/index.json') }] };
     const m = u.match(/^atlas:\/\/contracts\/([a-z0-9-]+)$/);
-    if (m && contracts[m[1]]) return { contents: [{ uri: u, mimeType: 'application/json', text: text(`_core/contracts/${m[1]}.json`) }] };
+    if (m && contracts[m[1]]) return { contents: [{ uri: u, mimeType: 'application/json', text: readText(root, `_core/contracts/${m[1]}.json`) }] };
     throw new McpToolError(`Unknown resource "${u}".`);
   }
 
