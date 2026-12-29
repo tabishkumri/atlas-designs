@@ -1,0 +1,210 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "context-menu",
+  "version": "1.0.0",
+  "atlas": "3.31",
+  "status": "stable",
+  "description": "Menu opened at the pointer by right-click, at the focused element by Shift+F10 or the Menu key, and by long press on touch. Reuses the menu surface.",
+  "root": {
+    "selector": ".atlas-context-menu",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-atlas-context-menu": {
+      "attr": "data-atlas-context-menu",
+      "type": "string"
+    },
+    "data-atlas-long-press": {
+      "attr": "data-atlas-long-press",
+      "type": "string"
+    },
+    "data-atlas-inputs": {
+      "attr": "data-atlas-inputs",
+      "type": "string"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-atlas-keep-open": {
+      "attr": "data-atlas-keep-open",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "region": {
+      "selector": ".atlas-context-region",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "menu": {
+      "selector": ".atlas-context-menu",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "item": {
+      "selector": ".atlas-menu__item",
+      "required": true,
+      "el": [
+        "button"
+      ]
+    },
+    "separator": {
+      "selector": ".atlas-menu__separator",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "hint": {
+      "selector": ".atlas-context-menu__hint",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    }
+  },
+  "states": {
+    "open": {
+      "selector": "the region carries data-state=\"open\": its dashed outline turns solid and takes the primary action colour; the menu shows in the top layer at the pointer"
+    },
+    "checked": {
+      "selector": "a checkable item carries aria-checked=\"true\" and shows its tick (menu surface rules)"
+    },
+    "disabled": {
+      "selector": "an item carries aria-disabled=\"true\" and takes the disabled ink (menu surface rules)"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the shared 2px focus ring on the focused item"
+    }
+  },
+  "a11y": {
+    "role": [
+      "menu",
+      "menuitem",
+      "menuitemcheckbox",
+      "menuitemradio",
+      "separator",
+      "group"
+    ],
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Shift+F10 / Menu key",
+        "action": "Open the menu at the focused element and focus the first item"
+      },
+      {
+        "keys": "ArrowDown / ArrowUp",
+        "action": "Next / previous item (wraps)"
+      },
+      {
+        "keys": "Home / End",
+        "action": "First / last item"
+      },
+      {
+        "keys": "Type a character",
+        "action": "Typeahead to an item"
+      },
+      {
+        "keys": "Arrow toward inline-end",
+        "action": "Open a submenu"
+      },
+      {
+        "keys": "Arrow toward inline-start",
+        "action": "Close the submenu, focus its opener"
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "Activate the item and close the menu"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close the menu, focus returns to where it was"
+      },
+      {
+        "keys": "Tab",
+        "action": "Close the menu and continue from the region"
+      }
+    ],
+    "wcag": [
+      "1.4.13",
+      "2.1.1",
+      "2.1.2",
+      "2.4.3",
+      "2.4.7",
+      "2.5.1",
+      "2.5.8",
+      "3.2.1",
+      "4.1.2",
+      "1.4.3",
+      "1.4.11"
+    ],
+    "minTarget": "item height of at least 24px (44px on coarse pointers)",
+    "notes": [
+      "Never the only way to reach an action: right-click, long press and Shift+F10 are all hidden gestures, so every action must also be reachable through a visible control (a \"more\" menu button)",
+      "The region that owns the menu must be keyboard focusable (tabindex=\"0\" or contain focusable children) so Shift+F10 and the Menu key work",
+      "Touch: a long press (500ms, cancelled by moving more than 10px) opens it; the finger that pressed cannot activate an item in the first 350ms",
+      "The menu closes on scroll and resize because it is anchored to a point. Escape and outside click close it and focus returns to where it was",
+      "Native context menus stay in text fields unless the region sets data-atlas-inputs"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:select",
+      "detail": "{value, item, target, checked, source} (target is the element that was right-clicked)"
+    },
+    {
+      "name": "atlas:open",
+      "detail": "{source, target}"
+    },
+    {
+      "name": "atlas:close",
+      "detail": "{reason: \"escape\" | \"outside\" | \"action\" | \"tab\" | \"scroll\" | \"resize\" | \"programmatic\", source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-context-menu-context-region-bg",
+    "--atlas-component-context-menu-context-region-text",
+    "--atlas-component-context-menu-context-region-border",
+    "--atlas-component-context-menu-context-region-border-open",
+    "--atlas-component-context-menu-hint-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "Region: <div class=\"atlas-context-region\" tabindex=\"0\" role=\"group\" aria-label data-atlas-context-menu=\"id\">",
+      "Menu: <div id=\"id\" class=\"atlas-menu atlas-context-menu\" role=\"menu\" popover=\"auto\" aria-label>",
+      "Items are menu items (button role=menuitem); listen for atlas:select",
+      "Submenu: nest a trigger and an .atlas-menu inside the menu, as in menu",
+      "Always add a visible alternative for touch and mouse-less users"
+    ],
+    "whenToUse": "Secondary, object-specific actions in editors, file lists and canvases.",
+    "whenNotToUse": "Primary actions, navigation, or anything only reachable by right-click.",
+    "commonMistakes": [
+      "Region not focusable, so no keyboard access",
+      "Action available only in the context menu",
+      "Giving the region aria-haspopup and aria-controls (that makes it a menu button)"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic: right-click, Shift+F10 or long press",
+      "html": "<div class=\"atlas-context-region\" tabindex=\"0\" role=\"group\" aria-label=\"Canvas. Right-click or press Shift+F10 for actions\" data-atlas-context-menu=\"cm-basic\">\n  Right-click here, focus it and press Shift+F10, or long press on a touch screen.\n</div>\n<div id=\"cm-basic\" class=\"atlas-menu atlas-context-menu\" role=\"menu\" popover=\"auto\" aria-label=\"Canvas actions\">\n  <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-value=\"cut\"><span class=\"atlas-menu__label\">Cut</span><span class=\"atlas-kbd-group atlas-menu__shortcut\" data-atlas-combo=\"mod+x\">Ctrl+X</span></button>\n  <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-value=\"copy\"><span class=\"atlas-menu__label\">Copy</span><span class=\"atlas-kbd-group atlas-menu__shortcut\" data-atlas-combo=\"mod+c\">Ctrl+C</span></button>\n  <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-value=\"paste\"><span class=\"atlas-menu__label\">Paste</span><span class=\"atlas-kbd-group atlas-menu__shortcut\" data-atlas-combo=\"mod+v\">Ctrl+V</span></button>\n  <div class=\"atlas-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-variant=\"danger\" data-atlas-value=\"delete\"><span class=\"atlas-menu__label\">Delete</span></button>\n</div>"
+    }
+  ]
+}

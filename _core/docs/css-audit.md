@@ -1,4 +1,6 @@
-# Atlas Design 3.30 CSS3 audit
+# Atlas Design 3.31 CSS3 audit
+
+**3.31:** proof-only release: the smoke target check skips controls inside inert or aria-hidden card previews, so the static Calendar preview in the Components cards no longer counts as a small touch target at 320-414px. No component CSS, site markup or token change.
 
 **3.30:** follow-up fixes to 3.29 from the live crawl: card preview headings are demoted so component cards carry no extra h1 (the hero example heading becomes h4 inside the inert media), the sitemap and llms.txt list the new Get started page, and the crawl proof waits for each route data-route before checking it. No component CSS or token change.
 

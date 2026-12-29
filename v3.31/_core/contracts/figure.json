@@ -1,0 +1,115 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "figure",
+  "version": "1.0.0",
+  "atlas": "3.31",
+  "status": "stable",
+  "description": "Figure with figcaption and fixed aspect ratio. Alt text is required.",
+  "root": {
+    "selector": ".atlas-figure",
+    "el": [
+      "figure"
+    ]
+  },
+  "props": {
+    "data-ratio": {
+      "attr": "data-ratio",
+      "type": "enum",
+      "values": [
+        "16-9",
+        "4-3",
+        "1-1",
+        "3-4"
+      ]
+    },
+    "data-fit": {
+      "attr": "data-fit",
+      "type": "enum",
+      "values": [
+        "contain"
+      ]
+    },
+    "data-bordered": {
+      "attr": "data-bordered",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-figure",
+      "required": true
+    },
+    "media": {
+      "selector": ".atlas-figure__media",
+      "required": true
+    },
+    "caption": {
+      "selector": ".atlas-figure__caption",
+      "required": false
+    }
+  },
+  "states": {
+    "none": {
+      "selector": "static: the frame and caption never change state"
+    },
+    "ratio": {
+      "selector": "data-ratio 16-9, 4-3, 1-1 or 3-4 fixes the media box; unset lets the media keep its own shape"
+    },
+    "fit": {
+      "selector": "the media covers the box by default; data-fit=\"contain\" fits it inside without cropping"
+    },
+    "bordered": {
+      "selector": "data-bordered draws the frame outline around the media box"
+    }
+  },
+  "a11y": {
+    "role": "figure",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "None",
+        "action": "Not interactive, focus passes through. The image's alt text is the figure's text"
+      }
+    ],
+    "wcag": [
+      "1.1.1",
+      "1.2.1",
+      "1.4.5",
+      "1.3.1",
+      "1.4.3"
+    ],
+    "minTarget": "n/a, not interactive",
+    "notes": [
+      "alt required; alt=\"\" only when decorative",
+      "Videos need captions"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-figure-media-bg",
+    "--atlas-component-figure-media-border",
+    "--atlas-component-figure-caption-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "Set --atlas-figure-ratio or data-ratio",
+      "atlas-image-crisp on the image keeps QR codes and barcodes sharp when scaled"
+    ],
+    "whenToUse": "Images, video and diagrams with captions.",
+    "whenNotToUse": "Charts: chart-frame.",
+    "commonMistakes": [
+      "Missing alt"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Aspect ratios: 16:9, 4:3, 1:1 and 3:4",
+      "html": "<div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"4\">\n    <figure class=\"atlas-figure\" data-ratio=\"16-9\"><div class=\"atlas-figure__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23cfe3d6%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%23f2c14e%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%232f6b4a%22%2F%3E%3C%2Fsvg%3E\" alt=\"Green hills with a pale sun\" width=\"640\" height=\"360\"></div><figcaption class=\"atlas-figure__caption\">Figure 1. Ratio 16:9.</figcaption></figure>\n    <figure class=\"atlas-figure\" data-ratio=\"4-3\"><div class=\"atlas-figure__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%203%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%224%22%20height%3D%223%22%20fill%3D%22%23d8e2f0%22%2F%3E%3Ccircle%20cx%3D%223.04%22%20cy%3D%220.8400000000000001%22%20r%3D%220.39%22%20fill%3D%22%23f4a259%22%2F%3E%3Cpath%20d%3D%22M0%203V1.8599999999999999L1.12%201.2000000000000002L2%201.8599999999999999L2.88%201.44L4%202.0999999999999996V3z%22%20fill%3D%22%233d5a80%22%2F%3E%3C%2Fsvg%3E\" alt=\"Blue hills at dusk\" width=\"160\" height=\"120\"></div><figcaption class=\"atlas-figure__caption\">Figure 2. Ratio 4:3.</figcaption></figure>\n    <figure class=\"atlas-figure\" data-ratio=\"1-1\"><div class=\"atlas-figure__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201%201%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f0e1cf%22%2F%3E%3Ccircle%20cx%3D%220.76%22%20cy%3D%220.28%22%20r%3D%220.13%22%20fill%3D%22%235b8c5a%22%2F%3E%3Cpath%20d%3D%22M0%201V0.62L0.28%200.4L0.5%200.62L0.72%200.48L1%200.7V1z%22%20fill%3D%22%238a5a2b%22%2F%3E%3C%2Fsvg%3E\" alt=\"Brown hills at noon\" width=\"40\" height=\"40\"></div><figcaption class=\"atlas-figure__caption\">Figure 3. Ratio 1:1.</figcaption></figure>\n    <figure class=\"atlas-figure\" data-ratio=\"3-4\"><div class=\"atlas-figure__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%203%204%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%223%22%20height%3D%224%22%20fill%3D%22%23e3dcef%22%2F%3E%3Ccircle%20cx%3D%222.2800000000000002%22%20cy%3D%221.12%22%20r%3D%220.52%22%20fill%3D%22%23f2c14e%22%2F%3E%3Cpath%20d%3D%22M0%204V2.48L0.8400000000000001%201.6L1.5%202.48L2.16%201.92L3%202.8V4z%22%20fill%3D%22%235c4b8a%22%2F%3E%3C%2Fsvg%3E\" alt=\"Purple hills at sunset\" width=\"120\" height=\"160\"></div><figcaption class=\"atlas-figure__caption\">Figure 4. Ratio 3:4.</figcaption></figure>\n  </div>"
+    }
+  ]
+}

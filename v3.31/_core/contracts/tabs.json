@@ -1,0 +1,198 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "tabs",
+  "version": "1.0.0",
+  "atlas": "3.31",
+  "status": "stable",
+  "description": "Tabs (APG): roving focus, automatic or manual activation, arrow keys, vertical orientation, one panel at a time. data-appearance on the root picks underline (default), pills or segmented; data-size picks sm, md or lg.",
+  "root": {
+    "selector": ".atlas-tabs",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-atlas-activation": {
+      "attr": "data-atlas-activation",
+      "type": "enum",
+      "values": [
+        "auto",
+        "manual"
+      ]
+    },
+    "aria-orientation": {
+      "attr": "aria-orientation",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "underline",
+        "pills",
+        "segmented"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-atlas-closable": {
+      "attr": "data-atlas-closable",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-tabs",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "list": {
+      "selector": ".atlas-tabs__list",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "tab": {
+      "selector": ".atlas-tabs__tab",
+      "required": true,
+      "el": [
+        "button"
+      ]
+    },
+    "panel": {
+      "selector": ".atlas-tabs__panel",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "selected": {
+      "selector": "aria-selected=\"true\" on the tab: strong ink and the underline indicator, or the pill fill, or the segmented thumb"
+    },
+    "hover": {
+      "selector": "a tab takes the hover fill and strong ink; a selected pill darkens its fill"
+    },
+    "disabled": {
+      "selector": "aria-disabled=\"true\" on the tab: disabled ink, not-allowed cursor, no hover fill"
+    },
+    "focus": {
+      "selector": "focus-visible on the tab draws the shared ring inset so it reads inside the overflow list"
+    },
+    "appearance and size": {
+      "selector": "data-appearance underline (default), pills or segmented; data-size sm, md or lg sets the control height and the label at body-small, body-base or body-large"
+    },
+    "orientation": {
+      "selector": "aria-orientation=\"vertical\" on the list stacks the tabs and moves the indicator and divider to the inline end"
+    }
+  },
+  "a11y": {
+    "role": [
+      "tablist",
+      "tab",
+      "tabpanel"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Arrow toward inline-end / inline-start",
+        "action": "Next / previous tab"
+      },
+      {
+        "keys": "ArrowDown / ArrowUp",
+        "action": "Next / previous when vertical"
+      },
+      {
+        "keys": "Home / End",
+        "action": "First / last tab"
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "Activate (manual mode)"
+      },
+      {
+        "keys": "Delete",
+        "action": "Emit atlas:dismiss on a [data-atlas-closable] tab"
+      }
+    ],
+    "wcag": [
+      "1.4.11",
+      "2.1.1",
+      "2.4.3",
+      "2.4.7",
+      "4.1.2",
+      "1.4.3"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Panels without focusable content get tabindex=0",
+      "Disabled tabs stay focusable (aria-disabled) but cannot be activated",
+      "JS wires missing ids and aria-controls from document order"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{value, tab, reason, source}"
+    },
+    {
+      "name": "atlas:dismiss",
+      "detail": "{id, tab, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-tabs-list-border",
+    "--atlas-component-tabs-tab-text",
+    "--atlas-component-tabs-tab-hover-bg",
+    "--atlas-component-tabs-tab-text-strong",
+    "--atlas-component-tabs-tab-text-disabled",
+    "--atlas-component-tabs-tab-indicator",
+    "--atlas-component-tabs-tab-shadow",
+    "--atlas-component-tabs-pill-text",
+    "--atlas-component-tabs-pill-bg-hover",
+    "--atlas-component-tabs-segmented-bg",
+    "--atlas-component-tabs-segmented-thumb-bg"
+  ],
+  "ai": {
+    "usageHints": [
+      "Tablist needs aria-label",
+      "Hide inactive panels with the hidden attribute",
+      "Choosing (Which navigation?): Are they switching panels on the same page? → Tabs (<div class=\"atlas-tabs\">)."
+    ],
+    "whenToUse": "Switch between related panels without leaving the page.",
+    "whenNotToUse": "Navigation between pages.",
+    "commonMistakes": [
+      "Links styled as tabs"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<div class=\"atlas-tabs\">\n  <div class=\"atlas-tabs__list\" role=\"tablist\" aria-label=\"Account sections\">\n    <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"tab-a\" aria-selected=\"true\" aria-controls=\"panel-a\">Overview</button>\n    <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"tab-b\" aria-selected=\"false\" aria-controls=\"panel-b\" tabindex=\"-1\">Activity</button>\n    <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"tab-c\" aria-selected=\"false\" aria-controls=\"panel-c\" tabindex=\"-1\">Settings</button>\n  </div>\n  <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"panel-a\" aria-labelledby=\"tab-a\" tabindex=\"0\"><p>Overview content.</p></div>\n  <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"panel-b\" aria-labelledby=\"tab-b\" tabindex=\"0\" hidden><p>Activity content.</p></div>\n  <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"panel-c\" aria-labelledby=\"tab-c\" tabindex=\"0\" hidden><p>Settings content.</p></div>\n</div>"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<div class="atlas-card" data-variant="outlined">
+  <div class="atlas-card__header">
+    <h3 class="atlas-card__title">Monthly statement</h3>
+  </div>
+  <div class="atlas-card__body">
+    <p>Ready to download.</p>
+  </div>
+</div>
+
+<button class="atlas-button" type="button" data-variant="primary" data-size="md">Save</button>
+<button class="atlas-button" type="button" aria-busy="true" aria-disabled="true">Saving</button>
+
+<div class="atlas-alert" data-tone="info">
+  <svg class="atlas-alert__icon" aria-hidden="true"></svg>
+  <div class="atlas-alert__body">
+    <p class="atlas-alert__text">Saved.</p>
+  </div>
+</div>
+
+<label for="email">Email</label>
+<input class="atlas-text-field" id="email" type="email" autocomplete="email">
+
+<dialog class="atlas-dialog" id="confirm" aria-labelledby="confirm-title">
+  <h2 class="atlas-dialog__title" id="confirm-title">Confirm transfer</h2>
+  <div class="atlas-dialog__body">Send 250 to the saved payee.</div>
+</dialog>

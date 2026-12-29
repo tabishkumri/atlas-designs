@@ -1,0 +1,227 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "dialog",
+  "version": "1.0.0",
+  "atlas": "3.31",
+  "status": "stable",
+  "description": "Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener. data-tone adds a confirmation accent on the top edge and title; data-appearance picks elevated (default) or flat.",
+  "root": {
+    "selector": ".atlas-dialog",
+    "el": [
+      "dialog"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "elevated",
+        "flat"
+      ]
+    },
+    "closedby": {
+      "attr": "closedby",
+      "type": "string"
+    },
+    "data-atlas-close": {
+      "attr": "data-atlas-close",
+      "type": "string"
+    },
+    "data-atlas-initial-focus": {
+      "attr": "data-atlas-initial-focus",
+      "type": "string"
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-dialog",
+      "required": true,
+      "el": [
+        "dialog"
+      ]
+    },
+    "header": {
+      "selector": ".atlas-dialog__header",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "title": {
+      "selector": ".atlas-dialog__title",
+      "required": true,
+      "el": [
+        "h2",
+        "h3"
+      ]
+    },
+    "close": {
+      "selector": ".atlas-dialog__close",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "body": {
+      "selector": ".atlas-dialog__body",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "footer": {
+      "selector": ".atlas-dialog__footer",
+      "required": false,
+      "el": [
+        "form",
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "open": {
+      "selector": "the dialog carries open: it shows as a column with a scrolling body between the header and footer"
+    },
+    "modal": {
+      "selector": ":modal makes the page inert and paints the scrim; the page scroll locks while any modal dialog is open"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the shared 2px focus ring on the focusable controls; focus cycles inside the dialog"
+    },
+    "flat": {
+      "selector": "data-appearance=\"flat\" drops the elevation and takes the stronger outline"
+    }
+  },
+  "a11y": {
+    "role": "dialog",
+    "name": {
+      "from": [
+        "aria-labelledby",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "requiredAnyOf": [
+      [
+        "aria-labelledby",
+        "aria-label"
+      ]
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Cycle inside dialog (page is inert)"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close; focus returns to opener"
+      }
+    ],
+    "wcag": [
+      "2.1.1",
+      "2.1.2",
+      "2.4.11",
+      "2.4.3",
+      "2.5.8",
+      "3.3.4",
+      "4.1.2",
+      "1.4.3",
+      "1.4.11",
+      "2.4.7"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "showModal() makes the rest of the page inert: that is the focus trap",
+      "Header and footer are outside the scrolling body so sticky parts never hide focus",
+      "Esc closes unless atlas:beforeclose is cancelled",
+      "Light dismiss is opt-in: closedby=\"any\" (not for dialogs holding entered data, 3.3.4)",
+      "Footer <form method=dialog> submits are routed through requestClose, so atlas:beforeclose can veto them"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:open",
+      "detail": "{source}"
+    },
+    {
+      "name": "atlas:beforeclose",
+      "detail": "{reason, source}",
+      "cancelable": true
+    },
+    {
+      "name": "atlas:close",
+      "detail": "{reason: escape|outside|action|programmatic, returnValue, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-dialog-surface-bg",
+    "--atlas-component-dialog-surface-border",
+    "--atlas-component-dialog-surface-elevation",
+    "--atlas-component-dialog-surface-root-border",
+    "--atlas-component-dialog-surface-flat-border",
+    "--atlas-component-dialog-surface-text",
+    "--atlas-component-dialog-overlay-bg",
+    "--atlas-component-dialog-body-padding",
+    "--atlas-component-dialog-body-text",
+    "--atlas-component-dialog-tone-info",
+    "--atlas-component-dialog-tone-success",
+    "--atlas-component-dialog-tone-warning",
+    "--atlas-component-dialog-tone-danger",
+    "--atlas-component-dialog-close-text",
+    "--atlas-component-dialog-close-bg-hover",
+    "--atlas-component-dialog-close-bg-active",
+    "--atlas-component-dialog-tone-info-text",
+    "--atlas-component-dialog-tone-success-text",
+    "--atlas-component-dialog-tone-warning-text",
+    "--atlas-component-dialog-tone-danger-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "Open with command=\"show-modal\" commandfor=id; JS falls back automatically",
+      "Native Esc handling: do not add a keydown handler",
+      "Light dismiss only with closedby=\"any\"",
+      "Choosing (Which overlay?): Is it a task the user must finish or cancel? → Dialog (<dialog class=\"atlas-dialog\">).",
+      "data-backdrop=\"blur\" on the dialog blurs the page behind it; it turns off when the user prefers reduced transparency"
+    ],
+    "whenToUse": "Focused task or decision that blocks the page.",
+    "whenNotToUse": "Non-blocking info (popover/toast) or destructive confirm (alert-dialog).",
+    "commonMistakes": [
+      "Using display:none instead of close()",
+      "Forgetting aria-labelledby"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<button type=\"button\" class=\"atlas-button\" command=\"show-modal\" commandfor=\"dlg-profile\">Edit profile</button>\n<dialog id=\"dlg-profile\" class=\"atlas-dialog\" aria-labelledby=\"dlg-profile-title\" aria-describedby=\"dlg-profile-desc\">\n  <div class=\"atlas-dialog__header\">\n    <h2 id=\"dlg-profile-title\" class=\"atlas-dialog__title\">Edit profile</h2>\n    <button type=\"button\" class=\"atlas-dialog__close\" aria-label=\"Close\" command=\"close\" commandfor=\"dlg-profile\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n  </div>\n  <div class=\"atlas-dialog__body\">\n    <p id=\"dlg-profile-desc\">Changes apply to your public profile.</p>\n  </div>\n  <form method=\"dialog\" class=\"atlas-dialog__footer\">\n    <button type=\"submit\" class=\"atlas-button\" data-variant=\"secondary\" value=\"cancel\">Cancel</button>\n    <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\" value=\"save\">Save</button>\n  </form>\n</dialog>"
+    }
+  ]
+}

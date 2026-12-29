@@ -38491,6 +38491,11 @@ window.ATLAS_DATA = {
    "version": "3.30",
    "date": "2026-12-30",
    "summary": "Atlas Design 3.30: follow-up fixes to 3.29 from the live crawl. Component card previews demote their example headings so the Components page keeps one h1 (the hero example h1 becomes h4 inside the inert media), the sitemap and llms.txt list the new Get started page, and the crawl proof waits for each route data-route before checking it. No component CSS or token change."
+  },
+  {
+   "version": "3.31",
+   "date": "2026-12-30",
+   "summary": "Atlas Design 3.31: proof-only release. The smoke target check skips controls inside inert or aria-hidden card previews, so the static Calendar preview in the Components cards does not count as a small touch target at 320 to 414 px. No component CSS, site markup or token change."
   }
  ],
  "colorPalettes": {

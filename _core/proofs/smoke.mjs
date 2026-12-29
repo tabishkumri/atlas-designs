@@ -143,6 +143,7 @@ for (const route of routes) {
     const sel = 'button, [role="button"], input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), select, textarea';
     const small = [...main.querySelectorAll(sel)]
       .filter((el) => !el.closest('label') && el.offsetParent !== null)
+      .filter((el) => !el.closest('[inert], [aria-hidden="true"]'))
       .filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.height && (r.width < 24 || r.height < 24); })
       .slice(0, 3).map((el) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]} ${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}`);
     const h = document.documentElement, cs = getComputedStyle(h);

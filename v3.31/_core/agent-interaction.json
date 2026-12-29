@@ -1,0 +1,266 @@
+{
+  "$pattern": "atlas.agent/1",
+  "name": "agent-interaction",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "description": "State contract for AI-assembled or agent-driven UI: generation and streaming, human-in-the-loop confirmation, provenance, and the empty, loading and error states every async agent surface shares. An agent may propose; only a person may confirm an action with a side effect.",
+  "states": {
+    "generating": {
+      "attr": "data-agent-state",
+      "value": "generating",
+      "aria": {
+        "aria-busy": "true"
+      },
+      "must": [
+        "show a visible generating label",
+        "offer a stop control",
+        "keep the region size stable or reserve space"
+      ],
+      "mustNot": [
+        "enable controls that depend on the unfinished output",
+        "announce every token to assistive technology"
+      ]
+    },
+    "streaming": {
+      "attr": "data-agent-state",
+      "value": "streaming",
+      "aria": {
+        "aria-busy": "true"
+      },
+      "must": [
+        "render partial output inside a region with aria-live=\"polite\"",
+        "label it as in progress",
+        "keep the stop control reachable",
+        "preserve focus and scroll position"
+      ],
+      "mustNot": [
+        "move focus into arriving content",
+        "treat partial text as final"
+      ]
+    },
+    "awaiting-confirmation": {
+      "attr": "data-agent-state",
+      "value": "awaiting-confirmation",
+      "aria": {
+        "aria-busy": "false"
+      },
+      "must": [
+        "state the actor and the exact action in plain words",
+        "name every affected item, amount, recipient or record",
+        "state cost, irreversibility or recovery window where one applies",
+        "offer one named confirm control (verb + object) and one cancel control",
+        "send focus to cancel for destructive or irreversible actions, otherwise to confirm",
+        "return focus to the triggering control when closed",
+        "let the person edit the proposed inputs before confirming"
+      ],
+      "mustNot": [
+        "auto-confirm on timeout or on any agent event",
+        "preselect consent or destructive options",
+        "let the agent approve on the person's behalf",
+        "hide cancel behind a menu"
+      ],
+      "timeout": "expire; never auto-approve"
+    },
+    "approved": {
+      "attr": "data-agent-state",
+      "value": "approved",
+      "must": [
+        "record who confirmed and when",
+        "show a running or done state with a reference",
+        "keep the action idempotent on retry"
+      ]
+    },
+    "edited": {
+      "attr": "data-agent-state",
+      "value": "edited",
+      "must": [
+        "recompute what changed",
+        "return to awaiting-confirmation when any side-effect field changed"
+      ]
+    },
+    "rejected": {
+      "attr": "data-agent-state",
+      "value": "rejected",
+      "must": [
+        "confirm nothing was executed",
+        "offer edit or cancel",
+        "keep the proposal readable"
+      ]
+    },
+    "expired": {
+      "attr": "data-agent-state",
+      "value": "expired",
+      "must": [
+        "say the proposal expired",
+        "offer a fresh proposal",
+        "execute nothing"
+      ]
+    },
+    "empty": {
+      "attr": "data-agent-state",
+      "value": "empty",
+      "must": [
+        "say plainly what is missing and why the region is empty",
+        "offer one clear next action or a starting suggestion",
+        "keep the surrounding layout stable (reserve the same region height)"
+      ],
+      "mustNot": [
+        "show a blank panel with no explanation",
+        "fill the space with invented sample data presented as real"
+      ]
+    },
+    "loading": {
+      "attr": "data-agent-state",
+      "value": "loading",
+      "aria": {
+        "aria-busy": "true"
+      },
+      "must": [
+        "show a visible loading label or a labelled progress indicator",
+        "keep the region size stable or reserve space",
+        "use one polite live region to announce the finished load, not every update"
+      ],
+      "mustNot": [
+        "move focus while loading",
+        "enable actions that depend on the pending data",
+        "leave a spinner as the only signal"
+      ]
+    },
+    "error": {
+      "attr": "data-agent-state",
+      "value": "error",
+      "aria": {
+        "aria-busy": "false"
+      },
+      "must": [
+        "state what failed in plain words and what was not changed",
+        "offer retry, edit or dismiss where each applies",
+        "use alert-dialog or a status message only when the error blocks the task",
+        "emit a structured machine error {code, field, expected, got} for the agent to repair"
+      ],
+      "mustNot": [
+        "blame the person or print a raw stack trace",
+        "retry a side-effecting action automatically without consent"
+      ]
+    }
+  },
+  "confirmation": {
+    "components": [
+      "alert-dialog",
+      "dialog"
+    ],
+    "rootAttrs": {
+      "data-agent-state": "awaiting-confirmation"
+    },
+    "requiredSlots": [
+      "title",
+      "description",
+      "summary (actor, action, affected items, cost/reversibility)",
+      "confirm",
+      "cancel"
+    ],
+    "a11y": {
+      "role": "alertdialog for destructive or irreversible actions, dialog otherwise",
+      "aria": [
+        "aria-labelledby",
+        "aria-describedby"
+      ],
+      "focus": {
+        "initial": "cancel for destructive or irreversible, confirm otherwise",
+        "trap": "native showModal()",
+        "returnTo": "invoker"
+      },
+      "keyboard": [
+        "Tab / Shift+Tab",
+        "Enter activates the focused button",
+        "Escape cancels without executing"
+      ]
+    },
+    "events": [
+      {
+        "name": "atlas:agent:propose",
+        "detail": "{proposalId, actor, action, scope, cost?, reversible?}"
+      },
+      {
+        "name": "atlas:agent:confirm",
+        "detail": "{proposalId, confirmedBy, at, edits?}"
+      },
+      {
+        "name": "atlas:agent:edit",
+        "detail": "{proposalId, field, from, to}"
+      },
+      {
+        "name": "atlas:agent:reject",
+        "detail": "{proposalId, reason?}"
+      },
+      {
+        "name": "atlas:agent:expire",
+        "detail": "{proposalId, at}"
+      }
+    ],
+    "cues": {
+      "confirm": "cue.haptic.confirm",
+      "reject": "cue.haptic.reject",
+      "attention": "cue.audio.attention"
+    }
+  },
+  "provenance": {
+    "attr": "data-agent-origin",
+    "values": [
+      "generated",
+      "suggested",
+      "automated"
+    ],
+    "must": [
+      "visibly label AI-generated or agent-assembled content",
+      "keep the label readable by assistive technology",
+      "expose the model or tool id in the event detail, never in visible copy unless asked"
+    ]
+  },
+  "agentRules": [
+    "Stop and ask when scope, recipient, amount or irreversibility is unclear.",
+    "Never emit the confirm event; only a user gesture on the confirm control emits it.",
+    "Re-confirm after any edit to a side-effect field.",
+    "Emit structured machine-readable errors (code, field, expected) so the agent can repair without guessing.",
+    "Validate proposed markup against the component contracts before rendering; never invent classes or attributes."
+  ],
+  "stateVocabulary": {
+    "quiet": [
+      "idle",
+      "disabled",
+      "readonly"
+    ],
+    "work": [
+      "loading",
+      "generating",
+      "streaming",
+      "partial"
+    ],
+    "data": [
+      "empty",
+      "populated",
+      "error",
+      "offline"
+    ],
+    "decision": [
+      "awaiting-confirmation",
+      "approved",
+      "edited",
+      "rejected",
+      "expired"
+    ]
+  },
+  "stateRules": [
+    "State lives in DOM attributes: ARIA where it exists, data-agent-state for agent states. Never encode state in colour or hover alone.",
+    "Every state has a visible text or icon-plus-text signal and an ARIA state where one exists.",
+    "Focus and scroll never move on background updates; streaming and generating regions keep layout stable and expose a stop control with aria-busy.",
+    "Every async action exposes busy and disabled states; actions that depend on unfinished output stay disabled.",
+    "Every state change emits a structured event and is announced through the live region appropriate to its urgency."
+  ],
+  "machineFiles": [
+    "_core/agent-interaction.json",
+    "_core/component-tokens.json",
+    "_core/contracts/index.json",
+    "_core/build/validate.mjs"
+  ]
+}
