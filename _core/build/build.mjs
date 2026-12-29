@@ -1060,7 +1060,8 @@ for (const pair of G.codeDoDont || []) if (pair.lang === 'html') classCheck(`do 
 D.registry = D.registry || {};
 D.registry.counts = {
   component: specs.filter((s) => s.type === 'component').length,
-  foundation: specs.filter((s) => s.type === 'foundation').length,
+  foundation: ((G.pages && G.pages.foundations) || []).length,
+  foundationSpecs: specs.filter((s) => s.type === 'foundation').length,
   total: specs.length,
   cssSections: [...cssTitles].filter((t) => t.startsWith('Component: ')).length,
   jsEnhancers: specs.filter((s) => s.jsEnhancer).length,
@@ -2337,7 +2338,7 @@ if (!errors.length) for (const [full, text, p] of pending) { fs.mkdirSync(path.d
   const pageIds = [...((G.pages && G.pages.guides) || []), ...((G.pages && G.pages.foundations) || [])].map((pg) => pg.id).filter((id) => id !== 'overview' && !specNames.has(id));
   const routes = specs.length + pageIds.length + 2 + ((MG.examples || []).length ? 1 : 0);
   const c0 = D.registry.counts;
-  const want = [specs.filter((sp) => sp.type === 'component').length, specs.filter((sp) => sp.type === 'foundation').length, specs.length, routes, c0.primitiveTokens, c0.semanticTokens, c0.componentTokens, c0.contracts, contrastRows.length];
+  const want = [specs.filter((sp) => sp.type === 'component').length, ((G.pages && G.pages.foundations) || []).length, specs.length, routes, c0.primitiveTokens, c0.semanticTokens, c0.componentTokens, c0.contracts, contrastRows.length];
   if (!m) fail('README.md: the summary counts line is missing.');
   else m.slice(1).map(Number).forEach((v, i) => { if (v !== want[i]) fail(`README.md summary count ${i + 1} is ${v}, expected ${want[i]}.`); });
   warnings.push('README summary counts checked: ' + want.join(', '));
@@ -2526,10 +2527,10 @@ Events are \`atlas:<name>\` on the component root or \`document\` (open, close, 
 
 Every specification belongs to one group, and has one type. The JavaScript for newer components lives in the \`Atlas.extended\` namespace whatever their group.
 
-| Group | Id | Components | Foundations |
+| Group | Id | Components | Foundation specs |
 |---|---|---|---|
 ${D.groups.map(([g, l]) => { const n = (k) => specs.filter((x) => x.group === g && x.type === k).length; return `| ${l} | \`${g}\` | ${n('component')} | ${n('foundation')} |`; }).join('\n')}
-| **All** | | **${c.component}** | **${c.foundation}** |
+| **All** | | **${c.component}** | **${nType('foundation')}** |
 
 ### The folder
 
@@ -2556,7 +2557,7 @@ The CSS3 audit of the stylesheet and script is recorded in the CSS3 audit (\`_co
 
   S.overview = (L) => `### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.total} specifications (${c.component} components and ${c.foundation} foundations), ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${Object.keys(contracts).length} generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.component} components and ${c.foundation} foundations (${c.total} specifications), ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${Object.keys(contracts).length} generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
 - **Tokens, one value each.** ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens across light, dark, high contrast, density and motion.
@@ -2933,7 +2934,7 @@ Every controller emits Atlas events (\`atlas:<name>\`, \`CustomEvent\`, bubbling
     const ofType = (g, k) => specs.filter((s) => s.group === g && s.type === k);
     return `Copy the markup, then change only text, values and ids. Every entry in \`_core/atlas.data.js\` has further examples, and \`index.html\` shows them live.
 
-Each specification has a **type**: \`component\` (a reusable UI element, ${nType('component')}) or \`foundation\` (styles for native HTML or layout primitives, ${nType('foundation')}: \`text\` and \`layout\`). A component names its **CSS section** in \`_core/atlas.css\` and its **JS enhancer** in \`_core/atlas.js\`. Every component has its own section, named after it (${c.cssSections} sections); the ${c.foundation} foundations live in the Base and Layout primitives sections, so ${c.cssSections} + ${c.foundation} = ${c.component}. Only interactive entries have a JavaScript enhancer: ${c.jsEnhancers} of ${c.component}. The rest are CSS-only or native HTML by design.
+Each specification has a **type**: \`component\` (a reusable UI element, ${nType('component')}) or \`foundation\` (styles for native HTML or layout primitives, ${nType('foundation')}: \`text\` and \`layout\`). A component names its **CSS section** in \`_core/atlas.css\` and its **JS enhancer** in \`_core/atlas.js\`. Every component has its own section, named after it (${c.cssSections} sections); the ${nType('foundation')} foundation specs live in the Base and Layout primitives sections, so ${c.cssSections} + ${nType('foundation')} = ${c.component}. Only interactive entries have a JavaScript enhancer: ${c.jsEnhancers} of ${c.component}. The rest are CSS-only or native HTML by design.
 
 ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type === 'component')).map((g) => { const l = ofType(g, 'component'); return `### ${GROUPS[g]} (${l.length})\n\n${l.map(block).join('\n\n')}`; }).join('\n\n')}
 `;
@@ -2995,7 +2996,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     const guideLines = G.pages.guides.map((p) => `- [${p.title}](${p.id === 'overview' ? SITE + '/' : SITE + '/#' + p.id}): ${cut(p.lead, 150)}`).join('\n');
     const foundLines = G.pages.foundations.map((p) => `- [${p.title}](${SITE}/#${p.id}): ${cut(p.lead, 150)}`).join('\n');
     const groupLines = D.groups.map(([g, label]) => {
-      const list = specs.filter((s) => s.group === g && s.type === 'component');
+      const list = specs.filter((s) => s.group === g && s.type === 'component').sort((a, b) => a.name.localeCompare(b.name));
       const first = list[0];
       return first ? `- [${label}](${SITE}/#c/${first.name}): ${list.length} components` : '';
     }).filter(Boolean).join('\n');
@@ -3007,7 +3008,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     out['ai/llms.txt'] = asciiLlms([
       '# Atlas Design',
       '',
-      `> A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations), rules, examples and contracts.`,
+      `> A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${c.component} components and ${c.foundation} foundations (${c.total} specifications), rules, examples and contracts.`,
       '',
       `Version ${version}, released ${day}. Live at ${SITE}/.`,
       '',

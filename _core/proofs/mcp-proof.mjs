@@ -248,7 +248,7 @@ try {
   const sPage = textOf(await callTool('atlas_search', { query: 'login page', limit: 3 }));
   ok(/atlas_scaffold_page/.test(sPage.hint || '') && /not page templates/.test(sPage.hint || ''), 'atlas_search answers a <name> page query with the scaffold pointer', sPage.hint);
   const sCount = textOf(await callTool('atlas_search', { query: 'how many components', limit: 3 }));
-  ok(/116 components and 2 foundations/.test(sCount.hint || '') && sCount.results.every((r) => r.kind !== 'token'), 'atlas_search answers how many components with the counts and no token noise', JSON.stringify({ hint: sCount.hint, kinds: sCount.results.map((r) => r.kind) }));
+  ok(/116 components and 13 foundations/.test(sCount.hint || '') && sCount.results.every((r) => r.kind !== 'token'), 'atlas_search answers how many components with the counts and no token noise', JSON.stringify({ hint: sCount.hint, kinds: sCount.results.map((r) => r.kind) }));
   const sTypo = textOf(await callTool('atlas_search', { query: 'buton', limit: 3 }));
   ok(sTypo.results[0] && sTypo.results[0].id === 'button' && /buton -> button/.test(sTypo.hint || ''), 'atlas_search corrects a misspelled component word', JSON.stringify({ top: sTypo.results[0] && sTypo.results[0].id, hint: sTypo.hint }));
   const sTypo2 = textOf(await callTool('atlas_search', { query: 'text feild', limit: 3 }));

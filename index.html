@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.19">
+<meta name="atlas-version" content="3.20">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.19",
+  "version": "3.20",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.19"
+  "version": "3.20"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.19: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.20: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -105,20 +105,19 @@
   .ds-brand { display: inline-flex; align-items: baseline; gap: var(--ds-s1); min-block-size: var(--atlas-size-icon-xl); justify-self: start; color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-top a.ds-brand, .ds-top a.ds-brand:visited, .ds-top a.ds-brand:hover { color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-brand b { font-family: var(--atlas-typography-display-large-family); font-weight: 400; font-size: calc(var(--atlas-typography-body-large-size) + 2px); line-height: var(--atlas-typography-body-large-leading); letter-spacing: var(--atlas-typography-heading-h6-tracking); }
-  /* 3.03: the Overview header drops the wordmark; the grid keeps the nav centred and the search icon at the end. */
-  html[data-route="overview"] .ds-brand { visibility: hidden; }
+  /* 3.20: every route, Overview included, shows the same wordmark; the grid keeps the nav centred. */
   /* 3.03: the 2.78 plain header is rolled back to the pill nav and circular search button. */
-  .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-half); padding: var(--ds-half); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); min-inline-size: 0; justify-self: center; }
-  .ds-nav-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--ds-s2); border-radius: var(--atlas-radius-pill); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); font-weight: var(--atlas-typography-label-medium-weight); white-space: nowrap; }
+  .ds-nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-half); padding: var(--ds-half); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface); min-inline-size: 0; justify-self: center; }
+  .ds-nav-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-xl); padding-inline: var(--ds-s2); border-radius: var(--atlas-radius-control); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); font-weight: var(--atlas-typography-label-medium-weight); white-space: nowrap; }
   .ds-nav-link:hover { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-hover); }
-  .ds-nav-link[aria-current="page"] { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-selected); }
+  .ds-nav-link[aria-current="page"] { color: var(--atlas-color-action-primary-text); background: var(--atlas-color-action-primary-bg); }
   .ds-top a:focus-visible, .ds-top button:focus-visible, .ds-prefs :focus-visible, .ds-search :focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--ds-half); border-radius: var(--atlas-radius-inner); }
   .ds-top-actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--ds-s1); justify-self: end; min-inline-size: 0; }
   .ds-search { position: relative; inline-size: min(16rem, 55vw); }
   .ds-search[hidden] { display: none; }
-  .ds-search-toggle { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); padding: 0; border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); cursor: pointer; }
+  .ds-search-toggle { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); padding: 0; border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); cursor: pointer; }
   .ds-search-toggle:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
-  .ds-search-toggle[aria-expanded="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-selected); }
+  .ds-search-toggle[aria-expanded="true"] { background: var(--atlas-color-action-primary-bg); color: var(--atlas-color-action-primary-text); border-color: var(--atlas-color-action-primary-bg); }
   .ds-search-toggle svg { display: block; }
   .ds-search .atlas-text-field { inline-size: 100%; box-sizing: border-box; }
   .ds-search-results { position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--ds-half)); z-index: var(--atlas-layer-dropdown); max-block-size: min(24rem, 60vh); overflow: auto; padding: var(--ds-s1); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-surface); background: var(--atlas-color-bg-surface); box-shadow: var(--atlas-elevation-3); }
@@ -140,7 +139,7 @@
   .ds-main :where(p, li, dd, dt, td, th, figcaption) { overflow-wrap: anywhere; }
   .ds-main h1 { margin: 0 0 var(--ds-s1); }
   .ds-main > p { margin-block: 0 var(--ds-s2); }
-  .ds-main > p, .ds-main > ul, .ds-main > ol { max-inline-size: 76ch; }
+  .ds-main > p, .ds-main > ul, .ds-main > ol:not(.ds-steps) { max-inline-size: 76ch; }
   .ds-main > h2 { margin-block: var(--ds-s5) var(--ds-s2); padding-block-start: var(--ds-s3); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); font-family: var(--atlas-typography-heading-h4-family); font-size: var(--ds-t-title); line-height: var(--atlas-typography-heading-h4-leading); letter-spacing: var(--atlas-typography-heading-h4-tracking); font-weight: var(--atlas-typography-heading-h4-weight); scroll-margin-block-start: calc(var(--ds-top-h) + var(--ds-s2)); }
   .ds-main > h3 { margin-block: var(--ds-s3) var(--ds-s2); scroll-margin-block-start: calc(var(--ds-top-h) + var(--ds-s2)); }
   .ds-sec-sub { margin: 0 0 var(--ds-s2); max-inline-size: var(--atlas-container-prose); color: var(--atlas-color-text-secondary); font-size: var(--ds-t-meta); line-height: var(--atlas-typography-quote-leading); }
@@ -178,6 +177,12 @@
   .ds-links a:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--ds-half); }
   .ds-links .ds-card { display: flex; flex-direction: column; gap: var(--ds-half); block-size: 100%; }
   .ds-links .ds-card p { margin: 0; }
+  .ds-links .ds-card p, .ds-cols .ds-card p.atlas-type-body-sm, .ds-feat p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .ds-cols .ds-card p.ds-clamp3[data-expanded] { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  .ds-more { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); margin-block-start: var(--ds-half); padding: 0; border: 0; background: none; color: var(--atlas-color-text-link); font: inherit; font-size: var(--ds-t-meta); cursor: pointer; }
+  .ds-more:hover { color: var(--atlas-color-text-link-hover); text-decoration: underline; }
+  .ds-more[hidden] { display: none; }
+  .ds-links .ds-card :is(h2, h3), .ds-card .atlas-type-h6, .ds-feat .atlas-type-h6 { font-size: 1.25rem; line-height: 1.3; letter-spacing: 0; }
   .ds-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--ds-s2); }
   .ds-cols > * { min-inline-size: 0; }
 
@@ -205,9 +210,9 @@
   .ds-preview { padding: var(--ds-s4) var(--ds-s3); background: var(--atlas-color-bg-canvas); border: 0; border-radius: 0; overflow: auto; }
   .ds-preview:has(> .atlas-skip-link) { position: relative; contain: layout; } /* keeps the fixed skip link inside its preview */
   .ds-preview :is(dialog.atlas-dialog[open]:not(:modal)) { position: static; margin: 0; max-block-size: none; } /* a dialog shown open as a static preview sits in the preview flow, never over the page below */
-  .ds-codebar { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-s1); padding: var(--ds-s1) var(--ds-s2); border: 0; border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: 0; background: var(--atlas-color-bg-surface-sunken); }
+  .ds-codebar { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-s1); padding: var(--ds-s1) var(--ds-s2); border: 0; border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: 0; background: transparent; }
   .ds-codebar details { flex: 1; min-width: 0; }
-  .ds-codebar summary { cursor: pointer; color: var(--atlas-color-text-link); font-size: var(--ds-t-meta); padding: var(--ds-half) 0; }
+  .ds-codebar summary { cursor: pointer; color: var(--atlas-color-text-tertiary); font-size: var(--ds-t-meta); padding: var(--ds-half) 0; }
   .ds-codebar summary:hover { color: var(--atlas-color-text-link-hover); }
   .ds-codebar pre { margin: var(--ds-s1) 0 0; max-height: 24rem; overflow: auto; border-radius: var(--atlas-radius-control); }
   .ds-code-lang { font-size: var(--ds-t-meta); letter-spacing: var(--atlas-typography-overline-tracking); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
@@ -215,6 +220,8 @@
   .ds-codeblock pre { margin-block: 0; border-radius: var(--atlas-radius-control); }
   .ds-codeblock-copy { position: absolute; inset-block-start: var(--ds-s1); inset-inline-end: var(--ds-s1); }
   .ds-main .ds-codeblock .atlas-code { padding-inline-end: var(--ds-s8); }
+  .ds-main .ds-codeblock pre.atlas-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ds-main :where(td, th) code { overflow-wrap: normal; word-break: keep-all; }
   .ds-main > pre.atlas-code { margin-block: var(--ds-s2); border-radius: var(--atlas-radius-control); }
   .atlas-button[data-copied] { border-color: var(--atlas-color-status-success-border); }
 
@@ -317,29 +324,29 @@
   .ds-stats .atlas-stat__value { font-variant-numeric: tabular-nums; }
 
   /* Live tray: pick a component, flip the theme, read the real markup. */
-  .ds-tray { margin-block: var(--ds-s1) 0; border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-overlay); background: var(--atlas-color-bg-surface); overflow: hidden; }
+  .ds-tray { margin-block: var(--ds-s1) 0; border: 0; border-radius: var(--atlas-radius-overlay); background: var(--atlas-color-bg-surface); overflow: hidden; }
   .ds-tray-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-s1) var(--ds-s2); padding: var(--ds-s1) var(--ds-s2); }
   .ds-tray-heading { margin: 0; margin-inline-end: auto; font-family: var(--atlas-typography-overline-family); font-size: var(--ds-t-meta); line-height: var(--atlas-typography-overline-leading); letter-spacing: var(--atlas-typography-overline-tracking); font-weight: var(--atlas-typography-overline-weight); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
   .ds-tray-groups { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-half); }
   .ds-tray-body { display: grid; grid-template-columns: minmax(10.5rem, 14rem) minmax(0, 1fr); align-items: stretch; }
-  .ds-tray-side { display: flex; flex-direction: column; min-inline-size: 0; border-inline-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
+  .ds-tray-side { display: flex; flex-direction: column; min-inline-size: 0; border-inline-end: 0; background: transparent; }
   .ds-tray-picks { display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-half); padding: var(--ds-s1) var(--ds-s1) var(--ds-s2); overflow-y: auto; max-block-size: 26rem; scrollbar-width: thin; }
   .ds-tray-pickwrap { display: none; }
   .ds-tray-picklabel { font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-color-text-secondary); }
   .ds-tray-select { min-block-size: var(--atlas-size-control-md); inline-size: 100%; padding-inline: var(--ds-s1); border: var(--atlas-border-default) solid var(--atlas-color-border-input); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); font: inherit; font-size: var(--ds-t-meta); }
   .ds-tray-main { display: flex; flex-direction: column; min-inline-size: 0; }
-  .ds-tray-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-s1) var(--ds-s2); padding: var(--ds-s1) var(--ds-s2); border-block-end: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
-  .ds-tray-theme { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-half); }
-  .ds-tray-group { min-block-size: var(--atlas-size-control-sm); padding-inline: var(--ds-s1); border: var(--atlas-border-default) solid transparent; border-radius: var(--atlas-radius-control); background: transparent; color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); cursor: pointer; }
-  .ds-tray-group:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
-  .ds-tray-group[aria-pressed="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-selected); }
+  .ds-tray-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-s1) var(--ds-s2); padding: var(--ds-s1) var(--ds-s2); border-block-end: 0; background: transparent; }
+  .ds-tray-theme { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--ds-half); }
+  .ds-tray-group { min-block-size: var(--atlas-size-control-sm); padding-inline: var(--ds-s1); border: 0; border-radius: var(--atlas-radius-control); background: transparent; color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); cursor: pointer; }
+  .ds-tray-group:hover { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-hover); }
+  .ds-tray-group[aria-pressed="true"] { background: var(--atlas-color-action-primary-bg); color: var(--atlas-color-action-primary-text); }
   .ds-tray-group:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--ds-half); }
-  .ds-tray-pick, .ds-tray-theme-btn { min-block-size: var(--atlas-size-control-md); padding-inline: var(--ds-s2); border: var(--atlas-border-default) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); cursor: pointer; }
-  .ds-tray-pick:hover, .ds-tray-theme-btn:hover { color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-default); }
-  .ds-tray-pick[aria-pressed="true"], .ds-tray-theme-btn[aria-pressed="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); border-color: var(--atlas-color-border-selected); }
+  .ds-tray-pick, .ds-tray-theme-btn { min-block-size: var(--atlas-size-control-md); padding-inline: var(--ds-s2); border: 0; border-radius: var(--atlas-radius-control); background: transparent; color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); cursor: pointer; }
+  .ds-tray-pick:hover, .ds-tray-theme-btn:hover { color: var(--atlas-color-text-primary); background: var(--atlas-color-bg-hover); }
+  .ds-tray-pick[aria-pressed="true"], .ds-tray-theme-btn[aria-pressed="true"] { background: var(--atlas-color-action-primary-bg); color: var(--atlas-color-action-primary-text); }
   .ds-tray-pick:focus-visible, .ds-tray-theme-btn:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--ds-half); }
   .ds-tray-pick { inline-size: 100%; justify-content: flex-start; text-align: start; border-radius: var(--atlas-radius-control); }
-  .ds-tray-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-s2); min-block-size: 9rem; max-block-size: 40rem; padding: var(--ds-s4) var(--ds-s3); background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); overflow: auto; }
+  .ds-tray-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-s2); min-block-size: 11rem; max-block-size: 40rem; padding: var(--ds-s4) var(--ds-s3); background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); overflow: auto; }
   /* No max-inline-size override here: site CSS is unlayered and would beat a component's own max width in atlas.css. */
   .ds-tray-stage > * { min-inline-size: 0; }
   .ds-tray-stage[data-tray-size="field"] > * { inline-size: min(100%, 16rem); }
@@ -347,7 +354,7 @@
   .ds-tray-stage[data-tray-size="wide"] > * { inline-size: min(100%, 48rem); }
   .ds-tray-stage[data-tray-size="switch"] > .atlas-switch .atlas-switch__input { --_w: 4rem; }
   .ds-tray-sep { inline-size: var(--atlas-border-default); min-block-size: var(--atlas-size-icon-lg); align-self: center; background: var(--atlas-color-border-default); }
-  .ds-tray-code { padding: 0 var(--ds-s2) var(--ds-s1); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
+  .ds-tray-code { padding: 0 var(--ds-s2) var(--ds-s1); border-block-start: 0; }
   .ds-tray-code summary { cursor: pointer; padding-block: var(--ds-s1) 0; color: var(--atlas-color-text-link); font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); }
   .ds-tray-code summary:hover { color: var(--atlas-color-text-link-hover); }
   .ds-tray-code summary:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--ds-half); }
@@ -355,7 +362,7 @@
   .ds-tray-code .ds-codeblock-copy { position: static; align-self: flex-end; }
   .ds-tray-code pre { max-block-size: 14rem; overflow: auto; margin-block: 0; border-radius: var(--atlas-radius-control); }
   .ds-tray-code .ds-codeblock .atlas-code { padding-inline-end: var(--ds-s2); }
-  .ds-tray-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-s1) var(--ds-s2); padding: var(--ds-s1) var(--ds-s2); border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface-sunken); }
+  .ds-tray-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-s1) var(--ds-s2); padding: var(--ds-s1) var(--ds-s2); border-block-start: 0; background: transparent; }
   .ds-tray-info { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-half) var(--ds-s1); min-inline-size: 0; }
   .ds-tray-meta { margin: 0; color: var(--atlas-color-text-secondary); font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); }
   .ds-tray-example { display: inline-flex; align-items: center; gap: var(--ds-half); }
@@ -404,7 +411,6 @@
   }
 
   @media (max-width: 900px) {
-    html[data-route="overview"] .ds-brand { display: none; }
     .ds-hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
     .ds-top-inner { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--ds-s1); }
     .ds-brand { order: 1; }
@@ -422,8 +428,15 @@
     .ds-brand { order: 1; flex: 1 1 100%; }
     .ds-top-actions { order: 2; flex: 1 1 100%; }
     .ds-search { flex: 1 1 auto; inline-size: auto; min-inline-size: 0; }
-    .ds-nav { order: 3; flex: 1 1 100%; border-radius: var(--atlas-radius-surface); }
-    .ds-nav-link { border-radius: var(--atlas-radius-control); padding-inline: var(--ds-s1); }
+    .ds-nav { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; border-radius: var(--atlas-radius-control); scrollbar-width: none; }
+    .ds-nav::-webkit-scrollbar { display: none; }
+    .ds-nav-link { flex: none; border-radius: var(--atlas-radius-control); padding-inline: var(--ds-half); }
+    .ds-tray-groups { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+    .ds-tray-groups::-webkit-scrollbar { display: none; }
+    .ds-tray-group { flex: none; }
+    .ds-tray-controls { flex: 1 1 100%; flex-direction: column; align-items: stretch; }
+    .ds-tray-controls .ds-tray-theme { flex-wrap: nowrap; }
+    .ds-tray-controls .ds-tray-theme-btn { flex: 1 1 0; }
     .ds-preview { padding: var(--ds-s3) var(--ds-s2); }
     .ds-ex-head { padding-inline: var(--ds-s2); }
     .ds-codebar { padding-inline: var(--ds-s2); }
@@ -453,7 +466,8 @@
   .ds-stats .atlas-stat__value { font-size: var(--ds-t-title); }
   .ds-stats .atlas-stat__label { font-size: var(--ds-t-meta); }
   /* site content utilities fold into the four-size scale; previews keep the component typography */
-  .ds-main :is(.atlas-type-body-sm, .atlas-type-caption, .atlas-type-overline):not(.ds-preview *, .ds-tray *, dialog *, [popover] *) { font-size: var(--ds-t-meta); }
+  .ds-main :is(.atlas-type-caption, .atlas-type-overline):not(.ds-preview *, .ds-tray *, dialog *, [popover] *) { font-size: var(--ds-t-meta); }
+  .ds-main .atlas-type-body-sm:not(.ds-preview *, .ds-tray *, dialog *, [popover] *) { font-size: var(--ds-t-body); line-height: 1.5; }
   .ds-hero { --ds-hero-pad: max(var(--ds-s4), calc(50vw - 40rem)); position: relative; isolation: isolate; margin-inline: calc(50% - 50vw); padding-inline: var(--ds-hero-pad); padding-block: var(--ds-s6) var(--ds-s5); margin-block-end: var(--ds-s5); background: linear-gradient(180deg, var(--ds-glass-bg), transparent 88%); border-block-end: 1px solid var(--ds-glass-line); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); }
   html[data-route="overview"] .ds-hero { padding-block-start: var(--ds-s3); }
   .ds-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(34rem 16rem at 80% 18%, var(--ds-glow-a), transparent 70%); }
@@ -467,7 +481,6 @@
   .ds-lead { font-size: var(--ds-t-body); }
   .ds-top-inner { padding: var(--ds-s3) var(--ds-s4) var(--ds-s2); }
   .ds-nav, .ds-search-toggle, .ds-tray { background: var(--ds-glass-bg); border-color: var(--ds-glass-line); backdrop-filter: blur(16px) saturate(1.12); -webkit-backdrop-filter: blur(16px) saturate(1.12); }
-  .ds-tray { box-shadow: 0 1px 0 var(--ds-glass-line), 0 24px 48px -32px color-mix(in oklab, var(--atlas-color-text-primary) 30%, transparent); }
   .ds-tray-heading { margin: 0; margin-inline-end: 0; }
   .ds-tray-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--ds-s1) var(--ds-s2); margin-inline-start: auto; }
   .ds-tray-density { margin-inline-start: 0; }
@@ -530,7 +543,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.19.zip" data-kit download="atlas-design-3.19.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.20.zip" data-kit download="atlas-design-3.20.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>
@@ -708,13 +721,26 @@
   const renderSearch = (q) => {
     const raw = (q || '').trim();
     if (!raw) { searchHits = []; searchBody.innerHTML = ''; searchStatus.textContent = ''; closeSearch(); return; }
-    const qq = raw.toLowerCase().replace(/-/g, ' ');
-    const has = (s) => String(s == null ? '' : s).toLowerCase().replace(/-/g, ' ').includes(qq);
+    const qq = raw.toLowerCase().replace(/-/g, ' ').trim();
+    const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/-/g, ' ');
+    const rankOf = (name, label) => {
+      const n = norm(name), l = norm(label);
+      if (n === qq || l === qq) return 0;
+      if (n.startsWith(qq) || l.startsWith(qq)) return 1;
+      if (n.includes(qq) || l.includes(qq)) return 2;
+      return 9;
+    };
     const hits = [];
-    for (const [id, l] of GUIDE) if (has(id) || has(l)) hits.push({ href: '#' + id, label: l, kind: 'Page' });
-    for (const [id, l] of FOUND) if (has(id) || has(l)) hits.push({ href: '#' + id, label: l, kind: 'Foundation' });
-    if (G.motionGallery && (has('motion-gallery') || has(G.motionGallery.title))) hits.push({ href: '#motion-gallery', label: G.motionGallery.title, kind: 'Foundation' });
-    for (const s of S) if (has(s.name) || has(s.description)) hits.push({ href: '#c/' + s.name, label: title(s.name), kind: 'Component' });
+    const add = (href, label, kind, name, desc) => {
+      const r = rankOf(name, label);
+      if (r === 9 && !norm(desc).includes(qq)) return;
+      hits.push({ href, label, kind, rank: r === 9 ? 3 : r });
+    };
+    for (const [id, l] of GUIDE) add('#' + id, l, 'Page', id, '');
+    for (const [id, l] of FOUND) add('#' + id, l, 'Foundation', id, '');
+    if (G.motionGallery) add('#motion-gallery', G.motionGallery.title, 'Foundation', 'motion-gallery', '');
+    for (const s of S) add('#c/' + s.name, title(s.name), s.type === 'foundation' ? 'Foundation' : 'Component', s.name, s.description);
+    hits.sort((a, b) => a.rank - b.rank || a.label.toLowerCase().localeCompare(b.label.toLowerCase()));
     const capped = hits.slice(0, 40);
     searchHits = capped;
     const count = hits.length;
@@ -773,7 +799,7 @@
   };
   const TRAY_SIZE = { button: 'half', 'toggle-button': 'half', switch: 'switch', 'text-field': 'field', textarea: 'field', select: 'field', combobox: 'field', 'number-field': 'field', 'password-field': 'field', 'search-field': 'field', datetime: 'field', 'time-picker': 'field', 'date-picker': 'field', 'range-slider': 'field', slider: 'field', 'file-upload': 'field', 'tag-input': 'field', 'masked-input': 'field', listbox: 'field', field: 'field', 'inline-edit': 'field', 'copy-button': 'field', affix: 'field', output: 'field', 'date-range': 'wide', 'transfer-list': 'wide', 'filter-bar': 'wide', 'choice-card': 'wide', 'error-summary': 'wide', 'show-more': 'wide', badge: 'wide', card: 'wide', carousel: 'wide', 'chart-frame': 'wide', 'code-block': 'wide', 'data-grid': 'wide', 'description-list': 'wide', divider: 'wide', figure: 'wide', list: 'wide', media: 'wide', 'page-header': 'wide', prose: 'wide', quote: 'wide', 'split-pane': 'wide', table: 'wide', timeline: 'wide', 'cta-band': 'wide', hero: 'wide', 'copy-value': 'wide', 'context-menu': 'wide', lightbox: 'wide', tour: 'wide', navbar: 'wide', 'bottom-navigation': 'wide', tabs: 'wide', link: 'wide', 'skip-link': 'wide', accordion: 'wide', 'utility-bar': 'wide', footer: 'wide', stepper: 'wide', 'row-actions': 'wide', alert: 'wide', banner: 'wide', 'empty-state': 'wide', 'notification-row': 'wide', sidenav: 'field', toc: 'field', 'tree-view': 'field', disclosure: 'field', sparkline: 'field', progress: 'field', meter: 'field', skeleton: 'field' };
   const TRAY_EXAMPLE = { 'error-summary': 1 };
-  const TRAY = TRAY_GROUPS.flatMap(([g]) => TRAY_GROUP[g].map((id) => ({ id, label: TRAY_LABEL[id] || title(id), group: g })));
+  const TRAY = TRAY_GROUPS.flatMap(([g]) => TRAY_GROUP[g].map((id) => ({ id, label: TRAY_LABEL[id] || title(id), group: g })).sort((a, b) => a.label.localeCompare(b.label)));
   const trayPicksHtml = (group, active) => TRAY.filter((x) => x.group === group).map((x) => `<button type="button" class="ds-tray-pick" data-tray="${esc(x.id)}" aria-pressed="${x.id === active}">${esc(x.label)}</button>`).join('');
   P.overview = () => {
     const prim = T.filter((t) => t.l === 'primitive').length, sem = T.filter((t) => t.l === 'semantic').length;
@@ -797,7 +823,7 @@
         </div>
         <p class="ds-hero-note">One stylesheet, one script and one data file. Copy <code>_core</code> into a page, or take the kit with the README inside it.</p>
       </div>
-      <div class="ds-stats">${[[n('component'), 'Components'], [n('foundation'), 'Foundations'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat" data-variant="plain"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
+      <div class="ds-stats">${[[n('component'), 'Components'], [G.pages.foundations.length, 'Foundations'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat" data-variant="plain"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
     </header>
     <section class="ds-tray" aria-labelledby="ds-tray-heading">
       <div class="ds-tray-bar">
@@ -843,7 +869,7 @@
     <div class="ds-feats">${features.map(([h, t]) => `<div class="ds-feat"><h3 class="atlas-type-h6">${esc(h)}</h3><p class="atlas-type-body-sm atlas-color-secondary">${esc(t)}</p></div>`).join('')}</div>
     <h2>How it is built</h2>
     <p class="ds-sec-sub">Each layer uses only the one before it, from raw values to your pages.</p>
-    <div class="ds-flow" role="list" aria-label="Layers, from raw values to pages">${(G.layers || []).map((l) => `<div class="ds-card" role="listitem"><p class="atlas-type-overline atlas-color-tertiary">${esc(l.name)}</p><p class="ds-big">${l.count === 'primitiveTokens' ? prim : l.count === 'semanticTokens' ? sem : l.count === 'component' ? n('component') : 'Yours'}</p><p class="atlas-type-caption atlas-color-secondary">${esc(l.source)}</p><p class="atlas-type-body-sm atlas-color-secondary">${esc(l.what)}</p></div>`).join(arrow)}</div>
+    <div class="ds-flow" role="list" aria-label="Layers, from raw values to pages">${(G.layers || []).map((l) => `<div class="ds-card" role="listitem"><p class="atlas-type-overline atlas-color-tertiary">${esc(l.name)}</p><p class="ds-big">${l.count === 'primitiveTokens' ? prim : l.count === 'semanticTokens' ? sem : l.count === 'component' ? n('component') : 'Yours'}</p><p class="atlas-type-caption atlas-color-secondary">${md(l.source)}</p><p class="atlas-type-body-sm atlas-color-secondary">${md(l.what)}</p></div>`).join(arrow)}</div>
     <h2>Start in two steps</h2>
     <p class="ds-sec-sub">From folder to page.</p>
     <ol class="ds-steps">
@@ -889,7 +915,7 @@
       </li>
     </ol>
     <p class="ds-sec-sub">The server offers ${(D.mcp ? D.mcp.tools.length : 0)} tools and ${(D.mcp ? D.mcp.prompts.length : 0)} prompts; the table lists what each tool returns.</p>
-    <div class="ds-tablewrap"><table class="atlas-table"><caption class="atlas-type-caption atlas-color-tertiary">Atlas MCP tools</caption><thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th></tr></thead><tbody>${(D.mcp ? D.mcp.tools : []).map((t) => `<tr><td><code>${esc(t.name)}</code></td><td>${esc(t.about)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="ds-tablewrap ds-scroll" role="region" aria-label="Atlas MCP tools" tabindex="0"><table class="atlas-table"><caption class="atlas-type-caption atlas-color-tertiary">Atlas MCP tools</caption><thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th></tr></thead><tbody>${(D.mcp ? D.mcp.tools : []).map((t) => `<tr><td><code>${esc(t.name)}</code></td><td>${esc(t.about)}</td></tr>`).join('')}</tbody></table></div>
     <p class="atlas-type-body-sm atlas-color-secondary">Prompts: ${(D.mcp ? D.mcp.prompts : []).map((p) => `<code>${esc(p.name)}</code>`).join(', ')}. Resources: the two ai/ documents, the component, rules and token lists and one resource per component contract.</p>`;
   };
   const classTable = (rows) => table(['Class', 'Attributes', 'What it does'], rows.map((u) => `<tr><td><code>${esc(u.classes)}</code></td><td>${esc(u.attributes)}</td><td>${esc(u.what)}</td></tr>`));
@@ -903,7 +929,7 @@
   };
   P.components = () => `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">Index</p><h1>Components</h1><p class="ds-lead">${md(INDEX_PAGES[1].lead)}</p></header>` +
     D.groups.map(([g, label]) => {
-      const list = S.filter((sx) => sx.group === g && sx.type === 'component');
+      const list = S.filter((sx) => sx.group === g && sx.type === 'component').sort((a, b) => title(a.name).localeCompare(title(b.name)));
       if (!list.length) return '';
       const lead = (sx) => { const d = String(sx.description || ''); const k = d.indexOf('. '); return esc(k > 0 ? d.slice(0, k + 1) : d); };
       return `<h2 class="atlas-type-h3">${esc(label)}</h2><div class="ds-links">${list.map((sx) => `<a href="#c/${sx.name}"><div class="ds-card"><h3 class="atlas-type-h6">${esc(title(sx.name))}</h3><p class="atlas-type-body-sm atlas-color-secondary">${lead(sx)}</p></div></a>`).join('')}</div>`;
@@ -984,7 +1010,7 @@
     const wc = {}; S.forEach((s) => ((s.a11y && s.a11y.wcag) || []).forEach((w) => (wc[w] = wc[w] || []).push(s.name)));
     const crit = Object.keys(wc).sort((a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
     return `${head('accessibility')}
-      <div class="ds-cols">${G.accessibility.map((a) => `<div class="ds-card"><p class="atlas-type-h6">${esc(a.title)}</p><p class="atlas-type-body-sm">${md(a.text)}</p></div>`).join('')}</div>
+      <div class="ds-cols">${G.accessibility.map((a) => `<div class="ds-card ds-a11y-card"><p class="atlas-type-h6">${esc(a.title)}</p><p class="atlas-type-body-sm ds-clamp3">${md(a.text)}</p><button type="button" class="ds-more" data-more aria-expanded="false" hidden>More</button></div>`).join('')}</div>
       <h2 class="atlas-type-h3">Contrast, measured live</h2><p>Read from the stylesheet as it is now, including the brand you picked. The build runs the same check and fails below the minimum.</p>
       ${table(['Foreground', 'Background', 'Sample', 'Light', 'Dark', 'Needs'], G.contrast.map((p) => `<tr><td>${tok(varOf(p.fg))}</td><td>${tok(varOf(p.bg))}</td><td><span data-theme="light">${p.min >= 4.5 ? `<span style="display:inline-block;padding:0 var(--atlas-density-space-px8);border-radius:var(--atlas-radius-small);background:var(${varOf(p.bg)});color:var(${varOf(p.fg)})">Aa</span>` : `<span aria-hidden="true" style="display:inline-block;inline-size:var(--atlas-size-icon-sm);block-size:var(--atlas-size-icon-xs);border-radius:var(--atlas-radius-small);background:var(${varOf(p.bg)});border:var(--atlas-border-emphasis) solid var(${varOf(p.fg)})"></span>`}</span></td><td>${cellR(ratio(rgb(val(p.fg, 'theme:light')), rgb(val(p.bg, 'theme:light'))), p.min)}</td><td>${cellR(ratio(rgb(val(p.fg, 'theme:dark')), rgb(val(p.bg, 'theme:dark'))), p.min)}</td><td>${p.min}:1</td></tr>`))}
       <h2 class="atlas-type-h3">WCAG 2.2 criteria by component</h2>
@@ -1128,11 +1154,25 @@
     if (exSel) exSel.addEventListener('change', () => { const v = Number(exSel.value); if (Number.isFinite(v)) { trayState.ex[trayState.id] = v; renderTray(); } });
     renderTray();
   };
+  const initMore = () => {
+    $main.querySelectorAll('.ds-a11y-card').forEach((card) => {
+      const p = card.querySelector('.ds-clamp3'), btn = card.querySelector('[data-more]');
+      if (!p || !btn) return;
+      btn.hidden = !(p.scrollHeight > p.clientHeight + 1);
+      if (btn.dataset.moreBound) return;
+      btn.dataset.moreBound = '1';
+      btn.addEventListener('click', () => {
+        const open = p.toggleAttribute('data-expanded');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'Less' : 'More';
+      });
+    });
+  };
   const afterPage = (id) => {
     const mg = G.motionGallery || {};
     if (id === 'foundations' && mg.examples && mg.examples.length) { fillEx(mg.examples); return; }
     const pg = PAGES.find((x) => x.id === id);
-    if (!pg || !pg.examples || !pg.examples.length) { if (window.Atlas && Atlas.init) Atlas.init($main); if (id === 'overview') initTray(); return; }
+    if (!pg || !pg.examples || !pg.examples.length) { if (window.Atlas && Atlas.init) Atlas.init($main); if (id === 'overview') initTray(); if (id === 'accessibility') { initMore(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(initMore); } return; }
     // Only a foundation page follows its examples with its own token (or class) table.
     const tokens = FOUND.some(([fid]) => fid === id) ? '<h2 class="atlas-type-h3">Tokens</h2>' : '';
     ($main.querySelector('.ds-page-head') || $main.querySelector('.ds-lead')).insertAdjacentHTML('afterend', `<h2 class="atlas-type-h3">Examples</h2>${exHtml(pg.examples)}${tokens}`);

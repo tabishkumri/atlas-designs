@@ -1,6 +1,6 @@
-# Atlas Design 3.19, full documentation
+# Atlas Design 3.20, full documentation
 
-# Atlas Design 3.19: Overview
+# Atlas Design 3.20: Overview
 
 What Atlas is and how it is built.
 
@@ -18,7 +18,7 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 304 primitive, 380 semantic and 936 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 116 components and 13 foundations (118 specifications), 304 primitive, 380 semantic and 936 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
 - **Tokens, one value each.** 304 primitive, 380 semantic and 936 component tokens across light, dark, high contrast, density and motion.
@@ -152,7 +152,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '3.19'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '3.20'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -179,7 +179,7 @@ Events are `atlas:<name>` on the component root or `document` (open, close, sele
 
 Every specification belongs to one group, and has one type. The JavaScript for newer components lives in the `Atlas.extended` namespace whatever their group.
 
-| Group | Id | Components | Foundations |
+| Group | Id | Components | Foundation specs |
 |---|---|---|---|
 | Forms | `forms` | 43 | 0 |
 | Overlays, feedback and navigation | `overlays` | 42 | 0 |
@@ -223,7 +223,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 3.19: Components
+# Atlas Design 3.20: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -303,7 +303,7 @@ Every controller emits Atlas events (`atlas:<name>`, `CustomEvent`, bubbling and
 
 Copy the markup, then change only text, values and ids. Every entry in `_core/atlas.data.js` has further examples, and `index.html` shows them live.
 
-Each specification has a **type**: `component` (a reusable UI element, 116) or `foundation` (styles for native HTML or layout primitives, 2: `text` and `layout`). A component names its **CSS section** in `_core/atlas.css` and its **JS enhancer** in `_core/atlas.js`. Every component has its own section, named after it (116 sections); the 2 foundations live in the Base and Layout primitives sections, so 116 + 2 = 116. Only interactive entries have a JavaScript enhancer: 73 of 116. The rest are CSS-only or native HTML by design.
+Each specification has a **type**: `component` (a reusable UI element, 116) or `foundation` (styles for native HTML or layout primitives, 2: `text` and `layout`). A component names its **CSS section** in `_core/atlas.css` and its **JS enhancer** in `_core/atlas.js`. Every component has its own section, named after it (116 sections); the 2 foundation specs live in the Base and Layout primitives sections, so 116 + 2 = 116. Only interactive entries have a JavaScript enhancer: 73 of 116. The rest are CSS-only or native HTML by design.
 
 ### Forms (43)
 
@@ -4121,10 +4121,10 @@ Sortable columns, numbers end-aligned:
         <tr><th scope="row"><bdi>Acme Trading Co.</bdi></th><td data-atlas-sort-value="2026-12-20"><time datetime="2026-12-20"><bdi>20/Dec/2026</bdi></time></td><td data-align="end" data-atlas-sort-value="1250"><bdi>1,250.00</bdi></td><td><span class="atlas-badge" data-tone="warning"><svg class="atlas-badge__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z"/></svg>Due soon</span></td></tr>
         <tr><th scope="row"><bdi>Birch &amp; Sons</bdi></th><td data-atlas-sort-value="2026-12-12"><time datetime="2026-12-12"><bdi>12/Dec/2026</bdi></time></td><td data-align="end" data-atlas-sort-value="980"><bdi>980.00</bdi></td><td><span class="atlas-badge" data-tone="danger"><svg class="atlas-badge__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z"/></svg>Overdue</span></td></tr>
         <tr><th scope="row"><bdi>Cedar Ltd.</bdi></th><td data-atlas-sort-value="2026-12-05"><time datetime="2026-12-05"><bdi>05/Dec/2026</bdi></time></td><td data-align="end" data-atlas-sort-value="4300"><bdi>4,300.00</bdi></td><td><span class="atlas-badge" data-tone="success"><svg class="atlas-badge__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z"/></svg>Paid</span></td></tr>
-        <tr><th scope="row"><bdi>Northwind Trading Co.</bdi></th><td data-atlas-sort-value="2026-12-03"><time datetime="2026-12-03"><bdi>03/Dec/2026</bdi></time></td><td data-align="end" data-atlas-sort-value="12875.5"><bdi>12,875.50</bdi></td><td><span class="atlas-badge" data-tone="success"><svg class="atlas-badge__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z"/></svg>Paid</span></td></tr>
         <tr><th scope="row"><bdi>Delta Logistics</bdi></th><td data-atlas-sort-value="2026-11-27"><time datetime="2026-11-27"><bdi>27/Nov/2026</bdi></time></td><td data-align="end" data-atlas-sort-value="7420"><bdi>7,420.00</bdi></td><td><span class="atlas-badge" data-tone="danger"><svg class="atlas-badge__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z"/></svg>Overdue</span></td></tr>
         <tr><th scope="row"><bdi>Evergreen Foods</bdi></th><td data-atlas-sort-value="2026-11-20"><time datetime="2026-11-20"><bdi>20/Nov/2026</bdi></time></td><td data-align="end" data-atlas-sort-value="615.75"><bdi>615.75</bdi></td><td><span class="atlas-badge" data-tone="success"><svg class="atlas-badge__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z"/></svg>Paid</span></td></tr>
         <tr><th scope="row"><bdi>Fjord Marine AS</bdi></th><td data-atlas-sort-value="2026-11-13"><time datetime="2026-11-13"><bdi>13/Nov/2026</bdi></time></td><td data-align="end" data-atlas-sort-value="23980"><bdi>23,980.00</bdi></td><td><span class="atlas-badge" data-tone="success"><svg class="atlas-badge__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z"/></svg>Paid</span></td></tr>
+        <tr><th scope="row"><bdi>Northwind Trading Co.</bdi></th><td data-atlas-sort-value="2026-12-03"><time datetime="2026-12-03"><bdi>03/Dec/2026</bdi></time></td><td data-align="end" data-atlas-sort-value="12875.5"><bdi>12,875.50</bdi></td><td><span class="atlas-badge" data-tone="success"><svg class="atlas-badge__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z"/></svg>Paid</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -4359,7 +4359,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 3.19: Tokens
+# Atlas Design 3.20: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -7548,7 +7548,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 3.19: Accessibility
+# Atlas Design 3.20: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7869,7 +7869,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 3.19: Governance
+# Atlas Design 3.20: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7877,7 +7877,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.19 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.20 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7945,7 +7945,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 3.19: Platforms
+# Atlas Design 3.20: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7953,7 +7953,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 3.19, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 3.20, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

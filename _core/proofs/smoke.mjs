@@ -534,7 +534,7 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
     const t = document.getElementById('ds-search-toggle').getBoundingClientRect();
     return { hidden: cs.visibility === 'hidden' || cs.display === 'none', navCentre: Math.round((nav.left + nav.right) / 2), mid: Math.round(window.innerWidth / 2), search: t.width >= 24 && t.height >= 24, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   });
-  if (!brand267.hidden || Math.abs(brand267.navCentre - brand267.mid) > 3 || !brand267.search || brand267.overflow > 0) { failures += 1; console.log('FAIL brand-overview-267: ' + JSON.stringify(brand267)); }
+  if (brand267.hidden || Math.abs(brand267.navCentre - brand267.mid) > 3 || !brand267.search || brand267.overflow > 0) { failures += 1; console.log('FAIL brand-overview-267: ' + JSON.stringify(brand267)); }
   await page.goto(`${base}#c/button`, { waitUntil: 'load' });
   await page.waitForTimeout(180);
   const brandComp = await page.evaluate(() => getComputedStyle(document.querySelector('header .ds-brand')).visibility);
@@ -903,7 +903,7 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   await page.waitForTimeout(240);
   const scale273 = await page.evaluate(() => {
     const sizes = {}; const bad = [];
-    const allowed = new Set([14, 16, 24, 52]);
+    const allowed = new Set([14, 16, 20, 24, 52]);
     for (const el of document.querySelectorAll('.ds-main *, header.ds-top *, .ds-hero *, .ds-foot *')) {
       if (['SCRIPT','STYLE','SVG','PATH'].includes(el.tagName)) continue;
       if (el.closest('.ds-preview, .ds-tray, .ds-codeblock, pre, code, dialog, [popover], select, option, .ds-brand')) continue;
@@ -916,7 +916,7 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
     const brand = document.querySelector('.ds-brand b');
     return { sizes, bad: bad.slice(0, 6), brand: brand ? getComputedStyle(brand).fontSize : '' };
   });
-  if (scale273.bad.length || scale273.brand !== '18px' || Object.keys(scale273.sizes).length > 4) { failures += 1; console.log('FAIL type-scale-273: ' + JSON.stringify(scale273)); }
+  if (scale273.bad.length || scale273.brand !== '18px' || Object.keys(scale273.sizes).length > 5) { failures += 1; console.log('FAIL type-scale-273: ' + JSON.stringify(scale273)); }
 }
 // 2.75: site chrome spacing sits on the 8-point grid (multiples of 4, sections on 8); no density-token steps left outside it.
 {
@@ -963,8 +963,8 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
       }, th);
       const clear = (v) => v === 'rgba(0, 0, 0, 0)' || v === 'transparent';
       const maxH = w === 1280 ? 88 : 148;
-      const minRadius = w < 640 ? 8 : 20;
-      if (!clear(r.bg) || r.bgImg !== 'none' || clear(r.navBg) || r.navBorder < 1 || r.navRadius < minRadius || r.navPad < 2 || clear(r.togBg) || r.togBorder < 1 || r.togRadius < 20 || clear(r.curBg) || r.h > maxH || r.vis !== 4 || r.overflow > 0) hdr278.push(w + '/' + th + ':' + JSON.stringify(r));
+      const minRadius = 8;
+      if (!clear(r.bg) || r.bgImg !== 'none' || clear(r.navBg) || r.navBorder < 1 || r.navRadius < minRadius || r.navPad < 2 || clear(r.togBg) || r.togBorder < 1 || r.togRadius < 8 || clear(r.curBg) || r.h > maxH || r.vis !== 4 || r.overflow > 0) hdr278.push(w + '/' + th + ':' + JSON.stringify(r));
     }
   }
   if (hdr278.length) { failures += 1; console.log('FAIL header-rollback-280: ' + hdr278.join(' | ')); }
@@ -1640,7 +1640,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
         const s = shots[route];
         const sameStyle = styleKeys.every((k) => s[k] === ref[k]);
         // At 390 the Overview wordmark is hidden (display none), so its header is one wordmark row shorter on phones; everywhere else the heights match.
-        const hOk = route === 'overview' ? (w === 390 ? s.h < ref.h : s.h === ref.h) : s.h === ref.h;
+        const hOk = s.h === ref.h; // 3.20: the wordmark shows on Overview at every width (G6), so heights match
         if (!clearC(s.bg) || s.bgImg !== 'none' || s.border !== '0px' || s.shadow !== 'none' || s.headBottom !== s.mainTop || !sameStyle || !hOk) blend.push(w + '/' + th + '/' + route + ':' + JSON.stringify(s));
       }
     }
@@ -1833,6 +1833,82 @@ await page.setViewportSize({ width: 1280, height: 900 });
   else if (marked[0].cur !== 'true') problems.push('aria-current value is ' + JSON.stringify(marked[0].cur) + ', expected "true"');
   else if (marked[0].bp !== 'xl') problems.push('active breakpoint at 1280 is ' + marked[0].bp + ', expected xl');
   if (problems.length) { failures += 1; console.log('FAIL layout-current-311: ' + problems.join(' | ')); }
+}
+
+// 3.20: the owner's 14 items: Foundations count matches the Foundations page, no raw backticks on Overview,
+// card descriptions clamp to 3 lines with 16px body and 20px titles, MCP tool names stay whole, step code
+// wraps instead of clipping, one control shape and fill, lighter tray and code bars, search ranks an exact
+// name first, components are alphabetical, the table example is client-sorted, the Overview wordmark shows,
+// and at 390 the header nav and tray controls keep to clean single rows.
+{
+  const problems = [];
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(320);
+  const ov = await page.evaluate(() => {
+    const stats = [...document.querySelectorAll('.ds-stats .atlas-stat')].map((el) => ({ label: el.querySelector('.atlas-stat__label').textContent.trim(), value: el.querySelector('.atlas-stat__value').textContent.trim() }));
+    const text = document.getElementById('ds-main').innerText;
+    const cards = [...document.querySelectorAll('.ds-links .ds-card')].slice(0, 40).map((c) => {
+      const p = c.querySelector('p'), h = c.querySelector('h2,h3');
+      const cs = p ? getComputedStyle(p) : null, hs = h ? getComputedStyle(h) : null;
+      return { clamp: cs ? String(cs.webkitLineClamp || cs.getPropertyValue('-webkit-line-clamp')) : '', font: cs ? cs.fontSize : '', lines: p ? Math.round(p.getBoundingClientRect().height / parseFloat(cs.lineHeight)) : 0, title: hs ? parseFloat(hs.fontSize) : 0 };
+    });
+    const toolCodes = [...document.querySelectorAll('.ds-tablewrap code')].map((c) => { const cs = getComputedStyle(c); const rg = document.createRange(); rg.selectNodeContents(c); return { text: c.textContent, wrap: cs.overflowWrap, lines: new Set([...rg.getClientRects()].map((r) => Math.round(r.top))).size }; });
+    const steps = [...document.querySelectorAll('.ds-step .ds-codeblock pre')].map((pre) => ({ clipped: pre.scrollWidth > pre.clientWidth + 1, wrapped: getComputedStyle(pre).whiteSpace }));
+    const feats = document.querySelector('.ds-feats').getBoundingClientRect().width;
+    const sections = [...document.querySelectorAll('.ds-steps, .ds-flow')].map((el) => Math.round(el.getBoundingClientRect().width));
+    const trayBorder = parseFloat(getComputedStyle(document.querySelector('.ds-tray')).borderTopWidth);
+    const pickBorder = parseFloat(getComputedStyle(document.querySelector('.ds-tray-pick')).borderTopWidth);
+    const selBg = getComputedStyle(document.querySelector('.ds-tray-pick[aria-pressed="true"]')).backgroundColor;
+    const brand = document.querySelector('header .ds-brand');
+    const bcs = getComputedStyle(brand), br = brand.getBoundingClientRect();
+    return { stats, backticks: /`/.test(text), cards, toolCodes, steps, feats: Math.round(feats), sections, trayBorder, pickBorder, selBg, brandShown: bcs.visibility !== 'hidden' && bcs.display !== 'none' && br.width > 0 };
+  });
+  const foundStat = ov.stats.find((s) => s.label === 'Foundations');
+  const wantFound = D.guides.pages.foundations.length;
+  if (!foundStat || foundStat.value !== String(wantFound)) problems.push('Foundations stat ' + JSON.stringify(foundStat) + ', expected ' + wantFound);
+  if (ov.backticks) problems.push('raw backtick on Overview');
+  await page.goto(base + '#components', { waitUntil: 'load' });
+  await page.waitForTimeout(260);
+  const cards320 = await page.evaluate(() => [...document.querySelectorAll('.ds-links .ds-card')].slice(0, 40).map((c) => {
+    const p = c.querySelector('p'), h = c.querySelector('h2,h3');
+    const cs = p ? getComputedStyle(p) : null, hs = h ? getComputedStyle(h) : null;
+    return { clamp: cs ? String(cs.webkitLineClamp || cs.getPropertyValue('-webkit-line-clamp')) : '', font: cs ? cs.fontSize : '', lines: p ? Math.round(p.getBoundingClientRect().height / parseFloat(cs.lineHeight)) : 0, title: hs ? parseFloat(hs.fontSize) : 0 };
+  }));
+  if (!cards320.length || cards320.some((c) => c.clamp !== '3' || c.font !== '16px' || c.lines > 3.2 || c.title !== 20)) problems.push('cards ' + JSON.stringify(cards320.slice(0, 4)));
+  if (!ov.toolCodes.length || ov.toolCodes.some((c) => c.wrap !== 'normal' || c.lines > 1)) problems.push('mcp tool names ' + JSON.stringify(ov.toolCodes.slice(0, 3)));
+  if (ov.steps.some((s) => s.clipped)) problems.push('clipped step code ' + JSON.stringify(ov.steps));
+  if (ov.sections.some((w) => Math.abs(w - ov.feats) > 2)) problems.push('section widths ' + JSON.stringify({ sections: ov.sections, feats: ov.feats }));
+  if (ov.trayBorder !== 0 || ov.pickBorder !== 0 || ov.selBg === 'rgba(0, 0, 0, 0)') problems.push('tray chrome ' + JSON.stringify({ trayBorder: ov.trayBorder, pickBorder: ov.pickBorder, selBg: ov.selBg }));
+  if (!ov.brandShown) problems.push('overview wordmark hidden');
+  await page.click('#ds-search-toggle');
+  await page.fill('#ds-filter', 'dialog');
+  await page.waitForTimeout(140);
+  const hits = await page.evaluate(() => [...document.querySelectorAll('#ds-search-body .ds-search-item span:first-child')].slice(0, 3).map((s) => s.textContent.trim()));
+  if (hits[0] !== 'Dialog' || hits[1] !== 'Alert dialog') problems.push('search dialog order ' + JSON.stringify(hits));
+  await page.keyboard.press('Escape');
+  await page.goto(base + '#components', { waitUntil: 'load' });
+  await page.waitForTimeout(260);
+  const comps = await page.evaluate(() => { const out = []; let cur = null; for (const el of document.querySelectorAll('#ds-main h2, #ds-main .ds-links')) { if (el.tagName === 'H2') { cur = { group: el.textContent.trim(), names: [] }; out.push(cur); } else if (cur) cur.names = [...el.querySelectorAll('.ds-card h3')].map((h) => h.textContent.trim()); } return out; });
+  const allComps = [].concat(...comps.map((g) => g.names));
+  if (!comps.length || allComps.length !== 116 || comps.some((g) => JSON.stringify(g.names) !== JSON.stringify([...g.names].sort((a, b) => a.localeCompare(b))))) problems.push('components order ' + JSON.stringify(comps.map((g) => g.names.slice(0, 3))));
+  await page.goto(base + '#c/table', { waitUntil: 'load' });
+  await page.waitForTimeout(260);
+  const tbl = await page.evaluate(() => { const t = document.querySelector('.ds-preview table'); const cap = t && t.querySelector('caption'); const rows = t ? [...t.querySelectorAll('tbody tr')].map((r) => r.querySelector('th').textContent.trim()) : []; return { cap: cap ? cap.textContent : '', rows }; });
+  if (!/sorted by client/i.test(tbl.cap) || JSON.stringify(tbl.rows) !== JSON.stringify([...tbl.rows].sort((a, b) => a.localeCompare(b)))) problems.push('table example 01 ' + JSON.stringify(tbl));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(320);
+  const narrow = await page.evaluate(() => {
+    const links = [...document.querySelectorAll('#ds-nav .ds-nav-link')].map((a) => a.getBoundingClientRect());
+    const groups = [...document.querySelectorAll('.ds-tray-group')].map((b) => b.getBoundingClientRect());
+    const dens = document.querySelector('.ds-tray-density').getBoundingClientRect();
+    const thm = document.querySelector('.ds-tray-theme[aria-label="Preview theme"]').getBoundingClientRect();
+    return { navOneRow: links.length === 4 && links.every((r) => Math.abs(r.top - links[0].top) <= 1), groupsOneRow: groups.length >= 5 && groups.every((r) => Math.abs(r.top - groups[0].top) <= 1), densityRow: dens.bottom <= thm.top + 1, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  if (!narrow.navOneRow) problems.push('390 nav wraps');
+  if (!narrow.groupsOneRow || !narrow.densityRow || narrow.overflow > 0) problems.push('390 tray ' + JSON.stringify(narrow));
+  if (problems.length) { failures += 1; console.log('FAIL site-320: ' + problems.join(' | ')); }
 }
 await browser.close();
 server.close();

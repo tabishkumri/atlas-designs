@@ -2,7 +2,7 @@
 
 A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mjs`: one stylesheet (`_core/atlas.css`), one script (`_core/atlas.js`) and one data file (`_core/atlas.data.js`). Live at https://atlas-designs.tabish-kumri.workers.dev.
 
-116 components and 2 foundations (118 specifications, 134 routes), 304 primitive, 380 semantic and 936 component tokens, 116 generated contracts, 460 documented contrast checks.
+116 components and 13 foundations (118 specifications, 134 routes), 304 primitive, 380 semantic and 936 component tokens, 116 generated contracts, 460 documented contrast checks.
 
 ## Layout
 
