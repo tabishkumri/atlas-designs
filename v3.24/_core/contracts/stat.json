@@ -1,0 +1,136 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "stat",
+  "version": "1.0.0",
+  "atlas": "3.24",
+  "status": "stable",
+  "description": "KPI with label, value and an optional delta that is always written out in words.",
+  "root": {
+    "selector": ".atlas-stat",
+    "el": [
+      "dl"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "plain"
+      ]
+    },
+    "data-trend": {
+      "attr": "data-trend",
+      "type": "enum",
+      "values": [
+        "up",
+        "down",
+        "flat"
+      ],
+      "default": "up"
+    },
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "success",
+        "danger",
+        "warning"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-stat",
+      "required": true
+    },
+    "label": {
+      "selector": ".atlas-stat__label",
+      "required": true
+    },
+    "value": {
+      "selector": ".atlas-stat__value",
+      "required": true
+    },
+    "delta": {
+      "selector": ".atlas-stat__delta",
+      "required": false
+    },
+    "icon": {
+      "selector": ".atlas-stat__delta-icon",
+      "required": false
+    },
+    "unit": {
+      "selector": ".atlas-stat__unit",
+      "required": false
+    }
+  },
+  "states": {
+    "none": {
+      "selector": "static: trend and tone are set by attributes, not by interaction"
+    },
+    "variant": {
+      "selector": "data-variant plain drops the card outline, fill and padding"
+    },
+    "tone": {
+      "selector": "data-tone success, danger or warning colours the delta icon; the words carry the meaning"
+    },
+    "trend": {
+      "selector": "data-trend up, down or flat turns the delta icon; the text beside it states the change"
+    }
+  },
+  "a11y": {
+    "role": "Description list KPI",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "None",
+        "action": "Not interactive, focus passes through. The value and the delta are text"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.3",
+      "1.4.11"
+    ],
+    "minTarget": "n/a, not interactive",
+    "notes": [
+      "Delta text carries direction (\"Up 4%\"); icon tone is 3:1 tested",
+      "Tone expresses good/bad, trend expresses direction",
+      "Exposed to machines: data-value with data-currency or data-unit on the value; data-trend and data-tone on the delta."
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-stat-root-bg",
+    "--atlas-component-stat-root-border",
+    "--atlas-component-stat-label-text",
+    "--atlas-component-stat-value-text",
+    "--atlas-component-stat-icon-success",
+    "--atlas-component-stat-icon-danger",
+    "--atlas-component-stat-icon-warning"
+  ],
+  "ai": {
+    "usageHints": [
+      "Source order: dt, dd value, dd delta",
+      "data-tone is meaning, data-trend is direction",
+      "Machine contract: the value is text in the <dd> and repeated in data-value on the same element (a plain number, no grouping), with data-currency for an ISO 4217 currency or data-unit for any other unit; the delta keeps data-trend and data-tone."
+    ],
+    "whenToUse": "Headline metrics.",
+    "whenNotToUse": "Time series: chart-frame.",
+    "commonMistakes": [
+      "Delta without text"
+    ]
+  },
+  "examples": [
+    {
+      "title": "KPI with a textual delta (the arrow never carries the meaning alone)",
+      "html": "<dl class=\"atlas-stat\">\n      <dt class=\"atlas-stat__label\">Monthly revenue</dt>\n      <dd class=\"atlas-stat__value\" data-value=\"48200\" data-currency=\"USD\"><bdi>48,200</bdi> <span class=\"atlas-stat__unit\">USD</span></dd>\n      <dd class=\"atlas-stat__delta\" data-trend=\"up\" data-tone=\"success\"><svg class=\"atlas-stat__delta-icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 3l5 6H3zM7 9h2v4H7z\"/></svg><span>Up 4.2% vs last month</span></dd>\n    </dl>"
+    }
+  ]
+}

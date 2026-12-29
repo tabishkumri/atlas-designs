@@ -1,7 +1,7 @@
 {
   "name": "atlas-design",
   "title": "Atlas Design MCP server",
-  "version": "3.23",
+  "version": "3.24",
   "description": "A Model Context Protocol server (stdio, zero dependencies) that lets AI tools and agents read and use Atlas Design: components, tokens, contracts, examples, do's and don'ts, usage rules, HTML validation and a page scaffolder that returns contract-valid markup.",
   "protocol": "Model Context Protocol",
   "protocolVersions": [
@@ -41,5 +41,13 @@
   "prompts": [
     "use_atlas",
     "atlas_component_reference"
-  ]
+  ],
+  "http": {
+    "url": "https://atlas-designs.tabish-kumri.workers.dev/mcp",
+    "transport": "streamable-http",
+    "stateless": true,
+    "protocol": "Model Context Protocol",
+    "entry": "_core/mcp/worker.mjs",
+    "config": "wrangler.jsonc"
+  }
 }

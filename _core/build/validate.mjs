@@ -101,16 +101,25 @@ export async function loadContracts(dir) {
   const fs = await import('node:fs');
   const path = await import('node:path');
   const contracts = {};
-  for (const name of fs.readdirSync(dir)) {
-    if (!name.endsWith('.json') || name === 'schema.json' || name === 'index.json') continue;
-    const full = path.join(dir, name);
-    if (!fs.statSync(full).isFile()) continue;
-    const doc = JSON.parse(fs.readFileSync(full, 'utf8'));
-    if (doc.$contract !== 'atlas.component/1') continue;
+  const accept = (name, raw) => {
+    if (!name.endsWith('.json') || name === 'schema.json' || name === 'index.json') return;
+    const doc = JSON.parse(raw);
+    if (doc.$contract !== 'atlas.component/1') return;
     for (const field of ['name', 'version', 'root', 'props', 'slots', 'states', 'a11y', 'events']) {
       if (doc[field] === undefined) throw new Error(`${name}: missing ${field}`);
     }
     contracts[doc.name] = doc;
+  };
+  // A Map of file name -> text (the hosted worker reads the contracts from its asset binding) or a folder on disk.
+  if (dir && typeof dir !== 'string' && typeof dir.entries === 'function' && typeof dir.get === 'function') {
+    for (const [name, raw] of dir) accept(name, raw);
+    return contracts;
+  }
+  for (const name of fs.readdirSync(dir)) {
+    if (!name.endsWith('.json') || name === 'schema.json' || name === 'index.json') continue;
+    const full = path.join(dir, name);
+    if (!fs.statSync(full).isFile()) continue;
+    accept(name, fs.readFileSync(full, 'utf8'));
   }
   return contracts;
 }

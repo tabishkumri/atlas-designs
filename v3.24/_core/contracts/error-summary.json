@@ -1,0 +1,140 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "error-summary",
+  "version": "1.0.0",
+  "atlas": "3.24",
+  "status": "stable",
+  "description": "Region at the top of a form that lists every error as a link to its field.",
+  "root": {
+    "selector": ".atlas-error-summary",
+    "el": [
+      "section"
+    ]
+  },
+  "props": {
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    },
+    "data-atlas-form": {
+      "attr": "data-atlas-form",
+      "type": "string"
+    },
+    "data-atlas-label-title-one": {
+      "attr": "data-atlas-label-title-one",
+      "type": "string"
+    },
+    "data-atlas-label-title-other": {
+      "attr": "data-atlas-label-title-other",
+      "type": "string"
+    },
+    "data-form": {
+      "attr": "data-form",
+      "type": "string",
+      "deprecated": true
+    },
+    "data-label-title-one": {
+      "attr": "data-label-title-one",
+      "type": "string",
+      "deprecated": true
+    },
+    "data-label-title-other": {
+      "attr": "data-label-title-other",
+      "type": "string",
+      "deprecated": true
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-error-summary",
+      "required": true,
+      "el": [
+        "section"
+      ]
+    },
+    "title": {
+      "selector": ".atlas-error-summary__title",
+      "required": true,
+      "el": [
+        "h2"
+      ]
+    },
+    "list": {
+      "selector": ".atlas-error-summary__list",
+      "required": true,
+      "el": [
+        "ul"
+      ]
+    },
+    "link": {
+      "selector": ".atlas-error-summary__link",
+      "required": false,
+      "el": [
+        "a"
+      ]
+    }
+  },
+  "states": {
+    "hidden": {
+      "selector": "[hidden]"
+    }
+  },
+  "a11y": {
+    "role": "Error summary region",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter",
+        "action": "Follow link, focus the field"
+      },
+      {
+        "keys": "Tab",
+        "action": "Move between the error links"
+      }
+    ],
+    "wcag": [
+      "2.1.1",
+      "2.4.3",
+      "3.3.1",
+      "3.3.3",
+      "4.1.3"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Heading gets focus on submit failure; no role=alert needed.",
+      "Each link moves focus to the field."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:invalid",
+      "detail": "{count, items: [{id, label, message}]}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-error-summary-root-bg",
+    "--atlas-component-error-summary-root-text",
+    "--atlas-component-error-summary-root-border"
+  ],
+  "ai": {
+    "usageHints": [
+      "data-atlas-form validates on submit and fills the list",
+      "Server-rendered lists work without JS",
+      "Each control sits in an .atlas-field with a .atlas-field__error line; the message lands there and the field gets aria-describedby and aria-invalid",
+      "data-atlas-label-title-one and data-atlas-label-title-other replace the generated heading; use {n} for the count"
+    ],
+    "whenToUse": "Forms with more than one error.",
+    "whenNotToUse": "Single inline error (field)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<section class=\"atlas-error-summary\" aria-labelledby=\"es-t\" data-atlas-form=\"signup\" hidden>\n  <h2 class=\"atlas-error-summary__title\" id=\"es-t\"></h2>\n  <ul class=\"atlas-error-summary__list\"></ul>\n</section>"
+    }
+  ]
+}
