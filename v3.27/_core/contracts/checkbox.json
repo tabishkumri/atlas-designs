@@ -1,0 +1,162 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "checkbox",
+  "version": "1.0.0",
+  "atlas": "3.27",
+  "status": "stable",
+  "description": "Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg) that follow density, a 1px outline matching the text field, indeterminate and select-all.",
+  "root": {
+    "selector": ".atlas-checkbox",
+    "el": [
+      "label"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-atlas-indeterminate": {
+      "attr": "data-atlas-indeterminate",
+      "type": "boolean"
+    },
+    "data-atlas-all": {
+      "attr": "data-atlas-all",
+      "type": "boolean"
+    },
+    "data-indeterminate": {
+      "attr": "data-indeterminate",
+      "type": "string",
+      "deprecated": true
+    },
+    "data-all": {
+      "attr": "data-all",
+      "type": "string",
+      "deprecated": true
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-checkbox",
+      "required": true,
+      "el": [
+        "label"
+      ]
+    },
+    "input": {
+      "selector": ".atlas-checkbox__input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    },
+    "label": {
+      "selector": ".atlas-checkbox__label",
+      "required": true,
+      "el": [
+        "span"
+      ]
+    },
+    "hint": {
+      "selector": ".atlas-checkbox__hint",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "description": {
+      "selector": ".atlas-checkbox__description",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "checked": {
+      "selector": ":checked"
+    },
+    "indeterminate": {
+      "selector": ":indeterminate"
+    },
+    "invalid": {
+      "selector": "[aria-invalid=\"true\"], :user-invalid"
+    },
+    "disabled": {
+      "selector": ":disabled"
+    },
+    "hover": {
+      "selector": "[.atlas-checkbox:hover .atlas-checkbox__input]"
+    },
+    "focus": {
+      "selector": "[.atlas-checkbox__input:focus-visible]"
+    }
+  },
+  "a11y": {
+    "role": "checkbox",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Space",
+        "action": "Toggle"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.11",
+      "2.1.1",
+      "2.5.8",
+      "3.3.2",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Group related boxes in fieldset + legend.",
+      "Mixed state is a dash glyph.",
+      "A long consent or statement label puts its explanatory sentence in .atlas-checkbox__description inside the label, so the whole statement is clicked and read as the control name."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{value, source} (select-all)"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-checkbox-control-bg",
+    "--atlas-component-checkbox-control-border",
+    "--atlas-component-checkbox-control-invalid",
+    "--atlas-component-checkbox-control-checked-bg",
+    "--atlas-component-checkbox-control-check"
+  ],
+  "ai": {
+    "usageHints": [
+      "data-atlas-indeterminate sets the mixed state",
+      "data-atlas-scope on a wrapping element bounds the data-atlas-all select-all group; without it the nearest form or fieldset is the scope",
+      "data-atlas-all=\"selector\" makes a select-all parent",
+      "Use __description inside __label for a consent or statement that runs to two lines; __hint is the short helper line below it",
+      "Choosing (How should they choose?): Can they pick several from a short list? → Checkboxes (<label class=\"atlas-checkbox\"><input class=\"atlas-checkbox__input\" type=\"checkbox\">)."
+    ],
+    "whenToUse": "Pick any of several; consent.",
+    "whenNotToUse": "Settings that apply immediately.",
+    "commonMistakes": [
+      "Putting a long consent statement in __label with no __description"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<label class=\"atlas-checkbox\">\n  <input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"terms\">\n  <span class=\"atlas-checkbox__label\">I accept the terms</span>\n</label>"
+    }
+  ]
+}

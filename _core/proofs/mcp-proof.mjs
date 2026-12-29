@@ -284,6 +284,19 @@ try {
   ok(gSearchCls.results[0] && gSearchCls.results[0].id === 'dialog', 'atlas_search finds a component by its CSS class name', JSON.stringify(gSearchCls.results.slice(0, 2)));
   const gSearchCls2 = textOf(await callTool('atlas_search', { query: 'atlas-button__icon', limit: 5 }));
   ok(gSearchCls2.results[0] && gSearchCls2.results[0].kind === 'component' && gSearchCls2.results[0].id === 'button' && /belongs to the button component/.test(gSearchCls2.hint || ''), 'atlas_search ranks a component first for its CSS class name with a hint', JSON.stringify(gSearchCls2.results.slice(0, 2)));
+  // 3.27: a CSS class lookup returns strong matches only, the owning component first, 10 by default with limit for more
+  const cBtn = textOf(await callTool('atlas_search', { query: 'atlas-button' }));
+  ok(cBtn.results[0] && cBtn.results[0].kind === 'component' && cBtn.results[0].id === 'button', 'atlas_search atlas-button puts the owning component first', JSON.stringify(cBtn.results.slice(0, 2)));
+  ok(cBtn.total === cBtn.results.length && cBtn.total <= 10, 'atlas_search atlas-button returns strong matches only (10 or fewer, no token flood)', `total ${cBtn.total}, rows ${cBtn.results.length}`);
+  ok(cBtn.results.every((r) => r.kind === 'component' && Array.isArray(r.matchedClasses) && r.matchedClasses.includes('atlas-button')), 'atlas_search class results are components that own the class', JSON.stringify(cBtn.results.map((r) => r.id)));
+  const cBtnMore = textOf(await callTool('atlas_search', { query: 'atlas-button', limit: 50 }));
+  ok(cBtnMore.results.length === cBtn.total && cBtnMore.total === cBtn.total, 'atlas_search class query accepts limit for more results', `${cBtnMore.results.length} vs ${cBtn.total}`);
+  const cTitle = textOf(await callTool('atlas_search', { query: 'atlas-dialog__title' }));
+  ok(cTitle.total === 1 && cTitle.results[0] && cTitle.results[0].id === 'dialog', 'atlas_search atlas-dialog__title is one strong match (dialog)', JSON.stringify({ total: cTitle.total, top: cTitle.results[0] && cTitle.results[0].id }));
+  const cShort = textOf(await callTool('atlas_search', { query: 'dialog__title' }));
+  ok(cShort.total === 1 && cShort.results[0] && cShort.results[0].id === 'dialog', 'atlas_search accepts a class name without the atlas- prefix', JSON.stringify({ total: cShort.total, top: cShort.results[0] && cShort.results[0].id }));
+  const cBad = textOf(await callTool('atlas_search', { query: 'atlas-zzz' }));
+  ok(cBad.total === 0 && /No Atlas CSS class named atlas-zzz/.test(cBad.hint || ''), 'atlas_search an unknown atlas-* class does not flood every token and says so', JSON.stringify({ total: cBad.total, hint: cBad.hint }));
   // 4. resources and prompts
   const rl = await request('resources/list');
   const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);

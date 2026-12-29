@@ -140,7 +140,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'atlas_search',
-    description: 'Search Atlas Design components, tokens, rules and guides by words or a plain question ("how do I install atlas", "show a sidebar"). Ignores filler words and generic verbs, matches whole words and their prefixes (including component CSS class names such as atlas-dialog__title), corrects a misspelled word to the closest component or page name (buton, datpicker), expands common aliases (a11y, dropdown, modal, sidebar, dark mode, accessible, script tag, install) and ranks name matches first. Returns ranked matches with the tool to call next, a group row (kind "group") when a word names a component group, and a hint when the question is about getting started, counts, tokens, page building, names a component group, or has no matches.',
+    description: 'Search Atlas Design components, tokens, rules and guides by words or a plain question ("how do I install atlas", "show a sidebar"). Ignores filler words and generic verbs, matches whole words and their prefixes, corrects a misspelled word to the closest component or page name (buton, datpicker), expands common aliases (a11y, dropdown, modal, sidebar, dark mode, accessible, script tag, install) and ranks name matches first. A CSS class name (atlas-dialog__title) is looked up as a class: the owning component ranks first and only strong matches come back (components owning the class or another class with the same base), 10 by default, pass limit for more. Returns ranked matches with the tool to call next, a group row (kind "group") when a word names a component group, and a hint when the question is about getting started, counts, tokens, page building, names a component group, or has no matches.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -618,13 +618,78 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     };
   }
 
+  // Class-name lookup: strong matches only. A component matches when it owns a queried class (exact)
+  // or another class with the same base (atlas-button--primary for atlas-button); its own prefix ranks first.
+  function classMatches(known) {
+    const bases = new Set(known.map((c) => c.replace(/(__|--).*$/, '')));
+    const byComp = new Map();
+    for (const [cls, owners] of classOwner) {
+      const exact = known.includes(cls);
+      if (!exact && !bases.has(cls.replace(/(__|--).*$/, ''))) continue;
+      for (const comp of owners) {
+        let m = byComp.get(comp);
+        if (!m) { m = { comp, exact: 0, strong: 0, own: 0, classes: [] }; byComp.set(comp, m); }
+        if (exact) {
+          m.exact += 1;
+          m.classes.push(cls);
+          if (cls === 'atlas-' + comp || cls.startsWith('atlas-' + comp + '__') || cls.startsWith('atlas-' + comp + '--')) m.own += 1;
+        } else m.strong += 1;
+      }
+    }
+    return [...byComp.values()].map((m) => ({
+      ...m,
+      score: 100 + (m.own ? 20 : 0) + m.exact * 4 + Math.min(m.strong, 6),
+      classes: m.classes.sort((a, b) => (Number(b === 'atlas-' + m.comp) - Number(a === 'atlas-' + m.comp)) || a.length - b.length || a.localeCompare(b)),
+    })).sort((a, b) => b.score - a.score || a.comp.localeCompare(b.comp));
+  }
+
   const STARTER_HINT = 'To add Atlas to a project: link _core/atlas.css and _core/brands.css and load _core/atlas.js in <head> (no defer), then call atlas_info for the asset URLs and workflow, or atlas_scaffold_page({ components: [...] }) for a complete page.';
+  function classSearch(query, kind, limit, knownClassWords) {
+    const matches = classMatches(knownClassWords);
+    const rows = matches.slice(0, limit).map((m) => {
+      const s = specsByName.get(m.comp);
+      return {
+        kind: 'component', id: m.comp, title: titleCase(m.comp),
+        description: cut((s && s.description) || '', 260),
+        route: `${SITE_URL}/#c/${m.comp}`, score: m.score,
+        matchedClasses: m.classes.slice(0, 8),
+        next: `atlas_get_component({ name: "${m.comp}" })`,
+      };
+    });
+    const out = { query, kind, total: matches.length, results: rows };
+    const top = rows[0];
+    if (top) {
+      out.hint = `The CSS class ${knownClassWords[0]} belongs to the ${top.id} component: call atlas_get_component({ name: "${top.id}" }) for its classes, examples and contract.`;
+      if (matches.length > rows.length) out.hint += ` ${matches.length} strong matches in all; pass limit to see the rest.`;
+    } else {
+      out.hint = `No component owns the CSS class ${knownClassWords[0]}. Call atlas_list_components for every component or atlas_search with a component name.`;
+    }
+    return out;
+  }
+
   function search(args) {
     const query = String(args.query || '').trim().toLowerCase();
     if (!query) throw new McpToolError('query is required');
     const kind = args.kind || 'all';
     const limit = Math.min(100, Math.max(1, Number(args.limit) || 20));
-    const phrase = query.replace(/[^a-z0-9]+/g, ' ').trim();
+    const limitGiven = args.limit !== undefined && args.limit !== null;
+    // A CSS class name (atlas-dialog__title, or dialog__title / button--primary) is a class lookup:
+    // strong matches only, the owning component first, 10 unless limit is given.
+    const classWords = kind === 'all' || kind === 'component'
+      ? [...new Set(query.split(/[^a-z0-9_-]+/)
+        .filter((w) => /^atlas-[a-z0-9]/.test(w) || (/^[a-z0-9-]+(__|--)[a-z0-9_-]+$/.test(w) && classOwner.has('atlas-' + w)))
+        .map((w) => (w.startsWith('atlas-') ? w : 'atlas-' + w)))]
+      : [];
+    const knownClassWords = classWords.filter((w) => classOwner.has(w));
+    const unknownClassWords = classWords.filter((w) => !classOwner.has(w));
+    if (knownClassWords.length) return classSearch(query, kind, limitGiven ? limit : Math.min(limit, 10), knownClassWords);
+    let searchQuery = query;
+    for (const w of unknownClassWords) {
+      const rest = w.slice(6);
+      if (rest) searchQuery = searchQuery.split(w).join(rest); else searchQuery = searchQuery.split(w).join(' ');
+    }
+    const phrase = (searchQuery.trim() ? searchQuery : query).replace(/[^a-z0-9]+/g, ' ').trim();
+    if (!phrase) return { query, kind, total: 0, results: [], hint: 'No matches. Call atlas_info for the overview and assets, atlas_list_components for every component, or atlas_get_rules for the rules and workflow.' };
     const rawWords = phrase.split(/\s+/).filter(Boolean);
     const contentWords = rawWords.filter((w) => !STOPWORDS.has(w));
     const words0 = contentWords.length ? contentWords : rawWords;
@@ -723,11 +788,15 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     else if (infoAsk) out.hint = 'Call atlas_info for the version, counts, asset paths, tool list and workflow; atlas_list_components lists every component.';
     else if (doDontAsk) out.hint = "Every component spec carries do and don't guidance: call atlas_get_component({ name }) and read its doDont fields.";
     else if (classHits.length) out.hint = `The CSS class ${classHits[0].cls} belongs to the ${classHits[0].owners[0]} component: call atlas_get_component({ name: "${classHits[0].owners[0]}" }) for its classes, examples and contract.`;
+    else if (unknownClassWords.length) out.hint = `No Atlas CSS class named ${unknownClassWords[0]}; searched "${phrase}" instead. Class names are atlas-<component> (atlas-button) or atlas-<component>__<part> (atlas-dialog__title); call atlas_list_components for every component.`;
     else if (corrections.length) out.hint = `No exact match for ${corrections.join(', ')}: searched the closest Atlas name instead. Call atlas_list_components for every exact component name.`;
     else if (!scored.length) {
       const phraseSlug = phrase.replace(/\s+/g, '-');
       const near = D.specs.map((s) => s.name).filter((n) => nearWord(phraseSlug, n) || nearWord(squash(phrase), squash(n))).slice(0, 5);
-      out.hint = 'No matches. ' + (near.length ? `Did you mean: ${near.join(', ')}? ` : '') + 'Call atlas_info for the overview and assets, atlas_list_components for every component, or atlas_get_rules for the rules and workflow.';
+      const clsNear = unknownClassWords.length
+        ? [...classOwner.keys()].map((c) => ({ c, d: editDistance(squash(c), squash(unknownClassWords[0])) })).filter((x) => x.d <= 5).sort((a, b) => a.d - b.d || a.c.localeCompare(b.c)).slice(0, 5).map((x) => x.c)
+        : [];
+      out.hint = 'No matches. ' + (near.length ? `Did you mean: ${near.join(', ')}? ` : '') + (clsNear.length ? `Closest CSS classes: ${clsNear.join(', ')}. ` : '') + 'Call atlas_info for the overview and assets, atlas_list_components for every component, or atlas_get_rules for the rules and workflow.';
     }
     return out;
   }

@@ -7,8 +7,14 @@
  * averages 4x4 pixel blocks first so platform font antialiasing does not raise false alarms, then
  * fails a route whose blocks differ beyond the threshold. Baselines are updated only with --update.
  *
- *   node _core/proofs/visual.mjs                 # compare against visual-baselines/
- *   node _core/proofs/visual.mjs --update        # rewrite the baselines
+ * Full-page checks: a second set captures the WHOLE page (Home, Components, Foundations and one
+ * component page: button) at desktop and mobile, light and dark, saved in visual-baselines/full/,
+ * so whole-page layout, page length and content far below the fold are compared too.
+ *
+ *   node _core/proofs/visual.mjs                 # compare first screen and full page against visual-baselines/
+ *   node _core/proofs/visual.mjs --update        # rewrite the baselines (first screen and full page)
+ *   node _core/proofs/visual.mjs --full          # only the full-page checks
+ *   node _core/proofs/visual.mjs --full --update # rewrite only the full-page baselines
  *   node _core/proofs/visual.mjs --browser chromium --routes button,card
  *   node _core/proofs/visual.mjs --threshold 0.02
  *
@@ -27,6 +33,7 @@ const specNames = new Set(D.specs.map((s) => s.name));
 
 const PAGE_ROUTES = ['overview', 'foundations', 'components', 'accessibility'];
 const KEY_ROUTES = [...D.specs.filter((s) => s.type === 'component').map((s) => s.name), ...PAGE_ROUTES];
+const FULL_ROUTES = ['overview', 'components', 'foundations', 'button'];
 const VIEWS = [
   { key: '1280-light', width: 1280, height: 640, theme: 'light' },
   { key: '1280-dark', width: 1280, height: 640, theme: 'dark' },
@@ -36,10 +43,12 @@ const VIEWS = [
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : def; };
 const browserName = ['chromium', 'firefox', 'webkit'].includes(arg('--browser', 'chromium')) ? arg('--browser', 'chromium') : 'chromium';
 const update = process.argv.includes('--update');
+const fullOnly = process.argv.includes('--full');
 const threshold = Number(arg('--threshold', '0.02'));
 const routesArg = arg('--routes', null);
-const chosen = routesArg ? routesArg.split(',').map((s) => s.trim()).filter(Boolean) : KEY_ROUTES;
+const chosen = routesArg ? routesArg.split(',').map((s) => s.trim()).filter(Boolean) : (fullOnly ? FULL_ROUTES : KEY_ROUTES);
 for (const r of chosen) if (!PAGE_ROUTES.includes(r) && !specNames.has(r)) { console.error(`Unknown route: ${r}`); process.exit(1); }
+const fullChosen = chosen.filter((r) => FULL_ROUTES.includes(r));
 const hashFor = (r) => (PAGE_ROUTES.includes(r) ? `#${r}` : `#c/${r}`);
 
 const TYPES = {
@@ -149,7 +158,8 @@ function comparePng(aBuf, bBuf, block = 4) {
 }
 
 const dir = path.join(root, 'visual-baselines');
-if (update) fs.mkdirSync(dir, { recursive: true });
+const fullDir = path.join(dir, 'full');
+if (update) { fs.mkdirSync(dir, { recursive: true }); fs.mkdirSync(fullDir, { recursive: true }); }
 // Headless Chromium's GPU helper process can exit on macOS (exit code 5) and take the browser down on the first
 // navigation; --in-process-gpu keeps the GPU in the browser process, which avoids it.
 let browser;
@@ -157,9 +167,10 @@ if (browserName === 'chromium') browser = await playwright.chromium.launch({ arg
 else browser = await playwright[browserName].launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 640 }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
 const page = await ctx.newPage();
-const jobs = chosen.flatMap((route) => VIEWS.map((view) => ({ route, ...view, name: route + '-' + view.key })));
+const jobs = fullOnly ? [] : chosen.flatMap((route) => VIEWS.map((view) => ({ route, ...view, name: route + '-' + view.key })));
+const fullJobs = fullChosen.flatMap((route) => VIEWS.map((view) => ({ route, ...view, name: route + '-' + view.key })));
 const failures = [];
-for (const route of chosen) {
+for (const route of fullOnly ? [] : chosen) {
   await page.setViewportSize({ width: 1280, height: 640 });
   await page.goto(`${base}${hashFor(route)}`, { waitUntil: 'load' });
   await page.waitForTimeout(150);
@@ -180,16 +191,41 @@ for (const route of chosen) {
     else console.log(`ok ${name} (${(res.mismatch * 100).toFixed(2)}% diff)`);
   }
 }
+// Full-page checks: the whole page, below the fold included (Home, Components, Foundations, button page).
+for (const route of fullChosen) {
+  await page.setViewportSize({ width: 1280, height: 640 });
+  // Fresh document per route: a hash-only goto is a same-document navigation that keeps the previous route's JS state.
+  await page.goto('about:blank');
+  await page.goto(`${base}${hashFor(route)}`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  await page.evaluate(() => document.fonts && document.fonts.ready);
+  await page.waitForTimeout(120);
+  for (const view of VIEWS) {
+    await page.setViewportSize({ width: view.width, height: view.height });
+    await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), view.theme);
+    await page.waitForTimeout(view.width === 390 ? 120 : 80);
+    const shot = await page.screenshot({ type: 'png', animations: 'disabled', caret: 'hide', fullPage: true });
+    const name = 'full/' + route + '-' + view.key;
+    const file = path.join(fullDir, route + '-' + view.key + '.png');
+    if (update) { fs.writeFileSync(file, shot); continue; }
+    if (!fs.existsSync(file)) { failures.push(`${name}: missing baseline visual-baselines/${name}.png (run node _core/proofs/visual.mjs --full --update)`); continue; }
+    const res = comparePng(shot, fs.readFileSync(file));
+    if (res.sizeDiff) failures.push(`${name}: full-page screenshot size differs from baseline`);
+    else if (res.mismatch > threshold) failures.push(`${name}: ${(res.mismatch * 100).toFixed(2)}% of blocks differ (${res.diff}/${res.blocks}), threshold ${(threshold * 100).toFixed(2)}%`);
+    else console.log(`ok ${name} (${(res.mismatch * 100).toFixed(2)}% diff)`);
+  }
+}
 await browser.close();
 server.close();
 if (update) {
-  if (!routesArg) { const keep = new Set(jobs.map((j) => j.name + '.png')); for (const f of fs.readdirSync(dir)) if (f.endsWith('.png') && !keep.has(f)) fs.unlinkSync(path.join(dir, f)); }
-  console.log(`\nWrote ${jobs.length} baseline(s) to visual-baselines/.`);
+  if (!routesArg && !fullOnly) { const keep = new Set(jobs.map((j) => j.name + '.png')); for (const f of fs.readdirSync(dir)) if (f.endsWith('.png') && !keep.has(f)) fs.unlinkSync(path.join(dir, f)); }
+  if (!routesArg) { const keepFull = new Set(fullJobs.map((j) => j.name + '.png')); for (const f of fs.readdirSync(fullDir)) if (f.endsWith('.png') && !keepFull.has(f)) fs.unlinkSync(path.join(fullDir, f)); }
+  console.log(`\nWrote ${jobs.length} first-screen and ${fullJobs.length} full-page baseline(s) to visual-baselines/.`);
   process.exit(0);
 }
 if (failures.length) {
   for (const f of failures) console.log(`FAIL ${f}`);
-  console.log(`\n${failures.length} of ${jobs.length} route(s) differ from the visual baseline.`);
+  console.log(`\n${failures.length} of ${jobs.length + fullJobs.length} screenshot(s) differ from their visual baseline.`);
   process.exit(1);
 }
-console.log(`\n${jobs.length} baselines match their visual baselines.`);
+console.log(`\n${jobs.length} first-screen and ${fullJobs.length} full-page baselines match their visual baselines.`);

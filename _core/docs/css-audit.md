@@ -1,4 +1,6 @@
-# Atlas Design 3.25 CSS3 audit
+# Atlas Design 3.27 CSS3 audit
+
+**3.27:** no component CSS or token change: the MCP server search returns strong matches for CSS class queries, and the visual proof adds full-page screenshot baselines (Home, Components, Foundations, button) at desktop and mobile, light and dark.
 
 **3.25:** site-only changes in index.html: token table codes stay on one line, and at 640px and under long tables collapse to their first 6 rows behind a Show all button with tighter row padding. No component CSS or token change.
 

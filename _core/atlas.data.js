@@ -38471,6 +38471,11 @@ window.ATLAS_DATA = {
    "version": "3.25",
    "date": "2026-12-29",
    "summary": "Atlas Design 3.25: owner review fixes V12-V17 on the static deploy (number 3.24 skipped). V12 Quick start shows the real version in its pinned URL note. V13 the Live components preview follows the site theme (dark when the site is dark) until Light or Dark is picked in the tray. V14 Start in two steps and Quick start are one Quick start section with the minimal pinned two-link page first. V15 token tables keep token names and short token-path values on one line (no mid-word breaks; tables scroll inside their wrap). V16 Foundation pages breadcrumb adds the Foundations level. V17 at 640px and under long tables collapse to their first 6 rows behind a Show all button with tighter rows and a 62rem token-table width, so Semantic colours, Typography and Accessibility stay short on phones. Smoke: site-324 checks; the compact table padding is scoped to documentation tables so component tables keep their own cell padding."
+  },
+  {
+   "version": "3.27",
+   "date": "2026-12-29",
+   "summary": "Atlas Design 3.27: the MCP server search answers a CSS class query with strong matches only, the owning component first, 10 by default (pass limit for more). A known class such as atlas-button, atlas-dialog__title or dialog__title no longer returns every matching token (1,758 results before; 1 or 5 now): it returns the components that own the class, owned component first, with the classes that matched; an unknown atlas-* name says no such class instead of flooding tokens. The visual proof adds full-page screenshot checks of whole pages (Home, Components, Foundations and the button page) at 1280 and 390, light and dark, compared against baselines in visual-baselines/full/, so content below the fold and page length are covered too. No component CSS or token change."
   }
  ],
  "colorPalettes": {
