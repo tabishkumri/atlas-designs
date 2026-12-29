@@ -140,7 +140,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'atlas_search',
-    description: 'Search Atlas Design components, tokens, rules and guides by words or a plain question ("how do I install atlas", "show a sidebar"). Ignores filler words and generic verbs, matches whole words and their prefixes, corrects a misspelled word to the closest component or page name (buton, datpicker), expands common aliases (a11y, dropdown, modal, sidebar, dark mode, accessible, script tag, install) and ranks name matches first. Returns ranked matches with the tool to call next, a group row (kind "group") when a word names a component group, and a hint when the question is about getting started, counts, tokens, page building, names a component group, or has no matches.',
+    description: 'Search Atlas Design components, tokens, rules and guides by words or a plain question ("how do I install atlas", "show a sidebar"). Ignores filler words and generic verbs, matches whole words and their prefixes (including component CSS class names such as atlas-dialog__title), corrects a misspelled word to the closest component or page name (buton, datpicker), expands common aliases (a11y, dropdown, modal, sidebar, dark mode, accessible, script tag, install) and ranks name matches first. Returns ranked matches with the tool to call next, a group row (kind "group") when a word names a component group, and a hint when the question is about getting started, counts, tokens, page building, names a component group, or has no matches.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -167,7 +167,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'atlas_get_component',
-    description: 'Read one Atlas component in full: description, do\'s and don\'ts, AI usage hints, anatomy, variants, states, accessibility, keyboard, events, tokens, every example and the full machine contract. Pass name for one component, or names (up to 20) to read several in one call; an unknown name in names comes back as an entry with its error instead of failing the batch.',
+    description: 'Read one Atlas component in full: description, do\'s and don\'ts, AI usage hints, anatomy, variants, states, accessibility, keyboard, events, tokens, its CSS classes, CSS section and JS enhancer, every example and the full machine contract. Pass name for one component, or names (up to 20) to read several in one call; an unknown name in names comes back as an entry with its error instead of failing the batch.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -365,6 +365,32 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
   const contracts = await loadContracts(path.join(root, '_core', 'contracts'));
   const cssText = readText(root, '_core/atlas.css');
   const cssClasses = new Set([...cssText.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.(atlas-[a-zA-Z0-9_-]+)/g)].map((m) => m[1]));
+  // Classes of each component's own CSS section (atlas.css header "N. Component: <name> (<group>)").
+  const componentClassMap = (() => {
+    const map = new Map();
+    const re = /\/\* =+\n\s+\d+\. Component: ([a-z0-9-]+) \([^)]*\)\n\s+=+ \*\//g;
+    const marks = [];
+    let m;
+    while ((m = re.exec(cssText))) marks.push({ name: m[1], start: m.index });
+    marks.forEach((mk, i) => {
+      const body = cssText.slice(mk.start, i + 1 < marks.length ? marks[i + 1].start : cssText.length).replace(/\/\*[\s\S]*?\*\//g, ' ');
+      map.set(mk.name, [...new Set([...body.matchAll(/\.(atlas-[a-zA-Z0-9_-]+)/g)].map((x) => x[1]))].sort());
+    });
+    return map;
+  })();
+  // A CSS class name maps to its owning component (its own prefix wins when a section also styles another component's class).
+  const classOwner = (() => {
+    const owners = new Map();
+    for (const [comp, list] of componentClassMap) for (const c of list) {
+      if (!owners.has(c)) owners.set(c, []);
+      owners.get(c).push(comp);
+    }
+    for (const [c, list] of owners) list.sort((a, b) => {
+      const own = (n) => (c === 'atlas-' + n || c.startsWith('atlas-' + n + '__') || c.startsWith('atlas-' + n + '--')) ? 0 : 1;
+      return own(a) - own(b) || a.localeCompare(b);
+    });
+    return owners;
+  })();
 
   // Tokens: primitives and semantics from DTCG JSON, component tokens from component-tokens.json.
   const prim = readJson(root, '_core/primitives.json');
@@ -485,6 +511,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       ...(s.states || []).map((x) => x.name),
       Object.keys(s.variants || {}),
       ...((s.api && s.api.attributes) || []), ...((s.api && s.api.methods) || []), ...((s.api && s.api.cssHooks) || []),
+      ...(componentClassMap.get(s.cssSection) || []),
     ].filter(Boolean).join(' ').toLowerCase();
   };
   const searchDocs = [];
@@ -640,6 +667,19 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       });
     const searchPhrase = corrections.length ? words.join(' ') : phrase;
     let scored = pool.map((d) => ({ d, s: scoreDoc(d, groups, searchPhrase) })).filter((x) => x.s > 0);
+    // A query naming a CSS class (atlas-dialog__title) puts the class's component first.
+    const classHits = (kind === 'all' || kind === 'component')
+      ? [...String(args.query || '').toLowerCase().matchAll(/atlas-[a-z0-9_-]+/g)].map((m) => ({ cls: m[0], owners: classOwner.get(m[0]) || [] })).filter((h) => h.owners.length)
+      : [];
+    if (classHits.length) {
+      const base = scored.reduce((mx, x) => Math.max(mx, x.s), 0);
+      for (const h of classHits) {
+        const d = searchDocs.find((x) => x.kind === 'component' && x.id === h.owners[0]);
+        if (!d) continue;
+        const ex = scored.find((x) => x.d === d);
+        if (ex) ex.s = Math.max(ex.s, base + 80); else scored.push({ d, s: base + 80 });
+      }
+    }
     if (!scored.length && groups.length > 1) scored = pool.map((d) => ({ d, s: groups.reduce((a, g) => a + Math.max(0, ...g.map((w) => scoreDoc(d, [[w]]) - 20)), 0) })).filter((x) => x.s > 0);
     if (countAsk && words.length === 1) scored = scored.filter((x) => x.d.kind !== 'token');
     if (starter || mcpAsk) {
@@ -681,6 +721,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     else if (listAsk) out.hint = 'Call atlas_list_components for every specification (116 components and 2 foundations), or pass a group: "forms", "overlays" or "data".';
     else if (infoAsk) out.hint = 'Call atlas_info for the version, counts, asset paths, tool list and workflow; atlas_list_components lists every component.';
     else if (doDontAsk) out.hint = "Every component spec carries do and don't guidance: call atlas_get_component({ name }) and read its doDont fields.";
+    else if (classHits.length) out.hint = `The CSS class ${classHits[0].cls} belongs to the ${classHits[0].owners[0]} component: call atlas_get_component({ name: "${classHits[0].owners[0]}" }) for its classes, examples and contract.`;
     else if (corrections.length) out.hint = `No exact match for ${corrections.join(', ')}: searched the closest Atlas name instead. Call atlas_list_components for every exact component name.`;
     else if (!scored.length) {
       const phraseSlug = phrase.replace(/\s+/g, '-');
@@ -728,6 +769,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     const contract = contracts[s.name] || null;
     return {
       name: s.name, title: titleCase(s.name), status: s.status, since: s.since, type: s.type, group: s.group, groupLabel: groupLabels.get(s.group) || s.group,
+      cssSection: s.cssSection, jsEnhancer: s.jsEnhancer || null, classes: componentClassMap.get(s.cssSection) || [],
       description: s.description,
       whenToUse: s.ai && s.ai.whenToUse, whenNotToUse: s.ai && s.ai.whenNotToUse,
       usageHints: (s.ai && s.ai.usageHints) || [], commonMistakes: (s.ai && s.ai.commonMistakes) || [],

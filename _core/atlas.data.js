@@ -38440,6 +38440,11 @@ window.ATLAS_DATA = {
    "version": "3.18",
    "date": "2026-12-29",
    "summary": "Atlas Design 3.18: the MCP server's atlas_search answers like a colleague and atlas_get_component reads several components at once. A query that names a component group (login form, contact form) now returns a group row at the top of results with the group's component count and its own next call, ahead of arbitrary group members; a named component (search form) still leads. Misspelled words are corrected to the closest component or page word (buton, dilog, text feild, datpicker), 'how many components' answers with the registry counts and no token noise, 'login page' style questions point at atlas_scaffold_page, the word 'components' no longer floods results with component tokens, and atlas_list_components matches whole words. atlas_get_component takes names (an array, up to 20) to read several components in one call; an unknown name comes back as an entry with its error instead of failing the batch. mcp-proof 119 checks (13 new guards). No component CSS, tokens or contracts changed."
+  },
+  {
+   "version": "3.19",
+   "date": "2026-12-29",
+   "summary": "Atlas Design 3.19: component capability and trimmed visual baselines. atlas_get_component now returns each component's CSS classes (the classes of its own atlas.css section), its cssSection and its jsEnhancer (null when CSS-only), so an agent asking for a component gets its classes alongside its examples and contract. atlas_search recognises a component CSS class name (atlas-dialog__title, atlas-button__icon) and puts the owning component first with a hint. Visual regression baselines are trimmed to the first screen: 1280x640 desktop and 390x640 mobile, light and dark, all 480 baselines (116 components + 4 pages), and visual.mjs retries headless Chromium with --in-process-gpu when its GPU helper fails. mcp-proof 124 checks (5 new guards). No component CSS, tokens or contracts changed."
   }
  ],
  "colorPalettes": {
@@ -39534,7 +39539,7 @@ window.ATLAS_DATA = {
    },
    {
     "name": "atlas_get_component",
-    "about": "Read one Atlas component in full: description, do's and don'ts, AI usage hints, anatomy, variants, states, accessibility, keyboard, events, tokens, every example and the full machine contract."
+    "about": "Read one Atlas component in full: description, do's and don'ts, AI usage hints, anatomy, variants, states, accessibility, keyboard, events, tokens, its CSS classes, CSS section and JS enhancer, every example and the full machine contract."
    },
    {
     "name": "atlas_list_tokens",

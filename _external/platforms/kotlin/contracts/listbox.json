@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "listbox",
- "atlas": "3.18",
+ "atlas": "3.19",
  "status": "stable",
  "root": {
   "selector": ".atlas-listbox",

@@ -1,4 +1,6 @@
-# Atlas Design 3.18 CSS3 audit
+# Atlas Design 3.19 CSS3 audit
+
+**3.19:** no component CSS or token change. Component capability in the MCP server: atlas_get_component now returns each component's CSS classes (from its own atlas.css section), its cssSection and its jsEnhancer, and atlas_search recognises a component CSS class name (atlas-dialog__title, atlas-button__icon) and puts the owning component first with a hint. Visual regression baselines are trimmed to the first screen: 1280x640 desktop and 390x640 mobile, light and dark (480 baselines: 116 components + 4 pages); visual.mjs retries headless Chromium with --in-process-gpu when its GPU helper fails. mcp-proof 124 checks.
 
 **3.18:** no component CSS or token change. The MCP server's atlas_search round 5: a query naming a component group (login form) returns a group row at the top of results with the group's component count and its next atlas_list_components call, a named component (search form) still leads; misspelled words are corrected to the closest component or page word (buton, dilog, text feild, datpicker); 'how many components' answers with the registry counts; '<name> page' questions point at atlas_scaffold_page; the word 'components' no longer floods results with component tokens; atlas_list_components query matches whole words. atlas_get_component accepts names (array, up to 20) for a multi-component read. mcp-proof 119 checks.
 

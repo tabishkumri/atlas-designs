@@ -267,6 +267,17 @@ try {
   ok(batchTooMany.isError === true && /at most 20/.test(batchTooMany.content[0].text), 'atlas_get_component names caps a batch at 20');
   const lcSub = textOf(await callTool('atlas_list_components', { query: 'orm' }));
   ok(lcSub.total === 0, 'atlas_list_components query matches whole words, not substrings inside words', String(lcSub.total));
+  // 3.19: component CSS classes, CSS section and JS enhancer; class names are searchable
+  const gBtn = textOf(await callTool('atlas_get_component', { name: 'button' }));
+  ok(Array.isArray(gBtn.classes) && gBtn.classes.includes('atlas-button') && gBtn.classes.includes('atlas-button__icon') && gBtn.cssSection === 'button' && gBtn.jsEnhancer === null, 'atlas_get_component returns the component CSS classes, CSS section and null JS enhancer', JSON.stringify({ classes: gBtn.classes && gBtn.classes.length, cssSection: gBtn.cssSection, jsEnhancer: gBtn.jsEnhancer }));
+  const gDlg = textOf(await callTool('atlas_get_component', { name: 'dialog' }));
+  ok(gDlg.jsEnhancer === 'dialog' && gDlg.cssSection === 'dialog' && gDlg.classes.includes('atlas-dialog') && gDlg.classes.includes('atlas-dialog__title'), 'atlas_get_component returns the JS enhancer and classes for dialog', JSON.stringify({ jsEnhancer: gDlg.jsEnhancer, classes: gDlg.classes }));
+  const gTf = textOf(await callTool('atlas_get_component', { name: 'text-field' }));
+  ok(gTf.classes.includes('atlas-text-field') && gTf.classes.length >= 1, 'atlas_get_component returns the classes of the text-field CSS section', JSON.stringify(gTf.classes));
+  const gSearchCls = textOf(await callTool('atlas_search', { query: 'atlas-dialog__title', kind: 'component', limit: 5 }));
+  ok(gSearchCls.results[0] && gSearchCls.results[0].id === 'dialog', 'atlas_search finds a component by its CSS class name', JSON.stringify(gSearchCls.results.slice(0, 2)));
+  const gSearchCls2 = textOf(await callTool('atlas_search', { query: 'atlas-button__icon', limit: 5 }));
+  ok(gSearchCls2.results[0] && gSearchCls2.results[0].kind === 'component' && gSearchCls2.results[0].id === 'button' && /belongs to the button component/.test(gSearchCls2.hint || ''), 'atlas_search ranks a component first for its CSS class name with a hint', JSON.stringify(gSearchCls2.results.slice(0, 2)));
   // 4. resources and prompts
   const rl = await request('resources/list');
   const uris = (rl.result && rl.result.resources || []).map((r) => r.uri);

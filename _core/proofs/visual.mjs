@@ -2,7 +2,7 @@
 /**
  * Atlas visual regression check.
  *
- * Captures a 1280x900 screenshot of key routes in Chromium (reduced motion, fonts loaded) and
+ * Captures the first screen (1280x640 desktop, 390x640 mobile) of key routes in Chromium (reduced motion, fonts loaded) and
  * compares each with its committed baseline in visual-baselines/ (outside the kit). The compare
  * averages 4x4 pixel blocks first so platform font antialiasing does not raise false alarms, then
  * fails a route whose blocks differ beyond the threshold. Baselines are updated only with --update.
@@ -28,10 +28,10 @@ const specNames = new Set(D.specs.map((s) => s.name));
 const PAGE_ROUTES = ['overview', 'foundations', 'components', 'accessibility'];
 const KEY_ROUTES = [...D.specs.filter((s) => s.type === 'component').map((s) => s.name), ...PAGE_ROUTES];
 const VIEWS = [
-  { key: '1280-light', width: 1280, height: 900, theme: 'light' },
-  { key: '1280-dark', width: 1280, height: 900, theme: 'dark' },
-  { key: '390-light', width: 390, height: 844, theme: 'light' },
-  { key: '390-dark', width: 390, height: 844, theme: 'dark' },
+  { key: '1280-light', width: 1280, height: 640, theme: 'light' },
+  { key: '1280-dark', width: 1280, height: 640, theme: 'dark' },
+  { key: '390-light', width: 390, height: 640, theme: 'light' },
+  { key: '390-dark', width: 390, height: 640, theme: 'dark' },
 ];
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : def; };
 const browserName = ['chromium', 'firefox', 'webkit'].includes(arg('--browser', 'chromium')) ? arg('--browser', 'chromium') : 'chromium';
@@ -150,13 +150,17 @@ function comparePng(aBuf, bBuf, block = 4) {
 
 const dir = path.join(root, 'visual-baselines');
 if (update) fs.mkdirSync(dir, { recursive: true });
-const browser = await playwright[browserName].launch();
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+// Headless Chromium's GPU helper process can exit on macOS (exit code 5) and take the browser down on the first
+// navigation; --in-process-gpu keeps the GPU in the browser process, which avoids it.
+let browser;
+if (browserName === 'chromium') browser = await playwright.chromium.launch({ args: ['--in-process-gpu'] });
+else browser = await playwright[browserName].launch();
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 640 }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
 const page = await ctx.newPage();
 const jobs = chosen.flatMap((route) => VIEWS.map((view) => ({ route, ...view, name: route + '-' + view.key })));
 const failures = [];
 for (const route of chosen) {
-  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.setViewportSize({ width: 1280, height: 640 });
   await page.goto(`${base}${hashFor(route)}`, { waitUntil: 'load' });
   await page.waitForTimeout(150);
   await page.evaluate(() => document.fonts && document.fonts.ready);
