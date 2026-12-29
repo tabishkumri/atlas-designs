@@ -1,0 +1,105 @@
+{
+ "$description": "Minimal valid DTCG 2025.10 fixture covering every token type the Atlas export uses.",
+ "$extensions": {
+  "atlas": {
+   "pattern": "fixture/1"
+  }
+ },
+ "color": {
+  "brand": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [0.1, 0.2, 0.3]
+   },
+   "$description": "A typed sRGB colour."
+  },
+  "alias": {
+   "$type": "color",
+   "$value": "{color.brand}",
+   "$description": "A standard DTCG alias."
+  }
+ },
+ "space": {
+  "4": {
+   "$type": "dimension",
+   "$value": {
+    "value": 1,
+    "unit": "rem"
+   },
+   "$description": "A typed dimension."
+  }
+ },
+ "motion": {
+  "fast": {
+   "$type": "duration",
+   "$value": {
+    "value": 150,
+    "unit": "ms"
+   },
+   "$description": "A typed duration."
+  }
+ },
+ "opacity": {
+  "half": {
+   "$type": "number",
+   "$value": 0.5,
+   "$description": "A typed number."
+  }
+ },
+ "weight": {
+  "bold": {
+   "$type": "fontWeight",
+   "$value": 700,
+   "$description": "A typed font weight."
+  }
+ },
+ "ease": {
+  "standard": {
+   "$type": "cubicBezier",
+   "$value": [0.2, 0, 0, 1],
+   "$description": "A typed cubic bezier."
+  }
+ },
+ "font": {
+  "body": {
+   "$type": "fontFamily",
+   "$value": ["Inter", "sans-serif"],
+   "$description": "A typed font family."
+  }
+ },
+ "shadow": {
+  "sm": {
+   "$type": "shadow",
+   "$value": {
+    "color": "{color.brand}",
+    "offsetX": {
+     "value": 0,
+     "unit": "px"
+    },
+    "offsetY": {
+     "value": 1,
+     "unit": "px"
+    },
+    "blur": {
+     "value": 2,
+     "unit": "px"
+    },
+    "spread": {
+     "value": 0,
+     "unit": "px"
+    }
+   },
+   "$description": "A typed shadow."
+  }
+ },
+ "legacy": {
+  "$type": "color",
+  "$value": {
+   "colorSpace": "srgb",
+   "components": [0.5, 0.5, 0.5]
+  },
+  "$deprecated": true,
+  "$description": "A deprecated token with the standard flag."
+ }
+}

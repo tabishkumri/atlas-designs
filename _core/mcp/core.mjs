@@ -230,14 +230,15 @@ export const MCP_TOOLS = [
   },
   {
     name: 'atlas_scaffold_page',
-    description: 'Return a complete, contract-valid Atlas page for a list of components: the exact head tags, the html attributes, each component canonical example markup with stable ids, the tokens it uses, its accessibility notes and the validation result for the whole page. Paste it into a project as it is.',
+    description: 'Return a complete, contract-valid Atlas page for a list of components: the skip link, header, main and footer landmarks, the exact head tags, the html attributes (comfortable density by default), each component canonical example markup with stable ids, the tokens it uses, its accessibility notes and the validation result for the whole page. Paste it into a project as it is; with the default assets "link" the version-pinned asset URLs make it work from any folder.',
     inputSchema: {
       type: 'object',
       properties: {
         components: { type: 'array', items: { type: 'string' }, minItems: 1, description: 'Component names in the order they should appear, such as [page-header, text-field, button].' },
         title: { type: 'string', description: 'Page title used for the title element and the main heading.' },
         theme: { type: 'string', enum: ['auto', 'light', 'dark'], default: 'auto' },
-        density: { type: 'string', enum: ['comfortable', 'spacious', 'compact'], default: 'spacious' },
+        density: { type: 'string', enum: ['comfortable', 'spacious', 'compact'], default: 'comfortable', description: 'Page density; comfortable unless you ask for spacious or compact.' },
+        assets: { type: 'string', enum: ['link', 'local'], default: 'link', description: 'link (default): version-pinned full URLs to atlas.css and atlas.js on the live site, so the page opens from any folder; local: relative _core/ paths for a project that copies the kit.' },
       },
       required: ['components'],
       additionalProperties: false,
@@ -924,17 +925,20 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     if (!names.length) throw new McpToolError('components is required: pass an array of component names.');
     const specs = names.map(function (n) { return resolveSpecName(n); });
     const slug = function (v) { return String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); };
-    const title = String(args.title || (specs.length === 1 ? titleCase(specs[0].name) : 'Atlas page')).trim();
+    const sentence = function (v) { const s = String(v).replace(/-/g, ' ').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; };
+    const title = String(args.title || (specs.length === 1 ? sentence(specs[0].name) : 'Atlas page')).trim();
     const escHtml = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
     const theme = args.theme || 'auto';
-    const density = args.density || 'spacious';
+    const density = args.density || 'comfortable';
+    const assetsMode = args.assets || 'link';
+    const pinned = SITE_URL + '/v' + version + '/_core/';
     const sections = [];
     const notes = [];
     const used = {};
     const issuedIds = new Set();
     for (const sp of specs) {
       const ex = (sp.examples || [])[0];
-      if (!ex) { notes.push(titleCase(sp.name) + ' has no example markup; read it with atlas_get_component.'); continue; }
+      if (!ex) { notes.push(sentence(sp.name) + ' has no example markup; read it with atlas_get_component.'); continue; }
       const prefix = slug(sp.name);
       used[prefix] = (used[prefix] || 0) + 1;
       let markup = String(ex.html).trim();
@@ -949,7 +953,7 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
       }
       if (remap.size) markup = remapIds(markup, remap);
       sections.push({
-        component: sp.name, title: titleCase(sp.name), example: ex.title, markup: markup,
+        component: sp.name, title: sentence(sp.name), example: ex.title, markup: markup,
         tokens: sp.tokens || [], a11y: sp.a11y || {}, keyboard: sp.keyboard || [],
         do: (sp.doDont && sp.doDont.do) || [], dont: (sp.doDont && sp.doDont.dont) || [],
         live: SITE_URL + '/#c/' + sp.name,
@@ -958,21 +962,30 @@ export async function createAtlasMcp(root = DEFAULT_ROOT) {
     const indent = function (text, pad) { return text.split(String.fromCharCode(10)).map(function (l) { return pad + l; }).join(String.fromCharCode(10)); };
     const NL = String.fromCharCode(10);
     const body = sections.map(function (x) { return '    <section class="atlas-stack" data-gap="3">' + NL + '      <h2>' + escHtml(x.title) + '</h2>' + NL + indent(x.markup, '      ') + NL + '    </section>'; }).join(NL);
-    const head = [
-      '<link rel="stylesheet" href="_core/atlas.css">',
-      '<link rel="stylesheet" href="_core/brands.css">',
-      '<script src="_core/atlas.js"></script>',
-    ].join(NL + '    ');
-    const page = '<!doctype html>' + NL + '<html lang="en" data-theme="' + theme + '" data-density="' + density + '">' + NL + '  <head>' + NL + '    <meta charset="utf-8">' + NL + '    <meta name="viewport" content="width=device-width, initial-scale=1">' + NL + '    <title>' + escHtml(title) + '</title>' + NL + '    ' + head + NL + '  </head>' + NL + '  <body>' + NL + '    <main class="atlas-container">' + NL + '      <div class="atlas-stack" data-gap="6">' + NL + '        <header class="atlas-page-header">' + NL + '          <h1 class="atlas-page-header__title">' + escHtml(title) + '</h1>' + NL + '        </header>' + NL + body + NL + '      </div>' + NL + '    </main>' + NL + '  </body>' + NL + '</html>' + NL;
+    const head = assetsMode === 'local'
+      ? [
+          '<link rel="stylesheet" href="_core/atlas.css">',
+          '<link rel="stylesheet" href="_core/brands.css">',
+          '<script src="_core/atlas.js"></script>',
+        ].join(NL + '    ')
+      : [
+          '<link rel="stylesheet" href="' + pinned + 'atlas.css">',
+          '<script src="' + pinned + 'atlas.js"></script>',
+        ].join(NL + '    ');
+    const page = '<!doctype html>' + NL + '<html lang="en" data-theme="' + theme + '" data-density="' + density + '">' + NL + '  <head>' + NL + '    <meta charset="utf-8">' + NL + '    <meta name="viewport" content="width=device-width, initial-scale=1">' + NL + '    <title>' + escHtml(title) + '</title>' + NL + '    ' + head + NL + '  </head>' + NL + '  <body>' + NL + '    <a class="atlas-skip-link" href="#main">Skip to main content</a>' + NL + '    <header class="atlas-container">' + NL + '      <p class="atlas-type-body-sm">Atlas Design</p>' + NL + '    </header>' + NL + '    <main id="main" tabindex="-1" class="atlas-container">' + NL + '      <div class="atlas-stack" data-gap="6">' + NL + '        <header class="atlas-page-header">' + NL + '          <h1 class="atlas-page-header__title">' + escHtml(title) + '</h1>' + NL + '        </header>' + NL + body + NL + '      </div>' + NL + '    </main>' + NL + '    <footer class="atlas-container">' + NL + '      <p class="atlas-type-body-sm">Built with Atlas Design.</p>' + NL + '    </footer>' + NL + '  </body>' + NL + '</html>' + NL;
     const check = validateHtml(page, contracts, { cssClasses: cssClasses, demoHandlers: true });
     return {
-      page: page, title: title, theme: theme, density: density,
-      file: slug(title) + ".html",
-      assets: { stylesheet: '_core/atlas.css', brands: '_core/brands.css', script: '_core/atlas.js' },
+      page: page, title: title, theme: theme, density: density, assetsMode: assetsMode,
+      file: slug(title) + '.html',
+      assets: assetsMode === 'local'
+        ? { mode: 'local', stylesheet: '_core/atlas.css', brands: '_core/brands.css', script: '_core/atlas.js' }
+        : { mode: 'link', stylesheet: pinned + 'atlas.css', script: pinned + 'atlas.js' },
       sections: sections,
       validation: { ok: check.length === 0, errorCount: check.length, errors: check.slice(0, 20).map(function (e) { return { line: e.line, code: e.code, component: e.component, message: e.message }; }) },
       notes: notes,
-      next: 'Copy the page into a file, keep the three _core files beside it, then change text and values inside the markup. Validate any edit with atlas_validate_html.',
+      next: assetsMode === 'local'
+        ? 'Save the page beside the _core folder (atlas.css, brands.css, atlas.js) and open it, then change text and values inside the markup. Validate any edit with atlas_validate_html.'
+        : 'Save the page as ' + slug(title) + '.html and open it in a browser: the version-pinned URLs make it work from any folder. Then change text and values inside the markup. Validate any edit with atlas_validate_html.',
     };
   }
 

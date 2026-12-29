@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.22">
+<meta name="atlas-version" content="3.23">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.22",
+  "version": "3.23",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.22"
+  "version": "3.23"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.22: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.23: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -503,6 +503,31 @@
     .ds-tray-controls { justify-content: flex-start; margin-inline-start: 0; gap: var(--ds-half) var(--ds-s1); }
     .ds-tray-sep { display: none; }
   }
+  /* 3.23 (V10/V11): mobile header: the brand and the search icon share row one, the four menu items sit
+     in a four-column row below (two columns of two at 374px and under) so every menu item and the search
+     icon stay on screen at 390px and 320px with no sideways scroll. */
+  @media (max-width: 640px) {
+    body .ds-top-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; column-gap: var(--ds-half); row-gap: var(--ds-s1); }
+    body .ds-brand { grid-column: 1 / 4; grid-row: 1; min-inline-size: 0; }
+    body .ds-nav { display: contents; }
+    body .ds-search-toggle { grid-column: 4; grid-row: 1; justify-self: end; }
+    body .ds-search { grid-column: 1 / -1; grid-row: 1; inline-size: auto; justify-self: stretch; }
+    body .ds-top-inner:has(.ds-search:not([hidden])) .ds-brand { display: none; }
+    body .ds-nav-link { grid-row: 2; flex: none; justify-content: center; border-radius: var(--atlas-radius-control); padding-inline: 2px; font-size: 12px; }
+    body .ds-nav-link[href="#overview"] { grid-column: 1; }
+    body .ds-nav-link[href="#foundations"] { grid-column: 2; }
+    body .ds-nav-link[href="#components"] { grid-column: 3; }
+    body .ds-nav-link[href="#accessibility"] { grid-column: 4; }
+  }
+  @media (max-width: 374px) {
+    body .ds-top-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body .ds-brand { grid-column: 1 / 2; }
+    body .ds-search-toggle { grid-column: 2; }
+    body .ds-nav-link[href="#overview"] { grid-column: 1; grid-row: 2; }
+    body .ds-nav-link[href="#foundations"] { grid-column: 2; grid-row: 2; }
+    body .ds-nav-link[href="#components"] { grid-column: 1; grid-row: 3; }
+    body .ds-nav-link[href="#accessibility"] { grid-column: 2; grid-row: 3; }
+  }
 </style>
 </head>
 <body>
@@ -539,7 +564,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.22.zip" data-kit download="atlas-design-3.22.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.23.zip" data-kit download="atlas-design-3.23.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>
@@ -908,6 +933,10 @@
         <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Use Atlas markup"><code dir="ltr">${esc('<button class="atlas-button" data-variant="primary">Continue</button>')}</code></pre></div>
       </li>
     </ol>
+    <h2 id="ds-quick-start">Quick start</h2>
+    <p class="ds-sec-sub">One file and two version-pinned links: the shortest page that uses Atlas, served from the live site with no copy of the repo and no build step. Save it as <code>index.html</code> and open it in a browser.</p>
+    <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Minimal Atlas page"><code dir="ltr">${esc('<!doctype html>\n<html lang="en" data-theme="auto" data-density="comfortable">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Atlas page</title>\n  <link rel="stylesheet" href="https://atlas-designs.tabish-kumri.workers.dev/v' + D.version + '/_core/atlas.css">\n  <script src="https://atlas-designs.tabish-kumri.workers.dev/v' + D.version + '/_core/atlas.js"><\/script>\n</head>\n<body>\n  <a class="atlas-skip-link" href="#main">Skip to main content</a>\n  <main id="main" tabindex="-1" class="atlas-container atlas-stack" data-gap="4">\n    <h1 class="atlas-type-h2">Atlas page</h1>\n    <button type="button" class="atlas-button" data-variant="primary">Continue</button>\n  </main>\n</body>\n</html>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
+    <p class="ds-sec-sub">Pin the version in both URLs (<code>/v' + D.version + '/_core/...</code>) and change it when you upgrade. For a local copy instead, download the kit and link <code>_core/atlas.css</code>, <code>_core/brands.css</code> and <code>_core/atlas.js</code>. AI agents can run the MCP server from the kit or a repo copy: <code>node _core/mcp/server.mjs</code>.</p>
     <h2>Headless primitives</h2>
     <p class="ds-sec-sub">Behaviour without styling: mount a controller on plain semantic HTML and it manages state, ARIA and keyboard.</p>
     <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Headless primitives example"><code dir="ltr">${esc('const tabs = Atlas.headless.tabs(document.querySelector("[role=tablist]"))\ntabs.select(1)\n\nconst dialog = Atlas.headless.dialog(el, { trigger: "#open" })\ndialog.open()')}</code></pre></div>

@@ -38461,6 +38461,11 @@ window.ATLAS_DATA = {
    "version": "3.22",
    "date": "2026-12-29",
    "summary": "Atlas Design 3.22: header search inside the top menu and one solid page background. Search is a quiet icon at the end of the nav menu right after Accessibility: clicking it swaps it for the text field in place (toggle hidden, aria-expanded true, focus in the input), it folds back to the icon after five seconds with nothing typed and never once typing has started, Escape and a click outside collapse it, and the slash key opens it; the results panel sits at page level and is positioned under the field. The body glow, the hero gradient, border and backdrop filter and the header glass tint are removed, so the page reads as one solid background colour from header to footer in light and dark, desktop and mobile; cards, the nav pill, the tray and the on-page nav keep their surfaces. Smoke guards updated for the quiet search icon and the new site-322 checks (placement in the nav, open in place, idle collapse, typing keeps it open, Escape and outside click, 390 one row, solid background across widths and themes)."
+  },
+  {
+   "version": "3.23",
+   "date": "2026-12-29",
+   "summary": "Atlas Design 3.23: mobile header fixes (V10, V11), Quick start by link (R1) and scaffold page rules (R5, R6). At 390px and 320px the search icon stays on the brand row, always on screen, and the four menu items sit in their own row below (two rows of two at 374px and under) so Accessibility is never cut off and there is no sideways scroll; the search still opens in place with the five-second idle collapse. Quick start: a minimal page with version-pinned atlas.css and atlas.js URLs on README, the Overview page and ai/llms.txt, with the MCP setup. atlas_scaffold_page now defaults to assets link (version-pinned full URLs, so the page opens from any folder; local keeps the relative _core files and the kit ships an empty brands.css), defaults to comfortable density, writes sentence-case headings (Text field), and adds a skip link, header, main with an id and a footer. Smoke: hover-proof header measure, new 384/320 header checks and the site-323 block."
   }
  ],
  "colorPalettes": {
@@ -39575,7 +39580,7 @@ window.ATLAS_DATA = {
    },
    {
     "name": "atlas_scaffold_page",
-    "about": "Return a complete, contract-valid Atlas page for a list of components: the exact head tags, the html attributes, each component canonical example markup with stable ids, the tokens it uses, its accessibility notes and the validation result for the whole page."
+    "about": "Return a complete, contract-valid Atlas page for a list of components: the skip link, header, main and footer landmarks, the exact head tags, the html attributes (comfortable density by default), each component canonical example markup with stable ids, the tokens it uses, its accessibility notes and the validation result for the whole page."
    },
    {
     "name": "atlas_validate_html",

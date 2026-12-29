@@ -137,7 +137,7 @@ Copy \`_core\` beside your page (or link these files where they are), then load 
 <script src="_core/atlas.js"></script>
 \`\`\`
 
-\`atlas.js\` goes in the head without \`defer\`, so a saved theme, density or brand applies before first paint. \`_core/brands.css\` is your project's override file, loaded after Atlas so it wins; this kit does not include it. Create it for project CSS, or leave that line out when you have none.
+\`atlas.js\` goes in the head without \`defer\`, so a saved theme, density or brand applies before first paint. \`_core/brands.css\` is your project's override file, loaded after Atlas so it wins; the kit ships an empty one for your project CSS, or leave that line out when you have none.
 
 Set the modes on \`<html>\`: \`data-theme\` (\`light\`, \`dark\` or \`auto\`), \`data-contrast\` (\`high\` for AAA text contrast and raised UI contrast; the OS \`prefers-contrast: more\` setting enables it unless \`data-contrast="standard"\` pins standard), \`data-density\` (\`compact\`, \`comfortable\` or \`spacious\`), and \`data-brand\` when you add a brand. Any container can override theme, contrast or density for its own subtree.
 
@@ -219,6 +219,7 @@ const files = [
   ['components.html', gallery],
   ['_core/atlas.css', fs.readFileSync(path.join(core, 'atlas.css'), 'utf8')],
   ['_core/atlas.js', js],
+  ['_core/brands.css', '/* Project brand overrides. Atlas loads this file after atlas.css so your rules win. Keep rules inside @layer atlas.overrides and use semantic tokens only; never restyle a component class. */\n'],
   ['_core/atlas.data.js', dataSrc],
   ['_core/data/countries.json', fs.readFileSync(path.join(core, 'data', 'countries.json'), 'utf8')],
   ['_core/primitives.json', fs.readFileSync(path.join(core, 'primitives.json'), 'utf8')],

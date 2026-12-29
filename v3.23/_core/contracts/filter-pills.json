@@ -1,0 +1,152 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "filter-pills",
+  "version": "1.0.0",
+  "atlas": "3.23",
+  "status": "stable",
+  "description": "Single-select row of pills that filters a list. Each pill is a button with aria-pressed; counts live in the button label (\"All (8)\"). Distinct from filter-bar (applied chips) and segmented-control (radio modes).",
+  "root": {
+    "selector": ".atlas-filter-pills",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ]
+    },
+    "data-atlas-filter-pills": {
+      "attr": "data-atlas-filter-pills",
+      "type": "boolean"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-atlas-label-selected": {
+      "attr": "data-atlas-label-selected",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-filter-pills",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "pill": {
+      "selector": ".atlas-filter-pill",
+      "required": true,
+      "el": [
+        "button"
+      ]
+    },
+    "count": {
+      "selector": ".atlas-filter-pill__count",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "pressed": {
+      "selector": ".atlas-filter-pill[aria-pressed=\"true\"]"
+    },
+    "hover": {
+      "selector": ".atlas-filter-pill:hover"
+    },
+    "focus-visible": {
+      "selector": ".atlas-filter-pill:focus-visible"
+    },
+    "disabled": {
+      "selector": ".atlas-filter-pill:disabled"
+    }
+  },
+  "a11y": {
+    "role": [
+      "group",
+      "button"
+    ],
+    "name": {
+      "from": [
+        "aria-label",
+        "aria-labelledby"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab, Shift+Tab",
+        "action": "Move through the pills (one tab stop each)"
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Select the focused pill"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "4.1.2",
+      "4.1.3"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Exactly one pill has aria-pressed=\"true\" at a time; the selected state is pressed, not a visual class.",
+      "The count is part of the button label (\"All (8)\"), so the accessible name carries it; never move the count to aria-label.",
+      "The enhancer announces the selected label (default \"Showing {name}\") and emits atlas:change; listen to it to filter the list.",
+      "Distinct from filter-bar, which shows applied removable chips, and segmented-control, which is a radio group for modes."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{value, label, pill, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-filter-pills-filter-pill-bg",
+    "--atlas-component-filter-pills-filter-pill-text",
+    "--atlas-component-filter-pills-filter-pill-border"
+  ],
+  "ai": {
+    "usageHints": [
+      "Root: .atlas-filter-pills[data-atlas-filter-pills] role=\"group\" aria-label=\"Filter by ...\"",
+      "Each pill is button.atlas-filter-pill with aria-pressed true/false and optional data-atlas-value",
+      "Counts go in the label: All <span class=\"atlas-filter-pill__count\">(8)</span>",
+      "Selection sets aria-pressed, announces \"Showing {name}\" and emits atlas:change on the root",
+      "data-size=\"sm\" for toolbars; md is the default"
+    ],
+    "whenToUse": "Filtering a list by one category at a time with visible result counts.",
+    "whenNotToUse": "Showing applied filters that are removed one by one (filter-bar), choosing a mode (segmented-control), or toggling a single option (toggle-button).",
+    "commonMistakes": [
+      "Using aria-pressed like tabs with multiple selected",
+      "Putting the count in aria-label instead of the label"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Categories with counts, All selected",
+      "html": "<div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter articles by category\">\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(8)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"payments\">Payments <span class=\"atlas-filter-pill__count\">(3)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"cards\">Cards <span class=\"atlas-filter-pill__count\">(2)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"savings\">Savings <span class=\"atlas-filter-pill__count\">(2)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"security\">Security <span class=\"atlas-filter-pill__count\">(1)</span></button>\n</div>"
+    }
+  ]
+}

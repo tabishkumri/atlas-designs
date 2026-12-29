@@ -1629,6 +1629,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
       for (const route of ['overview', 'foundations', 'components']) {
         await page.goto('about:blank');
         await page.goto(base + '#' + route, { waitUntil: 'load' });
+        await page.mouse.move(0, 0);
         await page.waitForTimeout(180);
         await page.evaluate((theme) => document.documentElement.setAttribute('data-theme', theme), th);
         await page.waitForTimeout(80);
@@ -1953,6 +1954,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('about:blank');
   await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.mouse.move(0, 0);
   await page.waitForTimeout(220);
   const place = await page.evaluate(() => {
     const nav = document.getElementById('ds-nav');
@@ -2009,11 +2011,13 @@ await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + '#overview', { waitUntil: 'load' });
   await page.waitForTimeout(180);
   const narrow322 = await page.evaluate(() => {
-    const items = [...document.querySelectorAll('#ds-nav .ds-nav-link, #ds-nav #ds-search-toggle')].map((el) => el.getBoundingClientRect());
+    const links = [...document.querySelectorAll('#ds-nav .ds-nav-link')].map((el) => el.getBoundingClientRect());
     const tog = document.getElementById('ds-search-toggle').getBoundingClientRect();
-    return { items: items.length, oneRow: items.length === 5 && items.every((r) => Math.abs(r.top - items[0].top) <= 1), toggle: tog.width >= 24 && tog.height >= 24, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    const brand = document.querySelector('.ds-brand').getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    return { links: links.length, oneRow: links.length === 4 && links.every((r) => Math.abs(r.top - links[0].top) <= 1), inside: links.every((r) => r.left >= -1 && r.right <= vw + 1 && r.height >= 24), toggle: tog.width >= 24 && tog.height >= 24 && tog.left >= -1 && tog.right <= vw + 1, brandRow: Math.abs((tog.top + tog.bottom) / 2 - (brand.top + brand.bottom) / 2) <= 6, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   });
-  if (!narrow322.oneRow || !narrow322.toggle || narrow322.overflow > 0) p322.push('390 nav ' + JSON.stringify(narrow322));
+  if (!narrow322.oneRow || !narrow322.inside || !narrow322.toggle || !narrow322.brandRow || narrow322.overflow > 0) p322.push('390 nav ' + JSON.stringify(narrow322));
   await page.click('#ds-search-toggle');
   await page.waitForTimeout(120);
   const narrowOpen322 = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, w: Math.round(document.getElementById('ds-filter').getBoundingClientRect().width), focus: document.activeElement && document.activeElement.id, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
@@ -2049,6 +2053,58 @@ await page.setViewportSize({ width: 1280, height: 900 });
   }
   if (solid.length) p322.push('solid background ' + solid.join(' | '));
   if (p322.length) { failures += 1; console.log('FAIL site-322: ' + p322.join(' | ')); }
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
+// 3.23: at 320px every menu item and the search icon stay on screen with no sideways scroll, the search
+// opens in place; Quick start on Overview carries the version-pinned asset URLs.
+{
+  const p323 = [];
+  await page.setViewportSize({ width: 384, height: 800 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(180);
+  const m384 = await page.evaluate(() => {
+    const links = [...document.querySelectorAll('#ds-nav .ds-nav-link')].map((el) => el.getBoundingClientRect());
+    const tog = document.getElementById('ds-search-toggle').getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    return { oneRow: links.length === 4 && links.every((r) => Math.abs(r.top - links[0].top) <= 1), inside: links.every((r) => r.left >= -1 && r.right <= vw + 1), toggle: tog.width >= 24 && tog.height >= 24 && tog.left >= -1 && tog.right <= vw + 1, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  if (!m384.oneRow || !m384.inside || !m384.toggle || m384.overflow > 0) p323.push('384 nav ' + JSON.stringify(m384));
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(180);
+  const m320 = await page.evaluate(() => {
+    const links = [...document.querySelectorAll('#ds-nav .ds-nav-link')].map((el) => el.getBoundingClientRect());
+    const tog = document.getElementById('ds-search-toggle').getBoundingClientRect();
+    const brand = document.querySelector('.ds-brand').getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    return { count: links.length, inside: links.length === 4 && links.every((r) => r.left >= -1 && r.right <= vw + 1 && r.width > 30 && r.height >= 24), toggle: tog.width >= 24 && tog.height >= 24 && tog.left >= -1 && tog.right <= vw + 1, brandRow: Math.abs((tog.top + tog.bottom) / 2 - (brand.top + brand.bottom) / 2) <= 8, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  if (m320.count !== 4 || !m320.inside || !m320.toggle || !m320.brandRow || m320.overflow > 0) p323.push('320 nav ' + JSON.stringify(m320));
+  await page.click('#ds-search-toggle');
+  await page.waitForTimeout(120);
+  const m320open = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, w: Math.round(document.getElementById('ds-filter').getBoundingClientRect().width), focus: document.activeElement && document.activeElement.id, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, togHidden: document.getElementById('ds-search-toggle').hidden }));
+  if (!m320open.open || m320open.w < 100 || m320open.focus !== 'ds-filter' || !m320open.togHidden || m320open.overflow > 0) p323.push('320 open ' + JSON.stringify(m320open));
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const qs = await page.evaluate(() => {
+    const h = document.getElementById('ds-quick-start');
+    if (!h) return { missing: true };
+    let blk = h.nextElementSibling;
+    while (blk && !blk.classList.contains('ds-codeblock')) blk = blk.nextElementSibling;
+    const sec = blk ? blk.querySelector('code') : null;
+    const txt = sec ? sec.textContent : '';
+    const v = (window.Atlas && window.Atlas.version) || '';
+    return { h: h.textContent.trim(), css: txt.indexOf('/v' + v + '/_core/atlas.css') >= 0, js: txt.indexOf('/v' + v + '/_core/atlas.js') >= 0, skip: txt.indexOf('atlas-skip-link') >= 0, copy: !!(blk && blk.querySelector('[data-copyblock]')) };
+  });
+  if (qs.missing || qs.h !== 'Quick start' || !qs.css || !qs.js || !qs.skip || !qs.copy) p323.push('quick start ' + JSON.stringify(qs));
+  if (p323.length) { failures += 1; console.log('FAIL site-323: ' + p323.join(' | ')); }
   await page.setViewportSize({ width: 1280, height: 900 });
 }
 await browser.close();

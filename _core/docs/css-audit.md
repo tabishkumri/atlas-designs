@@ -1,4 +1,6 @@
-# Atlas Design 3.22 CSS3 audit
+# Atlas Design 3.23 CSS3 audit
+
+**3.23:** mobile header only: at 640px and under the header becomes a two-row grid (brand and search icon on row one, the four menu items in a four-column row below, two columns of two at 374px and under) so every menu item and the search icon stay on screen at 390px and 320px with no sideways scroll; the nav and field sit with display: contents so the toggle lives on the brand row and the field opens across row one. No component CSS or token change.
 
 **3.22:** site chrome change only, no component CSS or token change. The header search sits in the top menu right after Accessibility as a quiet icon that opens the field in place, folds back after five seconds of no typing (never once typing starts), and collapses on Escape or a click outside; the page sits on one solid background colour from header to footer (the body glow, the hero gradient, border and backdrop filter and the header tint are removed).
 

@@ -1,0 +1,245 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "color-picker",
+  "version": "1.0.0",
+  "atlas": "3.23",
+  "status": "stable",
+  "description": "Colour picker with a saturation and brightness area, hue and opacity sliders, hex field and preset swatches. Fully keyboard operable.",
+  "root": {
+    "selector": ".atlas-color-picker",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "flat"
+      ]
+    },
+    "data-atlas-alpha": {
+      "attr": "data-atlas-alpha",
+      "type": "boolean"
+    },
+    "data-readonly": {
+      "attr": "data-readonly",
+      "type": "boolean"
+    },
+    "data-disabled": {
+      "attr": "data-disabled",
+      "type": "boolean"
+    },
+    "data-invalid": {
+      "attr": "data-invalid",
+      "type": "boolean"
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-atlas-color-picker": {
+      "attr": "data-atlas-color-picker",
+      "type": "boolean"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-atlas-swatches": {
+      "attr": "data-atlas-swatches",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-color-picker",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "input": {
+      "selector": ".atlas-color-picker__input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    },
+    "area": {
+      "selector": ".atlas-color-picker__area",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "thumb": {
+      "selector": ".atlas-color-picker__thumb",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "hue": {
+      "selector": ".atlas-color-picker__hue",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "alpha": {
+      "selector": ".atlas-color-picker__alpha",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "preview": {
+      "selector": ".atlas-color-picker__preview",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "hex": {
+      "selector": ".atlas-color-picker__hex",
+      "required": false,
+      "el": [
+        "input"
+      ]
+    },
+    "swatch": {
+      "selector": ".atlas-color-picker__swatch",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    }
+  },
+  "states": {
+    "focus": {
+      "selector": ".atlas-color-picker__thumb:focus-visible"
+    },
+    "dragging": {
+      "selector": "[data-dragging]"
+    },
+    "disabled": {
+      "selector": "[data-disabled]"
+    },
+    "read only": {
+      "selector": "[data-readonly]"
+    },
+    "invalid": {
+      "selector": "[data-invalid]"
+    }
+  },
+  "a11y": {
+    "role": [
+      "slider",
+      "group",
+      "button"
+    ],
+    "name": {
+      "from": [
+        "aria-label",
+        "aria-labelledby"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "ArrowLeft, ArrowRight (area)",
+        "action": "Saturation -1 or +1 (Shift: 10)"
+      },
+      {
+        "keys": "ArrowUp, ArrowDown (area)",
+        "action": "Brightness +1 or -1 (Shift: 10)"
+      },
+      {
+        "keys": "PageUp, PageDown (area)",
+        "action": "Brightness +10 or -10"
+      },
+      {
+        "keys": "Home, End (area)",
+        "action": "Saturation 0 or 100"
+      },
+      {
+        "keys": "Arrow keys (hue, opacity)",
+        "action": "Value -1 or +1 (Shift: 10)"
+      },
+      {
+        "keys": "PageUp, PageDown, Home, End (hue, opacity)",
+        "action": "Value +10, -10, minimum, maximum"
+      },
+      {
+        "keys": "Enter, Escape (hex)",
+        "action": "Apply the typed value, or revert it"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.1",
+      "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.7",
+      "2.5.8",
+      "3.3.1",
+      "4.1.2"
+    ],
+    "minTarget": "24px (thumbs 24 or 28px, swatches 28px; 44px on coarse pointers)",
+    "notes": [
+      "A colour is never conveyed by the spectrum alone: the hex field and each slider's valuetext give it as text.",
+      "Swatches carry text names (name and hex) and aria-pressed for the selected one.",
+      "Arrows follow the reading direction on the area and the sliders; the hex field stays left to right.",
+      "Without JavaScript the native colour input is shown."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:input",
+      "detail": "{value, rgb, hsv, source}"
+    },
+    {
+      "name": "atlas:change",
+      "detail": "{value, rgb, hsv, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-color-picker-root-bg",
+    "--atlas-component-color-picker-root-text",
+    "--atlas-component-color-picker-root-border"
+  ],
+  "ai": {
+    "usageHints": [
+      "Author a native <input type=color> inside the root; JS hides it and adds a hidden field with the same name",
+      "Value is #rrggbb, or #rrggbbaa with data-atlas-alpha when opacity is below 100%",
+      "data-atlas-swatches takes \"#hex\" or \"Name=#hex\", comma separated",
+      "The picker is an inline panel: place it in a popover or drawer for a dropdown",
+      "Start colour: data-atlas-value wins over the native input's value",
+      "Listen for atlas:change (committed) or atlas:input (while dragging)"
+    ],
+    "whenToUse": "Letting people choose any colour (themes, labels, charts), with optional opacity.",
+    "whenNotToUse": "Choosing among a handful of colours (radio-group of swatches) or a plain native colour input."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-color-picker\" data-atlas-color-picker role=\"group\" aria-label=\"Brand colour\"\n     data-atlas-swatches=\"#b42318, Amber=#b54708, #1f6f4a, #175cd3\">\n  <input class=\"atlas-color-picker__input\" type=\"color\" name=\"brand\" value=\"#1f6f4a\">\n</div>"
+    }
+  ]
+}
