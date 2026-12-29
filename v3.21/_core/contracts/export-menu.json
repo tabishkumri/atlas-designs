@@ -1,0 +1,186 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "export-menu",
+  "version": "1.0.0",
+  "atlas": "3.21",
+  "status": "stable",
+  "description": "One control that asks the server for a file in one of a few formats, each with a line on what it is for.",
+  "root": {
+    "selector": ".atlas-export-menu",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "placement": {
+      "attr": "placement",
+      "type": "enum",
+      "values": [
+        "block-end",
+        "block-start"
+      ],
+      "default": "block-end"
+    },
+    "popovertarget": {
+      "attr": "popovertarget",
+      "type": "string"
+    },
+    "aria-haspopup": {
+      "attr": "aria-haspopup",
+      "type": "string"
+    },
+    "aria-expanded": {
+      "attr": "aria-expanded",
+      "type": "boolean"
+    },
+    "aria-controls": {
+      "attr": "aria-controls",
+      "type": "string"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-atlas-placement": {
+      "attr": "data-atlas-placement",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-export-menu",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "trigger": {
+      "selector": ".atlas-export-menu__trigger",
+      "required": true,
+      "el": [
+        "button"
+      ]
+    },
+    "caret": {
+      "selector": ".atlas-export-menu__caret",
+      "required": false,
+      "el": [
+        "svg"
+      ]
+    },
+    "menu": {
+      "selector": ".atlas-export-menu__menu",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "item": {
+      "selector": ".atlas-export-menu__item",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "format": {
+      "selector": ".atlas-export-menu__format",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "text": {
+      "selector": ".atlas-export-menu__text",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "description": {
+      "selector": ".atlas-export-menu__description",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "open": {
+      "selector": "the popover menu opens from the trigger, showing each format with the line on what it is for and what happens after choosing it"
+    },
+    "item disabled": {
+      "selector": "aria-disabled=\"true\" on an item dims it and keeps it out of the keyboard order; the reason sits in the description"
+    },
+    "hover": {
+      "selector": "the hovered menu item fills with the menu hover fill and its text darkens"
+    }
+  },
+  "a11y": {
+    "role": [
+      "menu",
+      "menuitem"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, Space, Arrow Down",
+        "action": "Open the menu on the first item"
+      },
+      {
+        "keys": "Arrow Up, Arrow Down",
+        "action": "Move between formats"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close and return focus to the trigger"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.3",
+      "1.4.11",
+      "2.1.1",
+      "2.4.3",
+      "2.4.7",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "24px, 44px on coarse pointers",
+    "notes": [
+      "The trigger names the action (Export) and the menu is labelled by it",
+      "The caret is decoration: the button's aria-haspopup already says a menu opens",
+      "Arrow keys move through the items, Escape closes and returns focus to the trigger"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-export-menu-format-text",
+    "--atlas-component-export-menu-trigger-gap",
+    "--atlas-component-export-menu-item-gap"
+  ],
+  "ai": {
+    "usageHints": [
+      "The menu is the menu component: the trigger carries popovertarget, aria-haspopup=\"menu\" and aria-controls, and the panel is .atlas-menu with role=\"menu\"",
+      "Each item names its format in .atlas-export-menu__format and explains it in .atlas-export-menu__description",
+      "Choosing an item posts the format to the server; the button is not a download link",
+      "The menu is wider than an action menu by design (20 to 24rem) so a sentence fits on two lines"
+    ],
+    "whenToUse": "A statement or a report the customer takes away in one of a few file formats.",
+    "whenNotToUse": "One format only: use a plain button. A file the browser already has: use a download link.",
+    "commonMistakes": [
+      "Formats with no explanation of which to pick",
+      "A silent wait with no sign the file is being prepared"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Three formats, each with a sentence",
+      "html": "<div class=\"atlas-export-menu\">\n  <button type=\"button\" id=\"exp-trigger\" class=\"atlas-button atlas-export-menu__trigger\" data-variant=\"secondary\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"exp-menu\" popovertarget=\"exp-menu\">\n    <svg class=\"atlas-button__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3v9m0 0L6.5 8.5M10 12l3.5-3.5M4 15.5h12\"/></svg>\n    <span>Export</span>\n    <svg class=\"atlas-export-menu__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5.5 8 4.5 4.5L14.5 8z\"/></svg>\n  </button>\n  <div id=\"exp-menu\" class=\"atlas-menu atlas-export-menu__menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"exp-trigger\">\n    <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"pdf\">\n      <span class=\"atlas-export-menu__format\">PDF</span>\n      <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">Statement</span><span class=\"atlas-export-menu__description\">Every page of the period you picked, laid out for printing or email.</span></span>\n    </button>\n    <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"xls\">\n      <span class=\"atlas-export-menu__format\">XLS</span>\n      <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">Spreadsheet</span><span class=\"atlas-export-menu__description\">One row per movement, for a reconciliation in Excel.</span></span>\n    </button>\n    <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"mt940\">\n      <span class=\"atlas-export-menu__format\">MT940</span>\n      <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">SWIFT file</span><span class=\"atlas-export-menu__description\">The tagged format your accountant imports into their own system.</span></span>\n    </button>\n  </div>\n</div>"
+    }
+  ]
+}

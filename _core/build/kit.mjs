@@ -188,7 +188,11 @@ The full rules, and the checks to run before returning markup, are in \`ai/llms-
 
 ## MCP server
 
-The MCP server in _core/mcp/server.mjs is a zero-dependency Model Context Protocol server you run with node _core/mcp/server.mjs (stdio); the manifest is _core/mcp/manifest.json.`;
+The MCP server in _core/mcp/server.mjs is a zero-dependency Model Context Protocol server you run with node _core/mcp/server.mjs (stdio); the manifest is _core/mcp/manifest.json.
+
+## Licence
+
+MIT. The full text is in \`LICENSE\` in this kit: Copyright (c) 2026 Tabish Kumri. The bundled fonts keep their own licences (ABeeZee and Inter, SIL Open Font License).`;
 
 
 function walk(dir) {
@@ -210,6 +214,7 @@ const contractFiles = walk(path.join(core, 'contracts'))
 
 const files = [
   ['README.md', readme],
+  ['LICENSE', fs.readFileSync(path.join(root, 'LICENSE'), 'utf8')],
   ['index.html', index],
   ['components.html', gallery],
   ['_core/atlas.css', fs.readFileSync(path.join(core, 'atlas.css'), 'utf8')],
@@ -247,6 +252,8 @@ const files = [
   const problems = [];
   const map = new Map(files.map(([n, c]) => [n, c]));
   if (!map.has('README.md')) problems.push('README.md is missing from the kit');
+  if (!map.has('LICENSE') || !/MIT License/.test(String(map.get('LICENSE'))) || !/Copyright \(c\) 2026 Tabish Kumri/.test(String(map.get('LICENSE')))) problems.push('LICENSE (MIT, Copyright (c) 2026 Tabish Kumri) is missing from the kit');
+  if (!/LICENSE/.test(String(map.get('README.md') || ''))) problems.push('the kit README does not name the LICENSE file');
   else {
     const rd = String(map.get('README.md'));
     for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'ai/llms.txt', 'ai/llms-full.txt', '_core/component-tokens.json', '_core/agent-interaction.json', '_core/feedback.json', '_core/schemas/dtcg-2025.10.json', '_core/build/dtcg-schema.mjs', '_core/contracts/index.json', '_core/build/validate.mjs', '_core/proofs/a11y.mjs', '_core/proofs/visual.mjs', '_core/proofs/headless-proof.mjs', '_core/mcp/server.mjs', '_core/mcp/manifest.json', '_external/platforms/MANIFEST.json', '_external/platforms/swift/AtlasTokens.swift', '_external/platforms/swift/contracts/index.json', '_external/platforms/swift/contracts/schema.json', '_external/platforms/swift/primitives/AtlasButton.swift', '_external/platforms/kotlin/contracts/button.json', '_external/platforms/voice/atlas-voice-tokens.json', '_external/platforms/embedded/atlas-embedded-palette.json', '_external/platforms/email/atlas-email.css']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);

@@ -1,0 +1,15 @@
+# Atlas Design: cross-origin access for the kit files a page on another site links, and immutable caching for version-pinned asset URLs.
+/_core/*
+  Access-Control-Allow-Origin: *
+/_external/*
+  Access-Control-Allow-Origin: *
+/ai/*
+  Access-Control-Allow-Origin: *
+
+/v3.20/_core/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
+
+/v3.21/_core/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable

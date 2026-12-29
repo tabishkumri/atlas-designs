@@ -2331,6 +2331,34 @@ write('_core/atlas.data.js', dataPreamble + DATA_HEAD + JSON.stringify(D, null, 
 
 if (!errors.length) for (const [full, text, p] of pending) { fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, text); written.push(p); }
 
+// ---------------------------------------------------------------- 10b. version-pinned assets (R3)
+// /v<version>/_core/ publishes this release's own _core tree so a page can pin a version in its links.
+// The folder is written once and a later build never changes it; older v*/ folders stay as they are.
+if (!errors.length) {
+  const pinRoot = `v${version}`;
+  const pinFiles = [];
+  (function walkPin(dir) {
+    for (const ent of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+      if (ent.name === 'node_modules' || ent.name.startsWith('.')) continue;
+      const p = `${dir}/${ent.name}`;
+      if (ent.isDirectory()) walkPin(p); else pinFiles.push(p);
+    }
+  })('_core');
+  let added = 0, stalePins = 0;
+  for (const p of pinFiles) {
+    const src = fs.readFileSync(path.join(ROOT, p));
+    const to = path.join(ROOT, pinRoot, p);
+    const old = fs.existsSync(to) ? fs.readFileSync(to) : null;
+    if (old && old.equals(src)) continue;
+    if (CHECK) { stalePins += 1; if (stalePins === 1) fail(`${pinRoot}/${p} is out of date. Run: node _core/build/build.mjs`); continue; }
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, src);
+    added += 1;
+  }
+  if (!CHECK && added) written.push(`${pinRoot}/ (${added} files)`);
+  warnings.push(`version pins: ${pinRoot}/_core holds ${pinFiles.length} files${CHECK ? '' : `, ${added} written`}${stalePins ? `, ${stalePins} stale` : ''}`);
+}
+
 // README summary line: hand-written, so check its counts against the build.
 {
   const rd = read('README.md');
@@ -2409,14 +2437,20 @@ function checkMachineContract(out) {
     };
     for (const sp of specs) for (const ex of sp.examples || []) checkMachine(`spec ${sp.name} / ${ex.title}`, ex.html);
     for (const pg of PAGE_EX) for (const ex of pg.examples || []) checkMachine(`page ${pg.id} / ${ex.title}`, ex.html);
-    for (const f of ['ai/llms.txt', 'ai/llms-full.txt', 'ai/robots.txt', 'ai/sitemap.xml', '_redirects']) if (!Object.prototype.hasOwnProperty.call(out, f)) fail(`the build does not generate ${f}.`);
+    for (const f of ['ai/llms.txt', 'ai/llms-full.txt', 'ai/robots.txt', 'ai/sitemap.xml', '_redirects', '_headers']) if (!Object.prototype.hasOwnProperty.call(out, f)) fail(`the build does not generate ${f}.`);
     for (const f of ['ai/llms.txt', 'ai/llms-full.txt']) {
       if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\ufffd]/.test(out[f] || '') || /[\u202a-\u202e\u2066-\u2069]/.test(out[f] || '')) fail(`${f}: contains a control, bidi or replacement character; the llms files stay clean plain text.`);
       if (out[f].includes('\uFFFD')) fail(`${f}: contains a replacement character.`);
     }
     for (const old of ['llms.txt', 'llms-full.txt']) if (exists(old)) fail(`${old} still sits at the repo root; the AI docs live in ai/.`);
     if (out['ai/robots.txt'] && !out['ai/robots.txt'].includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) fail('ai/robots.txt: the Sitemap line is missing.');
-    if (out['_redirects']) { for (const rule of ['/robots.txt /ai/robots.txt 200', '/sitemap.xml /ai/sitemap.xml 200']) if (!out['_redirects'].includes(rule)) fail(`_redirects: missing rule ${rule}.`); }
+    if (out['_redirects']) { for (const rule of ['/robots.txt /ai/robots.txt 200', '/sitemap.xml /ai/sitemap.xml 200', '/llms.txt /ai/llms.txt 200', '/llms-full.txt /ai/llms-full.txt 200']) if (!out['_redirects'].includes(rule)) fail(`_redirects: missing rule ${rule}.`); }
+    if (out['_headers']) {
+      for (const block of ['/_core/*\n  Access-Control-Allow-Origin: *', '/_external/*\n  Access-Control-Allow-Origin: *', '/ai/*\n  Access-Control-Allow-Origin: *']) if (!out['_headers'].includes(block)) fail(`_headers: missing the CORS block for ${block.split('\n')[0]}.`);
+      if (!out['_headers'].includes(`/v${version}/_core/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=31536000, immutable`)) fail(`_headers: the version-pinned block for v${version} is missing or does not set CORS and immutable caching.`);
+    }
+    // Version pins: every published /v<version>/_core/ folder keeps its stylesheet, script and data.
+    for (const e of fs.readdirSync(ROOT, { withFileTypes: true })) if (e.isDirectory() && /^v\d+(?:\.\d+)+$/.test(e.name)) for (const f of ['_core/atlas.css', '_core/atlas.js', '_core/atlas.data.js']) if (!exists(`${e.name}/${f}`)) fail(`${e.name}: the version-pinned copy is missing ${f}.`);
     for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot']) if (out['ai/robots.txt'] && !out['ai/robots.txt'].includes(`User-agent: ${bot}\nAllow: /`)) fail(`robots.txt: ${bot} is not allowed.`);
     if (out['ai/sitemap.xml']) {
       const locs = [...out['ai/sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -3074,7 +3108,28 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '# Atlas Design: AI and crawler files live under ai/ and stay served at the root URLs crawlers fetch.',
       '/robots.txt /ai/robots.txt 200',
       '/sitemap.xml /ai/sitemap.xml 200',
+      '/llms.txt /ai/llms.txt 200',
+      '/llms-full.txt /ai/llms-full.txt 200',
       '',
+    ].join('\n');
+    // Cloudflare _headers: a page on another site that links atlas.css loads its fonts cross-origin when
+    // /_core/*, /_external/* and /ai/* send Access-Control-Allow-Origin: *, and every published
+    // version-pinned /v<version>/_core/* tree is cached as immutable because it never changes.
+    const pinned = fs.readdirSync(ROOT, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && /^v\d+(?:\.\d+)+$/.test(e.name))
+      .map((e) => e.name);
+    if (!pinned.includes(`v${version}`)) pinned.push(`v${version}`);
+    pinned.sort((a, b) => cmpVersion(a.slice(1), b.slice(1)));
+    out['_headers'] = [
+      '# Atlas Design: cross-origin access for the kit files a page on another site links, and immutable caching for version-pinned asset URLs.',
+      '/_core/*',
+      '  Access-Control-Allow-Origin: *',
+      '/_external/*',
+      '  Access-Control-Allow-Origin: *',
+      '/ai/*',
+      '  Access-Control-Allow-Origin: *',
+      '',
+      ...pinned.flatMap((v) => [`/${v}/_core/*`, '  Access-Control-Allow-Origin: *', '  Cache-Control: public, max-age=31536000, immutable', '']),
     ].join('\n');
   }
 

@@ -38451,6 +38451,11 @@ window.ATLAS_DATA = {
    "version": "3.20",
    "date": "2026-12-29",
    "summary": "Atlas Design 3.20: the owner's 14 review fixes on the docs site. The Overview Foundations stat reads 13, from the same source as the Foundations page, README, llms.txt and MCP counts; card descriptions clamp to three lines with the full text on the page (Components, Foundations, Accessibility with a More toggle), body text is 16px and card titles 20px; the Live components tray drops its borders and grey strips, gives the stage more room and uses one control shape (rounded rectangle) and one selected fill (brand blue with its on-colour) across nav, tabs, tray picks, density, theme and search; MCP tool names are never split mid-word and code wraps in Start in two steps and the MCP steps; the table example rows are client-sorted to match the caption, the other sortable examples match their aria-sort states and the Recipienty name typo is fixed; search ranks an exact name first (dialog leads with Dialog, then Alert dialog); components and tray picks sort alphabetically; raw backticks are gone from How it is built; the Overview wordmark is shown; and at 390px the header nav stays on one row and the tray group tabs scroll on one row with density and theme each on their own row. No component CSS, tokens or contracts changed."
+  },
+  {
+   "version": "3.21",
+   "date": "2026-12-29",
+   "summary": "Atlas Design 3.21: distribution and machine surface, no component or site visual change. Cloudflare _headers now sends Access-Control-Allow-Origin: * for /_core/*, /_external/* and /ai/* so a page on another site that links atlas.css loads ABeeZee and Inter without a CORS error; every release is published at its own version-pinned /v<version>/_core/ tree (v3.20 and v3.21 now) with immutable caching in _headers; the repository and the kit ship an MIT LICENSE (Copyright (c) 2026 Tabish Kumri) named in both READMEs; /llms.txt and /llms-full.txt are served at the root as rewrites to ai/llms.txt and ai/llms-full.txt; the build writes and guards _headers and the version-pinned trees."
   }
  ],
  "colorPalettes": {

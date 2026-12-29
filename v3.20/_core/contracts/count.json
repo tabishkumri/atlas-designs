@@ -1,0 +1,98 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "count",
+  "version": "1.0.0",
+  "atlas": "3.20",
+  "status": "stable",
+  "description": "A number in a pill: on its own, or pinned to the corner of a control to show how many items are waiting.",
+  "root": {
+    "selector": ".atlas-count",
+    "el": [
+      "span"
+    ]
+  },
+  "props": {
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "neutral",
+        "info"
+      ]
+    },
+    "data-overlay": {
+      "attr": "data-overlay",
+      "type": "boolean"
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "lg"
+      ]
+    },
+    "aria-hidden": {
+      "attr": "aria-hidden",
+      "type": "enum",
+      "values": [
+        "true"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-count",
+      "required": true
+    }
+  },
+  "states": {
+    "default": {
+      "selector": ".atlas-count carries the attention tone"
+    }
+  },
+  "a11y": {
+    "role": "none, static text",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "None",
+        "action": "Not interactive, focus passes through"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.3",
+      "4.1.2"
+    ],
+    "minTarget": "n/a, not interactive",
+    "notes": [
+      "A number is not a message: the control's accessible name carries it, for example Notifications, 3 unread",
+      "When the count is decorative beside a named control, hide it with aria-hidden",
+      "Do not rely on the tone alone to mean something"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-count-root-bg",
+    "--atlas-component-count-root-text",
+    "--atlas-component-count-root-bg-neutral"
+  ],
+  "ai": {
+    "usageHints": [
+      "Add data-overlay inside a positioned control"
+    ],
+    "whenToUse": "A quantity waiting behind a control or a label.",
+    "whenNotToUse": "For status or category: use badge."
+  },
+  "examples": [
+    {
+      "title": "Standalone",
+      "html": "<p class=\"atlas-type-body\">Unread messages <span class=\"atlas-count\">12</span></p>"
+    }
+  ]
+}

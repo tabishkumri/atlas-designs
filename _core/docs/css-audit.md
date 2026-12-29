@@ -1,4 +1,6 @@
-# Atlas Design 3.20 CSS3 audit
+# Atlas Design 3.21 CSS3 audit
+
+**3.21:** no component CSS or token change. Distribution and machine surface: Cloudflare `_headers` sends `Access-Control-Allow-Origin: *` for `/_core/*`, `/_external/*` and `/ai/*` so a page on another site that links `atlas.css` loads its fonts, every release is published at its own version-pinned `/v<version>/_core/` tree with immutable caching, the repo and the kit ship an MIT `LICENSE`, and `/llms.txt` and `/llms-full.txt` are served at the root by `_redirects` rewrites to `ai/`.
 
 **3.20:** no component CSS or token change. The docs site carries the owner's 14 review fixes: the Overview Foundations stat reads 13 (matching the Foundations page, README, llms.txt and MCP), card descriptions clamp to 3 lines with the full text on the page, body text 16px and card titles 20px, one control shape (rounded rectangle) and one selected fill (brand blue with its on-colour), a quieter Live components tray, code wraps in step blocks and table identifiers stay whole, search ranks exact names first, components sort alphabetically, the table example rows are client-sorted and its sort state matches the header, the Overview wordmark is shown, and the 390px header nav and tray controls keep single clean rows.
 

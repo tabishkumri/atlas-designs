@@ -1302,8 +1302,8 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   const a1 = files284['ai/llms.txt'], a2 = files284['ai/llms-full.txt'];
   if (!a1 || !a1.ok || !a1.head.startsWith('# Atlas Design') || !a1.hasFull || !a1.hasMcp || a1.bad || a1.moji || a1.nonAscii !== 0 || a1.len < 2000) { failures += 1; console.log('FAIL ai-llms-284: ' + JSON.stringify(a1)); }
   if (!a2 || !a2.ok || !a2.head.startsWith('# Atlas Design') || !a2.hasMcp || a2.bad || a2.moji || a2.len < 100000) { failures += 1; console.log('FAIL ai-full-284: ' + JSON.stringify(a2)); }
-  if (files284['llms.txt'] && files284['llms.txt'].ok) { failures += 1; console.log('FAIL root-llms-284: root llms.txt still served'); }
-  if (files284['llms-full.txt'] && files284['llms-full.txt'].ok) { failures += 1; console.log('FAIL root-full-284: root llms-full.txt still served'); }
+  if (files284['llms.txt'] && files284['llms.txt'].ok && a1 && files284['llms.txt'].len !== a1.len) { failures += 1; console.log('FAIL root-llms-284: root llms.txt is not the ai/llms.txt rewrite'); }
+  if (files284['llms-full.txt'] && files284['llms-full.txt'].ok && a2 && files284['llms-full.txt'].len !== a2.len) { failures += 1; console.log('FAIL root-full-284: root llms-full.txt is not the ai/llms-full.txt rewrite'); }
 }
 // 2.85: no media/ or reports/ folders; data is JSON in _core/data; one versioned kit zip and links to it.
 {
@@ -1909,6 +1909,40 @@ await page.setViewportSize({ width: 1280, height: 900 });
   if (!narrow.navOneRow) problems.push('390 nav wraps');
   if (!narrow.groupsOneRow || !narrow.densityRow || narrow.overflow > 0) problems.push('390 tray ' + JSON.stringify(narrow));
   if (problems.length) { failures += 1; console.log('FAIL site-320: ' + problems.join(' | ')); }
+}
+// 3.21: distribution and machine surface: /llms.txt and /llms-full.txt served at the root, Cloudflare _headers
+// with CORS for the kit and immutable caching for version-pinned trees, each release published at its own
+// /v<version>/_core/ copy (v3.20 unchanged, v3.21 current), and the MIT LICENSE in the repo.
+{
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const c321 = await page.evaluate(async () => {
+    const st = async (u) => { try { const r = await fetch(u, { cache: 'no-store' }); return { ok: r.ok, status: r.status, text: r.ok ? await r.text() : '' }; } catch (e) { return { ok: false, status: 0, text: '' }; } };
+    const version = (window.Atlas && window.Atlas.version) || '';
+    const llms = await st('llms.txt'), full = await st('llms-full.txt');
+    const aiLlms = await st('ai/llms.txt'), aiFull = await st('ai/llms-full.txt');
+    const headers = await st('_headers');
+    const lic = await st('LICENSE');
+    const pinCss = await st(`v${version}/_core/atlas.css`), pinJs = await st(`v${version}/_core/atlas.js`);
+    const curCss = await st('_core/atlas.css'), curJs = await st('_core/atlas.js');
+    const oldJs = await st('v3.20/_core/atlas.js');
+    return {
+      version, llmsRoot: llms.status, llmsFull: full.status, llmsSame: llms.text === aiLlms.text, fullSame: full.text === aiFull.text,
+      headers: headers.status, headersText: headers.text, lic: lic.status,
+      licMit: /^MIT License/.test(lic.text) && lic.text.includes('Copyright (c) 2026 Tabish Kumri'),
+      pinCss: pinCss.status, pinJs: pinJs.status, pinCssSame: pinCss.text === curCss.text, pinJsSame: pinJs.text === curJs.text,
+      oldJs: oldJs.status, oldVersion: (oldJs.text.match(/const version = '([^']+)'/) || [])[1] || '',
+    };
+  });
+  const p321 = [];
+  if (c321.llmsRoot !== 200 || c321.llmsFull !== 200 || !c321.llmsSame || !c321.fullSame) p321.push('root llms ' + JSON.stringify({ llms: c321.llmsRoot, full: c321.llmsFull, same: c321.llmsSame, fullSame: c321.fullSame }));
+  if (c321.headers !== 200) p321.push('_headers not served');
+  for (const block of ['/_core/*\n  Access-Control-Allow-Origin: *', '/_external/*\n  Access-Control-Allow-Origin: *', '/ai/*\n  Access-Control-Allow-Origin: *', `/v${c321.version}/_core/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=31536000, immutable`]) if (!c321.headersText.includes(block)) p321.push('_headers missing ' + block.split('\n')[0]);
+  if (c321.lic !== 200 || !c321.licMit) p321.push('LICENSE missing or not MIT (Copyright (c) 2026 Tabish Kumri)');
+  if (c321.pinCss !== 200 || c321.pinJs !== 200 || !c321.pinCssSame || !c321.pinJsSame) p321.push(`version pin ${c321.version} ` + JSON.stringify({ css: c321.pinCss, js: c321.pinJs, cssSame: c321.pinCssSame, jsSame: c321.pinJsSame }));
+  if (c321.oldJs !== 200 || c321.oldVersion !== '3.20') p321.push('v3.20 pin ' + JSON.stringify({ st: c321.oldJs, v: c321.oldVersion }));
+  if (p321.length) { failures += 1; console.log('FAIL dist-321: ' + p321.join(' | ')); }
 }
 await browser.close();
 server.close();

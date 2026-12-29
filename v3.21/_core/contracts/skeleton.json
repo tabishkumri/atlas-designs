@@ -1,0 +1,111 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "skeleton",
+  "version": "1.0.0",
+  "atlas": "3.21",
+  "status": "stable",
+  "description": "Placeholder blocks that hold layout while content loads. Container is aria-busy; blocks are hidden from AT; no shimmer under reduced motion.",
+  "root": {
+    "selector": ".atlas-skeleton",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-shape": {
+      "attr": "data-shape",
+      "type": "enum",
+      "values": [
+        "text",
+        "circle",
+        "rect"
+      ],
+      "default": "text"
+    },
+    "data-width": {
+      "attr": "data-width",
+      "type": "enum",
+      "values": [
+        "quarter",
+        "half",
+        "most",
+        "full"
+      ],
+      "default": "full"
+    },
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-skeleton",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "block": {
+      "selector": ".atlas-skeleton__block",
+      "required": true,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "none": {
+      "selector": "static: no hover, focus, pressed or disabled state"
+    },
+    "shimmer": {
+      "selector": "when motion is allowed the blocks carry a moving highlight on the block fill; under reduced motion they stay a flat fill"
+    }
+  },
+  "a11y": {
+    "role": "Busy region",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "None",
+        "action": "Not focusable. The blocks are aria-hidden and the container is a busy region"
+      }
+    ],
+    "wcag": [
+      "2.2.2",
+      "4.1.3"
+    ],
+    "minTarget": "n/a, not interactive",
+    "notes": [
+      "Remove aria-busy and the skeleton together when content arrives",
+      "Announce completion with announce() if focus does not move"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-skeleton-block-bg",
+    "--atlas-component-skeleton-block-bg-skeleton-shimmer",
+    "--atlas-component-skeleton-root-gap"
+  ],
+  "ai": {
+    "usageHints": [
+      "Blocks are aria-hidden spans"
+    ],
+    "whenToUse": "Content areas with known layout.",
+    "whenNotToUse": "Unknown layout (spinner).",
+    "commonMistakes": [
+      "Forgetting aria-hidden on blocks"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<div class=\"atlas-skeleton\" aria-busy=\"true\">\n  <span class=\"atlas-skeleton__block\" data-shape=\"circle\" aria-hidden=\"true\"></span>\n  <span class=\"atlas-skeleton__block\" data-width=\"most\" aria-hidden=\"true\"></span>\n  <span class=\"atlas-skeleton__block\" data-width=\"half\" aria-hidden=\"true\"></span>\n</div>"
+    }
+  ]
+}

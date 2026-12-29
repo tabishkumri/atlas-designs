@@ -1,0 +1,274 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "button",
+  "version": "1.0.0",
+  "atlas": "3.20",
+  "status": "stable",
+  "description": "Action button with data-variant looks (primary, secondary, ghost, danger, link, inverse, ghost-inverse), or compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger); three sizes and a loading state.",
+  "root": {
+    "selector": ".atlas-button",
+    "el": [
+      "a",
+      "button"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "primary",
+        "secondary",
+        "ghost",
+        "danger",
+        "link",
+        "inverse",
+        "ghost-inverse"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "solid",
+        "soft",
+        "outline",
+        "ghost"
+      ]
+    },
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "brand",
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
+    },
+    "aria-controls": {
+      "attr": "aria-controls",
+      "type": "string"
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    },
+    "aria-disabled": {
+      "attr": "aria-disabled",
+      "type": "boolean"
+    },
+    "aria-expanded": {
+      "attr": "aria-expanded",
+      "type": "boolean"
+    },
+    "aria-haspopup": {
+      "attr": "aria-haspopup",
+      "type": "enum",
+      "values": [
+        "menu"
+      ]
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "data-atlas-close": {
+      "attr": "data-atlas-close",
+      "type": "boolean"
+    },
+    "data-atlas-copy-button": {
+      "attr": "data-atlas-copy-button",
+      "type": "boolean"
+    },
+    "data-atlas-copy-text": {
+      "attr": "data-atlas-copy-text",
+      "type": "string"
+    },
+    "data-atlas-initial-focus": {
+      "attr": "data-atlas-initial-focus",
+      "type": "boolean"
+    },
+    "data-atlas-label-announce-copied": {
+      "attr": "data-atlas-label-announce-copied",
+      "type": "string"
+    },
+    "data-atlas-label-copied": {
+      "attr": "data-atlas-label-copied",
+      "type": "string"
+    },
+    "data-atlas-load-more-button": {
+      "attr": "data-atlas-load-more-button",
+      "type": "boolean"
+    },
+    "data-atlas-sheet": {
+      "attr": "data-atlas-sheet",
+      "type": "string"
+    },
+    "data-atlas-tour-start": {
+      "attr": "data-atlas-tour-start",
+      "type": "string"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "data-pc-set": {
+      "attr": "data-pc-set",
+      "type": "string"
+    },
+    "type": {
+      "attr": "type",
+      "type": "enum",
+      "values": [
+        "button",
+        "submit",
+        "reset"
+      ],
+      "default": "button",
+      "required": true,
+      "requiredFor": [
+        "button"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-button",
+      "required": true,
+      "el": [
+        "button",
+        "a"
+      ]
+    },
+    "icon": {
+      "selector": ".atlas-button__icon",
+      "required": false,
+      "el": [
+        "svg"
+      ]
+    }
+  },
+  "states": {
+    "disabled": {
+      "selector": ":disabled"
+    },
+    "disabled-focusable": {
+      "selector": "[aria-disabled=\"true\"]"
+    },
+    "loading": {
+      "selector": "[aria-busy=\"true\"]",
+      "when": {
+        "aria-busy": "true"
+      },
+      "requires": {
+        "aria-disabled": "true"
+      },
+      "description": "Keep focus. aria-busy must be paired with aria-disabled; the click handler ignores activation."
+    },
+    "focus": {
+      "selector": ":focus-visible"
+    },
+    "hover": {
+      "selector": ":hover"
+    },
+    "active": {
+      "selector": ":active"
+    }
+  },
+  "a11y": {
+    "role": "button",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "Activate"
+      }
+    ],
+    "wcag": [
+      "1.4.11",
+      "1.4.3",
+      "2.1.1",
+      "2.4.7",
+      "2.5.3",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Always set type.",
+      "aria-busy keeps focus; also set aria-disabled and ignore clicks in your handler.",
+      "inverse and ghost-inverse are for inverse surfaces; their focus ring uses the inverse focus token"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-button-primary-bg",
+    "--atlas-component-button-primary-bg-hover",
+    "--atlas-component-button-primary-bg-active",
+    "--atlas-component-button-primary-text",
+    "--atlas-component-button-soft-bg",
+    "--atlas-component-button-soft-bg-hover",
+    "--atlas-component-button-soft-bg-active",
+    "--atlas-component-button-soft-text",
+    "--atlas-component-button-soft-border",
+    "--atlas-component-button-neutral-solid-bg",
+    "--atlas-component-button-neutral-solid-bg-hover",
+    "--atlas-component-button-neutral-solid-text",
+    "--atlas-component-button-info-solid-bg",
+    "--atlas-component-button-info-solid-text",
+    "--atlas-component-button-success-solid-bg",
+    "--atlas-component-button-success-solid-text",
+    "--atlas-component-button-warning-solid-bg",
+    "--atlas-component-button-warning-solid-text",
+    "--atlas-component-button-danger-solid-bg",
+    "--atlas-component-button-danger-solid-bg-hover",
+    "--atlas-component-button-danger-solid-bg-active",
+    "--atlas-component-button-danger-solid-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "data-appearance solid|soft|outline|ghost with data-tone brand|neutral|info|success|warning|danger composes a look; data-variant keeps the original named looks",
+      "data-variant picks the look, data-size picks sm|md|lg",
+      "Loading: aria-busy=\"true\" plus aria-disabled=\"true\"",
+      "No modifier classes, only data attributes",
+      "On an inverse surface use data-variant=\"inverse\" and \"ghost-inverse\"",
+      "Choosing (Which button?): Is it the one main action of the view? → Primary button (one per view) (data-variant=\"primary\").",
+      "Choosing (Which button?): Is it a quiet action in a toolbar, card or table row? → Ghost button (data-variant=\"ghost\").",
+      "Choosing (Which button?): Otherwise → Secondary button (data-variant=\"secondary\")."
+    ],
+    "whenToUse": "Any action: submit, save, open a dialog.",
+    "whenNotToUse": "Navigation to another page (use link).",
+    "commonMistakes": [
+      "Omitting type inside a form submits it",
+      "Using disabled for loading loses focus"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Save changes</button>"
+    }
+  ]
+}

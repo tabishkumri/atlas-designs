@@ -8,7 +8,9 @@ A general, industry-agnostic design system in plain HTML, CSS, JS, JSON and `.mj
 
 | Path | What it is |
 |---|---|
-| `index.html`, `ai/llms.txt`, `ai/llms-full.txt`, `ai/robots.txt`, `ai/sitemap.xml`, `_redirects` | Generated docs site and machine-readable surface: the AI and crawler files live under `ai/`, and `_redirects` serves them at the standard root URLs `/robots.txt` and `/sitemap.xml`. The build writes no Markdown files; the documents are rendered in memory for `llms-full.txt` only. |
+| `index.html`, `ai/llms.txt`, `ai/llms-full.txt`, `ai/robots.txt`, `ai/sitemap.xml`, `_redirects`, `_headers` | Generated docs site and machine-readable surface: the AI and crawler files live under `ai/`, and `_redirects` serves them at the standard root URLs `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt`. `_headers` sends `Access-Control-Allow-Origin: *` for `/_core/*`, `/_external/*` and `/ai/*` (so a page on another site that links `atlas.css` loads its fonts) and immutable caching for the version-pinned trees. The build writes no Markdown files; the documents are rendered in memory for `llms-full.txt` only. |
+| `v<version>/_core/` | Version-pinned assets: each release publishes its own `_core/` tree (e.g. `/v3.20/_core/atlas.css`, `/v3.21/_core/atlas.css`), written once and never changed by a later build, so a page can pin a version in its links. The build writes the current version's folder and checks the published ones. |
+| `LICENSE` | MIT licence, Copyright (c) 2026 Tabish Kumri; included in the kit. |
 | `_core/build/build.mjs` | The build: regenerates tokens, stylesheet, script, data, contracts, platform exports, docs HTML and the ai/ llms files, then runs every check. Fails on stale output or a broken rule. |
 | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js` | The product: stylesheet, script (assembled from `_core/src/*.js` in filename order) and component specs, examples and guides. |
 | `_core/primitives.json`, `_core/semantics.json`, `_core/component-tokens.json`, `_core/contrast-high.json` | Three-tier tokens in DTCG 2025.10 typed format, high-contrast overrides, all build-checked. |
@@ -57,3 +59,7 @@ Set on `<html>` or any container subtree: `data-theme` (`light`, `dark`, `auto`)
 ## Telemetry
 
 Atlas makes no network calls and ships no analytics by default. `Atlas.telemetry` in `_core/atlas.js` is the one opt-in channel and is off until a product calls `Atlas.telemetry.enable(endpoint, { intervalMs })` with its own http(s) endpoint. When enabled it queues only six aggregate events with flat scalar props and no personal data; `flush()` posts them and `disable()` stops it. `_core/proofs/smoke.mjs` checks nothing is sent while off.
+
+## Licence
+
+MIT. The licence text is in `LICENSE` (Copyright (c) 2026 Tabish Kumri) and ships in the kit. The bundled fonts keep their own licences: ABeeZee and Inter under the SIL Open Font License, in `_core/assets/fonts/`.

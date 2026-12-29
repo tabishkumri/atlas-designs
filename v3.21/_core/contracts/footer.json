@@ -1,0 +1,102 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "footer",
+  "version": "1.0.0",
+  "atlas": "3.21",
+  "status": "stable",
+  "description": "Page footer: a row of links, an optional legal line, and a top rule. <footer> at body level is the contentinfo landmark.",
+  "root": {
+    "selector": ".atlas-footer",
+    "el": [
+      "footer"
+    ]
+  },
+  "props": {
+    "data-align": {
+      "attr": "data-align",
+      "type": "enum",
+      "values": [
+        "center"
+      ]
+    },
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "minimal"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-footer",
+      "required": true
+    },
+    "inner": {
+      "selector": ".atlas-footer__inner",
+      "required": true
+    },
+    "links": {
+      "selector": ".atlas-footer__links",
+      "required": false
+    },
+    "legal": {
+      "selector": ".atlas-footer__legal",
+      "required": false
+    }
+  },
+  "states": {
+    "link hover": {
+      "selector": ".atlas-footer__links a:hover"
+    },
+    "link focus": {
+      "selector": ".atlas-footer__links a:focus-visible"
+    }
+  },
+  "a11y": {
+    "role": "contentinfo",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the links in order"
+      }
+    ],
+    "wcag": [
+      "1.4.3",
+      "2.4.7",
+      "2.5.8"
+    ],
+    "minTarget": "24px on the links (44px on coarse pointers)",
+    "notes": [
+      "One <footer> per page, at body level, so it maps to contentinfo",
+      "A footer inside article or section is not contentinfo and needs no role",
+      "Links keep a 24px target and an underline, never colour alone"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-footer-root-text",
+    "--atlas-component-footer-root-border",
+    "--atlas-component-footer-links-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "Put it at the end of the page, outside main"
+    ],
+    "whenToUse": "Close a page with secondary navigation and legal text.",
+    "whenNotToUse": "For actions after a form (button-group) or site navigation (navbar)."
+  },
+  "examples": [
+    {
+      "title": "Links and legal line",
+      "html": "<footer class=\"atlas-footer\">\n  <div class=\"atlas-footer__inner\">\n    <nav class=\"atlas-footer__links\" aria-label=\"Footer\">\n      <a href=\"#privacy\">Privacy</a>\n      <a href=\"#terms\">Terms</a>\n      <a href=\"#accessibility\">Accessibility</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <p class=\"atlas-footer__legal\">© 2026 Atlas Design</p>\n  </div>\n</footer>"
+    }
+  ]
+}

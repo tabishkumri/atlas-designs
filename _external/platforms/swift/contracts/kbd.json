@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "kbd",
- "atlas": "3.20",
+ "atlas": "3.21",
  "status": "stable",
  "root": {
   "selector": ".atlas-kbd",

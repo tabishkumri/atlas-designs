@@ -1,0 +1,310 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "navbar",
+  "version": "1.0.0",
+  "atlas": "3.21",
+  "status": "stable",
+  "description": "Site header with links, per-item disclosure submenus, a megamenu panel and a mobile drawer with nested groups. Disclosure navigation, never ARIA menu roles.",
+  "root": {
+    "selector": ".atlas-navbar",
+    "el": [
+      "header"
+    ]
+  },
+  "props": {
+    "data-sticky": {
+      "attr": "data-sticky",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-navbar",
+      "required": true,
+      "el": [
+        "header"
+      ]
+    },
+    "inner": {
+      "selector": ".atlas-navbar__inner",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "brand": {
+      "selector": ".atlas-navbar__brand",
+      "required": false,
+      "el": [
+        "a"
+      ]
+    },
+    "toggle": {
+      "selector": ".atlas-navbar__toggle",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "nav": {
+      "selector": ".atlas-navbar__nav",
+      "required": true,
+      "el": [
+        "nav"
+      ]
+    },
+    "link": {
+      "selector": ".atlas-navbar__link",
+      "required": true,
+      "el": [
+        "a",
+        "button"
+      ]
+    },
+    "submenu": {
+      "selector": ".atlas-navbar__submenu",
+      "required": false,
+      "el": [
+        "ul"
+      ]
+    },
+    "actions": {
+      "selector": ".atlas-navbar__actions",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "megamenu": {
+      "selector": ".atlas-navbar__megamenu",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "megamenu-grid": {
+      "selector": ".atlas-navbar__megamenu-grid",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "megamenu-heading": {
+      "selector": ".atlas-navbar__megamenu-heading",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "megamenu-list": {
+      "selector": ".atlas-navbar__megamenu-list",
+      "required": false,
+      "el": [
+        "ul"
+      ]
+    },
+    "megamenu-item": {
+      "selector": ".atlas-navbar__megamenu-item",
+      "required": false,
+      "el": [
+        "li"
+      ]
+    },
+    "megamenu-title": {
+      "selector": ".atlas-navbar__megamenu-title",
+      "required": false,
+      "el": [
+        "a"
+      ]
+    },
+    "megamenu-desc": {
+      "selector": ".atlas-navbar__megamenu-desc",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "megamenu-footer": {
+      "selector": ".atlas-navbar__megamenu-footer",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "megamenu-all": {
+      "selector": ".atlas-navbar__megamenu-all",
+      "required": false,
+      "el": [
+        "a"
+      ]
+    },
+    "drawer": {
+      "selector": ".atlas-navbar__drawer",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "drawer-list": {
+      "selector": ".atlas-navbar__drawer-list",
+      "required": false,
+      "el": [
+        "ul"
+      ]
+    },
+    "drawer-link": {
+      "selector": ".atlas-navbar__drawer-link",
+      "required": false,
+      "el": [
+        "a"
+      ]
+    },
+    "drawer-trigger": {
+      "selector": ".atlas-navbar__drawer-trigger",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "drawer-sub": {
+      "selector": ".atlas-navbar__drawer-sub",
+      "required": false,
+      "el": [
+        "ul"
+      ]
+    },
+    "drawer-sublabel": {
+      "selector": ".atlas-navbar__drawer-sublabel",
+      "required": false,
+      "el": [
+        "li"
+      ]
+    },
+    "drawer-sublink": {
+      "selector": ".atlas-navbar__drawer-sublink",
+      "required": false,
+      "el": [
+        "a"
+      ]
+    }
+  },
+  "states": {
+    "current": {
+      "selector": "aria-current=\"page\" takes the on-nav ink and the bottom underline; inside a submenu or drawer it also takes the selected fill"
+    },
+    "expanded": {
+      "selector": "aria-expanded=\"true\" on a disclosure button marks it open the same way and shows its submenu, megamenu or drawer group"
+    },
+    "hover": {
+      "selector": "links brighten to the on-nav ink and underline; submenu items take the hover fill"
+    },
+    "megamenu open": {
+      "selector": "the megamenu panel shows on the raised surface with elevation and its heading and description inks"
+    },
+    "drawer open": {
+      "selector": "the drawer shows when its toggle is expanded; drawer items take the nav hover and nav selected fills"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the 2px ring in the on-nav focus colour on the bar and the panel focus colour inside a panel"
+    }
+  },
+  "a11y": {
+    "role": [
+      "banner (header)",
+      "navigation"
+    ],
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter / Space",
+        "action": "Toggle submenu, megamenu or drawer group"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close open submenu, megamenu or mobile menu; focus returns to its button"
+      },
+      {
+        "keys": "Tab",
+        "action": "Natural order; closes a panel when focus leaves it"
+      },
+      {
+        "keys": "None",
+        "action": "Hover-intent never takes over keyboard focus; the same panels open by click, Enter or Space"
+      }
+    ],
+    "wcag": [
+      "2.1.1",
+      "2.4.1",
+      "2.4.11",
+      "2.4.3",
+      "2.5.8",
+      "3.2.3",
+      "3.2.6",
+      "1.4.3",
+      "1.4.11",
+      "2.4.7"
+    ],
+    "minTarget": "24px (44px on coarse pointers below 48rem)",
+    "notes": [
+      "No role=menu: site navigation is a list of links with disclosure buttons",
+      "Megamenu and drawer groups are disclosure buttons with aria-expanded and aria-controls; their panels carry hidden when closed",
+      "Hover-intent opens the megamenu on fine pointers only; keyboard and touch use click, Enter or Space",
+      "Escape closes an open megamenu or drawer group and returns focus to its trigger; clicking outside closes it",
+      "Sticky variant publishes --atlas-layout-sticky-offset on <html> for scroll-padding (2.4.11)",
+      "Help link slot: data-slot=\"help\" in the actions area keeps the same relative order across pages (3.2.6)",
+      "Below 48rem the nav collapses only when JS is ready; a drawer panel takes over when the toggle points at it"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:toggle",
+      "detail": "{open, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-navbar-root-bg",
+    "--atlas-component-navbar-root-text",
+    "--atlas-component-navbar-root-muted-text",
+    "--atlas-component-navbar-root-focus",
+    "--atlas-component-navbar-submenu-bg",
+    "--atlas-component-navbar-panel-border",
+    "--atlas-component-navbar-panel-shadow",
+    "--atlas-component-navbar-panel-focus",
+    "--atlas-component-navbar-panel-text",
+    "--atlas-component-navbar-panel-muted",
+    "--atlas-component-navbar-panel-link",
+    "--atlas-component-navbar-panel-link-hover",
+    "--atlas-component-navbar-panel-brand",
+    "--atlas-component-navbar-panel-divider",
+    "--atlas-component-navbar-item-bg-hover",
+    "--atlas-component-navbar-item-bg-selected",
+    "--atlas-component-navbar-nav-item-bg-hover",
+    "--atlas-component-navbar-nav-item-bg-selected"
+  ],
+  "ai": {
+    "usageHints": [
+      "Sub-lists use button aria-expanded + aria-controls",
+      "Nav links are <a href>",
+      "Megamenu trigger: button.atlas-navbar__link with aria-expanded and aria-controls pointing at the megamenu panel id",
+      "Mobile drawer: toggle aria-controls points at the drawer id; nested groups use button.atlas-navbar__drawer-trigger with aria-controls",
+      "Choosing (Which navigation?): Otherwise → Navbar, for a few top-level sections (<header class=\"atlas-navbar\">)."
+    ],
+    "whenToUse": "Top-level site navigation.",
+    "whenNotToUse": "Action lists (menu).",
+    "commonMistakes": [
+      "ARIA menu roles on navigation"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<header class=\"atlas-navbar\" data-sticky>\n  <div class=\"atlas-navbar__inner\">\n    <a class=\"atlas-navbar__brand\" href=\"#home\">Atlas</a>\n    <button type=\"button\" class=\"atlas-navbar__toggle\" aria-expanded=\"false\" aria-controls=\"nav-main\" aria-label=\"Menu\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 6h14M3 10h14M3 14h14\"/></svg></button>\n    <nav id=\"nav-main\" class=\"atlas-navbar__nav\" aria-label=\"Main\">\n      <ul class=\"atlas-navbar__list\" role=\"list\">\n        <li class=\"atlas-navbar__item\"><a class=\"atlas-navbar__link\" href=\"#home\" aria-current=\"page\">Home</a></li>\n        <li class=\"atlas-navbar__item\">\n          <button type=\"button\" class=\"atlas-navbar__link\" aria-expanded=\"false\" aria-controls=\"nav-products\">Products</button>\n          <ul id=\"nav-products\" class=\"atlas-navbar__submenu\" role=\"list\" hidden>\n            <li><a class=\"atlas-navbar__link\" href=\"#cards\">Cards</a></li>\n            <li><a class=\"atlas-navbar__link\" href=\"#loans\">Loans</a></li>\n          </ul>\n        </li>\n        <li class=\"atlas-navbar__item\"><a class=\"atlas-navbar__link\" href=\"#support\">Support</a></li>\n      </ul>\n    </nav>\n    <div class=\"atlas-navbar__actions\" data-slot=\"help\"><a class=\"atlas-navbar__link\" href=\"#help\">Help</a></div>\n  </div>\n</header>"
+    }
+  ]
+}

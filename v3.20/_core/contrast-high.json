@@ -1,0 +1,1805 @@
+{
+ "$description": "Atlas Design high-contrast semantic overrides for data-contrast=\"high\" (and the OS prefers-contrast: more setting unless data-contrast=\"standard\"). Paths match _core/semantics.json; every $value is a standard DTCG alias to an existing primitive token (DTCG 2025.10 alias form). Light values sit on $value; dark values sit in $extensions.atlas.modes.dark. Text pairs target AAA (7:1); UI borders and focus keep at least 3:1 (most reach 7:1).",
+ "color": {
+  "bg": {
+   "canvas": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast page background (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.black}"
+      }
+     }
+    }
+   },
+   "surface": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast surface (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.black}"
+      }
+     }
+    }
+   },
+   "surface-raised": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast raised surface (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.black}"
+      }
+     }
+    }
+   },
+   "surface-sunken": {
+    "$type": "color",
+    "$value": "{color.neutral.100}",
+    "$description": "High-contrast sunken surface (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.black}"
+      }
+     }
+    }
+   },
+   "disabled": {
+    "$type": "color",
+    "$value": "{color.neutral.100}",
+    "$description": "High-contrast disabled surface (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.800}"
+      }
+     }
+    }
+   },
+   "active": {
+    "$type": "color",
+    "$value": "{color.neutral.200}",
+    "$description": "High-contrast active surface (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.800}"
+      }
+     }
+    }
+   },
+   "nav": {
+    "$type": "color",
+    "$value": "{color.accent.950}",
+    "$description": "High-contrast nav surface (light and dark): near-black accent.",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.accent.950}"
+      }
+     }
+    }
+   },
+   "nav-hover": {
+    "$type": "color",
+    "$value": "{color.accent.900}",
+    "$description": "High-contrast nav hover surface (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.accent.900}"
+      }
+     }
+    }
+   },
+   "nav-selected": {
+    "$type": "color",
+    "$value": "{color.accent.800}",
+    "$description": "High-contrast nav selected surface (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.accent.800}"
+      }
+     }
+    }
+   },
+   "highlight": {
+    "$type": "color",
+    "$value": "{color.warning.100}",
+    "$description": "High-contrast highlight wash (light); dark uses the deepest warning tint so link and required text stay AAA.",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.warning.950}"
+      }
+     }
+    }
+   },
+   "inverse": {
+    "$type": "color",
+    "$value": "{color.black}",
+    "$description": "High-contrast bg.inverse value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "brand-subtle": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast bg.brand-subtle value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.black}"
+      }
+     }
+    }
+   },
+   "accent-subtle": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast bg.accent-subtle value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.black}"
+      }
+     }
+    }
+   },
+   "hover": {
+    "$type": "color",
+    "$value": "{color.neutral.100}",
+    "$description": "High-contrast bg.hover value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.800}"
+      }
+     }
+    }
+   },
+   "selected": {
+    "$type": "color",
+    "$value": "{color.brand.100}",
+    "$description": "High-contrast bg.selected value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.900}"
+      }
+     }
+    }
+   },
+   "scrim": {
+    "$type": "color",
+    "$value": "{color.scrim.light}",
+    "$description": "High-contrast bg.scrim value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.scrim.dark}"
+      }
+     }
+    }
+   },
+   "brand-muted": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast bg.brand-muted value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.black}"
+      }
+     }
+    }
+   },
+   "inverse-subtle": {
+    "$type": "color",
+    "$value": "{color.neutral.900}",
+    "$description": "High-contrast bg.inverse-subtle value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.100}"
+      }
+     }
+    }
+   },
+   "input-readonly": {
+    "$type": "color",
+    "$value": "{color.neutral.100}",
+    "$description": "High-contrast bg.input-readonly value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.800}"
+      }
+     }
+    }
+   },
+   "skeleton": {
+    "$type": "color",
+    "$value": "{color.neutral.500}",
+    "$description": "High-contrast bg.skeleton value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.500}"
+      }
+     }
+    }
+   },
+   "skeleton-shimmer": {
+    "$type": "color",
+    "$value": "{color.neutral.100}",
+    "$description": "High-contrast bg.skeleton-shimmer value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.600}"
+      }
+     }
+    }
+   },
+   "selection": {
+    "$type": "color",
+    "$value": "{color.brand.200}",
+    "$description": "High-contrast text selection background.",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.800}"
+      }
+     }
+    }
+   }
+  },
+  "text": {
+   "primary": {
+    "$type": "color",
+    "$value": "{color.neutral.950}",
+    "$description": "High-contrast primary text (light): 20:1 on white.",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "secondary": {
+    "$type": "color",
+    "$value": "{color.neutral.950}",
+    "$description": "High-contrast secondary text (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "tertiary": {
+    "$type": "color",
+    "$value": "{color.neutral.900}",
+    "$description": "High-contrast tertiary text (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "placeholder": {
+    "$type": "color",
+    "$value": "{color.neutral.900}",
+    "$description": "High-contrast placeholder (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.100}"
+      }
+     }
+    }
+   },
+   "disabled": {
+    "$type": "color",
+    "$value": "{color.neutral.700}",
+    "$description": "High-contrast disabled text (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.200}"
+      }
+     }
+    }
+   },
+   "link": {
+    "$type": "color",
+    "$value": "{color.brand.900}",
+    "$description": "High-contrast link ink (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.200}"
+      }
+     }
+    }
+   },
+   "link-hover": {
+    "$type": "color",
+    "$value": "{color.brand.950}",
+    "$description": "High-contrast hovered link ink (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.100}"
+      }
+     }
+    }
+   },
+   "brand": {
+    "$type": "color",
+    "$value": "{color.brand.900}",
+    "$description": "High-contrast brand text (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.200}"
+      }
+     }
+    }
+   },
+   "required": {
+    "$type": "color",
+    "$value": "{color.danger.800}",
+    "$description": "High-contrast required marker (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.danger.200}"
+      }
+     }
+    }
+   },
+   "accent": {
+    "$type": "color",
+    "$value": "{color.accent.900}",
+    "$description": "High-contrast accent text (light): 13.5:1 on white.",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.accent.100}"
+      }
+     }
+    }
+   },
+   "on-nav": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast navigation text (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "on-nav-muted": {
+    "$type": "color",
+    "$value": "{color.neutral.100}",
+    "$description": "High-contrast secondary navigation text (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.200}"
+      }
+     }
+    }
+   },
+   "inverse": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast text.inverse value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.black}"
+      }
+     }
+    }
+   },
+   "on-highlight": {
+    "$type": "color",
+    "$value": "{color.neutral.950}",
+    "$description": "High-contrast text.on-highlight value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "inverse-secondary": {
+    "$type": "color",
+    "$value": "{color.neutral.100}",
+    "$description": "High-contrast text.inverse-secondary value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.900}"
+      }
+     }
+    }
+   },
+   "link-inverse": {
+    "$type": "color",
+    "$value": "{color.brand.200}",
+    "$description": "High-contrast text.link-inverse value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.800}"
+      }
+     }
+    }
+   },
+   "visited": {
+    "$type": "color",
+    "$value": "{color.accent.800}",
+    "$description": "High-contrast text.visited value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.accent.200}"
+      }
+     }
+    }
+   }
+  },
+  "border": {
+   "subtle": {
+    "$type": "color",
+    "$value": "{color.neutral.600}",
+    "$description": "High-contrast subtle border (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.500}"
+      }
+     }
+    }
+   },
+   "default": {
+    "$type": "color",
+    "$value": "{color.neutral.700}",
+    "$description": "High-contrast default border (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.400}"
+      }
+     }
+    }
+   },
+   "strong": {
+    "$type": "color",
+    "$value": "{color.neutral.900}",
+    "$description": "High-contrast strong border (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "input": {
+    "$type": "color",
+    "$value": "{color.neutral.900}",
+    "$description": "High-contrast input outline (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.100}"
+      }
+     }
+    }
+   },
+   "input-hover": {
+    "$type": "color",
+    "$value": "{color.neutral.950}",
+    "$description": "High-contrast input outline on hover (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "focus": {
+    "$type": "color",
+    "$value": "{color.neutral.950}",
+    "$description": "High-contrast focus ring (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "danger": {
+    "$type": "color",
+    "$value": "{color.danger.800}",
+    "$description": "High-contrast invalid outline (light).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.danger.200}"
+      }
+     }
+    }
+   },
+   "focus-on-inverse": {
+    "$type": "color",
+    "$value": "{color.brand.300}",
+    "$description": "High-contrast focus ring on inverse surfaces (light); dark uses deep brand for light inverse surfaces.",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.900}"
+      }
+     }
+    }
+   },
+   "focus-on-nav": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast focus ring on navigation and lightbox surfaces (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "brand": {
+    "$type": "color",
+    "$value": "{color.brand.900}",
+    "$description": "High-contrast border.brand value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.200}"
+      }
+     }
+    }
+   },
+   "selected": {
+    "$type": "color",
+    "$value": "{color.brand.900}",
+    "$description": "High-contrast border.selected value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.200}"
+      }
+     }
+    }
+   },
+   "inverse": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast border.inverse value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.black}"
+      }
+     }
+    }
+   },
+   "inverse-muted": {
+    "$type": "color",
+    "$value": "{color.neutral.300}",
+    "$description": "High-contrast border.inverse-muted value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.700}"
+      }
+     }
+    }
+   }
+  },
+  "action": {
+   "primary": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.brand.900}",
+     "$description": "High-contrast primary action fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.brand.300}"
+       }
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.brand.950}",
+     "$description": "High-contrast primary action hover fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.brand.200}"
+       }
+      }
+     }
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.black}",
+     "$description": "High-contrast primary action pressed fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.brand.100}"
+       }
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.white}",
+     "$description": "High-contrast primary action label (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.950}"
+       }
+      }
+     }
+    }
+   },
+   "secondary": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.white}",
+     "$description": "High-contrast secondary action fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.800}"
+       }
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.neutral.100}",
+     "$description": "High-contrast secondary action hover fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.700}"
+       }
+      }
+     }
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.neutral.200}",
+     "$description": "High-contrast secondary action pressed fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.700}"
+       }
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.neutral.950}",
+     "$description": "High-contrast secondary action label (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.white}"
+       }
+      }
+     }
+    },
+    "border": {
+     "$type": "color",
+     "$value": "{color.neutral.950}",
+     "$description": "High-contrast secondary action outline (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.white}"
+       }
+      }
+     }
+    }
+   },
+   "ghost": {
+    "text": {
+     "$type": "color",
+     "$value": "{color.neutral.950}",
+     "$description": "High-contrast ghost action label (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.white}"
+       }
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.neutral.100}",
+     "$description": "High-contrast ghost action hover fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.800}"
+       }
+      }
+     }
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.neutral.200}",
+     "$description": "High-contrast ghost action pressed fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.700}"
+       }
+      }
+     }
+    }
+   },
+   "danger": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.danger.800}",
+     "$description": "High-contrast danger action fill (light); dark switches to a bright high-polarity fill with a dark label.",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.200}"
+       }
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.danger.900}",
+     "$description": "High-contrast danger action hover fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.100}"
+       }
+      }
+     }
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.black}",
+     "$description": "High-contrast danger action pressed fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.50}"
+       }
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.white}",
+     "$description": "High-contrast danger action label (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.950}"
+       }
+      }
+     }
+    }
+   },
+   "inverse": {
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.neutral.200}",
+     "$description": "High-contrast inverse action pressed fill (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.700}"
+       }
+      }
+     }
+    },
+    "bg": {
+     "$type": "color",
+     "$value": "{color.white}",
+     "$description": "High-contrast action.inverse.bg value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.950}"
+       }
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.neutral.100}",
+     "$description": "High-contrast action.inverse.bg-hover value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.800}"
+       }
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.black}",
+     "$description": "High-contrast action.inverse.text value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.white}"
+       }
+      }
+     }
+    }
+   },
+   "inverse-disabled": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.neutral.900}",
+     "$description": "High-contrast inverse disabled fill (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.100}"
+       }
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.neutral.200}",
+     "$description": "High-contrast inverse disabled label (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.700}"
+       }
+      }
+     }
+    }
+   },
+   "inverse-ghost": {
+    "text": {
+     "$type": "color",
+     "$value": "{color.white}",
+     "$description": "High-contrast action.inverse-ghost.text value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.950}"
+       }
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.neutral.800}",
+     "$description": "High-contrast action.inverse-ghost.bg-hover value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.200}"
+       }
+      }
+     }
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color.neutral.700}",
+     "$description": "High-contrast action.inverse-ghost.bg-active value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.300}"
+       }
+      }
+     }
+    }
+   },
+   "danger-ghost": {
+    "text": {
+     "$type": "color",
+     "$value": "{color.danger.800}",
+     "$description": "High-contrast action.danger-ghost.text value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.200}"
+       }
+      }
+     }
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color.danger.100}",
+     "$description": "High-contrast action.danger-ghost.bg-hover value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.900}"
+       }
+      }
+     }
+    }
+   }
+  },
+  "status": {
+   "info": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.info.100}",
+     "$description": "High-contrast info status surface (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.900}"
+       }
+      }
+     }
+    },
+    "border": {
+     "$type": "color",
+     "$value": "{color.info.800}",
+     "$description": "High-contrast info status border (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.300}"
+       }
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.info.900}",
+     "$description": "High-contrast info status text (light): AAA on its surface.",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.100}"
+       }
+      }
+     }
+    },
+    "icon": {
+     "$type": "color",
+     "$value": "{color.info.800}",
+     "$description": "High-contrast info status icon (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.200}"
+       }
+      }
+     }
+    },
+    "solid-bg": {
+     "$type": "color",
+     "$value": "{color.info.900}",
+     "$description": "High-contrast info solid surface (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.200}"
+       }
+      }
+     }
+    },
+    "solid-text": {
+     "$type": "color",
+     "$value": "{color.white}",
+     "$description": "High-contrast info solid-surface text (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.950}"
+       }
+      }
+     }
+    }
+   },
+   "success": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.success.100}",
+     "$description": "High-contrast success status surface (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.success.900}"
+       }
+      }
+     }
+    },
+    "border": {
+     "$type": "color",
+     "$value": "{color.success.800}",
+     "$description": "High-contrast success status border (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.success.300}"
+       }
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.success.900}",
+     "$description": "High-contrast success status text (light): AAA on its surface.",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.success.100}"
+       }
+      }
+     }
+    },
+    "icon": {
+     "$type": "color",
+     "$value": "{color.success.800}",
+     "$description": "High-contrast success status icon (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.success.200}"
+       }
+      }
+     }
+    },
+    "solid-bg": {
+     "$type": "color",
+     "$value": "{color.success.900}",
+     "$description": "High-contrast success solid surface (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.success.200}"
+       }
+      }
+     }
+    },
+    "solid-text": {
+     "$type": "color",
+     "$value": "{color.white}",
+     "$description": "High-contrast success solid-surface text (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.950}"
+       }
+      }
+     }
+    }
+   },
+   "warning": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.warning.100}",
+     "$description": "High-contrast warning status surface (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.warning.900}"
+       }
+      }
+     }
+    },
+    "border": {
+     "$type": "color",
+     "$value": "{color.warning.800}",
+     "$description": "High-contrast warning status border (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.warning.300}"
+       }
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.warning.900}",
+     "$description": "High-contrast warning status text (light): AAA on its surface.",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.warning.100}"
+       }
+      }
+     }
+    },
+    "icon": {
+     "$type": "color",
+     "$value": "{color.warning.800}",
+     "$description": "High-contrast warning status icon (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.warning.200}"
+       }
+      }
+     }
+    },
+    "solid-bg": {
+     "$type": "color",
+     "$value": "{color.warning.900}",
+     "$description": "High-contrast warning solid surface (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.warning.200}"
+       }
+      }
+     }
+    },
+    "solid-text": {
+     "$type": "color",
+     "$value": "{color.white}",
+     "$description": "High-contrast warning solid-surface text (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.950}"
+       }
+      }
+     }
+    }
+   },
+   "danger": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color.danger.100}",
+     "$description": "High-contrast danger status surface (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.900}"
+       }
+      }
+     }
+    },
+    "border": {
+     "$type": "color",
+     "$value": "{color.danger.800}",
+     "$description": "High-contrast danger status border (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.300}"
+       }
+      }
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color.danger.900}",
+     "$description": "High-contrast danger status text (light): AAA on its surface.",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.100}"
+       }
+      }
+     }
+    },
+    "icon": {
+     "$type": "color",
+     "$value": "{color.danger.800}",
+     "$description": "High-contrast danger status icon (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.200}"
+       }
+      }
+     }
+    },
+    "solid-bg": {
+     "$type": "color",
+     "$value": "{color.danger.900}",
+     "$description": "High-contrast danger solid surface (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.200}"
+       }
+      }
+     }
+    },
+    "solid-text": {
+     "$type": "color",
+     "$value": "{color.white}",
+     "$description": "High-contrast danger solid-surface text (light).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.950}"
+       }
+      }
+     }
+    }
+   }
+  },
+  "accent": {
+   "bg": {
+    "$type": "color",
+    "$value": "{color.accent.800}",
+    "$description": "High-contrast accent fill (light) with white label.",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.accent.300}"
+      }
+     }
+    }
+   },
+   "on": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast accent.on value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.950}"
+      }
+     }
+    }
+   }
+  },
+  "dataviz": {
+   "1": {
+    "$type": "color",
+    "$value": "{color.dataviz.light.1}",
+    "$description": "High-contrast dataviz.1 value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.dataviz.dark.1}"
+      }
+     }
+    }
+   },
+   "2": {
+    "$type": "color",
+    "$value": "{color.dataviz.light.2}",
+    "$description": "High-contrast dataviz.2 value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.dataviz.dark.2}"
+      }
+     }
+    }
+   },
+   "3": {
+    "$type": "color",
+    "$value": "{color.dataviz.light.3}",
+    "$description": "High-contrast dataviz.3 value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.dataviz.dark.3}"
+      }
+     }
+    }
+   },
+   "4": {
+    "$type": "color",
+    "$value": "{color.dataviz.light.4}",
+    "$description": "High-contrast dataviz.4 value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.dataviz.dark.4}"
+      }
+     }
+    }
+   },
+   "5": {
+    "$type": "color",
+    "$value": "{color.dataviz.light.5}",
+    "$description": "High-contrast dataviz.5 value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.dataviz.dark.5}"
+      }
+     }
+    }
+   },
+   "6": {
+    "$type": "color",
+    "$value": "{color.dataviz.light.6}",
+    "$description": "High-contrast dataviz.6 value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.dataviz.dark.6}"
+      }
+     }
+    }
+   },
+   "seq": {
+    "1": {
+     "$type": "color",
+     "$value": "{color.info.200}",
+     "$description": "High-contrast dataviz.seq.1 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.800}"
+       }
+      }
+     }
+    },
+    "2": {
+     "$type": "color",
+     "$value": "{color.info.300}",
+     "$description": "High-contrast dataviz.seq.2 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.700}"
+       }
+      }
+     }
+    },
+    "3": {
+     "$type": "color",
+     "$value": "{color.info.400}",
+     "$description": "High-contrast dataviz.seq.3 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.600}"
+       }
+      }
+     }
+    },
+    "4": {
+     "$type": "color",
+     "$value": "{color.info.500}",
+     "$description": "High-contrast dataviz.seq.4 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.500}"
+       }
+      }
+     }
+    },
+    "5": {
+     "$type": "color",
+     "$value": "{color.info.600}",
+     "$description": "High-contrast dataviz.seq.5 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.400}"
+       }
+      }
+     }
+    },
+    "6": {
+     "$type": "color",
+     "$value": "{color.info.700}",
+     "$description": "High-contrast dataviz.seq.6 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.300}"
+       }
+      }
+     }
+    },
+    "7": {
+     "$type": "color",
+     "$value": "{color.info.900}",
+     "$description": "High-contrast dataviz.seq.7 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.100}"
+       }
+      }
+     }
+    }
+   },
+   "div": {
+    "1": {
+     "$type": "color",
+     "$value": "{color.danger.800}",
+     "$description": "High-contrast dataviz.div.1 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.200}"
+       }
+      }
+     }
+    },
+    "2": {
+     "$type": "color",
+     "$value": "{color.danger.500}",
+     "$description": "High-contrast dataviz.div.2 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.400}"
+       }
+      }
+     }
+    },
+    "3": {
+     "$type": "color",
+     "$value": "{color.danger.300}",
+     "$description": "High-contrast dataviz.div.3 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.danger.700}"
+       }
+      }
+     }
+    },
+    "4": {
+     "$type": "color",
+     "$value": "{color.neutral.200}",
+     "$description": "High-contrast dataviz.div.4 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.neutral.600}"
+       }
+      }
+     }
+    },
+    "5": {
+     "$type": "color",
+     "$value": "{color.info.300}",
+     "$description": "High-contrast dataviz.div.5 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.700}"
+       }
+      }
+     }
+    },
+    "6": {
+     "$type": "color",
+     "$value": "{color.info.600}",
+     "$description": "High-contrast dataviz.div.6 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.400}"
+       }
+      }
+     }
+    },
+    "7": {
+     "$type": "color",
+     "$value": "{color.info.800}",
+     "$description": "High-contrast dataviz.div.7 value (light and dark).",
+     "$extensions": {
+      "atlas": {
+       "modes": {
+        "dark": "{color.info.200}"
+       }
+      }
+     }
+    }
+   },
+   "grid": {
+    "$type": "color",
+    "$value": "{color.neutral.500}",
+    "$description": "High-contrast dataviz.grid value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.300}"
+      }
+     }
+    }
+   },
+   "axis": {
+    "$type": "color",
+    "$value": "{color.neutral.900}",
+    "$description": "High-contrast dataviz.axis value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.100}"
+      }
+     }
+    }
+   },
+   "neutral": {
+    "$type": "color",
+    "$value": "{color.neutral.500}",
+    "$description": "High-contrast dataviz.neutral value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.300}"
+      }
+     }
+    }
+   },
+   "positive": {
+    "$type": "color",
+    "$value": "{color.success.800}",
+    "$description": "High-contrast dataviz.positive value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.success.200}"
+      }
+     }
+    }
+   },
+   "negative": {
+    "$type": "color",
+    "$value": "{color.danger.800}",
+    "$description": "High-contrast dataviz.negative value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.danger.200}"
+      }
+     }
+    }
+   }
+  },
+  "icon": {
+   "primary": {
+    "$type": "color",
+    "$value": "{color.neutral.950}",
+    "$description": "High-contrast icon.primary value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   },
+   "secondary": {
+    "$type": "color",
+    "$value": "{color.neutral.700}",
+    "$description": "High-contrast icon.secondary value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.100}"
+      }
+     }
+    }
+   }
+  },
+  "code": {
+   "inline-bg": {
+    "$type": "color",
+    "$value": "{color.neutral.100}",
+    "$description": "High-contrast code.inline-bg value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.900}"
+      }
+     }
+    }
+   },
+   "line-highlight": {
+    "$type": "color",
+    "$value": "{color.warning.100}",
+    "$description": "High-contrast code.line-highlight value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.warning.950}"
+      }
+     }
+    }
+   },
+   "comment": {
+    "$type": "color",
+    "$value": "{color.neutral.700}",
+    "$description": "High-contrast code.comment value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.300}"
+      }
+     }
+    }
+   },
+   "punctuation": {
+    "$type": "color",
+    "$value": "{color.neutral.900}",
+    "$description": "High-contrast code.punctuation value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.neutral.100}"
+      }
+     }
+    }
+   },
+   "keyword": {
+    "$type": "color",
+    "$value": "{color.brand.900}",
+    "$description": "High-contrast code.keyword value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.300}"
+      }
+     }
+    }
+   },
+   "string": {
+    "$type": "color",
+    "$value": "{color.success.800}",
+    "$description": "High-contrast code.string value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.success.300}"
+      }
+     }
+    }
+   },
+   "number": {
+    "$type": "color",
+    "$value": "{color.warning.700}",
+    "$description": "High-contrast code.number value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.warning.300}"
+      }
+     }
+    }
+   },
+   "function": {
+    "$type": "color",
+    "$value": "{color.info.800}",
+    "$description": "High-contrast code.function value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.info.300}"
+      }
+     }
+    }
+   },
+   "type": {
+    "$type": "color",
+    "$value": "{color.accent.800}",
+    "$description": "High-contrast code.type value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.accent.300}"
+      }
+     }
+    }
+   },
+   "variable": {
+    "$type": "color",
+    "$value": "{color.danger.800}",
+    "$description": "High-contrast code.variable value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.danger.300}"
+      }
+     }
+    }
+   },
+   "constant": {
+    "$type": "color",
+    "$value": "{color.accent.900}",
+    "$description": "High-contrast code.constant value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.brand.200}"
+      }
+     }
+    }
+   }
+  },
+  "graphic": {
+   "black": {
+    "$type": "color",
+    "$value": "{color.black}",
+    "$description": "High-contrast graphic.black value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.black}"
+      }
+     }
+    }
+   },
+   "white": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "High-contrast graphic.white value (light and dark).",
+    "$extensions": {
+     "atlas": {
+      "modes": {
+       "dark": "{color.white}"
+      }
+     }
+    }
+   }
+  },
+  "caret": {
+   "$type": "color",
+   "$value": "{color.neutral.950}",
+   "$description": "High-contrast caret value (light and dark).",
+   "$extensions": {
+    "atlas": {
+     "modes": {
+      "dark": "{color.white}"
+     }
+    }
+   }
+  }
+ }
+}

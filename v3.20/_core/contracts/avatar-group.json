@@ -1,0 +1,133 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "avatar-group",
+  "version": "1.0.0",
+  "atlas": "3.20",
+  "status": "stable",
+  "description": "Overlapping avatar stack with group sizes, overlap control, an overflow count that is real text, and an accessible group name. Builds on avatar.",
+  "root": {
+    "selector": ".atlas-avatar-group",
+    "el": [
+      "ul"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    },
+    "data-overlap": {
+      "attr": "data-overlap",
+      "type": "enum",
+      "values": [
+        "none",
+        "lg"
+      ]
+    },
+    "data-atlas-avatar-group": {
+      "attr": "data-atlas-avatar-group",
+      "type": "boolean"
+    },
+    "data-max": {
+      "attr": "data-max",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-avatar-group",
+      "required": true,
+      "el": [
+        "ul"
+      ]
+    },
+    "more": {
+      "selector": ".atlas-avatar-group__more",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "overflow": {
+      "selector": "with data-max and more members than the limit, the extra items take hidden (leaving layout and the accessibility tree) and the count stands in as real text with a visually hidden noun"
+    },
+    "sizes": {
+      "selector": "data-size sm, md, lg or xl on the group sets one size for every avatar and the overflow count together"
+    },
+    "overlap": {
+      "selector": "data-overlap none spaces the avatars apart with the root gap; lg overlaps by a share of the avatar size; the default keeps the small overlap from the avatar section"
+    }
+  },
+  "a11y": {
+    "role": [
+      "list",
+      "listitem",
+      "img"
+    ],
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Passes over the group: it holds no interactive controls"
+      }
+    ],
+    "wcag": [
+      "1.1.1",
+      "1.3.1",
+      "1.4.11",
+      "4.1.2",
+      "4.1.3",
+      "1.4.3"
+    ],
+    "minTarget": "n/a, not interactive: the group holds no controls",
+    "notes": [
+      "The list has an aria-label naming the group; each avatar is role=img with the person's name.",
+      "The overflow count is text plus a visually hidden noun (+3 more members), never a bare number.",
+      "Hidden members leave the accessibility tree, so the count carries them.",
+      "Adding or removing members through atlasAvatarGroup.update() announces the new total politely."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{total, hidden, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-avatar-group-root-margin"
+  ],
+  "ai": {
+    "usageHints": [
+      "Reuses .atlas-avatar-group and __more from avatar.css; this adds data-size, data-overlap and data-max",
+      "Later avatars sit on top of earlier ones",
+      "data-max needs data-atlas-avatar-group; without JS, write the count yourself",
+      "Call atlasAvatarGroup.update() after changing members"
+    ],
+    "whenToUse": "Showing who is involved (members, reviewers, attendees) in little space.",
+    "whenNotToUse": "Selectable people (use a list or tag-input) or one person (avatar)."
+  },
+  "examples": [
+    {
+      "title": "Canonical: a real stacked group of five, collapsed to three plus a +2 count",
+      "html": "<ul class=\"atlas-avatar-group\" aria-label=\"Project members\" data-size=\"md\" data-max=\"3\" data-atlas-avatar-group>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"atlas-avatar__initials\">AL</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"atlas-avatar__initials\">GH</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Alan Turing\"><span class=\"atlas-avatar__initials\">AT</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"atlas-avatar__initials\">KJ</span></span></li>\n  <li><span class=\"atlas-avatar\" role=\"img\" aria-label=\"Margaret Hamilton\"><span class=\"atlas-avatar__initials\">MH</span></span></li>\n</ul>"
+    }
+  ]
+}

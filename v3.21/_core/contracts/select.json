@@ -1,0 +1,222 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "select",
+  "version": "1.0.0",
+  "atlas": "3.21",
+  "status": "stable",
+  "description": "Native select with a CSS chevron. data-appearance picks outline (default), filled or flush. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used.",
+  "root": {
+    "selector": ".atlas-select",
+    "el": [
+      "select"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "outline",
+        "filled",
+        "flush"
+      ]
+    },
+    "name": {
+      "attr": "name",
+      "type": "string"
+    },
+    "value": {
+      "attr": "value",
+      "type": "string"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "type": "boolean"
+    },
+    "required": {
+      "attr": "required",
+      "type": "boolean"
+    },
+    "multiple": {
+      "attr": "multiple",
+      "type": "boolean"
+    },
+    "size": {
+      "attr": "size",
+      "type": "string"
+    },
+    "selected": {
+      "attr": "selected",
+      "type": "boolean"
+    },
+    "autocomplete": {
+      "attr": "autocomplete",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    },
+    "aria-invalid": {
+      "attr": "aria-invalid",
+      "type": "boolean"
+    },
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "wrap": {
+      "selector": ".atlas-select-wrap",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "root": {
+      "selector": ".atlas-select",
+      "required": true,
+      "el": [
+        "select"
+      ]
+    }
+  },
+  "states": {
+    "invalid": {
+      "selector": "[aria-invalid=\"true\"] or :user-invalid: outline turns the invalid colour and doubles; pair it with the message through aria-describedby"
+    },
+    "disabled": {
+      "selector": ":disabled: disabled fill and ink, not-allowed cursor"
+    },
+    "loading": {
+      "selector": ".atlas-field__control[aria-busy=\"true\"]: the field spinner takes the chevron's place; aria-busy on the select itself shows a progress cursor"
+    },
+    "hover": {
+      "selector": ":hover on a select that is not disabled: outline moves to the hover border"
+    },
+    "open": {
+      "selector": ".atlas-select:open: outline takes the focus colour and the chevron flips; styled list in Chrome and Edge"
+    }
+  },
+  "a11y": {
+    "role": [
+      "combobox",
+      "listbox"
+    ],
+    "name": {
+      "from": [
+        "label",
+        "aria-label",
+        "aria-labelledby"
+      ]
+    },
+    "requiredAttrs": [],
+    "labelRequired": true,
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move focus to and from the select"
+      },
+      {
+        "keys": "Space",
+        "action": "Open or close the option list"
+      },
+      {
+        "keys": "Alt+ArrowDown",
+        "action": "Open the option list"
+      },
+      {
+        "keys": "ArrowUp / ArrowDown",
+        "action": "Move to the previous or next option"
+      },
+      {
+        "keys": "Home / End",
+        "action": "First / last option in the open list"
+      },
+      {
+        "keys": "A letter or digit",
+        "action": "Jump to the next option that starts with it (type-ahead)"
+      },
+      {
+        "keys": "Enter",
+        "action": "Choose the highlighted option and close the list"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close the list without changing the value"
+      },
+      {
+        "keys": "Ctrl/Shift+Arrow",
+        "action": "Extend the selection in the list box (multiple or size greater than 1)"
+      },
+      {
+        "keys": "Ctrl+A",
+        "action": "Select every option in the list box (multiple or size greater than 1)"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "3.2.2",
+      "3.3.2",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Never navigate or submit on change (3.2.2).",
+      "Native select has no readonly: use disabled with a stated reason, or show the value as text.",
+      "The component ships no script: the open list, its type-ahead and its keys are the browser’s.",
+      "While loading, aria-busy on the .atlas-field__control wrapper shows the spinner in the chevron's place; aria-busy on the select itself changes the cursor to progress."
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-select-control-bg",
+    "--atlas-component-select-control-border",
+    "--atlas-component-select-control-border-hover",
+    "--atlas-component-select-control-invalid",
+    "--atlas-component-select-control-bg-disabled",
+    "--atlas-component-select-option-bg-hover",
+    "--atlas-component-select-option-bg-selected",
+    "--atlas-component-select-filled-bg"
+  ],
+  "ai": {
+    "usageHints": [
+      "Short fixed lists use select",
+      "Long or searchable lists use combobox",
+      "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form",
+      "Group related options with optgroup; the grouped example shows it",
+      "Choosing (How should they choose?): One of about 5 to 15 options? → Select (<div class=\"atlas-select-wrap\"><select class=\"atlas-select\">).",
+      "The option hover and chosen fills style only the styled open list in Chrome and Edge 135+; the native list is drawn by the OS"
+    ],
+    "whenToUse": "Pick one of 5 to 15 options.",
+    "whenNotToUse": "Searchable lists (combobox)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"country\">Country</label>\n  <div class=\"atlas-select-wrap\">\n    <select class=\"atlas-select\" id=\"country\" name=\"country\">\n      <option value=\"\">Choose</option>\n      <option>Spain</option>\n    </select>\n  </div>\n</div>"
+    }
+  ]
+}
