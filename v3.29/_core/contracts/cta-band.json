@@ -1,0 +1,123 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "cta-band",
+  "version": "1.0.0",
+  "atlas": "3.29",
+  "status": "stable",
+  "description": "Full-width call-to-action band with a heading, one line of text and two actions on the inverse surface.",
+  "root": {
+    "selector": ".atlas-cta-band",
+    "el": [
+      "section"
+    ]
+  },
+  "props": {
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-cta-band",
+      "required": true,
+      "el": [
+        "section"
+      ]
+    },
+    "inner": {
+      "selector": ".atlas-cta-band__inner",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "content": {
+      "selector": ".atlas-cta-band__content",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "title": {
+      "selector": ".atlas-cta-band__title",
+      "required": true,
+      "el": [
+        "h2"
+      ]
+    },
+    "text": {
+      "selector": ".atlas-cta-band__text",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "actions": {
+      "selector": ".atlas-cta-band__actions",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "none": {
+      "selector": "static: the band never changes; the buttons inside keep their own states, and a keyboard focus inside draws the inverse focus ring"
+    }
+  },
+  "a11y": {
+    "role": "region (section with aria-labelledby)",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the actions in DOM order"
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Activate the focused button"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.11",
+      "1.4.3",
+      "2.4.3",
+      "2.4.7",
+      "2.5.8"
+    ],
+    "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
+    "notes": [
+      "Use one heading for the band and one line of supporting text",
+      "Actions use the inverse and ghost-inverse button variants on this dark surface",
+      "Give the section an accessible name with aria-labelledby"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-cta-band-root-bg",
+    "--atlas-component-cta-band-root-text",
+    "--atlas-component-cta-band-text-text",
+    "--atlas-component-cta-band-focus-ring"
+  ],
+  "ai": {
+    "usageHints": [
+      "Place cta-band near the end of a marketing page",
+      "Wrap the band around .atlas-cta-band__inner; actions use inverse button variants"
+    ],
+    "whenToUse": "A closing call to action on a marketing page.",
+    "whenNotToUse": "The top of a page (hero) or a long notice (banner)."
+  },
+  "examples": [
+    {
+      "title": "Heading, one line and two actions",
+      "html": "<section class=\"atlas-cta-band\" aria-labelledby=\"cta-start-title\">\n  <div class=\"atlas-cta-band__inner\">\n    <div class=\"atlas-cta-band__content\">\n      <h2 class=\"atlas-cta-band__title\" id=\"cta-start-title\">Ready to get started?</h2>\n      <p class=\"atlas-cta-band__text\">Set up your workspace in minutes; no call needed.</p>\n    </div>\n    <div class=\"atlas-cta-band__actions\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Get started</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Talk to us</button>\n    </div>\n  </div>\n</section>"
+    }
+  ]
+}

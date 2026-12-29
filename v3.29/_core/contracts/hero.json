@@ -1,0 +1,182 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "hero",
+  "version": "1.0.0",
+  "atlas": "3.29",
+  "status": "stable",
+  "description": "Page hero with an overline, an h1, a lead paragraph, two actions and an optional metrics slot.",
+  "root": {
+    "selector": ".atlas-hero",
+    "el": [
+      "section"
+    ]
+  },
+  "props": {
+    "data-surface": {
+      "attr": "data-surface",
+      "type": "enum",
+      "values": [
+        "inverse"
+      ]
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-hero",
+      "required": true,
+      "el": [
+        "section"
+      ]
+    },
+    "inner": {
+      "selector": ".atlas-hero__inner",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "content": {
+      "selector": ".atlas-hero__content",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "overline": {
+      "selector": ".atlas-hero__overline",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "title": {
+      "selector": ".atlas-hero__title",
+      "required": true,
+      "el": [
+        "h1"
+      ]
+    },
+    "lead": {
+      "selector": ".atlas-hero__lead",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "actions": {
+      "selector": ".atlas-hero__actions",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "metrics": {
+      "selector": ".atlas-hero__metrics",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "metric": {
+      "selector": ".atlas-hero__metric",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "metric-value": {
+      "selector": ".atlas-hero__metric-value",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "metric-label": {
+      "selector": ".atlas-hero__metric-label",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "none": {
+      "selector": "static: the hero never changes; the actions inside keep their own states, and a keyboard focus inside draws the focus ring in the surface's ink (brand on the default surface, inverse on the inverse surface)"
+    }
+  },
+  "a11y": {
+    "role": "region (section with aria-labelledby)",
+    "name": {
+      "from": [
+        "aria-label",
+        "aria-labelledby"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the actions in DOM order"
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Activate the focused button"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.3",
+      "1.4.10",
+      "1.4.11",
+      "2.4.6",
+      "2.4.7",
+      "2.5.8"
+    ],
+    "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
+    "notes": [
+      "One h1 per page: the hero title is the page heading",
+      "The overline is supporting text above the title, not a heading",
+      "Metrics are text labels and values, not images",
+      "The inverse surface uses inverse and ghost-inverse button variants",
+      "Name the section with aria-labelledby pointing at the hero title (aria-label works too); the section is a region landmark, not named by its text"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-hero-root-bg",
+    "--atlas-component-hero-root-text",
+    "--atlas-component-hero-overline-text",
+    "--atlas-component-hero-inverse-bg",
+    "--atlas-component-hero-inverse-text",
+    "--atlas-component-hero-inverse-overline-text",
+    "--atlas-component-hero-inverse-lead-text",
+    "--atlas-component-hero-inverse-rule",
+    "--atlas-component-hero-lead-text",
+    "--atlas-component-hero-rule",
+    "--atlas-component-hero-focus-ring",
+    "--atlas-component-hero-focus-ring-inverse"
+  ],
+  "ai": {
+    "usageHints": [
+      "The hero title is the page h1",
+      "data-surface=\"inverse\" flips the hero to the inverse surface; use the inverse and ghost-inverse button variants there",
+      "Name the section with aria-labelledby pointing at the hero title"
+    ],
+    "whenToUse": "The top of a marketing page.",
+    "whenNotToUse": "Inside an app screen: use page-header."
+  },
+  "examples": [
+    {
+      "title": "Overline, h1, lead, two actions and metrics",
+      "html": "<section class=\"atlas-hero\" aria-label=\"Hero example: with metrics\">\n  <div class=\"atlas-hero__inner\">\n    <div class=\"atlas-hero__content\">\n      <p class=\"atlas-hero__overline\">For product teams</p>\n      <h1 class=\"atlas-hero__title\" id=\"hero-en-title\">Build product pages faster</h1>\n      <p class=\"atlas-hero__lead\">One system for every screen, with the controls your team needs from day one.</p>\n      <div class=\"atlas-hero__actions\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Get started</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Book a demo</button>\n      </div>\n    </div>\n    <div class=\"atlas-hero__metrics\">\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">2.4M</span>\n        <span class=\"atlas-hero__metric-label\">Teams served</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">99.99%</span>\n        <span class=\"atlas-hero__metric-label\">Service uptime</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">24/7</span>\n        <span class=\"atlas-hero__metric-label\">Support hours</span>\n      </div>\n    </div>\n  </div>\n</section>"
+    }
+  ]
+}

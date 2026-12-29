@@ -148,6 +148,7 @@ for (const route of routes) {
     const h = document.documentElement, cs = getComputedStyle(h);
     const leaked = [...main.querySelectorAll('[data-density]')]
       .filter((el) => !el.closest('#ds-tray-stage'))
+      .filter((el) => !el.closest('[inert], [aria-hidden="true"]'))
       .filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.height; })
       .map((el) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]}=${el.getAttribute('data-density')}`);
     const escaped = [...main.querySelectorAll('.ds-preview dialog[open]:not(:modal)')]
@@ -157,7 +158,7 @@ for (const route of routes) {
     for (const el of document.querySelectorAll('[id]')) idCount.set(el.id, (idCount.get(el.id) || 0) + 1);
     const dupIds = [...idCount].filter(([, n]) => n > 1).slice(0, 3).map(([id, n]) => id + ' x' + n);
     const badCurrent = [...document.querySelectorAll('[aria-current]')].filter((el) => !['page', 'step', 'location', 'date', 'time', 'true', 'false'].includes(el.getAttribute('aria-current'))).slice(0, 3).map((el) => el.tagName.toLowerCase() + ' aria-current=' + JSON.stringify(el.getAttribute('aria-current')));
-    const unnamedRegions = [...document.querySelectorAll('[role="region"]')].filter((el) => el.getClientRects().length && !(el.getAttribute('aria-label') || '').trim() && !(el.getAttribute('aria-labelledby') || '').trim()).map((el) => el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]);
+    const unnamedRegions = [...document.querySelectorAll('[role="region"]')].filter((el) => el.getClientRects().length && !el.closest('[inert], [aria-hidden="true"]') && !(el.getAttribute('aria-label') || '').trim() && !(el.getAttribute('aria-labelledby') || '').trim()).map((el) => el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]);
     const landmarkRoles = new Set(['navigation', 'banner', 'main', 'contentinfo', 'complementary', 'region', 'search', 'form']);
     const landmarkRole = (el) => {
       const explicit = (el.getAttribute('role') || '').trim().split(/\s+/)[0];
@@ -176,6 +177,7 @@ for (const route of routes) {
       const role = landmarkRole(el);
       if (!role || !landmarkRoles.has(role)) continue;
       if (!el.getClientRects().length) continue; // hidden landmarks (hidden attribute, closed popover) are not in the accessibility tree
+      if (el.closest('[inert], [aria-hidden="true"]')) continue; // inert/aria-hidden decorative previews are not in the accessibility tree
       let name = (el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
       if (!name && el.getAttribute('aria-labelledby')) name = el.getAttribute('aria-labelledby').split(/\s+/).map((rid) => ((document.getElementById(rid) || {}).textContent || '')).join(' ').replace(/\s+/g, ' ').trim();
       if (!name) name = (el.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
@@ -345,10 +347,27 @@ const head259 = await page.evaluate(() => {
     store: localStorage.getItem('atlas:prefs') || '',
   };
 });
-if (head259.logo || head259.versionChip || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3 || !head259.mcp || head259.mcp.steps !== 3 || head259.mcp.blocks !== 4 || head259.mcp.copies !== 4 || !head259.mcp.claude || !head259.mcp.stdio || !head259.mcp.prompt || !head259.mcp.paste || !head259.hero || !head259.hero.right || head259.hero.count !== 4 || /density|font/.test(head259.store)) {
+if (head259.logo || head259.versionChip || !/ABeeZee/i.test(head259.family) || head259.size !== '18px' || Math.abs(head259.navCentre - head259.mid) > 3 || head259.prefs !== 0 || !head259.searchHidden || head259.expanded !== 'false' || head259.theme !== 'auto' || head259.density !== 'spacious' || head259.foot !== 'auto:true,light:false,dark:false' || head259.picks < 15 || !head259.sepBeforeTheme || head259.densities !== 3 || !head259.hero || !head259.hero.right || head259.hero.count !== 4 || /density|font/.test(head259.store)) {
   failures += 1;
   console.log('FAIL header-259: ' + JSON.stringify(head259));
 }
+// 3.29 (V6): the Build with AI agents (MCP) section lives on the Get started page, with its real tools list.
+await page.goto('about:blank');
+await page.goto(`${base}#get-started`, { waitUntil: 'load' });
+await page.waitForTimeout(240);
+const mcp329 = await page.evaluate(() => {
+  const hm = document.getElementById('ds-mcp'); if (!hm) return null;
+  const ol = document.querySelector('.ds-mcp-steps');
+  const steps = ol && ol.classList.contains('ds-steps') ? ol.querySelectorAll(':scope > li').length : 0;
+  const blocks = ol ? ol.querySelectorAll('.ds-codeblock').length : 0;
+  const copies = ol ? ol.querySelectorAll('[data-copyblock]').length : 0;
+  const sec = hm.parentElement ? hm.parentElement.textContent : '';
+  const table = hm.parentElement.querySelector('table');
+  const rows = table ? [...table.querySelectorAll('tbody tr')].map((tr) => tr.querySelector('td code').textContent.trim()) : [];
+  return { steps, blocks, copies, rows, claude: /Claude Desktop/.test(sec) && /Claude Code/.test(sec) && /Cursor/.test(sec), stdio: /stdio/.test(sec), prompt: /Get me the Atlas button component with its classes and examples/.test(sec), paste: /Paste it into your app/.test(sec) };
+});
+const wantMcp = ['atlas_info', 'atlas_search', 'atlas_list_components', 'atlas_get_component', 'atlas_list_tokens', 'atlas_get_token', 'atlas_get_foundation', 'atlas_get_rules', 'atlas_scaffold_page', 'atlas_validate_html'];
+if (!mcp329 || mcp329.steps !== 3 || mcp329.blocks !== 4 || mcp329.copies !== 4 || mcp329.rows.join(',') !== wantMcp.join(',') || !mcp329.claude || !mcp329.stdio || !mcp329.prompt || !mcp329.paste) { failures += 1; console.log('FAIL mcp-page-329: ' + JSON.stringify(mcp329)); }
 await page.click('#ds-search-toggle');
 await page.waitForTimeout(80);
 const opened = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, focus: document.activeElement && document.activeElement.id, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded'), toggleHidden: document.getElementById('ds-search-toggle').hidden, inNav: !!document.querySelector('#ds-nav #ds-search') }));
@@ -358,6 +377,10 @@ await page.waitForTimeout(60);
 const closed = await page.evaluate(() => ({ hidden: document.getElementById('ds-search').hidden, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded'), toggleBack: !document.getElementById('ds-search-toggle').hidden, focus: document.activeElement && document.activeElement.id, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
 if (!closed.hidden || closed.expanded !== 'false' || !closed.toggleBack || closed.focus !== 'ds-search-toggle' || closed.overflow > 0) { failures += 1; console.log('FAIL search-toggle-close: ' + JSON.stringify(closed)); }
 // 2.65: all 116 components are in the tray, grouped into Forms, Display, Overlays, Navigation and Feedback.
+// The MCP section checks above run on the Get started page; the tray lives on Overview.
+await page.goto('about:blank');
+await page.goto(`${base}#overview`, { waitUntil: 'load' });
+await page.waitForTimeout(200);
 notes.length = 0;
 const trayGroups = await page.evaluate(() => [...document.querySelectorAll('[data-tray-group]')].map((b) => ({ id: b.dataset.trayGroup, label: b.textContent.trim(), pressed: b.getAttribute('aria-pressed') })));
 if (trayGroups.map((x) => x.id).join(',') !== 'forms,display,overlays,navigation,feedback' || trayGroups.map((x) => x.label).join(',') !== 'Forms,Display,Overlays,Navigation,Feedback' || trayGroups[0].pressed !== 'true') {
@@ -1271,7 +1294,7 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('about:blank');
-  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.goto(base + '#colors', { waitUntil: 'load' });
   await page.waitForTimeout(600);
   const t0 = await page.evaluate(() => { const toc = document.querySelector('.ds-toc'); if (!toc) return null; const links = [...toc.querySelectorAll('.ds-toc-link')]; const cur = links.filter((b) => b.hasAttribute('aria-current')); const act = cur[0]; const cs = act && getComputedStyle(act); const other = links.find((b) => !b.hasAttribute('aria-current')); return { n: links.length, curCount: cur.length, idx: act ? links.indexOf(act) : -1, fw: cs && cs.fontWeight, color: cs && cs.color, otherFw: other && getComputedStyle(other).fontWeight, otherColor: other && getComputedStyle(other).color, cur: act && act.getAttribute('aria-current') }; });
   if (!t0 || t0.curCount !== 1 || t0.idx !== 0 || t0.cur !== 'location' || Number(t0.fw) < 600 || t0.fw === t0.otherFw || t0.color === t0.otherColor) { failures += 1; console.log('FAIL toc-active-283 start: ' + JSON.stringify(t0)); }
@@ -1446,7 +1469,7 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
 // 2.97: the Build with AI agents section lists the MCP tools from the server manifest, never a typed sentence.
 {
   await page.goto('about:blank');
-  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.goto(base + '#get-started', { waitUntil: 'load' });
   await page.waitForTimeout(300);
   const m297 = await page.evaluate(() => {
     const sec = document.getElementById('ds-mcp');
@@ -1668,7 +1691,8 @@ await page.setViewportSize({ width: 1280, height: 900 });
         return { pos: cs.position, modal: d.matches(':modal'), insideB: b.bottom <= pr.bottom + 1, insideR: b.right <= pr.right + 1, insideL: b.left >= pr.left - 1, h: Math.round(b.height), w: Math.round(b.width), bottom: Math.round(b.bottom) };
       });
       const next = ex.nextElementSibling, nr = next ? next.getBoundingClientRect() : null;
-      return { count: dialogs.length, dialogs, prevH: Math.round(pr.height), exBottom: Math.round(er.bottom), nextTag: next ? next.tagName : '', nextTop: nr ? Math.round(nr.top) : null };
+      const panel = ex.closest('.atlas-tabs__panel'), pnr = panel ? panel.getBoundingClientRect() : null;
+      return { count: dialogs.length, dialogs, prevH: Math.round(pr.height), exBottom: Math.round(er.bottom), nextTag: next ? next.tagName : '', nextTop: nr ? Math.round(nr.top) : null, panelBottom: pnr ? Math.round(pnr.bottom) : null };
     });
     if (r.missing) problems.push(w + ': the shown-open preview example is missing');
     else {
@@ -1677,7 +1701,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
         if (d.modal || d.pos !== 'static' || !d.insideB || !d.insideR || !d.insideL || d.h < 60 || d.w < 200) problems.push(w + ': dialog ' + JSON.stringify(d));
         if (d.bottom > r.exBottom + 1) problems.push(w + ': dialog paints past its example (' + d.bottom + ' > ' + r.exBottom + ')');
       }
-      if (r.nextTag !== 'H2' || r.nextTop == null || r.exBottom > r.nextTop) problems.push(w + ': example overlaps the next block (' + r.exBottom + ' > ' + r.nextTop + ')');
+      if (r.nextTop != null) { if (r.exBottom > r.nextTop + 1) problems.push(w + ': example overlaps the next block (' + r.exBottom + ' > ' + r.nextTop + ')'); } else if (r.panelBottom == null || r.exBottom > r.panelBottom + 1) problems.push(w + ': example overflows its panel (' + r.exBottom + ' > ' + r.panelBottom + ')');
     }
   }
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -1691,7 +1715,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + '#c/cta-band', { waitUntil: 'load' });
   await page.waitForTimeout(180);
   const r = await page.evaluate(() => {
-    const exs = [...document.querySelectorAll('.ds-example')];
+    const exs = [...document.querySelectorAll('#cpanel-preview .ds-example')];
     return exs.map((ex) => {
       const prev = ex.querySelector('.ds-preview');
       const section = prev ? prev.querySelector('.atlas-cta-band') : null;
@@ -1809,6 +1833,8 @@ await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('about:blank');
   await page.goto(base + '#c/button', { waitUntil: 'load' });
   await page.waitForTimeout(220);
+  await page.click('#ctab-specs');
+  await page.waitForTimeout(160);
   const r = await page.evaluate(() => [...document.querySelectorAll('#ds-main .atlas-table-wrap.ds-scroll')].map((el) => ({ label: el.getAttribute('aria-label') || '', prev: (() => { let p = null; for (const h of document.querySelectorAll('#ds-main h1,#ds-main h2,#ds-main h3,#ds-main h4,#ds-main h5')) if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) p = h; return p ? p.textContent.trim() : ''; })() })));
   if (r.length < 3) problems.push('expected the docs tables on #c/button, saw ' + r.length);
   const seen = new Set();
@@ -1871,13 +1897,16 @@ await page.setViewportSize({ width: 1280, height: 900 });
   if (ov.backticks) problems.push('raw backtick on Overview');
   await page.goto(base + '#components', { waitUntil: 'load' });
   await page.waitForTimeout(260);
-  const cards320 = await page.evaluate(() => [...document.querySelectorAll('.ds-links .ds-card')].slice(0, 40).map((c) => {
-    const p = c.querySelector('p'), h = c.querySelector('h2,h3');
+  const cards320 = await page.evaluate(() => [...document.querySelectorAll('.ds-links .atlas-card')].slice(0, 40).map((c) => {
+    const p = c.querySelector('.atlas-card__body p'), h = c.querySelector('.atlas-card__title');
     const cs = p ? getComputedStyle(p) : null, hs = h ? getComputedStyle(h) : null;
     return { clamp: cs ? String(cs.webkitLineClamp || cs.getPropertyValue('-webkit-line-clamp')) : '', font: cs ? cs.fontSize : '', lines: p ? Math.round(p.getBoundingClientRect().height / parseFloat(cs.lineHeight)) : 0, title: hs ? parseFloat(hs.fontSize) : 0 };
   }));
   if (!cards320.length || cards320.some((c) => c.clamp !== '3' || c.font !== '16px' || c.lines > 3.2 || c.title !== 20)) problems.push('cards ' + JSON.stringify(cards320.slice(0, 4)));
-  if (!ov.toolCodes.length || ov.toolCodes.some((c) => c.wrap !== 'normal' || c.lines > 1)) problems.push('mcp tool names ' + JSON.stringify(ov.toolCodes.slice(0, 3)));
+  await page.goto(base + '#get-started', { waitUntil: 'load' });
+  await page.waitForTimeout(220);
+  const mcpCodes = await page.evaluate(() => [...document.querySelectorAll('.ds-tablewrap code')].map((c) => { const cs = getComputedStyle(c); const rg = document.createRange(); rg.selectNodeContents(c); return { text: c.textContent, wrap: cs.overflowWrap, lines: new Set([...rg.getClientRects()].map((r) => Math.round(r.top))).size }; }));
+  if (!mcpCodes.length || mcpCodes.some((c) => c.wrap !== 'normal' || c.lines > 1)) problems.push('mcp tool names ' + JSON.stringify(mcpCodes.slice(0, 3)));
   if (ov.steps.some((s) => s.clipped)) problems.push('clipped step code ' + JSON.stringify(ov.steps));
   if (ov.sections.some((w) => Math.abs(w - ov.feats) > 2)) problems.push('section widths ' + JSON.stringify({ sections: ov.sections, feats: ov.feats }));
   if (ov.trayBorder !== 0 || ov.pickBorder !== 0 || ov.selBg === 'rgba(0, 0, 0, 0)') problems.push('tray chrome ' + JSON.stringify({ trayBorder: ov.trayBorder, pickBorder: ov.pickBorder, selBg: ov.selBg }));
@@ -1890,7 +1919,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
   await page.keyboard.press('Escape');
   await page.goto(base + '#components', { waitUntil: 'load' });
   await page.waitForTimeout(260);
-  const comps = await page.evaluate(() => { const out = []; let cur = null; for (const el of document.querySelectorAll('#ds-main h2, #ds-main .ds-links')) { if (el.tagName === 'H2') { cur = { group: el.textContent.trim(), names: [] }; out.push(cur); } else if (cur) cur.names = [...el.querySelectorAll('.ds-card h3')].map((h) => h.textContent.trim()); } return out; });
+  const comps = await page.evaluate(() => { const out = []; let cur = null; for (const el of document.querySelectorAll('#ds-main > h2, #ds-main > .ds-links')) { if (el.tagName === 'H2') { cur = { group: el.textContent.trim(), names: [] }; out.push(cur); } else if (cur) cur.names = [...el.querySelectorAll(':scope > a > .atlas-card > .atlas-card__content .atlas-card__title')].map((h) => h.textContent.trim()); } return out; });
   const allComps = [].concat(...comps.map((g) => g.names));
   if (!comps.length || allComps.length !== 116 || comps.some((g) => JSON.stringify(g.names) !== JSON.stringify([...g.names].sort((a, b) => a.localeCompare(b))))) problems.push('components order ' + JSON.stringify(comps.map((g) => g.names.slice(0, 3))));
   await page.goto(base + '#c/table', { waitUntil: 'load' });
@@ -2091,7 +2120,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('about:blank');
-  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.goto(base + '#get-started', { waitUntil: 'load' });
   await page.waitForTimeout(200);
   const qs = await page.evaluate(() => {
     const h = document.getElementById('ds-quick-start');
@@ -2114,7 +2143,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
   const p324 = [];
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('about:blank');
-  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.goto(base + '#get-started', { waitUntil: 'load' });
   await page.waitForTimeout(250);
   const v324over = await page.evaluate(() => {
     const ver = (window.Atlas && window.Atlas.version) || '';
@@ -2124,7 +2153,10 @@ await page.setViewportSize({ width: 1280, height: 900 });
     const mainText = document.getElementById('ds-main').textContent;
     return { ver, literal: /D\.version/.test(mainText), pinned: qsP ? qsP.textContent.includes('/v' + ver + '/_core/') : false, twoSteps: heads.includes('Start in two steps'), quick: heads.filter((t) => t === 'Quick start').length };
   });
-  if (!v324over.ver || v324over.literal || !v324over.pinned || v324over.twoSteps || v324over.quick !== 1) p324.push('overview ' + JSON.stringify(v324over));
+  if (!v324over.ver || v324over.literal || !v324over.pinned || v324over.twoSteps || v324over.quick !== 1) p324.push('get-started ' + JSON.stringify(v324over));
+  await page.goto('about:blank');
+  await page.goto(base + '#overview', { waitUntil: 'load' });
+  await page.waitForTimeout(240);
   const themeOf = () => page.evaluate(() => { const st = document.getElementById('ds-tray-stage'), cs = getComputedStyle(st); const m = cs.backgroundColor.match(/[\d.]+/g) || []; const lum = m.length >= 3 ? (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 : 0; return { attr: st.getAttribute('data-theme'), lum: +lum.toFixed(2) }; });
   await page.click('.ds-foot [data-site-theme="dark"]');
   await page.waitForTimeout(250);

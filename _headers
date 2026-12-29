@@ -33,3 +33,7 @@
 /v3.28/_core/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable
+
+/v3.29/_core/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable

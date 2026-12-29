@@ -1,0 +1,184 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "hover-card",
+  "version": "1.0.0",
+  "atlas": "3.29",
+  "status": "stable",
+  "description": "Rich preview popover on hover and keyboard focus with delays. Dismiss with Escape, hoverable, never traps focus. The trigger link is the alternative.",
+  "root": {
+    "selector": ".atlas-hover-card",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "lg"
+      ]
+    },
+    "data-atlas-hover-card": {
+      "attr": "data-atlas-hover-card",
+      "type": "string"
+    },
+    "data-atlas-placement": {
+      "attr": "data-atlas-placement",
+      "type": "string"
+    },
+    "data-atlas-align": {
+      "attr": "data-atlas-align",
+      "type": "string"
+    },
+    "data-atlas-open-delay": {
+      "attr": "data-atlas-open-delay",
+      "type": "string"
+    },
+    "data-atlas-close-delay": {
+      "attr": "data-atlas-close-delay",
+      "type": "string"
+    },
+    "data-atlas-positioning": {
+      "attr": "data-atlas-positioning",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-hover-card",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "header": {
+      "selector": ".atlas-hover-card__header",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "title": {
+      "selector": ".atlas-hover-card__title",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "subtitle": {
+      "selector": ".atlas-hover-card__subtitle",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "body": {
+      "selector": ".atlas-hover-card__body",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "meta": {
+      "selector": ".atlas-hover-card__meta",
+      "required": false,
+      "el": [
+        "ul"
+      ]
+    },
+    "footer": {
+      "selector": ".atlas-hover-card__footer",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "open": {
+      "selector": "the card is :popover-open in the top layer, placed beside its trigger"
+    },
+    "trigger-expanded": {
+      "selector": "the trigger link carries aria-expanded=\"true\": its dotted underline turns solid"
+    },
+    "placed": {
+      "selector": "data-placed is set once the position helper has anchored the card; until then it stays hidden"
+    }
+  },
+  "a11y": {
+    "role": "group",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Escape",
+        "action": "Dismiss the card; focus stays on the trigger"
+      },
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move from the trigger into the card and on out of it (focus is never trapped)"
+      }
+    ],
+    "wcag": [
+      "1.4.13",
+      "2.1.1",
+      "2.4.3",
+      "2.4.11",
+      "4.1.2",
+      "1.4.3",
+      "2.4.7"
+    ],
+    "minTarget": "24px for controls inside",
+    "notes": [
+      "Dismissible: Escape closes it and focus stays put. Hoverable: the pointer can move onto the card. Persistent: it stays until the pointer or focus leaves both, or Escape",
+      "Does not trap focus. The card follows its trigger in the DOM, so Tab from the trigger enters the card and Tab again leaves",
+      "Opens on keyboard focus (focus-visible) without delay. It never opens on touch: the trigger must be a link to the same content",
+      "Never the only place for information or actions; do not put required content in it"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:open",
+      "detail": "{source}"
+    },
+    {
+      "name": "atlas:close",
+      "detail": "{reason: escape|pointer|blur|outside|programmatic, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-hover-card-root-bg",
+    "--atlas-component-hover-card-root-text",
+    "--atlas-component-hover-card-root-border",
+    "--atlas-component-hover-card-root-shadow",
+    "--atlas-component-hover-card-muted-text",
+    "--atlas-component-hover-card-divider"
+  ],
+  "ai": {
+    "usageHints": [
+      "Trigger: <a href data-atlas-hover-card=\"id\">",
+      "Card right after it: <div id class=\"atlas-hover-card\" popover=\"manual\">",
+      "Parts: __header __title __subtitle __body __meta __footer",
+      "Delays: data-atlas-open-delay / data-atlas-close-delay on the card"
+    ],
+    "whenToUse": "A short preview of a person, team or object behind a link, for pointer and keyboard users.",
+    "whenNotToUse": "Content users need (use popover), touch flows (toggletip), short text hints (tooltip).",
+    "commonMistakes": [
+      "Trigger that is not a link",
+      "Card far from the trigger in the DOM",
+      "Required actions only inside the card"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<p>Maintained by <a href=\"#hc-ada-page\" data-atlas-hover-card=\"hc-ada\">Ada Lovelace</a> since 2019.</p>\n<div id=\"hc-ada\" class=\"atlas-hover-card\" popover=\"manual\">\n  <div class=\"atlas-hover-card__header\">\n    <span class=\"atlas-avatar\" data-size=\"lg\"><span class=\"atlas-avatar__initials\" aria-hidden=\"true\">AL</span></span>\n    <div>\n      <p class=\"atlas-hover-card__title\">Ada Lovelace</p>\n      <p class=\"atlas-hover-card__subtitle\">@ada, Engineering</p>\n    </div>\n  </div>\n  <p class=\"atlas-hover-card__body\">Writes the analytical engine documentation and reviews every release.</p>\n  <ul class=\"atlas-hover-card__meta\"><li>1,204 followers</li><li>Joined 2019</li></ul>\n</div>"
+    }
+  ]
+}

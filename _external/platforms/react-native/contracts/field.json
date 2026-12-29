@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "field",
- "atlas": "3.28",
+ "atlas": "3.29",
  "status": "stable",
  "root": {
   "selector": ".atlas-field",

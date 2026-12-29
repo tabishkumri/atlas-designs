@@ -38481,6 +38481,11 @@ window.ATLAS_DATA = {
    "version": "3.28",
    "date": "2026-12-30",
    "summary": "Atlas Design 3.28: V15 fixed. In the Foundations token tables (Semantic colours and every other token table) every primitive token name under its hex value and every token value now stays on one line at 1316, 390 and 320 px: 0 of 258 primitive names wrapped at all three widths (was 184 at 1316 and 72 at 390/320). Cause: the value span carried a second class attribute, so the nowrap class never applied. The MCP server returns component titles in sentence case (Text field, not Text-Field). No component CSS or token change."
+  },
+  {
+   "version": "3.29",
+   "date": "2026-12-30",
+   "summary": "Atlas Design 3.29: V1-V6. The Components and Foundations index cards are real Atlas cards, each with a live visual in its media area (components show their first example; foundations show token and component demos) and a compact two-column mobile grid. Component pages lead with the description, then real Atlas tabs: Preview first with the live examples, Code with the markup and Copy, and Specs with badges, anatomy, variants, states, keyboard, accessibility, events, API, do and don't, notes, tokens and related. Quick start, Headless primitives and the MCP (Build with AI agents) section move to a new Get started page. The Overview drops repeated counts and testing details. No component CSS or token change."
   }
  ],
  "colorPalettes": {

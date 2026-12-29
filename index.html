@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.28">
+<meta name="atlas-version" content="3.29">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.28",
+  "version": "3.29",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.28"
+  "version": "3.29"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.28: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.29: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -174,16 +174,16 @@
   .ds-card > :last-child { margin-block-end: 0; }
   .ds-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--ds-s2); }
   .ds-links a { display: block; block-size: 100%; text-decoration: none; color: inherit; border-radius: var(--atlas-radius-surface); }
-  .ds-links a:hover .ds-card { border-color: var(--atlas-color-border-strong); }
+  .ds-links a:hover .ds-card, .ds-links a:hover .atlas-card { border-color: var(--atlas-color-border-strong); }
   .ds-links a:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--ds-half); }
-  .ds-links .ds-card { display: flex; flex-direction: column; gap: var(--ds-half); block-size: 100%; }
-  .ds-links .ds-card p { margin: 0; }
-  .ds-links .ds-card p, .ds-cols .ds-card p.atlas-type-body-sm, .ds-feat p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .ds-links .ds-card, .ds-links .atlas-card { display: flex; flex-direction: column; gap: var(--ds-half); block-size: 100%; }
+  .ds-links .ds-card p, .ds-links .atlas-card__body p { margin: 0; }
+  .ds-links .ds-card p, .ds-links .atlas-card__body p, .ds-cols .ds-card p.atlas-type-body-sm, .ds-feat p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .ds-cols .ds-card p.ds-clamp3[data-expanded] { display: block; -webkit-line-clamp: unset; overflow: visible; }
   .ds-more { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); margin-block-start: var(--ds-half); padding: 0; border: 0; background: none; color: var(--atlas-color-text-link); font: inherit; font-size: var(--ds-t-meta); cursor: pointer; }
   .ds-more:hover { color: var(--atlas-color-text-link-hover); text-decoration: underline; }
   .ds-more[hidden] { display: none; }
-  .ds-links .ds-card :is(h2, h3), .ds-card .atlas-type-h6, .ds-feat .atlas-type-h6 { font-size: 1.25rem; line-height: 1.3; letter-spacing: 0; }
+  .ds-links .ds-card :is(h2, h3), .ds-links .atlas-card__title, .ds-card .atlas-type-h6, .ds-feat .atlas-type-h6 { font-size: 1.25rem; line-height: 1.3; letter-spacing: 0; }
   .ds-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--ds-s2); }
   .ds-cols > * { min-inline-size: 0; }
 
@@ -423,6 +423,9 @@
     .ds-stats .atlas-stat:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
     .ds-stats .atlas-stat:nth-child(n+3) { border-block-start: var(--atlas-border-default) solid var(--atlas-color-border-subtle); }
     .ds-feats { grid-template-columns: minmax(0, 1fr); }
+    .ds-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-links .atlas-card__title { font-size: var(--ds-t-body); }
+    .ds-links .atlas-card__body { display: none; }
     .ds-tree li { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
@@ -577,7 +580,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.28.zip" data-kit download="atlas-design-3.28.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.29.zip" data-kit download="atlas-design-3.28.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>
@@ -653,6 +656,7 @@
   const INDEX_PAGES = [
     { id: 'foundations', title: 'Foundations', lead: 'Colour, typography, spacing, density, radius, borders, elevation, layers, motion, feedback, layout, sizes and opacity: the foundations every Atlas component builds on.' },
     { id: 'components', title: 'Components', lead: 'Every Atlas component, grouped by area. Open one for its live examples, variants, states, accessibility notes and contract.' },
+    { id: 'get-started', title: 'Get started', lead: 'Install Atlas on a page in two steps, then connect the MCP server so AI tools and agents can read and use the library.' },
   ];
   const PAGES = [...G.pages.guides, ...G.pages.foundations, ...INDEX_PAGES];
   const head = (id, extra) => { const pg = PAGES.find((x) => x.id === id) || { title: id, lead: '' }; const isFound = (G.pages.foundations || []).some((x) => x.id === id); const kind = isFound ? 'Foundation' : 'Guide'; return `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">${kind}</p><h1>${esc(pg.title)}</h1><p class="ds-lead">${extra ? esc(extra) + ' ' : ''}${md(pg.lead)}</p></header>`; };
@@ -866,10 +870,9 @@
     const n = (k) => S.filter((s) => s.type === k).length;
     const features = [
       ['General and neutral', 'Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.'],
-      ['Tokens, one value each', prim + ' primitive, ' + sem + ' semantic and component tokens across light, dark, high contrast, density and motion, contrast-checked by the build.'],
+      ['Tokens, one value each', 'Primitive, semantic and component tokens across light, dark, high contrast, density and motion, each with one job.'],
       ['Readable by AI agents', 'ai/llms.txt, ai/llms-full.txt, the Atlas MCP server, a machine-readable contract per component and a zero-dependency validator.'],
       ['Headless primitives', 'Behaviour-only controllers for dialog, menu, tabs, listbox, combobox, switch and checkbox, tooltip and focus trap: ARIA, keyboard and state on plain semantic HTML, zero styling.'],
-      ['Proven in three engines', 'Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.'],
       ['Free and self-contained', 'No framework, no build step, no dependency. Copy _core, or hand over the kit.']
     ];
     return `<header class="ds-hero">
@@ -879,9 +882,9 @@
         <p class="ds-lead">${md(PAGES[0].lead)}</p>
         <div class="ds-hero-actions">
           <a class="atlas-button" data-variant="primary" data-size="lg" href="dist/atlas-design-${esc(D.version)}.zip" download="atlas-design-${esc(D.version)}.zip">Get the kit</a>
-          <a class="atlas-button" data-variant="secondary" data-size="lg" href="#components">Browse components</a>
+          <a class="atlas-button" data-variant="secondary" data-size="lg" href="#get-started">Get started</a>
         </div>
-        <p class="ds-hero-note">One stylesheet, one script and one data file. Copy <code>_core</code> into a page, or take the kit with the README inside it.</p>
+        <p class="ds-hero-note">One stylesheet, one script and one data file. Copy <code>_core</code> into a page, or take the kit with the README inside it. <a class="atlas-link" href="#components">Browse components</a></p>
       </div>
       <div class="ds-stats">${[[n('component'), 'Components'], [G.pages.foundations.length, 'Foundations'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat" data-variant="plain"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
     </header>
@@ -929,7 +932,10 @@
     <div class="ds-feats">${features.map(([h, t]) => `<div class="ds-feat"><h3 class="atlas-type-h6">${esc(h)}</h3><p class="atlas-type-body-sm atlas-color-secondary">${esc(t)}</p></div>`).join('')}</div>
     <h2>How it is built</h2>
     <p class="ds-sec-sub">Each layer uses only the one before it, from raw values to your pages.</p>
-    <div class="ds-flow" role="list" aria-label="Layers, from raw values to pages">${(G.layers || []).map((l) => `<div class="ds-card" role="listitem"><p class="atlas-type-overline atlas-color-tertiary">${esc(l.name)}</p><p class="ds-big">${l.count === 'primitiveTokens' ? prim : l.count === 'semanticTokens' ? sem : l.count === 'component' ? n('component') : 'Yours'}</p><p class="atlas-type-caption atlas-color-secondary">${md(l.source)}</p><p class="atlas-type-body-sm atlas-color-secondary">${md(l.what)}</p></div>`).join(arrow)}</div>
+    <div class="ds-flow" role="list" aria-label="Layers, from raw values to pages">${(G.layers || []).map((l) => `<div class="ds-card" role="listitem"><p class="atlas-type-overline atlas-color-tertiary">${esc(l.name)}</p><p class="atlas-type-body-sm atlas-color-secondary">${md(l.what)}</p><p class="atlas-type-caption atlas-color-secondary">${md(l.rule)}</p></div>`).join(arrow)}</div>
+    <p class="ds-sec-sub">Install Atlas on a page and connect its MCP server on the <a class="atlas-link" href="#get-started">Get started</a> page.</p>`;
+  };
+  P['get-started'] = () => `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">Guide</p><h1>Get started</h1><p class="ds-lead">Install Atlas on a page in two steps, then connect the MCP server so AI tools and agents can read and use the library.</p></header>
     <h2 id="ds-quick-start">Quick start</h2>
     <p class="ds-sec-sub">Two steps from an empty folder to a page. First the smallest page that uses Atlas, with two version-pinned links served from the live site: no copy of the repo and no build step. Save it as <code>index.html</code> and open it in a browser.</p>
     <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Minimal Atlas page"><code dir="ltr">${esc('<!doctype html>\n<html lang="en" data-theme="auto" data-density="comfortable">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Atlas page</title>\n  <link rel="stylesheet" href="https://atlas-designs.tabish-kumri.workers.dev/v' + D.version + '/_core/atlas.css">\n  <script src="https://atlas-designs.tabish-kumri.workers.dev/v' + D.version + '/_core/atlas.js"><\/script>\n</head>\n<body>\n  <a class="atlas-skip-link" href="#main">Skip to main content</a>\n  <main id="main" tabindex="-1" class="atlas-container atlas-stack" data-gap="4">\n    <h1 class="atlas-type-h2">Atlas page</h1>\n    <button type="button" class="atlas-button" data-variant="primary">Continue</button>\n  </main>\n</body>\n</html>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
@@ -977,22 +983,49 @@
     <p class="ds-sec-sub">The server offers ${(D.mcp ? D.mcp.tools.length : 0)} tools and ${(D.mcp ? D.mcp.prompts.length : 0)} prompts; the table lists what each tool returns.</p>
     <div class="ds-tablewrap ds-scroll" role="region" aria-label="Atlas MCP tools" tabindex="0"><table class="atlas-table"><caption class="atlas-type-caption atlas-color-tertiary">Atlas MCP tools</caption><thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th></tr></thead><tbody>${(D.mcp ? D.mcp.tools : []).map((t) => `<tr><td><code>${esc(t.name)}</code></td><td>${esc(t.about)}</td></tr>`).join('')}</tbody></table></div>
     <p class="atlas-type-body-sm atlas-color-secondary">Prompts: ${(D.mcp ? D.mcp.prompts : []).map((p) => `<code>${esc(p.name)}</code>`).join(', ')}. Resources: the two ai/ documents, the component, rules and token lists and one resource per component contract.</p>`;
-  };
   const classTable = (rows) => table(['Class', 'Attributes', 'What it does'], rows.map((u) => `<tr><td><code>${esc(u.classes)}</code></td><td>${esc(u.attributes)}</td><td>${esc(u.what)}</td></tr>`));
   const classBlock = (id, label = 'Classes') => { const rows = (G.foundationClasses || {})[id]; return rows && rows.length ? `<h2 class="atlas-type-h4">${label}</h2>` + classTable(rows) + (id === 'layout' && G.foundationNote ? `<p class="atlas-type-body-sm atlas-color-secondary">${md(G.foundationNote)}</p>` : '') : ''; };
+  const foundVis = (id) => {
+    const row = (inner, align) => `<div style="display:flex;block-size:100%;align-items:${align || 'stretch'}">${inner}</div>`;
+    const sw = (v) => `<span style="flex:1;background:var(${v})"></span>`;
+    switch (id) {
+      case 'scales': return row([50, 100, 200, 300, 400, 600, 700, 800, 900, 950].map((n) => sw(`--atlas-p-color-brand-${n}`)).join(''));
+      case 'colors': return row(['--atlas-color-action-primary-bg', '--atlas-color-status-success-solid-bg', '--atlas-color-status-warning-solid-bg', '--atlas-color-status-danger-solid-bg', '--atlas-color-bg-surface-sunken', '--atlas-color-bg-inverse'].map(sw).join(''));
+      case 'type': return row(`<span class="atlas-type-display" style="line-height:1;margin:auto">Aa</span>`);
+      case 'space': return `<div style="display:flex;block-size:100%;align-items:center;justify-content:center;gap:var(--atlas-density-space-px4)">${[4, 8, 16, 24, 32].map((n) => `<span style="flex:none;inline-size:var(--atlas-density-space-px${n});block-size:var(--atlas-density-space-px32);border-radius:var(--atlas-radius-control);background:var(--atlas-color-action-primary-bg);opacity:${(0.35 + n / 64).toFixed(2)}"></span>`).join('')}</div>`;
+      case 'density': return row(['compact', 'comfortable', 'spacious'].map((d) => `<div data-density="${d}" style="flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden"><button type="button" class="atlas-button" data-variant="primary" tabindex="-1">Save</button></div>`).join(''), 'center');
+      case 'radius': return row(['--atlas-radius-zero', '--atlas-radius-control', '--atlas-radius-surface', '--atlas-radius-pill'].map((r, i) => `<span style="flex:1;display:flex;align-items:center;justify-content:center"><span style="inline-size:56%;block-size:62%;border:var(--atlas-border-emphasis) solid var(--atlas-color-border-strong);border-radius:var(${r});background:var(--atlas-color-bg-surface-sunken)"></span></span>`).join(''), 'center');
+      case 'borders': return row(['--atlas-border-default', '--atlas-border-emphasis', '--atlas-border-heavy'].map((b) => `<span style="flex:1;display:flex;align-items:center;justify-content:center"><span style="inline-size:60%;block-size:56%;border:var(${b}) solid var(--atlas-color-border-strong);border-radius:var(--atlas-radius-control)"></span></span>`).join(''), 'center');
+      case 'elevation': return row(['--atlas-elevation-1', '--atlas-elevation-3', '--atlas-elevation-5'].map((e) => `<span style="flex:1;display:flex;align-items:center;justify-content:center"><span style="inline-size:48%;block-size:44%;border-radius:var(--atlas-radius-control);background:var(--atlas-color-bg-surface-raised);box-shadow:var(${e})"></span></span>`).join(''), 'center');
+      case 'layers': return `<div style="position:relative;block-size:100%;overflow:hidden"><span style="position:absolute;inset-block-start:18%;inset-inline-start:12%;inline-size:44%;block-size:46%;border:var(--atlas-border-default) solid var(--atlas-color-border-default);border-radius:var(--atlas-radius-control);background:var(--atlas-color-bg-surface-raised);box-shadow:var(--atlas-elevation-2)"></span><span style="position:absolute;inset-block-start:26%;inset-inline-start:30%;inline-size:44%;block-size:46%;border:var(--atlas-border-default) solid var(--atlas-color-border-default);border-radius:var(--atlas-radius-control);background:var(--atlas-color-bg-surface-raised);box-shadow:var(--atlas-elevation-2)"></span><span style="position:absolute;inset-block-start:34%;inset-inline-start:48%;inline-size:44%;block-size:46%;border:var(--atlas-border-emphasis) solid var(--atlas-color-border-brand);border-radius:var(--atlas-radius-control);background:var(--atlas-color-bg-surface-raised);box-shadow:var(--atlas-elevation-2)"></span></div>`;
+      case 'motion': return row(`<span style="flex:1;display:flex;align-items:center;justify-content:center"><span style="position:relative;inline-size:70%;block-size:var(--atlas-density-space-px24);border-radius:var(--atlas-radius-pill);background:var(--atlas-color-bg-surface-sunken)"><span style="position:absolute;inset-block-start:0;inset-inline-end:0;inline-size:var(--atlas-density-space-px24);block-size:var(--atlas-density-space-px24);border-radius:var(--atlas-radius-pill);background:var(--atlas-color-action-primary-bg)"></span></span></span>`);
+      case 'feedback': return `<div style="display:flex;block-size:100%;align-items:center;justify-content:center;gap:var(--atlas-density-space-px8);flex-wrap:wrap;padding-inline:var(--atlas-density-space-px8)"><span class="atlas-badge" data-tone="success">Saved</span><span class="atlas-badge" data-tone="info">Synced</span><span class="atlas-badge" data-tone="danger">Failed</span></div>`;
+      case 'layout': return `<div class="atlas-grid" data-cols="3" data-gap="2" style="block-size:100%;padding:var(--atlas-density-space-px8)">${[0, 1, 2, 3, 4, 5].map(() => `<div style="border-radius:var(--atlas-radius-control);background:var(--atlas-color-bg-surface-sunken)"></div>`).join('')}</div>`;
+      case 'other': return row(['--atlas-size-avatar-lg', '--atlas-size-avatar-md', '--atlas-size-avatar-sm'].map((z) => `<span style="flex:1;display:flex;align-items:center;justify-content:center"><span style="inline-size:var(${z});block-size:var(${z});border-radius:var(--atlas-radius-pill);background:var(--atlas-color-action-primary-bg)"></span></span>`).join(''), 'center');
+      default: return '';
+    }
+  };
+  const foundCard = (p) => `<a href="#${p.id}"><article class="atlas-card" data-variant="outlined"><div class="atlas-card__media" aria-hidden="true" inert style="aspect-ratio:16/7">${foundVis(p.id)}</div><div class="atlas-card__content"><div class="atlas-card__header"><h3 class="atlas-card__title">${esc(p.title)}</h3></div><div class="atlas-card__body"><p class="atlas-type-body-sm atlas-color-secondary">${md(p.lead)}</p></div></div></article></a>`;
   P.foundations = () => {
     const mg = G.motionGallery || {};
-    const card = mg.examples && mg.examples.length ? `<a href="#motion-gallery"><div class="ds-card"><h2 class="atlas-type-h6">${esc(mg.title)}</h2><p class="atlas-type-body-sm atlas-color-secondary">${md(mg.lead)}</p></div></a>` : '';
+    const card = mg.examples && mg.examples.length ? `<a href="#motion-gallery"><article class="atlas-card" data-variant="outlined"><div class="atlas-card__media" aria-hidden="true" inert style="aspect-ratio:16/7">${foundVis('motion')}</div><div class="atlas-card__content"><div class="atlas-card__header"><h3 class="atlas-card__title">${esc(mg.title)}</h3></div><div class="atlas-card__body"><p class="atlas-type-body-sm atlas-color-secondary">${md(mg.lead)}</p></div></div></article></a>` : '';
     const section = mg.examples && mg.examples.length ? `<h2 class="atlas-type-h3" id="motion-gallery" tabindex="-1">${esc(mg.title)}</h2><p class="ds-lead">${md(mg.lead)}</p>${exHtml(mg.examples)}` : '';
     return `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">Index</p><h1>Foundations</h1><p class="ds-lead">${md(INDEX_PAGES[0].lead)}</p></header>` +
-      `<div class="ds-links">${G.pages.foundations.map((p) => `<a href="#${p.id}"><div class="ds-card"><h2 class="atlas-type-h6">${esc(p.title)}</h2><p class="atlas-type-body-sm atlas-color-secondary">${md(p.lead)}</p></div></a>`).join('')}${card}</div>` + section;
+      `<div class="ds-links">${G.pages.foundations.map(foundCard).join('')}${card}</div>` + section;
+  };
+  const miniPreview = (list) => {
+    const ex = (list || [])[0]; if (!ex) return '';
+    // The preview sits inside the card link, so any link in the example becomes a span: nested <a>
+    // makes the browser close the card link early and drop the card content.
+    const h = String(ex.html || '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/\s(?:id|for|aria-controls|aria-labelledby|aria-describedby|aria-owns|name)="[^"]*"/g, '').replace(/<a\b([^>]*)>/gi, '<span$1>').replace(/<\/a>/gi, '</span>');
+    return `<div class="atlas-card__media" aria-hidden="true" inert style="aspect-ratio:16/7">${h}</div>`;
   };
   P.components = () => `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">Index</p><h1>Components</h1><p class="ds-lead">${md(INDEX_PAGES[1].lead)}</p></header>` +
     D.groups.map(([g, label]) => {
       const list = S.filter((sx) => sx.group === g && sx.type === 'component').sort((a, b) => title(a.name).localeCompare(title(b.name)));
       if (!list.length) return '';
       const lead = (sx) => { const d = String(sx.description || ''); const k = d.indexOf('. '); return esc(k > 0 ? d.slice(0, k + 1) : d); };
-      return `<h2 class="atlas-type-h3">${esc(label)}</h2><div class="ds-links">${list.map((sx) => `<a href="#c/${sx.name}"><div class="ds-card"><h3 class="atlas-type-h6">${esc(title(sx.name))}</h3><p class="atlas-type-body-sm atlas-color-secondary">${lead(sx)}</p></div></a>`).join('')}</div>`;
+      return `<h2 class="atlas-type-h3">${esc(label)}</h2><div class="ds-links">${list.map((sx) => `<a href="#c/${sx.name}"><article class="atlas-card" data-variant="outlined">${miniPreview(sx.examples)}<div class="atlas-card__content"><div class="atlas-card__header"><h3 class="atlas-card__title">${esc(title(sx.name))}</h3></div><div class="atlas-card__body"><p class="atlas-type-body-sm atlas-color-secondary">${lead(sx)}</p></div></div></article></a>`).join('')}</div>`;
     }).join('');
   P.colors = () => {
     const groups = [...new Set(semColor.map((t) => t.v.split('-')[4]))];
@@ -1087,6 +1120,8 @@
     while ((m = re.exec(src))) { try { new Function(m[1])(); } catch (e) { console.warn('example script', e); } }
   };
   const li = (a) => a.filter(Boolean).map((x) => `<li>${x}</li>`).join('');
+  const exPreviewHtml = (list) => (list || []).map((e, i) => `<section class="ds-example"><div class="ds-ex-head"><span class="ds-ex-num" aria-hidden="true"></span><h3 class="atlas-type-h6">${esc(e.title)}</h3></div><div class="ds-preview" data-ex="${i}"></div></section>`).join('');
+  const exCodeHtml = (list) => (list || []).map((e, i) => `<section class="ds-example"><div class="ds-ex-head"><span class="ds-ex-num" aria-hidden="true"></span><h3 class="atlas-type-h6">${esc(e.title)}</h3></div><div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Markup: ${esc(e.title)}"><code dir="ltr">${esc(e.html.trim())}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copycode="${i}">Copy markup</button></div></section>`).join('');
   P.component = (name) => {
     const s = S.find((x) => x.name === name);
     if (!s) {
@@ -1097,27 +1132,35 @@
     }
     const gLabel = (D.groups.find(([g]) => g === s.group) || [])[1];
     const a = s.a11y || {}, api = s.api || {}, dd = s.doDont || {}, ai = s.ai || {};
-    let h = `<header class="ds-page-head">
+    let specs = `<div class="ds-meta"><span class="atlas-badge" data-tone="info">${esc(s.status)}</span><span class="atlas-badge">${esc(cap(s.type))}</span><span class="atlas-badge">CSS: ${esc(s.cssSection || '')}</span><span class="atlas-badge">JS: ${esc(s.jsEnhancer ? s.jsEnhancer : 'none')}</span><span class="atlas-badge">Native: ${esc(s.native)}</span><span class="atlas-badge">Since ${esc(s.since)}</span></div>`;
+    if (ai.whenToUse || ai.whenNotToUse) specs += `<div class="ds-cols">${ai.whenToUse ? `<div class="ds-card"><p class="atlas-type-h6">Use for</p><p>${esc(ai.whenToUse)}</p></div>` : ''}${ai.whenNotToUse ? `<div class="ds-card"><p class="atlas-type-h6">Not for</p><p>${esc(ai.whenNotToUse)}</p></div>` : ''}</div>`;
+    specs += `<h2 class="atlas-type-h3">Anatomy</h2>` + table(['Part', 'Selector', 'Element', 'Required'], (s.anatomy || []).map((p) => `<tr><td>${esc(p.part)}</td><td><code>${esc(p.selector)}</code></td><td><code>${esc(p.el || '')}</code></td><td>${p.required ? 'Yes' : 'No'}</td></tr>`));
+    if (s.variants) specs += `<h2 class="atlas-type-h3">Variants</h2>` + table(['Attribute', 'Values'], Object.entries(s.variants).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td>${v.map((x) => `<code>${esc(x)}</code>`).join(' ')}</td></tr>`));
+    if (s.states && s.states.length) specs += `<h2 class="atlas-type-h3">States</h2>` + table(['State', 'How'], s.states.map((x) => `<tr><td>${esc(x.name)}</td><td><code>${esc(x.how)}</code></td></tr>`));
+    if (s.keyboard && s.keyboard.length) specs += `<h2 class="atlas-type-h3">Keyboard</h2>` + table(['Keys', 'Action'], s.keyboard.map((k) => `<tr><td><kbd class="atlas-kbd">${esc(k.keys)}</kbd></td><td>${esc(k.action)}</td></tr>`));
+    specs += `<h2 class="atlas-type-h3">Accessibility</h2><ul class="atlas-list">${li([a.pattern && `Pattern: ${esc(a.pattern)}`, a.roles && a.roles.length && `Roles: ${a.roles.map((r) => `<code>${esc(r)}</code>`).join(' ')}`, a.aria && a.aria.length && `ARIA: ${a.aria.map((r) => `<code>${esc(r)}</code>`).join(' ')}`, a.wcag && a.wcag.length && `WCAG 2.2: ${esc(a.wcag.join(', '))}`, a.minTarget && `Minimum target: ${esc(a.minTarget)}`, ...(a.notes || []).map(esc)])}</ul>`;
+    if (s.events && s.events.length) specs += `<h2 class="atlas-type-h3">Events</h2>` + table(['Event', 'Detail'], s.events.map((e) => `<tr><td><code>${esc(e.name)}</code></td><td><code>${esc(e.detail || '')}</code></td></tr>`));
+    const apiRows = Object.entries(api).filter(([, v]) => v && v.length);
+    if (apiRows.length) specs += `<h2 class="atlas-type-h3">API</h2>` + table(['Kind', 'Items'], apiRows.map(([k, v]) => `<tr><td>${esc(cap(k))}</td><td>${v.map((x) => `<code>${esc(x)}</code>`).join(' ')}</td></tr>`));
+    if ((dd.do && dd.do.length) || (dd.dont && dd.dont.length)) specs += `<h2 class="atlas-type-h3">Do and don't</h2><div class="ds-cols"><div class="ds-card"><p class="atlas-type-h6 atlas-color-success">Do</p><ul class="atlas-list">${li((dd.do || []).map(esc))}</ul></div><div class="ds-card"><p class="atlas-type-h6 atlas-color-danger">Don't</p><ul class="atlas-list">${li((dd.dont || []).map(esc))}</ul></div></div>`;
+    if (ai.usageHints && ai.usageHints.length) specs += `<h2 class="atlas-type-h3">Notes</h2><ul class="atlas-list">${li(ai.usageHints.map(esc))}</ul>`;
+    if (s.tokens && s.tokens.length) specs += `<h2 class="atlas-type-h3">Tokens used</h2><p>${s.tokens.map((t) => tokB(t)).join(' ')}</p>`;
+    if (s.related && s.related.length) specs += `<h2 class="atlas-type-h3">Related</h2><p class="atlas-cluster" data-gap="2">${s.related.map((r) => S.find((x) => x.name === r) ? `<a href="#c/${r}">${esc(title(r))}</a>` : esc(r)).join('')}</p>`;
+    return `<header class="ds-page-head">
       <p class="atlas-type-overline atlas-color-tertiary">${esc(gLabel)}</p>
       <h1>${esc(title(s.name))}</h1>
       <p class="ds-lead">${esc(s.description)}</p>
-      <div class="ds-meta"><span class="atlas-badge" data-tone="info">${esc(s.status)}</span><span class="atlas-badge">${esc(cap(s.type))}</span><span class="atlas-badge">CSS: ${esc(s.cssSection || '')}</span><span class="atlas-badge">JS: ${esc(s.jsEnhancer ? s.jsEnhancer : 'none')}</span><span class="atlas-badge">Native: ${esc(s.native)}</span><span class="atlas-badge">Since ${esc(s.since)}</span></div>
-    </header>`;
-    if (ai.whenToUse || ai.whenNotToUse) h += `<div class="ds-cols">${ai.whenToUse ? `<div class="ds-card"><p class="atlas-type-h6">Use for</p><p>${esc(ai.whenToUse)}</p></div>` : ''}${ai.whenNotToUse ? `<div class="ds-card"><p class="atlas-type-h6">Not for</p><p>${esc(ai.whenNotToUse)}</p></div>` : ''}</div>`;
-    h += `<h2 class="atlas-type-h3">Examples</h2>` + exHtml(s.examples);
-    h += `<h2 class="atlas-type-h3">Anatomy</h2>` + table(['Part', 'Selector', 'Element', 'Required'], (s.anatomy || []).map((p) => `<tr><td>${esc(p.part)}</td><td><code>${esc(p.selector)}</code></td><td><code>${esc(p.el || '')}</code></td><td>${p.required ? 'Yes' : 'No'}</td></tr>`));
-    if (s.variants) h += `<h2 class="atlas-type-h3">Variants</h2>` + table(['Attribute', 'Values'], Object.entries(s.variants).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td>${v.map((x) => `<code>${esc(x)}</code>`).join(' ')}</td></tr>`));
-    if (s.states && s.states.length) h += `<h2 class="atlas-type-h3">States</h2>` + table(['State', 'How'], s.states.map((x) => `<tr><td>${esc(x.name)}</td><td><code>${esc(x.how)}</code></td></tr>`));
-    if (s.keyboard && s.keyboard.length) h += `<h2 class="atlas-type-h3">Keyboard</h2>` + table(['Keys', 'Action'], s.keyboard.map((k) => `<tr><td><kbd class="atlas-kbd">${esc(k.keys)}</kbd></td><td>${esc(k.action)}</td></tr>`));
-    h += `<h2 class="atlas-type-h3">Accessibility</h2><ul class="atlas-list">${li([a.pattern && `Pattern: ${esc(a.pattern)}`, a.roles && a.roles.length && `Roles: ${a.roles.map((r) => `<code>${esc(r)}</code>`).join(' ')}`, a.aria && a.aria.length && `ARIA: ${a.aria.map((r) => `<code>${esc(r)}</code>`).join(' ')}`, a.wcag && a.wcag.length && `WCAG 2.2: ${esc(a.wcag.join(', '))}`, a.minTarget && `Minimum target: ${esc(a.minTarget)}`, ...(a.notes || []).map(esc)])}</ul>`;
-    if (s.events && s.events.length) h += `<h2 class="atlas-type-h3">Events</h2>` + table(['Event', 'Detail'], s.events.map((e) => `<tr><td><code>${esc(e.name)}</code></td><td><code>${esc(e.detail || '')}</code></td></tr>`));
-    const apiRows = Object.entries(api).filter(([, v]) => v && v.length);
-    if (apiRows.length) h += `<h2 class="atlas-type-h3">API</h2>` + table(['Kind', 'Items'], apiRows.map(([k, v]) => `<tr><td>${esc(cap(k))}</td><td>${v.map((x) => `<code>${esc(x)}</code>`).join(' ')}</td></tr>`));
-    if ((dd.do && dd.do.length) || (dd.dont && dd.dont.length)) h += `<h2 class="atlas-type-h3">Do and don't</h2><div class="ds-cols"><div class="ds-card"><p class="atlas-type-h6 atlas-color-success">Do</p><ul class="atlas-list">${li((dd.do || []).map(esc))}</ul></div><div class="ds-card"><p class="atlas-type-h6 atlas-color-danger">Don't</p><ul class="atlas-list">${li((dd.dont || []).map(esc))}</ul></div></div>`;
-    if (ai.usageHints && ai.usageHints.length) h += `<h2 class="atlas-type-h3">Notes</h2><ul class="atlas-list">${li(ai.usageHints.map(esc))}</ul>`;
-    if (s.tokens && s.tokens.length) h += `<h2 class="atlas-type-h3">Tokens used</h2><p>${s.tokens.map((t) => tokB(t)).join(' ')}</p>`;
-    if (s.related && s.related.length) h += `<h2 class="atlas-type-h3">Related</h2><p class="atlas-cluster" data-gap="2">${s.related.map((r) => S.find((x) => x.name === r) ? `<a href="#c/${r}">${esc(title(r))}</a>` : esc(r)).join('')}</p>`;
-    return h;
+    </header>
+    <div class="atlas-tabs" data-appearance="underline" data-size="md">
+      <div class="atlas-tabs__list" role="tablist" aria-label="${esc(title(s.name))} sections">
+        <button type="button" class="atlas-tabs__tab" role="tab" id="ctab-preview" aria-selected="true" aria-controls="cpanel-preview">Preview</button>
+        <button type="button" class="atlas-tabs__tab" role="tab" id="ctab-code" aria-selected="false" aria-controls="cpanel-code" tabindex="-1">Code</button>
+        <button type="button" class="atlas-tabs__tab" role="tab" id="ctab-specs" aria-selected="false" aria-controls="cpanel-specs" tabindex="-1">Specs</button>
+      </div>
+      <div class="atlas-tabs__panel" role="tabpanel" id="cpanel-preview" aria-labelledby="ctab-preview" tabindex="0">${exPreviewHtml(s.examples)}</div>
+      <div class="atlas-tabs__panel" role="tabpanel" id="cpanel-code" aria-labelledby="ctab-code" tabindex="0" hidden>${exCodeHtml(s.examples)}</div>
+      <div class="atlas-tabs__panel" role="tabpanel" id="cpanel-specs" aria-labelledby="ctab-specs" tabindex="0" hidden>${specs}</div>
+    </div>`;
   };
   const exHtml = (list) => (list || []).map((e, i) => `<section class="ds-example"><div class="ds-ex-head"><span class="ds-ex-num" aria-hidden="true"></span><h3 class="atlas-type-h6">${esc(e.title)}</h3></div><div class="ds-preview" data-ex="${i}"></div><div class="ds-codebar"><span class="ds-code-lang" aria-hidden="true">HTML</span><details><summary>Code</summary><pre class="atlas-code" tabindex="0" role="region" aria-label="Markup: ${esc(e.title)}"><code dir="ltr">${esc(e.html.trim())}</code></pre></details><button type="button" class="atlas-button" data-variant="ghost" data-size="sm" data-copyex="${i}">Copy markup</button></div></section>`).join('');
   // Preview copies demote their own headings so the docs page keeps one h1 and no skipped
@@ -1143,6 +1186,7 @@
     $main.querySelectorAll('[data-ex]').forEach((el) => { const src = list[+el.dataset.ex].html; el.innerHTML = src; demotePreviewHeadings(el); runScripts(el, src); if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) el.setAttribute('tabindex', '0'); });
     if (window.Atlas && Atlas.init) Atlas.init($main);
     $main.querySelectorAll('[data-copyex]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copyex].html.trim(), b)));
+    $main.querySelectorAll('[data-copycode]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copycode].html.trim(), b)));
   };
   // Overview live tray: one pick per component, grouped; mounts the first real example, flips theme and density in place.
   const trayState = { id: 'button', group: 'forms', theme: null, density: 'spacious', memo: {}, ex: {} };
@@ -1300,7 +1344,7 @@
   function buildToc() {
     if (tocStop) { tocStop(); tocStop = null; }
     const secs = [...$main.querySelectorAll(':scope > h2')].filter((h) => (h.textContent || '').trim());
-    if (secs.length < 4 || $main.scrollHeight < 2200) return;
+    if (secs.length < 2 || $main.scrollHeight < 1800) return;
     const toc = document.createElement('nav');
     toc.className = 'ds-toc';
     toc.setAttribute('aria-label', 'On this page');

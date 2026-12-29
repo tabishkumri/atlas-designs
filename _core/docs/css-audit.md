@@ -1,4 +1,6 @@
-# Atlas Design 3.28 CSS3 audit
+# Atlas Design 3.29 CSS3 audit
+
+**3.29:** site-only changes in index.html (V1-V6): the Components and Foundations index cards are real Atlas cards with a live visual in the media area (first example preview; foundation token and component demos) and the mobile grid is two compact columns; component pages lead with the description, then real Atlas tabs: Preview first (live examples), Code (markup with Copy), Specs (badges, anatomy, accessibility, API, states, tokens, related); the MCP and Quick start content moved to a new Get started page; the Overview drops repeated counts and testing details. No component CSS or token change.
 
 **3.28:** site-only change in index.html: every token name and token-path value in the documentation token tables (Semantic colours, Typography and the rest) stays on one line at 1316, 390 and 320 px. A duplicated class attribute on the value span had dropped the nowrap class. No component CSS or token change. The MCP server component titles are sentence case (Text field).
 

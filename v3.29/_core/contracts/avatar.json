@@ -1,0 +1,126 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "avatar",
+  "version": "1.0.0",
+  "atlas": "3.29",
+  "status": "stable",
+  "description": "Person or entity image or initials. Initials are hidden; the adjacent name is the text.",
+  "root": {
+    "selector": ".atlas-avatar",
+    "el": [
+      "span"
+    ]
+  },
+  "props": {
+    "data-shape": {
+      "attr": "data-shape",
+      "type": "enum",
+      "values": [
+        "circle",
+        "square"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    },
+    "aria-hidden": {
+      "attr": "aria-hidden",
+      "type": "enum",
+      "values": [
+        "true"
+      ]
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-avatar",
+      "required": true
+    },
+    "initials": {
+      "selector": ".atlas-avatar__initials",
+      "required": false
+    },
+    "more": {
+      "selector": ".atlas-avatar-group__more",
+      "required": false
+    }
+  },
+  "states": {
+    "none": {
+      "selector": "static: no state of its own"
+    },
+    "sizes and shapes": {
+      "selector": "data-size sm, md (default), lg or xl sets the square; data-shape circle (default) or square the corner; initials scale with the square but never drop below the small body size"
+    },
+    "group": {
+      "selector": "in a group the avatars overlap by 4px and each takes a surface ring; the overflow count sits on the sunken fill with its own ring"
+    }
+  },
+  "a11y": {
+    "role": [
+      "img",
+      "list"
+    ],
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "None",
+        "action": "Not interactive, focus passes through. The image or initials are read as an image"
+      }
+    ],
+    "wcag": [
+      "1.1.1",
+      "1.4.3",
+      "1.4.11"
+    ],
+    "minTarget": "n/a, not interactive",
+    "notes": [
+      "Overflow count is real text, not a tooltip",
+      "alt=\"\" when a name is adjacent",
+      "aria-label on standalone initials"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-avatar-root-bg",
+    "--atlas-component-avatar-root-text",
+    "--atlas-component-avatar-root-border",
+    "--atlas-component-avatar-group-border",
+    "--atlas-component-avatar-more-bg"
+  ],
+  "ai": {
+    "usageHints": [
+      "data-size sm|md|lg; xl also exists",
+      "Group overflow is text (\"+4\") with hidden suffix"
+    ],
+    "whenToUse": "Identify people or teams.",
+    "whenNotToUse": "Content imagery: use figure.",
+    "commonMistakes": [
+      "Duplicate name announcements",
+      "Missing alt"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Sizes: small, medium (default), large and extra large",
+      "html": "<div class=\"atlas-cluster\" data-gap=\"4\">\n    <span class=\"atlas-avatar\" data-size=\"sm\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">AL</span></span><span class=\"atlas-avatar\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">AL</span></span><span class=\"atlas-avatar\" data-size=\"lg\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">AL</span></span><span class=\"atlas-avatar\" data-size=\"xl\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">AL</span></span>\n  </div>"
+    }
+  ]
+}

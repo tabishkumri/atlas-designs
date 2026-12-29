@@ -1,0 +1,87 @@
+{
+ "description": "Violation: stable component token depends, through a semantic token, on an experimental primitive.",
+ "tokens": [
+  {
+   "id": "color.base",
+   "layer": "primitive",
+   "status": "stable",
+   "cssVar": "--atlas-p-color-base",
+   "value": "#111111"
+  },
+  {
+   "id": "color.beta",
+   "layer": "primitive",
+   "status": "experimental",
+   "cssVar": "--atlas-p-color-beta",
+   "value": "#222222"
+  },
+  {
+   "id": "color.legacy",
+   "layer": "primitive",
+   "status": "deprecated",
+   "cssVar": "--atlas-p-color-legacy",
+   "value": "#333333"
+  },
+  {
+   "id": "color.brand500",
+   "layer": "primitive",
+   "status": "stable",
+   "cssVar": "--atlas-p-color-brand-500",
+   "value": "#00446e"
+  },
+  {
+   "id": "space.base",
+   "layer": "primitive",
+   "status": "stable",
+   "cssVar": "--atlas-p-space-base",
+   "value": "0.5rem"
+  },
+  {
+   "id": "space.beta",
+   "layer": "primitive",
+   "status": "experimental",
+   "cssVar": "--atlas-p-space-beta",
+   "value": "0.75rem"
+  },
+  {
+   "id": "motion.full",
+   "layer": "primitive",
+   "status": "stable",
+   "cssVar": "--atlas-p-motion-full",
+   "value": "200ms"
+  },
+  {
+   "id": "motion.reduced",
+   "layer": "primitive",
+   "status": "deprecated",
+   "cssVar": "--atlas-p-motion-reduced",
+   "value": "0.01ms"
+  },
+  {
+   "id": "color.onlyForComponent",
+   "layer": "semantic",
+   "status": "experimental",
+   "cssVar": "--atlas-color-only-for-component",
+   "value": "{color.beta}"
+  }
+ ],
+ "componentTokens": [
+  {
+   "id": "component.button.bg",
+   "layer": "component",
+   "value": "{color.onlyForComponent}"
+  }
+ ],
+ "highOverrides": {
+  "color.bg": {
+   "id": "color.bg",
+   "light": "{color.base}",
+   "dark": "{color.base}"
+  }
+ },
+ "brandOverrides": {
+  "default": {
+   "--atlas-p-color-brand-500": "{color.base}"
+  }
+ }
+}
