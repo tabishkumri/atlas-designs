@@ -2419,7 +2419,7 @@ function checkMachineContract(out) {
     if (!/id="ds-mcp"/.test(html)) fail('index.html: the Build with AI agents (MCP) section is missing.');
     if (/id="ds-version"/.test(html)) fail('index.html: the header version chip (ds-version) must stay removed; the version lives in the footer.');
     if (!/id="ds-foot-version"/.test(html)) fail('index.html: the footer version (ds-foot-version) is missing.');
-    for (const s of ['Claude Desktop', 'Claude Code', 'Cursor', '.cursor/mcp.json', 'claude_desktop_config.json', 'claude mcp add atlas-design', 'Get me the Atlas button component with its classes and examples', 'Paste it into your app', 'stdio']) if (!html.includes(s)) fail(`index.html: the Build with AI agents (MCP) section is missing "${s}".`);
+    for (const s of ['Claude Desktop', 'Claude Code', 'Cursor', '.cursor/mcp.json', 'claude_desktop_config.json', 'claude mcp add atlas-design', 'claude mcp add --transport http atlas-design https://atlas-designs.tabish-kumri.workers.dev/mcp', 'Get me the Atlas button component with its classes and examples', 'Paste it into your app', 'stdio']) if (!html.includes(s)) fail(`index.html: the Build with AI agents (MCP) section is missing "${s}".`);
     const htmlTag = (html.match(/<html[^>]*>/) || [''])[0];
     if (!/data-density="spacious"/.test(htmlTag)) fail('index.html: the site default density (data-density="spacious" on <html>) is missing.');
     if (/data-density="comfortable"|data-density="compact"/.test(htmlTag)) fail('index.html: the site default density on <html> must be spacious.');
@@ -2477,7 +2477,22 @@ function checkMachineContract(out) {
       for (const f of ['_core/mcp/server.mjs', '_core/mcp/core.mjs', '_core/mcp/manifest.json', '_core/proofs/mcp-proof.mjs']) if (!exists(f)) fail(`${f} is missing.`);
       for (const t of MCP_TOOLS) if (!t.description || !t.inputSchema || t.inputSchema.type !== 'object') fail(`_core/mcp/core.mjs tool ${t.name}: description and an object inputSchema are required.`);
       if (out['ai/llms-full.txt'] && !out['ai/llms-full.txt'].includes('node _core/mcp/server.mjs')) fail('ai/llms-full.txt: the MCP server section is missing.');
-      warnings.push(`MCP server checked: ${MCP_TOOLS.length} tools, ${MCP_PROMPTS.length} prompts, manifest matches ${MCP_SERVER_NAME} ${version}`);
+      // 3.24: the hosted endpoint: the Worker entry, its config and the manifest http block must agree.
+      const wranglerRaw = read('wrangler.jsonc');
+      let wrangler = null;
+      try { wrangler = JSON.parse(wranglerRaw); } catch (e) { fail(`wrangler.jsonc does not parse: ${e.message}`); }
+      if (wrangler) {
+        if (wrangler.name !== 'atlas-designs') fail('wrangler.jsonc: name must be atlas-designs (the live Worker).');
+        if (wrangler.main !== '_core/mcp/worker.mjs') fail('wrangler.jsonc: main must be _core/mcp/worker.mjs.');
+        if (!wrangler.assets || wrangler.assets.directory !== '.' || wrangler.assets.binding !== 'ASSETS') fail('wrangler.jsonc: assets must bind the root directory as ASSETS.');
+        if (!Array.isArray(wrangler.assets.run_worker_first) || !wrangler.assets.run_worker_first.includes('/mcp')) fail('wrangler.jsonc: assets.run_worker_first must route /mcp to the worker.');
+        if (!Array.isArray(wrangler.compatibility_flags) || !wrangler.compatibility_flags.includes('nodejs_compat')) fail('wrangler.jsonc: compatibility_flags must include nodejs_compat.');
+      }
+      for (const f of ['_core/mcp/worker.mjs', '_core/mcp/rpc.mjs', 'wrangler.jsonc']) if (!exists(f)) fail(`${f} is missing.`);
+      if (!mf.http || mf.http.url !== SITE_URL + '/mcp' || mf.http.transport !== 'streamable-http' || mf.http.entry !== '_core/mcp/worker.mjs') fail('_core/mcp/manifest.json: the http block must publish the hosted endpoint at /mcp.');
+      if (!out['ai/llms.txt'] || !out['ai/llms.txt'].includes(`${SITE_URL}/mcp`)) fail('ai/llms.txt: the hosted MCP endpoint is not listed.');
+      if (!out['ai/llms-full.txt'] || !out['ai/llms-full.txt'].includes(`${SITE_URL}/mcp`)) fail('ai/llms-full.txt: the hosted MCP endpoint is not listed.');
+      warnings.push(`MCP server checked: ${MCP_TOOLS.length} tools, ${MCP_PROMPTS.length} prompts, manifest matches ${MCP_SERVER_NAME} ${version}, hosted at ${SITE_URL}/mcp`);
     }
     warnings.push(`machine contract checked: ${timesChecked} time elements, ${blocks.length} JSON-LD blocks in index.html`);
   }
@@ -2863,7 +2878,7 @@ ${rows}`;
 | \`_core/contrast-high.json\` | High-contrast semantic overrides in light and dark. |
 | \`_core/agent-interaction.json\` | The agent interaction pattern set (\`atlas.agent/1\`). |
 | \`_core/build/validate.mjs\` | Zero-dependency validator: \`node _core/build/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
-| \`_core/mcp/server.mjs\`, \`_core/mcp/core.mjs\`, \`_core/mcp/manifest.json\` | The Atlas MCP server (Model Context Protocol, stdio, zero dependencies): tools that read components, contracts, tokens, rules and examples and validate HTML, resources for the docs, data and contracts, and prompts for the Atlas workflow. Run \`node _core/mcp/server.mjs\`; proof \`node _core/proofs/mcp-proof.mjs\`. |
+| \`_core/mcp/server.mjs\`, \`_core/mcp/core.mjs\`, \`_core/mcp/rpc.mjs\`, \`_core/mcp/worker.mjs\`, \`_core/mcp/manifest.json\`, \`wrangler.jsonc\` | The Atlas MCP server (Model Context Protocol, zero dependencies): tools that read components, contracts, tokens, rules and examples and validate HTML, resources for the docs, data and contracts, and prompts for the Atlas workflow. Hosted at \`${SITE_URL}/mcp\` (Streamable HTTP on the site's Cloudflare Worker, \`_core/mcp/worker.mjs\` + \`wrangler.jsonc\`; the worker reads the site's own assets, so no data is bundled) and locally over stdio with \`node _core/mcp/server.mjs\`; both share \`_core/mcp/rpc.mjs\`. Proof \`node _core/proofs/mcp-proof.mjs\`. |
 | \`_external/platforms/\` | Generated platform exports: Swift, Kotlin, Dart and React Native tokens, plus a compact native contract for every component, index, schema and six starter primitives per native platform (\`{swift,kotlin,flutter,react-native}/contracts/\` and \`primitives/\`, with a README each); email static CSS and tables, embedded palette and notes, voice prompt tokens and patterns, desktop guidance and the resolved JSON; \`MANIFEST.json\` lists each. |
 
 The build regenerates the contracts from \`_core/atlas.data.js\`, runs the drift check (contract fields must match their specs), validates every spec example against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured \`code\`, \`component\`, \`part\`, \`expected\` and \`got\` fields). The JSON output of \`--json\` is a stable consumer shape: \`{ validator, contracts, files, ok, errors }\`.
@@ -2887,9 +2902,23 @@ ${eventRows}
 Atlas ships no analytics and makes no network calls by default. The one opt-in channel is \`Atlas.telemetry\` in \`_core/atlas.js\`, off until a product calls \`Atlas.telemetry.enable(endpoint)\` with its own http(s) endpoint: while off, nothing is queued, sent or timed; \`track(event, props)\` accepts only the six aggregate events (\`component.render\`, \`contract.violation\`, \`token.override\`, \`a11y.finding\`, \`pattern.use\`, \`flow.ship\`) with flat scalar props, no personal data and no per-user identifiers; the queue is bounded in memory and \`flush()\` sends it to that endpoint; \`disable()\` clears it. \`enabled()\`, \`pending()\` and \`sent()\` report state and \`events\` lists the allowed names. The smoke test proves that nothing is sent by default.`;
   };
 
-  S.mcp = () => `Atlas ships a Model Context Protocol (MCP) server at \`_core/mcp/server.mjs\` (stdio, newline-delimited JSON-RPC 2.0, zero dependencies). It reads the same generated contracts, DTCG tokens, specs, examples and stylesheet the site ships.
+  S.mcp = () => `Atlas ships a Model Context Protocol (MCP) server two ways. The hosted endpoint is \`${SITE_URL}/mcp\` (Streamable HTTP, stateless, no install and no copy of the repo): \`POST\` JSON-RPC 2.0 messages to that URL and the Worker answers with JSON. The local server is \`_core/mcp/server.mjs\` (stdio, newline-delimited JSON-RPC 2.0, zero dependencies). Both expose the same tools, resources and prompts and read the same generated contracts, DTCG tokens, specs, examples and stylesheet the site ships.
 
-Start it as a stdio server with \`node _core/mcp/server.mjs\` (protocol versions 2025-06-18, 2025-03-26 and 2024-11-05). Configure a client:
+Hosted endpoint, for any client that takes a URL (Claude Desktop under Settings, Connectors, Add custom connector; Cursor and other JSON-configured clients):
+
+\`\`\`json
+{
+  "mcpServers": {
+    "atlas-design": {
+      "url": "${SITE_URL}/mcp"
+    }
+  }
+}
+\`\`\`
+
+Claude Code: \`claude mcp add --transport http atlas-design ${SITE_URL}/mcp\`.
+
+Local stdio server instead, run with \`node _core/mcp/server.mjs\` (protocol versions 2025-06-18, 2025-03-26 and 2024-11-05). Configure a client:
 
 \`\`\`json
 {
@@ -3070,7 +3099,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '</body>',
       '</html>',
       '```',
-      'AI agents: run the Atlas MCP server with `node _core/mcp/server.mjs` (stdio, zero dependencies) from the kit or a copy of the repo; the manifest is `_core/mcp/manifest.json`.',
+      'AI agents: connect the hosted Atlas MCP server at `https://atlas-designs.tabish-kumri.workers.dev/mcp` (Streamable HTTP, nothing to install; `claude mcp add --transport http atlas-design https://atlas-designs.tabish-kumri.workers.dev/mcp`) or run the local stdio server with `node _core/mcp/server.mjs` from the kit or a copy of the repo; the manifest is `_core/mcp/manifest.json`.',
       '',
       '## Docs',
       `- [ai/llms-full.txt](${SITE}/ai/llms-full.txt): every document in one file: overview and rules, components, tokens, accessibility, governance and platforms.`,
@@ -3092,7 +3121,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Agent interaction patterns](${SITE}/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.`,
       `- [Platform exports](${SITE}/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, 116 native component contracts and six starter primitives per native platform, desktop guidance, embedded notes, voice patterns and the resolved JSON; the manifest names every file.`,
       `- [Validator](${SITE}/_core/build/validate.mjs): zero-dependency contract validator CLI and export.`,
-      `- [MCP server](${SITE}/_core/mcp/server.mjs) and [manifest](${SITE}/_core/mcp/manifest.json): Model Context Protocol server (stdio, zero dependencies) with tools, resources and prompts for components, tokens, contracts, rules and HTML validation; run node _core/mcp/server.mjs.`,
+      `- [MCP server](${SITE}/_core/mcp/server.mjs) and [manifest](${SITE}/_core/mcp/manifest.json): Model Context Protocol server with tools, resources and prompts for components, tokens, contracts, rules and HTML validation; hosted at ${SITE}/mcp (Streamable HTTP, no install) and locally over stdio with node _core/mcp/server.mjs.`,
       `- [Components kit](${SITE}/dist/atlas-design-${version}.zip): offline copy with every component rendered.`,
       `- [Feedback cues](${SITE}/_core/feedback.json): haptic patterns and opt-in audio cues (atlas.feedback/1).`,
       `- [Sitemap](${SITE}/sitemap.xml) and [robots.txt](${SITE}/robots.txt)`,

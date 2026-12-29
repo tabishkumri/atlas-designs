@@ -30,7 +30,7 @@ Save this as `index.html` and open it in a browser. It links the version-pinned 
 
 Pin the version in both URLs (`/v3.23/_core/...`) so an upgrade is a deliberate edit. For a local copy instead, download the kit (`dist/atlas-design-<version>.zip`) and link `_core/atlas.css`, `_core/brands.css` and `_core/atlas.js`.
 
-AI agents: the Atlas MCP server (`_core/mcp/server.mjs`, stdio, zero dependencies) runs from a copy of the repo or the kit. Add `{"mcpServers":{"atlas-design":{"command":"node","args":["/path/to/atlas-designs/_core/mcp/server.mjs"]}}}` to Claude Desktop or Cursor, or run `claude mcp add atlas-design -- node /path/to/atlas-designs/_core/mcp/server.mjs` in Claude Code.
+AI agents: the Atlas MCP server is hosted at `https://atlas-designs.tabish-kumri.workers.dev/mcp` (Streamable HTTP, nothing to install): add `{"mcpServers":{"atlas-design":{"url":"https://atlas-designs.tabish-kumri.workers.dev/mcp"}}}` to Cursor or any remote-capable client, add the URL under Claude Desktop's Settings, Connectors, Add custom connector, or run `claude mcp add --transport http atlas-design https://atlas-designs.tabish-kumri.workers.dev/mcp` in Claude Code. A local stdio server (`_core/mcp/server.mjs`, zero dependencies) runs from a copy of the repo or the kit: `{"mcpServers":{"atlas-design":{"command":"node","args":["/path/to/atlas-designs/_core/mcp/server.mjs"]}}}` or `claude mcp add atlas-design -- node /path/to/atlas-designs/_core/mcp/server.mjs`. Both expose the same tools, resources and prompts.
 
 ## Layout
 
@@ -50,7 +50,7 @@ AI agents: the Atlas MCP server (`_core/mcp/server.mjs`, stdio, zero dependencie
 | `_core/fixtures/lifecycle/`, `_core/build/lifecycle.mjs`, `_core/proofs/lifecycle-proof.mjs` | Token lifecycle fixtures and enforcement proof. |
 | `_core/docs/` | The three build-enforced audit records: `css-audit.md`, `primitive-audit.md`, `semantic-audit.md` (also included in `ai/llms-full.txt`). |
 | `_core/src/`, `_core/assets/fonts/` | Script sections and the bundled ABeeZee and Inter font files with their licences. |
-| `_core/mcp/` | The Atlas MCP server (`server.mjs`, `core.mjs`, `manifest.json`) for AI tools and agents: stdio JSON-RPC with tools, resources and prompts for components, tokens, contracts, rules and HTML validation. Proof: `_core/proofs/mcp-proof.mjs`. |
+| `_core/mcp/` | The Atlas MCP server for AI tools and agents: `core.mjs` (data and tools), `rpc.mjs` (shared JSON-RPC), `server.mjs` (stdio), `worker.mjs` (Streamable HTTP Cloudflare Worker entry, configured by `wrangler.jsonc`) and `manifest.json`. Tools, resources and prompts for components, tokens, contracts, rules and HTML validation; hosted at `/mcp` on the site's Worker, which reads the site's own assets so no data is bundled. Proof: `_core/proofs/mcp-proof.mjs` (stdio child process and the HTTP worker in-process). |
 | `_core/proofs/smoke.mjs`, `_core/proofs/a11y.mjs`, `_core/proofs/visual.mjs`, `_core/proofs/headless-proof.mjs`, `_core/proofs/crawl.mjs`, `_core/build/validate.mjs` | Proof scripts: route and width smoke, axe-core accessibility, screenshot comparison, headless primitives, live-site crawl and the HTML/contract validator. |
 | `_core/build/platforms.mjs`, `_core/build/platforms-native.mjs`, `_core/build/kit.mjs`, `_core/build/docs-content.mjs` | Generators for the platform exports and the docs. |
 | `_external/` | Generated exports: the pure DTCG 2025.10 token file in `_external/tokens/` and platform exports in `_external/platforms/` (Swift, Kotlin, Dart, React Native tokens with a contract per component and starter primitives, email CSS, embedded palette, voice tokens, MANIFEST), all parsed back by the build. |
@@ -76,7 +76,7 @@ node _core/proofs/smoke.mjs --widths --browser chromium
 node _core/proofs/a11y.mjs --browser chromium
 node _core/proofs/visual.mjs             # compare all 116 components and the four key pages (480 baselines) with visual-baselines/ (--update rewrites them)
 node _core/proofs/headless-proof.mjs     # headless controllers in chromium, firefox and webkit
-node _core/proofs/mcp-proof.mjs          # MCP server over stdio: handshake, tools, resources, prompts, validation
+node _core/proofs/mcp-proof.mjs          # MCP server: stdio child process and the hosted HTTP worker: handshake, tools, resources, prompts, validation
 node _core/proofs/crawl.mjs              # live crawl of the deployed site; exits nonzero on any issue
 ```
 

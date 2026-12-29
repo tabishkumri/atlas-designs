@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Proof of the Atlas Design MCP server (stdio JSON-RPC): handshake, tools, resources, prompts
-// and the HTML validator, driven over a real child process. Zero dependencies, no browser.
+// Proof of the Atlas Design MCP server: handshake, tools, resources, prompts and the HTML
+// validator over stdio (a real child process), and the hosted Streamable HTTP transport
+// (_core/mcp/worker.mjs, the Cloudflare Worker entry) driven in-process with a fake asset
+// binding. Zero dependencies, no browser, no network.
 //   node _core/proofs/mcp-proof.mjs
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -317,6 +319,64 @@ try {
   const pingAfter = await request('ping');
   ok(pingAfter.result && Object.keys(pingAfter.result).length === 0, 'initialize sent as a notification gets no reply');
   ok(stray.every((l) => l.includes('"id":null')), 'no stray non-protocol stdout', stray.slice(0, 2).join(' | '));
+
+  // 6. 3.24: hosted MCP over Streamable HTTP (Cloudflare Worker entry) with the site's assets as its data
+  {
+    const { default: worker } = await import('../mcp/worker.mjs');
+    const { SUPPORTED_PROTOCOLS: httpProtocols } = await import('../mcp/rpc.mjs');
+    const assets = {
+      async fetch(req) {
+        const rel = decodeURIComponent(new URL(req.url).pathname.replace(/^\/+/, ''));
+        const file = path.join(root, rel);
+        if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return new Response('not found', { status: 404 });
+        return new Response(fs.readFileSync(file), { status: 200 });
+      },
+    };
+    const env = { ASSETS: assets };
+    const origin = 'https://atlas-designs.tabish-kumri.workers.dev';
+    const callHttp = (body, init = {}) => worker.fetch(new Request(origin + '/mcp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...(init.headers || {}) },
+      body: typeof body === 'string' ? body : JSON.stringify(body),
+    }), env);
+    const hInit = await callHttp({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'mcp-proof', version: '1.0.0' } } });
+    const hInitBody = hInit.status === 200 ? await hInit.json() : null;
+    ok(hInitBody && hInitBody.result && hInitBody.result.serverInfo.name === 'atlas-design' && hInitBody.result.serverInfo.version === manifest.version && hInitBody.result.protocolVersion === '2025-06-18' && !!(hInitBody.result.capabilities && hInitBody.result.capabilities.tools), 'HTTP /mcp initialize answers with the server info and version', JSON.stringify(hInitBody && hInitBody.result && hInitBody.result.serverInfo));
+    ok((hInit.headers.get('content-type') || '').includes('application/json') && hInit.headers.get('access-control-allow-origin') === '*', 'HTTP /mcp answers JSON with CORS', hInit.headers.get('content-type') + ' ' + hInit.headers.get('access-control-allow-origin'));
+    const hNotif = await callHttp({ jsonrpc: '2.0', method: 'notifications/initialized' });
+    ok(hNotif.status === 202 && (await hNotif.text()) === '', 'HTTP /mcp answers a notification with 202 and no body', String(hNotif.status));
+    const hList = await callHttp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+    const hListBody = await hList.json();
+    ok(hListBody.result && hListBody.result.tools.length === manifest.tools.length && hListBody.result.tools.map((t) => t.name).join(',') === manifest.tools.join(','), 'HTTP /mcp tools/list is the same tool set as stdio and the manifest', hListBody.result && String(hListBody.result.tools.length));
+    const hInfo = await callHttp({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'atlas_info', arguments: {} } });
+    const hInfoBody = await hInfo.json();
+    ok(hInfoBody.result && JSON.parse(hInfoBody.result.content[0].text).version === manifest.version, 'HTTP /mcp tools/call atlas_info answers with the release version');
+    const hComp = await callHttp({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'atlas_get_component', arguments: { name: 'button' } } });
+    const hCompBody = await hComp.json();
+    ok(hCompBody.result && JSON.parse(hCompBody.result.content[0].text).classes.includes('atlas-button'), 'HTTP /mcp tools/call atlas_get_component returns the component markup and classes');
+    const hRes = await callHttp({ jsonrpc: '2.0', id: 5, method: 'resources/read', params: { uri: 'atlas://contracts/button' } });
+    const hResBody = await hRes.json();
+    ok(hResBody.result && JSON.parse(hResBody.result.contents[0].text).name === 'button', 'HTTP /mcp resources/read serves component contracts');
+    const hBatch = await callHttp([{ jsonrpc: '2.0', id: 6, method: 'ping' }, { jsonrpc: '2.0', method: 'notifications/initialized' }]);
+    const hBatchBody = await hBatch.json();
+    ok(hBatch.status === 200 && Array.isArray(hBatchBody) && hBatchBody.length === 1 && hBatchBody[0].id === 6, 'HTTP /mcp answers a batch with one response per request', JSON.stringify(hBatchBody));
+    const hBad = await callHttp('{not json');
+    ok(hBad.status === 400 && (await hBad.text()).includes('-32700'), 'HTTP /mcp malformed JSON gets a 400 parse error', String(hBad.status));
+    const hGet = await worker.fetch(new Request(origin + '/mcp', { method: 'GET' }), env);
+    ok(hGet.status === 405 && (hGet.headers.get('allow') || '').includes('POST'), 'HTTP GET /mcp gets 405 with Allow POST', String(hGet.status));
+    const hOpts = await worker.fetch(new Request(origin + '/mcp', { method: 'OPTIONS' }), env);
+    ok(hOpts.status === 204 && hOpts.headers.get('access-control-allow-origin') === '*', 'HTTP OPTIONS /mcp preflight gets 204 with CORS', String(hOpts.status));
+    const hVer = await callHttp({ jsonrpc: '2.0', id: 7, method: 'ping' }, { headers: { 'MCP-Protocol-Version': '1999-01-01' } });
+    ok(hVer.status === 400, 'HTTP /mcp rejects an unsupported MCP-Protocol-Version header with 400', String(hVer.status));
+    const hProto = await callHttp({ jsonrpc: '2.0', id: 8, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'x', version: '1' } } });
+    const hProtoBody = await hProto.json();
+    ok(hProtoBody.result && httpProtocols.includes(hProtoBody.result.protocolVersion), 'HTTP /mcp negotiates an unknown protocol version to a supported one', hProtoBody.result && hProtoBody.result.protocolVersion);
+    const hAsset = await worker.fetch(new Request(origin + '/index.html'), env);
+    ok(hAsset.status === 200, 'the worker passes every path other than /mcp through to the static assets', String(hAsset.status));
+    const wrangler = JSON.parse(fs.readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8'));
+    ok(wrangler.name === 'atlas-designs' && wrangler.main === '_core/mcp/worker.mjs' && wrangler.assets && wrangler.assets.directory === '.' && wrangler.assets.binding === 'ASSETS' && Array.isArray(wrangler.assets.run_worker_first) && wrangler.assets.run_worker_first.includes('/mcp') && (wrangler.compatibility_flags || []).includes('nodejs_compat'), 'wrangler.jsonc routes only /mcp to the worker and keeps the site assets');
+    ok(manifest.http && manifest.http.url === origin + '/mcp' && manifest.http.transport === 'streamable-http' && manifest.http.entry === '_core/mcp/worker.mjs', 'the manifest publishes the hosted MCP endpoint', JSON.stringify(manifest.http));
+  }
 } catch (e) {
   failures.push(`exception: ${e && e.stack ? e.stack : e}`);
 } finally {

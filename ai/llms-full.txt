@@ -1,6 +1,6 @@
-# Atlas Design 3.23, full documentation
+# Atlas Design 3.24, full documentation
 
-# Atlas Design 3.23: Overview
+# Atlas Design 3.24: Overview
 
 What Atlas is and how it is built.
 
@@ -51,7 +51,7 @@ The docs browser has a header blended into the page canvas: no sticky bar, no se
 | `_core/contrast-high.json` | High-contrast semantic overrides in light and dark. |
 | `_core/agent-interaction.json` | The agent interaction pattern set (`atlas.agent/1`). |
 | `_core/build/validate.mjs` | Zero-dependency validator: `node _core/build/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>`; exits 1 on errors. |
-| `_core/mcp/server.mjs`, `_core/mcp/core.mjs`, `_core/mcp/manifest.json` | The Atlas MCP server (Model Context Protocol, stdio, zero dependencies): tools that read components, contracts, tokens, rules and examples and validate HTML, resources for the docs, data and contracts, and prompts for the Atlas workflow. Run `node _core/mcp/server.mjs`; proof `node _core/proofs/mcp-proof.mjs`. |
+| `_core/mcp/server.mjs`, `_core/mcp/core.mjs`, `_core/mcp/rpc.mjs`, `_core/mcp/worker.mjs`, `_core/mcp/manifest.json`, `wrangler.jsonc` | The Atlas MCP server (Model Context Protocol, zero dependencies): tools that read components, contracts, tokens, rules and examples and validate HTML, resources for the docs, data and contracts, and prompts for the Atlas workflow. Hosted at `https://atlas-designs.tabish-kumri.workers.dev/mcp` (Streamable HTTP on the site's Cloudflare Worker, `_core/mcp/worker.mjs` + `wrangler.jsonc`; the worker reads the site's own assets, so no data is bundled) and locally over stdio with `node _core/mcp/server.mjs`; both share `_core/mcp/rpc.mjs`. Proof `node _core/proofs/mcp-proof.mjs`. |
 | `_external/platforms/` | Generated platform exports: Swift, Kotlin, Dart and React Native tokens, plus a compact native contract for every component, index, schema and six starter primitives per native platform (`{swift,kotlin,flutter,react-native}/contracts/` and `primitives/`, with a README each); email static CSS and tables, embedded palette and notes, voice prompt tokens and patterns, desktop guidance and the resolved JSON; `MANIFEST.json` lists each. |
 
 The build regenerates the contracts from `_core/atlas.data.js`, runs the drift check (contract fields must match their specs), validates every spec example against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured `code`, `component`, `part`, `expected` and `got` fields). The JSON output of `--json` is a stable consumer shape: `{ validator, contracts, files, ok, errors }`.
@@ -89,9 +89,23 @@ Atlas ships no analytics and makes no network calls by default. The one opt-in c
 
 ## MCP server
 
-Atlas ships a Model Context Protocol (MCP) server at `_core/mcp/server.mjs` (stdio, newline-delimited JSON-RPC 2.0, zero dependencies). It reads the same generated contracts, DTCG tokens, specs, examples and stylesheet the site ships.
+Atlas ships a Model Context Protocol (MCP) server two ways. The hosted endpoint is `https://atlas-designs.tabish-kumri.workers.dev/mcp` (Streamable HTTP, stateless, no install and no copy of the repo): `POST` JSON-RPC 2.0 messages to that URL and the Worker answers with JSON. The local server is `_core/mcp/server.mjs` (stdio, newline-delimited JSON-RPC 2.0, zero dependencies). Both expose the same tools, resources and prompts and read the same generated contracts, DTCG tokens, specs, examples and stylesheet the site ships.
 
-Start it as a stdio server with `node _core/mcp/server.mjs` (protocol versions 2025-06-18, 2025-03-26 and 2024-11-05). Configure a client:
+Hosted endpoint, for any client that takes a URL (Claude Desktop under Settings, Connectors, Add custom connector; Cursor and other JSON-configured clients):
+
+```json
+{
+  "mcpServers": {
+    "atlas-design": {
+      "url": "https://atlas-designs.tabish-kumri.workers.dev/mcp"
+    }
+  }
+}
+```
+
+Claude Code: `claude mcp add --transport http atlas-design https://atlas-designs.tabish-kumri.workers.dev/mcp`.
+
+Local stdio server instead, run with `node _core/mcp/server.mjs` (protocol versions 2025-06-18, 2025-03-26 and 2024-11-05). Configure a client:
 
 ```json
 {
@@ -152,7 +166,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '3.23'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '3.24'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -223,7 +237,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 3.23: Components
+# Atlas Design 3.24: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -4359,7 +4373,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 3.23: Tokens
+# Atlas Design 3.24: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the primitive audit (`_core/docs/primitive-audit.md`); semantic verdicts and reasons in the semantic audit (`_core/docs/semantic-audit.md`).
 
@@ -7548,7 +7562,7 @@ Total 684 tokens.
 
 ---
 
-# Atlas Design 3.23: Accessibility
+# Atlas Design 3.24: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -7869,7 +7883,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 3.23: Governance
+# Atlas Design 3.24: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -7877,7 +7891,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.23 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 3.24 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -7945,7 +7959,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 3.23: Platforms
+# Atlas Design 3.24: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7953,7 +7967,7 @@ Overview - Components - Tokens - Accessibility - Governance - Platforms - [Live 
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 3.23, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 3.24, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 
