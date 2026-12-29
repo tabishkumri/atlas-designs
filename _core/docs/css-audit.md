@@ -1,4 +1,6 @@
-# Atlas Design 3.29 CSS3 audit
+# Atlas Design 3.30 CSS3 audit
+
+**3.30:** follow-up fixes to 3.29 from the live crawl: card preview headings are demoted so component cards carry no extra h1 (the hero example heading becomes h4 inside the inert media), the sitemap and llms.txt list the new Get started page, and the crawl proof waits for each route data-route before checking it. No component CSS or token change.
 
 **3.29:** site-only changes in index.html (V1-V6): the Components and Foundations index cards are real Atlas cards with a live visual in the media area (first example preview; foundation token and component demos) and the mobile grid is two compact columns; component pages lead with the description, then real Atlas tabs: Preview first (live examples), Code (markup with Copy), Specs (badges, anatomy, accessibility, API, states, tokens, related); the MCP and Quick start content moved to a new Get started page; the Overview drops repeated counts and testing details. No component CSS or token change.
 

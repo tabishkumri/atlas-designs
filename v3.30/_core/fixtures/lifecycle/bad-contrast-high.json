@@ -1,0 +1,118 @@
+{
+ "description": "Violation: stable semantic token contrast-high override depends on an experimental primitive.",
+ "tokens": [
+  {
+   "id": "color.base",
+   "layer": "primitive",
+   "status": "stable",
+   "cssVar": "--atlas-p-color-base",
+   "value": "#111111"
+  },
+  {
+   "id": "color.beta",
+   "layer": "primitive",
+   "status": "experimental",
+   "cssVar": "--atlas-p-color-beta",
+   "value": "#222222"
+  },
+  {
+   "id": "color.legacy",
+   "layer": "primitive",
+   "status": "deprecated",
+   "cssVar": "--atlas-p-color-legacy",
+   "value": "#333333"
+  },
+  {
+   "id": "color.brand500",
+   "layer": "primitive",
+   "status": "stable",
+   "cssVar": "--atlas-p-color-brand-500",
+   "value": "#00446e"
+  },
+  {
+   "id": "space.base",
+   "layer": "primitive",
+   "status": "stable",
+   "cssVar": "--atlas-p-space-base",
+   "value": "0.5rem"
+  },
+  {
+   "id": "space.beta",
+   "layer": "primitive",
+   "status": "experimental",
+   "cssVar": "--atlas-p-space-beta",
+   "value": "0.75rem"
+  },
+  {
+   "id": "motion.full",
+   "layer": "primitive",
+   "status": "stable",
+   "cssVar": "--atlas-p-motion-full",
+   "value": "200ms"
+  },
+  {
+   "id": "motion.reduced",
+   "layer": "primitive",
+   "status": "deprecated",
+   "cssVar": "--atlas-p-motion-reduced",
+   "value": "0.01ms"
+  },
+  {
+   "id": "color.bg",
+   "layer": "semantic",
+   "status": "stable",
+   "cssVar": "--atlas-color-bg",
+   "value": "{color.base}",
+   "modes": {
+    "dark": "{color.base}"
+   }
+  },
+  {
+   "id": "space.control",
+   "layer": "semantic",
+   "status": "stable",
+   "cssVar": "--atlas-space-control",
+   "value": "{space.base}",
+   "modes": {
+    "compact": "{space.base}",
+    "spacious": "{space.base}"
+   }
+  },
+  {
+   "id": "motion.duration",
+   "layer": "semantic",
+   "status": "stable",
+   "cssVar": "--atlas-motion-duration",
+   "value": "{motion.full}",
+   "modes": {
+    "reduced": "{motion.full}"
+   }
+  },
+  {
+   "id": "color.brandRole",
+   "layer": "semantic",
+   "status": "stable",
+   "cssVar": "--atlas-color-brand-role",
+   "value": "{color.brand500}"
+  }
+ ],
+ "componentTokens": [
+  {
+   "id": "component.button.bg",
+   "layer": "component",
+   "value": "{color.bg}"
+  }
+ ],
+ "highOverrides": {
+  "color.bg": {
+   "id": "color.bg",
+   "light": "{color.base}",
+   "dark": "{color.beta}"
+  }
+ },
+ "brandOverrides": {
+  "default": {
+   "--atlas-p-color-brand-500": "{color.base}"
+  }
+ }
+}

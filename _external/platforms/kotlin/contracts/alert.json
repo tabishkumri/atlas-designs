@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "alert",
- "atlas": "3.29",
+ "atlas": "3.30",
  "status": "stable",
  "root": {
   "selector": ".atlas-alert",

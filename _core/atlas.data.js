@@ -38486,6 +38486,11 @@ window.ATLAS_DATA = {
    "version": "3.29",
    "date": "2026-12-30",
    "summary": "Atlas Design 3.29: V1-V6. The Components and Foundations index cards are real Atlas cards, each with a live visual in its media area (components show their first example; foundations show token and component demos) and a compact two-column mobile grid. Component pages lead with the description, then real Atlas tabs: Preview first with the live examples, Code with the markup and Copy, and Specs with badges, anatomy, variants, states, keyboard, accessibility, events, API, do and don't, notes, tokens and related. Quick start, Headless primitives and the MCP (Build with AI agents) section move to a new Get started page. The Overview drops repeated counts and testing details. No component CSS or token change."
+  },
+  {
+   "version": "3.30",
+   "date": "2026-12-30",
+   "summary": "Atlas Design 3.30: follow-up fixes to 3.29 from the live crawl. Component card previews demote their example headings so the Components page keeps one h1 (the hero example h1 becomes h4 inside the inert media), the sitemap and llms.txt list the new Get started page, and the crawl proof waits for each route data-route before checking it. No component CSS or token change."
   }
  ],
  "colorPalettes": {

@@ -137,7 +137,8 @@ for (const vp of WIDTHS) {
     const url = route === 'overview' ? `${BASE}/` : `${BASE}/#${route}`;
     let navError = null;
     try { await page.goto(url, { waitUntil: 'load', timeout: 60000 }); } catch (e) { navError = String((e && e.message) || e); }
-    await page.waitForTimeout(180);
+    await page.waitForFunction((r) => document.documentElement.getAttribute('data-route') === r, route, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(60);
     pagesChecked += 1;
     if (navError) { fail(scope, 'navigation', navError); continue; }
     for (const t of consoleErrors) fail(scope, 'console', t);

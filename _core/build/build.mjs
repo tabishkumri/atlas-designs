@@ -2454,10 +2454,10 @@ function checkMachineContract(out) {
     for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot']) if (out['ai/robots.txt'] && !out['ai/robots.txt'].includes(`User-agent: ${bot}\nAllow: /`)) fail(`robots.txt: ${bot} is not allowed.`);
     if (out['ai/sitemap.xml']) {
       const locs = [...out['ai/sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-      const expectedCount = 1 + G.pages.guides.length - 1 + G.pages.foundations.length + specs.length + 2;
+      const expectedCount = 1 + G.pages.guides.length - 1 + G.pages.foundations.length + specs.length + 3;
       if (locs.length !== expectedCount) fail(`sitemap.xml lists ${locs.length} routes, expected ${expectedCount}.`);
       for (const s of specs) if (!locs.includes(`${SITE_URL}/#c/${s.name}`)) fail(`sitemap.xml is missing #c/${s.name}.`);
-      for (const id of ['foundations', 'components']) if (!locs.includes(`${SITE_URL}/#${id}`)) fail(`sitemap.xml is missing #${id}.`);
+      for (const id of ['foundations', 'components', 'get-started']) if (!locs.includes(`${SITE_URL}/#${id}`)) fail(`sitemap.xml is missing #${id}.`);
       if (!out['ai/sitemap.xml'].startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail('ai/sitemap.xml: XML declaration missing.');
     }
     if (out['ai/llms.txt']) {
@@ -3077,6 +3077,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Overview](${SITE}/): what Atlas is, how it is built and the rules.`,
       `- [Foundations](${SITE}/#foundations): the foundations with their markup and notes.`,
       `- [Components](${SITE}/#components): every component with its markup, anatomy and notes, and the headless primitives.`,
+      `- [Get started](${SITE}/#get-started): install Atlas on a page and connect the MCP server to AI tools and agents.`,
       `- [Accessibility](${SITE}/#accessibility): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
       `- [Motion gallery](${SITE}/#motion-gallery): the motion utilities in use, a section of the Foundations page.`,
       '',
@@ -3125,7 +3126,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '',
     ].join('\n');
     const route = (u) => `  <url><loc>${xml(u)}</loc><lastmod>${latest.date}</lastmod></url>`;
-    const urls = [SITE + '/', ...['foundations', 'components'].map((id) => `${SITE}/#${id}`), ...G.pages.guides.filter((p) => p.id !== 'overview').map((p) => `${SITE}/#${p.id}`), ...G.pages.foundations.map((p) => `${SITE}/#${p.id}`), ...specs.map((s) => `${SITE}/#c/${s.name}`)];
+    const urls = [SITE + '/', ...['foundations', 'components', 'get-started'].map((id) => `${SITE}/#${id}`), ...G.pages.guides.filter((p) => p.id !== 'overview').map((p) => `${SITE}/#${p.id}`), ...G.pages.foundations.map((p) => `${SITE}/#${p.id}`), ...specs.map((s) => `${SITE}/#c/${s.name}`)];
     out['ai/sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(route).join('\n')}\n</urlset>\n`;
     out['_redirects'] = [
       '# Atlas Design: AI and crawler files live under ai/ and stay served at the root URLs crawlers fetch.',

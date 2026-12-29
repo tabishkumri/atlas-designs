@@ -1,0 +1,145 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "badge",
+  "version": "1.0.0",
+  "atlas": "3.30",
+  "status": "stable",
+  "description": "Small status or count label. Meaning is in the text; tone adds icon, border and colour. Variants subtle, solid, outline and ghost (no fill or border, tone text); sizes sm, md, lg.",
+  "root": {
+    "selector": ".atlas-badge",
+    "el": [
+      "span"
+    ]
+  },
+  "props": {
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "neutral",
+        "brand",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "subtle",
+        "solid",
+        "outline",
+        "ghost"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-badge",
+      "required": true
+    },
+    "icon": {
+      "selector": ".atlas-badge__icon",
+      "required": false
+    }
+  },
+  "states": {
+    "variant": {
+      "selector": "data-variant subtle (default: tone wash with matching border), solid (tone fill with the tested solid ink), outline (surface fill, tone border) or ghost (no fill, no border, tone text)"
+    },
+    "tone": {
+      "selector": "data-tone neutral (default), brand, info, success, warning or danger paints fill, border and ink; the meaning stays in the text and an icon can reinforce it"
+    },
+    "size": {
+      "selector": "data-size sm, md (default) or lg sets the label size and padding"
+    },
+    "wrapping": {
+      "selector": "a badge inside a table cell or a list end keeps one line; elsewhere a very long label wraps instead of widening the page"
+    }
+  },
+  "a11y": {
+    "role": "Static text label",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "None",
+        "action": "Not interactive, focus passes through. The text and any icon are read in place"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.3",
+      "1.4.11"
+    ],
+    "minTarget": "n/a, not interactive",
+    "notes": [
+      "Never colour alone: pair tone with an icon or explicit word",
+      "Tones use status.*.text on status.*.bg (tested pairs)",
+      "aria-label (counts) or visually hidden text",
+      "Exposed to machines: the status word as text, and data-tone for the meaning."
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-badge-neutral-bg",
+    "--atlas-component-badge-neutral-text",
+    "--atlas-component-badge-neutral-border",
+    "--atlas-component-badge-info-bg",
+    "--atlas-component-badge-info-text",
+    "--atlas-component-badge-success-bg",
+    "--atlas-component-badge-success-text",
+    "--atlas-component-badge-warning-bg",
+    "--atlas-component-badge-warning-text",
+    "--atlas-component-badge-danger-bg",
+    "--atlas-component-badge-danger-text",
+    "--atlas-component-badge-brand-bg",
+    "--atlas-component-badge-info-solid-bg",
+    "--atlas-component-badge-info-solid-text",
+    "--atlas-component-badge-success-solid-bg",
+    "--atlas-component-badge-success-solid-text",
+    "--atlas-component-badge-warning-solid-bg",
+    "--atlas-component-badge-warning-solid-text",
+    "--atlas-component-badge-danger-solid-bg",
+    "--atlas-component-badge-danger-solid-text",
+    "--atlas-component-badge-primary-bg",
+    "--atlas-component-badge-primary-text",
+    "--atlas-component-badge-outline-bg",
+    "--atlas-component-badge-brand-ghost-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "Use data-tone, not classes, for status",
+      "Counts need hidden text such as \"unread messages\"",
+      "Machine contract: the label is text inside the badge and data-tone names the tone (absent means neutral), so an agent reads the status word and its meaning without the colour."
+    ],
+    "whenToUse": "Show a short status or count next to content.",
+    "whenNotToUse": "Removable or selectable chips: use tag.",
+    "commonMistakes": [
+      "Colour-only status",
+      "Putting buttons inside a badge"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Every tone in every variant (tone is carried by text, icon and border, not fill alone)",
+      "html": "<div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"bd-cap\" tabindex=\"0\"><table class=\"atlas-table\">\n    <caption class=\"atlas-table__caption\" id=\"bd-cap\">Badge tones by variant</caption>\n    <thead><tr><th scope=\"col\">Tone</th><th scope=\"col\">Subtle (default)</th><th scope=\"col\">Solid</th><th scope=\"col\">Outline</th></tr></thead>\n    <tbody>\n      <tr><th scope=\"row\">neutral</th><td><span class=\"atlas-badge\">Draft</span></td><td><span class=\"atlas-badge\" data-variant=\"solid\">Draft</span></td><td><span class=\"atlas-badge\" data-variant=\"outline\">Draft</span></td></tr>\n      <tr><th scope=\"row\">brand</th><td><span class=\"atlas-badge\" data-tone=\"brand\">New</span></td><td><span class=\"atlas-badge\" data-tone=\"brand\" data-variant=\"solid\">New</span></td><td><span class=\"atlas-badge\" data-tone=\"brand\" data-variant=\"outline\">New</span></td></tr>\n      <tr><th scope=\"row\">info</th><td><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>In review</span></td><td><span class=\"atlas-badge\" data-tone=\"info\" data-variant=\"solid\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>In review</span></td><td><span class=\"atlas-badge\" data-tone=\"info\" data-variant=\"outline\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>In review</span></td></tr>\n      <tr><th scope=\"row\">success</th><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><span class=\"atlas-badge\" data-tone=\"success\" data-variant=\"solid\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><span class=\"atlas-badge\" data-tone=\"success\" data-variant=\"outline\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td></tr>\n      <tr><th scope=\"row\">warning</th><td><span class=\"atlas-badge\" data-tone=\"warning\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>Due soon</span></td><td><span class=\"atlas-badge\" data-tone=\"warning\" data-variant=\"solid\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>Due soon</span></td><td><span class=\"atlas-badge\" data-tone=\"warning\" data-variant=\"outline\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>Due soon</span></td></tr>\n      <tr><th scope=\"row\">danger</th><td><span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Overdue</span></td><td><span class=\"atlas-badge\" data-tone=\"danger\" data-variant=\"solid\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Overdue</span></td><td><span class=\"atlas-badge\" data-tone=\"danger\" data-variant=\"outline\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Overdue</span></td></tr>\n    </tbody>\n  </table></div>"
+    }
+  ]
+}
