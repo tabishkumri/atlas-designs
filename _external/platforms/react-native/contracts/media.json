@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "media",
- "atlas": "3.33",
+ "atlas": "3.34",
  "status": "stable",
  "root": {
   "selector": ".atlas-media",

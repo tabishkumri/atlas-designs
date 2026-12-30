@@ -1,0 +1,6 @@
+.git
+.github
+.gitignore
+.wrangler
+node_modules
+.dev.vars*

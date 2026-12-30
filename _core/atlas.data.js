@@ -38641,6 +38641,11 @@ window.ATLAS_DATA = {
    "version": "3.33",
    "date": "2026-12-30",
    "summary": "Atlas Design 3.33: Home pickers use the Atlas Select, so the chevron no longer sits on the border. Folder cleanup: pinned copies 3.20 to 3.31 and the screenshot baselines are removed, so pages linking to those versions must move to 3.32 or later."
+  },
+  {
+   "version": "3.34",
+   "date": "2026-12-30",
+   "summary": "Atlas Design 3.34: the Atlas MCP server is hosted at /mcp on the site Worker (Streamable HTTP, nothing to install)."
   }
  ],
  "colorPalettes": {

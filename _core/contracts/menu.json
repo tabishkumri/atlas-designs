@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "menu",
   "version": "1.0.0",
-  "atlas": "3.33",
+  "atlas": "3.34",
   "status": "stable",
   "description": "Action menu (menu button) on popover with roving focus, typeahead, submenus and -aware arrows. Not for site navigation.",
   "root": {

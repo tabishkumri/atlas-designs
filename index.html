@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.33">
+<meta name="atlas-version" content="3.34">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.33",
+  "version": "3.34",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.33"
+  "version": "3.34"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.33: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.34: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -590,7 +590,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.33.zip" data-kit download="atlas-design-3.33.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.34.zip" data-kit download="atlas-design-3.34.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>
@@ -953,7 +953,7 @@
       <li class="ds-card ds-step">
         <p class="atlas-type-overline atlas-color-tertiary">1</p>
         <h3 class="atlas-type-h6">Load the assets</h3>
-        <p class="atlas-type-body-sm atlas-color-secondary">The page above loads Atlas from the live site. Pin the version in both URLs (<code>/v${esc(D.version)}/_core/...</code>) and change it when you upgrade. For a local copy instead, download the kit, copy <code>_core</code> into your project and link <code>_core/atlas.css</code>, <code>_core/brands.css</code> and <code>_core/atlas.js</code>. AI agents can run the MCP server from the kit or a repo copy: <code>node _core/mcp/server.mjs</code>.</p>
+        <p class="atlas-type-body-sm atlas-color-secondary">The page above loads Atlas from the live site. Pin the version in both URLs (<code>/v${esc(D.version)}/_core/...</code>) and change it when you upgrade. For a local copy instead, download the kit, copy <code>_core</code> into your project and link <code>_core/atlas.css</code>, <code>_core/brands.css</code> and <code>_core/atlas.js</code>. AI agents can connect the hosted MCP server at <code>https://atlas-designs.tabish-kumri.workers.dev/mcp</code> with no copy of the repo, or run it locally: <code>node _core/mcp/server.mjs</code>.</p>
       </li>
       <li class="ds-card ds-step">
         <p class="atlas-type-overline atlas-color-tertiary">2</p>
@@ -967,12 +967,16 @@
     <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Headless primitives example"><code dir="ltr">${esc('const tabs = Atlas.headless.tabs(document.querySelector("[role=tablist]"))\ntabs.select(1)\n\nconst dialog = Atlas.headless.dialog(el, { trigger: "#open" })\ndialog.open()')}</code></pre></div>
     <p class="ds-sec-sub">Atlas.headless: <code>dialog</code>, <code>menu</code>, <code>tabs</code>, <code>listbox</code>, <code>combobox</code>, <code>toggle</code>, <code>tooltip</code> and <code>focusTrap</code>. Each returns <code>{ state, destroy() }</code>; the Headless primitives section of the docs has the reference; the kit's <code>README.md</code> lists the files.</p>
     <h2 id="ds-mcp">Build with AI agents</h2>
-    <p class="ds-sec-sub">Atlas ships a Model Context Protocol (MCP) server at <code>_core/mcp/server.mjs</code> (stdio, zero dependencies). Point Claude Desktop, Claude Code, Cursor or any stdio-capable MCP client at it, and your AI tool can pull real components, examples, tokens and rules into whatever you are building.</p>
+    <p class="ds-sec-sub">Atlas ships a Model Context Protocol (MCP) server two ways: a hosted endpoint at <code>https://atlas-designs.tabish-kumri.workers.dev/mcp</code> (Streamable HTTP, nothing to install) and a local stdio server at <code>_core/mcp/server.mjs</code> (zero dependencies). Point Claude Desktop, Claude Code, Cursor or any MCP client at either, and your AI tool can pull real components, examples, tokens and rules into whatever you are building.</p>
     <ol class="ds-steps ds-mcp-steps">
       <li class="ds-card ds-step">
         <p class="atlas-type-overline atlas-color-tertiary">1</p>
         <h3 class="atlas-type-h6">Connect your AI tool</h3>
-        <p class="atlas-type-body-sm atlas-color-secondary">Add the server to the client you use. The stdio command is <code>node</code> with one argument, the path to <code>_core/mcp/server.mjs</code> inside your Atlas folder; replace <code>/path/to/atlas-designs</code> with where you keep it.</p>
+        <p class="atlas-type-body-sm atlas-color-secondary">Hosted endpoint: nothing to install. Give your client the URL <code>https://atlas-designs.tabish-kumri.workers.dev/mcp</code> (Streamable HTTP; the same tools, resources and prompts as the local server). In Claude Desktop add it under Settings, Connectors, Add custom connector; in Cursor or any JSON-configured client:</p>
+        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Hosted MCP server configuration"><code dir="ltr">${esc(JSON.stringify({ mcpServers: { 'atlas-design': { url: 'https://atlas-designs.tabish-kumri.workers.dev/mcp' } } }, null, 2))}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
+        <p class="atlas-type-caption atlas-color-tertiary">Claude Code, from a terminal:</p>
+        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Claude Code hosted MCP command"><code dir="ltr">${esc('claude mcp add --transport http atlas-design https://atlas-designs.tabish-kumri.workers.dev/mcp')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
+        <p class="atlas-type-body-sm atlas-color-secondary">Local server instead, from the kit or a repo copy: the stdio command is <code>node</code> with one argument, the path to <code>_core/mcp/server.mjs</code> inside your Atlas folder; replace <code>/path/to/atlas-designs</code> with where you keep it.</p>
         <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Claude Desktop and Cursor configuration"><code dir="ltr">${esc(JSON.stringify({ mcpServers: { 'atlas-design': { command: 'node', args: ['/path/to/atlas-designs/_core/mcp/server.mjs'] } } }, null, 2))}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>
         <p class="atlas-type-caption atlas-color-tertiary">Claude Desktop: <code>claude_desktop_config.json</code> · Cursor: <code>.cursor/mcp.json</code> · Claude Code, from a terminal:</p>
         <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Claude Code MCP command"><code dir="ltr">${esc('claude mcp add atlas-design -- node /path/to/atlas-designs/_core/mcp/server.mjs')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="ghost" data-size="sm" data-copyblock>Copy</button></div>

@@ -1,0 +1,139 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "datetime",
+  "version": "1.0.0",
+  "atlas": "3.34",
+  "status": "stable",
+  "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed. The date field opens the Atlas calendar dialog and the time field opens the Atlas time list instead of the browser's native popups.",
+  "root": {
+    "selector": ".atlas-datetime",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-stack": {
+      "attr": "data-stack",
+      "type": "boolean"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-datetime",
+      "required": true
+    },
+    "label": {
+      "selector": ".atlas-datetime__label",
+      "required": true
+    },
+    "fields": {
+      "selector": ".atlas-datetime__fields",
+      "required": true
+    },
+    "field": {
+      "selector": ".atlas-datetime__field",
+      "required": true
+    },
+    "zone": {
+      "selector": ".atlas-datetime__zone",
+      "required": false
+    }
+  },
+  "states": {
+    "focus": {
+      "selector": ".atlas-datetime__field:focus-visible"
+    }
+  },
+  "a11y": {
+    "role": "group",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves from the date field to the time field"
+      },
+      {
+        "keys": "Typing",
+        "action": "Type the date in the date field, or a time in the time field (the time field also opens the Atlas time list)"
+      },
+      {
+        "keys": "Alt+ArrowDown",
+        "action": "Open the calendar dialog from the date field"
+      },
+      {
+        "keys": "Arrow keys, Home, End",
+        "action": "Move by day or week in the calendar grid"
+      },
+      {
+        "keys": "PageUp, PageDown",
+        "action": "Previous or next month in the calendar grid"
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Pick the focused day"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close the calendar and return focus to the toggle"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.3",
+      "2.5.8",
+      "3.3.2"
+    ],
+    "minTarget": "24px from the control height (44px on coarse pointers)",
+    "notes": [
+      "Each input keeps its own label, so a screen reader hears date and time separately",
+      "Name the zone in the zone line, never only in a placeholder",
+      "The date field opens the Atlas calendar dialog built on the date-picker component; the time field opens the Atlas time list built on the time-picker listbox variant, with typed entry kept",
+      "Without JavaScript the date and time inputs stay the native date and time fields"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:open",
+      "detail": "{source}"
+    },
+    {
+      "name": "atlas:close",
+      "detail": "{reason}"
+    },
+    {
+      "name": "atlas:select",
+      "detail": "{value, date}"
+    },
+    {
+      "name": "atlas:change",
+      "detail": "{value}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-datetime-label-text",
+    "--atlas-component-datetime-zone-text",
+    "--atlas-component-datetime-root-gap"
+  ],
+  "ai": {
+    "usageHints": [
+      "Both inputs carry .atlas-text-field and .atlas-datetime__field"
+    ],
+    "whenToUse": "A moment that needs a date and a time together: pickup, appointment, cutoff.",
+    "whenNotToUse": "When only a date (date-picker) or only a time (time-picker) is needed."
+  },
+  "examples": [
+    {
+      "title": "Date and time in one row",
+      "html": "<div class=\"atlas-datetime\" role=\"group\" aria-labelledby=\"dt1-label\">\n  <span class=\"atlas-datetime__label\" id=\"dt1-label\">Pickup</span>\n  <div class=\"atlas-datetime__fields\">\n    <input type=\"date\" class=\"atlas-text-field atlas-datetime__field\" aria-label=\"Pickup date\">\n    <input type=\"time\" class=\"atlas-text-field atlas-datetime__field\" aria-label=\"Pickup time\">\n  </div>\n  <p class=\"atlas-datetime__zone\">Dublin time, GMT+4</p>\n</div>"
+    }
+  ]
+}

@@ -368,7 +368,7 @@ const mcp329 = await page.evaluate(() => {
   return { steps, blocks, copies, rows, claude: /Claude Desktop/.test(sec) && /Claude Code/.test(sec) && /Cursor/.test(sec), stdio: /stdio/.test(sec), prompt: /Get me the Atlas button component with its classes and examples/.test(sec), paste: /Paste it into your app/.test(sec) };
 });
 const wantMcp = ['atlas_info', 'atlas_search', 'atlas_list_components', 'atlas_get_component', 'atlas_list_tokens', 'atlas_get_token', 'atlas_get_foundation', 'atlas_get_rules', 'atlas_scaffold_page', 'atlas_validate_html'];
-if (!mcp329 || mcp329.steps !== 3 || mcp329.blocks !== 4 || mcp329.copies !== 4 || mcp329.rows.join(',') !== wantMcp.join(',') || !mcp329.claude || !mcp329.stdio || !mcp329.prompt || !mcp329.paste) { failures += 1; console.log('FAIL mcp-page-329: ' + JSON.stringify(mcp329)); }
+if (!mcp329 || mcp329.steps !== 3 || mcp329.blocks !== 6 || mcp329.copies !== 6 || mcp329.rows.join(',') !== wantMcp.join(',') || !mcp329.claude || !mcp329.stdio || !mcp329.prompt || !mcp329.paste) { failures += 1; console.log('FAIL mcp-page-329: ' + JSON.stringify(mcp329)); }
 await page.click('#ds-search-toggle');
 await page.waitForTimeout(80);
 const opened = await page.evaluate(() => ({ open: !document.getElementById('ds-search').hidden, focus: document.activeElement && document.activeElement.id, expanded: document.getElementById('ds-search-toggle').getAttribute('aria-expanded'), toggleHidden: document.getElementById('ds-search-toggle').hidden, inNav: !!document.querySelector('#ds-nav #ds-search') }));

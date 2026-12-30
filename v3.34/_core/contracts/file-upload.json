@@ -1,0 +1,283 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "file-upload",
+  "version": "1.0.0",
+  "atlas": "3.34",
+  "status": "stable",
+  "description": "File chooser with an additive drop zone, validation, and a file list whose rows outlive the chooser: a type label, uploading, done and failed rows with a retry.",
+  "root": {
+    "selector": ".atlas-file-upload",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-state": {
+      "attr": "data-state",
+      "type": "enum",
+      "values": [
+        "dragover",
+        "progress",
+        "done",
+        "error"
+      ]
+    },
+    "accept": {
+      "attr": "accept",
+      "type": "string"
+    },
+    "multiple": {
+      "attr": "multiple",
+      "type": "boolean"
+    },
+    "data-atlas-max-size": {
+      "attr": "data-atlas-max-size",
+      "type": "string"
+    },
+    "data-atlas-max-files": {
+      "attr": "data-atlas-max-files",
+      "type": "string"
+    },
+    "aria-disabled": {
+      "attr": "aria-disabled",
+      "type": "boolean"
+    },
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
+    },
+    "aria-invalid": {
+      "attr": "aria-invalid",
+      "type": "boolean"
+    },
+    "data-atlas-label-type-rejected": {
+      "attr": "data-atlas-label-type-rejected",
+      "type": "string"
+    },
+    "data-atlas-label-too-large": {
+      "attr": "data-atlas-label-too-large",
+      "type": "string"
+    },
+    "data-atlas-label-too-many-one": {
+      "attr": "data-atlas-label-too-many-one",
+      "type": "string"
+    },
+    "data-atlas-label-too-many-other": {
+      "attr": "data-atlas-label-too-many-other",
+      "type": "string"
+    },
+    "data-atlas-label-remove": {
+      "attr": "data-atlas-label-remove",
+      "type": "string"
+    },
+    "data-atlas-label-removed": {
+      "attr": "data-atlas-label-removed",
+      "type": "string"
+    },
+    "data-atlas-label-selected-one": {
+      "attr": "data-atlas-label-selected-one",
+      "type": "string"
+    },
+    "data-atlas-label-selected-other": {
+      "attr": "data-atlas-label-selected-other",
+      "type": "string"
+    },
+    "data-max-size": {
+      "attr": "data-max-size",
+      "type": "string",
+      "deprecated": true
+    },
+    "data-max-files": {
+      "attr": "data-max-files",
+      "type": "string",
+      "deprecated": true
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-file-upload",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "zone": {
+      "selector": ".atlas-file-upload__zone",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "icon": {
+      "selector": ".atlas-file-upload__icon",
+      "required": false,
+      "el": [
+        "svg"
+      ]
+    },
+    "instructions": {
+      "selector": ".atlas-file-upload__instructions",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "input": {
+      "selector": ".atlas-file-upload__input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    },
+    "list": {
+      "selector": ".atlas-file-upload__list",
+      "required": false,
+      "el": [
+        "ul"
+      ]
+    },
+    "item": {
+      "selector": ".atlas-file-upload__item",
+      "required": false,
+      "el": [
+        "li"
+      ]
+    },
+    "name": {
+      "selector": ".atlas-file-upload__name",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "type": {
+      "selector": ".atlas-file-upload__type",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "meta": {
+      "selector": ".atlas-file-upload__meta",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "state": {
+      "selector": ".atlas-file-upload__state",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "error": {
+      "selector": ".atlas-file-upload__error",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    },
+    "remove": {
+      "selector": ".atlas-file-upload__remove",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    }
+  },
+  "states": {
+    "dragover": {
+      "selector": "data-state=\"dragover\" on .atlas-file-upload__zone turns the dashed border solid in the brand colour while files are dragged over it"
+    },
+    "uploading": {
+      "selector": "data-state=\"progress\" on .atlas-file-upload__item marks a row still uploading, with its .atlas-progress bar across the row"
+    },
+    "done": {
+      "selector": "data-state=\"done\" on .atlas-file-upload__item marks a finished upload in the success border and text colour"
+    },
+    "failed": {
+      "selector": "data-state=\"error\" on .atlas-file-upload__item marks a failed upload or a rejected file, with the .atlas-file-upload__error message in the row"
+    },
+    "invalid": {
+      "selector": "aria-invalid=\"true\" on .atlas-file-upload (set by the enhancer when a file is rejected) turns the zone border to the danger colour"
+    },
+    "disabled": {
+      "selector": "a disabled input dims the zone; aria-disabled=\"true\" on the root dims it and stops drops and added files"
+    },
+    "busy": {
+      "selector": "aria-busy=\"true\" on .atlas-file-upload shows a spinner in the zone"
+    }
+  },
+  "a11y": {
+    "role": "Native file input",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "Open file picker (native)"
+      },
+      {
+        "keys": "Tab",
+        "action": "Move from the chooser to each row's retry and remove buttons"
+      }
+    ],
+    "wcag": [
+      "2.1.1",
+      "2.5.7",
+      "3.3.1",
+      "3.3.2",
+      "4.1.2",
+      "4.1.3"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "The native file input is the control; the drop zone only adds drag and drop, so keyboard and touch users choose files the native way.",
+      "Rejected files (type, size or over the file cap) are listed in an error row with text, announced politely, and the root gets aria-invalid=\"true\".",
+      "Each row's remove button is named \"Remove {name}\"; after a removal focus moves to the next row's remove button, else back to the input.",
+      "Changes are announced politely."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{value, files}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-file-upload-zone-bg",
+    "--atlas-component-file-upload-zone-text",
+    "--atlas-component-file-upload-instructions-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "data-atlas-max-size is bytes and data-atlas-max-files is a count of files; files past the cap are listed as rejected",
+      "Invalid files are listed with an error and not submitted",
+      "A row keeps the file's type in .atlas-file-upload__type, where the upload got to in .atlas-file-upload__state, and the failure in .atlas-file-upload__error; the rows the enhancer builds carry the name, type label, size and a Remove button",
+      "An uploading row carries .atlas-progress as its last child: it takes the full width under the name. The row already shows the file name and percentage, so the nested progress carries only the bar with aria-label=\"Uploading {name}\"; standalone, compose progress with .atlas-progress__header",
+      "The list stands alone: a document centre lists the same rows with no chooser above them",
+      "The retry is an ordinary button in the row (atlas-button, secondary, sm); there is no retry class",
+      "A file rejected by validation (type, size, count) is listed in a data-state=\"error\" row and needs no retry: remove it or choose another file; a failed upload row says Failed and carries a Try again button",
+      "Translate the enhancer's messages with data-atlas-label-* on the root or an ancestor: type-rejected (default \"{name} is not an accepted file type\"), too-large (\"{name} is larger than {size}\"), too-many-one (\"Only {n} file is allowed\") and too-many-other (\"Only {n} files are allowed\"), remove (\"Remove {name}\"), removed (\"{name} removed\"), selected-one (\"{n} file selected\") and selected-other (\"{n} files selected\")",
+      "Set disabled on the input to stop the native picker; aria-disabled=\"true\" on the root dims the zone and the enhancer ignores drops and picked files"
+    ],
+    "whenToUse": "Attach files.",
+    "whenNotToUse": "Large resumable uploads.",
+    "commonMistakes": [
+      "A failed row with no way back",
+      "Progress only in a toast that has gone by the time it fails"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-file-upload\" data-atlas-max-size=\"5242880\">\n  <div class=\"atlas-file-upload__zone\">\n    <p class=\"atlas-file-upload__instructions\">Drop files here or choose</p>\n    <input class=\"atlas-file-upload__input\" id=\"f1\" name=\"files\" type=\"file\" multiple accept=\".pdf,image/*\" aria-label=\"Choose files\">\n  </div>\n</div>"
+    }
+  ]
+}

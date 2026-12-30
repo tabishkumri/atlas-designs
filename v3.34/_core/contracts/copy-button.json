@@ -1,0 +1,192 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "copy-button",
+  "version": "1.0.0",
+  "atlas": "3.34",
+  "status": "stable",
+  "description": "Button that copies text to the clipboard, with a selection fallback, then confirms with an icon, label and live-region announcement.",
+  "root": {
+    "selector": ".atlas-copy-button",
+    "el": [
+      "button"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "primary",
+        "secondary",
+        "ghost",
+        "link"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-atlas-copy-button": {
+      "attr": "data-atlas-copy-button",
+      "type": "boolean"
+    },
+    "data-atlas-copy-text": {
+      "attr": "data-atlas-copy-text",
+      "type": "string"
+    },
+    "data-atlas-copy-target": {
+      "attr": "data-atlas-copy-target",
+      "type": "string"
+    },
+    "data-atlas-reset": {
+      "attr": "data-atlas-reset",
+      "type": "string"
+    },
+    "data-atlas-label-copied": {
+      "attr": "data-atlas-label-copied",
+      "type": "string"
+    },
+    "data-atlas-label-copy-failed": {
+      "attr": "data-atlas-label-copy-failed",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "data-atlas-label-announce-copied": {
+      "attr": "data-atlas-label-announce-copied",
+      "type": "string"
+    },
+    "type": {
+      "attr": "type",
+      "type": "enum",
+      "values": [
+        "button",
+        "submit",
+        "reset"
+      ],
+      "default": "button",
+      "required": true,
+      "requiredFor": [
+        "button"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-copy-button",
+      "required": true,
+      "el": [
+        "button"
+      ]
+    },
+    "icon": {
+      "selector": ".atlas-copy-button__icon",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "label": {
+      "selector": ".atlas-copy-button__label",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "copied": {
+      "selector": "[data-state=\"copied\"]"
+    },
+    "copy failed": {
+      "selector": "[data-state=\"error\"]"
+    },
+    "disabled": {
+      "selector": ":disabled"
+    }
+  },
+  "a11y": {
+    "role": "button",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "Copy and show the confirmation; focus stays on the button"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.11",
+      "2.1.1",
+      "2.3.3",
+      "2.4.7",
+      "2.5.3",
+      "2.5.8",
+      "4.1.2",
+      "4.1.3"
+    ],
+    "minTarget": "24px (44px coarse pointer, from the paired button)",
+    "notes": [
+      "Confirmation is not colour alone: the icon changes to a check and a visible label says Copied.",
+      "The message goes to the shared polite live region; a failure is announced assertively. The copied text itself is never announced.",
+      "Icon-only buttons need an aria-label and keep it unchanged; the live region carries the result.",
+      "Uses navigator.clipboard in secure contexts, otherwise a hidden textarea selection and execCommand. The icon swap animation is off when the operating system asks for reduced motion.",
+      "The label swap keeps the button width fixed so nothing around it shifts."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:beforecopy",
+      "detail": "{text, source}",
+      "cancelable": true
+    },
+    {
+      "name": "atlas:copy",
+      "detail": "{text, method, source}"
+    },
+    {
+      "name": "atlas:copyerror",
+      "detail": "{reason, source}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-copy-button-root-bg",
+    "--atlas-component-copy-button-root-bg-error",
+    "--atlas-component-copy-button-root-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "Always pair .atlas-copy-button with .atlas-button or .atlas-icon-button",
+      "Source is data-atlas-copy-text or data-atlas-copy-target (selector of an element or field)",
+      "Icon-only: empty button plus aria-label; the icon is built by JS",
+      "Variant and size go on the button as data-variant and data-size",
+      "Confirmation resets after 2000 ms; change it with data-atlas-reset",
+      "Needs the extended group initialised"
+    ],
+    "whenToUse": "Letting people copy a code, link, key or command without selecting it.",
+    "whenNotToUse": "Anything that is not a clipboard copy.",
+    "commonMistakes": [
+      "Icon-only button with no aria-label",
+      "Forgetting the data-atlas-copy-text or target, which shows the failure state"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Text button and icon button",
+      "html": "<div class=\"atlas-stack\" data-gap=\"5\">\n  <div class=\"atlas-field\">\n    <span class=\"atlas-field__label\" id=\"cb-key-label\">API key</span>\n    <div class=\"atlas-cluster\" data-gap=\"2\">\n      <code id=\"cb-key\" aria-labelledby=\"cb-key-label\">example-key-1234</code>\n      <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\"\n              data-atlas-copy-button data-atlas-copy-target=\"#cb-key\" aria-label=\"Copy API key\"></button>\n    </div>\n  </div>\n  <div>\n    <button type=\"button\" class=\"atlas-button atlas-copy-button\" data-variant=\"secondary\"\n            data-atlas-copy-button data-atlas-copy-text=\"REF-2041-8842\">Copy Account</button>\n  </div>\n</div>"
+    }
+  ]
+}
