@@ -1443,7 +1443,7 @@ if (fresh261.density !== 'spacious' || fresh261.scale !== '1.25' || fresh261.fon
   await page.waitForTimeout(220);
   const g290 = await page.evaluate(async () => {
     const st = async (u) => { try { const r = await fetch(u, { cache: 'no-store' }); return r.status; } catch (e) { return 0; } };
-    const paths = ['_core/build/build.mjs', '_core/build/kit.mjs', '_core/build/validate.mjs', '_core/build/dtcg-schema.mjs', '_core/proofs/smoke.mjs', '_core/proofs/visual.mjs', '_core/proofs/mcp-proof.mjs'];
+    const paths = ['_core/build/build.mjs', '_core/build/kit.mjs', '_core/build/validate.mjs', '_core/build/dtcg-schema.mjs', '_core/proofs/smoke.mjs', '_core/proofs/mcp-proof.mjs'];
     const gone = ['_core/build.mjs', '_core/smoke.mjs', '_core/visual.mjs', '_core/validate.mjs', '_core/kit.mjs'];
     const out = { newOk: 0, oldOk: 0, newCount: paths.length, oldCount: gone.length };
     for (const p of paths) if (await st(p) === 200) out.newOk += 1;
@@ -2084,7 +2084,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
     const lic = await st('LICENSE');
     const pinCss = await st(`v${version}/_core/atlas.css`), pinJs = await st(`v${version}/_core/atlas.js`);
     const curCss = await st('_core/atlas.css'), curJs = await st('_core/atlas.js');
-    const oldJs = await st('v3.20/_core/atlas.js');
+    const oldJs = await st('v3.32/_core/atlas.js');
     return {
       version, llmsRoot: llms.status, llmsFull: full.status, llmsSame: llms.text === aiLlms.text, fullSame: full.text === aiFull.text,
       headers: headers.status, headersText: headers.text, lic: lic.status,
@@ -2099,7 +2099,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
   for (const block of ['/_core/*\n  Access-Control-Allow-Origin: *', '/_external/*\n  Access-Control-Allow-Origin: *', '/ai/*\n  Access-Control-Allow-Origin: *', `/v${c321.version}/_core/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=31536000, immutable`]) if (!c321.headersText.includes(block)) p321.push('_headers missing ' + block.split('\n')[0]);
   if (c321.lic !== 200 || !c321.licMit) p321.push('LICENSE missing or not MIT (Copyright (c) 2026 Tabish Kumri)');
   if (c321.pinCss !== 200 || c321.pinJs !== 200 || !c321.pinCssSame || !c321.pinJsSame) p321.push(`version pin ${c321.version} ` + JSON.stringify({ css: c321.pinCss, js: c321.pinJs, cssSame: c321.pinCssSame, jsSame: c321.pinJsSame }));
-  if (c321.oldJs !== 200 || c321.oldVersion !== '3.20') p321.push('v3.20 pin ' + JSON.stringify({ st: c321.oldJs, v: c321.oldVersion }));
+  if (c321.oldJs !== 200 || c321.oldVersion !== '3.32') p321.push('v3.32 pin ' + JSON.stringify({ st: c321.oldJs, v: c321.oldVersion }));
   if (p321.length) { failures += 1; console.log('FAIL dist-321: ' + p321.join(' | ')); }
 }
 // 3.22: header search sits in the top menu right after Accessibility and opens the field in place

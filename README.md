@@ -37,7 +37,7 @@ AI agents: the Atlas MCP server (`_core/mcp/server.mjs`, stdio, zero dependencie
 | Path | What it is |
 |---|---|
 | `index.html`, `ai/llms.txt`, `ai/llms-full.txt`, `ai/robots.txt`, `ai/sitemap.xml`, `_redirects`, `_headers` | Generated docs site and machine-readable surface: the AI and crawler files live under `ai/`, and `_redirects` serves them at the standard root URLs `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt`. `_headers` sends `Access-Control-Allow-Origin: *` for `/_core/*`, `/_external/*` and `/ai/*` (so a page on another site that links `atlas.css` loads its fonts) and immutable caching for the version-pinned trees. The build writes no Markdown files; the documents are rendered in memory for `llms-full.txt` only. |
-| `v<version>/_core/` | Version-pinned assets: each release publishes its own `_core/` tree (e.g. `/v3.22/_core/atlas.css`, `/v3.32/_core/atlas.css`), written once and never changed by a later build, so a page can pin a version in its links. The build writes the current version's folder and checks the published ones. |
+| `v<version>/_core/` | Version-pinned assets: each release publishes its own `_core/` tree (e.g. `/v3.32/_core/atlas.css`, `/v3.33/_core/atlas.css`), written once and never changed by a later build, so a page can pin a version in its links. The build writes the current version's folder and checks the published ones. |
 | `LICENSE` | MIT licence, Copyright (c) 2026 Tabish Kumri; included in the kit. |
 | `_core/build/build.mjs` | The build: regenerates tokens, stylesheet, script, data, contracts, platform exports, docs HTML and the ai/ llms files, then runs every check. Fails on stale output or a broken rule. |
 | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js` | The product: stylesheet, script (assembled from `_core/src/*.js` in filename order) and component specs, examples and guides. |
@@ -51,13 +51,12 @@ AI agents: the Atlas MCP server (`_core/mcp/server.mjs`, stdio, zero dependencie
 | `_core/docs/` | The three build-enforced audit records: `css-audit.md`, `primitive-audit.md`, `semantic-audit.md` (also included in `ai/llms-full.txt`). |
 | `_core/src/`, `_core/assets/fonts/` | Script sections and the bundled ABeeZee and Inter font files with their licences. |
 | `_core/mcp/` | The Atlas MCP server (`server.mjs`, `core.mjs`, `manifest.json`) for AI tools and agents: stdio JSON-RPC with tools, resources and prompts for components, tokens, contracts, rules and HTML validation. Proof: `_core/proofs/mcp-proof.mjs`. |
-| `_core/proofs/smoke.mjs`, `_core/proofs/a11y.mjs`, `_core/proofs/visual.mjs`, `_core/proofs/headless-proof.mjs`, `_core/proofs/crawl.mjs`, `_core/build/validate.mjs` | Proof scripts: route and width smoke, axe-core accessibility, screenshot comparison, headless primitives, live-site crawl and the HTML/contract validator. |
+| `_core/proofs/smoke.mjs`, `_core/proofs/a11y.mjs`, `_core/proofs/headless-proof.mjs`, `_core/proofs/crawl.mjs`, `_core/build/validate.mjs` | Proof scripts: route and width smoke, axe-core accessibility, headless primitives, live-site crawl and the HTML/contract validator. |
 | `_core/build/platforms.mjs`, `_core/build/platforms-native.mjs`, `_core/build/kit.mjs`, `_core/build/docs-content.mjs` | Generators for the platform exports and the docs. |
 | `_external/` | Generated exports: the pure DTCG 2025.10 token file in `_external/tokens/` and platform exports in `_external/platforms/` (Swift, Kotlin, Dart, React Native tokens with a contract per component and starter primitives, email CSS, embedded palette, voice tokens, MANIFEST), all parsed back by the build. |
 | `_core/data/` | Sample JSON data the examples draw from: all 195 countries for the combobox (`countries.json`) and the two report datasets (`payments-trend.json`, `transactions-by-hour.json`). Shipped in the kit. |
 | `dist/` | The components kit: one file, `atlas-design-<version>.zip` for the current release. Older zips are removed on each kit build. |
 | `_core/package.json`, `_core/package-lock.json` | Dev tooling only (Playwright and axe-core for the proof scripts); the kit ships zero runtime dependencies. Crawler files live under `ai/` and are served at the root URLs by the generated `_redirects` rules. |
-| `visual-baselines/` | 480 screenshot baselines for `_core/proofs/visual.mjs`: every component and the four key pages at desktop 1280 and mobile 390, light and dark. |
 | `.github/workflows/` | `ci.yml` (build check, DTCG, lifecycle, syntax, validator, smoke in three browsers, seven widths, axe, headless proof) and `atlas.yml` (build check and width smoke on every push). |
 
 ## Build and proof
@@ -74,7 +73,6 @@ node _core/proofs/smoke.mjs --harness    # no browser
 node _core/proofs/smoke.mjs --browser chromium   # firefox, webkit
 node _core/proofs/smoke.mjs --widths --browser chromium
 node _core/proofs/a11y.mjs --browser chromium
-node _core/proofs/visual.mjs             # compare all 116 components and the four key pages (480 baselines) with visual-baselines/ (--update rewrites them)
 node _core/proofs/headless-proof.mjs     # headless controllers in chromium, firefox and webkit
 node _core/proofs/mcp-proof.mjs          # MCP server over stdio: handshake, tools, resources, prompts, validation
 node _core/proofs/crawl.mjs              # live crawl of the deployed site; exits nonzero on any issue

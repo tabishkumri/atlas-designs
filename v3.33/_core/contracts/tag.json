@@ -1,0 +1,201 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "tag",
+  "version": "1.0.0",
+  "atlas": "3.33",
+  "status": "stable",
+  "description": "Chip for a keyword or filter. Tone via data-tone; appearance via data-appearance (soft default, solid, outline, ghost); sizes sm, md, lg. Removable tags carry a labelled remove button.",
+  "root": {
+    "selector": ".atlas-tag",
+    "el": [
+      "button",
+      "li",
+      "span"
+    ]
+  },
+  "props": {
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "neutral",
+        "brand",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "soft",
+        "solid",
+        "outline",
+        "ghost"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "aria-pressed": {
+      "attr": "aria-pressed",
+      "type": "boolean"
+    },
+    "data-atlas-field": {
+      "attr": "data-atlas-field",
+      "type": "string"
+    },
+    "type": {
+      "attr": "type",
+      "type": "enum",
+      "values": [
+        "button",
+        "submit",
+        "reset"
+      ],
+      "default": "button",
+      "required": true,
+      "requiredFor": [
+        "button"
+      ]
+    }
+  },
+  "slots": {
+    "group": {
+      "selector": ".atlas-tag-group",
+      "required": false
+    },
+    "root": {
+      "selector": ".atlas-tag",
+      "required": true
+    },
+    "label": {
+      "selector": ".atlas-tag__label",
+      "required": true
+    },
+    "remove": {
+      "selector": ".atlas-tag__remove",
+      "required": false
+    }
+  },
+  "states": {
+    "pressed": {
+      "selector": "aria-pressed=\"true\" on a toggle tag fills it and takes the focus edge with the thicker outline"
+    },
+    "selected": {
+      "selector": "aria-selected=\"true\" on a selectable tag fills it and takes the focus edge with the thicker outline"
+    },
+    "hover": {
+      "selector": "the remove button fills on hover and again while pressed; its hit area grows to 44px on coarse pointers without changing the visible size"
+    }
+  },
+  "a11y": {
+    "role": "list",
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "Remove the tag (on the remove button)"
+      }
+    ],
+    "wcag": [
+      "1.4.11",
+      "2.1.1",
+      "2.5.3",
+      "2.5.8",
+      "4.1.2",
+      "1.4.3"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Focus moves to the next remove button after removal, else the group",
+      "Tag input is combobox [multiple], not this component",
+      "aria-label on remove: \"Remove <tag>\"",
+      "aria-selected/aria-pressed for selectable"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:beforedismiss",
+      "detail": "{value, item, source}",
+      "cancelable": true
+    },
+    {
+      "name": "atlas:dismiss",
+      "detail": "{value, item, source} (same element as beforedismiss, fired before removal)"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-tag-root-bg",
+    "--atlas-component-tag-root-text",
+    "--atlas-component-tag-root-border",
+    "--atlas-component-tag-solid-bg",
+    "--atlas-component-tag-solid-text",
+    "--atlas-component-tag-brand-solid-bg",
+    "--atlas-component-tag-brand-solid-text",
+    "--atlas-component-tag-brand-bg",
+    "--atlas-component-tag-info-bg",
+    "--atlas-component-tag-info-text",
+    "--atlas-component-tag-info-solid-bg",
+    "--atlas-component-tag-info-solid-text",
+    "--atlas-component-tag-success-bg",
+    "--atlas-component-tag-success-text",
+    "--atlas-component-tag-success-solid-bg",
+    "--atlas-component-tag-success-solid-text",
+    "--atlas-component-tag-warning-bg",
+    "--atlas-component-tag-warning-text",
+    "--atlas-component-tag-warning-solid-bg",
+    "--atlas-component-tag-warning-solid-text",
+    "--atlas-component-tag-danger-bg",
+    "--atlas-component-tag-danger-text",
+    "--atlas-component-tag-danger-solid-bg",
+    "--atlas-component-tag-danger-solid-text",
+    "--atlas-component-tag-info-icon",
+    "--atlas-component-tag-success-icon",
+    "--atlas-component-tag-warning-icon",
+    "--atlas-component-tag-danger-border",
+    "--atlas-component-tag-brand-text",
+    "--atlas-component-tag-brand-border",
+    "--atlas-component-tag-outline-bg",
+    "--atlas-component-tag-selected-bg",
+    "--atlas-component-tag-selected-border",
+    "--atlas-component-tag-remove-bg-hover",
+    "--atlas-component-tag-remove-bg-active"
+  ],
+  "ai": {
+    "usageHints": [
+      "Remove button needs aria-label with the tag text",
+      "Wrap tags in ul.atlas-tag-group[role=list]"
+    ],
+    "whenToUse": "Show applied filters or keywords.",
+    "whenNotToUse": "Static status: use badge.",
+    "commonMistakes": [
+      "Missing remove label",
+      "Colour-only tone"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Tones",
+      "html": "<ul class=\"atlas-tag-group\" role=\"list\" aria-label=\"Tag tones\">\n    <li><span class=\"atlas-tag\"><span class=\"atlas-tag__label\">Neutral</span></span></li><li><span class=\"atlas-tag\" data-tone=\"brand\"><span class=\"atlas-tag__label\">Brand</span></span></li><li><span class=\"atlas-tag\" data-tone=\"info\"><span class=\"atlas-tag__label\">In review</span></span></li><li><span class=\"atlas-tag\" data-tone=\"success\"><span class=\"atlas-tag__label\">Verified</span></span></li><li><span class=\"atlas-tag\" data-tone=\"warning\"><span class=\"atlas-tag__label\">Expiring</span></span></li><li><span class=\"atlas-tag\" data-tone=\"danger\"><span class=\"atlas-tag__label\">Blocked</span></span></li>\n  </ul>"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read. AI docs at ai/llms.txt and ai/llms-full.txt.">
-<meta name="atlas-version" content="3.32">
+<meta name="atlas-version" content="3.33">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "3.32",
+  "version": "3.33",
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "codeRepository": "https://github.com/tabishkumri/atlas-designs",
   "license": "https://github.com/tabishkumri/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs.tabish-kumri.workers.dev/",
   "description": "Documentation, tokens and components for Atlas Design, with AI docs at ai/llms.txt and ai/llms-full.txt, robots.txt and sitemap.xml served at the root from ai/.",
   "inLanguage": "en",
-  "version": "3.32"
+  "version": "3.33"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  /* Atlas Design site, release 3.32: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
+  /* Atlas Design site, release 3.33: flat canvas, hairline structure, one accent, every component grouped in the Live components tray.
      Every rule reads Atlas tokens or ds-* page-chrome classes; theme, density, brand, high contrast,
      forced colours and reduced motion all follow the token layer. */
 
@@ -346,7 +346,6 @@
   .ds-tray-picks { display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-half); padding: var(--ds-s1) var(--ds-s1) var(--ds-s2); overflow-y: auto; max-block-size: 26rem; scrollbar-width: thin; }
   .ds-tray-pickwrap { display: none; }
   .ds-tray-picklabel { font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-color-text-secondary); }
-  .ds-tray-select { min-block-size: var(--atlas-size-control-md); inline-size: 100%; padding-inline: var(--ds-s1); border: var(--atlas-border-default) solid var(--atlas-color-border-input); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); font: inherit; font-size: var(--ds-t-meta); }
   .ds-tray-main { display: flex; flex-direction: column; min-inline-size: 0; }
   .ds-tray-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-s1) var(--ds-s2); padding: var(--ds-s1) var(--ds-s2); border-block-end: 0; background: transparent; }
   .ds-tray-theme { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--ds-half); }
@@ -381,7 +380,7 @@
   .ds-tray-example { display: inline-flex; align-items: center; gap: var(--ds-half); }
   .ds-tray-example[hidden] { display: none; }
   .ds-tray-example-label { font-size: var(--ds-t-meta); line-height: var(--atlas-typography-body-small-leading); color: var(--atlas-color-text-secondary); }
-  .ds-tray-example .ds-tray-select { inline-size: auto; max-inline-size: 14rem; }
+  .ds-tray-example .atlas-select-wrap { inline-size: auto; max-inline-size: 14rem; }
   .ds-tray-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-icon-lg); font-size: var(--ds-t-meta); color: var(--atlas-color-text-link); }
   .ds-tray-link:hover { color: var(--atlas-color-text-link-hover); }
   .ds-tray-link:focus-visible { outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-default) * -1); }
@@ -513,7 +512,7 @@
     .ds-tray-head { align-items: stretch; }
     .ds-tray-info { flex-direction: column; align-items: stretch; gap: var(--ds-half); inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; }
     .ds-tray-example { display: flex; justify-content: space-between; inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; }
-    .ds-tray-example .ds-tray-select { flex: 1 1 0%; min-inline-size: 0; inline-size: auto; max-inline-size: 100%; }
+    .ds-tray-example .atlas-select-wrap { flex: 1 1 0%; min-inline-size: 0; inline-size: auto; max-inline-size: 100%; }
     .ds-tray-controls { justify-content: flex-start; margin-inline-start: 0; gap: var(--ds-half) var(--ds-s1); }
     .ds-tray-sep { display: none; }
   }
@@ -591,7 +590,7 @@
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
     <nav class="ds-foot-links" aria-label="Project links">
       <a href="https://github.com/tabishkumri/atlas-designs">GitHub repository</a>
-      <a href="dist/atlas-design-3.32.zip" data-kit download="atlas-design-3.32.zip">Components kit (.zip)</a>
+      <a href="dist/atlas-design-3.33.zip" data-kit download="atlas-design-3.33.zip">Components kit (.zip)</a>
     </nav>
     <div class="ds-theme" role="group" aria-labelledby="ds-theme-label">
       <span class="ds-theme-label" id="ds-theme-label">Theme</span>
@@ -906,14 +905,14 @@
       </div>
       <div class="ds-tray-body">
         <div class="ds-tray-side">
-          <label class="ds-tray-pickwrap" for="ds-tray-select"><span class="ds-tray-picklabel">Component</span><select class="ds-tray-select" id="ds-tray-select">${TRAY_GROUPS.map(([g, l]) => `<optgroup label="${esc(l)}">${TRAY.filter((x) => x.group === g).map((x) => `<option value="${esc(x.id)}"${x.id === 'button' ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+          <label class="ds-tray-pickwrap" for="ds-tray-select"><span class="ds-tray-picklabel">Component</span><span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" id="ds-tray-select">${TRAY_GROUPS.map(([g, l]) => `<optgroup label="${esc(l)}">${TRAY.filter((x) => x.group === g).map((x) => `<option value="${esc(x.id)}"${x.id === 'button' ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}</optgroup>`).join('')}</select></span></label>
           <div class="ds-tray-picks" data-group="forms" role="group" aria-label="Pick a component">${trayPicksHtml('forms', 'button')}</div>
         </div>
         <div class="ds-tray-main">
           <div class="ds-tray-head">
             <div class="ds-tray-info">
               <p class="ds-tray-meta" id="ds-tray-meta" aria-live="polite"></p>
-              <label class="ds-tray-example" id="ds-tray-example-wrap" for="ds-tray-example" hidden><span class="ds-tray-example-label">Example</span><select class="ds-tray-select" id="ds-tray-example"></select></label>
+              <label class="ds-tray-example" id="ds-tray-example-wrap" for="ds-tray-example" hidden><span class="ds-tray-example-label">Example</span><span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" id="ds-tray-example"></select></span></label>
             </div>
             <div class="ds-tray-controls">
               <div class="ds-tray-theme ds-tray-density" role="group" aria-label="Preview density">

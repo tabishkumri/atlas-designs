@@ -60,22 +60,3 @@ jobs:
         run: node _core/proofs/a11y.mjs --browser chromium
       - name: Headless primitives proof in Chromium, Firefox and WebKit
         run: node _core/proofs/headless-proof.mjs
-
-  # Visual baselines were captured on macOS; GitHub's macOS runners are not available on this
-  # plan (the job is cancelled with no runner), so the comparison runs on Ubuntu as an
-  # informational check: it does not fail the workflow when font rasterisation differs.
-  visual:
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install Playwright Chromium
-        working-directory: _core
-        run: |
-          npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
-      - name: Visual snapshot comparison against visual-baselines (informational on Linux)
-        run: node _core/proofs/visual.mjs --browser chromium

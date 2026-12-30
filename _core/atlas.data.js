@@ -10115,7 +10115,7 @@ window.ATLAS_DATA = {
    },
    {
     "path": "_core/proofs/",
-    "what": "The proof scripts: smoke.mjs (routes, widths, tray), a11y.mjs (axe-core), visual.mjs (baseline screenshots), headless-proof.mjs, lifecycle-proof.mjs, mcp-proof.mjs and crawl.mjs (live site).",
+    "what": "The proof scripts: smoke.mjs (routes, widths, tray), a11y.mjs (axe-core), headless-proof.mjs, lifecycle-proof.mjs, mcp-proof.mjs and crawl.mjs (live site).",
     "app": false
    },
    {
@@ -10151,11 +10151,6 @@ window.ATLAS_DATA = {
    {
     "path": "dist/",
     "what": "The components kit: one file, dist/atlas-design-<version>.zip for the current release; older zips are removed on each kit build.",
-    "app": false
-   },
-   {
-    "path": "visual-baselines/",
-    "what": "480 screenshot baselines for _core/proofs/visual.mjs: every component and the four key pages at desktop 1280 and mobile 390, light and dark.",
     "app": false
    },
    {
@@ -38641,6 +38636,11 @@ window.ATLAS_DATA = {
    "version": "3.32",
    "date": "2026-12-30",
    "summary": "Atlas Design 3.32: owner retest fixes V18-V24. Card previews centred, padded, unclipped and never blank, with Radius, Borders and Elevation showing real shapes; no mid-word breaks in previews; Code tab markup indented with Copy above the code; one plain sentence under 80 characters per component and foundation card, full attribute detail in Specs; Accessibility page short cards and tables collapsed to six rows; demo keys replaced with example-key-1234; consistent Specs section spacing."
+  },
+  {
+   "version": "3.33",
+   "date": "2026-12-30",
+   "summary": "Atlas Design 3.33: Home pickers use the Atlas Select, so the chevron no longer sits on the border. Folder cleanup: pinned copies 3.20 to 3.31 and the screenshot baselines are removed, so pages linking to those versions must move to 3.32 or later."
   }
  ],
  "colorPalettes": {

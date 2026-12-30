@@ -1,0 +1,125 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "captcha",
+  "version": "1.0.0",
+  "atlas": "3.33",
+  "status": "stable",
+  "description": "The slot for a provider's challenge: a labelled box, the challenge, a refresh control and a status line that states the outcome in words. Padding, gaps and targets follow the density steps.",
+  "root": {
+    "selector": ".atlas-captcha",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-state": {
+      "attr": "data-state",
+      "type": "enum",
+      "values": [
+        "verified",
+        "error"
+      ]
+    },
+    "data-disabled": {
+      "attr": "data-disabled",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-captcha",
+      "required": true
+    },
+    "row": {
+      "selector": ".atlas-captcha__row",
+      "required": true
+    },
+    "challenge": {
+      "selector": ".atlas-captcha__challenge",
+      "required": false
+    },
+    "label": {
+      "selector": ".atlas-captcha__label",
+      "required": true
+    },
+    "refresh": {
+      "selector": ".atlas-captcha__refresh",
+      "required": false
+    },
+    "status": {
+      "selector": ".atlas-captcha__status",
+      "required": true
+    }
+  },
+  "states": {
+    "verified": {
+      "selector": "data-state=verified: .atlas-captcha__status states the outcome"
+    },
+    "error": {
+      "selector": "data-state=error: .atlas-captcha__status states the outcome"
+    },
+    "disabled": {
+      "selector": "data-disabled"
+    }
+  },
+  "a11y": {
+    "role": "group",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the checkbox, then the refresh control"
+      },
+      {
+        "keys": "Space",
+        "action": "Toggles the checkbox"
+      },
+      {
+        "keys": "Enter",
+        "action": "Asks for a new challenge from the refresh control"
+      }
+    ],
+    "wcag": [
+      "1.1.1",
+      "1.4.3",
+      "2.1.1",
+      "2.5.8",
+      "4.1.3"
+    ],
+    "minTarget": "24px on the checkbox row and the refresh control (44px on coarse pointers)",
+    "notes": [
+      "The status line is the accessible outcome: never rely on the border colour",
+      "Announce the result politely",
+      "The refresh control is a real button with a name",
+      "Keep any audio challenge the provider offers reachable"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-captcha-root-bg",
+    "--atlas-component-captcha-root-border",
+    "--atlas-component-captcha-challenge-bg"
+  ],
+  "ai": {
+    "usageHints": [
+      "The provider's script mounts inside the root; the status line is yours to write"
+    ],
+    "whenToUse": "Before an action that must not be automated: sign-up, password reset, payment.",
+    "whenNotToUse": "As a substitute for server-side rate limiting."
+  },
+  "examples": [
+    {
+      "title": "Unchecked",
+      "html": "<div class=\"atlas-captcha\" role=\"group\" aria-label=\"Verification\">\n  <div class=\"atlas-captcha__row\">\n    <label class=\"atlas-captcha__label\"><input type=\"checkbox\"> I am not a robot</label>\n    <span class=\"atlas-captcha__challenge\" aria-hidden=\"true\">7 + 4</span>\n    <button type=\"button\" class=\"atlas-captcha__refresh\" aria-label=\"New challenge\">↻</button>\n  </div>\n  <p class=\"atlas-captcha__status\" aria-live=\"polite\">Tick the box to continue.</p>\n</div>"
+    }
+  ]
+}

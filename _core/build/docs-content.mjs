@@ -136,7 +136,6 @@ export function rfcTemplate() {
     '- [ ] `node _core/proofs/smoke.mjs --browser chromium`, `--browser firefox`, `--browser webkit`',
     '- [ ] `node _core/proofs/smoke.mjs --widths`',
     '- [ ] `node _core/proofs/a11y.mjs`',
-    '- [ ] `node _core/proofs/visual.mjs` (or `--update` with the new baselines attached)',
     '- [ ] `node _core/build/kit.mjs`',
     '',
     '## Changelog',
