@@ -1,0 +1,152 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "accordion",
+  "version": "1.0.0",
+  "atlas": "3.32",
+  "status": "stable",
+  "description": "Stack of expandable sections on native <details>. Exclusive groups with the name attribute. Height animation where supported.",
+  "root": {
+    "selector": ".atlas-accordion",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "name": {
+      "attr": "name",
+      "type": "boolean"
+    },
+    "open": {
+      "attr": "open",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-accordion",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "item": {
+      "selector": ".atlas-accordion__item",
+      "required": true,
+      "el": [
+        "details"
+      ]
+    },
+    "summary": {
+      "selector": ".atlas-accordion__summary",
+      "required": true,
+      "el": [
+        "summary"
+      ]
+    },
+    "title": {
+      "selector": ".atlas-accordion__title",
+      "required": false,
+      "el": [
+        "span",
+        "h3"
+      ]
+    },
+    "panel": {
+      "selector": ".atlas-accordion__panel",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "closed": {
+      "selector": "the item has no open attribute: its panel is hidden and the chevron points down"
+    },
+    "open": {
+      "selector": "the item carries open: its panel shows and the chevron turns to point up"
+    },
+    "hover": {
+      "selector": "the summary row takes the hover fill on an enabled item"
+    },
+    "focus": {
+      "selector": ":focus-visible draws the shared 2px focus ring inside the border, since the root clips its overflow"
+    }
+  },
+  "a11y": {
+    "role": "APG Accordion on native details",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter / Space",
+        "action": "Toggle the section (native summary behaviour)"
+      },
+      {
+        "keys": "ArrowDown / ArrowUp",
+        "action": "Move focus to the next or previous summary, wrapping at the ends"
+      },
+      {
+        "keys": "Home / End",
+        "action": "Move focus to the first or last summary"
+      },
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move focus to the next or previous summary or control"
+      }
+    ],
+    "wcag": [
+      "1.4.3",
+      "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "summary row is at least 48px tall (the large control height), above the 24px minimum and the 44px tap target",
+    "notes": [
+      "Native details/summary exposes the expanded state: no ARIA is needed and screen readers announce the summary as a button with expanded or collapsed.",
+      "A heading element (h2 to h6) may wrap the summary or sit in it for the document outline; the title span takes the summary typography.",
+      "The same name attribute on every details makes the group exclusive; browsers close the others without any script.",
+      "The chevron is a clipped shape, so it keeps pointing down in right-to-left pages and in forced colors; the open state also changes the panel, so the chevron is never the only cue.",
+      "Arrow keys, Home and End move between summaries as a convenience; Tab visits every summary natively."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:toggle",
+      "detail": "{open, source} on the item"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-accordion-root-bg",
+    "--atlas-component-accordion-root-text",
+    "--atlas-component-accordion-root-border",
+    "--atlas-component-accordion-summary-bg-hover",
+    "--atlas-component-accordion-panel-text"
+  ],
+  "ai": {
+    "usageHints": [
+      "Use <details> and <summary> directly; the name attribute on every details makes the group exclusive",
+      "Put .atlas-accordion__title on the summary text (a span, or a heading element when the outline needs it)",
+      "One accordion per page section; do not nest accordions",
+      "The enhancer adds ArrowUp, ArrowDown, Home and End between summaries and fires atlas:toggle with {open, source}",
+      "The chevron turns 180 degrees when open; the open state is also the visible panel"
+    ],
+    "whenToUse": "Long related content, FAQs.",
+    "whenNotToUse": "A single show/hide (disclosure).",
+    "commonMistakes": [
+      "Removing the summary marker without a replacement"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<div class=\"atlas-accordion\">\n  <details class=\"atlas-accordion__item\" name=\"faq\" open>\n    <summary class=\"atlas-accordion__summary\"><span class=\"atlas-accordion__title\">How do I reset my password?</span></summary>\n    <div class=\"atlas-accordion__panel\"><p>Use the reset link on the sign-in page.</p></div>\n  </details>\n  <details class=\"atlas-accordion__item\" name=\"faq\">\n    <summary class=\"atlas-accordion__summary\"><span class=\"atlas-accordion__title\">Where are my statements?</span></summary>\n    <div class=\"atlas-accordion__panel\"><p>Under Documents, grouped by month.</p></div>\n  </details>\n</div>"
+    }
+  ]
+}

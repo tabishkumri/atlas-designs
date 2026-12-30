@@ -1,0 +1,109 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "quote",
+  "version": "1.0.0",
+  "atlas": "3.32",
+  "status": "stable",
+  "description": "Block quotation with its source: a blockquote inside a figure, attributed in the figcaption with cite.",
+  "root": {
+    "selector": ".atlas-quote",
+    "el": [
+      "figure"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "pull",
+        "card"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-quote",
+      "required": true,
+      "el": [
+        "figure"
+      ]
+    },
+    "text": {
+      "selector": ".atlas-quote__text",
+      "required": true,
+      "el": [
+        "blockquote"
+      ]
+    },
+    "caption": {
+      "selector": ".atlas-quote__caption",
+      "required": false,
+      "el": [
+        "figcaption"
+      ]
+    }
+  },
+  "states": {
+    "none": {
+      "selector": "static: the quote, its mark and the caption never change state"
+    },
+    "pull": {
+      "selector": "data-variant=\"pull\" centres the quote without the start bar at the heading-h2 size"
+    },
+    "card": {
+      "selector": "data-variant=\"card\" puts the quote in a surface card with its outline"
+    }
+  },
+  "a11y": {
+    "role": "figure",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "None",
+        "action": "Not interactive, focus passes through"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.3"
+    ],
+    "minTarget": "n/a, not interactive",
+    "notes": [
+      "figure ties the quote to its attribution",
+      "cite holds the title of a work, not the person's name alone"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-quote-text-text",
+    "--atlas-component-quote-text-border",
+    "--atlas-component-quote-caption-text",
+    "--atlas-component-quote-card-bg",
+    "--atlas-component-quote-card-border"
+  ],
+  "ai": {
+    "usageHints": [
+      "Default has a brand bar on the start edge",
+      "pull is a large centred quote for marketing and reports",
+      "card sits on a surface for testimonials"
+    ],
+    "whenToUse": "Quoting a person, a document or a customer.",
+    "whenNotToUse": "Callouts and notes: use alert or banner.",
+    "commonMistakes": [
+      "Attribution inside blockquote",
+      "Missing figure wrapper"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Quote with attribution",
+      "html": "<figure class=\"atlas-quote\">\n  <blockquote class=\"atlas-quote__text\" cite=\"https://example.com/annual-report-2026\">\n    <p>Digital payments now make up four in five of our transactions, and every one of them is checked in real time.</p>\n  </blockquote>\n  <figcaption class=\"atlas-quote__caption\">Chief Operating Officer, <cite>Annual Report 2026</cite></figcaption>\n</figure>"
+    }
+  ]
+}

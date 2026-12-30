@@ -1,0 +1,178 @@
+{
+ "$description": "Atlas Design feedback cue tokens in DTCG 2025.10 duration values: haptic patterns and opt-in audio cues. $pattern lives in $extensions.atlas.pattern (atlas.feedback/1). Every cue is a typed duration $value {value, unit: ms} with its descriptive label, intensity or tone and opt-in flag in $extensions.atlas. Nothing plays on its own: a product fires a pattern through the platform's own haptics or sound API. Respect the device's reduce-motion and haptics-off settings.",
+ "$extensions": {
+  "atlas": {
+   "pattern": "atlas.feedback/1"
+  }
+ },
+ "haptic": {
+  "$description": "Haptic cue patterns (atlas.feedback/1). Each token carries the duration in milliseconds and the intensity from 0 to 1 in $extensions.atlas, so a native or web haptics layer can map it to its own engine. Respect the device's reduce-motion and haptics-off settings.",
+  "light": {
+   "$type": "duration",
+   "$value": {
+    "value": 10,
+    "unit": "ms"
+   },
+   "$description": "A short, soft tap: selection changes, toggles and stepper ticks.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-light",
+     "durationMs": 10,
+     "intensity": 0.3,
+     "label": "10ms pulse, intensity 0.3"
+    }
+   }
+  },
+  "medium": {
+   "$type": "duration",
+   "$value": {
+    "value": 20,
+    "unit": "ms"
+   },
+   "$description": "A standard tap: a primary button press or a step change.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-medium",
+     "durationMs": 20,
+     "intensity": 0.6,
+     "label": "20ms pulse, intensity 0.6"
+    }
+   }
+  },
+  "heavy": {
+   "$type": "duration",
+   "$value": {
+    "value": 35,
+    "unit": "ms"
+   },
+   "$description": "A firm thump: a destructive or irreversible action that has completed.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-heavy",
+     "durationMs": 35,
+     "intensity": 1,
+     "label": "35ms pulse, intensity 1"
+    }
+   }
+  },
+  "success": {
+   "$type": "duration",
+   "$value": {
+    "value": 25,
+    "unit": "ms"
+   },
+   "$description": "A confirmation pulse after a save or submission succeeds.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-success",
+     "durationMs": 25,
+     "intensity": 0.5,
+     "label": "25ms pulse, intensity 0.5"
+    }
+   }
+  },
+  "warning": {
+   "$type": "duration",
+   "$value": {
+    "value": 30,
+    "unit": "ms"
+   },
+   "$description": "An attention pulse: a caution, a limit near, or something that needs review.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-warning",
+     "durationMs": 30,
+     "intensity": 0.75,
+     "label": "30ms pulse, intensity 0.75"
+    }
+   }
+  },
+  "error": {
+   "$type": "duration",
+   "$value": {
+    "value": 45,
+    "unit": "ms"
+   },
+   "$description": "A strong pulse when an action fails or is rejected.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-error",
+     "durationMs": 45,
+     "intensity": 1,
+     "label": "45ms pulse, intensity 1"
+    }
+   }
+  }
+ },
+ "audio": {
+  "$description": "Optional audio cues (atlas.feedback/1). Every cue is opt-in: $extensions.atlas.optIn is true, audio stays off until the product turns it on, and it respects the device's mute and sound settings. Each token carries the duration in milliseconds and the tone descriptor in $extensions.atlas.",
+  "success": {
+   "$type": "duration",
+   "$value": {
+    "value": 180,
+    "unit": "ms"
+   },
+   "$description": "Sound for a completed action: saved, sent or paid.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-audio-success",
+     "durationMs": 180,
+     "tone": "two rising notes, C5 to E5",
+     "optIn": true,
+     "label": "180ms, two rising notes (C5 to E5)"
+    }
+   }
+  },
+  "error": {
+   "$type": "duration",
+   "$value": {
+    "value": 240,
+    "unit": "ms"
+   },
+   "$description": "Sound for a failed or rejected action.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-audio-error",
+     "durationMs": 240,
+     "tone": "two descending notes, A4 to F4",
+     "optIn": true,
+     "label": "240ms, two descending notes (A4 to F4)"
+    }
+   }
+  },
+  "warning": {
+   "$type": "duration",
+   "$value": {
+    "value": 200,
+    "unit": "ms"
+   },
+   "$description": "Sound for a caution or something that needs attention before continuing.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-audio-warning",
+     "durationMs": 200,
+     "tone": "one mid tone, C5, repeated once",
+     "optIn": true,
+     "label": "200ms, one mid tone (C5) repeated once"
+    }
+   }
+  },
+  "notification": {
+   "$type": "duration",
+   "$value": {
+    "value": 150,
+    "unit": "ms"
+   },
+   "$description": "Sound for a new message or status notice that is not an error.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-audio-notification",
+     "durationMs": 150,
+     "tone": "one soft tone, D5",
+     "optIn": true,
+     "label": "150ms, one soft tone (D5)"
+    }
+   }
+  }
+ }
+}

@@ -1898,12 +1898,12 @@ await page.setViewportSize({ width: 1280, height: 900 });
   if (ov.backticks) problems.push('raw backtick on Overview');
   await page.goto(base + '#components', { waitUntil: 'load' });
   await page.waitForTimeout(260);
-  const cards320 = await page.evaluate(() => [...document.querySelectorAll('.ds-links .atlas-card')].slice(0, 40).map((c) => {
-    const p = c.querySelector('.atlas-card__body p'), h = c.querySelector('.atlas-card__title');
+  const cards320 = await page.evaluate(() => [...document.querySelectorAll('.ds-links > a > .atlas-card')].slice(0, 40).map((c) => {
+    const p = c.querySelector(':scope > .atlas-card__content .atlas-card__body p'), h = c.querySelector(':scope > .atlas-card__content .atlas-card__title');
     const cs = p ? getComputedStyle(p) : null, hs = h ? getComputedStyle(h) : null;
-    return { clamp: cs ? String(cs.webkitLineClamp || cs.getPropertyValue('-webkit-line-clamp')) : '', font: cs ? cs.fontSize : '', lines: p ? Math.round(p.getBoundingClientRect().height / parseFloat(cs.lineHeight)) : 0, title: hs ? parseFloat(hs.fontSize) : 0 };
+    return { clamp: cs ? String(cs.webkitLineClamp || cs.getPropertyValue('-webkit-line-clamp')) : '', font: cs ? cs.fontSize : '', clip: p ? p.scrollHeight > p.clientHeight + 1 : true, disp: cs ? cs.display : '', len: p ? p.textContent.trim().length : 0, title: hs ? parseFloat(hs.fontSize) : 0 };
   }));
-  if (!cards320.length || cards320.some((c) => c.clamp !== '3' || c.font !== '16px' || c.lines > 3.2 || c.title !== 20)) problems.push('cards ' + JSON.stringify(cards320.slice(0, 4)));
+  if (!cards320.length || cards320.some((c) => (c.clamp !== 'none' && c.clamp !== '') || c.font !== '16px' || c.title !== 20 || c.clip || c.disp === 'none' || c.len >= 80)) problems.push('cards ' + JSON.stringify(cards320.slice(0, 4)));
   await page.goto(base + '#get-started', { waitUntil: 'load' });
   await page.waitForTimeout(220);
   const mcpCodes = await page.evaluate(() => [...document.querySelectorAll('.ds-tablewrap code')].map((c) => { const cs = getComputedStyle(c); const rg = document.createRange(); rg.selectNodeContents(c); return { text: c.textContent, wrap: cs.overflowWrap, lines: new Set([...rg.getClientRects()].map((r) => Math.round(r.top))).size }; }));
@@ -1940,6 +1940,133 @@ await page.setViewportSize({ width: 1280, height: 900 });
   if (!narrow.navOneRow) problems.push('390 nav wraps');
   if (!narrow.groupsOneRow || !narrow.densityRow || narrow.overflow > 0) problems.push('390 tray ' + JSON.stringify(narrow));
   if (problems.length) { failures += 1; console.log('FAIL site-320: ' + problems.join(' | ')); }
+}
+
+// 3.32 V18-V24: component and foundation cards are padded, centred, inside their frame and never blank;
+// no word splits mid-word at 1280/390/320; every card shows one plain sentence under 80 characters in
+// full; Radius shows real corners; Code tab is indented and Copy sits above the code; Specs sections
+// share one gap; Accessibility cards are one short line with tables collapsed to 6 rows; demo keys
+// are obvious placeholders.
+{
+  const problems = [];
+  const cardVisible = (canvas) => [...canvas.querySelectorAll('*')].some((el) => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 2 && r.height > 2 && cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity) > 0 && (el.textContent.trim() || el.tagName === 'svg' || el.tagName === 'IMG' || el.tagName === 'INPUT' || el.tagName === 'HR' || cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.backgroundImage !== 'none' || cs.borderTopWidth !== '0px' || cs.boxShadow !== 'none'); });
+  for (const w of [1280, 390, 320]) {
+    await page.setViewportSize({ width: w, height: w === 1280 ? 900 : 844 });
+    await page.goto(base + '#components', { waitUntil: 'load' });
+    await page.waitForTimeout(520);
+    const comp = await page.evaluate((visibleSrc) => {
+      const visible = eval('(' + visibleSrc + ')');
+      const cards = [...document.querySelectorAll('.ds-links > a')];
+      const out = { n: cards.length, blank: [], out: [], mids: [], desc: [], min: 9 };
+      for (const a of cards) {
+        const root = a.querySelector(':scope > article'); if (!root) { out.blank.push('?'); continue; }
+        const name = (root.querySelector(':scope > .atlas-card__content .atlas-card__title') || {}).textContent || '?';
+        const media = root.querySelector(':scope > .ds-card-media'); const fit = media && media.querySelector('.ds-card-fit'); const canvas = fit && fit.querySelector('.ds-card-canvas');
+        if (!media || !fit || !canvas) { out.blank.push(name); continue; }
+        const mr = media.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+        if (cr.width > mr.width + 2 || cr.height > mr.height + 2) out.out.push(name);
+        if (!visible(canvas)) out.blank.push(name);
+        const sc = parseFloat((canvas.style.transform.match(/scale\(([\d.]+)\)/) || [0, 1])[1]);
+        if (sc < out.min) out.min = sc;
+        const walker = document.createTreeWalker(canvas, NodeFilter.SHOW_TEXT);
+        let tn;
+        while ((tn = walker.nextNode())) {
+          if (!tn.nodeValue || !tn.nodeValue.trim()) continue;
+          const el = tn.parentElement; if (!el) continue;
+          const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+          const r0 = el.getBoundingClientRect(); if (r0.width < 1 || r0.height < 1) continue;
+          const re = /\S+/g; let m;
+          while ((m = re.exec(tn.nodeValue))) {
+            if (m[0].length < 2) continue;
+            const rg = document.createRange(); rg.setStart(tn, m.index); rg.setEnd(tn, m.index + m[0].length);
+            if ([...rg.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).length > 1) { out.mids.push(name + ':' + m[0]); break; }
+          }
+          if (out.mids.length > 12) break;
+        }
+        const body = root.querySelector(':scope > .atlas-card__content .atlas-card__body p');
+        if (body) { const cs = getComputedStyle(body); const txt = body.textContent.trim(); const clamp = String(cs.webkitLineClamp || cs.getPropertyValue('-webkit-line-clamp')); if (txt.length >= 80 || clamp !== 'none' || cs.display === 'none' || body.scrollHeight > body.clientHeight + 1) out.desc.push(name + ':' + txt.length + ':' + clamp); }
+      }
+      return out;
+    }, cardVisible.toString());
+    if (comp.n !== 116) problems.push(w + ' component cards ' + comp.n);
+    if (comp.blank.length) problems.push(w + ' blank cards ' + JSON.stringify(comp.blank.slice(0, 5)));
+    if (comp.out.length) problems.push(w + ' preview out of frame ' + JSON.stringify(comp.out.slice(0, 5)));
+    if (comp.mids.length) problems.push(w + ' split words ' + JSON.stringify(comp.mids.slice(0, 5)));
+    if (comp.desc.length) problems.push(w + ' card descriptions ' + JSON.stringify(comp.desc.slice(0, 5)));
+    if (comp.min < 0.06) problems.push(w + ' preview collapsed ' + comp.min);
+    await page.goto(base + '#foundations', { waitUntil: 'load' });
+    await page.waitForTimeout(420);
+    const found = await page.evaluate((visibleSrc) => {
+      const visible = eval('(' + visibleSrc + ')');
+      const cards = [...document.querySelectorAll('.ds-links > a')];
+      const out = { n: cards.length, blank: [], desc: [], radii: [] };
+      for (const a of cards) {
+        const root = a.querySelector(':scope > article'); if (!root) continue;
+        const name = (root.querySelector(':scope > .atlas-card__content .atlas-card__title') || {}).textContent || '?';
+        const canvas = root.querySelector(':scope > .ds-card-media .ds-card-canvas');
+        if (!canvas || !visible(canvas)) { out.blank.push(name); continue; }
+        if (name === 'Radius') out.radii = [...new Set([...canvas.querySelectorAll('span span')].map((sp) => { const cs = getComputedStyle(sp); const r = sp.getBoundingClientRect(); return cs.borderTopLeftRadius + ':' + (Math.min(r.width, r.height) >= 8); }))];
+        const body = root.querySelector(':scope > .atlas-card__content .atlas-card__body p');
+        if (body) { const cs = getComputedStyle(body); const txt = body.textContent.trim(); if (txt.length >= 80 || cs.webkitLineClamp !== 'none' || body.scrollHeight > body.clientHeight + 1) out.desc.push(name); }
+      }
+      return out;
+    }, cardVisible.toString());
+    if (found.n !== 14) problems.push(w + ' foundation cards ' + found.n);
+    if (found.blank.length) problems.push(w + ' foundation blanks ' + JSON.stringify(found.blank.slice(0, 4)));
+    if (found.desc.length) problems.push(w + ' foundation descriptions ' + JSON.stringify(found.desc.slice(0, 4)));
+    if (new Set(found.radii.map((x) => x.split(':')[0])).size < 4 || found.radii.some((x) => !x.endsWith('true'))) problems.push(w + ' Radius preview ' + JSON.stringify(found.radii));
+    await page.goto(base + '#c/button', { waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    await page.click('#ctab-code');
+    await page.waitForTimeout(160);
+    const code = await page.evaluate(() => {
+      const blocks = [...document.querySelectorAll('#cpanel-code .ds-codeblock')];
+      const out = { n: blocks.length, overlap: 0, indented: 0 };
+      for (const b of blocks) {
+        const btn = b.querySelector('.ds-codeblock-copy'), pre = b.querySelector('pre'); if (!btn || !pre) continue;
+        const br = btn.getBoundingClientRect(), pr = pre.getBoundingClientRect();
+        if (!(br.bottom <= pr.top + 0.5 || br.top >= pr.bottom || br.right <= pr.left || br.left >= pr.right)) out.overlap += 1;
+        const t = pre.textContent; if (t.includes('\n') && /\n\s+</.test(t)) out.indented += 1;
+      }
+      return out;
+    });
+    if (!code.n || code.overlap || !code.indented) problems.push(w + ' code tab ' + JSON.stringify(code));
+    await page.click('#ctab-specs');
+    await page.waitForTimeout(160);
+    const specs = await page.evaluate(() => {
+      const root = document.getElementById('cpanel-specs'); const kids = [...root.children].filter((el) => el.offsetParent !== null);
+      const gaps = []; for (let i = 1; i < kids.length; i += 1) gaps.push(Math.round(kids[i].getBoundingClientRect().top - kids[i - 1].getBoundingClientRect().bottom));
+      return { n: kids.length, min: Math.min(...gaps), max: Math.max(...gaps), desc: [...root.querySelectorAll('p')].some((p) => p.textContent.includes('data-variant')) };
+    });
+    if (specs.n < 5 || specs.min < 16 || specs.max - specs.min > 1 || !specs.desc) problems.push(w + ' specs spacing ' + JSON.stringify(specs));
+    await page.goto(base + '#accessibility', { waitUntil: 'load' });
+    await page.waitForTimeout(420);
+    const acc = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('.ds-a11y-card')];
+      const wraps = [...document.querySelectorAll('.atlas-table-wrap')];
+      return {
+        h: document.documentElement.scrollHeight, cards: cards.length, mores: document.querySelectorAll('.ds-a11y-card [data-more]').length,
+        longCard: cards.filter((c) => { const p = c.querySelector('p:last-of-type'); return !p || p.textContent.trim().length >= 80 || p.scrollHeight > p.clientHeight + 1; }).length,
+        tables: wraps.map((wr) => ({ collapsed: wr.hasAttribute('data-rows-collapsed'), visible: [...wr.querySelectorAll('tbody tr')].filter((r) => getComputedStyle(r).display !== 'none').length, total: wr.querySelectorAll('tbody tr').length, btn: !!(wr.nextElementSibling && !wr.nextElementSibling.hidden && /Show all/.test(wr.nextElementSibling.textContent)) })),
+      };
+    });
+    if (acc.cards !== 8 || acc.mores || acc.longCard) problems.push(w + ' accessibility cards ' + JSON.stringify({ cards: acc.cards, mores: acc.mores, longCard: acc.longCard }));
+    if (acc.tables.length < 3 || acc.tables.some((t) => !t.collapsed || t.visible !== 6 || !t.btn || t.total <= 6)) problems.push(w + ' accessibility tables ' + JSON.stringify(acc.tables));
+    if (w === 1280) {
+      if (acc.h >= 5000) problems.push(w + ' accessibility height ' + acc.h);
+      await page.click('.ds-showall');
+      await page.waitForTimeout(120);
+      const shown = await page.evaluate(() => { const wr = document.querySelector('.atlas-table-wrap'); return [...wr.querySelectorAll('tbody tr')].filter((r) => getComputedStyle(r).display !== 'none').length; });
+      if (shown <= 6) problems.push(w + ' Show all did not expand ' + shown);
+    }
+    if (w === 390 && acc.h >= 4200) problems.push(w + ' accessibility height ' + acc.h);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(base + '#c/copy-button', { waitUntil: 'load' });
+  await page.waitForTimeout(320);
+  const key = await page.evaluate(() => { const text = document.documentElement.textContent; const dump = JSON.stringify(window.ATLAS_DATA && window.ATLAS_DATA.specs); const re = /\b(?:ak|sk|pk|rk)_(?:live|test)_[A-Za-z0-9]+/; return { page: re.test(text), data: re.test(dump), example: /example-key-1234/.test(text) }; });
+  if (key.page || key.data || !key.example) problems.push('demo key ' + JSON.stringify(key));
+  if (problems.length) { failures += 1; console.log('FAIL site-332: ' + problems.join(' | ')); }
 }
 // 3.21: distribution and machine surface: /llms.txt and /llms-full.txt served at the root, Cloudflare _headers
 // with CORS for the kit and immutable caching for version-pinned trees, each release published at its own

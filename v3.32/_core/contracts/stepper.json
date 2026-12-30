@@ -1,0 +1,229 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "stepper",
+  "version": "1.0.0",
+  "atlas": "3.32",
+  "status": "stable",
+  "description": "Wizard progress as an ordered list. State uses marker shape and text, not colour alone. Horizontal or vertical. The wizard variant makes each step a button that switches its panel (aria-current=\"step\", aria-controls, panels with hidden); it is a stepper, not tabs (never role=\"tablist\").",
+  "root": {
+    "selector": ".atlas-stepper",
+    "el": [
+      "ol"
+    ]
+  },
+  "props": {
+    "data-orientation": {
+      "attr": "data-orientation",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "data-state": {
+      "attr": "data-state",
+      "type": "enum",
+      "values": [
+        "complete",
+        "current",
+        "upcoming"
+      ]
+    },
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "wizard"
+      ]
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    },
+    "aria-current": {
+      "attr": "aria-current",
+      "type": "string"
+    },
+    "aria-controls": {
+      "attr": "aria-controls",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-stepper",
+      "required": true,
+      "el": [
+        "ol"
+      ]
+    },
+    "step": {
+      "selector": ".atlas-stepper__step",
+      "required": true,
+      "el": [
+        "li"
+      ]
+    },
+    "link": {
+      "selector": ".atlas-stepper__link",
+      "required": true,
+      "el": [
+        "a",
+        "button",
+        "span"
+      ]
+    },
+    "marker": {
+      "selector": ".atlas-stepper__marker",
+      "required": true,
+      "el": [
+        "span"
+      ]
+    },
+    "label": {
+      "selector": ".atlas-stepper__label",
+      "required": true,
+      "el": [
+        "span"
+      ]
+    },
+    "hint": {
+      "selector": ".atlas-stepper__hint",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "panels": {
+      "selector": ".atlas-stepper__panels",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "panel": {
+      "selector": ".atlas-stepper__panel",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "current": {
+      "selector": "aria-current=\"step\" or data-state=\"current\": the marker fills with the brand colour and takes its inverse digit, and the label takes primary ink"
+    },
+    "complete": {
+      "selector": "data-state=\"complete\": the marker shows a check in the brand colour and the connector toward the next step takes the brand colour"
+    },
+    "upcoming": {
+      "selector": "the default: an outlined marker with the step number and muted ink"
+    },
+    "wizard": {
+      "selector": "data-variant=\"wizard\" makes each step a button with aria-controls that switches its panel; the panels use hidden"
+    },
+    "disabled": {
+      "selector": "a disabled step button takes the disabled ink and a not-allowed cursor"
+    },
+    "focus": {
+      "selector": "focus-visible on a step button or panel draws the shared focus ring"
+    },
+    "vertical and narrow": {
+      "selector": "data-orientation=\"vertical\" stacks the steps with a side connector; a narrow viewport stacks the horizontal stepper and hides the connectors"
+    }
+  },
+  "a11y": {
+    "role": "region",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter",
+        "action": "Follow link to a completed step"
+      },
+      {
+        "keys": "Tab, Shift+Tab",
+        "action": "In the wizard: move through the step buttons, then into the visible panel"
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "In the wizard: open the panel for the focused step"
+      },
+      {
+        "keys": "Arrow toward inline-end / inline-start",
+        "action": "In the wizard: open the next / previous step"
+      },
+      {
+        "keys": "ArrowDown / ArrowUp",
+        "action": "In a vertical wizard: open the next / previous step"
+      },
+      {
+        "keys": "Home / End",
+        "action": "In the wizard: open the first / last step"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.11",
+      "2.1.1",
+      "2.5.8",
+      "3.3.7",
+      "1.4.3",
+      "2.4.7"
+    ],
+    "minTarget": "24px",
+    "notes": [
+      "Completed steps are links when revisitable",
+      "Each static step has a visually hidden status: \"(completed)\", \"(current step)\"",
+      "In the wizard variant the active li carries aria-current=\"step\", its button carries aria-controls, and inactive panels carry hidden; JS updates aria-current, data-state and the live announcement",
+      "Why this is a stepper and not tabs: a stepper is one ordered workflow with a current step and completed/upcoming states. Tabs are peer views of the same object. Never add role=\"tablist\", role=\"tab\" or aria-selected to a stepper; use tabs for peer views.",
+      "Redundant entry: do not ask again for data already given (3.3.7)"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{value, index, label, panel, step, source, reason}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-stepper-link-bg",
+    "--atlas-component-stepper-link-text",
+    "--atlas-component-stepper-link-text-link",
+    "--atlas-component-stepper-border",
+    "--atlas-component-stepper-accent",
+    "--atlas-component-stepper-accent-text",
+    "--atlas-component-stepper-focus-ring",
+    "--atlas-component-stepper-text-disabled",
+    "--atlas-component-stepper-text-current"
+  ],
+  "ai": {
+    "usageHints": [
+      "aria-current=\"step\" on the active li; data-state is complete, current or upcoming",
+      "Wizard variant: data-variant=\"wizard\" on the ol, buttons with class atlas-stepper__link, id and aria-controls; panels are .atlas-stepper__panel with hidden on inactive ones",
+      "The JS enhancer switches panels on click and arrow keys, updates aria-current and data-state, and announces the step",
+      "Choosing (Which navigation?): Are they moving through steps in order? → Stepper (<ol class=\"atlas-stepper\">)."
+    ],
+    "whenToUse": "Linear multi-step flows, including a wizard that switches its own panels.",
+    "whenNotToUse": "Peer views of the same object (tabs); never role=\"tablist\" on a stepper.",
+    "commonMistakes": [
+      "Hidden state text missing",
+      "Putting role=\"tablist\" on a stepper",
+      "Missing aria-controls or hidden on panels"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<ol class=\"atlas-stepper\" aria-label=\"Application progress\">\n  <li class=\"atlas-stepper__step\" data-state=\"complete\"><a class=\"atlas-stepper__link\" href=\"#s1\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 10.5 3.2 3.2L15 6.8\"/></svg></span><span class=\"atlas-stepper__label\">Details<span class=\"atlas-sr-only\"> (completed)</span></span></a></li>\n  <li class=\"atlas-stepper__step\" data-state=\"current\" aria-current=\"step\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"atlas-stepper__label\">Documents<span class=\"atlas-sr-only\"> (current step)</span></span></span></li>\n  <li class=\"atlas-stepper__step\" data-state=\"upcoming\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"atlas-stepper__label\">Review<span class=\"atlas-sr-only\"> (not started)</span></span></span></li>\n</ol>"
+    }
+  ]
+}

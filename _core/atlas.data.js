@@ -9003,35 +9003,43 @@ window.ATLAS_DATA = {
   "accessibility": [
    {
     "title": "Target: WCAG 2.2 AA",
-    "text": "Every component lists its pattern and, where it has any, its roles and ARIA, plus its keyboard support, its minimum target (or that it has none, and why) and the success criteria it was built against. A component built on a native element carries no role of its own, because the element already has one. Assistive-technology testing is done by the testing team."
+    "text": "Every component lists its pattern and, where it has any, its roles and ARIA, plus its keyboard support, its minimum target (or that it has none, and why) and the success criteria it was built against. A component built on a native element carries no role of its own, because the element already has one. Assistive-technology testing is done by the testing team.",
+    "short": "Every component lists its pattern, keyboard and WCAG criteria."
    },
    {
     "title": "Contrast is checked by the build",
-    "text": "`node _core/build/build.mjs` measures text pairs at 4.5:1 and borders, icons and focus at 3:1 in light and dark, for every brand, and fails if one drops below."
+    "text": "`node _core/build/build.mjs` measures text pairs at 4.5:1 and borders, icons and focus at 3:1 in light and dark, for every brand, and fails if one drops below.",
+    "short": "The build measures contrast and fails below the minimum."
    },
    {
     "title": "Keyboard first",
-    "text": "Everything works with a keyboard. Focus is always visible: a 2px ring in `--atlas-color-border-focus` with a 2px offset. Dialog, alert dialog, drawer (its `<dialog>` form), lightbox, command palette, bottom sheet (its `<dialog>` form) and tour are modal: they keep focus inside and return it to the opener. Popover, tooltip, toggletip, hover card, menu, menubar and context menu are non-modal: focus moves freely, Escape closes them and focus stays on or returns to the trigger, and the popover closes when focus leaves it."
+    "text": "Everything works with a keyboard. Focus is always visible: a 2px ring in `--atlas-color-border-focus` with a 2px offset. Dialog, alert dialog, drawer (its `<dialog>` form), lightbox, command palette, bottom sheet (its `<dialog>` form) and tour are modal: they keep focus inside and return it to the opener. Popover, tooltip, toggletip, hover card, menu, menubar and context menu are non-modal: focus moves freely, Escape closes them and focus stays on or returns to the trigger, and the popover closes when focus leaves it.",
+    "short": "Everything works by keyboard, with a visible focus ring."
    },
    {
     "title": "Targets",
-    "text": "Every component states its pointer target: 24px where it has controls (WCAG 2.5.8), 44px on coarse pointers, `n/a, not interactive` where it has none, and the stated exemption for links inline in text and for native media controls."
+    "text": "Every component states its pointer target: 24px where it has controls (WCAG 2.5.8), 44px on coarse pointers, `n/a, not interactive` where it has none, and the stated exemption for links inline in text and for native media controls.",
+    "short": "Every control states its pointer target; 24px or 44px is the floor."
    },
    {
     "title": "Native first",
-    "text": "Atlas starts from native elements (button, dialog, details, progress, input). ARIA is added only where HTML has no element for the pattern."
+    "text": "Atlas starts from native elements (button, dialog, details, progress, input). ARIA is added only where HTML has no element for the pattern.",
+    "short": "Atlas starts from native elements and adds ARIA only where needed."
    },
    {
     "title": "Motion",
-    "text": "Motion follows the operating system. With reduced motion, durations drop to near zero and looping animations stop."
+    "text": "Motion follows the operating system. With reduced motion, durations drop to near zero and looping animations stop.",
+    "short": "Motion follows the system setting and stops under reduced motion."
    },
    {
     "title": "Status is never colour alone",
-    "text": "Pair every tone with a word or an icon, and announce changes with `Atlas.announce()` or a live region."
+    "text": "Pair every tone with a word or an icon, and announce changes with `Atlas.announce()` or a live region.",
+    "short": "Every status pairs its colour with a word or an icon."
    },
    {
     "title": "Visually hidden text",
-    "text": "`atlas-sr-only` and `atlas-visually-hidden` hide content visually while screen readers still read it. The element becomes visible on keyboard focus, so the same class serves skip links."
+    "text": "`atlas-sr-only` and `atlas-visually-hidden` hide content visually while screen readers still read it. The element becomes visible on keyboard focus, so the same class serves skip links.",
+    "short": "Hides text visually while screen readers still read it."
    }
   ],
   "browsers": {
@@ -9675,12 +9683,14 @@ window.ATLAS_DATA = {
     {
      "id": "scales",
      "title": "Primitive colours",
-     "lead": "The raw palette. Semantic colours point at these; product code uses the semantic tokens."
+     "lead": "The raw palette. Semantic colours point at these; product code uses the semantic tokens.",
+     "summary": "The raw colour palette behind every semantic colour."
     },
     {
      "id": "colors",
      "title": "Semantic colours",
-     "lead": "Built on the primitive colours: each role points at a primitive in light and in dark. Choose by role, never by hue."
+     "lead": "Built on the primitive colours: each role points at a primitive in light and in dark. Choose by role, never by hue.",
+     "summary": "Semantic colour roles for surfaces, text, borders and status."
     },
     {
      "id": "type",
@@ -9695,22 +9705,26 @@ window.ATLAS_DATA = {
        "title": "Display, body-xl and Inter headings",
        "html": "<div class=\"atlas-stack\" data-gap=\"3\">\n  <p class=\"atlas-type-display-2xl\">atlas-type-display-2xl</p>\n  <p class=\"atlas-type-display-xl\">atlas-type-display-xl</p>\n  <p class=\"atlas-type-display\">atlas-type-display</p>\n  <p class=\"atlas-type-display-md\">atlas-type-display-md</p>\n  <p class=\"atlas-type-body-xl\">atlas-type-body-xl</p>\n  <p class=\"atlas-type-h5\">atlas-type-h5 in Inter 600</p>\n  <p class=\"atlas-type-h6\">atlas-type-h6 in Inter 600</p>\n</div>"
       }
-     ]
+     ],
+     "summary": "Type scale, fonts and the text classes that apply them."
     },
     {
      "id": "space",
      "title": "Spacing",
-     "lead": "A 4px grid: `--atlas-density-space-px4` is 4px; half steps use `-5`. In markup, `data-gap` and `data-pad` take the step number."
+     "lead": "A 4px grid: `--atlas-density-space-px4` is 4px; half steps use `-5`. In markup, `data-gap` and `data-pad` take the step number.",
+     "summary": "The 4px spacing grid and the tokens that follow it."
     },
     {
      "id": "density",
      "title": "Density",
-     "lead": "Set `data-density` on `<html>` or any container: control heights, paddings, margins and gaps scale together (0.75 compact, 1 comfortable, 1.25 spacious); type and colour stay the same."
+     "lead": "Set `data-density` on `<html>` or any container: control heights, paddings, margins and gaps scale together (0.75 compact, 1 comfortable, 1.25 spacious); type and colour stay the same.",
+     "summary": "Scales spacing and control heights for compact, comfortable and spacious."
     },
     {
      "id": "radius",
      "title": "Radius",
-     "lead": "Corner size steps only, one token per value; each Use cell names the components it serves."
+     "lead": "Corner size steps only, one token per value; each Use cell names the components it serves.",
+     "summary": "Corner sizes from square to pill, one token per value."
     },
     {
      "id": "borders",
@@ -9729,12 +9743,14 @@ window.ATLAS_DATA = {
        "title": "Focus ring: click the sentence, then press Tab",
        "html": "<p class=\"atlas-type-body-sm atlas-color-secondary\">Click this sentence, then press Tab to move through the controls. Every one shows the same 2px ring with a 2px gap. The ring appears for keyboard focus, not for mouse clicks.</p>\n<div class=\"atlas-cluster\" data-gap=\"4\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Primary</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Secondary</button>\n  <a class=\"atlas-link\" href=\"#fx-focus\">A link</a>\n  <label class=\"atlas-checkbox\"><input class=\"atlas-checkbox__input\" type=\"checkbox\"><span class=\"atlas-checkbox__label\">A checkbox</span></label>\n  <input class=\"atlas-text-field\" aria-label=\"A text field\" placeholder=\"A text field\">\n</div>\n<div class=\"atlas-stack\" data-gap=\"2\" data-align=\"start\" style=\"padding: var(--atlas-density-space-px8)\">\n  <div class=\"atlas-box\" data-pad=\"4\" style=\"outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface)\">What the ring looks like</div>\n  <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-border-emphasis</code>, <code>--atlas-focus-ring-offset</code>, <code>--atlas-color-border-focus</code></span>\n</div>"
       }
-     ]
+     ],
+     "summary": "Border widths and the focus ring, in whole pixels."
     },
     {
      "id": "elevation",
      "title": "Elevation",
-     "lead": "Soft, low shadows; dark theme deepens them. One token per step (0 none to 5 highest); the Use column names the components each step serves."
+     "lead": "Soft, low shadows; dark theme deepens them. One token per step (0 none to 5 highest); the Use column names the components each step serves.",
+     "summary": "Soft shadows from flat to highest, one token per step."
     },
     {
      "id": "layers",
@@ -9749,7 +9765,8 @@ window.ATLAS_DATA = {
        "title": "Why popovers sit above dialogs: open the menu inside the dialog",
        "html": "<button type=\"button\" class=\"atlas-button\" command=\"show-modal\" commandfor=\"fx-dlg\">Open dialog</button>\n<dialog id=\"fx-dlg\" class=\"atlas-dialog\" aria-labelledby=\"fx-dlg-title\">\n  <div class=\"atlas-dialog__header\">\n    <h2 id=\"fx-dlg-title\" class=\"atlas-dialog__title\">Invoice INV-2041</h2>\n    <button type=\"button\" class=\"atlas-dialog__close\" aria-label=\"Close\" command=\"close\" commandfor=\"fx-dlg\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n  </div>\n  <div class=\"atlas-dialog__body\">\n    <p>The menu opens above the dialog because <code>--atlas-layer-toast</code> is higher than <code>--atlas-layer-modal</code>.</p>\n    <button type=\"button\" id=\"fx-mnu-t\" class=\"atlas-button\" data-variant=\"secondary\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"fx-mnu\" popovertarget=\"fx-mnu\">More actions</button>\n    <div id=\"fx-mnu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"fx-mnu-t\">\n      <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\">Download PDF</button>\n      <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\">Send reminder</button>\n      <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-variant=\"danger\">Void invoice</button>\n    </div>\n  </div>\n</dialog>"
       }
-     ]
+     ],
+     "summary": "Stacking order tokens, so overlays sit above the page."
     },
     {
      "id": "motion",
@@ -9788,12 +9805,14 @@ window.ATLAS_DATA = {
        "title": "Reduced motion on this device",
        "html": "<p class=\"atlas-type-body\">Reduced motion on this device: <span class=\"atlas-badge\" data-fx-rm>checking</span>. The animation classes stay still when it is on; the content stays visible either way.</p>\n<script>\n(() => {\n  const el = document.querySelector(\"[data-fx-rm]\"); if (!el) return;\n  const mq = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n  const show = () => {\n    if (!el.isConnected) { mq.removeEventListener(\"change\", show); return; }\n    el.textContent = mq.matches ? \"on\" : \"off\";\n  };\n  show();\n  mq.addEventListener(\"change\", show);\n})();\n</script>"
       }
-     ]
+     ],
+     "summary": "Durations, easing and motion helpers that respect reduced motion."
     },
     {
      "id": "feedback",
      "title": "Haptics and audio",
-     "lead": "Haptic patterns and opt-in audio cues as tokens: `_core/feedback.json` in W3C Design Tokens format (`atlas.feedback/1`). Nothing plays on its own; a product fires a pattern through the platform haptics or sound API, audio stays off until the product enables it, and both respect the device settings."
+     "lead": "Haptic patterns and opt-in audio cues as tokens: `_core/feedback.json` in W3C Design Tokens format (`atlas.feedback/1`). Nothing plays on its own; a product fires a pattern through the platform haptics or sound API, audio stays off until the product enables it, and both respect the device settings.",
+     "summary": "Haptic patterns and opt-in audio cues as tokens."
     },
     {
      "id": "layout",
@@ -9816,7 +9835,8 @@ window.ATLAS_DATA = {
        "title": "Balanced columns for a long list",
        "html": "<ul class=\"atlas-columns\" data-count=\"3\" data-rule role=\"list\">\n  <li>Cork</li><li>Ajman</li><li>Al Ain</li><li>Dublin</li><li>Fujairah</li><li>Ras Al Khaimah</li><li>Sharjah</li><li>Umm Al Quwain</li><li>Doha</li><li>Riyadh</li><li>Jeddah</li><li>Muscat</li><li>Manama</li><li>Greece City</li><li>Dammam</li>\n</ul>"
       }
-     ]
+     ],
+     "summary": "Container widths and breakpoints for page layout."
     },
     {
      "id": "other",
@@ -9835,7 +9855,8 @@ window.ATLAS_DATA = {
        "title": "Opacity",
        "html": "<div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n  <div class=\"atlas-stack\" data-gap=\"2\"><div style=\"block-size: var(--atlas-density-space-px48); border-radius: var(--atlas-radius-control); background: var(--atlas-color-action-primary-bg)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">Full, for comparison</span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div style=\"block-size: var(--atlas-density-space-px48); border-radius: var(--atlas-radius-control); background: var(--atlas-color-action-primary-bg); opacity: var(--atlas-state-disabled)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">disabled · <code>--atlas-state-disabled</code></span></div>\n</div>"
       }
-     ]
+     ],
+     "summary": "Icon, avatar and control sizes, plus disabled opacity."
     }
    ]
   },
@@ -9891,7 +9912,8 @@ window.ATLAS_DATA = {
      "title": "Reduced motion on this device",
      "html": "<p class=\"atlas-type-body\">Reduced motion on this device: <span class=\"atlas-badge\" data-fx-rm>checking</span>. Every effect on this page stops, snaps or stays flat when it is on, and the content stays visible either way.</p>\n<script>\n(() => {\n  const el = document.querySelector(\"[data-fx-rm]\");\n  if (!el) return;\n  const mq = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n  const show = () => {\n    if (!el.isConnected) { mq.removeEventListener(\"change\", show); return; }\n    el.textContent = mq.matches ? \"on\" : \"off\";\n  };\n  show();\n  mq.addEventListener(\"change\", show);\n})();\n</script>"
     }
-   ]
+   ],
+   "summary": "Every motion helper running live on real components."
   },
   "api": [
    {
@@ -11090,7 +11112,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Long descriptive text that most readers skip.",
     "whenNotToUse": "For a list that grows (load-more) or sections that expand one at a time (accordion)."
-   }
+   },
+   "summary": "Opens and closes a long block of text in place, with no script."
   },
   {
    "name": "load-more",
@@ -11205,7 +11228,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Long lists where the count is unknown up front.",
     "whenNotToUse": "When the reader needs to jump to a page (pagination) or the list is short."
-   }
+   },
+   "summary": "Loads the next page of a list and says how many items remain."
   },
   {
    "name": "datetime",
@@ -11365,7 +11389,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "A moment that needs a date and a time together: pickup, appointment, cutoff.",
     "whenNotToUse": "When only a date (date-picker) or only a time (time-picker) is needed."
-   }
+   },
+   "summary": "A labelled date and time pair with the time zone written in words."
   },
   {
    "name": "count",
@@ -11480,7 +11505,8 @@ window.ATLAS_DATA = {
    },
    "sizes": [
     "lg"
-   ]
+   ],
+   "summary": "A small number badge for a count on its own or on a control."
   },
   {
    "name": "footer",
@@ -11609,7 +11635,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Close a page with secondary navigation and legal text.",
     "whenNotToUse": "For actions after a form (button-group) or site navigation (navbar)."
-   }
+   },
+   "summary": "Page footer with a row of links and an optional legal line."
   },
   {
    "name": "coachmark",
@@ -11752,7 +11779,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Teach one control the first time it matters.",
     "whenNotToUse": "For a hover hint (tooltip) or a multi-step walkthrough (tour)."
-   }
+   },
+   "summary": "A short anchored tip that points at one control."
   },
   {
    "name": "captcha",
@@ -11923,7 +11951,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Before an action that must not be automated: sign-up, password reset, payment.",
     "whenNotToUse": "As a substitute for server-side rate limiting."
-   }
+   },
+   "summary": "A slot for a provider's challenge, with refresh and a status line."
   },
   {
    "name": "affix",
@@ -12054,7 +12083,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "When a unit or prefix is fixed and would otherwise be retyped.",
     "whenNotToUse": "For an editable prefix (two fields) or a button inside the field (icon-button)."
-   }
+   },
+   "summary": "A fixed prefix or suffix beside an input, such as a currency symbol."
   },
   {
    "name": "button",
@@ -12350,7 +12380,8 @@ window.ATLAS_DATA = {
      "Omitting type inside a form submits it",
      "Using disabled for loading loses focus"
     ]
-   }
+   },
+   "summary": "Triggers an action, with primary, secondary, ghost and danger looks."
   },
   {
    "name": "button-group",
@@ -12504,7 +12535,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Related actions side by side.",
     "whenNotToUse": "Single choice among options (segmented-control)."
-   }
+   },
+   "summary": "Joins related buttons into one control or a row of actions."
   },
   {
    "name": "calendar",
@@ -12785,7 +12817,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-quote-leading"
-   ]
+   ],
+   "summary": "A month grid for picking a single date, with keyboard support."
   },
   {
    "name": "checkbox",
@@ -12999,7 +13032,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "A native checkbox with a check or dash, in three sizes."
   },
   {
    "name": "color-picker",
@@ -13302,7 +13336,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
     "--atlas-typography-label-medium-tracking"
-   ]
+   ],
+   "summary": "Picks a colour with hue, opacity, hex and preset swatches."
   },
   {
    "name": "combobox",
@@ -13647,7 +13682,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "A text input that filters a list, single or multiple choice."
   },
   {
    "name": "copy-button",
@@ -13785,7 +13821,7 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Text button and icon button",
-     "html": "<div class=\"atlas-stack\" data-gap=\"5\">\n  <div class=\"atlas-field\">\n    <span class=\"atlas-field__label\" id=\"cb-key-label\">API key</span>\n    <div class=\"atlas-cluster\" data-gap=\"2\">\n      <code id=\"cb-key\" aria-labelledby=\"cb-key-label\">ak_live_51Hx7Q2eZvKYlo2C</code>\n      <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\"\n              data-atlas-copy-button data-atlas-copy-target=\"#cb-key\" aria-label=\"Copy API key\"></button>\n    </div>\n  </div>\n  <div>\n    <button type=\"button\" class=\"atlas-button atlas-copy-button\" data-variant=\"secondary\"\n            data-atlas-copy-button data-atlas-copy-text=\"REF-2041-8842\">Copy Account</button>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-stack\" data-gap=\"5\">\n  <div class=\"atlas-field\">\n    <span class=\"atlas-field__label\" id=\"cb-key-label\">API key</span>\n    <div class=\"atlas-cluster\" data-gap=\"2\">\n      <code id=\"cb-key\" aria-labelledby=\"cb-key-label\">example-key-1234</code>\n      <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\"\n              data-atlas-copy-button data-atlas-copy-target=\"#cb-key\" aria-label=\"Copy API key\"></button>\n    </div>\n  </div>\n  <div>\n    <button type=\"button\" class=\"atlas-button atlas-copy-button\" data-variant=\"secondary\"\n            data-atlas-copy-button data-atlas-copy-text=\"REF-2041-8842\">Copy Account</button>\n  </div>\n</div>"
     },
     {
      "title": "Primary with a literal value",
@@ -13797,7 +13833,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Sizes",
-     "html": "<p class=\"atlas-field__hint\">The copy button takes the size of the button or icon button it sits on: data-size sm, medium (default) and lg.</p>\n<div class=\"atlas-cluster\" data-gap=\"3\">\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-size=\"sm\" data-atlas-copy-button data-atlas-copy-text=\"ak_live_51Hx7Q2eZvKYlo2C\" aria-label=\"Copy API key (small)\"></button>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-text=\"ak_live_51Hx7Q2eZvKYlo2C\" aria-label=\"Copy API key\"></button>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-size=\"lg\" data-atlas-copy-button data-atlas-copy-text=\"ak_live_51Hx7Q2eZvKYlo2C\" aria-label=\"Copy API key (large)\"></button>\n</div>"
+     "html": "<p class=\"atlas-field__hint\">The copy button takes the size of the button or icon button it sits on: data-size sm, medium (default) and lg.</p>\n<div class=\"atlas-cluster\" data-gap=\"3\">\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-size=\"sm\" data-atlas-copy-button data-atlas-copy-text=\"example-key-1234\" aria-label=\"Copy API key (small)\"></button>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-text=\"example-key-1234\" aria-label=\"Copy API key\"></button>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-size=\"lg\" data-atlas-copy-button data-atlas-copy-text=\"example-key-1234\" aria-label=\"Copy API key (large)\"></button>\n</div>"
     }
    ],
    "doDont": {
@@ -13847,7 +13883,8 @@ window.ATLAS_DATA = {
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-size-icon-sm"
-   ]
+   ],
+   "summary": "Copies text to the clipboard and confirms with a short message."
   },
   {
    "name": "date-picker",
@@ -14159,7 +14196,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "A date field that opens a calendar dialog."
   },
   {
    "name": "date-range",
@@ -14417,7 +14455,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size"
-   ]
+   ],
+   "summary": "Picks a start and end date on an inline range calendar."
   },
   {
    "name": "error-summary",
@@ -14586,7 +14625,8 @@ window.ATLAS_DATA = {
     "none": [
      "one look: a titled list of links, one per field in error"
     ]
-   }
+   },
+   "summary": "Lists every form error at the top, each linking to its field."
   },
   {
    "name": "fab",
@@ -14839,7 +14879,8 @@ window.ATLAS_DATA = {
    "sizes": [
     "sm",
     "lg"
-   ]
+   ],
+   "summary": "The one floating action button for the main action on a screen."
   },
   {
    "name": "field",
@@ -15100,7 +15141,8 @@ window.ATLAS_DATA = {
      "start",
      "floating"
     ]
-   }
+   },
+   "summary": "Wraps a label, hint, control, error and counter into one field."
   },
   {
    "name": "file-upload",
@@ -15435,7 +15477,8 @@ window.ATLAS_DATA = {
     "none": [
      "one look for the chooser: a drop zone over the native file input; multiple and accept change what it takes, not how it looks"
     ]
-   }
+   },
+   "summary": "Lets people choose or drop files, with validation and progress."
   },
   {
    "name": "filter-bar",
@@ -15687,7 +15730,8 @@ window.ATLAS_DATA = {
     "--atlas-size-target-min",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
-   ]
+   ],
+   "summary": "Shows the filters in use, each removable, plus Clear all."
   },
   {
    "name": "icon-button",
@@ -15969,7 +16013,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Missing aria-label"
     ]
-   }
+   },
+   "summary": "An icon-only button for one action on a compact control."
   },
   {
    "name": "inline-edit",
@@ -16297,7 +16342,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size"
-   ]
+   ],
+   "summary": "Turns text into an input in place, then saves it."
   },
   {
    "name": "listbox",
@@ -16560,7 +16606,8 @@ window.ATLAS_DATA = {
      "vertical (default)",
      "horizontal"
     ]
-   }
+   },
+   "summary": "A list for choosing one or more options from a fixed set."
   },
   {
    "name": "masked-input",
@@ -16762,7 +16809,8 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-component-masked-input-control-text",
     "--atlas-typography-code-base-family"
-   ]
+   ],
+   "summary": "An input that formats a phone, date, card or ID as you type."
   },
   {
    "name": "number-field",
@@ -17001,7 +17049,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Quantities and amounts.",
     "whenNotToUse": "Codes, account numbers."
-   }
+   },
+   "summary": "A number input with optional steppers and big page steps."
   },
   {
    "name": "password-field",
@@ -17235,7 +17284,8 @@ window.ATLAS_DATA = {
     "properties": [],
     "methods": [],
     "cssHooks": []
-   }
+   },
+   "summary": "A password input with a show or hide toggle."
   },
   {
    "name": "pin-input",
@@ -17511,7 +17561,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "OTP and verification codes.",
     "whenNotToUse": "Passwords."
-   }
+   },
+   "summary": "A one-time code or PIN entry."
   },
   {
    "name": "passkey-button",
@@ -17736,7 +17787,8 @@ window.ATLAS_DATA = {
      "data-atlas-label-action names the button the script creates; an authored button keeps its own text.",
      "Add the fallback paragraph to the markup so the no-JavaScript case still shows it."
     ]
-   }
+   },
+   "summary": "Signs in with a passkey and falls back where it is unsupported."
   },
   {
    "name": "radio-group",
@@ -17939,7 +17991,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Choose one of 2 to 7.",
     "whenNotToUse": "Multiple choice (checkbox)."
-   }
+   },
+   "summary": "A set of radio options where only one can be chosen."
   },
   {
    "name": "range-slider",
@@ -18265,7 +18318,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
     "--atlas-typography-label-medium-tracking"
-   ]
+   ],
+   "summary": "Slides one or two handles along a track to pick a range."
   },
   {
    "name": "rating",
@@ -18532,7 +18586,8 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-xl",
     "--atlas-size-tap-target",
     "--atlas-size-target-min"
-   ]
+   ],
+   "summary": "A star rating that works as a radio group in forms."
   },
   {
    "name": "search-field",
@@ -18808,7 +18863,8 @@ window.ATLAS_DATA = {
      "aria-busy",
      "data-atlas-label-clear"
     ]
-   }
+   },
+   "summary": "A search form with an icon, input and clear button."
   },
   {
    "name": "segmented-control",
@@ -19037,7 +19093,8 @@ window.ATLAS_DATA = {
      "aria-label",
      "aria-labelledby"
     ]
-   }
+   },
+   "summary": "Chooses one option from a short set of joined segments."
   },
   {
    "name": "select",
@@ -19330,7 +19387,8 @@ window.ATLAS_DATA = {
      "aria-invalid",
      "aria-busy"
     ]
-   }
+   },
+   "summary": "A native dropdown for picking one option from a list."
   },
   {
    "name": "slider",
@@ -19597,7 +19655,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "A range slider with a filled track and optional value output."
   },
   {
    "name": "split-button",
@@ -19807,7 +19866,8 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
     "--atlas-size-target-min"
-   ]
+   ],
+   "summary": "A main action with a joined menu of related actions."
   },
   {
    "name": "switch",
@@ -20032,7 +20092,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Instant settings.",
     "whenNotToUse": "Form values submitted later."
-   }
+   },
+   "summary": "An on or off setting that takes effect immediately."
   },
   {
    "name": "tag-input",
@@ -20388,7 +20449,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-large-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
-   ]
+   ],
+   "summary": "An input that turns entries into removable tags."
   },
   {
    "name": "text-field",
@@ -20646,7 +20708,8 @@ window.ATLAS_DATA = {
      "aria-invalid",
      "aria-busy"
     ]
-   }
+   },
+   "summary": "A single-line input for text, email, phone, URL and dates."
   },
   {
    "name": "textarea",
@@ -20905,7 +20968,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "Comments, descriptions.",
     "whenNotToUse": "Single-line input."
-   }
+   },
+   "summary": "A multi-line text input with optional growth and a counter."
   },
   {
    "name": "time-picker",
@@ -21227,7 +21291,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-large-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
-   ]
+   ],
+   "summary": "A time field that opens a list of times."
   },
   {
    "name": "toggle-button",
@@ -21443,7 +21508,8 @@ window.ATLAS_DATA = {
      "Omitting type inside a form submits it",
      "Using a toggle for a one-of-many choice"
     ]
-   }
+   },
+   "summary": "A button that stays on or off when pressed."
   },
   {
    "name": "transfer-list",
@@ -21774,7 +21840,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size"
-   ]
+   ],
+   "summary": "Moves items between two lists with add and remove buttons."
   },
   {
    "name": "accordion",
@@ -21959,7 +22026,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Removing the summary marker without a replacement"
     ]
-   }
+   },
+   "summary": "A stack of sections that expand and collapse."
   },
   {
    "name": "alert",
@@ -22199,7 +22267,8 @@ window.ATLAS_DATA = {
      "Colour-only tone",
      "role=alert on static content"
     ]
-   }
+   },
+   "summary": "An inline message with a tone, icon and short text."
   },
   {
    "name": "alert-dialog",
@@ -22425,7 +22494,8 @@ window.ATLAS_DATA = {
      "Missing description",
      "Generic OK/Cancel labels"
     ]
-   }
+   },
+   "summary": "A modal confirmation that interrupts before a risky action."
   },
   {
    "name": "banner",
@@ -22640,7 +22710,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "role=banner"
     ]
-   }
+   },
+   "summary": "A page-level notice that stays visible across a page or section."
   },
   {
    "name": "bottom-navigation",
@@ -22873,7 +22944,8 @@ window.ATLAS_DATA = {
      "Missing aria-label on nav",
      "Badge number with no hidden text"
     ]
-   }
+   },
+   "summary": "A bottom bar of three to five main destinations on small screens."
   },
   {
    "name": "bottom-sheet",
@@ -23153,7 +23225,8 @@ window.ATLAS_DATA = {
    "sizes": [
     "sm",
     "lg"
-   ]
+   ],
+   "summary": "A panel that rises from the bottom, modal or non-modal."
   },
   {
    "name": "breadcrumb",
@@ -23312,7 +23385,8 @@ window.ATLAS_DATA = {
      "Missing aria-current on the last item",
      "No aria-label on the nav"
     ]
-   }
+   },
+   "summary": "Shows where the current page sits in the site hierarchy."
   },
   {
    "name": "command-palette",
@@ -23686,7 +23760,8 @@ window.ATLAS_DATA = {
    "sizes": [
     "sm",
     "lg"
-   ]
+   ],
+   "summary": "A dialog that searches commands and pages from the keyboard."
   },
   {
    "name": "context-menu",
@@ -23920,7 +23995,8 @@ window.ATLAS_DATA = {
     "none": [
      "one look: the menu surface, opened at the pointer, at the focused element or by a long press"
     ]
-   }
+   },
+   "summary": "A menu opened at the pointer or from the keyboard."
   },
   {
    "name": "dialog",
@@ -24176,7 +24252,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "A modal window that keeps focus inside until it closes."
   },
   {
    "name": "disclosure",
@@ -24335,7 +24412,8 @@ window.ATLAS_DATA = {
      "Changing the label to \"Show less\"",
      "Not keeping aria-expanded in step"
     ]
-   }
+   },
+   "summary": "Shows and hides one section with a single control."
   },
   {
    "name": "drawer",
@@ -24553,7 +24631,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "A panel that slides in from the side or bottom."
   },
   {
    "name": "hover-card",
@@ -24773,7 +24852,8 @@ window.ATLAS_DATA = {
    "sizes": [
     "sm",
     "lg"
-   ]
+   ],
+   "summary": "A short preview that opens on hover or keyboard focus."
   },
   {
    "name": "lightbox",
@@ -25066,7 +25146,8 @@ window.ATLAS_DATA = {
     "none": [
      "one look: a full-screen dialog with the image, its caption and the controls"
     ]
-   }
+   },
+   "summary": "A full-screen image viewer with zoom and previous or next."
   },
   {
    "name": "link",
@@ -25214,7 +25295,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Links without href"
     ]
-   }
+   },
+   "summary": "A text link with a clear underline and focus state."
   },
   {
    "name": "menu",
@@ -25478,7 +25560,8 @@ window.ATLAS_DATA = {
      "role=menu for a nav list",
      "Submenu placed outside parent menu"
     ]
-   }
+   },
+   "summary": "A button that opens a list of actions."
   },
   {
    "name": "menubar",
@@ -25725,7 +25808,8 @@ window.ATLAS_DATA = {
    "sizes": [
     "sm",
     "lg"
-   ]
+   ],
+   "summary": "A horizontal menu bar of application commands."
   },
   {
    "name": "meter",
@@ -25967,7 +26051,8 @@ window.ATLAS_DATA = {
     "--atlas-radius-pill",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
-   ]
+   ],
+   "summary": "Shows a measurement within a known range."
   },
   {
    "name": "navbar",
@@ -26330,7 +26415,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "ARIA menu roles on navigation"
     ]
-   }
+   },
+   "summary": "The site header with navigation, submenus and a mobile drawer."
   },
   {
    "name": "navigation-rail",
@@ -26615,7 +26701,8 @@ window.ATLAS_DATA = {
      "More than seven items",
      "Badge count without hidden text"
     ]
-   }
+   },
+   "summary": "A vertical rail of main destinations for compact screens."
   },
   {
    "name": "pagination",
@@ -26777,7 +26864,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Unlabelled arrow links"
     ]
-   }
+   },
+   "summary": "Moves between pages of results, marking the current page."
   },
   {
    "name": "popover",
@@ -26970,7 +27058,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "popover=\"manual\" without a close path"
     ]
-   }
+   },
+   "summary": "An anchored panel that closes on outside click or Escape."
   },
   {
    "name": "progress",
@@ -27152,7 +27241,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "A progress bar for determinate or indeterminate work."
   },
   {
    "name": "progress-circle",
@@ -27378,7 +27468,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-large-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
-   ]
+   ],
+   "summary": "A circular progress ring with the value in the middle."
   },
   {
    "name": "sidenav",
@@ -27581,7 +27672,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Icon-only items without text"
     ]
-   }
+   },
+   "summary": "A side navigation list, with groups that can collapse."
   },
   {
    "name": "skeleton",
@@ -27710,7 +27802,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Forgetting aria-hidden on blocks"
     ]
-   }
+   },
+   "summary": "Placeholder blocks that hold the layout while content loads."
   },
   {
    "name": "skip-link",
@@ -27819,7 +27912,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Target without tabindex=-1"
     ]
-   }
+   },
+   "summary": "Jumps past navigation to the main content for keyboard users."
   },
   {
    "name": "spinner",
@@ -27942,7 +28036,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "A small loading indicator with hidden text for screen readers."
   },
   {
    "name": "stepper",
@@ -28200,7 +28295,8 @@ window.ATLAS_DATA = {
      "Putting role=\"tablist\" on a stepper",
      "Missing aria-controls or hidden on panels"
     ]
-   }
+   },
+   "summary": "Shows the steps of a wizard and the current step."
   },
   {
    "name": "tabs",
@@ -28434,7 +28530,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "Switches between related panels, one visible at a time."
   },
   {
    "name": "toast",
@@ -28696,7 +28793,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Adding role=alert as well as calling toast()"
     ]
-   }
+   },
+   "summary": "A short status message that disappears on its own."
   },
   {
    "name": "toc",
@@ -28929,7 +29027,8 @@ window.ATLAS_DATA = {
    },
    "sizes": [
     "lg"
-   ]
+   ],
+   "summary": "On this page links that highlight the section in view."
   },
   {
    "name": "toggletip",
@@ -29101,7 +29200,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Generic aria-label \"Info\""
     ]
-   }
+   },
+   "summary": "An info button that opens a short note on click."
   },
   {
    "name": "toolbar",
@@ -29286,7 +29386,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Two Tab stops per toolbar"
     ]
-   }
+   },
+   "summary": "A row of related controls with one tab stop and arrow keys."
   },
   {
    "name": "tooltip",
@@ -29457,7 +29558,8 @@ window.ATLAS_DATA = {
      "Using title attribute",
      "Using disabled on the trigger"
     ]
-   }
+   },
+   "summary": "A short hint shown when hovering or focusing a control."
   },
   {
    "name": "tour",
@@ -29755,7 +29857,8 @@ window.ATLAS_DATA = {
      "center",
      "end"
     ]
-   }
+   },
+   "summary": "Walks through a product in anchored steps with a spotlight."
   },
   {
    "name": "tree-view",
@@ -29971,7 +30074,8 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "aria-expanded on leaves"
     ]
-   }
+   },
+   "summary": "A nested tree for browsing and choosing one item."
   },
   {
    "name": "avatar",
@@ -30129,7 +30233,8 @@ window.ATLAS_DATA = {
      "name": "group",
      "how": "in a group the avatars overlap by 4px and each takes a surface ring; the overflow count sits on the sunken fill with its own ring"
     }
-   ]
+   ],
+   "summary": "Shows a person or entity as a photo or initials."
   },
   {
    "name": "avatar-group",
@@ -30311,7 +30416,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-large-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
-   ]
+   ],
+   "summary": "An overlapping row of avatars with an optional overflow count."
   },
   {
    "name": "badge",
@@ -30498,7 +30604,8 @@ window.ATLAS_DATA = {
      "title": "Ghost variant across tones",
      "html": "<div class=\"atlas-cluster\" data-gap=\"2\">\n  <span class=\"atlas-badge\" data-variant=\"ghost\">Neutral</span>\n  <span class=\"atlas-badge\" data-variant=\"ghost\" data-tone=\"brand\">Brand</span>\n  <span class=\"atlas-badge\" data-variant=\"ghost\" data-tone=\"info\">In review</span>\n  <span class=\"atlas-badge\" data-variant=\"ghost\" data-tone=\"success\">Paid</span>\n  <span class=\"atlas-badge\" data-variant=\"ghost\" data-tone=\"warning\">Expiring</span>\n  <span class=\"atlas-badge\" data-variant=\"ghost\" data-tone=\"danger\">Blocked</span>\n</div>"
     }
-   ]
+   ],
+   "summary": "A small label for a status or count."
   },
   {
    "name": "card",
@@ -30744,7 +30851,8 @@ window.ATLAS_DATA = {
      "name": "focus-visible",
      "how": "focus on the stretched control draws the focus ring on the card; the control itself keeps a transparent outline"
     }
-   ]
+   ],
+   "summary": "Groups related content with at most one main action."
   },
   {
    "name": "carousel",
@@ -30941,7 +31049,8 @@ window.ATLAS_DATA = {
     "cssHooks": [
      "--atlas-carousel-slide-size"
     ]
-   }
+   },
+   "summary": "A swipeable row of slides with previous and next controls."
   },
   {
    "name": "chart-frame",
@@ -31234,7 +31343,8 @@ window.ATLAS_DATA = {
    ],
    "sizes": [
     "sm"
-   ]
+   ],
+   "summary": "Frames an SVG chart with a legend and a data table fallback."
   },
   {
    "name": "code-block",
@@ -31439,7 +31549,8 @@ window.ATLAS_DATA = {
      "title": "Inline code and a highlighted line across every syntax role",
      "html": "<p class=\"atlas-type-body\">Read a token inline with <code class=\"atlas-code-inline atlas-code-keyword\">--atlas-color-code-keyword</code> and a value with <code class=\"atlas-code-inline atlas-code-string\">\"Save\"</code>; the highlighted line uses <code class=\"atlas-code-inline atlas-code-constant\">color.code.line-highlight</code>.</p>\n  <figure class=\"atlas-code-block\">\n    <figcaption class=\"atlas-code-block__header\">\n      <span class=\"atlas-code-block__lang\">CSS</span>\n      <span class=\"atlas-code-block__tools\"><span class=\"atlas-code-block__status\" aria-hidden=\"true\"></span>\n      <button type=\"button\" class=\"atlas-code-block__copy\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" stroke-width=\"1.5\"><rect x=\"5\" y=\"5\" width=\"8\" height=\"8\" rx=\"1\"/><path d=\"M3 11V4a4 4 0 011-1h7\"/></svg><span>Copy code</span></button></span>\n    </figcaption>\n    <pre class=\"atlas-code-block__pre\" tabindex=\"0\" aria-label=\"CSS syntax-highlighted code sample with every syntax role\" dir=\"ltr\"><code><span class=\"atlas-code-line\" data-highlight><span class=\"atlas-code-comment\">/* Every syntax role: comment, punctuation, keyword, variable, function, constant, type, number and string */</span></span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-keyword\">.atlas-button</span><span class=\"atlas-code-punctuation\"> {</span></span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">  </span><span class=\"atlas-code-variable\">--atlas-component-button-primary-bg</span><span class=\"atlas-code-punctuation\">:</span> <span class=\"atlas-code-function\">var</span>(<span class=\"atlas-code-constant\">--atlas-color-action-primary-bg</span>);</span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">  </span><span class=\"atlas-code-type\">border-radius</span><span class=\"atlas-code-punctuation\">:</span> <span class=\"atlas-code-number\">8px</span>;</span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">  </span><span class=\"atlas-code-variable\">content</span><span class=\"atlas-code-punctuation\">:</span> <span class=\"atlas-code-string\">\"Save\"</span>;</span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">}</span></span></code></pre>\n  </figure>"
     }
-   ]
+   ],
+   "summary": "Shows preformatted code with a language label and copy button."
   },
   {
    "name": "data-grid",
@@ -31762,7 +31873,8 @@ window.ATLAS_DATA = {
      "title": "Scroll region with sticky header, manual (server-side) sort and a preselected row",
      "html": "<atlas-data-grid selectable=\"multiple\" sort=\"manual\" data-height page-size=\"12\">\n    <table aria-label=\"People directory (sorted by the server)\">\n      <thead><tr>\n        <th scope=\"col\" class=\"atlas-data-grid__select-cell\" data-atlas-width=\"3.5\"><input type=\"checkbox\" aria-label=\"Select all rows\"><span class=\"atlas-sr-only\">Select</span></th>\n        <th scope=\"col\" data-atlas-sortable data-atlas-key=\"name\" data-atlas-width=\"14\" aria-sort=\"ascending\">Name</th>\n        <th scope=\"col\" data-atlas-sortable data-atlas-key=\"role\" data-atlas-width=\"16\">Role</th>\n        <th scope=\"col\" data-atlas-sortable data-atlas-key=\"department\" data-atlas-width=\"12\">Department</th>\n        <th scope=\"col\" data-atlas-sortable data-atlas-key=\"seats\" data-align=\"end\" data-atlas-width=\"8\">Seats</th>\n        <th scope=\"col\" data-atlas-width=\"10\">Status</th>\n        <th scope=\"col\" data-atlas-width=\"11\">Last active</th>\n      </tr></thead>\n      <tbody>\n        <tr data-atlas-id=\"u01\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Ada Lovelace\"></td><th scope=\"row\"><bdi>Ada Lovelace</bdi></th><td>Staff engineer</td><td>Platform</td><td data-align=\"end\">12</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-08\"><bdi>08/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u03\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Alan Turing\"></td><th scope=\"row\"><bdi>Alan Turing</bdi></th><td>Data analyst</td><td>Risk</td><td data-align=\"end\">7</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-07\"><bdi>07/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u23\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Anita Borg\"></td><th scope=\"row\"><bdi>Anita Borg</bdi></th><td>Engineering director</td><td>Platform</td><td data-align=\"end\">52</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u14\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Annie Easley\"></td><th scope=\"row\"><bdi>Annie Easley</bdi></th><td>QA lead</td><td>Quality</td><td data-align=\"end\">20</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u10\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Barbara Liskov\"></td><th scope=\"row\"><bdi>Barbara Liskov</bdi></th><td>Security engineer</td><td>Security</td><td data-align=\"end\">27</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-04\"><bdi>04/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u06\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Dennis Ritchie\"></td><th scope=\"row\"><bdi>Dennis Ritchie</bdi></th><td>Site reliability engineer</td><td>Platform</td><td data-align=\"end\">9</td><td><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Invited</span></td><td><time datetime=\"2026-11-29\"><bdi>29/Nov/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u11\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Donald Knuth\"></td><th scope=\"row\"><bdi>Donald Knuth</bdi></th><td>Staff engineer</td><td>Payments</td><td data-align=\"end\">11</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-02\"><bdi>02/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u08\" aria-selected=\"true\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Fatima Al-Mansoori\" checked></td><th scope=\"row\"><bdi>Fatima Al-Mansoori</bdi></th><td>Product designer</td><td>Design</td><td data-align=\"end\">18</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u02\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Grace Hopper\"></td><th scope=\"row\"><bdi>Grace Hopper</bdi></th><td>Engineering manager</td><td>Platform</td><td data-align=\"end\">48</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u17\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Guido van Rossum\"></td><th scope=\"row\"><bdi>Guido van Rossum</bdi></th><td>Developer advocate</td><td>Docs</td><td data-align=\"end\">10</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-03\"><bdi>03/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u12\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Hedy Lamarr\"></td><th scope=\"row\"><bdi>Hedy Lamarr</bdi></th><td>Mobile engineer</td><td>Mobile</td><td data-align=\"end\">14</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-08\"><bdi>08/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u04\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Katherine Johnson\"></td><th scope=\"row\"><bdi>Katherine Johnson</bdi></th><td>Principal analyst</td><td>Risk</td><td data-align=\"end\">15</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-05\"><bdi>05/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u19\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Ken Thompson\"></td><th scope=\"row\"><bdi>Ken Thompson</bdi></th><td>Staff engineer</td><td>Platform</td><td data-align=\"end\">16</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-07\"><bdi>07/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u20\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Lina Haddad\"></td><th scope=\"row\"><bdi>Lina Haddad</bdi></th><td>Business analyst</td><td>Payments</td><td data-align=\"end\">25</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-08\"><bdi>08/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u13\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Linus Torvalds\"></td><th scope=\"row\"><bdi>Linus Torvalds</bdi></th><td>Release manager</td><td>Infrastructure</td><td data-align=\"end\">36</td><td><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Invited</span></td><td><time datetime=\"2026-12-01\"><bdi>01/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u05\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Margaret Hamilton\"></td><th scope=\"row\"><bdi>Margaret Hamilton</bdi></th><td>Software architect</td><td>Payments</td><td data-align=\"end\">31</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u18\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Mary Allen Wilkes\"></td><th scope=\"row\"><bdi>Mary Allen Wilkes</bdi></th><td>Research engineer</td><td>Risk</td><td data-align=\"end\">4</td><td><span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Suspended</span></td><td><time datetime=\"2026-09-18\"><bdi>18/Sep/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u24\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Omar Khayyam\"></td><th scope=\"row\"><bdi>Omar Khayyam</bdi></th><td>Data scientist</td><td>Risk</td><td data-align=\"end\">13</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-06\"><bdi>06/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u07\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Radia Perlman\"></td><th scope=\"row\"><bdi>Radia Perlman</bdi></th><td>Network engineer</td><td>Infrastructure</td><td data-align=\"end\">22</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-06\"><bdi>06/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u21\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Shafi Goldwasser\"></td><th scope=\"row\"><bdi>Shafi Goldwasser</bdi></th><td>Cryptography lead</td><td>Security</td><td data-align=\"end\">8</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-05\"><bdi>05/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u16\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Sophie Wilson\"></td><th scope=\"row\"><bdi>Sophie Wilson</bdi></th><td>Hardware engineer</td><td>Infrastructure</td><td data-align=\"end\">6</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-11-30\"><bdi>30/Nov/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u09\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Tim Berners-Lee\"></td><th scope=\"row\"><bdi>Tim Berners-Lee</bdi></th><td>Technical writer</td><td>Docs</td><td data-align=\"end\">5</td><td><span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Suspended</span></td><td><time datetime=\"2026-10-14\"><bdi>14/Oct/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u22\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Vint Cerf\"></td><th scope=\"row\"><bdi>Vint Cerf</bdi></th><td>Partnerships</td><td>Support</td><td data-align=\"end\">41</td><td><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Invited</span></td><td><time datetime=\"2026-12-02\"><bdi>02/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u15\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Yusuf Al-Hashimi\"></td><th scope=\"row\"><bdi>Yusuf Al-Hashimi</bdi></th><td>Support lead</td><td>Support</td><td data-align=\"end\">63</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n      </tbody>\n    </table>\n  </atlas-data-grid>"
     }
-   ]
+   ],
+   "summary": "A data table that sorts, selects, edits and resizes columns."
   },
   {
    "name": "description-list",
@@ -31908,7 +32020,8 @@ window.ATLAS_DATA = {
      "name": "divided",
      "how": "data-divided draws a rule under every group except the last spacing"
     }
-   ]
+   ],
+   "summary": "Pairs terms with their descriptions."
   },
   {
    "name": "divider",
@@ -32041,7 +32154,8 @@ window.ATLAS_DATA = {
      "name": "vertical",
      "how": "aria-orientation=\"vertical\" turns the rule upright and stretches it to the line height of its row"
     }
-   ]
+   ],
+   "summary": "A line that separates content horizontally or vertically."
   },
   {
    "name": "empty-state",
@@ -32202,7 +32316,8 @@ window.ATLAS_DATA = {
    "sizes": [
     "sm",
     "lg"
-   ]
+   ],
+   "summary": "Explains a blank area and offers one next action."
   },
   {
    "name": "figure",
@@ -32337,7 +32452,8 @@ window.ATLAS_DATA = {
      "name": "bordered",
      "how": "data-bordered draws the frame outline around the media box"
     }
-   ]
+   ],
+   "summary": "An image with a caption and a fixed aspect ratio."
   },
   {
    "name": "kbd",
@@ -32530,7 +32646,8 @@ window.ATLAS_DATA = {
    "sizes": [
     "sm",
     "lg"
-   ]
+   ],
+   "summary": "Shows a keyboard key or shortcut in running text."
   },
   {
    "name": "layout",
@@ -32881,7 +32998,8 @@ window.ATLAS_DATA = {
     "xl",
     "2xl",
     "prose"
-   ]
+   ],
+   "summary": "Container widths and breakpoints for page layout."
   },
   {
    "name": "list",
@@ -33092,7 +33210,8 @@ window.ATLAS_DATA = {
      "title": "Long titles wrap and never push the trailing value out",
      "html": "<ul class=\"atlas-list\" role=\"list\" data-variant=\"bordered\">\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Annual maintenance agreement for the Gulf Horizon Real Estate head office and all regional service locations</span><span class=\"atlas-list__meta\">Contract GH-2026-00418, renewal pending legal review</span></span><span class=\"atlas-list__end\"><bdi>56,200.00</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Supercalifragilisticexpialidocious_account_reconciliation_report_final_v2_approved.pdf</span><span class=\"atlas-list__meta\">Uploaded by Priya Nair</span></span><span class=\"atlas-list__end\"><bdi>2.4 MB</bdi></span></li>\n  </ul>"
     }
-   ]
+   ],
+   "summary": "A plain, divided or bordered list of items."
   },
   {
    "name": "media",
@@ -33287,7 +33406,8 @@ window.ATLAS_DATA = {
      "title": "Image map with focusable areas",
      "html": "<figure class=\"atlas-media\">\n  <div class=\"atlas-media__frame\">\n    <img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22160%22%20height%3D%22180%22%20fill%3D%22%23f7f8f8%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%220%22%20width%3D%22160%22%20height%3D%22180%22%20fill%3D%22%231e2f47%22%2F%3E%3Ctext%20x%3D%2280%22%20y%3D%2295%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%231e2f47%22%3EPayments%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%2295%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23ffffff%22%3ECards%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Payments and cards shortcuts\" usemap=\"#media-map\" width=\"320\" height=\"180\">\n    <map name=\"media-map\">\n      <area shape=\"rect\" coords=\"0,0,160,180\" href=\"#payments\" alt=\"Payments\">\n      <area shape=\"rect\" coords=\"160,0,320,180\" href=\"#cards\" alt=\"Cards\">\n    </map>\n  </div>\n  <figcaption class=\"atlas-media__caption\">Image map: each area is a real link with its own alt text and focus ring.</figcaption>\n</figure>"
     }
-   ]
+   ],
+   "summary": "Shows video, audio or an embed with captions and a fallback."
   },
   {
    "name": "page-header",
@@ -33461,7 +33581,8 @@ window.ATLAS_DATA = {
    ],
    "sizes": [
     "display"
-   ]
+   ],
+   "summary": "The title block at the top of a page with its description."
   },
   {
    "name": "prose",
@@ -33633,7 +33754,8 @@ window.ATLAS_DATA = {
      "title": "Heading levels h1 to h6",
      "html": "<div class=\"atlas-prose\">\n  <h1>Heading level 1: page title</h1>\n  <h2>Heading level 2: section</h2>\n  <h3>Heading level 3: subsection</h3>\n  <h4>Heading level 4: group</h4>\n  <h5>Heading level 5: minor group</h5>\n  <h6>Heading level 6: smallest heading</h6>\n  <p>Use one h1 per page and never skip a level going down. Pick the level for the outline, then change the look with a type utility if needed.</p>\n</div>"
     }
-   ]
+   ],
+   "summary": "Styles long-form content such as articles and help pages."
   },
   {
    "name": "quote",
@@ -33785,7 +33907,8 @@ window.ATLAS_DATA = {
      "title": "Inline quote",
      "html": "<p>The regulator described the change as <q>a clear improvement for customers</q>.</p>"
     }
-   ]
+   ],
+   "summary": "A quotation with its source credited below."
   },
   {
    "name": "sparkline",
@@ -34024,7 +34147,8 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
-   ]
+   ],
+   "summary": "A tiny inline chart of one series with a text summary."
   },
   {
    "name": "split-pane",
@@ -34236,7 +34360,8 @@ window.ATLAS_DATA = {
     "--atlas-radius-surface",
     "--atlas-size-icon-lg",
     "--atlas-split-pane-block-size"
-   ]
+   ],
+   "summary": "Two panes with a draggable divider to resize them."
   },
   {
    "name": "stat",
@@ -34404,7 +34529,8 @@ window.ATLAS_DATA = {
      "name": "trend",
      "how": "data-trend up, down or flat turns the delta icon; the text beside it states the change"
     }
-   ]
+   ],
+   "summary": "A headline number with a label and an optional change."
   },
   {
    "name": "table",
@@ -34681,7 +34807,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "A data table with headers, caption and horizontal scroll."
   },
   {
    "name": "tag",
@@ -34908,7 +35035,8 @@ window.ATLAS_DATA = {
     "sm",
     "md",
     "lg"
-   ]
+   ],
+   "summary": "A small chip for a keyword, category or filter."
   },
   {
    "name": "text",
@@ -35224,7 +35352,8 @@ window.ATLAS_DATA = {
      "title": "Formulas with MathML",
      "html": "<p>Simple interest: <math><mi>I</mi><mo>=</mo><mi>P</mi><mo>&#215;</mo><mi>r</mi><mo>&#215;</mo><mi>t</mi></math>, where <var>P</var> is the principal.</p>\n<math display=\"block\" aria-label=\"A equals P times open bracket 1 plus r over n close bracket to the power n t\">\n  <mi>A</mi><mo>=</mo><mi>P</mi>\n  <msup>\n    <mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mi>r</mi><mi>n</mi></mfrac><mo>)</mo></mrow>\n    <mrow><mi>n</mi><mi>t</mi></mrow>\n  </msup>\n</math>"
     }
-   ]
+   ],
+   "summary": "Text primitives for headings, body and labels."
   },
   {
    "name": "timeline",
@@ -35377,7 +35506,8 @@ window.ATLAS_DATA = {
      "name": "tone",
      "how": "data-tone brand, success, warning or danger fills the marker with that tone"
     }
-   ]
+   ],
+   "summary": "A vertical list of events in time order."
   },
   {
    "name": "notification-row",
@@ -35614,7 +35744,8 @@ window.ATLAS_DATA = {
      "title": "Everything read, and a failure the customer must act on",
      "html": "<div class=\"atlas-notification-list\" data-atlas-notification-list>\n  <p class=\"atlas-notification-list__count\" role=\"status\">All read</p>\n  <ul class=\"atlas-notification-list__items\" aria-label=\"Notifications\">\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"danger\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10\" cy=\"10\" r=\"7.5\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#notif-failed\">Transfer returned</a>\n          <p class=\"atlas-notification-row__body\">The receiving provider returned 2,400.00 USD to the sender. No money left the account.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T11:02\">11:02</time>\n      </div>\n    </li>\n  </ul>\n</div>"
     }
-   ]
+   ],
+   "summary": "One notification with icon, text, time and unread state."
   },
   {
    "name": "export-menu",
@@ -35809,7 +35940,8 @@ window.ATLAS_DATA = {
      "title": "A format this account cannot produce, disabled and explained",
      "html": "<div class=\"atlas-export-menu\">\n  <button type=\"button\" id=\"exp2-trigger\" class=\"atlas-button atlas-export-menu__trigger\" data-variant=\"ghost\" data-size=\"sm\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"exp2-menu\" popovertarget=\"exp2-menu\">\n    <svg class=\"atlas-button__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3v9m0 0L6.5 8.5M10 12l3.5-3.5M4 15.5h12\"/></svg>\n    <span>Export</span>\n    <svg class=\"atlas-export-menu__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5.5 8 4.5 4.5L14.5 8z\"/></svg>\n  </button>\n  <div id=\"exp2-menu\" class=\"atlas-menu atlas-export-menu__menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"exp2-trigger\">\n    <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"pdf\">\n      <span class=\"atlas-export-menu__format\">PDF</span>\n      <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">Statement</span><span class=\"atlas-export-menu__description\">Every page of the period you picked, laid out for printing.</span></span>\n    </button>\n    <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"mt940\" aria-disabled=\"true\">\n      <span class=\"atlas-export-menu__format\">MT940</span>\n      <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">SWIFT file</span><span class=\"atlas-export-menu__description\">Needs a business account: ask your relationship manager to switch it on.</span></span>\n    </button>\n  </div>\n</div>"
     }
-   ]
+   ],
+   "summary": "A menu that exports data in one of a few file formats."
   },
   {
    "name": "row-actions",
@@ -35970,7 +36102,8 @@ window.ATLAS_DATA = {
      "title": "In a table that stacks on a phone, with a disabled action",
      "html": "<div class=\"ds-narrow\">\n  <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"ra2-cap\" tabindex=\"0\">\n    <table class=\"atlas-table\" data-size=\"sm\" data-responsive=\"stack\" role=\"table\">\n      <caption class=\"atlas-table__caption\" id=\"ra2-cap\">One transfer, stacked below 36rem</caption>\n      <thead role=\"rowgroup\"><tr role=\"row\"><th scope=\"col\" role=\"columnheader\">Payee</th><th scope=\"col\" role=\"columnheader\" data-align=\"end\">Amount</th><th scope=\"col\" role=\"columnheader\"><span class=\"atlas-visually-hidden\">Actions</span></th></tr></thead>\n      <tbody role=\"rowgroup\">\n        <tr role=\"row\">\n          <th scope=\"row\" role=\"rowheader\">Japan Lee</th>\n          <td role=\"cell\" data-label=\"Amount\" data-align=\"end\">2,400.00 USD</td>\n          <td role=\"cell\" data-label=\"Actions\" class=\"atlas-row-actions\">\n            <button type=\"button\" id=\"ra3-t\" class=\"atlas-icon-button atlas-row-actions__trigger\" data-variant=\"ghost\" data-size=\"sm\" aria-label=\"Actions for Japan Lee\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"ra3-m\" popovertarget=\"ra3-m\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\" stroke-width=\"1.5\"><circle cx=\"10\" cy=\"4.5\" r=\"1\"/><circle cx=\"10\" cy=\"10\" r=\"1\"/><circle cx=\"10\" cy=\"15.5\" r=\"1\"/></svg></button>\n            <div id=\"ra3-m\" class=\"atlas-menu atlas-row-actions__menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"ra3-t\">\n              <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-value=\"view\">View details</button>\n              <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-atlas-value=\"receipt\" aria-disabled=\"true\">Download receipt</button>\n              <div class=\"atlas-menu__separator\" role=\"separator\"></div>\n              <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-variant=\"danger\" data-atlas-value=\"cancel\">Cancel transfer</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>"
     }
-   ]
+   ],
+   "summary": "Tucks one table row's actions behind a single trigger."
   },
   {
    "name": "utility-bar",
@@ -36109,7 +36242,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "A slim contact and context strip at the very top of a marketing page.",
     "whenNotToUse": "For dismissible messages (alert or banner)."
-   }
+   },
+   "summary": "A slim top strip for a phone, email and short note."
   },
   {
    "name": "cta-band",
@@ -36259,7 +36393,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "A closing call to action on a marketing page.",
     "whenNotToUse": "The top of a page (hero) or a long notice (banner)."
-   }
+   },
+   "summary": "A full-width call to action with a heading and two buttons."
   },
   {
    "name": "hero",
@@ -36479,7 +36614,8 @@ window.ATLAS_DATA = {
      "aria-label",
      "aria-labelledby"
     ]
-   }
+   },
+   "summary": "The opening banner of a page with title, lead and actions."
   },
   {
    "name": "filter-pills",
@@ -36668,7 +36804,8 @@ window.ATLAS_DATA = {
      "title": "Small size for a toolbar",
      "html": "<div class=\"atlas-filter-pills\" data-size=\"sm\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter requests by status\">\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(12)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"open\">Open <span class=\"atlas-filter-pill__count\">(5)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"closed\">Closed <span class=\"atlas-filter-pill__count\">(7)</span></button>\n</div>"
     }
-   ]
+   ],
+   "summary": "A row of pills that filters a list to one choice."
   },
   {
    "name": "choice-card",
@@ -36882,7 +37019,8 @@ window.ATLAS_DATA = {
      "title": "Two options, none selected",
      "html": "<fieldset class=\"atlas-choice-group\">\n  <legend class=\"atlas-choice-group__legend\">Choose a plan</legend>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"plan-choice\" value=\"starter\">\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">Starter</span>\n      <span class=\"atlas-choice-card__title\">Starter workspace</span>\n      <span class=\"atlas-choice-card__description\">Projects, tasks and one workspace.</span>\n    </span>\n  </label>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"plan-choice\" value=\"growth\">\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">Most popular</span>\n      <span class=\"atlas-choice-card__title\">Team workspace</span>\n      <span class=\"atlas-choice-card__description\">Shared projects, comments and priority support.</span>\n    </span>\n  </label>\n  </fieldset>"
     }
-   ]
+   ],
+   "summary": "A set of selectable cards built on radio inputs."
   },
   {
    "name": "output",
@@ -37029,7 +37167,8 @@ window.ATLAS_DATA = {
     ],
     "whenToUse": "A value computed from form inputs, such as a total, tax or converted amount.",
     "whenNotToUse": "A static metric on a dashboard: use stat."
-   }
+   },
+   "summary": "Shows a calculated result value with a label and unit."
   },
   {
    "name": "copy-value",
@@ -37197,7 +37336,8 @@ window.ATLAS_DATA = {
      "title": "Reference code",
      "html": "<div class=\"atlas-copy-value\">\n  <code class=\"atlas-copy-value__value\" id=\"cv-ref\">REF-2041-8842</code>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-target=\"#cv-spf\" aria-label=\"Copy reference code\"></button>\n</div>"
     }
-   ]
+   ],
+   "summary": "A one-line code value with a copy button beside it."
   }
  ],
  "registry": {
@@ -38496,6 +38636,11 @@ window.ATLAS_DATA = {
    "version": "3.31",
    "date": "2026-12-30",
    "summary": "Atlas Design 3.31: proof-only release. The smoke target check skips controls inside inert or aria-hidden card previews, so the static Calendar preview in the Components cards does not count as a small touch target at 320 to 414 px. No component CSS, site markup or token change."
+  },
+  {
+   "version": "3.32",
+   "date": "2026-12-30",
+   "summary": "Atlas Design 3.32: owner retest fixes V18-V24. Card previews centred, padded, unclipped and never blank, with Radius, Borders and Elevation showing real shapes; no mid-word breaks in previews; Code tab markup indented with Copy above the code; one plain sentence under 80 characters per component and foundation card, full attribute detail in Specs; Accessibility page short cards and tables collapsed to six rows; demo keys replaced with example-key-1234; consistent Specs section spacing."
   }
  ],
  "colorPalettes": {

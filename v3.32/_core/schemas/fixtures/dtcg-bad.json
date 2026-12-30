@@ -1,0 +1,59 @@
+{
+ "$description": "Deliberately invalid DTCG 2025.10 fixture: every token here plants a schema violation.",
+ "color": {
+  "stringHex": {
+   "$type": "color",
+   "$value": "#ffffff",
+   "$description": "Legacy hex string is not a 2025.10 colour value."
+  },
+  "outOfRange": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [1.2, 0.5, 0.5]
+   },
+   "$description": "Component above 1."
+  }
+ },
+ "space": {
+  "stringDim": {
+   "$type": "dimension",
+   "$value": "4px",
+   "$description": "Legacy string dimension is invalid."
+  },
+  "badUnit": {
+   "$type": "dimension",
+   "$value": {
+    "value": 1,
+    "unit": "em"
+   },
+   "$description": "em is not a valid DTCG dimension unit."
+  }
+ },
+ "motion": {
+  "stringDuration": {
+   "$type": "duration",
+   "$value": "100ms",
+   "$description": "Legacy string duration is invalid."
+  }
+ },
+ "opacity": {
+  "stringNumber": {
+   "$type": "number",
+   "$value": "0.5",
+   "$description": "String number is invalid."
+  }
+ },
+ "weight": {
+  "stringWeight": {
+   "$type": "fontWeight",
+   "$value": "700",
+   "$description": "String weight is invalid."
+  }
+ },
+ "badType": {
+  "$type": "string",
+  "$value": "not a DTCG 2025.10 type",
+  "$description": "string is not a DTCG 2025.10 token type."
+  }
+}

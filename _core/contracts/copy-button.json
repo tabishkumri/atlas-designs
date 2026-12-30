@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "copy-button",
   "version": "1.0.0",
-  "atlas": "3.31",
+  "atlas": "3.32",
   "status": "stable",
   "description": "Button that copies text to the clipboard, with a selection fallback, then confirms with an icon, label and live-region announcement.",
   "root": {
@@ -186,7 +186,7 @@
   "examples": [
     {
       "title": "Text button and icon button",
-      "html": "<div class=\"atlas-stack\" data-gap=\"5\">\n  <div class=\"atlas-field\">\n    <span class=\"atlas-field__label\" id=\"cb-key-label\">API key</span>\n    <div class=\"atlas-cluster\" data-gap=\"2\">\n      <code id=\"cb-key\" aria-labelledby=\"cb-key-label\">ak_live_51Hx7Q2eZvKYlo2C</code>\n      <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\"\n              data-atlas-copy-button data-atlas-copy-target=\"#cb-key\" aria-label=\"Copy API key\"></button>\n    </div>\n  </div>\n  <div>\n    <button type=\"button\" class=\"atlas-button atlas-copy-button\" data-variant=\"secondary\"\n            data-atlas-copy-button data-atlas-copy-text=\"REF-2041-8842\">Copy Account</button>\n  </div>\n</div>"
+      "html": "<div class=\"atlas-stack\" data-gap=\"5\">\n  <div class=\"atlas-field\">\n    <span class=\"atlas-field__label\" id=\"cb-key-label\">API key</span>\n    <div class=\"atlas-cluster\" data-gap=\"2\">\n      <code id=\"cb-key\" aria-labelledby=\"cb-key-label\">example-key-1234</code>\n      <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\"\n              data-atlas-copy-button data-atlas-copy-target=\"#cb-key\" aria-label=\"Copy API key\"></button>\n    </div>\n  </div>\n  <div>\n    <button type=\"button\" class=\"atlas-button atlas-copy-button\" data-variant=\"secondary\"\n            data-atlas-copy-button data-atlas-copy-text=\"REF-2041-8842\">Copy Account</button>\n  </div>\n</div>"
     }
   ]
 }
