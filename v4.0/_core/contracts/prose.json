@@ -1,0 +1,118 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "prose",
+  "version": "1.0.0",
+  "atlas": "4.0",
+  "status": "stable",
+  "description": "Long-form content (articles, help pages, policies, release notes) written in plain semantic HTML inside one container.",
+  "root": {
+    "selector": ".atlas-prose",
+    "el": [
+      "article",
+      "div",
+      "p"
+    ]
+  },
+  "props": {
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    },
+    "data-h": {
+      "attr": "data-h",
+      "type": "string"
+    },
+    "data-scroll": {
+      "attr": "data-scroll",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-prose",
+      "required": true,
+      "el": [
+        "article",
+        "div",
+        "p"
+      ]
+    }
+  },
+  "states": {
+    "none": {
+      "selector": "static: type styles only; links inside keep the link states"
+    },
+    "rhythm": {
+      "selector": "the container rhythm lives in the base layer; inside a section each block gets 16px of space above it, and an aside gets its own padding and sunken fill"
+    },
+    "footer": {
+      "selector": "a footer inside the prose takes a rule above and the body-small size"
+    }
+  },
+  "a11y": {
+    "role": [
+      "article",
+      "region",
+      "complementary",
+      "contentinfo"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Links in the text, in reading order; the container takes no focus"
+      },
+      {
+        "keys": "Enter",
+        "action": "Follow the link"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "2.4.6",
+      "2.4.10",
+      "1.4.8",
+      "1.4.3"
+    ],
+    "minTarget": "exempt when inline in text: prose styles links as text; the container adds no target",
+    "notes": [
+      "A section becomes a landmark only with an accessible name: add aria-labelledby",
+      "Line length is capped for readability (1.4.8)",
+      "Headings describe the content that follows (2.4.6)"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-prose-root-bg",
+    "--atlas-component-prose-root-text",
+    "--atlas-component-prose-root-border"
+  ],
+  "ai": {
+    "usageHints": [
+      "One class on the container; everything inside is plain HTML",
+      "Width is capped at the prose measure (68ch)",
+      "Pair with toc for long pages"
+    ],
+    "whenToUse": "Articles, help and policy pages, release notes, terms and conditions.",
+    "whenNotToUse": "Application screens: use the layout primitives and components.",
+    "commonMistakes": [
+      "Skipping heading levels",
+      "Using div instead of section or article"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Article with hgroup, sections, aside, address and footer",
+      "html": "<article class=\"atlas-prose\" aria-labelledby=\"pr-title\">\n  <header>\n    <hgroup>\n      <h2 id=\"pr-title\">Changes to international transfer fees</h2>\n      <p>Effective from <time datetime=\"2027-01-01\">01/Jan/2027</time></p>\n    </hgroup>\n  </header>\n  <p>From January, sending money abroad costs less for most customers. This page explains what changes and what you need to do.</p>\n  <section aria-labelledby=\"pr-what\">\n    <h3 id=\"pr-what\">What changes</h3>\n    <ul>\n      <li>Transfers in USD, EUR and GBP drop from USD 12 to USD 9.</li>\n      <li>Transfers to other currencies keep the current fee.</li>\n    </ul>\n  </section>\n  <section aria-labelledby=\"pr-do\">\n    <h3 id=\"pr-do\">What you need to do</h3>\n    <ol>\n      <li>Nothing for existing recipienties.</li>\n      <li>Check new recipienties in Payments, then Recipienties.</li>\n    </ol>\n  </section>\n  <aside aria-label=\"Good to know\">\n    <p>Scheduled transfers created before January use the new fee automatically.</p>\n  </aside>\n  <hr>\n  <dl>\n    <dt>Fee</dt><dd>The charge for one outgoing transfer.</dd>\n    <dt>Cut-off time</dt><dd>The latest time a transfer is sent the same day.</dd>\n  </dl>\n  <footer>\n    <p>Questions? Contact the payments team.</p>\n    <address>Atlas, Payments Operations<br><a href=\"mailto:payments@example.com\">payments@example.com</a></address>\n  </footer>\n</article>"
+    }
+  ]
+}

@@ -133,6 +133,18 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-p-color-brand-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "Brand 500: ramp step that completes the brand scale.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-p-color-brand-600",
    "l": "primitive",
    "t": "color",
@@ -245,6 +257,18 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Mid accent shade: solid accent fill in dark mode.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-accent-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "Accent 500: ramp step that completes the accent scale.",
    "m": {
     "base": [
      "",
@@ -445,121 +469,16 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-p-color-error-100",
+   "v": "--atlas-p-color-success-50",
    "l": "primitive",
    "t": "color",
-   "d": "Deprecated alias of color.danger.100. Use color.danger.100.",
+   "d": "Success 50: ramp step that completes the success scale.",
    "m": {
     "base": [
      "",
-     "color.danger.100"
+     ""
     ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-color-error-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "Deprecated alias of color.danger.200. Use color.danger.200.",
-   "m": {
-    "base": [
-     "",
-     "color.danger.200"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-color-error-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "Deprecated alias of color.danger.300. Use color.danger.300.",
-   "m": {
-    "base": [
-     "",
-     "color.danger.300"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-color-error-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "Deprecated alias of color.danger.400. Use color.danger.400.",
-   "m": {
-    "base": [
-     "",
-     "color.danger.400"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-color-error-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "Deprecated alias of color.danger.500. Use color.danger.500.",
-   "m": {
-    "base": [
-     "",
-     "color.danger.500"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-color-error-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "Deprecated alias of color.danger.600. Use color.danger.600.",
-   "m": {
-    "base": [
-     "",
-     "color.danger.600"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-color-error-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "Deprecated alias of color.danger.700. Use color.danger.700.",
-   "m": {
-    "base": [
-     "",
-     "color.danger.700"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-color-error-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "Deprecated alias of color.danger.800. Use color.danger.800.",
-   "m": {
-    "base": [
-     "",
-     "color.danger.800"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-color-error-900",
-   "l": "primitive",
-   "t": "color",
-   "d": "Deprecated alias of color.danger.900. Use color.danger.900.",
-   "m": {
-    "base": [
-     "",
-     "color.danger.900"
-    ]
-   },
-   "s": "deprecated"
+   }
   },
   {
    "v": "--atlas-p-color-success-100",
@@ -602,6 +521,18 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Success icon and solid fill in dark mode.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-success-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "Success 500: ramp step that completes the success scale.",
    "m": {
     "base": [
      "",
@@ -658,6 +589,30 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-p-color-success-950",
+   "l": "primitive",
+   "t": "color",
+   "d": "Success 950: ramp step that completes the success scale.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-warning-50",
+   "l": "primitive",
+   "t": "color",
+   "d": "Warning 50: ramp step that completes the warning scale.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-p-color-warning-100",
    "l": "primitive",
    "t": "color",
@@ -698,6 +653,18 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Active search highlight, warning icon and warning solid fill in dark mode.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-warning-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "Warning 500: ramp step that completes the warning scale.",
    "m": {
     "base": [
      "",
@@ -758,6 +725,18 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Darkest 950 step: deep text and dark-theme tonal washes.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-info-50",
+   "l": "primitive",
+   "t": "color",
+   "d": "Info 50: ramp step that completes the info scale.",
    "m": {
     "base": [
      "",
@@ -866,6 +845,18 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Dark info wash: info alert background in dark theme; keeps the info teal hue instead of greying out.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-info-950",
+   "l": "primitive",
+   "t": "color",
+   "d": "Info 950: ramp step that completes the info scale.",
    "m": {
     "base": [
      "",
@@ -986,6 +977,18 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Dark danger wash: danger alert background in dark theme and subtle danger hover.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-danger-950",
+   "l": "primitive",
+   "t": "color",
+   "d": "Danger 950: ramp step that completes the danger scale.",
    "m": {
     "base": [
      "",
@@ -1406,6 +1409,18 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "cubicBezier",
    "d": "Standard curve for things moving or resizing on screen, and the default for state transitions.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-easing-accelerate",
+   "l": "primitive",
+   "t": "cubicBezier",
+   "d": "Accelerating curve for things leaving: starts gently and speeds away.",
    "m": {
     "base": [
      "",
@@ -1918,214 +1933,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-p-size-8",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.icon.2xs.",
-   "m": {
-    "base": [
-     "",
-     "dimension.icon.2xs"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-12",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.icon.xs.",
-   "m": {
-    "base": [
-     "",
-     "dimension.icon.xs"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-16",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.icon.sm.",
-   "m": {
-    "base": [
-     "",
-     "dimension.icon.sm"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-20",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.icon.md.",
-   "m": {
-    "base": [
-     "",
-     "dimension.icon.md"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-24",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.icon.lg.",
-   "m": {
-    "base": [
-     "",
-     "dimension.icon.lg"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-32",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.icon.xl.",
-   "m": {
-    "base": [
-     "",
-     "dimension.icon.xl"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-40",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.icon.2xl.",
-   "m": {
-    "base": [
-     "",
-     "dimension.icon.2xl"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-44",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.target.comfortable.",
-   "m": {
-    "base": [
-     "",
-     "dimension.target.comfortable"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-480",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.container.sm.",
-   "m": {
-    "base": [
-     "",
-     "dimension.container.sm"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-640",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.container.md.",
-   "m": {
-    "base": [
-     "",
-     "dimension.container.md"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-768",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.container.lg.",
-   "m": {
-    "base": [
-     "",
-     "dimension.container.lg"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-1024",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.container.xl.",
-   "m": {
-    "base": [
-     "",
-     "dimension.container.xl"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-1280",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.container.2xl.",
-   "m": {
-    "base": [
-     "",
-     "dimension.container.2xl"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-1536",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of dimension.container.3xl.",
-   "m": {
-    "base": [
-     "",
-     "dimension.container.3xl"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-neg-3",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of offset.neg-3.",
-   "m": {
-    "base": [
-     "",
-     "offset.neg-3"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-size-68ch",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of measure.prose.",
-   "m": {
-    "base": [
-     "",
-     "measure.prose"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
    "v": "--atlas-p-space-0",
    "l": "primitive",
    "t": "dimension",
@@ -2136,214 +1943,6 @@ window.ATLAS_DATA = {
      ""
     ]
    }
-  },
-  {
-   "v": "--atlas-p-space-1",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px4 (4px). Use space.px4.",
-   "m": {
-    "base": [
-     "",
-     "space.px4"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-2",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px8 (8px). Use space.px8.",
-   "m": {
-    "base": [
-     "",
-     "space.px8"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-3",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px12 (12px). Use space.px12.",
-   "m": {
-    "base": [
-     "",
-     "space.px12"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-4",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px16 (16px). Use space.px16.",
-   "m": {
-    "base": [
-     "",
-     "space.px16"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-5",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px20 (20px). Use space.px20.",
-   "m": {
-    "base": [
-     "",
-     "space.px20"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-6",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px24 (24px). Use space.px24.",
-   "m": {
-    "base": [
-     "",
-     "space.px24"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-7",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px28 (28px). Use space.px28.",
-   "m": {
-    "base": [
-     "",
-     "space.px28"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-8",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px32 (32px). Use space.px32.",
-   "m": {
-    "base": [
-     "",
-     "space.px32"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-10",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px40 (40px). Use space.px40.",
-   "m": {
-    "base": [
-     "",
-     "space.px40"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-11",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px44 (44px). Use space.px44.",
-   "m": {
-    "base": [
-     "",
-     "space.px44"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-12",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px48 (48px). Use space.px48.",
-   "m": {
-    "base": [
-     "",
-     "space.px48"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-14",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px56 (56px). Use space.px56.",
-   "m": {
-    "base": [
-     "",
-     "space.px56"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-16",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px64 (64px). Use space.px64.",
-   "m": {
-    "base": [
-     "",
-     "space.px64"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-20",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px80 (80px). Use space.px80.",
-   "m": {
-    "base": [
-     "",
-     "space.px80"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-24",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px96 (96px). Use space.px96.",
-   "m": {
-    "base": [
-     "",
-     "space.px96"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-32",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px128 (128px). Use space.px128.",
-   "m": {
-    "base": [
-     "",
-     "space.px128"
-    ]
-   },
-   "s": "deprecated"
   },
   {
    "v": "--atlas-p-space-px4",
@@ -2574,45 +2173,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-p-space-0-5",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px2 (2px). Use space.px2.",
-   "m": {
-    "base": [
-     "",
-     "space.px2"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-1-5",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px6 (6px). Use space.px6.",
-   "m": {
-    "base": [
-     "",
-     "space.px6"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-space-2-5",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Deprecated alias of space.px10 (10px). Use space.px10.",
-   "m": {
-    "base": [
-     "",
-     "space.px10"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
    "v": "--atlas-p-tracking-0",
    "l": "primitive",
    "t": "dimension",
@@ -2671,19 +2231,6 @@ window.ATLAS_DATA = {
      ""
     ]
    }
-  },
-  {
-   "v": "--atlas-p-z-10",
-   "l": "primitive",
-   "t": "number",
-   "d": "Deprecated alias of z.0. Use the semantic layer.* role instead.",
-   "m": {
-    "base": [
-     "",
-     "z.0"
-    ]
-   },
-   "s": "deprecated"
   },
   {
    "v": "--atlas-p-z-100",
@@ -2768,71 +2315,6 @@ window.ATLAS_DATA = {
      ""
     ]
    }
-  },
-  {
-   "v": "--atlas-p-z-1000",
-   "l": "primitive",
-   "t": "number",
-   "d": "Deprecated alias of z.100. Use the semantic layer.* role instead.",
-   "m": {
-    "base": [
-     "",
-     "z.100"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-z-1100",
-   "l": "primitive",
-   "t": "number",
-   "d": "Deprecated alias of z.200. Use the semantic layer.* role instead.",
-   "m": {
-    "base": [
-     "",
-     "z.200"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-z-1150",
-   "l": "primitive",
-   "t": "number",
-   "d": "Deprecated alias of z.300. Use the semantic layer.* role instead.",
-   "m": {
-    "base": [
-     "",
-     "z.300"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-z-1300",
-   "l": "primitive",
-   "t": "number",
-   "d": "Deprecated alias of z.500. Use the semantic layer.* role instead.",
-   "m": {
-    "base": [
-     "",
-     "z.500"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-p-z-1400",
-   "l": "primitive",
-   "t": "number",
-   "d": "Deprecated alias of z.600. Use the semantic layer.* role instead.",
-   "m": {
-    "base": [
-     "",
-     "z.600"
-    ]
-   },
-   "s": "deprecated"
   },
   {
    "v": "--atlas-p-duration-0",
@@ -3007,6 +2489,18 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "dimension",
    "d": "44px comfortable touch target for coarse pointers.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-target-touch",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "48px touch target, the Material and Android minimum.",
    "m": {
     "base": [
      "",
@@ -3711,6 +3205,18 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-focus-ring-width",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Width of the focus outline (2px). Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, listbox, media, number-field, segmented-control, show-more, tag-input and transfer-list.",
+   "m": {
+    "base": [
+     "",
+     "border.width.medium"
+    ]
+   }
+  },
+  {
    "v": "--atlas-layout-sticky-offset",
    "l": "semantic",
    "t": "dimension",
@@ -3822,7 +3328,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-accent-subtle",
    "l": "semantic",
    "t": "color",
-   "d": "Soft accent wash for the atlas-bg-accent-subtle utility. Experimental: utility-only; no component inherits it yet.",
+   "d": "Soft accent wash for the atlas-bg-accent-subtle utility.",
    "m": {
     "theme:light": [
      "",
@@ -5495,91 +5001,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-dataviz-7",
-   "l": "semantic",
-   "t": "color",
-   "d": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 1. Use direct labels, markers or patterns instead of more colours.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.dataviz.light.1"
-    ],
-    "theme:dark": [
-     "",
-     "color.dataviz.dark.1"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-color-dataviz-8",
-   "l": "semantic",
-   "t": "color",
-   "d": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 2. Use direct labels, markers or patterns instead of more colours.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.dataviz.light.2"
-    ],
-    "theme:dark": [
-     "",
-     "color.dataviz.dark.2"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-color-dataviz-9",
-   "l": "semantic",
-   "t": "color",
-   "d": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 3. Use direct labels, markers or patterns instead of more colours.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.dataviz.light.3"
-    ],
-    "theme:dark": [
-     "",
-     "color.dataviz.dark.3"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-color-dataviz-10",
-   "l": "semantic",
-   "t": "color",
-   "d": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 4. Use direct labels, markers or patterns instead of more colours.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.dataviz.light.4"
-    ],
-    "theme:dark": [
-     "",
-     "color.dataviz.dark.4"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-color-dataviz-11",
-   "l": "semantic",
-   "t": "color",
-   "d": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 5. Use direct labels, markers or patterns instead of more colours.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.dataviz.light.5"
-    ],
-    "theme:dark": [
-     "",
-     "color.dataviz.dark.5"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
    "v": "--atlas-color-dataviz-seq-1",
    "l": "semantic",
    "t": "color",
@@ -6332,201 +5753,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-density-space-1",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px4. Use density.space.px4.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px4"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-2",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px8. Use density.space.px8.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px8"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-3",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px12. Use density.space.px12.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px12"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-4",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px16. Use density.space.px16.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px16"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-5",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px20. Use density.space.px20.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px20"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-6",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px24. Use density.space.px24.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px24"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-7",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px28. Use density.space.px28.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px28"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-8",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px32. Use density.space.px32.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px32"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-10",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px40. Use density.space.px40.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px40"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-12",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px48. Use density.space.px48.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px48"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-14",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px56. Use density.space.px56.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px56"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-16",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px64. Use density.space.px64.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px64"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-20",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px80. Use density.space.px80.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px80"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-24",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px96. Use density.space.px96.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px96"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-32",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px128. Use density.space.px128.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px128"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
    "v": "--atlas-density-space-px4",
    "l": "semantic",
    "t": "dimension",
@@ -6602,7 +5828,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-px28",
    "l": "semantic",
    "t": "dimension",
-   "d": "1.75rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
+   "d": "1.75rem spacing step scaled by density: Large spacing step.",
    "m": {
     "base": [
      "",
@@ -6650,7 +5876,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-px56",
    "l": "semantic",
    "t": "dimension",
-   "d": "3.5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
+   "d": "3.5rem spacing step scaled by density: Large spacing step.",
    "m": {
     "base": [
      "",
@@ -6674,7 +5900,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-px80",
    "l": "semantic",
    "t": "dimension",
-   "d": "5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
+   "d": "5rem spacing step scaled by density: Large spacing step.",
    "m": {
     "base": [
      "",
@@ -6698,7 +5924,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-px128",
    "l": "semantic",
    "t": "dimension",
-   "d": "8rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
+   "d": "8rem spacing step scaled by density: Large spacing step.",
    "m": {
     "base": [
      "",
@@ -6741,45 +5967,6 @@ window.ATLAS_DATA = {
      "space.px10"
     ]
    }
-  },
-  {
-   "v": "--atlas-density-space-0-5",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px2. Use density.space.px2.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px2"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-1-5",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px6. Use density.space.px6.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px6"
-    ]
-   },
-   "s": "deprecated"
-  },
-  {
-   "v": "--atlas-density-space-2-5",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Deprecated alias of density.space.px10. Use density.space.px10.",
-   "m": {
-    "base": [
-     "",
-     "density.space.px10"
-    ]
-   },
-   "s": "deprecated"
   },
   {
    "v": "--atlas-motion-duration-instant",
@@ -6894,6 +6081,18 @@ window.ATLAS_DATA = {
     "base": [
      "",
      "easing.linear"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-easing-accelerate",
+   "l": "semantic",
+   "t": "cubicBezier",
+   "d": "Accelerating curve for surfaces that exit.",
+   "m": {
+    "base": [
+     "",
+     "easing.accelerate"
     ]
    }
   },
@@ -8530,6 +7729,18 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-size-target-touch",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "48px touch target for touch-first screens.",
+   "m": {
+    "base": [
+     "",
+     "dimension.target.touch"
+    ]
+   }
+  },
+  {
    "v": "--atlas-space-inline-tight",
    "l": "semantic",
    "t": "dimension",
@@ -8956,7 +8167,6 @@ window.ATLAS_DATA = {
   "brand": "Primary colour palette of the default brand: the action colour, primary buttons, links and focus. Steps 50 to 950, base 700.",
   "accent": "Secondary colour palette of the default brand: structure and navigation, headers and dark brand surfaces. Steps 50 to 950, base 900.",
   "neutral": "Neutral. Grey for text, surfaces and borders. Steps 50 to 950 for the darkest dark-theme surfaces.",
-  "error": "Deprecated alias of color.danger (1.61.0: one word per concept, danger everywhere). Use color.danger.*.",
   "success": "Success palette: positive alerts, badges and icons, from 100 light washes to 900 dark washes.",
   "warning": "Warning palette: caution alerts, highlights and pending state, from 100 light washes to 900 dark washes.",
   "info": "Info palette: informational alerts, badges and icons, from 100 light washes to 900 dark washes.",
@@ -10989,7 +10199,6 @@ window.ATLAS_DATA = {
    "jsEnhancer": null,
    "js": "none",
    "tokens": [
-    "--atlas-border-emphasis",
     "--atlas-color-border-focus",
     "--atlas-color-text-primary",
     "--atlas-component-show-more-excerpt-text",
@@ -10997,6 +10206,7 @@ window.ATLAS_DATA = {
     "--atlas-component-show-more-label-text-plain",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-tiny",
     "--atlas-size-icon-lg"
    ],
@@ -11512,7 +10722,6 @@ window.ATLAS_DATA = {
    "js": "none",
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-color-border-focus",
     "--atlas-color-text-link-hover",
     "--atlas-component-footer-links-text",
@@ -11525,6 +10734,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px32",
     "--atlas-density-space-px4",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-tiny",
     "--atlas-size-icon-lg",
     "--atlas-typography-body-small-leading",
@@ -11786,7 +10996,6 @@ window.ATLAS_DATA = {
    "js": "none",
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-surface",
@@ -11809,6 +11018,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px8",
     "--atlas-density-space-px96",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-radius-tiny",
     "--atlas-size-control-sm",
@@ -11958,7 +11168,6 @@ window.ATLAS_DATA = {
    "js": "none",
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-border-none",
     "--atlas-color-bg-disabled",
     "--atlas-color-border-focus",
@@ -11970,6 +11179,7 @@ window.ATLAS_DATA = {
     "--atlas-component-affix-root-border",
     "--atlas-density-space-px12",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-size-control-md",
     "--atlas-typography-body-small-leading",
@@ -12169,7 +11379,6 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-border-heavy",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-danger-bg-active",
@@ -12246,6 +11455,7 @@ window.ATLAS_DATA = {
     "--atlas-density-gap-control",
     "--atlas-density-space-px4",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-ambient",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-linear",
@@ -12762,7 +11972,6 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-border-none",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -12795,6 +12004,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-layer-base",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
@@ -12886,7 +12096,6 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-color-bg-disabled",
     "--atlas-color-border-focus",
     "--atlas-color-border-strong",
@@ -12903,6 +12112,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-decelerate",
     "--atlas-motion-easing-standard",
@@ -13318,6 +12528,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px48",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-radius-surface",
@@ -13465,6 +12676,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px96",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-ambient",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-linear",
@@ -13966,7 +13178,6 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-border-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
@@ -14003,6 +13214,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px96",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-layer-base",
     "--atlas-radius-control",
     "--atlas-radius-inner",
@@ -16299,7 +15511,6 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-color-bg-active",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
@@ -16322,6 +15533,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-control",
@@ -16421,6 +15633,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px32",
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-ambient",
     "--atlas-motion-easing-linear",
     "--atlas-radius-control",
@@ -16905,6 +16118,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px2",
     "--atlas-density-space-px4",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
@@ -18960,6 +18174,7 @@ window.ATLAS_DATA = {
     "--atlas-density-gap-control",
     "--atlas-density-space-px2",
     "--atlas-density-space-px4",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-control",
@@ -20427,6 +19642,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px96",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-control",
@@ -21821,6 +21037,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-radius-inner",
     "--atlas-size-control-lg",
@@ -26021,16 +25238,11 @@ window.ATLAS_DATA = {
     "--atlas-component-meter-root-track",
     "--atlas-component-meter-root-warn",
     "--atlas-component-meter-series-1",
-    "--atlas-component-meter-series-10",
-    "--atlas-component-meter-series-11",
     "--atlas-component-meter-series-2",
     "--atlas-component-meter-series-3",
     "--atlas-component-meter-series-4",
     "--atlas-component-meter-series-5",
     "--atlas-component-meter-series-6",
-    "--atlas-component-meter-series-7",
-    "--atlas-component-meter-series-8",
-    "--atlas-component-meter-series-9",
     "--atlas-component-meter-series-track",
     "--atlas-component-meter-status-optimum-text",
     "--atlas-component-meter-status-poor-text",
@@ -27441,16 +26653,11 @@ window.ATLAS_DATA = {
     "--atlas-component-progress-circle-root-text",
     "--atlas-component-progress-circle-root-track",
     "--atlas-component-progress-circle-series-1",
-    "--atlas-component-progress-circle-series-10",
-    "--atlas-component-progress-circle-series-11",
     "--atlas-component-progress-circle-series-2",
     "--atlas-component-progress-circle-series-3",
     "--atlas-component-progress-circle-series-4",
     "--atlas-component-progress-circle-series-5",
     "--atlas-component-progress-circle-series-6",
-    "--atlas-component-progress-circle-series-7",
-    "--atlas-component-progress-circle-series-8",
-    "--atlas-component-progress-circle-series-9",
     "--atlas-density-space-px48",
     "--atlas-density-space-px64",
     "--atlas-density-space-px96",
@@ -28665,6 +27872,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-motion-duration-base",
+    "--atlas-motion-easing-accelerate",
     "--atlas-motion-easing-decelerate",
     "--atlas-motion-easing-standard",
     "--atlas-radius-control",
@@ -30746,6 +29954,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px8",
     "--atlas-density-space-px96",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-base",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-decelerate",
@@ -31197,16 +30406,11 @@ window.ATLAS_DATA = {
     "--atlas-chart-frame-max-inline-size",
     "--atlas-chart-frame-min-inline-size",
     "--atlas-color-dataviz-1",
-    "--atlas-color-dataviz-10",
-    "--atlas-color-dataviz-11",
     "--atlas-color-dataviz-2",
     "--atlas-color-dataviz-3",
     "--atlas-color-dataviz-4",
     "--atlas-color-dataviz-5",
     "--atlas-color-dataviz-6",
-    "--atlas-color-dataviz-7",
-    "--atlas-color-dataviz-8",
-    "--atlas-color-dataviz-9",
     "--atlas-color-dataviz-axis",
     "--atlas-color-dataviz-div-1",
     "--atlas-color-dataviz-div-2",
@@ -33316,7 +32520,6 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-border-none",
     "--atlas-color-border-focus",
     "--atlas-component-media-caption-text",
@@ -33327,6 +32530,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px16",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-media-ratio",
     "--atlas-radius-control",
     "--atlas-size-icon-lg",
@@ -34117,16 +33321,11 @@ window.ATLAS_DATA = {
     "--atlas-border-default",
     "--atlas-border-emphasis",
     "--atlas-color-dataviz-1",
-    "--atlas-color-dataviz-10",
-    "--atlas-color-dataviz-11",
     "--atlas-color-dataviz-2",
     "--atlas-color-dataviz-3",
     "--atlas-color-dataviz-4",
     "--atlas-color-dataviz-5",
     "--atlas-color-dataviz-6",
-    "--atlas-color-dataviz-7",
-    "--atlas-color-dataviz-8",
-    "--atlas-color-dataviz-9",
     "--atlas-component-sparkline-baseline",
     "--atlas-component-sparkline-caption-text",
     "--atlas-component-sparkline-root-color",
@@ -36673,7 +35872,6 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-bg-hover",
     "--atlas-color-action-primary-text",
@@ -36690,6 +35888,7 @@ window.ATLAS_DATA = {
     "--atlas-density-gap-control",
     "--atlas-density-space-px4",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-pill",
@@ -36884,7 +36083,6 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-emphasis",
     "--atlas-border-none",
     "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-disabled",
@@ -36908,6 +36106,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-px4",
     "--atlas-density-space-px8",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-fast",
     "--atlas-motion-easing-standard",
     "--atlas-radius-pill",
@@ -37348,13 +36547,13 @@ window.ATLAS_DATA = {
    "total": 118,
    "cssSections": 116,
    "jsEnhancers": 73,
-   "primitiveTokens": 304,
+   "primitiveTokens": 266,
    "experimentalPrimitiveTokens": 0,
-   "deprecatedPrimitiveTokens": 50,
-   "semanticTokens": 380,
+   "deprecatedPrimitiveTokens": 0,
+   "semanticTokens": 360,
    "experimentalSemanticTokens": 0,
-   "deprecatedSemanticTokens": 23,
-   "componentTokens": 936,
+   "deprecatedSemanticTokens": 0,
+   "componentTokens": 926,
    "contracts": 116
   }
  },
@@ -38646,6 +37845,11 @@ window.ATLAS_DATA = {
    "version": "3.34",
    "date": "2026-12-30",
    "summary": "Atlas Design 3.34: the Atlas MCP server is hosted at /mcp on the site Worker (Streamable HTTP, nothing to install)."
+  },
+  {
+   "version": "4.0",
+   "date": "2026-12-30",
+   "summary": "Atlas Design 4.0: token set cleaned and completed. 73 deprecated tokens removed (breaking), 15 added: missing colour ramp steps, an accelerate easing, a focus ring width and a 48px touch target."
   }
  ],
  "colorPalettes": {
@@ -39601,6 +38805,7 @@ window.ATLAS_DATA = {
   "atlas-tag-suggest",
   "atlas-tag__label",
   "atlas-tag__remove",
+  "atlas-target-touch",
   "atlas-text-center",
   "atlas-text-end",
   "atlas-text-field",

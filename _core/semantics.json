@@ -10,6 +10,16 @@
      "cssVar": "--atlas-focus-ring-offset"
     }
    }
+  },
+  "ring-width": {
+   "$type": "dimension",
+   "$value": "{border.width.medium}",
+   "$description": "Width of the focus outline (2px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-focus-ring-width"
+    }
+   }
   }
  },
  "layout": {
@@ -107,7 +117,7 @@
    "accent-subtle": {
     "$type": "color",
     "$value": "{color.accent.50}",
-    "$description": "Soft accent wash for the atlas-bg-accent-subtle utility. Experimental: utility-only; no component inherits it yet.",
+    "$description": "Soft accent wash for the atlas-bg-accent-subtle utility.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-accent-subtle",
@@ -1502,86 +1512,6 @@
     },
     "$description": "Categorical chart series 6 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern."
    },
-   "7": {
-    "$type": "color",
-    "$value": "{color.dataviz.light.1}",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-dataviz-7",
-      "modes": {
-       "dark": "{color.dataviz.dark.1}"
-      },
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    },
-    "$description": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 1. Use direct labels, markers or patterns instead of more colours."
-   },
-   "8": {
-    "$type": "color",
-    "$value": "{color.dataviz.light.2}",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-dataviz-8",
-      "modes": {
-       "dark": "{color.dataviz.dark.2}"
-      },
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    },
-    "$description": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 2. Use direct labels, markers or patterns instead of more colours."
-   },
-   "9": {
-    "$type": "color",
-    "$value": "{color.dataviz.light.3}",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-dataviz-9",
-      "modes": {
-       "dark": "{color.dataviz.dark.3}"
-      },
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    },
-    "$description": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 3. Use direct labels, markers or patterns instead of more colours."
-   },
-   "10": {
-    "$type": "color",
-    "$value": "{color.dataviz.light.4}",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-dataviz-10",
-      "modes": {
-       "dark": "{color.dataviz.dark.4}"
-      },
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    },
-    "$description": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 4. Use direct labels, markers or patterns instead of more colours."
-   },
-   "11": {
-    "$type": "color",
-    "$value": "{color.dataviz.light.5}",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-dataviz-11",
-      "modes": {
-       "dark": "{color.dataviz.dark.5}"
-      },
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    },
-    "$description": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 5. Use direct labels, markers or patterns instead of more colours."
-   },
    "seq": {
     "1": {
      "$type": "color",
@@ -2398,201 +2328,6 @@
      }
     }
    },
-   "1": {
-    "$type": "dimension",
-    "$value": "{density.space.px4}",
-    "$description": "Deprecated alias of density.space.px4. Use density.space.px4.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-1",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "2": {
-    "$type": "dimension",
-    "$value": "{density.space.px8}",
-    "$description": "Deprecated alias of density.space.px8. Use density.space.px8.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-2",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "3": {
-    "$type": "dimension",
-    "$value": "{density.space.px12}",
-    "$description": "Deprecated alias of density.space.px12. Use density.space.px12.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-3",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "4": {
-    "$type": "dimension",
-    "$value": "{density.space.px16}",
-    "$description": "Deprecated alias of density.space.px16. Use density.space.px16.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-4",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "5": {
-    "$type": "dimension",
-    "$value": "{density.space.px20}",
-    "$description": "Deprecated alias of density.space.px20. Use density.space.px20.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-5",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "6": {
-    "$type": "dimension",
-    "$value": "{density.space.px24}",
-    "$description": "Deprecated alias of density.space.px24. Use density.space.px24.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-6",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "7": {
-    "$type": "dimension",
-    "$value": "{density.space.px28}",
-    "$description": "Deprecated alias of density.space.px28. Use density.space.px28.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-7",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "8": {
-    "$type": "dimension",
-    "$value": "{density.space.px32}",
-    "$description": "Deprecated alias of density.space.px32. Use density.space.px32.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-8",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "10": {
-    "$type": "dimension",
-    "$value": "{density.space.px40}",
-    "$description": "Deprecated alias of density.space.px40. Use density.space.px40.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-10",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "12": {
-    "$type": "dimension",
-    "$value": "{density.space.px48}",
-    "$description": "Deprecated alias of density.space.px48. Use density.space.px48.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-12",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "14": {
-    "$type": "dimension",
-    "$value": "{density.space.px56}",
-    "$description": "Deprecated alias of density.space.px56. Use density.space.px56.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-14",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "16": {
-    "$type": "dimension",
-    "$value": "{density.space.px64}",
-    "$description": "Deprecated alias of density.space.px64. Use density.space.px64.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-16",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "20": {
-    "$type": "dimension",
-    "$value": "{density.space.px80}",
-    "$description": "Deprecated alias of density.space.px80. Use density.space.px80.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-20",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "24": {
-    "$type": "dimension",
-    "$value": "{density.space.px96}",
-    "$description": "Deprecated alias of density.space.px96. Use density.space.px96.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-24",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "32": {
-    "$type": "dimension",
-    "$value": "{density.space.px128}",
-    "$description": "Deprecated alias of density.space.px128. Use density.space.px128.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-32",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
    "px4": {
     "$type": "dimension",
     "$value": {
@@ -2701,7 +2436,7 @@
      "value": 1.75,
      "unit": "rem"
     },
-    "$description": "1.75rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
+    "$description": "1.75rem spacing step scaled by density: Large spacing step.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-density-space-px28",
@@ -2769,7 +2504,7 @@
      "value": 3.5,
      "unit": "rem"
     },
-    "$description": "3.5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
+    "$description": "3.5rem spacing step scaled by density: Large spacing step.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-density-space-px56",
@@ -2803,7 +2538,7 @@
      "value": 5,
      "unit": "rem"
     },
-    "$description": "5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
+    "$description": "5rem spacing step scaled by density: Large spacing step.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-density-space-px80",
@@ -2837,7 +2572,7 @@
      "value": 8,
      "unit": "rem"
     },
-    "$description": "8rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
+    "$description": "8rem spacing step scaled by density: Large spacing step.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-density-space-px128",
@@ -2896,45 +2631,6 @@
        "type": "calc",
        "formula": "{space.px10} * {density.scale}"
       }
-     }
-    }
-   },
-   "0-5": {
-    "$type": "dimension",
-    "$value": "{density.space.px2}",
-    "$description": "Deprecated alias of density.space.px2. Use density.space.px2.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-0-5",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "1-5": {
-    "$type": "dimension",
-    "$value": "{density.space.px6}",
-    "$description": "Deprecated alias of density.space.px6. Use density.space.px6.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-1-5",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
-     }
-    }
-   },
-   "2-5": {
-    "$type": "dimension",
-    "$value": "{density.space.px10}",
-    "$description": "Deprecated alias of density.space.px10. Use density.space.px10.",
-    "$deprecated": true,
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-2-5",
-      "status": "deprecated",
-      "removalVersion": "2.0.0"
      }
     }
    }
@@ -3037,6 +2733,16 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-motion-easing-linear"
+     }
+    }
+   },
+   "accelerate": {
+    "$type": "cubicBezier",
+    "$value": "{easing.accelerate}",
+    "$description": "Accelerating curve for surfaces that exit.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-motion-easing-accelerate"
      }
     }
    }
@@ -4475,6 +4181,16 @@
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-size-target-min"
+    }
+   }
+  },
+  "target-touch": {
+   "$type": "dimension",
+   "$value": "{dimension.target.touch}",
+   "$description": "48px touch target for touch-first screens.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-target-touch"
     }
    }
   }

@@ -5882,56 +5882,6 @@
      "cssVar": "--atlas-component-meter-series-6"
     }
    }
-  },
-  "series-7": {
-   "$type": "color",
-   "$value": "{color.dataviz.7}",
-   "$description": "Series 7 fill.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-component-meter-series-7"
-    }
-   }
-  },
-  "series-8": {
-   "$type": "color",
-   "$value": "{color.dataviz.8}",
-   "$description": "Series 8 fill.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-component-meter-series-8"
-    }
-   }
-  },
-  "series-9": {
-   "$type": "color",
-   "$value": "{color.dataviz.9}",
-   "$description": "Series 9 fill.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-component-meter-series-9"
-    }
-   }
-  },
-  "series-10": {
-   "$type": "color",
-   "$value": "{color.dataviz.10}",
-   "$description": "Series 10 fill.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-component-meter-series-10"
-    }
-   }
-  },
-  "series-11": {
-   "$type": "color",
-   "$value": "{color.dataviz.11}",
-   "$description": "Series 11 fill.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-component-meter-series-11"
-    }
-   }
   }
  },
  "navbar": {
@@ -6574,56 +6524,6 @@
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-component-progress-circle-series-6"
-    }
-   }
-  },
-  "series-7": {
-   "$type": "color",
-   "$value": "{color.dataviz.7}",
-   "$description": "Series 7 fill.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-component-progress-circle-series-7"
-    }
-   }
-  },
-  "series-8": {
-   "$type": "color",
-   "$value": "{color.dataviz.8}",
-   "$description": "Series 8 fill.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-component-progress-circle-series-8"
-    }
-   }
-  },
-  "series-9": {
-   "$type": "color",
-   "$value": "{color.dataviz.9}",
-   "$description": "Series 9 fill.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-component-progress-circle-series-9"
-    }
-   }
-  },
-  "series-10": {
-   "$type": "color",
-   "$value": "{color.dataviz.10}",
-   "$description": "Series 10 fill.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-component-progress-circle-series-10"
-    }
-   }
-  },
-  "series-11": {
-   "$type": "color",
-   "$value": "{color.dataviz.11}",
-   "$description": "Series 11 fill.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-component-progress-circle-series-11"
     }
    }
   }

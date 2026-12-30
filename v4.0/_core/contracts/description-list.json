@@ -1,0 +1,113 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "description-list",
+  "version": "1.0.0",
+  "atlas": "4.0",
+  "status": "stable",
+  "description": "Term and description pairs. Side by side when the container is wide, stacked when narrow.",
+  "root": {
+    "selector": ".atlas-description-list",
+    "el": [
+      "dl"
+    ]
+  },
+  "props": {
+    "data-layout": {
+      "attr": "data-layout",
+      "type": "enum",
+      "values": [
+        "stacked"
+      ]
+    },
+    "data-divided": {
+      "attr": "data-divided",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-description-list",
+      "required": true
+    },
+    "group": {
+      "selector": ".atlas-description-list__group",
+      "required": true
+    },
+    "term": {
+      "selector": ".atlas-description-list__term",
+      "required": true
+    },
+    "desc": {
+      "selector": ".atlas-description-list__desc",
+      "required": true
+    }
+  },
+  "states": {
+    "none": {
+      "selector": "static: terms and descriptions only; the layout switches on the container width, not on interaction"
+    },
+    "wide": {
+      "selector": "in a container at least 30rem wide the term and description sit side by side with a stable 12rem term column, unless data-layout=\"stacked\" keeps them stacked"
+    },
+    "narrow": {
+      "selector": "inside a narrower container each group stacks term over description"
+    },
+    "divided": {
+      "selector": "data-divided draws a rule under every group except the last spacing"
+    }
+  },
+  "a11y": {
+    "role": "Description list",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Links in the descriptions, one stop each; the list itself is not focusable"
+      },
+      {
+        "keys": "Enter",
+        "action": "Follow the link"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.3"
+    ],
+    "minTarget": "exempt when inline in text: a link inside a description is text; the list adds no target",
+    "notes": [
+      "Groups are <div> wrappers inside <dl>",
+      "Mark LTR values (Account, phone) with dir=ltr",
+      "Exposed to machines: term and definition pairs from dt and dd, and <time datetime> for dates."
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-description-list-term-text",
+    "--atlas-component-description-list-desc-text",
+    "--atlas-component-description-list-group-border"
+  ],
+  "ai": {
+    "usageHints": [
+      "Container query switches layout at 30rem",
+      "data-layout=stacked forces stacking",
+      "Machine contract: every label is a <dt> and its value the <dd> after it, and dates are <time datetime>.",
+      "Choosing (How do I show records?): Is it the details of one record? → Description list (<dl class=\"atlas-description-list\">)."
+    ],
+    "whenToUse": "Key-value details.",
+    "whenNotToUse": "Many records: table.",
+    "commonMistakes": [
+      "dt without dd"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Details that sit side by side when there is room and stack when there is not",
+      "html": "<dl class=\"atlas-description-list\">\n    <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Account holder</dt><dd class=\"atlas-description-list__desc\"><bdi>Japan Lee</bdi></dd></div>\n    <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Account type</dt><dd class=\"atlas-description-list__desc\">Business current account</dd></div>\n    <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Account</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">0000 1234 5678 9012</bdi></dd></div>\n    <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Opened</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2024-03-18\"><bdi>18/Mar/2024</bdi></time></dd></div>\n    <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Status</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Verified</span></dd></div>\n    <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Statement email</dt><dd class=\"atlas-description-list__desc\"><a href=\"#email\">layla.haddad@gulfhorizon.example</a></dd></div>\n  </dl>"
+    }
+  ]
+}

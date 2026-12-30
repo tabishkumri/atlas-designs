@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "toolbar",
- "atlas": "3.34",
+ "atlas": "4.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-toolbar",

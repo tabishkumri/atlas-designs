@@ -1,9 +1,9 @@
 <!-- Source file, not generated: node _core/build/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Primitive token audit
 
-Audit of all 304 primitive tokens in `_core/primitives.json` for Atlas Design 3.34 (30 December 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into the semantic layer.
+Audit of all 266 primitive tokens in `_core/primitives.json` for Atlas Design 4.0 (30 December 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into the semantic layer.
 
-**Counts:** 304 audited = **254 stable** + **0 experimental** + **50 deprecated**. Stable tokens are inherited by the semantic layer, the high-contrast overrides or a kept alias, or are kept as a defined scale step with a clear purpose; experimental tokens are labelled in the docs and held for review before promotion; deprecated tokens are old names kept as working aliases to their replacement for the governance deprecation window.
+**Counts:** 266 audited = **266 stable** + **0 experimental** + **0 deprecated**. Stable tokens are inherited by the semantic layer, the high-contrast overrides or a kept alias, or are kept as a defined scale step with a clear purpose; experimental tokens are labelled in the docs and held for review before promotion; deprecated tokens are old names kept as working aliases to their replacement for the governance deprecation window.
 
 **Verification status:** verified for 2.59 — the header, every count and the token statuses match `_core/primitives.json` as built, and the build fails if this header, the counts or this line drift from the release.
 

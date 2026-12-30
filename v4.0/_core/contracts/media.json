@@ -1,0 +1,146 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "media",
+  "version": "1.0.0",
+  "atlas": "4.0",
+  "status": "stable",
+  "description": "Video, audio and embedded content in a consistent frame, with captions, transcripts and a fallback for every format. Media examples use placeholder URLs; bring your own files.",
+  "root": {
+    "selector": ".atlas-media",
+    "el": [
+      "figure"
+    ]
+  },
+  "props": {
+    "data-ratio": {
+      "attr": "data-ratio",
+      "type": "enum",
+      "values": [
+        "16-9",
+        "4-3",
+        "1-1",
+        "9-16",
+        "a4"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-media",
+      "required": true,
+      "el": [
+        "figure"
+      ]
+    },
+    "frame": {
+      "selector": ".atlas-media__frame",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "caption": {
+      "selector": ".atlas-media__caption",
+      "required": false,
+      "el": [
+        "figcaption"
+      ]
+    },
+    "transcript": {
+      "selector": ".atlas-media__transcript",
+      "required": false,
+      "el": [
+        "details"
+      ]
+    },
+    "fallback": {
+      "selector": ".atlas-media__fallback",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    }
+  },
+  "states": {
+    "none": {
+      "selector": "static: the frame has no state of its own; the player inside keeps the browser controls"
+    },
+    "ratio": {
+      "selector": "data-ratio 4-3, 1-1, 9-16 or a4 sets the frame shape; unset is 16 by 9"
+    },
+    "audio": {
+      "selector": "an audio element inside the figure takes the full width without the ratio frame"
+    },
+    "transcript": {
+      "selector": "the transcript is a native details element; open shows the text under the summary at the prose measure"
+    }
+  },
+  "a11y": {
+    "role": [
+      "figure",
+      "group"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Move to the player controls"
+      },
+      {
+        "keys": "Space",
+        "action": "Play or pause (native controls)"
+      }
+    ],
+    "wcag": [
+      "1.2.1",
+      "1.2.2",
+      "1.2.3",
+      "1.2.5",
+      "1.4.2",
+      "2.1.1",
+      "2.2.2",
+      "4.1.2",
+      "1.4.3"
+    ],
+    "minTarget": "n/a, no Atlas control: the player uses the browser’s own controls",
+    "notes": [
+      "Native controls are keyboard and screen-reader accessible",
+      "Captions for prerecorded video (1.2.2), transcript for audio (1.2.1)",
+      "No autoplaying sound (1.4.2)",
+      "iframe title names the embedded content (4.1.2)"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-media-frame-bg",
+    "--atlas-component-media-caption-text",
+    "--atlas-component-media-transcript-text",
+    "--atlas-component-media-frame-border"
+  ],
+  "ai": {
+    "usageHints": [
+      "Ratio applies to the frame (video, iframe, object, embed)",
+      "Audio sits outside the frame",
+      "List several source elements: the browser plays the first it supports",
+      "Image maps: every area needs its own alt text, and coordinates match the rendered image size"
+    ],
+    "whenToUse": "Product videos, recorded briefings, podcasts, embedded maps, documents and widgets.",
+    "whenNotToUse": "Still images: use figure.",
+    "commonMistakes": [
+      "Video without captions",
+      "iframe without title",
+      "Autoplay"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Video with sources, captions and a transcript",
+      "html": "<figure class=\"atlas-media\">\n  <div class=\"atlas-media__frame\">\n    <video controls preload=\"none\" poster=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2090%22%3E%3Crect%20width%3D%22160%22%20height%3D%2290%22%20fill%3D%22%231e2f47%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2245%22%20r%3D%2216%22%20fill%3D%22%2384c7ff%22%2F%3E%3Cpath%20d%3D%22M75%2037v16l13-8z%22%20fill%3D%22%231e2f47%22%2F%3E%3C%2Fsvg%3E\">\n      <source src=\"https://example.com/demo/bulk-payments.webm\" type=\"video/webm\">\n      <source src=\"https://example.com/demo/bulk-payments.mp4\" type=\"video/mp4\">\n      <track kind=\"captions\" src=\"https://example.com/demo/bulk-payments.en.vtt\" srclang=\"en\" label=\"English\">\n      <p class=\"atlas-media__fallback\">Your browser cannot play this video. <a href=\"https://example.com/demo/bulk-payments.mp4\">Download it</a>.</p>\n    </video>\n  </div>\n  <figcaption class=\"atlas-media__caption\">Product demo video with captions and a transcript</figcaption>\n  <details class=\"atlas-media__transcript\">\n    <summary>Transcript</summary>\n    <p>Open Payments, choose Bulk payment, upload the file, review the totals, then submit the run; the confirmation lists every payment.</p>\n  </details>\n</figure>"
+    }
+  ]
+}

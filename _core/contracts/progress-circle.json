@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "progress-circle",
   "version": "1.0.0",
-  "atlas": "3.34",
+  "atlas": "4.0",
   "status": "stable",
   "description": "Circular progress with the value in the centre: determinate or indeterminate, three sizes, tones and chart colours. Static under reduced motion.",
   "root": {
@@ -199,12 +199,7 @@
     "--atlas-component-progress-circle-series-3",
     "--atlas-component-progress-circle-series-4",
     "--atlas-component-progress-circle-series-5",
-    "--atlas-component-progress-circle-series-6",
-    "--atlas-component-progress-circle-series-7",
-    "--atlas-component-progress-circle-series-8",
-    "--atlas-component-progress-circle-series-9",
-    "--atlas-component-progress-circle-series-10",
-    "--atlas-component-progress-circle-series-11"
+    "--atlas-component-progress-circle-series-6"
   ],
   "ai": {
     "usageHints": [

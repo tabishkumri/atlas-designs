@@ -358,7 +358,7 @@ public struct AtlasButton: View {
             Text(loading ? "Loading" : title)
                 .font(.custom(AtlasFontFamily.fontFamilySans, size: AtlasFontSize.fontSize14))
                 .foregroundStyle(ink)
-                .padding(.horizontal, AtlasSpace.space3)
+                .padding(.horizontal, AtlasSpace.spacePx12)
                 .frame(minHeight: height)
                 .background(fill, in: shape)
                 .overlay(shape.stroke(variant == .secondary ? Color(uiColor: .atlasColorActionSecondaryBorder) : Color.clear, lineWidth: AtlasBorderWidth.borderWidthThin))
@@ -389,14 +389,14 @@ public struct AtlasTextField: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: AtlasSpace.space1) {
+        VStack(alignment: .leading, spacing: AtlasSpace.spacePx4) {
             Text(label)
                 .font(.custom(AtlasFontFamily.fontFamilySans, size: AtlasFontSize.fontSize14))
                 .foregroundStyle(Color(uiColor: .atlasColorTextPrimary))
             TextField(placeholder, text: $text)
                 .font(.custom(AtlasFontFamily.fontFamilySans, size: AtlasFontSize.fontSize16))
                 .foregroundStyle(Color(uiColor: .atlasColorTextPrimary))
-                .padding(.horizontal, AtlasSpace.space3)
+                .padding(.horizontal, AtlasSpace.spacePx12)
                 .frame(minHeight: AtlasSize.sizeControlMd)
                 .background(Color(uiColor: .atlasColorBgSurface), in: RoundedRectangle(cornerRadius: AtlasRadius.radiusMd))
                 .overlay(RoundedRectangle(cornerRadius: AtlasRadius.radiusMd).stroke(error == nil ? Color(uiColor: .atlasColorBorderInput) : Color(uiColor: .atlasColorBorderDanger), lineWidth: AtlasBorderWidth.borderWidthThin))
@@ -422,8 +422,8 @@ public struct AtlasCard<Content: View>: View {
     public init(@ViewBuilder content: () -> Content) { self.content = content() }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: AtlasSpace.space2) { content }
-            .padding(AtlasSpace.space4)
+        VStack(alignment: .leading, spacing: AtlasSpace.spacePx8) { content }
+            .padding(AtlasSpace.spacePx16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(uiColor: .atlasColorBgSurface), in: RoundedRectangle(cornerRadius: AtlasRadius.radiusLg))
             .overlay(RoundedRectangle(cornerRadius: AtlasRadius.radiusLg).stroke(Color(uiColor: .atlasColorBorderSubtle), lineWidth: AtlasBorderWidth.borderWidthThin))
@@ -458,7 +458,7 @@ public struct AtlasAlert: View {
 
     public var body: some View {
         let c = palette
-        VStack(alignment: .leading, spacing: AtlasSpace.space1) {
+        VStack(alignment: .leading, spacing: AtlasSpace.spacePx4) {
             Text(title)
                 .font(.custom(AtlasFontFamily.fontFamilySans, size: AtlasFontSize.fontSize14))
                 .foregroundStyle(c.2)
@@ -468,7 +468,7 @@ public struct AtlasAlert: View {
                     .foregroundStyle(c.2)
             }
         }
-        .padding(AtlasSpace.space3)
+        .padding(AtlasSpace.spacePx12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(c.0, in: RoundedRectangle(cornerRadius: AtlasRadius.radiusMd))
         .overlay(RoundedRectangle(cornerRadius: AtlasRadius.radiusMd).stroke(c.1, lineWidth: AtlasBorderWidth.borderWidthThin))
@@ -490,8 +490,8 @@ public struct AtlasBadge: View {
         Text(text)
             .font(.custom(AtlasFontFamily.fontFamilySans, size: AtlasFontSize.fontSize12))
             .foregroundStyle(Color(uiColor: .atlasColorActionSecondaryText))
-            .padding(.horizontal, AtlasSpace.space2)
-            .padding(.vertical, AtlasSpace.space05)
+            .padding(.horizontal, AtlasSpace.spacePx8)
+            .padding(.vertical, AtlasSpace.spacePx2)
             .background(Color(uiColor: .atlasColorActionSecondaryBg), in: Capsule())
             .overlay(Capsule().stroke(Color(uiColor: .atlasColorActionSecondaryBorder), lineWidth: AtlasBorderWidth.borderWidthThin))
     }
@@ -577,7 +577,7 @@ fun AtlasButton(
         shape = RoundedCornerShape(AtlasRadius.radiusMd),
         border = if (variant == AtlasButtonVariant.Secondary) BorderStroke(AtlasBorderWidth.borderWidthThin, if (dark) AtlasColors.Dark.colorActionSecondaryBorder else AtlasColors.Light.colorActionSecondaryBorder) else null,
         colors = ButtonDefaults.buttonColors(containerColor = fill, contentColor = ink),
-        contentPadding = PaddingValues(horizontal = AtlasSpace.space3),
+        contentPadding = PaddingValues(horizontal = AtlasSpace.spacePx12),
     ) {
         Text(text = if (loading) "Loading" else title, style = TextStyle(fontSize = AtlasFontSize.fontSize14))
     }
@@ -628,7 +628,7 @@ fun AtlasTextField(
     }
     Column(modifier = modifier) {
         Text(text = label, style = TextStyle(fontSize = AtlasFontSize.fontSize14, color = ink))
-        Spacer(modifier = Modifier.height(AtlasSpace.space1))
+        Spacer(modifier = Modifier.height(AtlasSpace.spacePx4))
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
@@ -640,7 +640,7 @@ fun AtlasTextField(
                 .height(AtlasSize.sizeControlMd)
                 .border(AtlasBorderWidth.borderWidthThin, border, RoundedCornerShape(AtlasRadius.radiusMd))
                 .background(surface, RoundedCornerShape(AtlasRadius.radiusMd))
-                .padding(horizontal = AtlasSpace.space3)
+                .padding(horizontal = AtlasSpace.spacePx12)
                 .semantics { contentDescription = label; if (error != null) error(error) },
             decorationBox = { innerTextField ->
                 Box(contentAlignment = Alignment.CenterStart) {
@@ -684,8 +684,8 @@ fun AtlasCard(
             .fillMaxWidth()
             .background(surface, RoundedCornerShape(AtlasRadius.radiusLg))
             .border(AtlasBorderWidth.borderWidthThin, edge, RoundedCornerShape(AtlasRadius.radiusLg))
-            .padding(AtlasSpace.space4),
-        verticalArrangement = Arrangement.spacedBy(AtlasSpace.space2),
+            .padding(AtlasSpace.spacePx16),
+        verticalArrangement = Arrangement.spacedBy(AtlasSpace.spacePx8),
         content = content,
     )
 }
@@ -743,7 +743,7 @@ fun AtlasAlert(
             .fillMaxWidth()
             .background(bg, shape)
             .border(AtlasBorderWidth.borderWidthThin, edge, shape)
-            .padding(AtlasSpace.space3)
+            .padding(AtlasSpace.spacePx12)
             .semantics { liveRegion = if (tone == AtlasAlertTone.Danger) LiveRegionMode.Assertive else LiveRegionMode.Polite },
     ) {
         Text(text = title, style = TextStyle(fontSize = AtlasFontSize.fontSize14, color = ink))
@@ -777,7 +777,7 @@ fun AtlasBadge(text: String, modifier: Modifier = Modifier) {
         modifier = modifier
             .background(bg, shape)
             .border(AtlasBorderWidth.borderWidthThin, edge, shape)
-            .padding(horizontal = AtlasSpace.space2, vertical = AtlasSpace.space05),
+            .padding(horizontal = AtlasSpace.spacePx8, vertical = AtlasSpace.spacePx2),
         style = TextStyle(fontSize = AtlasFontSize.fontSize12, color = ink),
     )
 }
@@ -820,7 +820,7 @@ fun AtlasSwitch(
             enabled = enabled,
             colors = SwitchDefaults.colors(checkedThumbColor = on, checkedTrackColor = on, uncheckedThumbColor = off, uncheckedTrackColor = off),
         )
-        Spacer(modifier = Modifier.width(AtlasSpace.space2))
+        Spacer(modifier = Modifier.width(AtlasSpace.spacePx8))
         Text(text = label, style = TextStyle(fontSize = AtlasFontSize.fontSize14, color = ink))
     }
 }
@@ -873,7 +873,7 @@ class AtlasButton extends StatelessWidget {
           borderRadius: radius,
           child: Container(
             height: height,
-            padding: EdgeInsets.symmetric(horizontal: AtlasSpace.space3),
+            padding: EdgeInsets.symmetric(horizontal: AtlasSpace.spacePx12),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: radius,
@@ -916,7 +916,7 @@ class AtlasTextField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: TextStyle(fontFamily: AtlasFontFamily.fontFamilySans, fontSize: AtlasFontSize.fontSize14, color: ink)),
-        SizedBox(height: AtlasSpace.space1),
+        SizedBox(height: AtlasSpace.spacePx4),
         TextField(
           enabled: enabled,
           controller: controller,
@@ -926,7 +926,7 @@ class AtlasTextField extends StatelessWidget {
             hintStyle: TextStyle(color: hint),
             filled: true,
             fillColor: surface,
-            contentPadding: EdgeInsets.symmetric(horizontal: AtlasSpace.space3),
+            contentPadding: EdgeInsets.symmetric(horizontal: AtlasSpace.spacePx12),
             enabledBorder: OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: edge, width: AtlasBorderWidth.borderWidthThin)),
             focusedBorder: OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: focus, width: AtlasBorderWidth.borderWidthThin)),
             disabledBorder: OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: edge, width: AtlasBorderWidth.borderWidthThin)),
@@ -954,7 +954,7 @@ class AtlasCard extends StatelessWidget {
     final edge = dark ? AtlasColorsDark.colorBorderSubtle : AtlasColorsLight.colorBorderSubtle;
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(AtlasSpace.space4),
+      padding: EdgeInsets.all(AtlasSpace.spacePx16),
       decoration: BoxDecoration(
         color: surface,
         borderRadius: BorderRadius.circular(AtlasRadius.radiusLg),
@@ -1004,7 +1004,7 @@ class AtlasAlert extends StatelessWidget {
       label: title,
       child: Container(
         width: double.infinity,
-        padding: EdgeInsets.all(AtlasSpace.space3),
+        padding: EdgeInsets.all(AtlasSpace.spacePx12),
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(AtlasRadius.radiusMd),
@@ -1034,7 +1034,7 @@ class AtlasBadge extends StatelessWidget {
     final edge = dark ? AtlasColorsDark.colorActionSecondaryBorder : AtlasColorsLight.colorActionSecondaryBorder;
     final ink = dark ? AtlasColorsDark.colorActionSecondaryText : AtlasColorsLight.colorActionSecondaryText;
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AtlasSpace.space2, vertical: AtlasSpace.space05),
+      padding: EdgeInsets.symmetric(horizontal: AtlasSpace.spacePx8, vertical: AtlasSpace.spacePx2),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(AtlasRadius.radiusFull),
@@ -1066,7 +1066,7 @@ class AtlasSwitch extends StatelessWidget {
       toggled: value,
       child: Row(children: [
         Switch(value: value, onChanged: onChanged, activeColor: on, inactiveThumbColor: off, inactiveTrackColor: off),
-        SizedBox(width: AtlasSpace.space2),
+        SizedBox(width: AtlasSpace.spacePx8),
         Text(label, style: TextStyle(fontFamily: AtlasFontFamily.fontFamilySans, fontSize: AtlasFontSize.fontSize14, color: ink)),
       ]),
     );
@@ -1106,7 +1106,7 @@ export function AtlasButton({ title, onPress, variant = 'primary', size = 'md', 
 }
 
 const styles = StyleSheet.create({
-  button: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: atlasSpace.space3, borderWidth: atlasBorderWidth.borderWidthThin },
+  button: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: atlasSpace.spacePx12, borderWidth: atlasBorderWidth.borderWidthThin },
   label: { fontFamily: atlasFontFamily.fontFamilySans, fontSize: atlasFontSize.fontSize14 },
 });
 `;
@@ -1139,9 +1139,9 @@ export function AtlasTextField({ label, value, onChangeText, placeholder = '', e
 }
 
 const styles = StyleSheet.create({
-  label: { fontFamily: atlasFontFamily.fontFamilySans, fontSize: atlasFontSize.fontSize14, marginBottom: atlasSpace.space1 },
-  input: { fontFamily: atlasFontFamily.fontFamilySans, fontSize: atlasFontSize.fontSize16, borderWidth: atlasBorderWidth.borderWidthThin, paddingHorizontal: atlasSpace.space3 },
-  error: { fontSize: atlasFontSize.fontSize12, marginTop: atlasSpace.space1 },
+  label: { fontFamily: atlasFontFamily.fontFamilySans, fontSize: atlasFontSize.fontSize14, marginBottom: atlasSpace.spacePx4 },
+  input: { fontFamily: atlasFontFamily.fontFamilySans, fontSize: atlasFontSize.fontSize16, borderWidth: atlasBorderWidth.borderWidthThin, paddingHorizontal: atlasSpace.spacePx12 },
+  error: { fontSize: atlasFontSize.fontSize12, marginTop: atlasSpace.spacePx4 },
 });
 `;
 
@@ -1160,7 +1160,7 @@ export function AtlasCard({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  card: { width: '100%', padding: atlasSpace.space4, gap: atlasSpace.space2, borderWidth: atlasBorderWidth.borderWidthThin },
+  card: { width: '100%', padding: atlasSpace.spacePx16, gap: atlasSpace.spacePx8, borderWidth: atlasBorderWidth.borderWidthThin },
 });
 `;
 
@@ -1185,7 +1185,7 @@ export function AtlasAlert({ title, message, tone = 'info' }: { title: string; m
 }
 
 const styles = StyleSheet.create({
-  alert: { width: '100%', padding: atlasSpace.space3, borderWidth: atlasBorderWidth.borderWidthThin },
+  alert: { width: '100%', padding: atlasSpace.spacePx12, borderWidth: atlasBorderWidth.borderWidthThin },
   title: { fontFamily: atlasFontFamily.fontFamilySans, fontSize: atlasFontSize.fontSize14 },
 });
 `;
@@ -1205,7 +1205,7 @@ export function AtlasBadge({ text }: { text: string }) {
 }
 
 const styles = StyleSheet.create({
-  badge: { alignSelf: 'flex-start', overflow: 'hidden', paddingHorizontal: atlasSpace.space2, paddingVertical: atlasSpace.space05, borderWidth: atlasBorderWidth.borderWidthThin, fontFamily: atlasFontFamily.fontFamilySans, fontSize: atlasFontSize.fontSize12 },
+  badge: { alignSelf: 'flex-start', overflow: 'hidden', paddingHorizontal: atlasSpace.spacePx8, paddingVertical: atlasSpace.spacePx2, borderWidth: atlasBorderWidth.borderWidthThin, fontFamily: atlasFontFamily.fontFamilySans, fontSize: atlasFontSize.fontSize12 },
 });
 `;
 
@@ -1234,7 +1234,7 @@ export function AtlasSwitch({ label, value, onValueChange, disabled = false }: {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: atlasSpace.space2 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: atlasSpace.spacePx8 },
   label: { fontFamily: atlasFontFamily.fontFamilySans, fontSize: atlasFontSize.fontSize14 },
 });
 `;

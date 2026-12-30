@@ -1,0 +1,255 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "data-grid",
+  "version": "1.0.0",
+  "atlas": "4.0",
+  "status": "stable",
+  "description": "Interactive grid: roving focus, sort, selection, inline edit and keyboard-accessible column resize.",
+  "root": {
+    "selector": ".atlas-data-grid__select-cell",
+    "el": [
+      "td",
+      "th"
+    ]
+  },
+  "props": {
+    "selectable": {
+      "attr": "selectable",
+      "type": "enum",
+      "values": [
+        "none",
+        "single",
+        "multiple"
+      ]
+    },
+    "page-size": {
+      "attr": "page-size",
+      "type": "boolean"
+    },
+    "resizable": {
+      "attr": "resizable",
+      "type": "boolean"
+    },
+    "resize-step": {
+      "attr": "resize-step",
+      "type": "boolean"
+    },
+    "sort": {
+      "attr": "sort",
+      "type": "enum",
+      "values": [
+        "manual"
+      ]
+    },
+    "data-height": {
+      "attr": "data-height",
+      "type": "boolean"
+    },
+    "data-atlas-sortable": {
+      "attr": "data-atlas-sortable",
+      "type": "string"
+    },
+    "data-atlas-editable": {
+      "attr": "data-atlas-editable",
+      "type": "string"
+    },
+    "data-atlas-resizable": {
+      "attr": "data-atlas-resizable",
+      "type": "string"
+    },
+    "data-atlas-key": {
+      "attr": "data-atlas-key",
+      "type": "string"
+    },
+    "data-atlas-width": {
+      "attr": "data-atlas-width",
+      "type": "string"
+    },
+    "data-atlas-id": {
+      "attr": "data-atlas-id",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "select-cell": {
+      "selector": ".atlas-data-grid__select-cell",
+      "required": false
+    },
+    "resizer": {
+      "selector": ".atlas-data-grid__resizer",
+      "required": false
+    },
+    "editor": {
+      "selector": ".atlas-data-grid__editor",
+      "required": false
+    },
+    "resize-buttons": {
+      "selector": ".atlas-data-grid__resize-buttons",
+      "required": false
+    },
+    "resize-btn": {
+      "selector": ".atlas-data-grid__resize-btn",
+      "required": false
+    }
+  },
+  "states": {
+    "ready": {
+      "selector": "JS upgrades the table on data-atlas-ready; without JS it stays a plain scrollable table"
+    },
+    "sorted": {
+      "selector": "aria-sort ascending or descending on one header shows the arrow and lifts the ink"
+    },
+    "selected row": {
+      "selector": "aria-selected=\"true\" on a row paints the selected fill and a start bar; links on hovered or selected rows switch to their hover ink"
+    },
+    "editing": {
+      "selector": "Enter or F2 puts an editor in the focused cell; editable cells show a text cursor"
+    },
+    "read-only": {
+      "selector": "aria-readonly=\"true\" on the table or on a cell that cannot be edited"
+    },
+    "focus": {
+      "selector": "roving focus on one cell; the ring is drawn inside because the grid clips overflow"
+    },
+    "column resize": {
+      "selector": "the resizer shows its grip on hover or focus; pointer drag or the Narrower and Wider buttons resize, keyboard uses Ctrl+Shift+Left/Right, +, - and 0, and the resizer grows to 44px on coarse pointers"
+    }
+  },
+  "a11y": {
+    "role": [
+      "grid",
+      "gridcell",
+      "columnheader",
+      "rowheader"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Move between cells"
+      },
+      {
+        "keys": "Home / End",
+        "action": "First / last cell in row"
+      },
+      {
+        "keys": "Ctrl+Home / Ctrl+End",
+        "action": "First / last cell in grid"
+      },
+      {
+        "keys": "PageUp / PageDown",
+        "action": "Move by page-size rows"
+      },
+      {
+        "keys": "Enter / F2",
+        "action": "Edit cell, enter cell widget, or sort header"
+      },
+      {
+        "keys": "Escape",
+        "action": "Cancel edit or return from widget to cell"
+      },
+      {
+        "keys": "Space",
+        "action": "Toggle row selection or sort header"
+      },
+      {
+        "keys": "Ctrl+A",
+        "action": "Select all rows (selectable=multiple)"
+      },
+      {
+        "keys": "Ctrl+Shift+Left/Right",
+        "action": "Resize column (header focused)"
+      },
+      {
+        "keys": "+ / - / 0",
+        "action": "Widen, narrow, reset column width (header focused; alternative to Ctrl+Arrow, which macOS reserves)"
+      }
+    ],
+    "wcag": [
+      "1.4.10",
+      "2.1.1",
+      "2.4.3",
+      "2.5.7",
+      "2.5.8",
+      "4.1.2",
+      "1.4.3",
+      "2.4.7"
+    ],
+    "minTarget": "24px resize handle",
+    "notes": [
+      "Single tab stop; cells are focus targets",
+      "A press-release on the grip does nothing: width changes only by drag, the buttons, or the keys",
+      "aria-readonly is set on the grid when no cell is editable, else on each non-editable cell",
+      "No spanned cells; no built-in virtual scroller (mutate tbody; refresh() re-syncs)",
+      "Exposed to machines: aria-sort on the sorted header, data-atlas-key on sortable columns and <time datetime> for dates."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:sort",
+      "detail": "{key, direction}"
+    },
+    {
+      "name": "atlas:select",
+      "detail": "{value: ids[], item}"
+    },
+    {
+      "name": "atlas:beforechange",
+      "detail": "{value, previous, key, item}",
+      "cancelable": true
+    },
+    {
+      "name": "atlas:change",
+      "detail": "{value, previous, key, item}"
+    },
+    {
+      "name": "atlas:resize",
+      "detail": "{key, value (rem), source: data-grid}"
+    }
+  ],
+  "tokens": [
+    "--atlas-component-data-grid-root-bg",
+    "--atlas-component-data-grid-editor-bg",
+    "--atlas-component-data-grid-resize-buttons-bg",
+    "--atlas-component-data-grid-border",
+    "--atlas-component-data-grid-border-subtle",
+    "--atlas-component-data-grid-border-strong",
+    "--atlas-component-data-grid-text",
+    "--atlas-component-data-grid-text-secondary",
+    "--atlas-component-data-grid-hover-bg",
+    "--atlas-component-data-grid-selected-bg",
+    "--atlas-component-data-grid-accent",
+    "--atlas-component-data-grid-editor-border",
+    "--atlas-component-data-grid-link-hover",
+    "--atlas-component-data-grid-button-border",
+    "--atlas-component-data-grid-button-bg",
+    "--atlas-component-data-grid-button-text",
+    "--atlas-component-data-grid-button-bg-hover"
+  ],
+  "ai": {
+    "usageHints": [
+      "Register with Atlas.define() or initDataGrid()",
+      "th[data-atlas-sortable] sorts; sort=manual for server-side",
+      "td[data-atlas-editable] enables inline edit",
+      "Machine contract: cells hold their text, sortable columns carry data-atlas-key with aria-sort on the sorted header, and dates use <time datetime>.",
+      "Choosing (How do I show records?): Do people edit cells or move through them like a spreadsheet? → Data grid (<atlas-data-grid>)."
+    ],
+    "whenToUse": "Spreadsheet-like interaction.",
+    "whenNotToUse": "Static data tables.",
+    "commonMistakes": [
+      "No accessible name",
+      "Interactive elements in cells without labels"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Selectable, sortable, editable and resizable (rows from datasets/team.json)",
+      "html": "<!-- 24 rows generated from examples/data/datasets/team.json; paging is done by the grid (page-size). -->\n  <atlas-data-grid selectable=\"multiple\" resizable page-size=\"8\">\n    <table aria-label=\"Team members\">\n      <thead><tr>\n        <th scope=\"col\" class=\"atlas-data-grid__select-cell\" data-atlas-width=\"3.5\"><input type=\"checkbox\" aria-label=\"Select all rows\"><span class=\"atlas-sr-only\">Select</span></th>\n        <th scope=\"col\" data-atlas-sortable data-atlas-key=\"name\" data-atlas-width=\"14\">Name</th>\n        <th scope=\"col\" data-atlas-sortable data-atlas-key=\"role\" data-atlas-width=\"16\">Role</th>\n        <th scope=\"col\" data-atlas-sortable data-atlas-key=\"department\" data-atlas-width=\"12\">Department</th>\n        <th scope=\"col\" data-atlas-sortable data-atlas-key=\"seats\" data-align=\"end\" data-atlas-width=\"8\">Seats</th>\n        <th scope=\"col\" data-atlas-sortable data-atlas-key=\"status\" data-atlas-width=\"10\">Status</th>\n        <th scope=\"col\" data-atlas-sortable data-atlas-key=\"lastActive\" data-atlas-width=\"11\">Last active</th>\n      </tr></thead>\n      <tbody>\n        <tr data-atlas-id=\"u01\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Ada Lovelace\"></td><th scope=\"row\"><bdi>Ada Lovelace</bdi></th><td data-atlas-editable>Staff engineer</td><td>Platform</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">12</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-08\"><time datetime=\"2026-12-08\"><bdi>08/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u02\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Grace Hopper\"></td><th scope=\"row\"><bdi>Grace Hopper</bdi></th><td data-atlas-editable>Engineering manager</td><td>Platform</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">48</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-09\"><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u03\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Alan Turing\"></td><th scope=\"row\"><bdi>Alan Turing</bdi></th><td data-atlas-editable>Data analyst</td><td>Risk</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">7</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-07\"><time datetime=\"2026-12-07\"><bdi>07/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u04\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Katherine Johnson\"></td><th scope=\"row\"><bdi>Katherine Johnson</bdi></th><td data-atlas-editable>Principal analyst</td><td>Risk</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">15</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-05\"><time datetime=\"2026-12-05\"><bdi>05/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u05\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Margaret Hamilton\"></td><th scope=\"row\"><bdi>Margaret Hamilton</bdi></th><td data-atlas-editable>Software architect</td><td>Payments</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">31</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-09\"><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u06\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Dennis Ritchie\"></td><th scope=\"row\"><bdi>Dennis Ritchie</bdi></th><td data-atlas-editable>Site reliability engineer</td><td>Platform</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">9</td><td><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Invited</span></td><td data-atlas-value=\"2026-11-29\"><time datetime=\"2026-11-29\"><bdi>29/Nov/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u07\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Radia Perlman\"></td><th scope=\"row\"><bdi>Radia Perlman</bdi></th><td data-atlas-editable>Network engineer</td><td>Infrastructure</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">22</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-06\"><time datetime=\"2026-12-06\"><bdi>06/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u08\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Fatima Al-Mansoori\"></td><th scope=\"row\"><bdi>Fatima Al-Mansoori</bdi></th><td data-atlas-editable>Product designer</td><td>Design</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">18</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-09\"><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u09\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Tim Berners-Lee\"></td><th scope=\"row\"><bdi>Tim Berners-Lee</bdi></th><td data-atlas-editable>Technical writer</td><td>Docs</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">5</td><td><span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Suspended</span></td><td data-atlas-value=\"2026-10-14\"><time datetime=\"2026-10-14\"><bdi>14/Oct/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u10\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Barbara Liskov\"></td><th scope=\"row\"><bdi>Barbara Liskov</bdi></th><td data-atlas-editable>Security engineer</td><td>Security</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">27</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-04\"><time datetime=\"2026-12-04\"><bdi>04/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u11\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Donald Knuth\"></td><th scope=\"row\"><bdi>Donald Knuth</bdi></th><td data-atlas-editable>Staff engineer</td><td>Payments</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">11</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-02\"><time datetime=\"2026-12-02\"><bdi>02/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u12\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Hedy Lamarr\"></td><th scope=\"row\"><bdi>Hedy Lamarr</bdi></th><td data-atlas-editable>Mobile engineer</td><td>Mobile</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">14</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-08\"><time datetime=\"2026-12-08\"><bdi>08/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u13\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Linus Torvalds\"></td><th scope=\"row\"><bdi>Linus Torvalds</bdi></th><td data-atlas-editable>Release manager</td><td>Infrastructure</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">36</td><td><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Invited</span></td><td data-atlas-value=\"2026-12-01\"><time datetime=\"2026-12-01\"><bdi>01/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u14\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Annie Easley\"></td><th scope=\"row\"><bdi>Annie Easley</bdi></th><td data-atlas-editable>QA lead</td><td>Quality</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">20</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-09\"><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u15\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Yusuf Al-Hashimi\"></td><th scope=\"row\"><bdi>Yusuf Al-Hashimi</bdi></th><td data-atlas-editable>Support lead</td><td>Support</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">63</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-09\"><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u16\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Sophie Wilson\"></td><th scope=\"row\"><bdi>Sophie Wilson</bdi></th><td data-atlas-editable>Hardware engineer</td><td>Infrastructure</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">6</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-11-30\"><time datetime=\"2026-11-30\"><bdi>30/Nov/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u17\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Guido van Rossum\"></td><th scope=\"row\"><bdi>Guido van Rossum</bdi></th><td data-atlas-editable>Developer advocate</td><td>Docs</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">10</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-03\"><time datetime=\"2026-12-03\"><bdi>03/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u18\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Mary Allen Wilkes\"></td><th scope=\"row\"><bdi>Mary Allen Wilkes</bdi></th><td data-atlas-editable>Research engineer</td><td>Risk</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">4</td><td><span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Suspended</span></td><td data-atlas-value=\"2026-09-18\"><time datetime=\"2026-09-18\"><bdi>18/Sep/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u19\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Ken Thompson\"></td><th scope=\"row\"><bdi>Ken Thompson</bdi></th><td data-atlas-editable>Staff engineer</td><td>Platform</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">16</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-07\"><time datetime=\"2026-12-07\"><bdi>07/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u20\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Lina Haddad\"></td><th scope=\"row\"><bdi>Lina Haddad</bdi></th><td data-atlas-editable>Business analyst</td><td>Payments</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">25</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-08\"><time datetime=\"2026-12-08\"><bdi>08/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u21\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Shafi Goldwasser\"></td><th scope=\"row\"><bdi>Shafi Goldwasser</bdi></th><td data-atlas-editable>Cryptography lead</td><td>Security</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">8</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-05\"><time datetime=\"2026-12-05\"><bdi>05/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u22\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Vint Cerf\"></td><th scope=\"row\"><bdi>Vint Cerf</bdi></th><td data-atlas-editable>Partnerships</td><td>Support</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">41</td><td><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Invited</span></td><td data-atlas-value=\"2026-12-02\"><time datetime=\"2026-12-02\"><bdi>02/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u23\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Anita Borg\"></td><th scope=\"row\"><bdi>Anita Borg</bdi></th><td data-atlas-editable>Engineering director</td><td>Platform</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">52</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-09\"><time datetime=\"2026-12-09\"><bdi>09/Dec/2026</bdi></time></td></tr>\n        <tr data-atlas-id=\"u24\"><td class=\"atlas-data-grid__select-cell\"><input type=\"checkbox\" aria-label=\"Select Omar Khayyam\"></td><th scope=\"row\"><bdi>Omar Khayyam</bdi></th><td data-atlas-editable>Data scientist</td><td>Risk</td><td data-align=\"end\" data-atlas-editable data-atlas-type=\"number\">13</td><td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Active</span></td><td data-atlas-value=\"2026-12-06\"><time datetime=\"2026-12-06\"><bdi>06/Dec/2026</bdi></time></td></tr>\n      </tbody>\n    </table>\n  </atlas-data-grid>"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Atlas Design 3.34 CSS3 audit
+# Atlas Design 4.0 CSS3 audit
 
 **3.32:** owner retest fixes V18-V24 on the documentation site: card previews are centred, padded and scaled to fit with no mid-word breaks (Radius, Borders and Elevation cards show real shapes); component Code tab markup is pretty-printed and the Copy button sits above the code instead of overlapping it; every component and foundation card shows one plain sentence under 80 characters in full (attribute detail stays in Specs); the Accessibility page shows one short line per card and collapses its long tables to six rows behind Show all; demo keys use example-key-1234; Specs sections have one consistent vertical gap. No component CSS or token change.
 

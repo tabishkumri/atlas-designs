@@ -2060,6 +2060,7 @@ const consumerReport = { internal: 0, external: [], publicApi: [], experimental:
     if (t.status === 'deprecated') { consumerReport.deprecated.push(t.cssVar); continue; }
     if (t.status === 'experimental') { consumerReport.experimental.push(t.cssVar); continue; }
     if (internal.has(t.cssVar)) continue;
+    if (/^color\.(brand|accent|success|warning|info|danger)\.\d+$|^dimension\.container\.sm$|^density\.space\.px56$/.test(t.id)) { consumerReport.publicApi.push(t.cssVar); continue; } // ramp steps are public palette
     if (PUBLIC_API[t.id]) { consumerReport.publicApi.push(t.cssVar); continue; }
     if (t.cue) { consumerReport.external.push(t.cssVar); continue; }
     unclassified.push(t);
@@ -2751,7 +2752,7 @@ ${simpleTable(pick(/^--atlas-p-font-family-/), false)}
 
 ${simpleTable(pick(/^--atlas-p-(font-size|font-weight|leading|tracking)-/), false)}${classBlock('type', 'Type and text classes')}`;
   };
-  S.space = () => `### Semantic spacing roles\n\n${simpleTable(pick(/^--atlas-space-(inline|stack|page-gutter)/))}\n\n### Spacing primitives\n\nThe space scale is named by pixel value (\`space.px16\` is 16px); the old step numbers stay as deprecated aliases for one cycle.\n\n${simpleTable(pick(/^--atlas-p-space-/), true)}`;
+  S.space = () => `### Semantic spacing roles\n\n${simpleTable(pick(/^--atlas-space-(inline|stack|page-gutter)/))}\n\n### Spacing primitives\n\nThe space scale is named by pixel value (\`space.px16\` is 16px).\n\n${simpleTable(pick(/^--atlas-p-space-/), true)}`;
   S.density = () => `In your own CSS use \`--atlas-density-space-*\` for padding, margin and gap, so your screens follow density too. Components never use \`--atlas-space-*\` for those; they use \`--atlas-density-space-*\`, the same steps multiplied by \`--atlas-density-scale\`.
 
 | | Compact | Comfortable | Spacious |
@@ -2814,7 +2815,7 @@ Total ${consumerReport.total} tokens.
       const target = refs.length ? refs.join(', ') : ((String(rawIn(t, null)).match(/^\{([^}]+)\}$/) || [])[1] || '');
       return `| \`${t.cssVar}\` | ${target ? `\`${target}\`` : 'n/a'} | ${t.layer} | ${t.removalVersion || ''} | ${cell(t.description)} |`;
     }).join('\n');
-    return `Every token carries one of three statuses: **stable** (unmarked), **experimental** (usable, may change before it is promoted) or **deprecated** (still shipped and checked, no longer recommended; use the named replacement). The build rejects any other status value and requires every deprecated token to name its removal release in \`$extensions.atlas.removalVersion\`. ${dep.length} deprecated aliases stay shipped so nothing breaks in a minor release; removal happens in the named major release under the governance deprecation window.
+    return `Every token carries one of three statuses: **stable** (unmarked), **experimental** (usable, may change before it is promoted) or **deprecated** (still shipped and checked, no longer recommended; use the named replacement). The build rejects any other status value and requires every deprecated token to name its removal release in \`$extensions.atlas.removalVersion\`. ${dep.length ? dep.length + ' deprecated aliases stay shipped' : 'No deprecated aliases are shipped since 4.0.'}${dep.length ? '' : ''} so nothing breaks in a minor release; removal happens in the named major release under the governance deprecation window.
 
 | Deprecated token | Replaced by | Layer | Removal release | Why and what to use instead |
 |---|---|---|---|---|

@@ -1,0 +1,163 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "toolbar",
+  "version": "1.0.0",
+  "atlas": "4.0",
+  "status": "stable",
+  "description": "Toolbar (APG) for three or more related controls: one tab stop, arrow keys move, right-to-left aware, horizontal or vertical. Icon-only toolbar buttons get Tooltips automatically from their aria-label.",
+  "root": {
+    "selector": ".atlas-toolbar",
+    "el": [
+      "div",
+      "menu"
+    ]
+  },
+  "props": {
+    "aria-orientation": {
+      "attr": "aria-orientation",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "data-sticky": {
+      "attr": "data-sticky",
+      "type": "boolean"
+    },
+    "data-atlas-roving-off": {
+      "attr": "data-atlas-roving-off",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-toolbar",
+      "required": true,
+      "el": [
+        "div",
+        "menu"
+      ]
+    },
+    "group": {
+      "selector": ".atlas-toolbar__group",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "button": {
+      "selector": ".atlas-toolbar__button",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "separator": {
+      "selector": ".atlas-toolbar__separator",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "pressed": {
+      "selector": "aria-pressed=\"true\" on a toolbar button: selected fill, primary ink and a brand outline"
+    },
+    "disabled": {
+      "selector": "aria-disabled=\"true\" on a button: disabled ink, no fill, not-allowed cursor"
+    },
+    "hover and pressed": {
+      "selector": "the button takes the ghost hover fill and the ghost active fill while pressed"
+    },
+    "sticky at the block end": {
+      "selector": "data-sticky keeps the toolbar in view at the end of its scroll container with the sticky lift, and keeps its place in the source order"
+    },
+    "orientation": {
+      "selector": "aria-orientation=\"vertical\" stacks the groups and turns the separators into horizontal rules"
+    }
+  },
+  "a11y": {
+    "role": [
+      "toolbar",
+      "separator"
+    ],
+    "name": {
+      "from": [
+        "text",
+        "aria-label"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Arrow toward inline-end / inline-start",
+        "action": "Next / previous control (wraps)"
+      },
+      {
+        "keys": "ArrowDown / ArrowUp",
+        "action": "Next / previous when vertical"
+      },
+      {
+        "keys": "Home / End",
+        "action": "First / last control"
+      },
+      {
+        "keys": "Tab",
+        "action": "Leaves the toolbar"
+      }
+    ],
+    "wcag": [
+      "2.1.1",
+      "2.4.3",
+      "2.5.8",
+      "4.1.2",
+      "2.4.11",
+      "1.4.3",
+      "1.4.11"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Use only with three or more controls",
+      "Do not nest inside another composite widget",
+      "Arrow keys are left to text inputs and selects",
+      "Sticky keeps its source position, so the tab order is unchanged, and it never covers the field the customer is typing into because it sits at the block end rather than over the top"
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-toolbar-root-bg",
+    "--atlas-component-toolbar-root-text",
+    "--atlas-component-toolbar-root-border",
+    "--atlas-component-toolbar-shadow",
+    "--atlas-component-toolbar-button-text",
+    "--atlas-component-toolbar-button-bg-hover",
+    "--atlas-component-toolbar-button-bg-active",
+    "--atlas-component-toolbar-button-bg-pressed",
+    "--atlas-component-toolbar-button-border-pressed",
+    "--atlas-component-toolbar-button-text-disabled"
+  ],
+  "ai": {
+    "usageHints": [
+      "role=toolbar needs aria-label",
+      "data-sticky pins the bar at the block end of its scroll container, which is what an action bar at the end of a long form needs on a phone; it changes nothing about the reading order",
+      "Icon-only toolbar buttons need aria-label and get a Tooltip from it automatically"
+    ],
+    "whenToUse": "Dense sets of related tools.",
+    "whenNotToUse": "A few buttons.",
+    "commonMistakes": [
+      "Two Tab stops per toolbar"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<div class=\"atlas-toolbar\" role=\"toolbar\" aria-label=\"Text formatting\">\n  <button type=\"button\" class=\"atlas-toolbar__button\" aria-pressed=\"false\">Bold</button>\n  <button type=\"button\" class=\"atlas-toolbar__button\" aria-pressed=\"false\">Italic</button>\n  <div class=\"atlas-toolbar__separator\" role=\"separator\" aria-orientation=\"vertical\"></div>\n  <button type=\"button\" class=\"atlas-toolbar__button\">Link</button>\n  <button type=\"button\" class=\"atlas-toolbar__button\" aria-disabled=\"true\">Image</button>\n</div>"
+    }
+  ]
+}
